@@ -464,4 +464,21 @@ class MachineBlockAssetsProviderTest {
                 .getAsJsonObject("north").has("tintindex"), "overlay must not be tinted: " + id);
         }
     }
+    @Test void exactlyThirteenCustomGearboxesHaveDedicatedThreeResourceDispatch() throws Exception {
+        var entries = MachineCatalog.loadDefault().entries().stream().filter(CustomGearboxAssets::handles).toList();
+        assertEquals(java.util.Set.of(24779,24789,24799,24809,24819,24829,24839,24849,24859,24869,24879,24889,24899),
+            entries.stream().map(MachineCatalogEntry::legacyId).collect(java.util.stream.Collectors.toSet()));
+        assertEquals(13, entries.size());
+        for (var entry : entries) {
+            var id = ResourceLocation.parse(entry.id().toString());
+            for (String type : new String[]{"blockstates/", "models/block/", "models/item/"}) {
+                try (var input = getClass().getResourceAsStream("/assets/gt6modern/" + type + id.getPath() + ".json")) {
+                    org.junit.jupiter.api.Assertions.assertNotNull(input);
+                    var actual = com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(input, java.nio.charset.StandardCharsets.UTF_8));
+                    assertEquals(type.equals("blockstates/") ? CustomGearboxAssets.blockstate(id)
+                        : type.equals("models/block/") ? CustomGearboxAssets.model(entry) : CustomGearboxAssets.item(id), actual);
+                }
+            }
+        }
+    }
 }

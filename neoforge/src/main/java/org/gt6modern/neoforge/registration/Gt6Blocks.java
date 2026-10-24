@@ -677,6 +677,10 @@ public final class Gt6Blocks {
                     BlockBehaviour.Properties.of()
                         .strength(parseFloat(entry.hardness(), 4.0F), parseFloat(entry.resistance(), 6.0F))
                         .sound(SoundType.METAL), entry
+                ) : org.gt6modern.core.machine.CustomGearboxDefinition.handles(entry) ? new org.gt6modern.neoforge.machine.CustomGearboxBlock(
+                    BlockBehaviour.Properties.of()
+                        .strength(parseFloat(entry.hardness(), 4.0F), parseFloat(entry.resistance(), 6.0F))
+                        .sound(SoundType.METAL), entry
                 ) : entry.legacyClass().equals("MultiTileEntityTurbineSteam") ? new SteamTurbineBlock(
                     BlockBehaviour.Properties.of()
                         .strength(parseFloat(entry.hardness(), 4.0F), parseFloat(entry.resistance(), 6.0F))

@@ -1346,3 +1346,7 @@ double-run 51,831-content-file zero-diff datagen and full test/build
 remain pending. This is not
 a supplied-fixture survival or whole-B04 completion claim; see the
 [stage report](testing/B04-SENSOR-ASSEMBLY-RESET-2026-10-21.md).
+
+## B03 thirteen real Custom Gearboxes — 2026-10-22 candidate
+
+Pinned3703 `MultiTileEntityGearBox` maps to `CustomGearboxState` (KEEP_LOGIC for configuration/rotation/jam/lowest-speed loss/whole packets/gear overspeed loss) and the dedicated native block/BE/model (TRANSLATE_MODEL / REWRITE_PLATFORM). Loader's13 gearbox and13 medium machine-identity assemblies map to the new source recipe provider; those medium intermediates do not become functional transport axles. The Tachometer's gearbox branch reads real prior-tick emitted RU and `maximumSpeed*16`; all52 axle sources remain unchanged. Old generic HEAT save payloads are retained opaque, never converted to RU. D189 names the deliberate overflow/remainder/self-return, paid magnifier diagnostics and short-acceptance scheduling differences; D186 records cover-only skeleton convergence. Supplied-input acquisition, remaining source container equivalents, final-head unit/build/review gates and whole B03 remain open; recovered native/datagen evidence is individually recorded. See [stage report](reports/B03-CUSTOM-GEARBOX-STAGE-2026-10-21.md).

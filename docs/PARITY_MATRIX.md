@@ -1049,3 +1049,7 @@ Upstream10000/10003/12141 and material manufacture stay B02 dependencies; the
 PR474 repair is now consumed unmodified from merged main. Tachometer31019 is unchanged, Geiger is B08,
 and MP01/manual-visual boundaries remain separate. See the
 [stage report](testing/B04-SENSOR-ASSEMBLY-RESET-2026-10-21.md).
+
+## B03 Custom Gearbox implementation candidate — 2026-10-22
+
+Thirteen exact source box identities now have dedicated signed-RU routing, paid gear/axis tools, cover control, assembly item/world persistence, actual Tachometer output/rating, source assemblies and reload-owned six-face models. This supersedes the historical gearbox DROP_PENDING runtime branch only as candidate code, not as a delivered or survival-closed claim. D189 explicitly documents numeric/self-return safety, paid magnifier diagnostics and short-acceptance scheduling differences; D186 converges only the shared block cover bridges.52 double axle identities and156 old shell JSONs stay unchanged; newly supplied medium machine recipe outputs are assembly intermediates, not operational transport axles. Historical verification failures, actual recovered native/datagen receipts and still-pending final-head test/build/review gates are recorded individually in the [stage report](reports/B03-CUSTOM-GEARBOX-STAGE-2026-10-21.md). Issue350/B03 remain open; MP01 and manual client NOT_OBSERVED retain their boundaries.
