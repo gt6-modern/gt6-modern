@@ -1030,3 +1030,22 @@ Pinned AdvancedCraftingTable407–413/435–476 actual-slot container semantics 
 ## B02 actual-supplier crafting wear repair — native verified (2026-10-24)
 
 The earlier resource-blocked state is superseded by observed red→green evidence: the reconstructed original transaction paid stored5000 as400; the repaired transaction passed all23 frozen native methods (9 new +14 existing), including5400→5800 accumulation, breakage/fallback, same-craft remainder reuse, ordinary-ingredient consumption and source priority. The two-tool test explicitly selects its temporary recipe through the existing D177 menu, avoiding vanilla repair. Same-tree focused tests14/14 pass. Source/runtime details and retained failed attempts are in the hand-forming stage report. Main38557 and its D188 policy/mapping remain intact; latest published-head full CI and independent reviews are still merge gates. B02 is not complete; MP01 remains separate.
+
+## B04 nineteen sensor assembly/reset stage — 2026-10-23
+
+Candidate nineteen source assemblies and nineteen canonical resets preserve
+literal shape/cost, four RedAlloy fine wires, TinAlloy double plates/bolts,
+real ANY alternatives, native copper electric wire, small Brass gear, consumed
+handhelds and default output state. Existing D177 and sensor consumers are reused.
+Compilation, 391 focused unit tests, official 38-JSON generation with a zero-diff
+repeat, and final 24 new native cases plus four unchanged Tachometer regressions
+pass. The initial native marker timeout and incorrect chest-capacity fixture
+failure remain recorded; both bounded fixtures were corrected and all 28 cases
+passed in a fresh world. Merged PR474 actual-supplier integration subsequently
+passes all 51 native cases (28 B04 + 23 B02), double-run 51,831-content-file
+zero-diff datagen and full test/build (5,027 tests, zero failures/errors/skips).
+Hosted CI/final-head dual review remain gates; no whole-B04 closure is asserted.
+Upstream10000/10003/12141 and material manufacture stay B02 dependencies; the
+PR474 repair is now consumed unmodified from merged main. Tachometer31019 is unchanged, Geiger is B08,
+and MP01/manual-visual boundaries remain separate. See the
+[stage report](testing/B04-SENSOR-ASSEMBLY-RESET-2026-10-21.md).
