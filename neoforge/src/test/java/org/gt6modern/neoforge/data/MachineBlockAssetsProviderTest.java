@@ -177,24 +177,20 @@ class MachineBlockAssetsProviderTest {
     }
 
     /**
-     * D188 (#495 option 1): the 40 compatibility rows are not registered, so datagen
-     * must not emit their blockstate/model/item-model resources. The historical PNG
-     * textures stay packaged; only the generated JSON surface is withdrawn.
+     * D188 (#495 option 1): datagen must skip the 40 compatibility rows. The real
+     * output is proven by the double-run datagen gate; this test pins the shared
+     * predicate the provider uses, so the skip cannot silently drift.
      */
     @Test
-    void compatibilityFamiliesProduceNoGeneratedResources() {
-        for (String family : new String[] {"buildcraft_compat", "flux_compat"}) {
-            for (String path : new String[] {
-                "/assets/gt6modern/blockstates/machine/" + family + "/10071.json",
-                "/assets/gt6modern/models/block/machine/" + family + "/11001.json",
-                "/assets/gt6modern/models/item/machine/" + family + "/11001.json",
-                "/data/gt6modern/loot_table/blocks/machine/" + family + "/11001.json"
-            }) {
-                assertEquals(null, getClass().getResource(path),
-                    "D188 generated resource must be absent: " + path);
-            }
-        }
-        // Historical source textures remain available for provenance.
+    void compatibilityFamiliesAreExcludedFromAssetGeneration() {
+        var compat = MachineCatalog.loadDefault().entries().stream()
+            .filter(entry -> !entry.family().isModernRegistrationEligible())
+            .toList();
+        assertEquals(40, compat.size());
+        assertTrue(compat.stream().allMatch(entry ->
+            entry.family() == org.gt6modern.core.machine.MachineFamily.FLUX_COMPAT
+                || entry.family() == org.gt6modern.core.machine.MachineFamily.BUILDCRAFT_COMPAT));
+        // Historical source textures remain packaged for provenance.
         assertTrue(getClass().getResource(
             "/assets/gt6modern/textures/block/machine/heaters/heat_flux/colored/front.png") != null);
     }
