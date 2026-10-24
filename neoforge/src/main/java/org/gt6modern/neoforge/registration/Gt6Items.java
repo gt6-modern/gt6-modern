@@ -402,6 +402,8 @@ public final class Gt6Items {
         Map<ResourceLocation, Supplier<? extends Item>> items = new LinkedHashMap<>();
         MachineCatalog catalog = MachineCatalog.loadDefault();
         for (MachineCatalogEntry entry : catalog.entries()) {
+            // D188: no BlockItem for the legacy external-mod compatibility families.
+            if (!entry.family().isModernRegistrationEligible()) continue;
             ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
                 entry.id().namespace(), entry.id().path()
             );
@@ -792,7 +794,7 @@ public final class Gt6Items {
                 || CATALOG_TRANSPORT_ITEMS.size() != 1_096
                 || COLORED_CLAY_PIT_ITEMS.size() != 4
                 || FLUID_BUCKETS.size() != COMPLETE_FLUID_CATALOG.entries().size()
-                || CATALOG_MACHINE_BLOCK_ITEMS.size() != MachineCatalog.loadDefault().size()) {
+                || CATALOG_MACHINE_BLOCK_ITEMS.size() != Gt6Blocks.machineBlocks().size()) {
             throw new IllegalStateException("Incomplete catalog Item registration");
         }
         validateItems(CATALOG_FORM_ITEMS);

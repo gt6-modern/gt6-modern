@@ -2481,6 +2481,12 @@ Same pinned source and license (`3703e40308c8c030763fd6297dea8b210d2a77b1`, CC0 
 
 ### P12-H03 S9 batch 4: gear_box + flux_compat textures (2026-09-17)
 
+**D188 note (2026-10-24):** the 35 `flux_compat` rows in this batch are
+`DROP_PENDING` and are no longer registered in the modern game. Their imported
+PNG textures stay in the tree as provenance, but all generated blockstate/model/
+item-model/loot-table JSON for `machine/flux_compat/` has been withdrawn. Do not
+add presentation work for these rows.
+
 Same pinned source and license (`3703e40308c8c030763fd6297dea8b210d2a77b1`, CC0 1.0 `LICENSE.assets`). Gear boxes (61 rows, all MultiTileEntityGearBox): legacy renders the rotating gear/axle configuration dynamically from the iconsets GEARBOX/GEAR textures (getTexture2 FACE_CONNECTED/AXIS_XYZ matrix with per-material tint); the D145 full-cube shell uses the static untinted GEARBOX texture as `gearbox/gearbox.png` (1 PNG imported) - gear rotation, axle connection faces and per-material tint are not ported (D145 has no rotation/tint channels). Flux compat (35 rows): CustomIcon authority in each class - heaters/heat_flux (11001-11005), engines/kinetic_flux (11011-11015, no overlay_active set - matches the S4 kinetic_electric precedent), motors/rotation_flux (11021-11025, default overlay_active_rs set), magnets/magnet_flux (11031-11035), lasers/laser_flux (11101-11105), dynamos/flux_rotation (11111-11115), cooler/cryo_flux (11161-11165); 79 PNGs imported bytes-unchanged, rendered through the S4 facing-machine scheme (idle/active models, facing x machine_state blockstate). Visual inspection: heat_flux front, gearbox box - machine surfaces only, no logo. Total S9 batch 4: 61/61 gear_box + 35/35 flux_compat rows off the iron_block placeholder.
 - **heaters\heat_flux**
   - `E:/src/gt6-modern/.wt/f02/overlay_active/front.png` SHA-256 `7F0D6B4F8FEA044C77A7320AF52F5B986851E7857D71A947AE79C29B43C49E3D`

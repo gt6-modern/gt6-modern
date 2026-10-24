@@ -177,6 +177,25 @@ class MachineBlockAssetsProviderTest {
     }
 
     /**
+     * D188 (#495 option 1): datagen must skip the 40 compatibility rows. The real
+     * output is proven by the double-run datagen gate; this test pins the shared
+     * predicate the provider uses, so the skip cannot silently drift.
+     */
+    @Test
+    void compatibilityFamiliesAreExcludedFromAssetGeneration() {
+        var compat = MachineCatalog.loadDefault().entries().stream()
+            .filter(entry -> !entry.family().isModernRegistrationEligible())
+            .toList();
+        assertEquals(40, compat.size());
+        assertTrue(compat.stream().allMatch(entry ->
+            entry.family() == org.gt6modern.core.machine.MachineFamily.FLUX_COMPAT
+                || entry.family() == org.gt6modern.core.machine.MachineFamily.BUILDCRAFT_COMPAT));
+        // Historical source textures remain packaged for provenance.
+        assertTrue(getClass().getResource(
+            "/assets/gt6modern/textures/block/machine/heaters/heat_flux/colored/front.png") != null);
+    }
+
+    /**
      * The burning_* / hot_fluid generators are the only S4 families whose legacy icon sets
      * name all six faces (bottom, top, left, front, right, back). Routing them through the
      * front/back/side S4 shape lost three of those faces: their dirs have no side.png, so

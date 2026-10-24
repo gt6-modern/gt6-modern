@@ -1053,3 +1053,26 @@ and MP01/manual-visual boundaries remain separate. See the
 ## B03 Custom Gearbox implementation candidate — 2026-10-22
 
 Thirteen exact source box identities now have dedicated signed-RU routing, paid gear/axis tools, cover control, assembly item/world persistence, actual Tachometer output/rating, source assemblies and reload-owned six-face models. This supersedes the historical gearbox DROP_PENDING runtime branch only as candidate code, not as a delivered or survival-closed claim. D189 explicitly documents numeric/self-return safety, paid magnifier diagnostics and short-acceptance scheduling differences; D186 converges only the shared block cover bridges.52 double axle identities and156 old shell JSONs stay unchanged; newly supplied medium machine recipe outputs are assembly intermediates, not operational transport axles. Historical verification failures, actual recovered native/datagen receipts and still-pending final-head test/build/review gates are recorded individually in the [stage report](reports/B03-CUSTOM-GEARBOX-STAGE-2026-10-21.md). Issue350/B03 remain open; MP01 and manual client NOT_OBSERVED retain their boundaries.
+
+## D188 compatibility rows — DROP_PENDING and registration omission (2026-10-24)
+
+Owner-confirmed option 1 on #495: the two external-mod compatibility families are
+not ported and are omitted from modern registration, not merely left unimplemented.
+
+| Family | Catalogue rows | Legacy contract | Resolution | Modern registration |
+| --- | --- | --- | --- | --- |
+| `buildcraft_compat` | 10071–10075 (5) | BuildCraft `buildcraft.api.power.ILaserTarget` | `DROP_PENDING` (D188) | none |
+| `flux_compat` | 11001–11005, 11011–11015, 11021–11025, 11031–11035, 11101–11105, 11111–11115, 11161–11165 (35) | CoFH Redstone Flux via `ITileEntityEnergyFluxHandler extends cofh.api.energy.IEnergyHandler` | `DROP_PENDING` (D188) | none |
+
+The rows remain in `machine-catalog.json` / `machine-catalog.tsv` and in
+`006-t127e-machines.json` as migration evidence. Their historical PNG textures
+stay packaged; generated blockstate/model/item-model/loot-table JSON is not
+emitted, and no block, BlockItem, family BlockEntity or creative-tab entry exists.
+`MachineFamily#isModernRegistrationEligible()` is the single predicate used by the
+registration and datagen paths, and `CompatibilityMachineOmissionTest` asserts the
+40 IDs, the two absent family types and the retained native Tap/Nozzle rows.
+
+Not covered: the 172 `MultiTileEntityBasicMachine` rows keep their ordinary
+machines and the `EnergyCompat`-gated optional branch is untouched; the 15 rows
+found by the #495 audit (IC2/OpenBlocks/AppleCore hard-dependency classes) are a
+separate follow-up. Viewing these rows as a presentation target is not progress.
