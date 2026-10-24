@@ -190,8 +190,9 @@ No added production-source file exceeds 800 lines.
 
 ## Risks / TODO
 
-1. Final integration must include PR474's actual-supplier tool payment repair;
-   supplied-material fixtures do not prove that combination before integration.
+1. PR474's actual-supplier tool payment repair is now integrated from merged
+   main `7bfa94cf26840819c0a725454b7d969d7046349c`; the 51-case native result
+   below covers the real combined implementation, not a copied transaction.
 2. Handheld10000, handheld10003 and compact LV sensor12141 have no delivered
    upstream manufacturer in this stage. They remain B02 dependencies. No cheap
    substitutes or alternative production recipes are introduced.
@@ -225,3 +226,40 @@ No generated sensor JSON existed before reset. The 38 outputs were subsequently
 created by official datagen, with the zero-diff repeat and executed compilation/
 unit results recorded above. Native, full CI and final-head review statuses are
 reported individually; publishing a Draft does not satisfy unexecuted gates.
+
+## Actual-supplier integration — 2026-10-24
+
+After PR474 merged, candidate `fba6810b9640065a00132b62dc4117c4745d9fdb`
+was merged with main `7bfa94cf26840819c0a725454b7d969d7046349c`. The tested
+local merge is `c28406ff6c7620e0239e42811e0e9a3ea5c68e6e` (tree
+`1673299a13dc620a6c07641b766f8b41b0b7bbec`). Only the two append-only
+ledger conflicts required resolution; both histories remain intact. The delta
+from main remains the registered 45 paths. `ToolCraftingTransaction` comes
+unmodified from merged main; all Tachometer source/generated files are unchanged.
+
+- Integrated compilation: PASS, normal exit 0, 333 seconds.
+- Two official datagen runs: PASS. All 51,831 generated content files match
+  both the integrated baseline and each other byte-for-byte. The 64 newly
+  created ignored `.cache` bookkeeping files are not generated game content.
+- Fresh-world integrated native acceptance: **51/51 PASS**, 191 seconds,
+  normal save/stop exit 0, no resource-guard stop, minimum available RAM
+  5.40 GiB. This is all 24 new sensor cases, all four unchanged Tachometer
+  acquisition cases, and 23 B02 supplier/transaction/result-selection cases:
+  nine `B02ToolSupplyWearGameTests`, four `ToolCraftingSourceLifecycleGameTests`,
+  one `ToolCraftingSupplyGameTests`, two `ToolCraftingExternalAtomicityGameTests`,
+  two `B02CraftingResultSelectionGameTests`, and five
+  `B02CraftingResultSelectionLifecycleGameTests`. Exact method names, fresh
+  metadata-qualified marker verdicts, commands, and raw server output are retained.
+- Integrated full `test build`: PASS, 876 seconds, normal exit 0; all four
+  module test tasks executed. Raw JUnit XML reports **1,035 suites / 5,027 tests**,
+  zero failures/errors/skips (core 2,183; localization 3; migration 356;
+  NeoForge 2,485). Minimum available RAM was 3.23 GiB. Final-head review and
+  hosted CI remain pending; historical tests/reviews retain their original head.
+- The subsequent main `7f682d98d7c3add6b2f225a8cbc0874e7c307be8` change
+  touches only the separate D188 claim in `CLAIMS.md` and is preserved in the
+  final candidate. Neither it nor this evidence-only documentation update changes
+  the product tree tested above.
+
+This closes the PR474 integration dependency only. Upstream component
+manufacturers 10000/10003/12141 and the supplied-input stage boundary above
+remain explicit; neither this stage nor B04 is declared complete on main.
