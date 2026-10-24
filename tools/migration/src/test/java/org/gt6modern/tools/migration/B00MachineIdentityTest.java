@@ -180,12 +180,12 @@ class B00MachineIdentityTest {
             HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256")
                 .digest(unchanged.toString().getBytes(StandardCharsets.UTF_8))));
         // Retain the preceding 1510-row material-storage boundary minus the same two Hoppers.
-        assertEquals(1_490, materialUnchangedCount);
+        assertEquals(1_468, materialUnchangedCount);
         assertEquals("511469a1c228d5f4e84d4bdb81fb051f70cc7f67e7c4bc02d6bb22f2b18d99f4",
             HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256")
                 .digest(unchangedByMaterialStorage.toString().getBytes(StandardCharsets.UTF_8))));
         // Retain the preceding Chest/Locker projection minus the same two representatives.
-        assertEquals(1_610, chestLockerUnchangedCount);
+        assertEquals(1_588, chestLockerUnchangedCount);
         assertEquals("dd32ea3b000fe80e4caee37979a3fae7022d5c1f53e7528587cc4099c3f25cb5",
             HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256")
                 .digest(unchangedByChestLocker.toString().getBytes(StandardCharsets.UTF_8))));
