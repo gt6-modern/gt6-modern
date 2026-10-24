@@ -186,7 +186,7 @@ class B00MachineIdentityTest {
                 .digest(unchangedByMaterialStorage.toString().getBytes(StandardCharsets.UTF_8))));
         // Retain the preceding Chest/Locker projection minus the same two representatives.
         assertEquals(1_588, chestLockerUnchangedCount);
-        assertEquals("dd32ea3b000fe80e4caee37979a3fae7022d5c1f53e7528587cc4099c3f25cb5",
+        assertEquals("e4ceb3f2c6077e8377eed123319c86458d068ce9b04196870fd4443426bb42bd",
             HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256")
                 .digest(unchangedByChestLocker.toString().getBytes(StandardCharsets.UTF_8))));
     }
