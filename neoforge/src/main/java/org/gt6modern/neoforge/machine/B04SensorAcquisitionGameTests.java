@@ -108,8 +108,9 @@ public final class B04SensorAcquisitionGameTests {
 
     @GameTest(template = TEMPLATE, batch = BATCH, timeoutTicks = 160)
     public static void paidLuminometerReadsWorldLightAndControlsLamp(GameTestHelper helper) {
-        for (int x = 0; x <= 6; x++) for (int y = 0; y <= 5; y++) for (int z = 0; z <= 6; z++) {
-            boolean wall = x == 0 || x == 6 || y == 0 || y == 5 || z == 0 || z == 6;
+        // Keep the GameTest controller at relative (0, 1, 3) outside the dark room.
+        for (int x = 1; x <= 5; x++) for (int y = 0; y <= 5; y++) for (int z = 1; z <= 5; z++) {
+            boolean wall = x == 1 || x == 5 || y == 0 || y == 5 || z == 1 || z == 5;
             helper.setBlock(new BlockPos(x, y, z), wall ? Blocks.STONE : Blocks.AIR);
         }
         Fixture f = new Fixture(helper); MachineBlockEntity sensor = f.assembleAndPlace(31002);
@@ -429,7 +430,9 @@ public final class B04SensorAcquisitionGameTests {
         require(chest.insertItem(0, new ItemStack(Items.STONE, 64), false).isEmpty()
             && chest.insertItem(1, new ItemStack(Items.DIRT, 63), false).isEmpty()
             && chest.insertItem(2, new ItemStack(Items.COBBLESTONE), false).isEmpty(), "chest refused actual inserts");
-        conservedInventory(helper, sensor, chest, stacks ? 3 : 128, stacks ? 27 : 27 * 64);
+        long itemCapacity = 0;
+        for (int slot = 0; slot < chest.getSlots(); slot++) itemCapacity += chest.getSlotLimit(slot);
+        conservedInventory(helper, sensor, chest, stacks ? 3 : 128, stacks ? chest.getSlots() : itemCapacity);
     }
 
     private static void weight(GameTestHelper helper, int id, String material, String form,

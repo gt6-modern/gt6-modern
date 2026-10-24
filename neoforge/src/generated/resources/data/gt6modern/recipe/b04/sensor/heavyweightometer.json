@@ -1,0 +1,53 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "B": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:tin_alloy"
+        },
+        "items": "gt6modern:form_bolt"
+      }
+    },
+    "P": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:tin_alloy"
+        },
+        "items": "gt6modern:form_plate_double"
+      }
+    },
+    "W": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:red_alloy"
+        },
+        "items": "gt6modern:form_wire_fine"
+      }
+    },
+    "X": {
+      "ingredient": {
+        "item": "minecraft:light_weighted_pressure_plate"
+      }
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "WPW",
+    "BXB",
+    "WPW"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:machine/sensor/31012"
+  },
+  "source": {
+    "legacyLines": "1991",
+    "legacyPath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
+    "legacySymbol": "aRegistry.add",
+    "sourceEntryKey": "source/src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java#L1991#aRegistry.add@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}

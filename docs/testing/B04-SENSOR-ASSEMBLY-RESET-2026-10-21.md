@@ -83,32 +83,42 @@ platform representations are translated into existing modern provider bindings.
 
 ## Validation
 
-Implementation is in progress. No product validation is claimed yet.
+Validation on the rebuilt candidate, 2026-10-24:
 
-- Static source/provider review: nineteen pinned rows, literal costs/provenance and
-  existing serializer/provider resolution inspected. Exact45-path scope check
-  found7 changed paths and38 pending generated paths; no out-of-scope changes.
-  Tachometer provider and both generated JSON SHA256s remain unchanged.
-- Independent static native review: no additional code/security findings after
-  fixing generic-wire negative fixtures, ANY group names and fluid-storage host
-  placement. This does not replace compilation or native execution.
-- Compile, provider tests, full unit/build: NOT_RUN for this candidate.
-- Official datagen (exactly38 new JSON, no old-output changes), second zero-diff
-  pass: NOT_RUN for this candidate.
-- Native paid assembly, actual consumer control, resets and conservation: NOT_RUN.
-- Local host MemAvailable was below the fixed2GiB safety floor at initial
-  implementation; no JVM was started or floor weakened. A stopped/unstarted
-  command is not a pass. Hosted CI and native are separate evidence.
-- Latest-commit Codex review and full CI: pending. Draft publication is pending.
-- Resource preflight: approximately2.10GiB available RAM, fixed2GiB floor,
-  9775 available inodes. B03 retains the JVM lane and its own pending datagen;
-  B04 may validate only after that lane is handed over with sufficient resources.
+- `:neoforge:compileJava :neoforge:compileTestJava`: PASS, exit 0.
+- Two official `:neoforge:runData` runs: PASS, 51,825 files. Relative to the
+  51,787-file baseline, exactly the registered 38 sensor JSONs were added;
+  no existing generated file changed or disappeared. Full SHA256 manifests
+  after both runs are identical. No generated JSON was hand-written.
+- Focused `:neoforge:test` selectors `*SensorCraftingRecipeProviderTest`,
+  `*TachometerCraftingRecipeProviderTest`, `*SourceCraftingRecipeTest`,
+  `*SourceShapelessRecipeTest`, `*B04*Test`, `*SensorPlatformIntegrationTest`:
+  PASS, 391 tests in 48 classes, zero failures/errors/skips. This includes the
+  eight new provider cases and actual expanded forming-rule assertions.
+- Native r1: paid thermometer and gibblometer PASS; luminometer verdict TIMEOUT.
+  Its dark-room wall overwrote the GameTest controller at relative `(0,1,3)`;
+  strict metadata-qualified verdict collection therefore could not establish
+  the outcome. The original log/receipt remains retained. The room now occupies
+  x/z 1..5, leaving the controller intact without weakening light assertions.
+  Recompilation passed. Native r2 established 27/28 PASS, including luminometer.
+  Itemometer failed only its fixture's hard-coded `27 * 64` capacity: the actual
+  chest capability reported 27 slots of limit 99, yielding the correct 128/2673.
+  The expectation now sums actual `getSlotLimit` values, as the existing runtime
+  contract requires; no production behavior was changed. All other new native
+  cases and all four unchanged Tachometer acquisition regressions passed r2.
+  The original r2 failure is retained. Final fresh-world r3: **28/28 PASS**
+  (all 24 new cases plus four unchanged `B04TachometerAcquisitionGameTests`
+  regressions), 130 seconds, normal save/stop exit 0, no resource-guard stop.
+  Minimum available RAM was 5.34 GiB. Each verdict required the exact test's
+  structure metadata and fresh marker glass, not a stale log substring.
+- Full unit/build official CI and latest-head code/security review remain pending.
+  Draft [PR498](https://github.com/gt6-modern/gt6-modern/pull/498) preserves the
+  candidate; intermediate-head code review is not final-head dual review.
+- B03 released the unique local JVM lane before these runs. All processes are
+  serial and continuously guarded by the unchanged 2 GiB RAM/disk floor.
+  The earlier low-memory NOT_RUN period remains historical evidence, not a pass.
 
-Concrete test mapping follows; these are implemented assertions, not execution
-results. Existing failures and resource stops will be retained rather than
-relabeled by a later successful stage.
-
-### Implemented acceptance mapping — NOT_RUN
+### Implemented acceptance mapping
 
 `SensorCraftingRecipeProviderTest` (8 cases):
 
@@ -158,6 +168,26 @@ from the method name or mere compilation.
 EOF entries in `LEGACY_MAPPING.md` and `PARITY_MATRIX.md`; no source/runtime
 migration records are rewritten and no whole-package closure is asserted.
 
+## Test reachability
+
+`SensorCraftingRecipeProvider` constructor and `run` are exercised by
+`SensorCraftingRecipeProviderTest.writesExactlyThirtyEightGeneratedRecipesAndStableSecondRun`;
+its row resolution is additionally covered by all seven semantic methods above.
+`getName` and the existing `Gt6DataGenerators.bootstrap` event wiring are pure
+provider/datagen infrastructure, covered by the two official whole-provider
+runs and exact generated-output comparison (the pure-datagen exemption).
+`B04SensorAcquisitionGameTests` contains test fixtures rather than a new runtime
+implementation; every public GameTest entry is enumerated above and selected
+by exact lower-case native test ID. No unlisted production behavior is added.
+
+## Duplication
+
+No structural clone of production behavior was introduced. Existing source
+recipe serializers, ingredient resolvers, D177 payment, and natural sensor
+consumers are reused. The explicit source row table and bounded native test
+fixtures are acceptance data/setup, not a second persistence or runtime owner.
+No added production-source file exceeds 800 lines.
+
 ## Risks / TODO
 
 1. Final integration must include PR474's actual-supplier tool payment repair;
@@ -188,10 +218,10 @@ identity. The recovered code is now based on verified main
 `38557b8e910360b741c45fd36c8f7dcdf15ba402`, tree
 `decdafd3baf2e246c8d4e216388c165ff7d062d6`, preserving D188 and the registered
 B03/B04 scopes. The resource measurements above are historical, not current
-host measurements. B03 retains the exclusive JVM lane during restoration.
+host measurements. B03 retained the exclusive JVM lane during restoration, then released it for
+the executed validation above.
 
-No generated sensor JSON existed before reset. All38 outputs still require
-an official datagen pass and zero-diff repeat; they have not been fabricated.
-Compilation, executed unit/forming assertions, native acceptance, full CI and
-latest-commit Codex code/security reviews remain pending. Publishing this Draft
-preserves reviewable work; it does not satisfy any unexecuted acceptance gate.
+No generated sensor JSON existed before reset. The 38 outputs were subsequently
+created by official datagen, with the zero-diff repeat and executed compilation/
+unit results recorded above. Native, full CI and final-head review statuses are
+reported individually; publishing a Draft does not satisfy unexecuted gates.

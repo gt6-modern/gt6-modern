@@ -1323,6 +1323,8 @@ existing material/vanilla/native wire providers; **KEEP_LOGIC** for their fixed
 same-identity canonical resets. Existing core rule descriptors and NeoForge
 SourceCrafting/SourceShapeless/D177 payment own the behavior; no runtime sensor
 rewrite. Handheld10000/10003 and compact sensor12141 manufacturing remain B02
-dependencies. Tachometer31019 and Geiger31020 are excluded. Validation is pending,
-not a supplied-fixture survival or whole-B04 completion claim; see the
+dependencies. Tachometer31019 and Geiger31020 are excluded. Compile, 391 focused
+unit tests, double official datagen and 28 final native cases pass; full CI,
+final-head reviews and actual-supplier integration remain pending. This is not
+a supplied-fixture survival or whole-B04 completion claim; see the
 [stage report](testing/B04-SENSOR-ASSEMBLY-RESET-2026-10-21.md).

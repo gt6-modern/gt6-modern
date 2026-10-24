@@ -1022,8 +1022,12 @@ Candidate nineteen source assemblies and nineteen canonical resets preserve
 literal shape/cost, four RedAlloy fine wires, TinAlloy double plates/bolts,
 real ANY alternatives, native copper electric wire, small Brass gear, consumed
 handhelds and default output state. Existing D177 and sensor consumers are reused.
-All compile/unit/datagen/native/full-CI and final review gates for this candidate
-are pending; no runtime PASS or B04 closure is asserted. Upstream10000/10003/12141
+Compilation, 391 focused unit tests, official 38-JSON generation with a zero-diff
+repeat, and final 24 new native cases plus four unchanged Tachometer regressions
+pass. The initial native marker timeout and incorrect chest-capacity fixture
+failure remain recorded; both bounded fixtures were corrected and all 28 cases
+passed in a fresh world. Full CI/final-head dual review and actual-supplier
+integration remain gates; no whole-B04 closure is asserted. Upstream10000/10003/12141
 and material manufacture stay B02 dependencies; PR474 actual-supplier integration
 is required before final acceptance. Tachometer31019 is unchanged, Geiger is B08,
 and MP01/manual-visual boundaries remain separate. See the
