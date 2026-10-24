@@ -1271,6 +1271,12 @@ membership, persistent storage/paid-cover policy, recipe or tag changes.
 
 Pinned `Loader_Tools.java:333` and `AdvancedCraftingTool.java:64–137` map to `B02ToolManufacturingRecipeProvider`'s Iron-head + vanilla-stick Iron hardhammer (Iron primary, Wood handle, durability25600). D148's same-input Prospector and both original material/cost contracts are preserved. D177's owner-approved modern selection is implemented in `ToolCraftingTableMenu`, `ToolCraftingTableScreen` and the existing paid `ToolCraftingTransaction` path: independent menu previews, current native holders and revision-checked selection/payment. `RM.ToolHeads` remains a display-map reference, not an operational machine claim. [PR #467](https://github.com/gt6-modern/gt6-modern/pull/467) depends on #462; targeted evidence does not establish whole-B02 completion or replace latest-head hosted gates.
 
+## B02 low-tier hand-forming survival — 2026-10-19
+
+Pinned3703 `Loader_MultiTileEntities.java:2185`, `Loader_Tools.java:256–258,304,310,347,401–558`, `AdvancedCraftingTool.java:85–132`, `Loader_Recipes_Handlers.java:418` and `Loader_OreProcessing.java:512–554` map to six source-backed hand recipes (TRANSLATE_MODEL / REWRITE_PLATFORM): seven-Stone anvil; Flint/Wood knife4800; two-Iron-plate file head; Iron/Wood file25600; one-ingot/one-stick file route; four-plate Iron/Iron wrench25600. Existing paid tool remainders and native D177 selection are reused; all three earlier B02 recipe bytes remain unchanged.
+
+KEEP_LOGIC: `MultiTileEntityAnvil.java:95–133` and existing `AnvilRuleDefinitions` source175/193/208/214 preserve Iron ingot→double ingot→plate→curved plate and file-produced stick→ring. Unbuffed Stone anvil10000 exhausts on every success, returning48–63 Stone scraps and charging100 hammer wear; every replacement costs seven Stone plus400 crafting hammer wear. Source scrap stack size18 requires physical storage: the accepted fixture pays for three vanilla chests from harvested wood and transfers actual debris through native menus. Natural-block fixtures prove real harvest/crafting/fuel-smelting interactions, not natural generation. No shared runtime or intentional gameplay change. Higher-tier supply and complete B02 remain open; see the [stage report](reports/B02-HAND-FORMING-SURVIVAL-STAGE-2026-10-19.md).
+
 ## B03 rotational axle candidate — 2026-10-18
 
 Pinned3703 `MultiTileEntityAxle.transferRotations/addToEnergyTransferred/onTick2`
@@ -1314,3 +1320,12 @@ Candidate implementation and verification status: [stage report](reports/B03-STE
 ## B04 Tachometer source assembly/reset stage — 2026-10-19
 
 `Loader_MultiTileEntities.java:1998` (pinned3703e403): **TRANSLATE_MODEL** for source `WGW/YXY/WPW` component-aware assembly, **KEEP_LOGIC** for fresh canonical identity reset via existing fixed-output `SourceShapelessRecipe`. Registration preserves full Brass gears, four RedAlloy fine wires, TinAlloy double plate, colorless glass and consumed handheld10004. No measurement/runtime rewrite. Handheld10004 manufacturing (`MultiItemRandomTools.java:537`) remains B02 **DEFERRED_RECIPE** dependency; supplied assembly fixtures are not survival acquisition closure. Validation status and exact test reachability are in [the stage report](reports/B04-TACHOMETER-ASSEMBLY-RESET-STAGE-2026-10-19.md); this does not close B04.
+
+
+## B02 actual-supplier crafting wear repair — verification blocked (2026-10-21)
+
+Pinned AdvancedCraftingTable407–413/435–476 actual-slot container semantics are translated in ToolCraftingTransaction: per-slot actual supplier validation/remainder, original sequential routing and priority, recipe-owned ordinary ingredient behavior. Nine new native methods plus14 existing regressions are registered, but the red reproduction and fixed23-case run remain BLOCKED by the unchanged2GiB memory guard. Compilation/static review are not runtime PASS; old CI163 does not validate this changed product. See the hand-forming stage report for exact red source, retained attempts and remaining latest-head CI/review/native gates. B02 is not complete.
+
+## B02 actual-supplier crafting wear repair — native verified (2026-10-24)
+
+The earlier resource-blocked state is superseded by observed red→green evidence: the reconstructed original transaction paid stored5000 as400; the repaired transaction passed all23 frozen native methods (9 new +14 existing), including5400→5800 accumulation, breakage/fallback, same-craft remainder reuse, ordinary-ingredient consumption and source priority. The two-tool test explicitly selects its temporary recipe through the existing D177 menu, avoiding vanilla repair. Same-tree focused tests14/14 pass. Source/runtime details and retained failed attempts are in the hand-forming stage report. Main38557 and its D188 policy/mapping remain intact; latest published-head full CI and independent reviews are still merge gates. B02 is not complete; MP01 remains separate.
