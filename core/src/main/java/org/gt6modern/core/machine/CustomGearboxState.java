@@ -161,7 +161,7 @@ public final class CustomGearboxState {
                     // A legal handler can accept only one packet per call indefinitely. Treat
                     // short acceptance as backpressure for this tick, not permission to spin.
                     // Full acceptors retain the source's geometric /3 redistribution; residue
-                    // keeps the existing fresh-input wake rule. See D188, decision 5.
+                    // keeps the existing fresh-input wake rule. See D189, decision 5.
                     if (used < offered) deferredSides |= 1 << side;
                     if (currentPower == 0) { progress = false; break; }
                     if (used > 0) progress = true;

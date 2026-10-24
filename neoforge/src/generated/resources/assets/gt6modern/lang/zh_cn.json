@@ -15928,7 +15928,7 @@
   "message.gt6modern.custom_gearbox.invalid": "齿轮啮合错误！",
   "message.gt6modern.custom_gearbox.jammed": "齿轮啮合正确，但已卡死！",
   "message.gt6modern.custom_gearbox.missing_gear": "背包中没有对应材料的齿轮！",
-  "message.gt6modern.custom_gearbox.rotation": "%1$s RU/t",
+  "message.gt6modern.custom_gearbox.rotation": "旋转功率：%1$s RU/t",
   "message.gt6modern.custom_gearbox.valid": "齿轮啮合正确。",
   "message.gt6modern.drawer.access_anywhere": "自动化访问：任意面",
   "message.gt6modern.drawer.access_sided": "自动化访问：分面",
