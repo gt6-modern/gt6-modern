@@ -1330,6 +1330,23 @@ Pinned AdvancedCraftingTable407–413/435–476 actual-slot container semantics 
 
 The earlier resource-blocked state is superseded by observed red→green evidence: the reconstructed original transaction paid stored5000 as400; the repaired transaction passed all23 frozen native methods (9 new +14 existing), including5400→5800 accumulation, breakage/fallback, same-craft remainder reuse, ordinary-ingredient consumption and source priority. The two-tool test explicitly selects its temporary recipe through the existing D177 menu, avoiding vanilla repair. Same-tree focused tests14/14 pass. Source/runtime details and retained failed attempts are in the hand-forming stage report. Main38557 and its D188 policy/mapping remain intact; latest published-head full CI and independent reviews are still merge gates. B02 is not complete; MP01 remains separate.
 
+## B04 nineteen sensor assembly/reset stage — 2026-10-23
+
+Pinned `Loader_MultiTileEntities.java:1979–1995,1997,1999` at3703e403:
+**TRANSLATE_MODEL** for the nineteen original non-mirrored assemblies using
+existing material/vanilla/native wire providers; **KEEP_LOGIC** for their fixed
+same-identity canonical resets. Existing core rule descriptors and NeoForge
+SourceCrafting/SourceShapeless/D177 payment own the behavior; no runtime sensor
+rewrite. Handheld10000/10003 and compact sensor12141 manufacturing remain B02
+dependencies. Tachometer31019 and Geiger31020 are excluded. Compile, 391 focused
+unit tests, double official datagen and 28 final native cases pass. Subsequent
+real integration of merged PR474 passes 51 native cases (28 B04 + 23 B02),
+double-run 51,831-content-file zero-diff datagen and full test/build
+(5,027 tests, zero failures/errors/skips). Final-head reviews and hosted CI
+remain pending. This is not
+a supplied-fixture survival or whole-B04 completion claim; see the
+[stage report](testing/B04-SENSOR-ASSEMBLY-RESET-2026-10-21.md).
+
 ## B03 thirteen real Custom Gearboxes — 2026-10-22 candidate
 
 Pinned3703 `MultiTileEntityGearBox` maps to `CustomGearboxState` (KEEP_LOGIC for configuration/rotation/jam/lowest-speed loss/whole packets/gear overspeed loss) and the dedicated native block/BE/model (TRANSLATE_MODEL / REWRITE_PLATFORM). Loader's13 gearbox and13 medium machine-identity assemblies map to the new source recipe provider; those medium intermediates do not become functional transport axles. The Tachometer's gearbox branch reads real prior-tick emitted RU and `maximumSpeed*16`; all52 axle sources remain unchanged. Old generic HEAT save payloads are retained opaque, never converted to RU. D189 names the deliberate overflow/remainder/self-return, paid magnifier diagnostics and short-acceptance scheduling differences; D186 records cover-only skeleton convergence. Supplied-input acquisition, remaining source container equivalents, final-head unit/build/review gates and whole B03 remain open; recovered native/datagen evidence is individually recorded. See [stage report](reports/B03-CUSTOM-GEARBOX-STAGE-2026-10-21.md).

@@ -1,0 +1,59 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "G": {
+      "ingredient": {
+        "tag": "c:glass_blocks/colorless"
+      }
+    },
+    "P": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:tin_alloy"
+        },
+        "items": "gt6modern:form_plate_double"
+      }
+    },
+    "W": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:red_alloy"
+        },
+        "items": "gt6modern:form_wire_fine"
+      }
+    },
+    "X": {
+      "ingredient": {
+        "item": "gt6modern:standalone_multi_item_random_tools_10003"
+      }
+    },
+    "Y": {
+      "ingredient": [
+        {
+          "item": "gt6modern:transport/electric_wire/28350"
+        },
+        {
+          "item": "gt6modern:transport/electric_wire/28400"
+        }
+      ]
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "WGW",
+    "YXY",
+    "WPW"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:machine/sensor/31015"
+  },
+  "source": {
+    "legacyLines": "1997",
+    "legacyPath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
+    "legacySymbol": "aRegistry.add",
+    "sourceEntryKey": "source/src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java#L1997#aRegistry.add@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}
