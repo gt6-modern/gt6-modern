@@ -921,11 +921,17 @@ public final class LegacyMachineCatalogGenerator {
         return "";
     }
 
-    /** Terminal-resolution decision per legacy class (mirrors T127D PHASE_13/transport policy). */
+    /**
+     * Terminal-resolution decision per legacy class.
+     *
+     * <p>D188: the two external-mod compatibility families are not ported. Their rows
+     * stay in the catalogue as migration evidence with the terminal
+     * {@code DROP_PENDING} classification (not a TODO, and not a Phase 13 target).</p>
+     */
     private static String resolutionOf(String legacyClass) {
         if (legacyClass == null || legacyClass.isEmpty()) return "MIGRATED";
-        if (legacyClass.endsWith("Flux")) return "PHASE_13_COMPAT";
-        if (legacyClass.equals("MultiTileEntityLaserBuildcraft")) return "PHASE_13_COMPAT";
+        if (legacyClass.endsWith("Flux")) return "DROP_PENDING";
+        if (legacyClass.equals("MultiTileEntityLaserBuildcraft")) return "DROP_PENDING";
         if (legacyClass.startsWith("MultiTileEntityWire")
                 || legacyClass.startsWith("MultiTileEntityPipe")
                 || legacyClass.equals("MultiTileEntityAxle")) {
@@ -1325,7 +1331,7 @@ public final class LegacyMachineCatalogGenerator {
                 continue;
             }
             entries.add(resolution(key, machine.resolution(), machine.modernBlockId(),
-                machine.resolution().equals("PHASE_13_COMPAT") ? "D073" : "",
+                machine.resolution().equals("DROP_PENDING") ? "D188" : "",
                 "Machine variant " + machine.localisedName() + " (legacy class "
                     + machine.legacyClass() + ", id " + machine.legacyId()
                     + ") is represented by the data-driven machine catalog under family "
@@ -1359,7 +1365,7 @@ public final class LegacyMachineCatalogGenerator {
                 continue;
             }
             entries.add(resolution(key, machine.resolution(), machine.modernBlockId(),
-                machine.resolution().equals("PHASE_13_COMPAT") ? "D073" : "",
+                machine.resolution().equals("DROP_PENDING") ? "D188" : "",
                 "Machine class " + simple + " is represented by the data-driven machine catalog"
                     + " under family " + machine.family() + " with deterministic"
                     + " side/energy/recipe parameters.",
@@ -1402,7 +1408,7 @@ public final class LegacyMachineCatalogGenerator {
                 continue; // transport and Flux identities stay under T127D batch 005
             }
             entries.add(resolution(key, machine.resolution(), machine.modernBlockId(),
-                machine.resolution().equals("PHASE_13_COMPAT") ? "D073" : "",
+                machine.resolution().equals("DROP_PENDING") ? "D188" : "",
                 "Machine class " + simple + " is now represented by the T127E machine catalog"
                     + " under family " + machine.family() + " with concrete world behavior.",
                 List.of("LegacyMachineCatalogGeneratorTest", "CompleteMachineCatalogTest")));

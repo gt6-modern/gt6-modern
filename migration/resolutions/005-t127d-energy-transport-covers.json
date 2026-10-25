@@ -858,9 +858,9 @@
     },
     {
       "sourceEntryKey": "energy_transport/itileentityenergyfluxhandler-ce88b2a58b0611ad",
-      "resolution": "PHASE_13_COMPAT",
-      "decision": "D073",
-      "evidence": "The class exists only to bridge foreign IC2/RF/BuildCraft-style APIs; native GT6 packets remain independent and the foreign bridge is isolated to Phase 13."
+      "resolution": "DROP_PENDING",
+      "decision": "D188",
+      "evidence": "The class exists only to bridge the CoFH Redstone Flux API, which does not exist on 1.21.1. D188 records it as deliberately not ported; no modern runtime, block entity or energy protocol is attached."
     },
     {
       "sourceEntryKey": "energy_transport/itileentityitempipe-141bd8fc54209cd0",
@@ -897,45 +897,45 @@
     },
     {
       "sourceEntryKey": "energy_transport/multitileentitycoolerflux-afaa642a18b26b12",
-      "resolution": "PHASE_13_COMPAT",
-      "decision": "D073",
-      "evidence": "The class exists only to bridge foreign IC2/RF/BuildCraft-style APIs; native GT6 packets remain independent and the foreign bridge is isolated to Phase 13."
+      "resolution": "DROP_PENDING",
+      "decision": "D188",
+      "evidence": "The class exists only to bridge the CoFH Redstone Flux API, which does not exist on 1.21.1. D188 records it as deliberately not ported; no modern runtime, block entity or energy protocol is attached."
     },
     {
       "sourceEntryKey": "energy_transport/multitileentitydynamoflux-661d2010b52698af",
-      "resolution": "PHASE_13_COMPAT",
-      "decision": "D073",
-      "evidence": "The class exists only to bridge foreign IC2/RF/BuildCraft-style APIs; native GT6 packets remain independent and the foreign bridge is isolated to Phase 13."
+      "resolution": "DROP_PENDING",
+      "decision": "D188",
+      "evidence": "The class exists only to bridge the CoFH Redstone Flux API, which does not exist on 1.21.1. D188 records it as deliberately not ported; no modern runtime, block entity or energy protocol is attached."
     },
     {
       "sourceEntryKey": "energy_transport/multitileentityengineflux-cb6f392522d8d59a",
-      "resolution": "PHASE_13_COMPAT",
-      "decision": "D073",
-      "evidence": "The class exists only to bridge foreign IC2/RF/BuildCraft-style APIs; native GT6 packets remain independent and the foreign bridge is isolated to Phase 13."
+      "resolution": "DROP_PENDING",
+      "decision": "D188",
+      "evidence": "The class exists only to bridge the CoFH Redstone Flux API, which does not exist on 1.21.1. D188 records it as deliberately not ported; no modern runtime, block entity or energy protocol is attached."
     },
     {
       "sourceEntryKey": "energy_transport/multitileentityheaterflux-5fedd25e2b6a3395",
-      "resolution": "PHASE_13_COMPAT",
-      "decision": "D073",
-      "evidence": "The class exists only to bridge foreign IC2/RF/BuildCraft-style APIs; native GT6 packets remain independent and the foreign bridge is isolated to Phase 13."
+      "resolution": "DROP_PENDING",
+      "decision": "D188",
+      "evidence": "The class exists only to bridge the CoFH Redstone Flux API, which does not exist on 1.21.1. D188 records it as deliberately not ported; no modern runtime, block entity or energy protocol is attached."
     },
     {
       "sourceEntryKey": "energy_transport/multitileentitylaserflux-3cb70315a852a44e",
-      "resolution": "PHASE_13_COMPAT",
-      "decision": "D073",
-      "evidence": "The class exists only to bridge foreign IC2/RF/BuildCraft-style APIs; native GT6 packets remain independent and the foreign bridge is isolated to Phase 13."
+      "resolution": "DROP_PENDING",
+      "decision": "D188",
+      "evidence": "The class exists only to bridge the CoFH Redstone Flux API, which does not exist on 1.21.1. D188 records it as deliberately not ported; no modern runtime, block entity or energy protocol is attached."
     },
     {
       "sourceEntryKey": "energy_transport/multitileentitymagnetflux-79da3bdf2e291a45",
-      "resolution": "PHASE_13_COMPAT",
-      "decision": "D073",
-      "evidence": "The class exists only to bridge foreign IC2/RF/BuildCraft-style APIs; native GT6 packets remain independent and the foreign bridge is isolated to Phase 13."
+      "resolution": "DROP_PENDING",
+      "decision": "D188",
+      "evidence": "The class exists only to bridge the CoFH Redstone Flux API, which does not exist on 1.21.1. D188 records it as deliberately not ported; no modern runtime, block entity or energy protocol is attached."
     },
     {
       "sourceEntryKey": "energy_transport/multitileentitymotorflux-f4e53cf9df51d173",
-      "resolution": "PHASE_13_COMPAT",
-      "decision": "D073",
-      "evidence": "The class exists only to bridge foreign IC2/RF/BuildCraft-style APIs; native GT6 packets remain independent and the foreign bridge is isolated to Phase 13."
+      "resolution": "DROP_PENDING",
+      "decision": "D188",
+      "evidence": "The class exists only to bridge the CoFH Redstone Flux API, which does not exist on 1.21.1. D188 records it as deliberately not ported; no modern runtime, block entity or energy protocol is attached."
     },
     {
       "sourceEntryKey": "energy_transport/multitileentitypipefluid-d362116db63ff210",

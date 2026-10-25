@@ -301,7 +301,8 @@ public final class CatalogAxleRuntime {
         BlockEntity entity = current(level, pos);
         if (entity == null || entity instanceof TransportNodeHost) return null;
         // Finite real consumers. Generic energy shells and forwarding portals are not proof of RU work.
-        boolean real = entity instanceof EnergyConverterBlockEntity
+        boolean real = entity instanceof org.gt6modern.neoforge.machine.CustomGearboxBlockEntity
+            || entity instanceof EnergyConverterBlockEntity
             || entity instanceof org.gt6modern.neoforge.machine.RotationalPumpBlockEntity
             || entity instanceof org.gt6modern.neoforge.machine.MachineBlockEntity machine
                 && machine.entry().family() == org.gt6modern.core.machine.MachineFamily.BASIC_PROCESSING

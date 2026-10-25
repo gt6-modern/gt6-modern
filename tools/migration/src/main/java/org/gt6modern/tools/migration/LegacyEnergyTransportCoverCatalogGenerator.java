@@ -619,10 +619,18 @@ public final class LegacyEnergyTransportCoverCatalogGenerator {
             JsonObject candidate = element.getAsJsonObject();
             String key = text(candidate, "entryKey");
             String legacyId = text(candidate, "legacyId");
-            if (legacyId.equals("EnergyCompat") || legacyId.contains("Flux")) {
+            if (legacyId.equals("EnergyCompat")) {
                 entries.add(resolution(
                     key, "PHASE_13_COMPAT", "", "D073",
                     "The class exists only to bridge foreign IC2/RF/BuildCraft-style APIs; native GT6 packets remain independent and the foreign bridge is isolated to Phase 13.",
+                    List.of()
+                ));
+            } else if (isUnportedFluxSymbol(legacyId)) {
+                // D188: the seven Redstone-Flux converters (and their shared CoFH
+                // interface) are not ported; their catalogue identity is evidence only.
+                entries.add(resolution(
+                    key, "DROP_PENDING", "", "D188",
+                    "The class exists only to bridge the CoFH Redstone Flux API, which does not exist on 1.21.1. D188 records it as deliberately not ported; no modern runtime, block entity or energy protocol is attached.",
                     List.of()
                 ));
             } else if (isCompleteTransportSymbol(legacyId) || legacyId.startsWith("ITileEntity")) {
@@ -657,6 +665,22 @@ public final class LegacyEnergyTransportCoverCatalogGenerator {
         sorted.forEach(ordered::add);
         root.add("entries", ordered);
         return root;
+    }
+
+    /**
+     * D188: the seven Redstone-Flux converter classes and the shared CoFH interface.
+     * Only these are dropped from batch 005; {@code EnergyCompat} keeps its own
+     * recorded Phase 13 isolation entry and unrelated symbols are untouched.
+     */
+    private static boolean isUnportedFluxSymbol(String legacyId) {
+        return legacyId.equals("ITileEntityEnergyFluxHandler")
+            || legacyId.equals("MultiTileEntityCoolerFlux")
+            || legacyId.equals("MultiTileEntityDynamoFlux")
+            || legacyId.equals("MultiTileEntityEngineFlux")
+            || legacyId.equals("MultiTileEntityHeaterFlux")
+            || legacyId.equals("MultiTileEntityLaserFlux")
+            || legacyId.equals("MultiTileEntityMagnetFlux")
+            || legacyId.equals("MultiTileEntityMotorFlux");
     }
 
     private static boolean isCompleteTransportSymbol(String legacyId) {

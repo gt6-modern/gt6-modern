@@ -1,0 +1,42 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "S": {
+      "ingredient": {
+        "item": "minecraft:stick"
+      }
+    },
+    "X": {
+      "ingredient": {
+        "item": "minecraft:flint"
+      }
+    }
+  },
+  "mirrored": true,
+  "pattern": [
+    "SX"
+  ],
+  "result": {
+    "components": {
+      "gt6modern:tool_state": {
+        "damage": 0,
+        "energy_capacity": 0,
+        "maximum_durability": 4800,
+        "mode": "knife",
+        "primary_material": "gt6modern:flint",
+        "secondary_material": "gt6modern:wood",
+        "stored_energy": 0,
+        "version": 1,
+        "voltage": 0
+      }
+    },
+    "count": 1,
+    "id": "gt6modern:standalone_tool_knife"
+  },
+  "source": {
+    "legacyLines": "258",
+    "legacyPath": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+    "legacySymbol": "KNIFE",
+    "sourceEntryKey": "source/src/main/java/gregtech/loaders/a/Loader_Tools.java#L258#KNIFE@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}

@@ -177,7 +177,10 @@ class LegacyMachineCatalogGeneratorTest {
             "multiblock tank controllers present");
         assertTrue(families.get("flux_compat").getAsInt() >= 1,
             "Flux-only variants are separated into their own family");
-        assertTrue(summary.getAsJsonObject("resolutions").has("PHASE_13_COMPAT"));
+        assertEquals(40, summary.getAsJsonObject("resolutions").get("DROP_PENDING").getAsInt(),
+            "D188: exactly the 40 compatibility rows are terminal DROP_PENDING");
+        assertFalse(summary.getAsJsonObject("resolutions").has("PHASE_13_COMPAT"),
+            "D188 reclassifies the machine-compat rows; no machine row stays Phase 13");
         assertTrue(summary.getAsJsonObject("resolutions").has("MIGRATED"));
 
         JsonObject catalog = JsonParser.parseString(first.files().get(

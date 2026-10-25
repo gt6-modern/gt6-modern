@@ -56,8 +56,9 @@ class B04TachometerMeasurementsTest {
                 new CatalogTransportBlockEntity(BlockPos.ZERO, state)));
         }
         var gearboxes = MachineCatalog.loadDefault().entries().stream()
-            .filter(entry -> entry.legacyClass().equals("MultiTileEntityGearBox")).toList();
-        assertFalse(gearboxes.isEmpty(), "real unsupported gearbox catalog shell must be exercised");
+            .filter(entry -> entry.family() == org.gt6modern.core.machine.MachineFamily.GEAR_BOX
+                && !entry.legacyClass().equals("MultiTileEntityGearBox")).toList();
+        assertFalse(gearboxes.isEmpty(), "unsupported generic axle shells must be exercised");
         for (var entry : gearboxes) {
             var block = Gt6Blocks.machineBlocks().get(ResourceLocation.parse(entry.id().toString())).get();
             var host = ((EntityBlock) block).newBlockEntity(BlockPos.ZERO, block.defaultBlockState());
@@ -87,5 +88,22 @@ class B04TachometerMeasurementsTest {
         var owner = axle(24810);
         assertEquals(SensorReading.ZERO, SensorTransportMeasurements.measureSource(SensorMeasurementKind.ELECTROMETER, owner));
         assertEquals(SensorReading.ZERO, SensorTransportMeasurements.measureSource(SensorMeasurementKind.LASEROMETER, owner));
+    }
+    @Test void thirteenCustomGearboxesExposeSourceSpeedTimesSixteenAndActualOutput() {
+        int[] ids = {24779,24789,24799,24809,24819,24829,24839,24849,24859,24869,24879,24889,24899};
+        long[] speeds = {64,64,64,16,64,256,1024,4096,16384,65536,262144,1048576,4194304};
+        assertEquals(13, MachineCatalog.loadDefault().entries().stream()
+            .filter(entry -> entry.legacyClass().equals("MultiTileEntityGearBox")).count());
+        for (int i = 0; i < ids.length; i++) {
+            var block = Gt6Blocks.machineBlocks().get(ResourceLocation.parse("gt6modern:machine/gear_box/" + ids[i])).get();
+            var host = assertInstanceOf(CustomGearboxBlockEntity.class,
+                ((EntityBlock) block).newBlockEntity(BlockPos.ZERO, block.defaultBlockState()));
+            assertEquals(new SensorReading(0, speeds[i] * 16), SensorTransportMeasurements.measureSource(KIND, host));
+            host.configure(1 | 4);
+            host.state().inject(0, 8, 3, false, (side, speed, packets) -> 0);
+            host.state().tick((side, speed, packets) -> packets);
+            assertEquals(new SensorReading(24, speeds[i] * 16), SensorTransportMeasurements.measureSource(KIND, host));
+            assertEquals(SensorReading.ZERO, SensorTransportMeasurements.measureSource(SensorMeasurementKind.ELECTROMETER, host));
+        }
     }
 }

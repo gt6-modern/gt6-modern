@@ -65,4 +65,37 @@ class MachineCatalogTest {
     void loadDefaultIsCached() {
         assertSame(MachineCatalog.loadDefault(), MachineCatalog.loadDefault());
     }
+
+    /**
+     * D188: the two external-mod compatibility families stay in the catalogue as
+     * migration evidence but are not modern registration targets. Exactly the 40
+     * measured rows are excluded; no other family is affected.
+     */
+    @Test
+    void exactlyFortyCompatibilityRowsAreNotRegistrationTargets() {
+        MachineCatalog catalog = MachineCatalog.loadDefault();
+        long flux = catalog.ofFamily(MachineFamily.FLUX_COMPAT).size();
+        long buildcraft = catalog.ofFamily(MachineFamily.BUILDCRAFT_COMPAT).size();
+        assertEquals(35, flux);
+        assertEquals(5, buildcraft);
+        assertEquals(40, flux + buildcraft);
+
+        long excluded = catalog.entries().stream()
+            .filter(entry -> !entry.family().isModernRegistrationEligible())
+            .count();
+        assertEquals(40, excluded);
+        assertTrue(catalog.entries().stream()
+            .filter(entry -> !entry.family().isModernRegistrationEligible())
+            .allMatch(entry -> entry.family() == MachineFamily.FLUX_COMPAT
+                || entry.family() == MachineFamily.BUILDCRAFT_COMPAT));
+
+        for (MachineFamily family : MachineFamily.values()) {
+            boolean compatibility = family == MachineFamily.FLUX_COMPAT
+                || family == MachineFamily.BUILDCRAFT_COMPAT;
+            assertEquals(!compatibility, family.isModernRegistrationEligible(), family.name());
+        }
+        // The other 24 families remain ordinary delivery targets.
+        assertEquals(24, java.util.Arrays.stream(MachineFamily.values())
+            .filter(MachineFamily::isModernRegistrationEligible).count());
+    }
 }

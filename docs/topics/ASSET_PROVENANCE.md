@@ -2481,6 +2481,12 @@ Same pinned source and license (`3703e40308c8c030763fd6297dea8b210d2a77b1`, CC0 
 
 ### P12-H03 S9 batch 4: gear_box + flux_compat textures (2026-09-17)
 
+**D188 note (2026-10-24):** the 35 `flux_compat` rows in this batch are
+`DROP_PENDING` and are no longer registered in the modern game. Their imported
+PNG textures stay in the tree as provenance, but all generated blockstate/model/
+item-model/loot-table JSON for `machine/flux_compat/` has been withdrawn. Do not
+add presentation work for these rows.
+
 Same pinned source and license (`3703e40308c8c030763fd6297dea8b210d2a77b1`, CC0 1.0 `LICENSE.assets`). Gear boxes (61 rows, all MultiTileEntityGearBox): legacy renders the rotating gear/axle configuration dynamically from the iconsets GEARBOX/GEAR textures (getTexture2 FACE_CONNECTED/AXIS_XYZ matrix with per-material tint); the D145 full-cube shell uses the static untinted GEARBOX texture as `gearbox/gearbox.png` (1 PNG imported) - gear rotation, axle connection faces and per-material tint are not ported (D145 has no rotation/tint channels). Flux compat (35 rows): CustomIcon authority in each class - heaters/heat_flux (11001-11005), engines/kinetic_flux (11011-11015, no overlay_active set - matches the S4 kinetic_electric precedent), motors/rotation_flux (11021-11025, default overlay_active_rs set), magnets/magnet_flux (11031-11035), lasers/laser_flux (11101-11105), dynamos/flux_rotation (11111-11115), cooler/cryo_flux (11161-11165); 79 PNGs imported bytes-unchanged, rendered through the S4 facing-machine scheme (idle/active models, facing x machine_state blockstate). Visual inspection: heat_flux front, gearbox box - machine surfaces only, no logo. Total S9 batch 4: 61/61 gear_box + 35/35 flux_compat rows off the iron_block placeholder.
 - **heaters\heat_flux**
   - `E:/src/gt6-modern/.wt/f02/overlay_active/front.png` SHA-256 `7F0D6B4F8FEA044C77A7320AF52F5B986851E7857D71A947AE79C29B43C49E3D`
@@ -3531,3 +3537,42 @@ project-original `textures/block/bumble_hive/{top,bottom,side}.png` are no longe
 referenced by any model; they are left in the tree for a separate housekeeping
 decision. The duplicate registration itself is tracked as a separate issue and is
 not resolved by this import.
+
+### S9 laserabsorbers electric_laser (2026-10-12)
+
+Same pinned source and license (`3703e40308c8c030763fd6297dea8b210d2a77b1`, CC0 1.0 `LICENSE.assets`; no logo content). Authority is the class's own `CustomIcon` calls: MultiTileEntityLaserAbsorberElectric (the laser absorbers 10151-10155 registered by Loader_MultiTileEntities) declares `machines/laserabsorbers/electric_laser/{colored,overlay,overlay_active}/{front,back,side}` and selects them by `aSide==mFacing?0 : aSide==OPOS[mFacing]?1 : 2`, the same S4 front/back/side shape with an active overlay layer that the electric laser uses.
+  - `legacy-reference/src/main/resources/assets/gregtech/textures/blocks/machines/laserabsorbers/electric_laser/colored/back.png` -> `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/laserabsorbers/electric_laser/colored/back.png` SHA-256 `DB9560D38648FEE70A0C8618E793D5C262CB269A408AF0FDBA99518343E4372E`
+  - `legacy-reference/src/main/resources/assets/gregtech/textures/blocks/machines/laserabsorbers/electric_laser/colored/front.png` -> `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/laserabsorbers/electric_laser/colored/front.png` SHA-256 `DB9560D38648FEE70A0C8618E793D5C262CB269A408AF0FDBA99518343E4372E`
+  - `legacy-reference/src/main/resources/assets/gregtech/textures/blocks/machines/laserabsorbers/electric_laser/colored/side.png` -> `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/laserabsorbers/electric_laser/colored/side.png` SHA-256 `DB9560D38648FEE70A0C8618E793D5C262CB269A408AF0FDBA99518343E4372E`
+  - `legacy-reference/src/main/resources/assets/gregtech/textures/blocks/machines/laserabsorbers/electric_laser/overlay_active/back.png` -> `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/laserabsorbers/electric_laser/overlay_active/back.png` SHA-256 `0FE48976578FE023B4AD2EC97D7839EBF3BB53825AD67C5E6CE376462C371112`
+  - `legacy-reference/src/main/resources/assets/gregtech/textures/blocks/machines/laserabsorbers/electric_laser/overlay_active/front.png` -> `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/laserabsorbers/electric_laser/overlay_active/front.png` SHA-256 `6F6AD3863270EF62A18AE3B16F486514497EA2563F16833C651AB07EAB1EFFDC`
+  - `legacy-reference/src/main/resources/assets/gregtech/textures/blocks/machines/laserabsorbers/electric_laser/overlay_active/side.png` -> `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/laserabsorbers/electric_laser/overlay_active/side.png` SHA-256 `E25015ABA9AAFD3C0FEDBDEC933CD4836CE829F7C7146432C38F0018ABAFFAEB`
+  - `legacy-reference/src/main/resources/assets/gregtech/textures/blocks/machines/laserabsorbers/electric_laser/overlay/back.png` -> `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/laserabsorbers/electric_laser/overlay/back.png` SHA-256 `8782F3171417FE0BD61A410129EE779B9DF26FF796E530BEEA7502AFE01F1E06`
+  - `legacy-reference/src/main/resources/assets/gregtech/textures/blocks/machines/laserabsorbers/electric_laser/overlay/front.png` -> `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/laserabsorbers/electric_laser/overlay/front.png` SHA-256 `48B6811EF825B2BE50DCBDA29EF5E2A3F707708A499A2D3796561DDB29770185`
+  - `legacy-reference/src/main/resources/assets/gregtech/textures/blocks/machines/laserabsorbers/electric_laser/overlay/side.png` -> `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/laserabsorbers/electric_laser/overlay/side.png` SHA-256 `F6A0DAF38A714831DD0052D1B6A6D0BA6341CED91FA0CDE69BB61BCEEAF9196F`
+
+### S9 lasers laser_electric (2026-10-12)
+
+Same pinned source and license (`3703e40308c8c030763fd6297dea8b210d2a77b1`, CC0 1.0 `LICENSE.assets`; no logo content). Authority is the class's own `CustomIcon` calls: MultiTileEntityLaserElectric (the electric CO2 lasers 10101-10105 registered by Loader_MultiTileEntities as the EU->LU chain) declares `machines/lasers/laser_electric/{colored,overlay,overlay_active}/{front,back,side}` and selects them by `aSide==mFacing?0 : aSide==OPOS[mFacing]?1 : 2`, which is exactly the S4 front/back/side shape with the active overlay layer - the same set laser_flux already uses.
+  - `legacy-reference/src/main/resources/assets/gregtech/textures/blocks/machines/lasers/laser_electric/colored/back.png` -> `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/lasers/laser_electric/colored/back.png` SHA-256 `DB9560D38648FEE70A0C8618E793D5C262CB269A408AF0FDBA99518343E4372E`
+  - `legacy-reference/src/main/resources/assets/gregtech/textures/blocks/machines/lasers/laser_electric/colored/front.png` -> `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/lasers/laser_electric/colored/front.png` SHA-256 `B94934858D010E0381FD5056DBC0EC00E964CAD00C152944B2E6E0918991F977`
+  - `legacy-reference/src/main/resources/assets/gregtech/textures/blocks/machines/lasers/laser_electric/colored/side.png` -> `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/lasers/laser_electric/colored/side.png` SHA-256 `DB9560D38648FEE70A0C8618E793D5C262CB269A408AF0FDBA99518343E4372E`
+  - `legacy-reference/src/main/resources/assets/gregtech/textures/blocks/machines/lasers/laser_electric/overlay_active/back.png` -> `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/lasers/laser_electric/overlay_active/back.png` SHA-256 `9530007BCF67B1BCD7246C12F3CC93D6C4794547B15038BCB45ABB7418AC231F`
+  - `legacy-reference/src/main/resources/assets/gregtech/textures/blocks/machines/lasers/laser_electric/overlay_active/front.png` -> `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/lasers/laser_electric/overlay_active/front.png` SHA-256 `3662FBD21E17077F9E74D7315EB2ECC144F0EBB2E01840ED1BF16FED86E0FFEE`
+  - `legacy-reference/src/main/resources/assets/gregtech/textures/blocks/machines/lasers/laser_electric/overlay_active/side.png` -> `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/lasers/laser_electric/overlay_active/side.png` SHA-256 `9530007BCF67B1BCD7246C12F3CC93D6C4794547B15038BCB45ABB7418AC231F`
+  - `legacy-reference/src/main/resources/assets/gregtech/textures/blocks/machines/lasers/laser_electric/overlay/back.png` -> `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/lasers/laser_electric/overlay/back.png` SHA-256 `9530007BCF67B1BCD7246C12F3CC93D6C4794547B15038BCB45ABB7418AC231F`
+  - `legacy-reference/src/main/resources/assets/gregtech/textures/blocks/machines/lasers/laser_electric/overlay/front.png` -> `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/lasers/laser_electric/overlay/front.png` SHA-256 `DADFB10EA4E61C577AA277880767AF657F3BBE19144701AC6FCBE6E97332BEEA`
+  - `legacy-reference/src/main/resources/assets/gregtech/textures/blocks/machines/lasers/laser_electric/overlay/side.png` -> `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/lasers/laser_electric/overlay/side.png` SHA-256 `9530007BCF67B1BCD7246C12F3CC93D6C4794547B15038BCB45ABB7418AC231F`
+
+## B03 custom gearbox six-face overlays (2026-10-22)
+
+Source repository `GregTech6/gregtech6`, pinned commit `3703e40308c8c030763fd6297dea8b210d2a77b1`; source directory `src/main/resources/assets/gregtech/textures/blocks/iconsets/`. `LICENSE.assets` declares these non-logo mechanical textures CC0 1.0. Existing `gearbox.png` is reused unchanged and byte-matches pinned `GEARBOX.png`. PNGs inspected: mechanical axle/gear artwork, no logo. All six imported resources byte-match the pinned source; both animation metadata files already use LF.
+
+| Pinned source file | Destination under `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/gearbox/` | Pinned source SHA-256 |
+|---|---|---|
+| `GEARBOX_AXLE.png` | `gearbox_axle.png` | `fc371914834fefc47d2e8f9d99cbe8a2fddb8b1e6e65cdd061675bcaf19812f9` |
+| `GEAR.png` | `gear.png` | `92d0ef64d1d8ba362452a6edc9dda236c6749d2ce18db7b72c81c45c87706db2` |
+| `GEAR_CLOCKWISE.png` | `gear_clockwise.png` | `0f21211109241a93f6e8a69c4a0e3c63f1d4f60351f6ca298998b8c7281b9a2d` |
+| `GEAR_CLOCKWISE.png.mcmeta` | `gear_clockwise.png.mcmeta` | `0bd43575154509602b758f82f1332e6528cf6d143a62d1a1cc83a80d335beb12` |
+| `GEAR_COUNTERCLOCKWISE.png` | `gear_counterclockwise.png` | `95354cb9ba21dba5dabcef52166a8e90e3fc7dc14b61067ee356ab131b569594` |
+| `GEAR_COUNTERCLOCKWISE.png.mcmeta` | `gear_counterclockwise.png.mcmeta` | `0bd43575154509602b758f82f1332e6528cf6d143a62d1a1cc83a80d335beb12` |

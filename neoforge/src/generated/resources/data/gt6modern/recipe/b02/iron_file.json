@@ -1,0 +1,42 @@
+{
+  "type": "gt6modern:source_shapeless",
+  "ingredients": [
+    {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:iron"
+        },
+        "items": "gt6modern:form_tool_head_file"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:stick"
+      }
+    }
+  ],
+  "result": {
+    "components": {
+      "gt6modern:tool_state": {
+        "damage": 0,
+        "energy_capacity": 0,
+        "maximum_durability": 25600,
+        "mode": "file",
+        "primary_material": "gt6modern:iron",
+        "secondary_material": "gt6modern:wood",
+        "stored_energy": 0,
+        "version": 1,
+        "voltage": 0
+      }
+    },
+    "count": 1,
+    "id": "gt6modern:standalone_tool_file"
+  },
+  "source": {
+    "legacyLines": "347",
+    "legacyPath": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+    "legacySymbol": "FILE",
+    "sourceEntryKey": "source/src/main/java/gregtech/loaders/a/Loader_Tools.java#L347#FILE@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}
