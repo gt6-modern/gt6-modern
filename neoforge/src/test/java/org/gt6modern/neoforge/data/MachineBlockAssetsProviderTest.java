@@ -177,6 +177,25 @@ class MachineBlockAssetsProviderTest {
     }
 
     /**
+     * D188 (#495 option 1): datagen must skip the 40 compatibility rows. The real
+     * output is proven by the double-run datagen gate; this test pins the shared
+     * predicate the provider uses, so the skip cannot silently drift.
+     */
+    @Test
+    void compatibilityFamiliesAreExcludedFromAssetGeneration() {
+        var compat = MachineCatalog.loadDefault().entries().stream()
+            .filter(entry -> !entry.family().isModernRegistrationEligible())
+            .toList();
+        assertEquals(40, compat.size());
+        assertTrue(compat.stream().allMatch(entry ->
+            entry.family() == org.gt6modern.core.machine.MachineFamily.FLUX_COMPAT
+                || entry.family() == org.gt6modern.core.machine.MachineFamily.BUILDCRAFT_COMPAT));
+        // Historical source textures remain packaged for provenance.
+        assertTrue(getClass().getResource(
+            "/assets/gt6modern/textures/block/machine/heaters/heat_flux/colored/front.png") != null);
+    }
+
+    /**
      * The burning_* / hot_fluid generators are the only S4 families whose legacy icon sets
      * name all six faces (bottom, top, left, front, right, back). Routing them through the
      * front/back/side S4 shape lost three of those faces: their dirs have no side.png, so
@@ -497,6 +516,24 @@ class MachineBlockAssetsProviderTest {
                     assertTrue(stream != null, "missing imported texture: " + path);
                 } catch (java.io.IOException exception) {
                     throw new AssertionError(path, exception);
+                }
+            }
+        }
+    }
+
+    @Test void exactlyThirteenCustomGearboxesHaveDedicatedThreeResourceDispatch() throws Exception {
+        var entries = MachineCatalog.loadDefault().entries().stream().filter(CustomGearboxAssets::handles).toList();
+        assertEquals(java.util.Set.of(24779,24789,24799,24809,24819,24829,24839,24849,24859,24869,24879,24889,24899),
+            entries.stream().map(MachineCatalogEntry::legacyId).collect(java.util.stream.Collectors.toSet()));
+        assertEquals(13, entries.size());
+        for (var entry : entries) {
+            var id = ResourceLocation.parse(entry.id().toString());
+            for (String type : new String[]{"blockstates/", "models/block/", "models/item/"}) {
+                try (var input = getClass().getResourceAsStream("/assets/gt6modern/" + type + id.getPath() + ".json")) {
+                    org.junit.jupiter.api.Assertions.assertNotNull(input);
+                    var actual = com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(input, java.nio.charset.StandardCharsets.UTF_8));
+                    assertEquals(type.equals("blockstates/") ? CustomGearboxAssets.blockstate(id)
+                        : type.equals("models/block/") ? CustomGearboxAssets.model(entry) : CustomGearboxAssets.item(id), actual);
                 }
             }
         }

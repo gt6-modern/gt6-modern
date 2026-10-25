@@ -48,10 +48,20 @@ public final class MachineBlockAssetsProvider implements DataProvider {
             chestLockerAssets.resolve("models/block/machine/storage_item/drawer_vertical.json")));
         for (MachineCatalogEntry entry : catalog.entries()) {
             if (Gt6Blocks.isTreeHole(entry) || Gt6Blocks.isSapBag(entry)) continue; // Specialized CC0 tree geometry provider.
+            // D188: no generated blockstate/model/item model for the 40 rows that
+            // have no modern registration; their historical PNGs stay in the tree.
+            if (!entry.family().isModernRegistrationEligible()) continue;
             ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
                 entry.id().namespace(), entry.id().path()
             );
             String path = id.getPath(); // e.g. machine/autotool/15001
+            if (CustomGearboxAssets.handles(entry)) {
+                Path assets = output.getOutputFolder(PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID);
+                writes.add(DataProvider.saveStable(cache, CustomGearboxAssets.blockstate(id), assets.resolve("blockstates/" + path + ".json")));
+                writes.add(DataProvider.saveStable(cache, CustomGearboxAssets.model(entry), assets.resolve("models/block/" + path + ".json")));
+                writes.add(DataProvider.saveStable(cache, CustomGearboxAssets.item(id), assets.resolve("models/item/" + path + ".json")));
+                continue;
+            }
             if (org.gt6modern.neoforge.machine.AdvancedButtonRuntime.handles(entry)) {
                 Path assets = output.getOutputFolder(PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID);
                 writes.add(DataProvider.saveStable(cache, AdvancedButtonAssets.blockstate(id), assets.resolve("blockstates/" + path + ".json")));
