@@ -3472,6 +3472,40 @@ plain, ambient lighting, existing source-coordinate single-chest geometry and
 cubic lid hinge. Its closed item model uses the same source UVs and tint rule.
 The colored bytes match wood reinforcement; the distinct loot plain atlas is
 retained. The material Chest/Locker family remains exactly 180 entries.
+### S9 basicmachines bumblelyzer (2026-10-17)
+
+Same pinned source and license (`3703e40308c8c030763fd6297dea8b210d2a77b1`, CC0 1.0 `LICENSE.assets`; no logo content). Authority is MultiTileEntityBasicMachine's own `CustomIcon` set, which resolves `machines/basicmachines/<tTextureName>/{colored,overlay,overlay_active,overlay_running}/<face>`; the NBT_TEXTURE for 20541-20545 is `bumblelyzer` (pinned `Loader_MultiTileEntities.java:1608-1612`, five `MultiTileEntityBasicMachineElectric` rows, recipe map `RM.Bumblelyzer`). The legacy Bumbliary tool blocks (32741/32007, `Loader_MultiTileEntities.java:2222-2223`) use the unrelated `machines/tools/bumbliary` set, so none of this art belongs to them.
+
+**Ownership of this art in GT6 Modern.** The consumer is the functional bee-analyzer family `gt6modern:bumblelyzer` / `bumblelyzer_tier_2`..`bumblelyzer_tier_5` (`BumbliaryAssetsProvider`, the port of MTE 20541-20545). The legacy-id catalog shell rows `gt6modern:machine/basic_processing/20541`-`20545` derive from the same NBT_TEXTURE and so carry the same art through `MachineBlockAssetsProvider`; they are a second, non-functional registration of the same legacy ids, recorded as a separate finding outside this repository tree and scheduled to be raised as an issue after owner review. Both render from this one imported set.
+
+**Byte identity of the `.mcmeta`.** The SHA-256 values below hash the committed blobs (legacy side read as `git cat-file blob HEAD:<path>`). `*.mcmeta` is pinned to `text eol=lf` in `.gitattributes`, so the LF blob is what the tree and the hashes describe: `95F5FF49…` is the CRLF-materialisation artifact of an `core.autocrlf=true` checkout, not the imported content. A CRLF checkout of the same file is 49 bytes / `95F5FF49…`; the blob is 45 bytes / `920176FE…`.
+
+  - `legacy-reference/src/main/resources/assets/gregtech/textures/blocks/machines/basicmachines/bumblelyzer/colored/back.png` -> `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/basicmachines/bumblelyzer/colored/back.png` SHA-256 `DB9560D38648FEE70A0C8618E793D5C262CB269A408AF0FDBA99518343E4372E`
+  - `legacy-reference/src/main/resources/assets/gregtech/textures/blocks/machines/basicmachines/bumblelyzer/colored/bottom.png` -> `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/basicmachines/bumblelyzer/colored/bottom.png` SHA-256 `DB9560D38648FEE70A0C8618E793D5C262CB269A408AF0FDBA99518343E4372E`
+  - `legacy-reference/src/main/resources/assets/gregtech/textures/blocks/machines/basicmachines/bumblelyzer/colored/front.png` -> `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/basicmachines/bumblelyzer/colored/front.png` SHA-256 `DB9560D38648FEE70A0C8618E793D5C262CB269A408AF0FDBA99518343E4372E`
+  - `legacy-reference/src/main/resources/assets/gregtech/textures/blocks/machines/basicmachines/bumblelyzer/colored/left.png` -> `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/basicmachines/bumblelyzer/colored/left.png` SHA-256 `DB9560D38648FEE70A0C8618E793D5C262CB269A408AF0FDBA99518343E4372E`
+  - `legacy-reference/src/main/resources/assets/gregtech/textures/blocks/machines/basicmachines/bumblelyzer/colored/right.png` -> `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/basicmachines/bumblelyzer/colored/right.png` SHA-256 `DB9560D38648FEE70A0C8618E793D5C262CB269A408AF0FDBA99518343E4372E`
+  - `legacy-reference/src/main/resources/assets/gregtech/textures/blocks/machines/basicmachines/bumblelyzer/colored/top.png` -> `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/basicmachines/bumblelyzer/colored/top.png` SHA-256 `DB9560D38648FEE70A0C8618E793D5C262CB269A408AF0FDBA99518343E4372E`
+  - `legacy-reference/src/main/resources/assets/gregtech/textures/blocks/machines/basicmachines/bumblelyzer/overlay_active/back.png` -> `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/basicmachines/bumblelyzer/overlay_active/back.png` SHA-256 `8FB4BA1C0A9B298CC2AC33E59C5C6B2A6F4FE2DC800B99C9E3752471ECCB9A4C`
+  - `legacy-reference/src/main/resources/assets/gregtech/textures/blocks/machines/basicmachines/bumblelyzer/overlay_active/bottom.png` -> `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/basicmachines/bumblelyzer/overlay_active/bottom.png` SHA-256 `1F3468692A261C5915A20045B3C9792E51B873F086EE8E614C6CF4E641AC0E17`
+  - `legacy-reference/src/main/resources/assets/gregtech/textures/blocks/machines/basicmachines/bumblelyzer/overlay_active/front.png` -> `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/basicmachines/bumblelyzer/overlay_active/front.png` SHA-256 `0CC708F571C6816CA8D42E3EEC4E5331A34D38C1C79AF2AF7AA8A61C675408F8`
+  - `legacy-reference/src/main/resources/assets/gregtech/textures/blocks/machines/basicmachines/bumblelyzer/overlay_active/front.png.mcmeta` -> `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/basicmachines/bumblelyzer/overlay_active/front.png.mcmeta` SHA-256 `920176FE0C003F6F293AAB5FC344418356377D273C414A8F5378755E25674891`
+  - `legacy-reference/src/main/resources/assets/gregtech/textures/blocks/machines/basicmachines/bumblelyzer/overlay_active/left.png` -> `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/basicmachines/bumblelyzer/overlay_active/left.png` SHA-256 `D2F60AE197C516EDA962575DA180EA13B981BA03684575313838ED89910131E0`
+  - `legacy-reference/src/main/resources/assets/gregtech/textures/blocks/machines/basicmachines/bumblelyzer/overlay_active/right.png` -> `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/basicmachines/bumblelyzer/overlay_active/right.png` SHA-256 `F42170545588A7F88935FCD681461619AE8DD723FFDE8D9C6366AC97006964C9`
+  - `legacy-reference/src/main/resources/assets/gregtech/textures/blocks/machines/basicmachines/bumblelyzer/overlay_active/top.png` -> `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/basicmachines/bumblelyzer/overlay_active/top.png` SHA-256 `500B1D869C64684FB471BD34232ABD65029B693C89403311EA8990B30D623C83`
+  - `legacy-reference/src/main/resources/assets/gregtech/textures/blocks/machines/basicmachines/bumblelyzer/overlay_running/back.png` -> `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/basicmachines/bumblelyzer/overlay_running/back.png` SHA-256 `DE7F12CFB6D62D00E8F9E4D25F563ECE855EA10CF605B363B77AF401921AC06C`
+  - `legacy-reference/src/main/resources/assets/gregtech/textures/blocks/machines/basicmachines/bumblelyzer/overlay_running/bottom.png` -> `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/basicmachines/bumblelyzer/overlay_running/bottom.png` SHA-256 `1F3468692A261C5915A20045B3C9792E51B873F086EE8E614C6CF4E641AC0E17`
+  - `legacy-reference/src/main/resources/assets/gregtech/textures/blocks/machines/basicmachines/bumblelyzer/overlay_running/front.png` -> `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/basicmachines/bumblelyzer/overlay_running/front.png` SHA-256 `B657D24EBAD0938CA82EF8E1507D687AF5EF64E6A3D4A00A18B9F12FF6CC4BC1`
+  - `legacy-reference/src/main/resources/assets/gregtech/textures/blocks/machines/basicmachines/bumblelyzer/overlay_running/left.png` -> `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/basicmachines/bumblelyzer/overlay_running/left.png` SHA-256 `D2F60AE197C516EDA962575DA180EA13B981BA03684575313838ED89910131E0`
+  - `legacy-reference/src/main/resources/assets/gregtech/textures/blocks/machines/basicmachines/bumblelyzer/overlay_running/right.png` -> `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/basicmachines/bumblelyzer/overlay_running/right.png` SHA-256 `F42170545588A7F88935FCD681461619AE8DD723FFDE8D9C6366AC97006964C9`
+  - `legacy-reference/src/main/resources/assets/gregtech/textures/blocks/machines/basicmachines/bumblelyzer/overlay_running/top.png` -> `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/basicmachines/bumblelyzer/overlay_running/top.png` SHA-256 `C0F942E612BDFE350AC39866E72EBE9353E9531805CFE8575CC2BF3208FE4620`
+  - `legacy-reference/src/main/resources/assets/gregtech/textures/blocks/machines/basicmachines/bumblelyzer/overlay/back.png` -> `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/basicmachines/bumblelyzer/overlay/back.png` SHA-256 `C0AD9F862837826F8AAEEC4C40E395F124BB1D71FA1489E16224E7F5922F2291`
+  - `legacy-reference/src/main/resources/assets/gregtech/textures/blocks/machines/basicmachines/bumblelyzer/overlay/bottom.png` -> `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/basicmachines/bumblelyzer/overlay/bottom.png` SHA-256 `1F3468692A261C5915A20045B3C9792E51B873F086EE8E614C6CF4E641AC0E17`
+  - `legacy-reference/src/main/resources/assets/gregtech/textures/blocks/machines/basicmachines/bumblelyzer/overlay/front.png` -> `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/basicmachines/bumblelyzer/overlay/front.png` SHA-256 `1B691CCD997491AF47A8519F8490D9329E70D4F13F54A3424EE014E2003A9B37`
+  - `legacy-reference/src/main/resources/assets/gregtech/textures/blocks/machines/basicmachines/bumblelyzer/overlay/left.png` -> `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/basicmachines/bumblelyzer/overlay/left.png` SHA-256 `D2F60AE197C516EDA962575DA180EA13B981BA03684575313838ED89910131E0`
+  - `legacy-reference/src/main/resources/assets/gregtech/textures/blocks/machines/basicmachines/bumblelyzer/overlay/right.png` -> `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/basicmachines/bumblelyzer/overlay/right.png` SHA-256 `F42170545588A7F88935FCD681461619AE8DD723FFDE8D9C6366AC97006964C9`
+  - `legacy-reference/src/main/resources/assets/gregtech/textures/blocks/machines/basicmachines/bumblelyzer/overlay/top.png` -> `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/basicmachines/bumblelyzer/overlay/top.png` SHA-256 `5EF746752D00452813EAC23862D89FED65F90BCAA09D8707AECB8D8D864E458A`
+
 
 ### S9 material_family blocksolid for the tool crossings (2026-10-17)
 
@@ -3596,3 +3630,23 @@ Source repository `GregTech6/gregtech6`, pinned commit `3703e40308c8c030763fd629
 | `GEAR_CLOCKWISE.png.mcmeta` | `gear_clockwise.png.mcmeta` | `0bd43575154509602b758f82f1332e6528cf6d143a62d1a1cc83a80d335beb12` |
 | `GEAR_COUNTERCLOCKWISE.png` | `gear_counterclockwise.png` | `95354cb9ba21dba5dabcef52166a8e90e3fc7dc14b61067ee356ab131b569594` |
 | `GEAR_COUNTERCLOCKWISE.png.mcmeta` | `gear_counterclockwise.png.mcmeta` | `0bd43575154509602b758f82f1332e6528cf6d143a62d1a1cc83a80d335beb12` |
+
+## B10 miniature portals: zero new assets (#455, 2026-10-20)
+
+Pinned `GregTech6/gregtech6@3703e40308c8c030763fd6297dea8b210d2a77b1` was inspected; this batch
+imports **no new file**. The nineteen `MultiTileEntityMiniPortal` subclasses copy their frame and
+pane from blocks that this repository already ships or that are vanilla:
+
+- the pane is `Blocks.portal` on every row, mapped to the vanilla
+  `minecraft:block/nether_portal` animated texture (the 1.7.10 `portal` name does not exist in
+  1.21.1);
+- frames resolve to vanilla `obsidian`, `glowstone`, `bedrock`, `mossy_cobblestone`,
+  `oak_planks`, `stone`, `stone_bricks`, `cracked_stone_bricks`, `quartz_block_side`,
+  `grass_block_top` and `end_portal_frame_top`, all reached through the subclasses'
+  `ST.block(mod, name, <replacement>)` fallbacks;
+- the Atum row (32005) uses `BlocksGT.Limestone` (`BlockStones` L93, the `STONE` face), which is
+  the already-imported CC0 stone host
+  `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/stone_hosts/gt.stone.limestone/stone.png`
+  recorded in the `legacy/stone_hosts` row above (P12-H02, B1 screen closed 2026-09-11).
+
+No texture byte changed, so no new SHA-256 entry is due. See D181.

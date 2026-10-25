@@ -61,6 +61,9 @@ public final class Gt6Client {
         modEventBus.addListener(Gt6Client::registerMultiblockMainItemColors);
         modEventBus.addListener(Gt6Client::registerCrossingBlockColors);
         modEventBus.addListener(Gt6Client::registerCrossingItemColors);
+        // D187: the bee blocks' colored/* masks are greyscale and need a material colour.
+        modEventBus.addListener(BeeBlockColors::registerBlockColors);
+        modEventBus.addListener(BeeBlockColors::registerItemColors);
     }
 
     /**

@@ -19,7 +19,7 @@ const modelDir = path.join(repo, 'neoforge/src/generated/resources/assets/gt6mod
 
 function readJson(p) { return JSON.parse(fs.readFileSync(p, 'utf8')); }
 
-function classify(state, parents, modelRefs, elementModels) {
+function classify(state, parents, modelRefs, elementModels, renderTypes) {
   if (state.multipart) return 'multipart-connection';
   const variants = Object.keys(state.variants || {});
   const n = variants.length;
@@ -42,6 +42,15 @@ function classify(state, parents, modelRefs, elementModels) {
     return 'low-tinted-table';
   }
   if (parent === 'minecraft:block/block') return 'custom-element-cutout';
+  // P2-4 (#455): a parentless element model asking for the translucent pass is a
+  // distinct visual subject - it exercises alpha blending, not alpha testing, and
+  // the cutout representative never covers it. Without this family the miniature
+  // portal rows (13 elements each, animated semi-transparent pane) fell into
+  // single-variant, whose representative is a boiler tank, so the capture lane
+  // could never observe a portal.
+  if (parent === 'none' && n === 1 && renderTypes.includes('minecraft:translucent')) {
+    return 'translucent-elements';
+  }
   if (parent.includes('cube_bottom_top')) return 'top-bottom-side';
   if (parent.includes('cube_all')) return 'plain-cube';
   if (parent.includes('cross')) return 'cross-plant';
@@ -65,6 +74,7 @@ function classifyOne(id, state) {
   }
   const parents = [];
   const elementModels = [];
+  const renderTypes = [];
   for (const ref of modelRefs) {
     if (!ref) continue;
     const rel = ref.replace('gt6modern:block/', '');
@@ -75,11 +85,12 @@ function classifyOne(id, state) {
       const model = readJson(p);
       parents.push(model.parent || '');
       if (model.elements) elementModels.push(model);
+      if (model.render_type) renderTypes.push(model.render_type);
     } else if (ref.startsWith('minecraft:')) {
       parents.push(ref.replace('minecraft:block/', 'minecraft:'));
     }
   }
-  const family = classify(state, parents, modelRefs, elementModels);
+  const family = classify(state, parents, modelRefs, elementModels, renderTypes);
   if (!families.has(family)) families.set(family, []);
   families.get(family).push(id);
 }
