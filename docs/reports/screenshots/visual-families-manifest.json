@@ -2,9 +2,14 @@
   "schemaVersion": 1,
   "generatedBy": "qa/derive-visual-families.js",
   "source": "neoforge/src/generated/resources/assets/gt6modern/blockstates (recursive: includes machine/ and transport/ subtrees)",
-  "policy": "one representative screenshot per family, published by the qa/run-visual-qa.sh capture lane as docs/reports/screenshots/t127h-family-<family>.png (the tracked manifest itself is NEVER mutated by a capture run - freshness is byte-exact against this generator, so a run flipping entries here would fail node qa/derive-visual-families.js --check). Entries conceptually stay pending until the PNG for their family exists in that directory; capture progress is recorded by the lane into its own report artifacts (neoforge/build/visual-qa/report/t127h-visual-families.txt). This Windows host cannot run the Xvfb lane (Docker unusable per t4 findings); a Linux host run publishes the PNGs directly.",
+  "policy": "one representative screenshot per family, published by the qa/run-visual-qa.sh capture lane as docs/reports/screenshots/t127h-family-<family>.png. This manifest is NEVER hand-edited and NEVER mutated by a capture run - freshness is byte-exact against this generator; status and screenshot are derived from whether that PNG exists, so a capture run changes them only by publishing the PNG and regenerating (node qa/derive-visual-families.js). Capture progress is also recorded by the lane into its own report artifacts (neoforge/build/visual-qa/report/t127h-visual-families.txt). The lane is verified runnable inside the Linux gt6-builder container with Xvfb + Mesa llvmpipe software GL (see .tmp/reports/I-visual-qa-feasibility.md); it needs a dedicated server on 127.0.0.1:25576 with RCON 25596 in addition to the client.",
   "captureCommand": "bash qa/run-visual-qa.sh   # Linux + Xvfb lane; iterates .families[].representative and captures t127h-family-<family>.png per family",
   "skipped": [],
+  "captureAttestation": {
+    "commit": "d379779c91a49d14199b0bb27cd0e717ec0b8dd4",
+    "recordedFamilies": 6,
+    "capturedFamilies": 5
+  },
   "families": [
     {
       "family": "cross-plant",
@@ -27,24 +32,24 @@
       "representative": "gas_natural_gas",
       "blockstate": "assets/gt6modern/blockstates/gas_natural_gas.json",
       "members": 9,
-      "screenshot": null,
-      "status": "pending-real-client"
+      "screenshot": "t127h-family-liquid-fallback.png",
+      "status": "captured"
     },
     {
       "family": "machine-oriented",
       "representative": "asphalt_slab",
       "blockstate": "assets/gt6modern/blockstates/asphalt_slab.json",
-      "members": 1278,
-      "screenshot": null,
-      "status": "pending-real-client"
+      "members": 1268,
+      "screenshot": "t127h-family-machine-oriented.png",
+      "status": "captured"
     },
     {
       "family": "multi-variant",
       "representative": "fluid_spring",
       "blockstate": "assets/gt6modern/blockstates/fluid_spring.json",
       "members": 121,
-      "screenshot": null,
-      "status": "pending-real-client"
+      "screenshot": "t127h-family-multi-variant.png",
+      "status": "captured"
     },
     {
       "family": "multipart-connection",
@@ -58,7 +63,7 @@
       "family": "plain-cube",
       "representative": "bale_crop",
       "blockstate": "assets/gt6modern/blockstates/bale_crop.json",
-      "members": 1617,
+      "members": 1622,
       "screenshot": null,
       "status": "pending-real-client"
     },
@@ -67,22 +72,22 @@
       "representative": "bluemahoe_beam",
       "blockstate": "assets/gt6modern/blockstates/bluemahoe_beam.json",
       "members": 22,
-      "screenshot": null,
-      "status": "pending-real-client"
+      "screenshot": "t127h-family-rotatable-pillar.png",
+      "status": "captured"
     },
     {
       "family": "single-variant",
       "representative": "machine/boiler_tank/1200",
       "blockstate": "assets/gt6modern/blockstates/machine/boiler_tank/1200.json",
       "members": 114,
-      "screenshot": null,
-      "status": "pending-real-client"
+      "screenshot": "t127h-family-single-variant.png",
+      "status": "captured"
     },
     {
       "family": "top-bottom-side",
-      "representative": "fluid_spring_indicator_grass",
-      "blockstate": "assets/gt6modern/blockstates/fluid_spring_indicator_grass.json",
-      "members": 49,
+      "representative": "bumblelyzer",
+      "blockstate": "assets/gt6modern/blockstates/bumblelyzer.json",
+      "members": 54,
       "screenshot": null,
       "status": "pending-real-client"
     }
