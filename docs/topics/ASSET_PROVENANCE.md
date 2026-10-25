@@ -3507,6 +3507,13 @@ Same pinned source and license (`3703e40308c8c030763fd6297dea8b210d2a77b1`, CC0 
   - `legacy-reference/src/main/resources/assets/gregtech/textures/blocks/machines/basicmachines/bumblelyzer/overlay/top.png` -> `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/basicmachines/bumblelyzer/overlay/top.png` SHA-256 `5EF746752D00452813EAC23862D89FED65F90BCAA09D8707AECB8D8D864E458A`
 
 
+### S9 material_family blocksolid for the tool crossings (2026-10-17)
+
+The 39 tool crossing rows (MultiTileEntityCrossing) draw their shell from the material's own solid block texture: legacy calls `BlockTextureDefault.get(mMaterial, OP.blockSolid, mRGBa, glowing)`, which resolves to `materialicons/<SET>/blockSolid.png` plus `blockSolid_OVERLAY.png`, tinted by the material colour rather than by a per-row icon.
+
+No new asset is imported for this batch: `textures/block/material_family/<set>/blocksolid.png` and `blocksolid_overlay.png` are already packaged for all 41 sets (previously imported for the material storage family), and the crossing rows reuse them. The row's texture set is resolved at datagen time through `CompleteMaterialAppearance`, the same authority the material storage family uses, so the material-to-set mapping has one source.
+
+Row 1868 (`ANY.Quartz`) carries no material id in the catalog and falls back to the neutral `none` set.
 ## B10 Bumbliary / Advanced Bumbliary / Bumble Hive three-row art (2026-10-21)
 
 Pinned `GregTech6/gregtech6@3703e40308c8c030763fd6297dea8b210d2a77b1`.

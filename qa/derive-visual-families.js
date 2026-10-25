@@ -19,7 +19,7 @@ const modelDir = path.join(repo, 'neoforge/src/generated/resources/assets/gt6mod
 
 function readJson(p) { return JSON.parse(fs.readFileSync(p, 'utf8')); }
 
-function classify(state, parents, modelRefs, renderTypes) {
+function classify(state, parents, modelRefs, elementModels, renderTypes) {
   if (state.multipart) return 'multipart-connection';
   const variants = Object.keys(state.variants || {});
   const n = variants.length;
@@ -33,6 +33,13 @@ function classify(state, parents, modelRefs, renderTypes) {
   if (n > 1 && rotated) {
     return variants.some(v => v.includes('facing'))
       ? 'machine-oriented' : 'rotated-multi-variant';
+  }
+  // B10 tool crossings (MultiTileEntityCrossing) are an eleven-box sparse table drawn from the
+  // material's own solid block texture: a low, tinted cutout shell that fills only the bottom
+  // third of the block. They cluster on their own so the capture lane loads one of them instead
+  // of the boiler tank that happens to sort first in single-variant.
+  if (n === 1 && elementModels.length > 0 && elementModels.every(isLowTintedTable)) {
+    return 'low-tinted-table';
   }
   if (parent === 'minecraft:block/block') return 'custom-element-cutout';
   // P2-4 (#455): a parentless element model asking for the translucent pass is a
@@ -50,6 +57,13 @@ function classify(state, parents, modelRefs, renderTypes) {
   return n > 1 ? 'multi-variant' : 'single-variant';
 }
 
+function isLowTintedTable(model) {
+  const elements = model.elements;
+  if (!elements || elements.length < 11) return false;
+  if (!elements.some(element => Object.values(element.faces || {}).some(face => face.tintindex !== undefined))) return false;
+  return elements.every(element => element.from[1] >= 0 && element.to[1] <= 6);
+}
+
 const families = new Map();
 const skipped = [];
 
@@ -59,6 +73,7 @@ function classifyOne(id, state) {
     for (const m of [].concat(v)) modelRefs.add(typeof m === 'string' ? m : m.model);
   }
   const parents = [];
+  const elementModels = [];
   const renderTypes = [];
   for (const ref of modelRefs) {
     if (!ref) continue;
@@ -69,12 +84,13 @@ function classifyOne(id, state) {
       // abort the derivation, never silently drop the parent signal.
       const model = readJson(p);
       parents.push(model.parent || '');
+      if (model.elements) elementModels.push(model);
       if (model.render_type) renderTypes.push(model.render_type);
     } else if (ref.startsWith('minecraft:')) {
       parents.push(ref.replace('minecraft:block/', 'minecraft:'));
     }
   }
-  const family = classify(state, parents, modelRefs, renderTypes);
+  const family = classify(state, parents, modelRefs, elementModels, renderTypes);
   if (!families.has(family)) families.set(family, []);
   families.get(family).push(id);
 }

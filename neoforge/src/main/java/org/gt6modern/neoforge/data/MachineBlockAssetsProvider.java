@@ -1197,6 +1197,21 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         if (entry.family() == MachineFamily.GEAR_BOX) return new S9Model(s9PlainCubeJson("gearbox/gearbox"), false);
         Integer tail = machineTail(id);
         if (tail == null) return null;
+        // Tool crossings: eleven axis-aligned boxes tinted by the material's own colour. The
+        // texture comes from the material appearance set, so no per-row asset is needed.
+        if (entry.legacyClass().equals("MultiTileEntityCrossing")) {
+            // ANY.Quartz row 1868 carries no usable material id (the catalog stores "-", and the
+            // parsed entry can carry a blank), so fall back to the neutral set instead of asking
+            // the material catalog about a value that is not a namespaced id.
+            String rawMaterial = entry.materialId();
+            String crossingSet = "none";
+            if (rawMaterial != null && rawMaterial.indexOf(':') > 0) {
+                crossingSet = CompleteMaterialAppearance.display(
+                    org.gt6modern.core.material.MaterialId.parse(rawMaterial)).textureSet()
+                    .toLowerCase(java.util.Locale.ROOT);
+            }
+            return new S9Model(s9CrossingJson(crossingSet), false);
+        }
         // Miniature portals: thirteen boxes, the pane plus twelve frame strips, with the vanilla
         // textures the legacy subclasses copy (frame, portal). Row -> {frame, portal}.
         String[] miniPortal = S9_MINI_PORTALS.get(tail);
@@ -1609,6 +1624,15 @@ public final class MachineBlockAssetsProvider implements DataProvider {
     }
 
     /**
+     * Legacy crossing look (MultiTileEntityCrossing, the 39 tool crossing rows). The block is a
+     * flat cross-shaped table: eleven axis-aligned boxes that together form a low cross with a
+     * raised centre, drawn with the material's own solid block texture tinted by its colour.
+     *
+     * <p>Boxes transcribed from the pinned setBlockBounds2 (PX_P[n] = n, PX_N[n] = 16 - n), the
+     * default case being the centre plate:
+     * 0 the centre plate, 1-2 the two long arms, 3-10 the eight short arm segments.
+     */
+    /**
      * Legacy miniature portal look ({@code MultiTileEntityMiniPortal.sBlockBounds}, L282-297, and
      * {@code sRenderedSides}, L299-314): thirteen render passes. Pass 0 is the inner pane box drawn
      * with the pane texture; passes 1-12 are the twelve frame strips drawn with the frame texture.
@@ -1725,6 +1749,49 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         JsonArray array = new JsonArray();
         array.add(x); array.add(y); array.add(z);
         return array;
+    }
+    private static JsonObject s9CrossingJson(String set) {
+        String base = "gt6modern:block/material_family/" + set + "/blocksolid";
+        JsonObject root = new JsonObject();
+        root.addProperty("render_type", "minecraft:cutout_mipped");
+        JsonObject textures = new JsonObject();
+        textures.addProperty("particle", base);
+        textures.addProperty("base", base);
+        textures.addProperty("overlay", base + "_overlay");
+        root.add("textures", textures);
+
+        int[][] boxes = {
+            {6, 1, 0, 10, 2, 16},     // 0 centre plate (default case)
+            {0, 1, 6, 6, 2, 10},      // 1 long arm, negative X
+            {10, 1, 6, 16, 2, 10},    // 2 long arm, positive X
+            {5, 2, 0, 6, 6, 5},       // 3
+            {5, 2, 11, 6, 6, 16},     // 4
+            {0, 2, 5, 6, 6, 6},       // 5
+            {10, 2, 5, 16, 6, 6},     // 6
+            {10, 2, 0, 11, 6, 5},     // 7
+            {10, 2, 11, 11, 6, 16},   // 8
+            {0, 2, 10, 6, 6, 11},     // 9
+            {10, 2, 10, 16, 6, 11},   // 10
+        };
+        JsonArray elements = new JsonArray();
+        for (boolean overlay : new boolean[]{false, true}) {
+            for (int[] b : boxes) {
+                JsonObject element = new JsonObject();
+                element.add("from", vec(b[0], b[1], b[2]));
+                element.add("to", vec(b[3], b[4], b[5]));
+                JsonObject faces = new JsonObject();
+                for (String dir : List.of("north", "south", "west", "east", "up", "down")) {
+                    JsonObject face = new JsonObject();
+                    face.addProperty("texture", overlay ? "#overlay" : "#base");
+                    if (!overlay) face.addProperty("tintindex", 0);
+                    faces.add(dir, face);
+                }
+                element.add("faces", faces);
+                elements.add(element);
+            }
+        }
+        root.add("elements", elements);
+        return root;
     }
 
     /**

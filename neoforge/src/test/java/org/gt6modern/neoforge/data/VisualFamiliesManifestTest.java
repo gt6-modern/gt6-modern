@@ -15,6 +15,8 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import org.gt6modern.core.machine.MachineCatalog;
+import org.gt6modern.core.machine.MachineCatalogEntry;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -26,7 +28,7 @@ import org.junit.jupiter.api.Test;
  */
 class VisualFamiliesManifestTest {
     private static final List<String> EXPECTED_FAMILIES = List.of(
-        "cross-plant", "custom-element-cutout", "liquid-fallback",
+        "cross-plant", "custom-element-cutout", "liquid-fallback", "low-tinted-table",
         "machine-oriented", "multi-variant", "multipart-connection",
         "plain-cube", "rotatable-pillar", "single-variant",
         "top-bottom-side", "translucent-elements"
@@ -81,6 +83,39 @@ class VisualFamiliesManifestTest {
         assertTrue(
             countBlockstatesUnder("machine") > 0 && countBlockstatesUnder("transport") > 0,
             "the census source carries the machine/ and transport/ subtrees"
+        );
+    }
+
+    /**
+     * B10: the 39 tool crossings are a low tinted sparse table, not a generic single-variant cube.
+     * Without their own family the capture lane keeps loading machine/boiler_tank/1200 and never
+     * renders a crossing; a representative outside the crossing subtree, or a member count that
+     * drifts off the 39 catalog rows, fails here.
+     */
+    @Test
+    void toolCrossingsGetTheirOwnCaptureFamilyAndRepresentative() throws IOException {
+        JsonObject manifest = loadManifest();
+        JsonObject family = null;
+        for (var element : manifest.getAsJsonArray("families")) {
+            if (element.getAsJsonObject().get("family").getAsString().equals("low-tinted-table")) {
+                family = element.getAsJsonObject();
+            }
+        }
+        assertNotNull(family, "the tool crossings need their own visual family");
+        assertEquals(39, family.get("members").getAsInt(),
+            "exactly the 39 MultiTileEntityCrossing rows, not a neighbouring shape");
+        String representative = family.get("representative").getAsString();
+        assertTrue(representative.startsWith("machine/placeable/"),
+            "the crossing representative comes from the crossing subtree: " + representative);
+        assertEquals(
+            "MultiTileEntityCrossing",
+            MachineCatalog.loadDefault().entries().stream()
+                .filter(e -> e.id().toString().equals("gt6modern:" + representative))
+                .map(MachineCatalogEntry::legacyClass).findFirst().orElse("missing"),
+            "the representative is a MultiTileEntityCrossing row");
+        assertTrue(
+            resourceNonEmpty("assets/gt6modern/blockstates/" + representative + ".json"),
+            "the crossing representative blockstate is generated"
         );
     }
 

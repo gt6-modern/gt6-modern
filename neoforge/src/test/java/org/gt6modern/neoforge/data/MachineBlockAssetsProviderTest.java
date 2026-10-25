@@ -641,6 +641,48 @@ class MachineBlockAssetsProviderTest {
     }
 
     /**
+     * The 39 tool crossing rows (MultiTileEntityCrossing) are a flat cross table built from
+     * eleven axis-aligned boxes and drawn with the material's own solid block texture tinted by
+     * its colour, so they need neither a per-row CustomIcon nor a per-row asset.
+     */
+    @Test
+    void crossingRowsUseTheElevenBoxTintedTableShape() throws IOException {
+        var entries = MachineCatalog.loadDefault().entries();
+        int checked = 0;
+        for (int idx = 0; idx < entries.size(); idx++) {
+            MachineCatalogEntry entry = entries.get(idx);
+            if (!entry.legacyClass().equals("MultiTileEntityCrossing")) continue;
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
+                "gt6modern", entry.id().path());
+            MachineBlockAssetsProvider.S9Model model = MachineBlockAssetsProvider.s9Model(entry, id);
+            assertTrue(model != null, "no S9 model for " + entry.id().path());
+            assertEquals(false, model.facing(), "crossings are not facing machines: " + id);
+
+            JsonObject json = model.json();
+            JsonObject textures = json.getAsJsonObject("textures");
+            assertTrue(!textures.has("all"), "id " + id + " must not fall through to the placeholder");
+            String base = textures.get("base").getAsString();
+            assertTrue(base.startsWith("gt6modern:block/material_family/"),
+                "crossing base must come from the material family: " + base);
+            assertTrue(base.endsWith("/blocksolid"), "crossing base must be blocksolid: " + base);
+            assertEquals(base + "_overlay", textures.get("overlay").getAsString(),
+                "overlay of " + id);
+
+            // Eleven boxes, twice: the tinted base pass and the untinted overlay pass.
+            JsonArray elements = json.getAsJsonArray("elements");
+            assertEquals(22, elements.size(), "boxes of " + id);
+            JsonObject firstFace = elements.get(0).getAsJsonObject()
+                .getAsJsonObject("faces").getAsJsonObject("north");
+            assertEquals(0, firstFace.get("tintindex").getAsInt(), "base pass is tinted: " + id);
+            JsonObject overlayFace = elements.get(11).getAsJsonObject()
+                .getAsJsonObject("faces").getAsJsonObject("north");
+            assertTrue(!overlayFace.has("tintindex"), "overlay pass is not tinted: " + id);
+            checked++;
+        }
+        assertEquals(39, checked, "the thirty-nine tool crossings");
+    }
+
+    /**
      * The electric laser absorbers 10151-10155 (MultiTileEntityLaserAbsorberElectric) declare
      * the S4 front/back/side icon set with an overlay_active layer in
      * machines/laserabsorbers/electric_laser. They previously fell through to the placeholder.
@@ -713,24 +755,6 @@ class MachineBlockAssetsProviderTest {
         }
     }
 
-
-    @Test void exactlyThirteenCustomGearboxesHaveDedicatedThreeResourceDispatch() throws Exception {
-        var entries = MachineCatalog.loadDefault().entries().stream().filter(CustomGearboxAssets::handles).toList();
-        assertEquals(java.util.Set.of(24779,24789,24799,24809,24819,24829,24839,24849,24859,24869,24879,24889,24899),
-            entries.stream().map(MachineCatalogEntry::legacyId).collect(java.util.stream.Collectors.toSet()));
-        assertEquals(13, entries.size());
-        for (var entry : entries) {
-            var id = ResourceLocation.parse(entry.id().toString());
-            for (String type : new String[]{"blockstates/", "models/block/", "models/item/"}) {
-                try (var input = getClass().getResourceAsStream("/assets/gt6modern/" + type + id.getPath() + ".json")) {
-                    org.junit.jupiter.api.Assertions.assertNotNull(input);
-                    var actual = com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(input, java.nio.charset.StandardCharsets.UTF_8));
-                    assertEquals(type.equals("blockstates/") ? CustomGearboxAssets.blockstate(id)
-                        : type.equals("models/block/") ? CustomGearboxAssets.model(entry) : CustomGearboxAssets.item(id), actual);
-                }
-            }
-        }
-    }
 
     /**
      * The nineteen miniature portal rows reproduce {@code MultiTileEntityMiniPortal.sBlockBounds}
@@ -913,6 +937,24 @@ class MachineBlockAssetsProviderTest {
             checked++;
         }
         assertEquals(19, checked, "the nineteen miniature portals");
+    }
+
+    @Test void exactlyThirteenCustomGearboxesHaveDedicatedThreeResourceDispatch() throws Exception {
+        var entries = MachineCatalog.loadDefault().entries().stream().filter(CustomGearboxAssets::handles).toList();
+        assertEquals(java.util.Set.of(24779,24789,24799,24809,24819,24829,24839,24849,24859,24869,24879,24889,24899),
+            entries.stream().map(MachineCatalogEntry::legacyId).collect(java.util.stream.Collectors.toSet()));
+        assertEquals(13, entries.size());
+        for (var entry : entries) {
+            var id = ResourceLocation.parse(entry.id().toString());
+            for (String type : new String[]{"blockstates/", "models/block/", "models/item/"}) {
+                try (var input = getClass().getResourceAsStream("/assets/gt6modern/" + type + id.getPath() + ".json")) {
+                    org.junit.jupiter.api.Assertions.assertNotNull(input);
+                    var actual = com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(input, java.nio.charset.StandardCharsets.UTF_8));
+                    assertEquals(type.equals("blockstates/") ? CustomGearboxAssets.blockstate(id)
+                        : type.equals("models/block/") ? CustomGearboxAssets.model(entry) : CustomGearboxAssets.item(id), actual);
+                }
+            }
+        }
     }
 
     private static int[] ints(JsonArray array) {
