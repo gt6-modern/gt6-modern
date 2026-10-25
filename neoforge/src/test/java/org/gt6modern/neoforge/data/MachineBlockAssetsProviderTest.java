@@ -453,6 +453,12 @@ class MachineBlockAssetsProviderTest {
                             throw new AssertionError(path, exception);
                         }
                     }
+                }
+            }
+        }
+    }
+
+    /**
      * The thirteen multiblock_energy mains this batch owns resolve through S9_MULTIBLOCK_MAINS to
      * their own NBT_TEXTURE directory, and their colored layer carries the per-material tint
      * while the overlay layer does not.
