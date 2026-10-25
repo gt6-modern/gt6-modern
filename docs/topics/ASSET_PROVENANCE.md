@@ -3472,6 +3472,7 @@ plain, ambient lighting, existing source-coordinate single-chest geometry and
 cubic lid hinge. Its closed item model uses the same source UVs and tint rule.
 The colored bytes match wood reinforcement; the distinct loot plain atlas is
 retained. The material Chest/Locker family remains exactly 180 entries.
+
 ### S9 laserabsorbers electric_laser (2026-10-12)
 
 Same pinned source and license (`3703e40308c8c030763fd6297dea8b210d2a77b1`, CC0 1.0 `LICENSE.assets`; no logo content). Authority is the class's own `CustomIcon` calls: MultiTileEntityLaserAbsorberElectric (the laser absorbers 10151-10155 registered by Loader_MultiTileEntities) declares `machines/laserabsorbers/electric_laser/{colored,overlay,overlay_active}/{front,back,side}` and selects them by `aSide==mFacing?0 : aSide==OPOS[mFacing]?1 : 2`, the same S4 front/back/side shape with an active overlay layer that the electric laser uses.
@@ -3510,3 +3511,23 @@ Source repository `GregTech6/gregtech6`, pinned commit `3703e40308c8c030763fd629
 | `GEAR_CLOCKWISE.png.mcmeta` | `gear_clockwise.png.mcmeta` | `0bd43575154509602b758f82f1332e6528cf6d143a62d1a1cc83a80d335beb12` |
 | `GEAR_COUNTERCLOCKWISE.png` | `gear_counterclockwise.png` | `95354cb9ba21dba5dabcef52166a8e90e3fc7dc14b61067ee356ab131b569594` |
 | `GEAR_COUNTERCLOCKWISE.png.mcmeta` | `gear_counterclockwise.png.mcmeta` | `0bd43575154509602b758f82f1332e6528cf6d143a62d1a1cc83a80d335beb12` |
+
+## B10 miniature portals: zero new assets (#455, 2026-10-20)
+
+Pinned `GregTech6/gregtech6@3703e40308c8c030763fd6297dea8b210d2a77b1` was inspected; this batch
+imports **no new file**. The nineteen `MultiTileEntityMiniPortal` subclasses copy their frame and
+pane from blocks that this repository already ships or that are vanilla:
+
+- the pane is `Blocks.portal` on every row, mapped to the vanilla
+  `minecraft:block/nether_portal` animated texture (the 1.7.10 `portal` name does not exist in
+  1.21.1);
+- frames resolve to vanilla `obsidian`, `glowstone`, `bedrock`, `mossy_cobblestone`,
+  `oak_planks`, `stone`, `stone_bricks`, `cracked_stone_bricks`, `quartz_block_side`,
+  `grass_block_top` and `end_portal_frame_top`, all reached through the subclasses'
+  `ST.block(mod, name, <replacement>)` fallbacks;
+- the Atum row (32005) uses `BlocksGT.Limestone` (`BlockStones` L93, the `STONE` face), which is
+  the already-imported CC0 stone host
+  `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/stone_hosts/gt.stone.limestone/stone.png`
+  recorded in the `legacy/stone_hosts` row above (P12-H02, B1 screen closed 2026-09-11).
+
+No texture byte changed, so no new SHA-256 entry is due. See D181.
