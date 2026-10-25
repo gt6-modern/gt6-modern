@@ -60,17 +60,35 @@ class VisualFamiliesManifestTest {
         assertEquals(EXPECTED_FAMILIES, seen.stream().sorted().toList(),
             "family census must match the derivation script");
         // R1: the census must cover the FULL blockstate surface including
-        // the machine/ and transport/ subtrees (3,245 blockstates total).
+        // the machine/ and transport/ subtrees.
+        //
+        // This used to be asserted as "at least one representative contains a
+        // slash", i.e. is a machine/ or transport/ id. That check only held by
+        // alphabetical luck (a family's representative is its first member by
+        // sort order): once bumble_hive joined single-variant it sorted ahead of
+        // machine/boiler_tank/1200 and the assertion broke even though nothing
+        // was lost. Counting the surface directly is order-independent and
+        // strictly stronger - it fails if any blockstate is dropped anywhere,
+        // subtrees included.
+        int generated = countGeneratedBlockstates();
+        assertEquals(generated, members,
+            "manifest members must sum to every generated blockstate, subtree included");
         assertTrue(members >= 3240, "member census covers the full blockstate surface");
         assertTrue(
             manifest.has("skipped") && manifest.getAsJsonArray("skipped").isEmpty(),
             "no blockstate may be silently skipped (skips are recorded in manifest.skipped)"
         );
-        boolean subtreeRepresentative = manifest.getAsJsonArray("families").asList().stream()
-            .map(e -> e.getAsJsonObject().get("representative").getAsString())
-            .anyMatch(id -> id.contains("/"));
-        assertTrue(subtreeRepresentative,
-            "at least one representative comes from the machine/ or transport/ subtree");
+    }
+
+    /** Number of {@code .json} files under the generated blockstate directory. */
+    private static int countGeneratedBlockstates() throws IOException {
+        Path dir = repoRoot().resolve(
+            "neoforge/src/generated/resources/assets/gt6modern/blockstates");
+        try (var stream = Files.walk(dir)) {
+            return (int) stream.filter(Files::isRegularFile)
+                .filter(p -> p.getFileName().toString().endsWith(".json"))
+                .count();
+        }
     }
 
     @Test

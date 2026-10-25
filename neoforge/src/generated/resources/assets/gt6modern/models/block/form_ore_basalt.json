@@ -5,7 +5,7 @@
       "faces": {
         "down": {
           "cullface": "down",
-          "texture": "#host"
+          "texture": "#host_end"
         },
         "east": {
           "cullface": "east",
@@ -21,7 +21,7 @@
         },
         "up": {
           "cullface": "up",
-          "texture": "#host"
+          "texture": "#host_end"
         },
         "west": {
           "cullface": "west",
@@ -80,8 +80,9 @@
   ],
   "render_type": "minecraft:cutout_mipped",
   "textures": {
-    "host": "minecraft:block/basalt",
+    "host": "minecraft:block/basalt_side",
+    "host_end": "minecraft:block/basalt_top",
     "ore": "gt6modern:block/material/metallic/ore",
-    "particle": "minecraft:block/basalt"
+    "particle": "minecraft:block/basalt_side"
   }
 }
