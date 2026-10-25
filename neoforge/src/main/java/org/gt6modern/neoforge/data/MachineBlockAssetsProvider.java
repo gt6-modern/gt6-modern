@@ -1176,7 +1176,9 @@ public final class MachineBlockAssetsProvider implements DataProvider {
             || entry.family() == MachineFamily.MULTIBLOCK_PART || entry.family() == MachineFamily.NUCLEAR_REACTOR
             || entry.family() == MachineFamily.GEAR_BOX || entry.family() == MachineFamily.PLACEABLE
             // Turbine/dynamo/heat-exchanger mains resolve through S9_MULTIBLOCK_MAINS too.
-            || entry.family() == MachineFamily.MULTIBLOCK_ENERGY;
+            || entry.family() == MachineFamily.MULTIBLOCK_ENERGY
+            // Miniature portals (vanilla frame + pane textures, see s9MiniPortalJson).
+            || entry.family() == MachineFamily.PORTAL;
         if (!s9Family) return null;
         if (org.gt6modern.neoforge.machine.CatalogMechanicalSafeRuntime.handles(entry)) {
             return new S9Model(s9FacingJson("safes/mechanical", false, true), true);
@@ -1192,6 +1194,12 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         if (entry.family() == MachineFamily.GEAR_BOX) return new S9Model(s9PlainCubeJson("gearbox/gearbox"), false);
         Integer tail = machineTail(id);
         if (tail == null) return null;
+        // Miniature portals: thirteen boxes, the pane plus twelve frame strips, with the vanilla
+        // textures the legacy subclasses copy (frame, portal). Row -> {frame, portal}.
+        String[] miniPortal = S9_MINI_PORTALS.get(tail);
+        if (miniPortal != null) {
+            return new S9Model(s9MiniPortalJson(miniPortal[0], miniPortal[1]), false);
+        }
         // H03 S9 batch 5: placeable rows (CustomIcon authority per class, see map javadoc).
         S7Texture overlay = S9_PLACEABLE_CUBEOVERLAY.get(tail);
         if (overlay != null) return new S9Model(s7CubeOverlayJson(overlay), false);
@@ -1597,6 +1605,189 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         return root;
     }
 
+    /**
+     * Legacy miniature portal look ({@code MultiTileEntityMiniPortal.sBlockBounds}, L282-297, and
+     * {@code sRenderedSides}, L299-314): thirteen render passes. Pass 0 is the inner pane box drawn
+     * with the pane texture; passes 1-12 are the twelve frame strips drawn with the frame texture.
+     *
+     * <p>The bounds are the pinned source's pixel cuboids, converted 1:1 from the
+     * {@code PX_P[n] = n/16} / {@code PX_N[n] = 1 - n/16} pairs. Every box therefore has a
+     * positive extent on all three axes - the source has no zero-thickness plane, and no row may
+     * reintroduce one (the previous hand-written array had four {@code z: 0->0} planes plus a
+     * full-width slab, which sheared the whole model).
+     *
+     * <p>{@code sRenderedSides} decides which of the six faces each pass draws (index order is the
+     * source's {@code SIDE_Y_NEG, SIDE_Y_POS, SIDE_Z_NEG, SIDE_Z_POS, SIDE_X_NEG, SIDE_X_POS},
+     * i.e. down, up, north, south, west, east). Honouring it keeps the overlapping strips from
+     * z-fighting on their shared interior faces.
+     *
+     * <p>Render type: the pane copies {@code Blocks.portal}, whose texture is animated and
+     * semi-transparent, so the model must render in the translucent pass - {@code cutout_mipped}
+     * alpha-tests the pane texture and would draw it as opaque speckle. The frame strips carry
+     * opaque textures; drawing them in the translucent pass is the repository's existing
+     * treatment for mixed opaque/transparent element models (see {@code StarterBlockStateProvider}
+     * glass variants and {@code LegacyColoredMaterialAssetProvider}) and is what a single-element-
+     * list block model can express. Splitting into two layered models would move the rows into the
+     * {@code multipart-connection} family and lose the per-family representative this batch adds,
+     * so it is recorded as a rejected alternative in D181 instead.
+     */
+    private static JsonObject s9MiniPortalJson(String frame, String portal) {
+        JsonObject root = new JsonObject();
+        root.addProperty("render_type", "minecraft:translucent");
+        JsonObject textures = new JsonObject();
+        textures.addProperty("particle", frame);
+        textures.addProperty("frame", frame);
+        textures.addProperty("portal", portal);
+        root.add("textures", textures);
+
+        JsonArray elements = new JsonArray();
+        for (int pass = 0; pass < MINI_PORTAL_BOUNDS.length; pass++) {
+            int[] bounds = MINI_PORTAL_BOUNDS[pass];
+            JsonObject element = new JsonObject();
+            element.add("from", vec(bounds[0], bounds[1], bounds[2]));
+            element.add("to", vec(bounds[3], bounds[4], bounds[5]));
+            JsonObject faces = new JsonObject();
+            for (int side = 0; side < MINI_PORTAL_FACE_NAMES.size(); side++) {
+                if (!MINI_PORTAL_RENDERED_SIDES[pass][side]) continue;
+                JsonObject face = new JsonObject();
+                face.addProperty("texture", pass == 0 ? "#portal" : "#frame");
+                faces.add(MINI_PORTAL_FACE_NAMES.get(side), face);
+            }
+            element.add("faces", faces);
+            elements.add(element);
+        }
+        root.add("elements", elements);
+        return root;
+    }
+
+    /** Source face-index order: SIDE_Y_NEG, SIDE_Y_POS, SIDE_Z_NEG, SIDE_Z_POS, SIDE_X_NEG, SIDE_X_POS. */
+    private static final List<String> MINI_PORTAL_FACE_NAMES =
+        List.of("down", "up", "north", "south", "west", "east");
+
+    /**
+     * {@code MultiTileEntityMiniPortal.sBlockBounds} L283-296 in pixels, in pass order. Row 0 is
+     * the pane, rows 1-12 the frame strips. Derived verbatim from the source's
+     * {@code PX_P}/{@code PX_N} lookups - do not hand-edit without re-reading the pinned lines.
+     */
+    private static final int[][] MINI_PORTAL_BOUNDS = {
+        // pass 0: pane, PX_P[1] .. PX_N[1] on every axis.
+        {1, 1, 1, 15, 15, 15},
+        // pass 1: bottom front rail, y 0..2 z 0..2.
+        {0, 0, 0, 16, 2, 2},
+        // pass 2: bottom west rail, x 0..2 y 2..14 z 0..2.
+        {0, 2, 0, 2, 14, 2},
+        // pass 3: west bottom rail, x 0..2 y 0..2 z 0..16.
+        {0, 0, 0, 2, 2, 16},
+        // pass 4: east bottom rail, x 14..16 y 0..2 z 0..16.
+        {14, 0, 0, 16, 2, 16},
+        // pass 5: bottom east rail, x 14..16 y 2..14 z 0..2.
+        {14, 2, 0, 16, 14, 2},
+        // pass 6: top west rail, x 0..2 y 14..16 z 0..16.
+        {0, 14, 0, 2, 16, 16},
+        // pass 7: top front rail, y 14..16 z 0..2.
+        {0, 14, 0, 16, 16, 2},
+        // pass 8: bottom west back rail, x 0..2 y 2..14 z 14..16.
+        {0, 2, 14, 2, 14, 16},
+        // pass 9: bottom back rail, y 0..2 z 14..16.
+        {0, 0, 14, 16, 2, 16},
+        // pass 10: top back rail, y 14..16 z 14..16.
+        {0, 14, 14, 16, 16, 16},
+        // pass 11: middle east back rail, x 14..16 y 2..14 z 14..16.
+        {14, 2, 14, 16, 14, 16},
+        // pass 12: top east rail, x 14..16 y 14..16 z 0..16.
+        {14, 14, 0, 16, 16, 16},
+    };
+
+    /**
+     * {@code MultiTileEntityMiniPortal.sRenderedSides} L299-314 in pass order and the source's
+     * side order (down, up, north, south, west, east).
+     */
+    private static final boolean[][] MINI_PORTAL_RENDERED_SIDES = {
+        {true, true, true, true, true, true},
+        {true, true, true, true, false, false},
+        {false, false, true, true, true, true},
+        {true, true, false, false, true, true},
+        {true, true, false, false, true, true},
+        {false, false, true, true, true, true},
+        {true, true, false, false, true, true},
+        {true, true, true, true, false, false},
+        {false, false, true, true, true, true},
+        {true, true, true, true, false, false},
+        {true, true, true, true, false, false},
+        {false, false, true, true, true, true},
+        {true, true, false, false, true, true},
+    };
+
+    private static JsonArray vec(int x, int y, int z) {
+        JsonArray array = new JsonArray();
+        array.add(x); array.add(y); array.add(z);
+        return array;
+    }
+
+    /**
+     * Miniature portal rows -> {frame texture, pane texture}. Every row was read from its own
+     * subclass's {@code getFrameTexture}/{@code getPortalTexture} declaration, following the
+     * third argument of the {@code ST.block(mod, name, <replacement>)} fallback that the
+     * mod-compat rows use (all those mods are absent here, so the replacement block is what
+     * actually renders). The side argument matters too: a {@code SIDE_TOP} copy selects the
+     * block's top texture, which is why the End frame is {@code end_portal_frame_top} and not
+     * the side. The pane is the vanilla nether portal animation on every row.
+     *
+     * <p>Three rows are easy to get wrong and are called out in issue #455:
+     * <ul>
+     *   <li>Erebus (32002, {@code MultiTileEntityMiniPortalErebus} L130-132): the pane
+     *       falls back to {@code Blocks.portal} but the frame falls back to
+     *       {@code Blocks.stone}, not to the portal.
+     *   <li>Aroma (32096, {@code MultiTileEntityMiniPortalAroma} L129-131): the frame falls
+     *       back to {@code Blocks.stonebrick}.
+     *   <li>Atum (32005, {@code MultiTileEntityMiniPortalAtum} L131-133): the frame falls
+     *       back to {@code BlocksGT.Limestone}, a GT block - hence a {@code gt6modern:}
+     *       stone-host texture rather than a vanilla one.
+     * </ul>
+     *
+     * <p>The per-row colour multiplier the source passes to {@code BlockTextureCopied}
+     * (End {@code DYE_Black}, Enviromine {@code 0x00ff0000}, Twilight {@code DYE_Green} on the
+     * grass top, Alfheim's dimension-dependent pane pair) is not applied: D145 records that the
+     * modern machine shell has no tint channel, and Alfheim's value is runtime-dimension
+     * dependent, so it has no static representation.
+     */
+    private static final Map<Integer, String[]> S9_MINI_PORTALS = Map.ofEntries(
+        // Nether 32766, MultiTileEntityMiniPortalNether L133: pane Blocks.portal, frame Blocks.obsidian.
+        Map.entry(32766, new String[]{"minecraft:block/obsidian", "minecraft:block/nether_portal"}),
+        // End 32000, MultiTileEntityMiniPortalEnd L128: frame Blocks.end_portal_frame SIDE_TOP.
+        Map.entry(32000, new String[]{"minecraft:block/end_portal_frame_top", "minecraft:block/nether_portal"}),
+        // Twilight 32001, MultiTileEntityMiniPortalTwilight L131: frame Blocks.grass SIDE_TOP.
+        Map.entry(32001, new String[]{"minecraft:block/grass_block_top", "minecraft:block/nether_portal"}),
+        // Erebus 32002, MultiTileEntityMiniPortalErebus L130: frame fallback Blocks.stone.
+        Map.entry(32002, new String[]{"minecraft:block/stone", "minecraft:block/nether_portal"}),
+        // Atum 32005, MultiTileEntityMiniPortalAtum L131: frame fallback BlocksGT.Limestone SIDE_ANY meta 0.
+        Map.entry(32005, new String[]{
+            "gt6modern:block/legacy/stone_hosts/gt.stone.limestone/stone", "minecraft:block/nether_portal"}),
+        // Betweenlands 32006, MultiTileEntityMiniPortalBetweenlands L130: frame fallback Blocks.stone.
+        Map.entry(32006, new String[]{"minecraft:block/stone", "minecraft:block/nether_portal"}),
+        // Aether 32015, MultiTileEntityMiniPortalAether L132: frame Blocks.glowstone.
+        Map.entry(32015, new String[]{"minecraft:block/glowstone", "minecraft:block/nether_portal"}),
+        // Enviromine 32051, MultiTileEntityMiniPortalEnviromine L129: frame Blocks.bedrock.
+        Map.entry(32051, new String[]{"minecraft:block/bedrock", "minecraft:block/nether_portal"}),
+        // Aroma 32096, MultiTileEntityMiniPortalAroma L129: frame fallback Blocks.stonebrick.
+        Map.entry(32096, new String[]{"minecraft:block/stone_bricks", "minecraft:block/nether_portal"}),
+        // CW2 Caveworld/Cavern/AquaCavern/Caveland/Cavenia 32097-32101: frame Blocks.mossy_cobblestone.
+        Map.entry(32097, new String[]{"minecraft:block/mossy_cobblestone", "minecraft:block/nether_portal"}),
+        Map.entry(32098, new String[]{"minecraft:block/mossy_cobblestone", "minecraft:block/nether_portal"}),
+        Map.entry(32099, new String[]{"minecraft:block/mossy_cobblestone", "minecraft:block/nether_portal"}),
+        Map.entry(32100, new String[]{"minecraft:block/mossy_cobblestone", "minecraft:block/nether_portal"}),
+        Map.entry(32101, new String[]{"minecraft:block/mossy_cobblestone", "minecraft:block/nether_portal"}),
+        // Alfheim 32052, MultiTileEntityMiniPortalAlfheim L131: frame fallback Blocks.planks meta 0.
+        Map.entry(32052, new String[]{"minecraft:block/oak_planks", "minecraft:block/nether_portal"}),
+        // Tropics 32053, MultiTileEntityMiniPortalTropics L128: frame fallback Blocks.planks SIDE_FRONT meta 0.
+        Map.entry(32053, new String[]{"minecraft:block/oak_planks", "minecraft:block/nether_portal"}),
+        // CandyCraft 32054, MultiTileEntityMiniPortalCandyCraft L129: frame fallback Blocks.quartz_block SIDE_FRONT.
+        Map.entry(32054, new String[]{"minecraft:block/quartz_block_side", "minecraft:block/nether_portal"}),
+        // DeepDark 32003, MultiTileEntityMiniPortalDeepDark L130: frame fallback Blocks.bedrock.
+        Map.entry(32003, new String[]{"minecraft:block/bedrock", "minecraft:block/nether_portal"}),
+        // EndOfTime 32004, MultiTileEntityMiniPortalEndOfTime L130: frame fallback Blocks.stonebrick meta 2.
+        Map.entry(32004, new String[]{"minecraft:block/cracked_stone_bricks", "minecraft:block/nether_portal"})
+    );
     /** Legacy iconset cube look (MultiTileEntityAneutronicFusion getTexture2 SIDES_VERTICAL). */
     private static JsonObject s9CubeBottomTopJson(String dir) {
         String base = "gt6modern:block/machine/" + dir + "/";

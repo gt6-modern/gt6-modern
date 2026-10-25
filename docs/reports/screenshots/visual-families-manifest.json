@@ -63,7 +63,7 @@
       "family": "plain-cube",
       "representative": "bale_crop",
       "blockstate": "assets/gt6modern/blockstates/bale_crop.json",
-      "members": 1622,
+      "members": 1603,
       "screenshot": null,
       "status": "pending-real-client"
     },
@@ -88,6 +88,14 @@
       "representative": "bumblelyzer",
       "blockstate": "assets/gt6modern/blockstates/bumblelyzer.json",
       "members": 54,
+      "screenshot": null,
+      "status": "pending-real-client"
+    },
+    {
+      "family": "translucent-elements",
+      "representative": "machine/portal/32000",
+      "blockstate": "assets/gt6modern/blockstates/machine/portal/32000.json",
+      "members": 19,
       "screenshot": null,
       "status": "pending-real-client"
     }

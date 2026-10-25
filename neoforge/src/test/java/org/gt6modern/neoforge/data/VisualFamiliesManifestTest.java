@@ -29,7 +29,7 @@ class VisualFamiliesManifestTest {
         "cross-plant", "custom-element-cutout", "liquid-fallback",
         "machine-oriented", "multi-variant", "multipart-connection",
         "plain-cube", "rotatable-pillar", "single-variant",
-        "top-bottom-side"
+        "top-bottom-side", "translucent-elements"
     );
 
     @Test
@@ -161,6 +161,29 @@ class VisualFamiliesManifestTest {
             source.contains("assert_family_screenshot_has_content"),
             "capture lane verifies family screenshots contain rendered pixels, not mere existence"
         );
+    }
+
+    /**
+     * P2-4 (#455): the translucent element models must be their own family with a portal
+     * representative. Before this split the nineteen miniature portals counted into
+     * {@code single-variant}, whose representative is a boiler tank, so the capture lane could
+     * never place a portal and the shape was never observed on a client.
+     */
+    @Test
+    void translucentElementFamilySelectsAPortalRepresentative() throws IOException {
+        JsonObject manifest = loadManifest();
+        JsonObject translucent = null;
+        for (var element : manifest.getAsJsonArray("families")) {
+            if (element.getAsJsonObject().get("family").getAsString()
+                    .equals("translucent-elements")) {
+                translucent = element.getAsJsonObject();
+            }
+        }
+        assertNotNull(translucent, "translucent-elements family present");
+        assertTrue(translucent.get("members").getAsInt() >= 19,
+            "at least the nineteen portal rows are in the family");
+        assertTrue(translucent.get("representative").getAsString().startsWith("machine/portal/"),
+            "representative is a portal row: " + translucent.get("representative"));
     }
 
     private static JsonObject loadManifest() throws IOException {
