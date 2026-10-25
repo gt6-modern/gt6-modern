@@ -1211,6 +1211,7 @@ public final class MachineBlockAssetsProvider implements DataProvider {
                     .toLowerCase(java.util.Locale.ROOT);
             }
             return new S9Model(s9CrossingJson(crossingSet), false);
+        }
         // Miniature portals: thirteen boxes, the pane plus twelve frame strips, with the vanilla
         // textures the legacy subclasses copy (frame, portal). Row -> {frame, portal}.
         String[] miniPortal = S9_MINI_PORTALS.get(tail);
@@ -1631,6 +1632,7 @@ public final class MachineBlockAssetsProvider implements DataProvider {
      * default case being the centre plate:
      * 0 the centre plate, 1-2 the two long arms, 3-10 the eight short arm segments.
      */
+    /**
      * Legacy miniature portal look ({@code MultiTileEntityMiniPortal.sBlockBounds}, L282-297, and
      * {@code sRenderedSides}, L299-314): thirteen render passes. Pass 0 is the inner pane box drawn
      * with the pane texture; passes 1-12 are the twelve frame strips drawn with the frame texture.
