@@ -5,7 +5,7 @@
     {
       "faces": {
         "down": {
-          "texture": "#all"
+          "texture": "#end"
         },
         "east": {
           "texture": "#all"
@@ -17,7 +17,7 @@
           "texture": "#all"
         },
         "up": {
-          "texture": "#all"
+          "texture": "#end"
         },
         "west": {
           "texture": "#all"
@@ -36,7 +36,8 @@
     }
   ],
   "textures": {
-    "all": "minecraft:block/ancient_debris",
-    "particle": "minecraft:block/ancient_debris"
+    "all": "minecraft:block/ancient_debris_side",
+    "end": "minecraft:block/ancient_debris_top",
+    "particle": "minecraft:block/ancient_debris_side"
   }
 }
