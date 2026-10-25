@@ -485,6 +485,42 @@ class MachineBlockAssetsProviderTest {
     }
 
     /**
+     * The electric laser absorbers 10151-10155 (MultiTileEntityLaserAbsorberElectric) declare
+     * the S4 front/back/side icon set with an overlay_active layer in
+     * machines/laserabsorbers/electric_laser. They previously fell through to the placeholder.
+     */
+    @Test
+    void laserAbsorberIdsResolveToTheirOwnCustomIconFamily() {
+        for (int tail = 10151; tail <= 10155; tail++) {
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
+                "gt6modern", "machine/laser_chain/" + tail);
+            MachineBlockAssetsProvider.S4Family family = MachineBlockAssetsProvider.s4Family(id);
+            assertTrue(family != null, "no S4 family for " + tail);
+            assertEquals("laserabsorbers/electric_laser", family.dir(), "family dir for " + tail);
+            assertEquals("colored", family.baseActive(), "base layer for " + tail);
+            assertEquals("overlay_active", family.overlayActive(), "overlay layer for " + tail);
+            assertEquals(null, MachineBlockAssetsProvider.s6GeneratorDir(id),
+                "id " + tail + " must not be a burning generator");
+        }
+        // A neighbouring non-absorber id must not claim the family.
+        assertEquals(null, MachineBlockAssetsProvider.s4Family(
+            ResourceLocation.fromNamespaceAndPath("gt6modern", "machine/basic_processing/20001")));
+
+        // The nine referenced textures must be packaged.
+        for (String layer : new String[] {"colored", "overlay", "overlay_active"}) {
+            for (String face : new String[] {"front", "back", "side"}) {
+                String path = "/assets/gt6modern/textures/block/machine/laserabsorbers/electric_laser/"
+                    + layer + "/" + face + ".png";
+                try (java.io.InputStream stream = MachineBlockAssetsProviderTest.class.getResourceAsStream(path)) {
+                    assertTrue(stream != null, "missing imported texture: " + path);
+                } catch (java.io.IOException exception) {
+                    throw new AssertionError(path, exception);
+                }
+            }
+        }
+    }
+
+    /**
      * The electric CO2 lasers 10101-10105 (MultiTileEntityLaserElectric) declare the S4
      * front/back/side icon set with an overlay_active layer in machines/lasers/laser_electric,
      * exactly like laser_flux. They previously fell through to the placeholder cube.
@@ -520,6 +556,7 @@ class MachineBlockAssetsProviderTest {
             }
         }
     }
+
 
     @Test void exactlyThirteenCustomGearboxesHaveDedicatedThreeResourceDispatch() throws Exception {
         var entries = MachineCatalog.loadDefault().entries().stream().filter(CustomGearboxAssets::handles).toList();

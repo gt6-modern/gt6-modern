@@ -833,6 +833,7 @@ public final class MachineBlockAssetsProvider implements DataProvider {
      * quantum_energizer_laser 10121-10125 (MultiTileEntityQuantumEnergizerLaser) in batch 5,
      * crystal_laser / crystal_laser_large 10130-10149 (MultiTileEntityCrystalCharger, 20 rows)
      * and zpm_electricity / zpm_quantum 11170-11171 (the ZPM dechargers) in batch 5, and
+     * laser_absorber_electric 10151-10155 (MultiTileEntityLaserAbsorberElectric) in batch 6.
      * laser_electric 10101-10105 (MultiTileEntityLaserElectric) in batch 6.
      * The electric motor and steam turbine legacy running overlays pick one of
      * overlay_active_{lf,ls,rf,rs} by runtime rotation direction/speed; D145 has no
@@ -905,6 +906,11 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         // overlay/overlay_active front/back/side set, under machines/quantumenergizer/quantum_laser.
         Map.entry("quantum_energizer_laser",
             new S4Family("quantumenergizer/quantum_laser", "colored", "overlay_active", true)),
+        // MultiTileEntityLaserAbsorberElectric (the laser absorbers 10151-10155) declares the same
+        // colored/overlay/overlay_active front/back/side set as the electric lasers, under
+        // machines/laserabsorbers/electric_laser.
+        Map.entry("laser_absorber_electric",
+            new S4Family("laserabsorbers/electric_laser", "colored", "overlay_active", true)),
         // MultiTileEntityLaserElectric (the electric CO2 lasers 10101-10105) declares the same
         // colored/overlay/overlay_active front/back/side set as laser_flux, in its own
         // machines/lasers/laser_electric directory.
@@ -2187,6 +2193,11 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         Map.entry(10121, "quantum_energizer_laser"), Map.entry(10122, "quantum_energizer_laser"),
         Map.entry(10123, "quantum_energizer_laser"), Map.entry(10124, "quantum_energizer_laser"),
         Map.entry(10125, "quantum_energizer_laser"),
+        // Electric laser absorbers (MultiTileEntityLaserAbsorberElectric), whose icons live in
+        // machines/laserabsorbers/electric_laser.
+        Map.entry(10151, "laser_absorber_electric"), Map.entry(10152, "laser_absorber_electric"),
+        Map.entry(10153, "laser_absorber_electric"), Map.entry(10154, "laser_absorber_electric"),
+        Map.entry(10155, "laser_absorber_electric"),
         // Electric CO2 lasers (MultiTileEntityLaserElectric): the loader registers 10101-10105
         // as the EU->LU conversion chain, whose icons live in machines/lasers/laser_electric.
         Map.entry(10101, "laser_electric"), Map.entry(10102, "laser_electric"), Map.entry(10103, "laser_electric"),
