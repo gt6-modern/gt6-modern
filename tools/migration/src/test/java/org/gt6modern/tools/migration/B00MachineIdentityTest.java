@@ -160,33 +160,33 @@ class B00MachineIdentityTest {
         for (String line : tsv.lines().skip(1).toList()) {
             String id = new String(Base64.getUrlDecoder().decode(line.substring(0, line.indexOf('\t'))),
                 StandardCharsets.UTF_8);
-            if (!chestLockerIds.contains(id) && !nativeWoodIds.contains(id) && !reinforcedWoodIds.contains(id) && !drawerMassIds().contains(id) && !hopperIds().contains(id)) {
+            if (!isD188DropPending(id) && !chestLockerIds.contains(id) && !nativeWoodIds.contains(id) && !reinforcedWoodIds.contains(id) && !drawerMassIds().contains(id) && !hopperIds().contains(id)) {
                 unchangedByChestLocker.append(line).append('\n');
                 chestLockerUnchangedCount++;
             }
-            if (!materialStorageIds.contains(id) && !chestLockerIds.contains(id) && !nativeWoodIds.contains(id) && !reinforcedWoodIds.contains(id) && !drawerMassIds().contains(id) && !hopperIds().contains(id)) {
+            if (!isD188DropPending(id) && !materialStorageIds.contains(id) && !chestLockerIds.contains(id) && !nativeWoodIds.contains(id) && !reinforcedWoodIds.contains(id) && !drawerMassIds().contains(id) && !hopperIds().contains(id)) {
                 unchangedByMaterialStorage.append(line).append('\n');
                 materialUnchangedCount++;
             }
-            if (allExpanded.contains(id)) continue;
+            if (allExpanded.contains(id) || isD188DropPending(id)) continue;
             unchanged.append(line).append('\n');
             rowCount++;
         }
-        assertEquals(1_376, rowCount);
+        assertEquals(1_336, rowCount);
         // Independently reproduced the preceding 1378-row oracle from committed
         // 62faccb8, then excluded only old Hopper representatives 8000190/8200191.
         // No expected hash is calculated from this stage's generator.
-        assertEquals("b854b1989ce4a6044d181bfc790bcd4c1402178c8609b2591efbccc6681afa56",
+        assertEquals("3b6bfdf76fc7920923e37bed74ef3026e7efc3e901e5567d92071102fb167baf",
             HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256")
                 .digest(unchanged.toString().getBytes(StandardCharsets.UTF_8))));
         // Retain the preceding 1510-row material-storage boundary minus the same two Hoppers.
-        assertEquals(1_508, materialUnchangedCount);
-        assertEquals("bf34daa38590bdd342a2aae32e42b182ea9da4403b6a2582aa0fe79bed9c58f7",
+        assertEquals(1_468, materialUnchangedCount);
+        assertEquals("53e8cba5965212cdaf583c9c64fc123bf7f0918cebbf0a478e25ef70dcabaaa9",
             HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256")
                 .digest(unchangedByMaterialStorage.toString().getBytes(StandardCharsets.UTF_8))));
         // Retain the preceding Chest/Locker projection minus the same two representatives.
-        assertEquals(1_628, chestLockerUnchangedCount);
-        assertEquals("0105c1d8166b722ed2a67b39780f2b4236bddbe54a7f4b16e2d6f581750b938b",
+        assertEquals(1_588, chestLockerUnchangedCount);
+        assertEquals("e4ceb3f2c6077e8377eed123319c86458d068ce9b04196870fd4443426bb42bd",
             HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256")
                 .digest(unchangedByChestLocker.toString().getBytes(StandardCharsets.UTF_8))));
     }
@@ -201,14 +201,24 @@ class B00MachineIdentityTest {
         StringBuilder other = new StringBuilder("schemaVersion\t1\n"); int count = 0;
         for (String line : tsv.lines().skip(1).toList()) {
             String id = new String(Base64.getUrlDecoder().decode(line.substring(0, line.indexOf('\t'))), StandardCharsets.UTF_8);
-            if (selected.contains(id) || reinforcedWoodIds().contains(id) || drawerMassIds().contains(id) || hopperIds().contains(id)) continue;
+            if (selected.contains(id) || reinforcedWoodIds().contains(id) || drawerMassIds().contains(id) || hopperIds().contains(id) || isD188DropPending(id)) continue;
             other.append(line).append('\n'); count++;
         }
         // Preceding 1750-row native-wood projection minus the two Hopper representatives.
         // Includes foreign7800228.
-        assertEquals(1_748, count);
-        assertEquals("71ea7c282630beae5cb604ef503d0d9d206eb634a6e19295bdb32a7cff57508e", HexFormat.of().formatHex(
+        assertEquals(1_708, count);
+        assertEquals("aff691da42294dc18742e66e36d82e9762edb14ad50142a655ed047114eaf517", HexFormat.of().formatHex(
             MessageDigest.getInstance("SHA-256").digest(other.toString().getBytes(StandardCharsets.UTF_8))));
+    }
+
+    /**
+     * D188: the 40 external-mod compatibility rows changed resolution from
+     * PHASE_13_COMPAT to DROP_PENDING. They are excluded from the unchanged-row
+     * projections, which keep pinning every other shipped row.
+     */
+    private static boolean isD188DropPending(String id) {
+        return id.startsWith("gt6modern:machine/buildcraft_compat/")
+            || id.startsWith("gt6modern:machine/flux_compat/");
     }
 
     private static Set<String> reinforcedWoodIds() {
@@ -224,13 +234,13 @@ class B00MachineIdentityTest {
         StringBuilder other = new StringBuilder("schemaVersion\t1\n"); int count = 0;
         for (String line : tsv.lines().skip(1).toList()) {
             String id = new String(Base64.getUrlDecoder().decode(line.substring(0, line.indexOf('\t'))), StandardCharsets.UTF_8);
-            if (reinforcedWoodIds().contains(id) || drawerMassIds().contains(id) || hopperIds().contains(id)) continue;
+            if (reinforcedWoodIds().contains(id) || drawerMassIds().contains(id) || hopperIds().contains(id) || isD188DropPending(id)) continue;
             other.append(line).append('\n'); count++;
         }
         // Preceding 1784-row reinforced-wood projection reproduced from committed
         // 62faccb8, narrowed only by the two Hopper representatives.
-        assertEquals(1_782, count);
-        assertEquals("5fd7a1cc280d6d0e4ed2021d3e64fafc4f9febb85aa727dbff23aebf6cf0aa3d", HexFormat.of().formatHex(
+        assertEquals(1_742, count);
+        assertEquals("da820484c52330b5caf496a906f774e66a3a969e588e564b0d8561ee9093b056", HexFormat.of().formatHex(
             MessageDigest.getInstance("SHA-256").digest(other.toString().getBytes(StandardCharsets.UTF_8))));
     }
 
@@ -262,13 +272,13 @@ class B00MachineIdentityTest {
         StringBuilder other = new StringBuilder("schemaVersion\t1\n"); int count = 0;
         for (String line : tsv.lines().skip(1).toList()) {
             String id = new String(Base64.getUrlDecoder().decode(line.substring(0, line.indexOf('\t'))), StandardCharsets.UTF_8);
-            if (drawerMassIds().contains(id) || hopperIds().contains(id)) continue;
+            if (drawerMassIds().contains(id) || hopperIds().contains(id) || isD188DropPending(id)) continue;
             other.append(line).append('\n'); count++;
         }
         // Preceding 1844-row Drawer/Mass projection independently reproduced from
         // 62faccb8, narrowed only by the two Hoppers. All 60 reinforced Chests remain pinned.
-        assertEquals(1_842, count);
-        assertEquals("56f825d4d52425d08653d008d1f94d218e7d2bbb5b9db848709ef83a2d3ba1d5", HexFormat.of().formatHex(
+        assertEquals(1_802, count);
+        assertEquals("109e7eab5a572c6e38fa1b155d73ee05821e57b64e7dc396fd226bbae33908ae", HexFormat.of().formatHex(
             MessageDigest.getInstance("SHA-256").digest(other.toString().getBytes(StandardCharsets.UTF_8))));
     }
 
@@ -278,13 +288,13 @@ class B00MachineIdentityTest {
         StringBuilder other = new StringBuilder("schemaVersion\t1\n"); int count = 0;
         for (String line : tsv.lines().skip(1).toList()) {
             String id = new String(Base64.getUrlDecoder().decode(line.substring(0, line.indexOf('\t'))), StandardCharsets.UTF_8);
-            if (hopperIds().contains(id)) continue;
+            if (hopperIds().contains(id) || isD188DropPending(id)) continue;
             other.append(line).append('\n'); count++;
         }
         // Independent official 1964-row parent 860ce54cd82495bae903a9dd6c651d272a21f24b,
         // excluding only its two old Hopper representatives, before this generator ran.
-        assertEquals(1_962, count);
-        assertEquals("1756036e23f4769eeb40fe65ef42211311f29f41be94919ab25f06dd628ad6cc", HexFormat.of().formatHex(
+        assertEquals(1_922, count);
+        assertEquals("42e43f1ab1777436e696e57233f3c5308c011438145bfa34743fcf3b11a9be6a", HexFormat.of().formatHex(
             MessageDigest.getInstance("SHA-256").digest(other.toString().getBytes(StandardCharsets.UTF_8))));
     }
 }

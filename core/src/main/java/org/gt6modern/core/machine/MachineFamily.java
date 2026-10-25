@@ -28,5 +28,19 @@ public enum MachineFamily {
     PLACEABLE,
     FLUX_COMPAT,
     BUILDCRAFT_COMPAT,
-    TRANSPORT
+    TRANSPORT;
+
+    /**
+     * Whether this family is delivered as modern machine blocks and items.
+     *
+     * <p>D188: {@link #FLUX_COMPAT} and {@link #BUILDCRAFT_COMPAT} describe legacy
+     * machines whose only behavioural contract is an external mod API (CoFH Redstone
+     * Flux, BuildCraft {@code ILaserTarget}). Neither API exists on 1.21.1, so those
+     * catalogue rows stay as migration evidence but are not registered, are given no
+     * BlockEntity, and must not attract presentation work. The enum values are
+     * retained because the generated catalogue references them.</p>
+     */
+    public boolean isModernRegistrationEligible() {
+        return this != FLUX_COMPAT && this != BUILDCRAFT_COMPAT;
+    }
 }

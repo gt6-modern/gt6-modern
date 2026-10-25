@@ -1,6 +1,70 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "neoforge_data": {
+            "color": "FFF0F0F5"
+          },
+          "texture": "#gearbox"
+        },
+        "east": {
+          "cullface": "east",
+          "neoforge_data": {
+            "color": "FFF0F0F5"
+          },
+          "texture": "#gearbox"
+        },
+        "north": {
+          "cullface": "north",
+          "neoforge_data": {
+            "color": "FFF0F0F5"
+          },
+          "texture": "#gearbox"
+        },
+        "south": {
+          "cullface": "south",
+          "neoforge_data": {
+            "color": "FFF0F0F5"
+          },
+          "texture": "#gearbox"
+        },
+        "up": {
+          "cullface": "up",
+          "neoforge_data": {
+            "color": "FFF0F0F5"
+          },
+          "texture": "#gearbox"
+        },
+        "west": {
+          "cullface": "west",
+          "neoforge_data": {
+            "color": "FFF0F0F5"
+          },
+          "texture": "#gearbox"
+        }
+      },
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout_mipped",
   "textures": {
-    "all": "gt6modern:block/machine/gearbox/gearbox"
+    "gear": "gt6modern:block/machine/gearbox/gear",
+    "gear_clockwise": "gt6modern:block/machine/gearbox/gear_clockwise",
+    "gear_counterclockwise": "gt6modern:block/machine/gearbox/gear_counterclockwise",
+    "gearbox": "gt6modern:block/machine/gearbox/gearbox",
+    "gearbox_axle": "gt6modern:block/machine/gearbox/gearbox_axle",
+    "particle": "gt6modern:block/machine/gearbox/gearbox"
   }
 }

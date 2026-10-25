@@ -522,6 +522,7 @@ public final class Gt6Blocks {
     public static Map<MachineFamily, java.util.List<ResourceLocation>> machineBlockIdsByFamily() {
         Map<MachineFamily, java.util.List<ResourceLocation>> result = new LinkedHashMap<>();
         for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
+            if (!entry.family().isModernRegistrationEligible()) continue; // D188
             if (entry.legacyId() == 10060 || entry.legacyId() == 10061 || isCatalogFluidStorage(entry) || isMeasuringPot(entry) || isBarometerGasCylinder(entry) || isPorcelainCup(entry)
                 || isCeramicJug(entry) || isThermos(entry)
                 || isBronzeDrum(entry)
@@ -545,6 +546,9 @@ public final class Gt6Blocks {
         MachineCatalog catalog = MachineCatalog.loadDefault();
         Map<ResourceLocation, Supplier<Block>> blocks = new LinkedHashMap<>();
         for (MachineCatalogEntry entry : catalog.entries()) {
+            // D188: legacy external-mod compatibility rows keep their catalogue identity
+            // but are not registered as modern blocks (no shell, no BlockEntity, no item).
+            if (!entry.family().isModernRegistrationEligible()) continue;
             ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
                 entry.id().namespace(), entry.id().path()
             );
@@ -674,6 +678,10 @@ public final class Gt6Blocks {
                     // Legacy pure texture subclasses of TileEntityBase10EnergyBatBox (S6).
                     || entry.legacyClass().equals("MultiTileEntityCrystalCharger")
                     || entry.legacyClass().equals("MultiTileEntityCrystalChargerLarge")) ? new BatteryBoxBlock(
+                    BlockBehaviour.Properties.of()
+                        .strength(parseFloat(entry.hardness(), 4.0F), parseFloat(entry.resistance(), 6.0F))
+                        .sound(SoundType.METAL), entry
+                ) : org.gt6modern.core.machine.CustomGearboxDefinition.handles(entry) ? new org.gt6modern.neoforge.machine.CustomGearboxBlock(
                     BlockBehaviour.Properties.of()
                         .strength(parseFloat(entry.hardness(), 4.0F), parseFloat(entry.resistance(), 6.0F))
                         .sound(SoundType.METAL), entry

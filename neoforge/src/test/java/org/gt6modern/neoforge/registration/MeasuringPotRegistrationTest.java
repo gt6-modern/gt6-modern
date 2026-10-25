@@ -51,7 +51,14 @@ class MeasuringPotRegistrationTest {
                 assertTrue(Gt6BlockEntities.familyType(MachineFamily.FLUID_TANK).isValid(Gt6Blocks.machineBlocks().get(id).get().defaultBlockState()));
             }
         }
-        assertEquals(MachineCatalog.loadDefault().size(), Gt6Blocks.machineBlocks().size());
+        // D188: exactly 40 catalogue rows are deliberately not registered. Pin the
+        // concrete number rather than re-using the eligibility predicate, so this
+        // assertion can still fail if the publication filter were removed.
+        assertEquals(2_082 - 40, Gt6Blocks.machineBlocks().size());
+        assertEquals(40, MachineCatalog.loadDefault().entries().stream()
+            .filter(entry -> entry.family() == MachineFamily.FLUX_COMPAT
+                || entry.family() == MachineFamily.BUILDCRAFT_COMPAT)
+            .count());
     }
 
     @Test

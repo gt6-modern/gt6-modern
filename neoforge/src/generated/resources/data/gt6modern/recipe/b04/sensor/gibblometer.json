@@ -1,0 +1,160 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "B": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:tin_alloy"
+        },
+        "items": "gt6modern:form_bolt"
+      }
+    },
+    "P": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:tin_alloy"
+        },
+        "items": "gt6modern:form_plate_double"
+      }
+    },
+    "W": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:red_alloy"
+        },
+        "items": "gt6modern:form_wire_fine"
+      }
+    },
+    "X": {
+      "ingredient": [
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:milky_quartz"
+          },
+          "items": "gt6modern:form_gem"
+        },
+        {
+          "item": "minecraft:quartz"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:void_quartz"
+          },
+          "items": "gt6modern:form_gem"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:sunny_quartz"
+          },
+          "items": "gt6modern:form_gem"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:lavender_quartz"
+          },
+          "items": "gt6modern:form_gem"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:red_quartz"
+          },
+          "items": "gt6modern:form_gem"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:blaze_quartz"
+          },
+          "items": "gt6modern:form_gem"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:smokey_quartz"
+          },
+          "items": "gt6modern:form_gem"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:mana_quartz"
+          },
+          "items": "gt6modern:form_gem"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:elven_quartz"
+          },
+          "items": "gt6modern:form_gem"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:quartz_black"
+          },
+          "items": "gt6modern:form_gem"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:certus_quartz"
+          },
+          "items": "gt6modern:form_gem"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:charged_certus_quartz"
+          },
+          "items": "gt6modern:form_gem"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:fluix"
+          },
+          "items": "gt6modern:form_gem"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:quartzite"
+          },
+          "items": "gt6modern:form_gem"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:glass"
+          },
+          "items": "gt6modern:form_gem"
+        }
+      ]
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "WPW",
+    "BXB",
+    "WPW"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:machine/sensor/31001"
+  },
+  "source": {
+    "legacyLines": "1982",
+    "legacyPath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
+    "legacySymbol": "aRegistry.add",
+    "sourceEntryKey": "source/src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java#L1982#aRegistry.add@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}

@@ -13,10 +13,11 @@
     "UNREVIEWED": 20756,
     "PARTIALLY_MIGRATED": 2898,
     "CANONICAL_ALIAS": 0,
+    "DROP_PENDING": 57,
     "INTENTIONAL_DROP": 7,
     "MIGRATED": 4244,
     "MODERN_REPLACEMENT": 701,
-    "PHASE_13_COMPAT": 513
+    "PHASE_13_COMPAT": 456
   },
   "categories": {
     "materials": {
@@ -28,6 +29,7 @@
         "UNREVIEWED": 0,
         "PARTIALLY_MIGRATED": 0,
         "CANONICAL_ALIAS": 0,
+        "DROP_PENDING": 0,
         "INTENTIONAL_DROP": 0,
         "MIGRATED": 1373,
         "MODERN_REPLACEMENT": 0,
@@ -43,6 +45,7 @@
         "UNREVIEWED": 0,
         "PARTIALLY_MIGRATED": 0,
         "CANONICAL_ALIAS": 0,
+        "DROP_PENDING": 0,
         "INTENTIONAL_DROP": 0,
         "MIGRATED": 452,
         "MODERN_REPLACEMENT": 0,
@@ -58,6 +61,7 @@
         "UNREVIEWED": 1078,
         "PARTIALLY_MIGRATED": 1608,
         "CANONICAL_ALIAS": 0,
+        "DROP_PENDING": 0,
         "INTENTIONAL_DROP": 7,
         "MIGRATED": 235,
         "MODERN_REPLACEMENT": 26,
@@ -73,10 +77,11 @@
         "UNREVIEWED": 0,
         "PARTIALLY_MIGRATED": 0,
         "CANONICAL_ALIAS": 0,
+        "DROP_PENDING": 8,
         "INTENTIONAL_DROP": 0,
         "MIGRATED": 224,
         "MODERN_REPLACEMENT": 23,
-        "PHASE_13_COMPAT": 8
+        "PHASE_13_COMPAT": 0
       }
     },
     "fluids": {
@@ -88,6 +93,7 @@
         "UNREVIEWED": 0,
         "PARTIALLY_MIGRATED": 0,
         "CANONICAL_ALIAS": 0,
+        "DROP_PENDING": 0,
         "INTENTIONAL_DROP": 0,
         "MIGRATED": 335,
         "MODERN_REPLACEMENT": 2,
@@ -103,6 +109,7 @@
         "UNREVIEWED": 0,
         "PARTIALLY_MIGRATED": 0,
         "CANONICAL_ALIAS": 0,
+        "DROP_PENDING": 0,
         "INTENTIONAL_DROP": 0,
         "MIGRATED": 78,
         "MODERN_REPLACEMENT": 0,
@@ -118,6 +125,7 @@
         "UNREVIEWED": 337,
         "PARTIALLY_MIGRATED": 0,
         "CANONICAL_ALIAS": 0,
+        "DROP_PENDING": 0,
         "INTENTIONAL_DROP": 0,
         "MIGRATED": 9,
         "MODERN_REPLACEMENT": 0,
@@ -133,6 +141,7 @@
         "UNREVIEWED": 0,
         "PARTIALLY_MIGRATED": 1123,
         "CANONICAL_ALIAS": 0,
+        "DROP_PENDING": 0,
         "INTENTIONAL_DROP": 0,
         "MIGRATED": 0,
         "MODERN_REPLACEMENT": 0,
@@ -148,6 +157,7 @@
         "UNREVIEWED": 0,
         "PARTIALLY_MIGRATED": 167,
         "CANONICAL_ALIAS": 0,
+        "DROP_PENDING": 0,
         "INTENTIONAL_DROP": 0,
         "MIGRATED": 0,
         "MODERN_REPLACEMENT": 0,
@@ -163,10 +173,11 @@
         "UNREVIEWED": 0,
         "PARTIALLY_MIGRATED": 0,
         "CANONICAL_ALIAS": 0,
+        "DROP_PENDING": 40,
         "INTENTIONAL_DROP": 0,
         "MIGRATED": 1314,
         "MODERN_REPLACEMENT": 0,
-        "PHASE_13_COMPAT": 40
+        "PHASE_13_COMPAT": 0
       }
     },
     "entities": {
@@ -178,6 +189,7 @@
         "UNREVIEWED": 4,
         "PARTIALLY_MIGRATED": 0,
         "CANONICAL_ALIAS": 0,
+        "DROP_PENDING": 0,
         "INTENTIONAL_DROP": 0,
         "MIGRATED": 0,
         "MODERN_REPLACEMENT": 0,
@@ -193,10 +205,11 @@
         "UNREVIEWED": 0,
         "PARTIALLY_MIGRATED": 0,
         "CANONICAL_ALIAS": 0,
+        "DROP_PENDING": 9,
         "INTENTIONAL_DROP": 0,
         "MIGRATED": 62,
         "MODERN_REPLACEMENT": 10,
-        "PHASE_13_COMPAT": 10
+        "PHASE_13_COMPAT": 1
       }
     },
     "assets": {
@@ -208,6 +221,7 @@
         "UNREVIEWED": 19337,
         "PARTIALLY_MIGRATED": 0,
         "CANONICAL_ALIAS": 0,
+        "DROP_PENDING": 0,
         "INTENTIONAL_DROP": 0,
         "MIGRATED": 162,
         "MODERN_REPLACEMENT": 640,

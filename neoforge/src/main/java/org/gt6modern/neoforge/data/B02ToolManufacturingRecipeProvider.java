@@ -11,7 +11,7 @@ import net.minecraft.data.PackOutput;
 import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.recipe.rule.RuleMaterialProfiles;
 
-/** Source-backed Stone hardhammer bootstrap and Iron hammer-head manufacture, using existing tool state. */
+/** Source-backed low-tier hand manufacturing, using the existing paid-tool and anvil runtime. */
 public final class B02ToolManufacturingRecipeProvider implements DataProvider {
     private static final String SOURCE = "src/main/java/gregtech/loaders/a/Loader_Tools.java";
     private static final String PIN = "3703e40308c8c030763fd6297dea8b210d2a77b1";
@@ -48,8 +48,55 @@ public final class B02ToolManufacturingRecipeProvider implements DataProvider {
         ingredients.add(item("minecraft:stick"));
         iron.add("ingredients", ingredients);
         iron.add("result", hammer("iron"));
+        var anvil = shaped("src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
+            2185, "MultiTileEntityAnvil", List.of("RRR", "hR ", "RRR"), false);
+        var anvilKeys = new JsonObject();
+        anvilKeys.add("R", item("minecraft:stone"));
+        anvilKeys.add("h", tool("craftingToolHardHammer"));
+        anvil.add("key", anvilKeys);
+        anvil.add("result", result("gt6modern:machine/tool_machine/32025"));
+
+        var knife = shaped(SOURCE, 258, "KNIFE", List.of("SX"), true);
+        var knifeKeys = new JsonObject();
+        knifeKeys.add("S", item("minecraft:stick"));
+        knifeKeys.add("X", item("minecraft:flint"));
+        knife.add("key", knifeKeys);
+        knife.add("result", toolResult("knife", "flint", "wood"));
+
+        var fileHead = shaped(SOURCE, 304, "toolHeadFile", List.of(" P ", " Pk"), false);
+        var fileHeadKeys = new JsonObject();
+        fileHeadKeys.add("P", material("iron", "plate"));
+        fileHeadKeys.add("k", tool("craftingToolKnife"));
+        fileHead.add("key", fileHeadKeys);
+        fileHead.add("result", materialResult("tool_head_file", "iron"));
+
+        var file = recipe(SOURCE, 347, "FILE", "gt6modern:source_shapeless");
+        var fileIngredients = new JsonArray();
+        fileIngredients.add(material("iron", "tool_head_file"));
+        fileIngredients.add(item("minecraft:stick"));
+        file.add("ingredients", fileIngredients);
+        file.add("result", toolResult("file", "iron", "wood"));
+
+        var stick = shaped("src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
+            418, "stick.addListener", List.of("X ", " f"), false);
+        var stickKeys = new JsonObject();
+        stickKeys.add("X", item("minecraft:iron_ingot"));
+        stickKeys.add("f", tool("craftingToolFile"));
+        stick.add("key", stickKeys);
+        stick.add("result", materialResult("stick", "iron"));
+
+        var wrench = shaped(SOURCE, 310, "WRENCH", List.of("PhP", " P ", " P "), false);
+        var wrenchKeys = new JsonObject();
+        wrenchKeys.add("P", material("iron", "plate"));
+        wrenchKeys.add("h", tool("craftingToolHardHammer"));
+        wrench.add("key", wrenchKeys);
+        // OreProcessing_Tool uses the primary material as its handle when mUseNormalHandle=false.
+        wrench.add("result", toolResult("wrench", "iron", "iron"));
         return CompletableFuture.allOf(save(cache, "stone_hardhammer", stone),
-            save(cache, "iron_hammer_head", head), save(cache, "iron_hardhammer", iron));
+            save(cache, "iron_hammer_head", head), save(cache, "iron_hardhammer", iron),
+            save(cache, "stone_anvil", anvil), save(cache, "flint_knife", knife),
+            save(cache, "iron_file_head", fileHead), save(cache, "iron_file", file),
+            save(cache, "iron_stick", stick), save(cache, "iron_wrench", wrench));
     }
 
     private CompletableFuture<?> save(CachedOutput cache, String name, JsonObject recipe) {
@@ -58,7 +105,11 @@ public final class B02ToolManufacturingRecipeProvider implements DataProvider {
     }
 
     private static JsonObject shaped(int line, List<String> rows, boolean mirrored) {
-        var recipe = recipe(line, "gt6modern:source_crafting");
+        return shaped(SOURCE, line, "HARDHAMMER", rows, mirrored);
+    }
+
+    private static JsonObject shaped(String path, int line, String symbol, List<String> rows, boolean mirrored) {
+        var recipe = recipe(path, line, symbol, "gt6modern:source_crafting");
         var pattern = new JsonArray();
         rows.forEach(pattern::add);
         recipe.add("pattern", pattern);
@@ -67,33 +118,55 @@ public final class B02ToolManufacturingRecipeProvider implements DataProvider {
     }
 
     private static JsonObject recipe(int line, String type) {
+        return recipe(SOURCE, line, "HARDHAMMER", type);
+    }
+
+    private static JsonObject recipe(String path, int line, String symbol, String type) {
         var recipe = new JsonObject();
         recipe.addProperty("type", type);
         var source = new JsonObject();
-        source.addProperty("sourceEntryKey", "source/" + SOURCE + "#L" + line + "#HARDHAMMER@" + PIN);
-        source.addProperty("legacyPath", SOURCE);
+        source.addProperty("sourceEntryKey", "source/" + path + "#L" + line + "#" + symbol + "@" + PIN);
+        source.addProperty("legacyPath", path);
         source.addProperty("legacyLines", Integer.toString(line));
-        source.addProperty("legacySymbol", "HARDHAMMER");
+        source.addProperty("legacySymbol", symbol);
         recipe.add("source", source);
         return recipe;
     }
 
     private static JsonObject hammer(String primary) {
-        var result = result("gt6modern:standalone_tool_hardhammer");
+        return toolResult("hardhammer", primary, "wood");
+    }
+
+    private static JsonObject toolResult(String form, String primary, String secondary) {
+        var result = result("gt6modern:standalone_tool_" + form);
         var state = new JsonObject();
         state.addProperty("version", 1);
         state.addProperty("primary_material", "gt6modern:" + primary);
-        state.addProperty("secondary_material", "gt6modern:wood");
+        state.addProperty("secondary_material", "gt6modern:" + secondary);
         state.addProperty("maximum_durability", RuleMaterialProfiles.toolDurability(MaterialId.gt6Modern(primary)) * 100);
         state.addProperty("damage", 0);
         state.addProperty("stored_energy", 0);
         state.addProperty("energy_capacity", 0);
         state.addProperty("voltage", 0);
-        state.addProperty("mode", "hardhammer");
+        state.addProperty("mode", form);
         var components = new JsonObject();
         components.add("gt6modern:tool_state", state);
         result.add("components", components);
         return result;
+    }
+
+    private static JsonObject materialResult(String form, String material) {
+        var result = result("gt6modern:form_" + form);
+        var components = new JsonObject();
+        components.addProperty("gt6modern:material_id", "gt6modern:" + material);
+        result.add("components", components);
+        return result;
+    }
+
+    private static JsonObject tool(String name) {
+        var binding = new JsonObject();
+        binding.addProperty("tool", name);
+        return binding;
     }
 
     private static JsonObject result(String id) {
