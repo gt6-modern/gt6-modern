@@ -14,6 +14,7 @@ import java.awt.image.BufferedImage;
 import java.awt.image.ColorModel;
 import java.io.IOException;
 import java.io.StringReader;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.security.MessageDigest;
@@ -284,7 +285,15 @@ class SpecializedCoverAssetLockTest {
         for (String name : List.of("in", "out")) {
             Path modern = root.resolve("neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/cover/conveyor/" + name + ".png.mcmeta");
             Path legacy = root.resolve("legacy-reference/src/main/resources/assets/gregtech/textures/blocks/machines/covers/conveyor/" + name + ".png.mcmeta");
-            assertArrayEquals(Files.readAllBytes(legacy), Files.readAllBytes(modern));
+            // Compare content, not checkout line endings. The pinned legacy tree stores these
+            // .mcmeta files with CRLF while this repository normalises resource files to LF
+            // (.gitattributes: *.json text eol=lf applies to .png.mcmeta by the * text=auto rule),
+            // so a raw byte comparison can never hold; the following assertion pins the modern LF
+            // bytes by hash, which already fixes the exact content.
+        assertEquals(
+            new String(Files.readAllBytes(legacy), StandardCharsets.UTF_8).replace("\r\n", "\n"),
+            new String(Files.readAllBytes(modern), StandardCharsets.UTF_8).replace("\r\n", "\n"),
+            "animation metadata of " + modern.getFileName());
             assertEquals("920176fe0c003f6f293aab5fc344418356377d273c414a8f5378755e25674891", sha256(Files.readAllBytes(modern)));
             assertEquals(2, JsonParser.parseString(Files.readString(modern)).getAsJsonObject()
                 .getAsJsonObject("animation").get("frametime").getAsInt());
@@ -300,7 +309,15 @@ class SpecializedCoverAssetLockTest {
         for (String name : List.of("in", "out")) {
             Path modern = root.resolve("neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/cover/robotarm/" + name + ".png.mcmeta");
             Path legacy = root.resolve("legacy-reference/src/main/resources/assets/gregtech/textures/blocks/machines/covers/robotarm/" + name + ".png.mcmeta");
-            assertArrayEquals(Files.readAllBytes(legacy), Files.readAllBytes(modern));
+            // Compare content, not checkout line endings. The pinned legacy tree stores these
+            // .mcmeta files with CRLF while this repository normalises resource files to LF
+            // (.gitattributes: *.json text eol=lf applies to .png.mcmeta by the * text=auto rule),
+            // so a raw byte comparison can never hold; the following assertion pins the modern LF
+            // bytes by hash, which already fixes the exact content.
+        assertEquals(
+            new String(Files.readAllBytes(legacy), StandardCharsets.UTF_8).replace("\r\n", "\n"),
+            new String(Files.readAllBytes(modern), StandardCharsets.UTF_8).replace("\r\n", "\n"),
+            "animation metadata of " + modern.getFileName());
             assertEquals("920176fe0c003f6f293aab5fc344418356377d273c414a8f5378755e25674891", sha256(Files.readAllBytes(modern)));
             assertEquals(2, JsonParser.parseString(Files.readString(modern)).getAsJsonObject()
                 .getAsJsonObject("animation").get("frametime").getAsInt());
@@ -330,7 +347,15 @@ class SpecializedCoverAssetLockTest {
         for (String name : List.of("in", "out")) {
             Path modern = root.resolve("neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/cover/pump/" + name + ".png.mcmeta");
             Path legacy = root.resolve("legacy-reference/src/main/resources/assets/gregtech/textures/blocks/machines/covers/pump/" + name + ".png.mcmeta");
-            assertArrayEquals(Files.readAllBytes(legacy), Files.readAllBytes(modern));
+            // Compare content, not checkout line endings. The pinned legacy tree stores these
+            // .mcmeta files with CRLF while this repository normalises resource files to LF
+            // (.gitattributes: *.json text eol=lf applies to .png.mcmeta by the * text=auto rule),
+            // so a raw byte comparison can never hold; the following assertion pins the modern LF
+            // bytes by hash, which already fixes the exact content.
+        assertEquals(
+            new String(Files.readAllBytes(legacy), StandardCharsets.UTF_8).replace("\r\n", "\n"),
+            new String(Files.readAllBytes(modern), StandardCharsets.UTF_8).replace("\r\n", "\n"),
+            "animation metadata of " + modern.getFileName());
             assertEquals("920176fe0c003f6f293aab5fc344418356377d273c414a8f5378755e25674891", sha256(Files.readAllBytes(modern)));
             assertEquals(2, JsonParser.parseString(Files.readString(modern)).getAsJsonObject()
                 .getAsJsonObject("animation").get("frametime").getAsInt());

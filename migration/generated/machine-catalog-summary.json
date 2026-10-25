@@ -31,8 +31,8 @@
     "transport": 12
   },
   "resolutions": {
-    "MIGRATED": 2042,
-    "PHASE_13_COMPAT": 40
+    "DROP_PENDING": 40,
+    "MIGRATED": 2042
   },
   "recipeMappedMachineCount": 321,
   "energyAcceptedMachineCount": 517,

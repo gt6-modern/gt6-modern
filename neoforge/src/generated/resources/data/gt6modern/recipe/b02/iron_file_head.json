@@ -1,0 +1,35 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "P": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:iron"
+        },
+        "items": "gt6modern:form_plate"
+      }
+    },
+    "k": {
+      "tool": "craftingToolKnife"
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    " P ",
+    " Pk"
+  ],
+  "result": {
+    "components": {
+      "gt6modern:material_id": "gt6modern:iron"
+    },
+    "count": 1,
+    "id": "gt6modern:form_tool_head_file"
+  },
+  "source": {
+    "legacyLines": "304",
+    "legacyPath": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+    "legacySymbol": "toolHeadFile",
+    "sourceEntryKey": "source/src/main/java/gregtech/loaders/a/Loader_Tools.java#L304#toolHeadFile@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}

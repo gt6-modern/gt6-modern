@@ -59,27 +59,24 @@ class VisualFamiliesManifestTest {
         }
         assertEquals(EXPECTED_FAMILIES, seen.stream().sorted().toList(),
             "family census must match the derivation script");
-        // R1: the census must cover the FULL blockstate surface including the
-        // machine/ and transport/ subtrees (3,178 of the 9,868 blockstates).
-        // The former check asked whether some *representative* id contained "/".
-        // That was only ever a proxy for this rule, and it was too strong: the
-        // derivation picks the lexicographically-first member, so a machine
-        // family whose first member is a top-level block loses the proxy while
-        // keeping every machine member in the census (the bumblelyzer analyzer
-        // did exactly that). Check the membership directly instead: the parsed
-        // census must account for every generated blockstate on disk, and the
-        // machine/ and transport/ subtrees must contribute to it. A derivation
-        // that stopped recursing into machine/ would keep the on-disk count while
-        // the census total fell short, so the guard keeps its discriminating power.
+        // R1: the census must cover the FULL blockstate surface including
+        // the machine/ and transport/ subtrees.
+        //
+        // This used to be asserted as "at least one representative contains a
+        // slash", i.e. is a machine/ or transport/ id. That check only held by
+        // alphabetical luck (a family's representative is its first member by
+        // sort order): once bumble_hive joined single-variant it sorted ahead of
+        // machine/boiler_tank/1200 and the assertion broke even though nothing
+        // was lost. Counting the surface directly is order-independent and
+        // strictly stronger - it fails if any blockstate is dropped anywhere,
+        // subtrees included.
+        long generated = countGeneratedBlockstates();
+        assertEquals(generated, members,
+            "manifest members must sum to every generated blockstate, subtree included");
         assertTrue(members >= 3240, "member census covers the full blockstate surface");
         assertTrue(
             manifest.has("skipped") && manifest.getAsJsonArray("skipped").isEmpty(),
             "no blockstate may be silently skipped (skips are recorded in manifest.skipped)"
-        );
-        assertEquals(
-            countGeneratedBlockstates(),
-            members,
-            "census members must equal every generated blockstate, machine/ and transport/ included"
         );
         assertTrue(
             countBlockstatesUnder("machine") > 0 && countBlockstatesUnder("transport") > 0,

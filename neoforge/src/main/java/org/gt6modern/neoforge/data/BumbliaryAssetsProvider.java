@@ -24,9 +24,12 @@ import org.gt6modern.core.Gt6ModernCore;
  * {@code overlay_active/front.png.mcmeta} sheet is not wired: these blockstates carry no
  * machine-state channel yet, so idle and running share the static overlay (D183).</p>
  *
- * <p>The two Bumbliary tool blocks are a different legacy art family
- * ({@code machines/tools/bumbliary}, MTEs 32741/32007) that this batch does not import, so
- * they keep the vanilla beehive placeholder.</p>
+ * <p>D184: the two Bumbliary variants are the player-facing host for the legacy
+ * 32741 / 32007 blocks, and {@code MultiTileEntityBumbliary[Advanced].getTexture2}
+ * composites {@code sColoreds[FACES_TBS[aSide]]} (multiplied by the row's {@code mRGBa})
+ * with {@code sOverlays[FACES_TBS[aSide]]}. Their block model therefore uses the pinned
+ * legacy art imported under {@code textures/block/machine/tools/bumbliary[ _adv]}, with a
+ * coincident overlay element, instead of the vanilla beehive placeholder.</p>
  */
 public final class BumbliaryAssetsProvider implements DataProvider {
 
@@ -52,9 +55,9 @@ public final class BumbliaryAssetsProvider implements DataProvider {
             // D187: BumbliaryBlock declares no FACING property, so a facing-keyed blockstate
             // would have no state to match. These two keep the single default variant.
             writes.add(DataProvider.saveStable(cache, defaultBlockstateJson(path), blockstatePath(path)));
-            // The Bumbliary art set is not imported on this branch (it belongs to the
-            // bumbliary/bumblehive batch), so these two keep the vanilla beehive placeholder.
-            writes.add(DataProvider.saveStable(cache, placeholderBlockModelJson(), blockModelPath(path)));
+            // D184: the two Bumbliary variants use the pinned legacy art imported by
+            // the bumbliary/bumblehive batch, so blockModelJson(path) resolves their directory.
+            writes.add(DataProvider.saveStable(cache, blockModelJson(path), blockModelPath(path)));
             writes.add(DataProvider.saveStable(cache, itemModelJson(path), itemModelPath(path)));
         }
         for (String path : BUMBLELYZER_TIERS) {
@@ -104,7 +107,25 @@ public final class BumbliaryAssetsProvider implements DataProvider {
         return root;
     }
 
-    private static JsonObject placeholderBlockModelJson() {
+    /**
+     * Legacy art directory for a Bumbliary variant, or {@code null} when this path keeps the
+     * pre-existing vanilla-beehive placeholder (the five Bumblelyzer tiers, owned by the
+     * separate bumblelyzer batch).
+     */
+    private static String legacyArtDirectory(String path) {
+        return switch (path) {
+            case "bumbliary" -> "tools/bumbliary";
+            case "bumbliary_advanced" -> "tools/bumbliary_adv";
+            default -> null;
+        };
+    }
+
+    static JsonObject blockModelJson(String path) {
+        String dir = legacyArtDirectory(path);
+        if (dir != null) {
+            // Legacy leaf names are top/bottom/sides for both bumbliary variants.
+            return BeeCubeModel.coloredOverlayCube(dir, "top", "bottom", "sides");
+        }
         JsonObject textures = new JsonObject();
         textures.addProperty("particle", "minecraft:block/beehive_side");
         textures.addProperty("bottom", "minecraft:block/beehive_end");

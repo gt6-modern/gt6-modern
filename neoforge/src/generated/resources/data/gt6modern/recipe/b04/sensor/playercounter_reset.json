@@ -1,0 +1,20 @@
+{
+  "type": "gt6modern:source_shapeless",
+  "ingredients": [
+    {
+      "ingredient": {
+        "item": "gt6modern:machine/sensor/31017"
+      }
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:machine/sensor/31017"
+  },
+  "source": {
+    "legacyLines": "1994",
+    "legacyPath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
+    "legacySymbol": "CR.shapeless",
+    "sourceEntryKey": "source/src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java#L1994#CR.shapeless@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}
