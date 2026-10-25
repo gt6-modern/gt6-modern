@@ -1347,6 +1347,22 @@ The B04 composed candidate has eight real screen classes. MechanicalSafeScreen w
 - **Multiblock authority:** Pinned MultiTileEntityMultiBlockPart:199–213,480–490 requires a valid formed target and forwards progress without item/fluid mode filtering. Reuse current binding plus loaded/current controller identity, structure id and reverse membership. Sensor reads do not mutate/recheck formation. Only an existing successful processing-controller structure recheck may restore missing bindings to loaded current parts after reconstruction. Direct controller retained task reads remain meaningful while unformed, with completion expiration enforced by world time.
 - **Coke Oven routing correction:** Native validation found catalog 17000's `cokeoven` map did not reach existing canonical `coke_oven` / `source_0775`. The existing BasicProcessingConfig alias chain now corrects that identity, with real catalog/registered-recipe canonical-coal admission and matching regression. Recipes, energy, shape and NBT are unchanged. This is a bug fix, not a new intentional gameplay difference.
 - **Evidence:** Published code `3a9e0eab9f7c351f9a935c5ee57646400711b508` and local `fa5512dbebea8261b5a92e84f888ca73a914ab65` share tree `3897c9970022576fe1eda94b580847111b8c19a1`; Codex reviewed that code head without findings. The alias-corrected tree passed 32 focused tests, real Coke Oven, two physical reconstruction cases and A/B/C across three JVMs. The earlier 104 focused/4,964 full Java results and two ordinary Canner native cases remain attributed to `06bb58603ce6b9a29c8a5a0bd628828867951878`, not relabeled as new-head reruns. Hosted run 39016196286 attempt 1 failed after runner shutdown and remains retained; attempt 2 completed SUCCESS for published `3a9e0eab9f7c`. Its raw JUnit artifact confirms 1,020 suites / 4,965 tests with zero failures/errors/skips, so product-head full test/build is PASS. Artifact identity, module counts and ZIP SHA-256 are recorded in PARITY_MATRIX. The exact run/source ledger is in PARITY_MATRIX. Brass #439 and coordination #440/#449 are merged; PR #447 and any subsequent documentation head retain their normal review/CI/merge gates. Missing providers, real multiplayer/disconnect acceptance and full B04/B07 completion remain outstanding.
+### D190 - The electric AutoTool running overlay is not reachable yet (2026-10-16)
+
+**Context.** MultiTileEntityAutoToolHammer (15001-15004) and MultiTileEntityAutoToolIgniter
+(15010-15015) each declare their own CustomIcon set under machines/autotools: the hammer names
+front/back/side, the igniter only front/side. Both are hosted by AutoToolBlock, whose state
+definition exposes the six-valued facing property and no machine_state.
+
+**Decision.** Render the imported colored/overlay art through the S4 shape, with the igniter's
+family reporting hasBack=false so its back faces reuse the side texture. The running overlay is
+not ported: the modern side has no machine_state channel on AutoToolBlock, so the idle/active
+swap that the legacy render passes perform is unreachable in this batch.
+
+**Consequence.** The art is already packaged, so closing the gap later needs only the state
+channel, not a re-import.
+
+**Links.** docs/topics/ASSET_PROVENANCE.md (S9 autotools hammer and igniter)
 ### D175 - The turbine and dynamo mains keep their static shell; the running overlay is not ported (2026-10-16)
 
 **Context.** TileEntityBase10MultiBlockBase renders the multiblockmains shell from the
