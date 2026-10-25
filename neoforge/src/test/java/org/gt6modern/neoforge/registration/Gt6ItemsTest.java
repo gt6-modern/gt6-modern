@@ -58,7 +58,8 @@ class Gt6ItemsTest {
         // asphalt, CFoam, reinforced-concrete, concrete and two glass slabs.
         assertEquals(101 + 4 + 6, Gt6Items.catalogBlockItems().size());
         assertEquals(1_096, Gt6Items.catalogTransportItems().size());
-        assertEquals(2_082, Gt6Items.catalogMachineBlockItems().size());
+        // D188: the 40 legacy external-mod compatibility rows are not registered.
+        assertEquals(2_082 - 40, Gt6Items.catalogMachineBlockItems().size());
         assertEquals(681, Gt6Items.fluidBuckets().size());
         assertEquals(
             Gt6Blocks.oreBlocks().keySet(),
