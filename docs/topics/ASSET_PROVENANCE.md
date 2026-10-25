@@ -3472,6 +3472,85 @@ plain, ambient lighting, existing source-coordinate single-chest geometry and
 cubic lid hinge. Its closed item model uses the same source UVs and tint rule.
 The colored bytes match wood reinforcement; the distinct loot plain atlas is
 retained. The material Chest/Locker family remains exactly 180 entries.
+
+## B10 Bumbliary / Advanced Bumbliary / Bumble Hive three-row art (2026-10-21)
+
+Pinned `GregTech6/gregtech6@3703e40308c8c030763fd6297dea8b210d2a77b1`.
+`LICENSE.assets`/`COPYING.assets` dedicate these non-logo assets under CC0-1.0
+("Any assets, unless otherwise stated, are dedicated to the public domain
+according to the CC0 1.0 Universal Public Domain Dedication."). No
+`LICENSE.logos` (CC BY-NC 4.0) file and no GregTech logo or derivative is
+involved: all 18 sprites are machine-shell icon layers. Source paths below are
+relative to the legacy repository's `src/main/resources`; modern paths are
+relative to `neoforge/src/main/resources/assets/gt6modern`. Every file was
+copied byte-for-byte from `git archive` of the pinned commit (not from a
+Windows working tree). Each `sha256` below is the **raw SHA-256 of the PNG file
+bytes**, reproducible with `sha256sum <path>` or `Get-FileHash -Algorithm
+SHA256`. It is deliberately not a Git object id: `git hash-object --no-filters`
+produces a 40-character SHA-1 over the blob object, which would not reproduce
+this table. No `.mcmeta` file belongs to this family, so the CRLF caveat recorded
+for the `.mcmeta` rows elsewhere does not apply here.
+
+The destination tree mirrors the legacy directory names exactly. Note the
+deliberate asymmetry: both bumbliaries name their side face `sides`, while the
+hive names it `side` (singular). The legacy sources declare it that way
+(`MultiTileEntityBumbliary.sColoreds` vs `MultiTileEntityBumbleHive.sColoreds`)
+and the art directories agree, so the difference is preserved rather than
+unified.
+
+| Legacy source (relative to `src/main/resources`) | Modern destination (relative to `assets/gt6modern/textures/block/machine`) | SHA-256 |
+| --- | --- | --- |
+| `assets/gregtech/textures/blocks/machines/tools/bumbliary/colored/bottom.png` | `tools/bumbliary/colored/bottom.png` | `FA1293FD95FA56381DE9475F7F026DDA0A3C128813D613B52FF71063ED014589` |
+| `assets/gregtech/textures/blocks/machines/tools/bumbliary/colored/sides.png` | `tools/bumbliary/colored/sides.png` | `6129509F583B69CBECB62038D50D227DF63EC0626B4AD64D5497400CDEBA20EA` |
+| `assets/gregtech/textures/blocks/machines/tools/bumbliary/colored/top.png` | `tools/bumbliary/colored/top.png` | `87729FDE370533AB957F84F6077891B06A97499615704811A9041816CE52F7CE` |
+| `assets/gregtech/textures/blocks/machines/tools/bumbliary/overlay/bottom.png` | `tools/bumbliary/overlay/bottom.png` | `9530007BCF67B1BCD7246C12F3CC93D6C4794547B15038BCB45ABB7418AC231F` |
+| `assets/gregtech/textures/blocks/machines/tools/bumbliary/overlay/sides.png` | `tools/bumbliary/overlay/sides.png` | `9530007BCF67B1BCD7246C12F3CC93D6C4794547B15038BCB45ABB7418AC231F` |
+| `assets/gregtech/textures/blocks/machines/tools/bumbliary/overlay/top.png` | `tools/bumbliary/overlay/top.png` | `93C800D824F1F05CC0626EE162008F30788383747DEC1A7A9B4F5DD7BC8FDFB9` |
+| `assets/gregtech/textures/blocks/machines/tools/bumbliary_adv/colored/bottom.png` | `tools/bumbliary_adv/colored/bottom.png` | `FA1293FD95FA56381DE9475F7F026DDA0A3C128813D613B52FF71063ED014589` |
+| `assets/gregtech/textures/blocks/machines/tools/bumbliary_adv/colored/sides.png` | `tools/bumbliary_adv/colored/sides.png` | `6129509F583B69CBECB62038D50D227DF63EC0626B4AD64D5497400CDEBA20EA` |
+| `assets/gregtech/textures/blocks/machines/tools/bumbliary_adv/colored/top.png` | `tools/bumbliary_adv/colored/top.png` | `87729FDE370533AB957F84F6077891B06A97499615704811A9041816CE52F7CE` |
+| `assets/gregtech/textures/blocks/machines/tools/bumbliary_adv/overlay/bottom.png` | `tools/bumbliary_adv/overlay/bottom.png` | `BDFD9020620131D453D905659B4D873C39ED97FCD07D4009E20443C539621243` |
+| `assets/gregtech/textures/blocks/machines/tools/bumbliary_adv/overlay/sides.png` | `tools/bumbliary_adv/overlay/sides.png` | `E29E4974129042A026C767F73EB2698A7E7D06276B5F80FE26F60FC29C0A20C0` |
+| `assets/gregtech/textures/blocks/machines/tools/bumbliary_adv/overlay/top.png` | `tools/bumbliary_adv/overlay/top.png` | `6E5C0E8A64C4F66E18651E6CA88B38E7B2EB7476484C7CA418F99E35DBB408B0` |
+| `assets/gregtech/textures/blocks/nature/bumblehive/colored/bottom.png` | `nature/bumblehive/colored/bottom.png` | `02EF2AE01225BE0505FBB8CB60B5055BFEBB8DB7EF82BDCF6F3B6B471E868D2B` |
+| `assets/gregtech/textures/blocks/nature/bumblehive/colored/side.png` | `nature/bumblehive/colored/side.png` | `3E8220140321815D9CE59CAB3737E27CF932B85900CFF8E43D49071A484691EF` |
+| `assets/gregtech/textures/blocks/nature/bumblehive/colored/top.png` | `nature/bumblehive/colored/top.png` | `D492737D60831D3D25CC16475DFE3E23995B6658F7FEC1D03143CCBE32927BD5` |
+| `assets/gregtech/textures/blocks/nature/bumblehive/overlay/bottom.png` | `nature/bumblehive/overlay/bottom.png` | `6543A3C66CDFD9ACFCD106870651CA1E5663995AEC6628C0966EEB26AB953F99` |
+| `assets/gregtech/textures/blocks/nature/bumblehive/overlay/side.png` | `nature/bumblehive/overlay/side.png` | `D746EEDF07E1EB5BE21204079EA8B904D7303D79D0B8F7C0BC0C5902B42125F3` |
+| `assets/gregtech/textures/blocks/nature/bumblehive/overlay/top.png` | `nature/bumblehive/overlay/top.png` | `CCA1B70D9A36F902F41558DF631FA225680418386A5EB8C1D6C84DC0C63A2A0B` |
+
+Two duplicate pairs are the pinned source's own, not an import mistake: the
+three `bumbliary/colored/*` blobs are byte-identical to the three
+`bumbliary_adv/colored/*` blobs (the advanced tier only replaces its overlay
+layer), and `bumbliary/overlay/bottom.png` equals `bumbliary/overlay/sides.png`
+(both are the same 141-byte fully transparent layer). Every file is still
+imported at its own path because the legacy `CustomIcon` names are distinct.
+
+`MachineBlockAssetsProvider.S9_PLACEABLE_CUBEOVERLAY` maps the three catalog
+ids `32741`/`32007`/`32755` onto these directories with `facing=false`: each legacy
+`getTexture2` reads `sColoreds[FACES_TBS[aSide]]` and
+`sOverlays[FACES_TBS[aSide]]` and never consults a facing state, so the
+colored+overlay cube shell is used unrotated. Neither pass carries a tint: the
+shared `s7CubeOverlayJson` generator emits no `tintindex`, and legacy's default
+`mRGBa` is `CS.UNCOLORED` (`0xFFFFFF`), so the colored layer composites over
+white and the art renders exactly as authored. Legacy's optional per-tile paint
+(`TileEntityBase07Paintable.paint`/`mRGBa`) is not ported. Decision record: D184.
+
+The same 18 sprites serve **both** the three catalog shell rows above and the
+three player-facing functional blocks (`gt6modern:bumbliary`,
+`bumbliary_advanced`, `bumble_hive`), because one legacy id currently has two
+registrations on `main` (catalog shell family and functional family). The
+functional side is wired through `BumbliaryAssetsProvider`
+(`bumbliary`, `bumbliary_advanced`) and `BumbleHiveAssetsProvider`
+(`bumble_hive`), both emitting the same colored+overlay shell via
+`BeeCubeModel.coloredOverlayCube`. No second copy of the art is imported: the
+leaf spelling differs per family (`sides` for the two bumbliaries, `side` for
+the hive) and is carried as a parameter, not normalised. The three older
+project-original `textures/block/bumble_hive/{top,bottom,side}.png` are no longer
+referenced by any model; they are left in the tree for a separate housekeeping
+decision. The duplicate registration itself is tracked as a separate issue and is
+not resolved by this import.
+
 ### S9 laserabsorbers electric_laser (2026-10-12)
 
 Same pinned source and license (`3703e40308c8c030763fd6297dea8b210d2a77b1`, CC0 1.0 `LICENSE.assets`; no logo content). Authority is the class's own `CustomIcon` calls: MultiTileEntityLaserAbsorberElectric (the laser absorbers 10151-10155 registered by Loader_MultiTileEntities) declares `machines/laserabsorbers/electric_laser/{colored,overlay,overlay_active}/{front,back,side}` and selects them by `aSide==mFacing?0 : aSide==OPOS[mFacing]?1 : 2`, the same S4 front/back/side shape with an active overlay layer that the electric laser uses.
