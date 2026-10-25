@@ -1,0 +1,36 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "S": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:wood_treated"
+        },
+        "items": "gt6modern:form_stick_long"
+      }
+    },
+    "f": {
+      "tool": "craftingToolFile"
+    },
+    "r": {
+      "tool": "craftingToolSoftHammer"
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "  S",
+    " r ",
+    "S f"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:machine/transport/24801"
+  },
+  "source": {
+    "legacyLines": "1664",
+    "legacyPath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
+    "legacySymbol": "aRegistry.add",
+    "sourceEntryKey": "source/src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java#L1664#aRegistry.add@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}

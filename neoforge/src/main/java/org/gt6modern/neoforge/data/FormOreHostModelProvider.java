@@ -43,7 +43,7 @@ public final class FormOreHostModelProvider implements DataProvider {
         List<CompletableFuture<?>> writes = new ArrayList<>();
         for (String id : ownedFormOreBlocks()) {
             writes.add(DataProvider.saveStable(
-                cache, oreModel(FormOreHostCatalog.hostTexture(id)), blockModelPath(id)
+                cache, oreModel(FormOreHostCatalog.hostTextures(id)), blockModelPath(id)
             ));
         }
         return CompletableFuture.allOf(writes.toArray(CompletableFuture[]::new));
@@ -54,15 +54,28 @@ public final class FormOreHostModelProvider implements DataProvider {
         return "Form ore host models: " + Gt6ModernCore.MOD_ID;
     }
 
-    private static JsonObject oreModel(String host) {
+    /**
+     * D185: the host cube carries the vanilla host's own face split. A
+     * {@code cube_column} host (basalt, ancient debris) has separate end and side
+     * textures and no single {@code block/<name>} texture; collapsing it to one
+     * name produced a missing-texture model. {@code cube_all} hosts get the same
+     * name on every face, so their models are byte-identical to before.
+     */
+    static JsonObject oreModel(FormOreHostCatalog.HostTextures host) {
+        boolean column = !host.end().equals(host.side());
         JsonObject textures = new JsonObject();
-        textures.addProperty("particle", host);
-        textures.addProperty("host", host);
+        textures.addProperty("particle", host.particle());
+        textures.addProperty("host", host.side());
+        if (column) {
+            // Only a genuine cube_column host needs the second slot; keeping it out
+            // of cube_all models leaves every existing generated model byte-identical.
+            textures.addProperty("host_end", host.end());
+        }
         textures.addProperty("ore", FormOreHostCatalog.ORE_MASK_TEXTURE);
 
         JsonArray elements = new JsonArray();
-        elements.add(cubeElement("#host"));
-        elements.add(cubeElement("#ore"));
+        elements.add(cubeElement("#host", column));
+        elements.add(cubeElement("#ore", false));
 
         JsonObject model = new JsonObject();
         model.addProperty("parent", "minecraft:block/block");
@@ -72,11 +85,18 @@ public final class FormOreHostModelProvider implements DataProvider {
         return model;
     }
 
-    private static JsonObject cubeElement(String texture) {
+    /**
+     * A full cube whose {@code up}/{@code down} faces draw {@code texture + "_end"}
+     * when {@code column} is set (a {@code cube_column} host), otherwise the same
+     * {@code texture} on all six faces (a {@code cube_all} host / the ore mask).
+     */
+    private static JsonObject cubeElement(String texture, boolean column) {
         JsonObject faces = new JsonObject();
         for (Direction direction : Direction.values()) {
             JsonObject face = new JsonObject();
-            face.addProperty("texture", texture);
+            boolean vertical = direction == Direction.UP || direction == Direction.DOWN;
+            face.addProperty(
+                "texture", column && vertical ? texture + "_end" : texture);
             face.addProperty("cullface", direction.getName());
             faces.add(direction.getName(), face);
         }

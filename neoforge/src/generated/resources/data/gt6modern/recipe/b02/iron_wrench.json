@@ -1,0 +1,46 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "P": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:iron"
+        },
+        "items": "gt6modern:form_plate"
+      }
+    },
+    "h": {
+      "tool": "craftingToolHardHammer"
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "PhP",
+    " P ",
+    " P "
+  ],
+  "result": {
+    "components": {
+      "gt6modern:tool_state": {
+        "damage": 0,
+        "energy_capacity": 0,
+        "maximum_durability": 25600,
+        "mode": "wrench",
+        "primary_material": "gt6modern:iron",
+        "secondary_material": "gt6modern:iron",
+        "stored_energy": 0,
+        "version": 1,
+        "voltage": 0
+      }
+    },
+    "count": 1,
+    "id": "gt6modern:standalone_tool_wrench"
+  },
+  "source": {
+    "legacyLines": "310",
+    "legacyPath": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+    "legacySymbol": "WRENCH",
+    "sourceEntryKey": "source/src/main/java/gregtech/loaders/a/Loader_Tools.java#L310#WRENCH@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}

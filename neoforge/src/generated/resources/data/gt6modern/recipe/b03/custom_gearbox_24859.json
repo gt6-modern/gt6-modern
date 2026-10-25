@@ -1,0 +1,44 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "A": {
+      "ingredient": {
+        "item": "gt6modern:machine/gear_box/24851"
+      }
+    },
+    "L": {
+      "ingredient": [
+        {
+          "item": "gt6modern:lubricant_bucket"
+        }
+      ]
+    },
+    "M": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:iridium"
+        },
+        "items": "gt6modern:form_casing_machine"
+      }
+    },
+    "w": {
+      "tool": "craftingToolWrench"
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "wAL",
+    "AMA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:machine/gear_box/24859"
+  },
+  "source": {
+    "legacyLines": "1734",
+    "legacyPath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
+    "legacySymbol": "aRegistry.add",
+    "sourceEntryKey": "source/src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java#L1734#aRegistry.add@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}

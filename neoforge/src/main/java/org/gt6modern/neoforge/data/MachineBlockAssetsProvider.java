@@ -48,10 +48,20 @@ public final class MachineBlockAssetsProvider implements DataProvider {
             chestLockerAssets.resolve("models/block/machine/storage_item/drawer_vertical.json")));
         for (MachineCatalogEntry entry : catalog.entries()) {
             if (Gt6Blocks.isTreeHole(entry) || Gt6Blocks.isSapBag(entry)) continue; // Specialized CC0 tree geometry provider.
+            // D188: no generated blockstate/model/item model for the 40 rows that
+            // have no modern registration; their historical PNGs stay in the tree.
+            if (!entry.family().isModernRegistrationEligible()) continue;
             ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
                 entry.id().namespace(), entry.id().path()
             );
             String path = id.getPath(); // e.g. machine/autotool/15001
+            if (CustomGearboxAssets.handles(entry)) {
+                Path assets = output.getOutputFolder(PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID);
+                writes.add(DataProvider.saveStable(cache, CustomGearboxAssets.blockstate(id), assets.resolve("blockstates/" + path + ".json")));
+                writes.add(DataProvider.saveStable(cache, CustomGearboxAssets.model(entry), assets.resolve("models/block/" + path + ".json")));
+                writes.add(DataProvider.saveStable(cache, CustomGearboxAssets.item(id), assets.resolve("models/item/" + path + ".json")));
+                continue;
+            }
             if (org.gt6modern.neoforge.machine.AdvancedButtonRuntime.handles(entry)) {
                 Path assets = output.getOutputFolder(PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID);
                 writes.add(DataProvider.saveStable(cache, AdvancedButtonAssets.blockstate(id), assets.resolve("blockstates/" + path + ".json")));
@@ -819,11 +829,12 @@ public final class MachineBlockAssetsProvider implements DataProvider {
      * in batch 4 - both swap their whole colored base to an animated colored_active
      * layer while running, carried by the S4Family.baseActive field.
      * The redstone sensors (21 rows, 31000-31023) each name their own
-     * machines/redstone/sensors/<name> colored/overlay set in batch 6.
-     * layer while running, carried by the S4Family.baseActive field;
-     * quantum_energizer_laser 10121-10125 (MultiTileEntityQuantumEnergizerLaser) in batch 5.
+     * machines/redstone/sensors/<name> colored/overlay set in batch 6;
+     * quantum_energizer_laser 10121-10125 (MultiTileEntityQuantumEnergizerLaser) in batch 5,
      * crystal_laser / crystal_laser_large 10130-10149 (MultiTileEntityCrystalCharger, 20 rows)
-     * and zpm_electricity / zpm_quantum 11170-11171 (the ZPM dechargers) in batch 5.
+     * and zpm_electricity / zpm_quantum 11170-11171 (the ZPM dechargers) in batch 5, and
+     * laser_absorber_electric 10151-10155 (MultiTileEntityLaserAbsorberElectric) in batch 6.
+     * laser_electric 10101-10105 (MultiTileEntityLaserElectric) in batch 6.
      * The electric motor and steam turbine legacy running overlays pick one of
      * overlay_active_{lf,ls,rf,rs} by runtime rotation direction/speed; D145 has no
      * rotation channel, so the default slow-clockwise rs set is used.
@@ -895,11 +906,28 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         // overlay/overlay_active front/back/side set, under machines/quantumenergizer/quantum_laser.
         Map.entry("quantum_energizer_laser",
             new S4Family("quantumenergizer/quantum_laser", "colored", "overlay_active", true)),
+        // MultiTileEntityLaserAbsorberElectric (the laser absorbers 10151-10155) declares the same
+        // colored/overlay/overlay_active front/back/side set as the electric lasers, under
+        // machines/laserabsorbers/electric_laser.
+        Map.entry("laser_absorber_electric",
+            new S4Family("laserabsorbers/electric_laser", "colored", "overlay_active", true)),
+        // MultiTileEntityLaserElectric (the electric CO2 lasers 10101-10105) declares the same
+        // colored/overlay/overlay_active front/back/side set as laser_flux, in its own
+        // machines/lasers/laser_electric directory.
+        Map.entry("laser_electric", new S4Family("lasers/laser_electric", "colored", "overlay_active", true)),
         Map.entry("kinetic_flux", new S4Family("engines/kinetic_flux", "colored", "overlay", true)),
         Map.entry("rotation_flux", new S4Family("motors/rotation_flux", "colored", "overlay_active_rs", true)),
         // H03 S9 batch 5: dynamite (MultiTileEntityDynamite, machines/tools/dynamite) -
         // lit state swaps the whole base to colored_active (facing + machine_state channel).
         Map.entry("dynamite", new S4Family("tools/dynamite", "colored_active", "overlay_active", true))
+        ,
+        // MultiTileEntityAutoToolHammer / MultiTileEntityAutoToolIgniter. The hammer carries the
+        // full front/back/side set; the igniter names only front and side, so hasBack stays false
+        // and its back faces reuse the side texture.
+        Map.entry("autotool_hammer",
+            new S4Family("autotools/hammer", "colored", "overlay", true)),
+        Map.entry("autotool_igniter",
+            new S4Family("autotools/igniter", "colored", "overlay", false))
     );
 
     /**
@@ -1001,6 +1029,12 @@ public final class MachineBlockAssetsProvider implements DataProvider {
     private static JsonObject s7CubeOverlayJson(S7Texture t) {
         String base = "gt6modern:block/machine/" + t.dir() + "/";
         JsonObject root = new JsonObject();
+        // A model with `elements` and no parent inherits no display transforms, so every
+        // BlockItem using it - including the catalog `machine/placeable/*` rows - rendered
+        // untransformed in inventories, on the ground and in the hand.
+        // minecraft:block/block supplies that standard set without contributing an element
+        // of its own, so world rendering is unchanged.
+        root.addProperty("parent", "minecraft:block/block");
         root.addProperty("render_type", "minecraft:cutout_mipped");
         JsonObject textures = new JsonObject();
         textures.addProperty("particle", base + "colored/" + t.side());
@@ -1384,7 +1418,17 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         Map.entry(30500, new S7Texture("extenders/bridge_inv", "side", "side", "side", false)),
         Map.entry(30501, new S7Texture("extenders/bridge_tank", "side", "side", "side", false)),
         Map.entry(30502, new S7Texture("extenders/bridge_inv_tank", "side", "side", "side", false)),
-        Map.entry(30755, new S7Texture("extenders/bridge_universal", "side", "side", "side", false))
+        Map.entry(30755, new S7Texture("extenders/bridge_universal", "side", "side", "side", false)),
+        // B10 bumble rows: MultiTileEntityBumbliary / MultiTileEntityBumbliaryAdvanced
+        // (machines/tools/bumbliary{,_adv}/colored|overlay/{bottom,top,sides}) and
+        // MultiTileEntityBumbleHive (nature/bumblehive/colored|overlay/{bottom,top,side}).
+        // All three getTexture2 bodies index FACES_TBS[aSide] and never read the facing,
+        // so neither row is a front/back set; the hive's legacy leaf name is singular
+        // "side" while both bumbliaries use "sides", and the per-row side name keeps
+        // that as-is instead of unifying it.
+        Map.entry(32741, new S7Texture("tools/bumbliary", "top", "bottom", "sides", false)),
+        Map.entry(32007, new S7Texture("tools/bumbliary_adv", "top", "bottom", "sides", false)),
+        Map.entry(32755, new S7Texture("nature/bumblehive", "top", "bottom", "side", false))
     );
 
     // Path segments in these tables become ResourceLocation paths (see s9PlaceableJson),
@@ -2245,11 +2289,27 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         Map.entry(10121, "quantum_energizer_laser"), Map.entry(10122, "quantum_energizer_laser"),
         Map.entry(10123, "quantum_energizer_laser"), Map.entry(10124, "quantum_energizer_laser"),
         Map.entry(10125, "quantum_energizer_laser"),
+        // Electric laser absorbers (MultiTileEntityLaserAbsorberElectric), whose icons live in
+        // machines/laserabsorbers/electric_laser.
+        Map.entry(10151, "laser_absorber_electric"), Map.entry(10152, "laser_absorber_electric"),
+        Map.entry(10153, "laser_absorber_electric"), Map.entry(10154, "laser_absorber_electric"),
+        Map.entry(10155, "laser_absorber_electric"),
+        // Electric CO2 lasers (MultiTileEntityLaserElectric): the loader registers 10101-10105
+        // as the EU->LU conversion chain, whose icons live in machines/lasers/laser_electric.
+        Map.entry(10101, "laser_electric"), Map.entry(10102, "laser_electric"), Map.entry(10103, "laser_electric"),
+        Map.entry(10104, "laser_electric"), Map.entry(10105, "laser_electric"),
         Map.entry(11111, "flux_rotation"), Map.entry(11112, "flux_rotation"), Map.entry(11113, "flux_rotation"),
         Map.entry(11114, "flux_rotation"), Map.entry(11115, "flux_rotation"),
         Map.entry(11161, "cryo_flux"), Map.entry(11162, "cryo_flux"), Map.entry(11163, "cryo_flux"),
         Map.entry(11164, "cryo_flux"), Map.entry(11165, "cryo_flux"),
         Map.entry(32104, "dynamite"), Map.entry(32712, "dynamite"), Map.entry(32713, "dynamite")
+        ,
+        // Auto tools: hammers 15001-15004 and igniters 15010-15015 (machines/autotools).
+        Map.entry(15001, "autotool_hammer"), Map.entry(15002, "autotool_hammer"),
+        Map.entry(15003, "autotool_hammer"), Map.entry(15004, "autotool_hammer"),
+        Map.entry(15010, "autotool_igniter"), Map.entry(15011, "autotool_igniter"),
+        Map.entry(15012, "autotool_igniter"), Map.entry(15013, "autotool_igniter"),
+        Map.entry(15014, "autotool_igniter"), Map.entry(15015, "autotool_igniter")
     );
 
     /** Legacy catalog id tail of a machine id path, or null when not numeric. */
