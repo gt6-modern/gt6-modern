@@ -10,7 +10,7 @@ import java.util.Optional;
 import org.junit.jupiter.api.Test;
 
 /**
- * B04 phase 1 exact lookup, classification and isolation checks for the two
+ * B04 phase 1 exact lookup, classification and isolation checks for the three
  * transport-flow sensor kinds pinned to legacy 3703e403.
  */
 class B04TransportSensorKindTest {
@@ -34,6 +34,21 @@ class B04TransportSensorKindTest {
     }
 
     @Test
+    void tachometerResolvesOnlyItsExactClassAndTransportFamily() {
+        var kind = SensorMeasurementKind.ofLegacyClass("MultiTileEntityTachometer").orElseThrow();
+        assertSame(SensorMeasurementKind.TACHOMETER, kind);
+        assertEquals(1L, kind.unitDivisor());
+        assertTrue(kind.isTransportFlowFamily());
+        assertFalse(kind.isItemFamily());
+        assertFalse(kind.isContainerFamily());
+        assertFalse(kind.isWeightFamily());
+        assertFalse(kind.isPressureFamily());
+        assertFalse(kind.isProgressFamily());
+        assertTrue(SensorMeasurementKind.ofLegacyClass("gregtech.tileentity.sensors.MultiTileEntityTachometer").isEmpty());
+        assertTrue(SensorMeasurementKind.ofLegacyClass("MultiTileEntityTachometerX").isEmpty());
+    }
+
+    @Test
     void flowKindsAreNotContainerFamily() {
         assertFalse(SensorMeasurementKind.ELECTROMETER.isContainerFamily());
         assertFalse(SensorMeasurementKind.LASEROMETER.isContainerFamily());
@@ -51,7 +66,8 @@ class B04TransportSensorKindTest {
     void preexistingKindsAreNotTransportFlowFamily() {
         for (SensorMeasurementKind kind : SensorMeasurementKind.values()) {
             if (kind == SensorMeasurementKind.ELECTROMETER
-                || kind == SensorMeasurementKind.LASEROMETER) {
+                || kind == SensorMeasurementKind.LASEROMETER
+                || kind == SensorMeasurementKind.TACHOMETER) {
                 continue;
             }
             assertFalse(kind.isTransportFlowFamily(), kind.name());

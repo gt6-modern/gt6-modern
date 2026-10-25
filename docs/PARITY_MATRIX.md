@@ -1,5 +1,20 @@
 # GT6 Modern Parity Matrix
 
+## Current multiplayer acceptance ownership — 2026-10-18
+
+The Owner moved all real multiplayer acceptance to the single independent later
+[MP01 task](PLANS/PROJECT-DELIVERY-2026-10-03.md#mp01). This supersedes only the
+ownership/gate interpretation of historical multiplayer-pending statements below,
+not their measured results. B04 and all other implementation packages, including
+B11 integration delivery, can close their own applicable scope independently of
+MP01. Server authority, permissions, conservation, unit/integration/GameTests,
+dedicated-server runtime and save/chunk correctness remain package requirements.
+Real clients, concurrent sessions, disconnect/reconnect and multiplayer soak
+remain unproven until MP01 supplies candidate-bound evidence; existing simulated
+player tests are not promoted to real multiplayer PASS. MP01 is currently GATED
+and unowned; no test was run by this documentation change. Final overall/release
+acceptance consumes its applicable results. See CLAIMS for current ownership.
+
 ## B00 normal-world repair follow-up (open, 2026-10-05)
 
 [PR #370](https://github.com/gt6-modern/gt6-modern/pull/370) was externally merged at head `7ca8613`, without the then-uncommitted repair candidate. The follow-up on `agent/dot/b00-native-acceptance-repairs`, based on main `a10db9a1a6631e8dd5db6f2b25f128f4961536fd` after B10/#371, carries the bounded DungeonGT anchor/own-chunk/shelf repairs, restored colored full-block dispatch and barrel nozzle adapter. The follow-up PR is tracked in [CLAIMS](COORDINATION/CLAIMS.md). Source mappings and remaining B09 terrain/shelf/Corridor3 and B04 item-1005 boundaries are recorded in [LEGACY_MAPPING](LEGACY_MAPPING.md#b00-runtime-repair-mapping-bounded-2026-10-05) and [DECISIONS](DECISIONS.md#b00-normal-world-repair-and-retained-ownership-boundaries-2026-10-05). Item 1025 remains cover-only.
@@ -167,7 +182,7 @@ Statuses:
 | Bulk localization workflow | `TESTED` | M6 | T124-T126/D064: deterministic catalog/diff/reconciliation/QA outputs preserve 100 human Chinese values, report no batch gaps/collisions, and document resource-pack contributions |
 | Large/advanced machines | `NOT_STARTED` | M6 | subsystem batches |
 | Phase 12 semantic inventory closure | `CORE_MODEL` | M6 | T128/D069-D072: deterministic ledger and fail-closed T129 task are implemented; after T127C it has 2,402 terminal, 1,290 partial and 25,427 unreviewed entries, so no Phase 12 completion claim is made |
-| Phase 12 full-content exit gate | `NOT_STARTED` | M6 | T129: all GT6-owned content and progression plus server, persistence, multiplayer and graphical validation must pass before compatibility work |
+| Phase 12 full-content exit gate | `NOT_STARTED` | M6 | T129: all GT6-owned content and progression plus applicable server, persistence and graphical validation must pass for B11 integration delivery before compatibility work; real multiplayer acceptance is independently tracked in MP01 for final overall/release evidence |
 | EMI/JEI | `NOT_STARTED` | M6 | isolated compat |
 | Jade | `NOT_STARTED` | M6 | isolated compat |
 | AE2/other integrations | `NOT_STARTED` | M7 | optional integrations |
@@ -911,3 +926,130 @@ The earlier `focused-r1` null-level notification failure and `native-normal-coke
 #### Remaining gates and package boundary
 
 Brass #439 and coordination #440/#449 are merged. Published product head `3a9e0eab9f7c`, tree-identical to local `fa5512dbebea`, has successful official full test/build evidence from attempt 2 above. PR #447 still needs review of the final documentation changes and the normal merge gates. No recipe/resource/registration, processing arithmetic, general planner/save change, generic framework or new B07 structure is included. Missing real B07 providers, real multiplayer/disconnect acceptance and the remaining B04 package are still open; this stage closes no aggregate ledger. Pinned Bedrock Drill 17999 has no ITileEntityProgress provider; direct and valid-part Progressmeter reads remain present 0/0. This preserves unsupported behavior, not an outstanding provider.
+
+### B04 standalone loot chest visual candidate (#458, 2026-10-18)
+
+32745 has a dedicated source-sheet selection in the existing chest renderer,
+Stone-colored inventory/world layers, empty world shell and closed item model.
+Existing opener construction, client animation tick and scheduled server recheck
+include this standalone entry while the 180-member material-family contract and
+32745 paid-cover/save behavior remain unchanged. New automated coverage targets
+four facings, ambient colored/plain layers, source UVs, exact PNG bytes, compact
+transient sync and actual server menu interruptions. This entry currently records
+verified candidate evidence on base `e09112988e7cc8a321130df5a5fc85b36f5d8c85`,
+implementation tree `181cffe8d0aafd6fb4fa68c4efbc586e9f102163` (2026-10-18):
+48 focused tests pass (3 core family + 45 NeoForge; no failures/errors/skips),
+including unchanged chest-family/assets, world-host and cover/packet regressions.
+Two official `:neoforge:runData` runs pass: all 51,767 product files match prepared
+bytes, repeat delta is zero, and the only main-relative generated changes are
+32745 blockstate/block/item JSON and `loot_chest_closed.json`. All existing
+material-family and unrelated resource bytes remain unchanged.
+The single dedicated-server native case
+`standalonelootmenussyncandscheduledrecheckclosesinterruptedviewers` passes with
+exact structure metadata and official lime result marker, followed by save-all
+flush and normal stop (exit 0). This proves real menu/opener-count transitions,
+distant/interrupted cleanup and compact sync without inventory mutation. The
+renderer dispatch test covers the closed loot chest; the save-roundtrip test
+starts with zero openers. Neither is claimed as actively-open save/render proof.
+Hosted CI run [39128842237](https://github.com/gt6-modern/gt6-modern/actions/runs/39128842237)
+on initial head `18172a35a6752f725445b4d776d4242c53d52663` failed the deterministic
+visual-family manifest freshness test (4,970 tests, one failure). The derived
+manifest is now regenerated with the unchanged official script: only 32745 moves
+from plain-cube to machine-oriented counts. `node qa/derive-visual-families.js
+--check` passes. Review follow-up also gives standalone loot the existing chest
+non-occlusion/light behavior without changing collision or support. Eleven
+focused tests pass after these fixes (LootChestAssets 3, VisualFamiliesManifest 4,
+ChestLockerAssets 4; zero failures/errors/skips), including metal/wood/loot light
+and occlusion checks and unchanged loot collision/support. The earlier native
+and datagen evidence above predates this follow-up; new-head hosted CI remains
+pending. Manual client visuals were waived by the user and have not been observed.
+
+## B02 crafting-result selection stage evidence — 2026-10-18
+
+[PR #467](https://github.com/gt6-modern/gt6-modern/pull/467) implements D177 while retaining both original Iron-head + vanilla-stick costs and D148 stats. Seven selector/lifecycle native cases plus thirteen existing transaction/manufacturing and three B01 consumer cases pass (23/23), including actual stale packet handling after reload+broadcast, isolated real-player menus, revision boundaries, paid tool/remainder conservation and duplicate rejection. Focused provider/source tests pass3/3; official datagen twice changes only the registered recipe/translations/derivations, with zero second-run bytes. Initial native22/23 failure and its mock-player fixture correction are retained in the stage report. Hosted CI137 on `1d2de272` ran 4,974 tests with three failures (two B01 dependency fixtures and one selector translation lock). The selector translation correction at `accfa494` passes the unchanged asset-lock/provider tests 8/8 and official generation checks; final mandatory CI/review and corrected dependency #462 remain required. B02 is ACTIVE, not complete. These native cases are not MP01 independent TCP acceptance. Client rendering is NOT_OBSERVED; only the assistant's manual client visual acceptance is waived by the [merged Owner clarification](https://github.com/gt6-modern/gt6-modern/blob/6e95d091e94aa6e101389eacb65ea7edd229e4c4/docs/COORDINATION/CLAIMS.md#b02-d177-manual-client-visual-acceptance-waiver--owner-clarification-2026-10-18). Automated UI/resource checks and server/CI/review gates remain required. Exact candidate binding and evidence limits are in `docs/reports/B02-CRAFTING-RESULT-SELECTION-2026-10-18.md`.
+
+## B02 low-tier hand-forming survival — 2026-10-19
+
+Six new hand-acquisition recipes retain exact patterns/mirroring, material/handle/durability, one-stick yield and real400/100 tool costs. Candidate r3 compilation and25 focused tests pass; official two-pass datagen on unchanged provider bytes adds exactly six recipes, preserves every previous generated byte and changes zero bytes on repeat. Four new plus four existing native anvil cases pass8/8, with source-bound marker receipts and normal server exit0. The full paid chain consumes21 mined/smelted Iron ingots,112 smelted Stone and16 one-shot anvils, yielding a usable Iron wrench, curved plate and ring; actual tool wear and every48–63 Stone-scrap drop remain accounted. Eighteen harvested logs supply the wood tools/handles and three paid27-slot chests, preserving18-item scrap stacks and total conservation through native transfers. Fresh-anvil manual break/reacquisition, real inventory save/restore, permission/material/slot/broken-tool rejection and exact final-use hammer break are covered.
+
+The initial guard-blocked0/8 run and7/8 inventory-capacity failure remain retained; neither is represented as passing. The correction adds lawful paid storage, not a stack-size/recipe shortcut. Exact hashes, fixture-origin limits and per-run attribution are in the [stage report](reports/B02-HAND-FORMING-SURVIVAL-STAGE-2026-10-19.md). Final-head official full test/build and Codex review remain required. B02 is ACTIVE; Bronze/Brass, Titanium/TungstenSteel, powered forming and other packages are not completed by this handoff. Client visuals remain NOT_OBSERVED under the Owner waiver; MP01 remains separate.
+
+## B03 rotational axle candidate — 2026-10-18
+
+Real52-profile RU axle routing, spin-up, committed telemetry, configured straight
+connections, overload and versioned owner persistence have exact-source evidence:
+compilation PASS; platform5/5 newly executed and unchanged core5/5 retained by
+Gradle UP-TO-DATE; ordinary native8/8 PASS including actual crank and finite-cell /
+motor water removal, protected reciprocal operations, physical unload/reload and
+paid-cover quarantine; independent A/B/C restart PASS with exact drop1/no replay.
+Executed tree `bcae5857` is distinguished from subsequent documentation-only trees
+by per-file Java hashes. Independent static review is clear; latest-head repository
+review, official required CI and merge requirements remain separate gates. The
+full local suite, real connected multiplayer and client animation were not run.
+No B03/B04/B11 completion or all52 acquisition claim follows.
+See the [stage evidence report](reports/B03-ROTATIONAL-AXLE-STAGE-2026-10-18.md).
+
+
+### B02 selector dependency integration evidence — 2026-10-19
+
+Complete corrected #462 head `7afc0242` and main `2786350f` are integrated, preserving the full B03 axle stage and both ledger appends. Combined exact selector commit `3f581df4` / tree `f5da0cc2` passes 24 focused tests and 23 targeted native cases, with zero skips and clean server exit0. The two former B01 unit failures are corrected; CI137 remains historical failed evidence. No gameplay/generated change follows these checks. Latest combined-head hosted CI/review and #462-first merge order remain required. Manual visuals remain NOT_OBSERVED under the recorded Owner waiver. See the B02 selection stage report for exact dependency/source binding and preserved prelaunch harness failure.
+
+## B04 Tachometer axle-source integration — 2026-10-19
+
+31019 dispatch now reads real previous-tick axle RU and rating through the B03 provider;20/21 sensor catalog kinds are supported. Ordinary tick does not sample; real Post commits flow samples, including unchanged dirty history. Real crank and finite battery/motor→axle→pump and redstone consumer acceptance, signed/short/refused/simulated offers, six-face output, forwarding, saved/compact state, physical teardown and independent JVM restart have individually source-bound results in the [stage report](reports/B04-TACHOMETER-AXLE-STAGE-2026-10-19.md). Recorded results:322 focused tests PASS on r1;31 native cases PASS on r4; corrected restart-only r5 A/B both PASS in distinct saved-world server processes, each exit0. Production/unit bytes are unchanged across those snapshots; normal-case logic is unchanged between r4 and r5; prior fixture failures and their corrections remain in the report. Mandatory final-head official test/build and latest-head Codex review remain publication/merge gates, not inferred local results. Gearbox measurement and31019 survival acquisition remain incomplete; no all-B04/main-complete claim. Manual client visuals remain NOT_OBSERVED under Owner exemption; MP01 remains independent.
+
+## B03 steam-turbine stage candidate (2026-10-19)
+
+Fifteen single-block turbine rows have a dedicated runtime and source assembly
+provider. Verified semantics include real rear steam, two-half conversion and
+save/reload, local200 condensate, signed front RU, ordered/discarded water,
+source modes/waste, paid tools and localized direction feedback, current-owner
+revocation, all six idle axle-configuration directions and old outer-ID/cover
+persistence. Focused67 tests pass; official repeated datagen/reviewed-content
+generation is byte-stable. Frozen r12 passes native9/9, including a paid turbine
+BlockItem and natural registered ticker with exactly192mB finite steam. Existing
+finite coal→boiler→turbine→actual axle→physical pump and physical eviction cases
+also pass. The earlier independent same-world A/B/C restart PASS remains bound
+to r9, whose production/lifecycle bytes are unchanged; it is not mislabeled as
+an r12 process run. The [stage report](reports/B03-STEAM-TURBINE-STAGE-2026-10-19.md)
+binds source hashes, retains failed fixtures and lists actual per-method coverage.
+The host-coexistence decision scope/entry and final exact-head review/CI remain
+open, so the stage is not ready for merge. B02 resource-to-parts/tool supply
+remains open. Manual client visuals are NOT_OBSERVED under the Owner waiver;
+MP01 real multiplayer is independent.
+
+## B04 Tachometer source assembly/reset stage — 2026-10-19
+
+Sensor31019 receives the exact nine-ingredient, non-mirrored source assembly and one-input canonical-default reset. Existing D177 TAKE and source serializers own payment/matching; no handheld tool-wear substitution or state-copy reset. Bounded native acceptance covers paid assembly→actual placement→real crank/axle/Post→lamp and customized-stack reset→default placement, with wrong-material/glass and stale/extra-input rejection. Focused10/10 and final new-native4/4 pass; three unchanged regressions passed in the initial run. Double official datagen adds only two recipes with zero second-run byte changes. Initial two fixture-assertion failures and the resource-guard stop remain recorded; full CI/latest-head review are still pending merge gates. See [the stage report](reports/B04-TACHOMETER-ASSEMBLY-RESET-STAGE-2026-10-19.md). Supplied10004/material fixtures leave B02 manufacturing dependencies open. Gearbox/Geiger/MP01 remain outside this stage; B04 stays ACTIVE and manual client observation stays NOT_OBSERVED under the existing waiver.
+
+
+## B02 actual-supplier crafting wear repair — verification blocked (2026-10-21)
+
+Pinned AdvancedCraftingTable407–413/435–476 actual-slot container semantics are translated in ToolCraftingTransaction: per-slot actual supplier validation/remainder, original sequential routing and priority, recipe-owned ordinary ingredient behavior. Nine new native methods plus14 existing regressions are registered, but the red reproduction and fixed23-case run remain BLOCKED by the unchanged2GiB memory guard. Compilation/static review are not runtime PASS; old CI163 does not validate this changed product. See the hand-forming stage report for exact red source, retained attempts and remaining latest-head CI/review/native gates. B02 is not complete.
+
+## B02 actual-supplier crafting wear repair — native verified (2026-10-24)
+
+The earlier resource-blocked state is superseded by observed red→green evidence: the reconstructed original transaction paid stored5000 as400; the repaired transaction passed all23 frozen native methods (9 new +14 existing), including5400→5800 accumulation, breakage/fallback, same-craft remainder reuse, ordinary-ingredient consumption and source priority. The two-tool test explicitly selects its temporary recipe through the existing D177 menu, avoiding vanilla repair. Same-tree focused tests14/14 pass. Source/runtime details and retained failed attempts are in the hand-forming stage report. Main38557 and its D188 policy/mapping remain intact; latest published-head full CI and independent reviews are still merge gates. B02 is not complete; MP01 remains separate.
+
+## B04 nineteen sensor assembly/reset stage — 2026-10-23
+
+Candidate nineteen source assemblies and nineteen canonical resets preserve
+literal shape/cost, four RedAlloy fine wires, TinAlloy double plates/bolts,
+real ANY alternatives, native copper electric wire, small Brass gear, consumed
+handhelds and default output state. Existing D177 and sensor consumers are reused.
+Compilation, 391 focused unit tests, official 38-JSON generation with a zero-diff
+repeat, and final 24 new native cases plus four unchanged Tachometer regressions
+pass. The initial native marker timeout and incorrect chest-capacity fixture
+failure remain recorded; both bounded fixtures were corrected and all 28 cases
+passed in a fresh world. Merged PR474 actual-supplier integration subsequently
+passes all 51 native cases (28 B04 + 23 B02), double-run 51,831-content-file
+zero-diff datagen and full test/build (5,027 tests, zero failures/errors/skips).
+Hosted CI/final-head dual review remain gates; no whole-B04 closure is asserted.
+Upstream10000/10003/12141 and material manufacture stay B02 dependencies; the
+PR474 repair is now consumed unmodified from merged main. Tachometer31019 is unchanged, Geiger is B08,
+and MP01/manual-visual boundaries remain separate. See the
+[stage report](testing/B04-SENSOR-ASSEMBLY-RESET-2026-10-21.md).
+
+## B03 Custom Gearbox implementation candidate — 2026-10-22
+
+Thirteen exact source box identities now have dedicated signed-RU routing, paid gear/axis tools, cover control, assembly item/world persistence, actual Tachometer output/rating, source assemblies and reload-owned six-face models. This supersedes the historical gearbox DROP_PENDING runtime branch only as candidate code, not as a delivered or survival-closed claim. D189 explicitly documents numeric/self-return safety, paid magnifier diagnostics and short-acceptance scheduling differences; D186 converges only the shared block cover bridges.52 double axle identities and156 old shell JSONs stay unchanged; newly supplied medium machine recipe outputs are assembly intermediates, not operational transport axles. Historical verification failures, actual recovered native/datagen receipts and still-pending final-head test/build/review gates are recorded individually in the [stage report](reports/B03-CUSTOM-GEARBOX-STAGE-2026-10-21.md). Issue350/B03 remain open; MP01 and manual client NOT_OBSERVED retain their boundaries.

@@ -1,0 +1,36 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "S": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:titanium"
+        },
+        "items": "gt6modern:form_stick_long"
+      }
+    },
+    "f": {
+      "tool": "craftingToolFile"
+    },
+    "h": {
+      "tool": "craftingToolHardHammer"
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "  S",
+    " h ",
+    "S f"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:machine/gear_box/24831"
+  },
+  "source": {
+    "legacyLines": "1713",
+    "legacyPath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
+    "legacySymbol": "aRegistry.add",
+    "sourceEntryKey": "source/src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java#L1713#aRegistry.add@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}

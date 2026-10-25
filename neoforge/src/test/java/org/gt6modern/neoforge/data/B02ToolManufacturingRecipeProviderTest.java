@@ -1,0 +1,152 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package org.gt6modern.neoforge.data;
+
+import static org.junit.jupiter.api.Assertions.*;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.List;
+import net.minecraft.data.CachedOutput;
+import net.minecraft.data.PackOutput;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+
+class B02ToolManufacturingRecipeProviderTest {
+    @Test void generatesExactSourceBackedChainAndStableSecondRun(@TempDir Path root) throws Exception {
+        var provider = new B02ToolManufacturingRecipeProvider(new PackOutput(root));
+        provider.run(CachedOutput.NO_CACHE).join();
+        var folder = root.resolve("data/gt6modern/recipe/b02");
+        List<Path> paths;
+        try (var files = Files.walk(root)) { paths = files.filter(Files::isRegularFile).sorted().toList(); }
+        assertEquals(9, paths.size());
+        var before = new java.util.ArrayList<String>();
+        for (var path : paths) before.add(Files.readString(path));
+        var stone = read(folder, "stone_hardhammer");
+        assertEquals(List.of("XX ", "XXS", "XX "), rows(stone));
+        assertTrue(stone.get("mirrored").getAsBoolean());
+        assertEquals("gt6modern:stone", stone.getAsJsonObject("key").getAsJsonObject("X")
+            .getAsJsonObject("ingredient").getAsJsonObject("components").get("gt6modern:material_id").getAsString());
+        assertHammer(stone, "stone", 1600);
+        var head = read(folder, "iron_hammer_head");
+        assertEquals(List.of("II ", "IIh", "II "), rows(head));
+        assertFalse(head.get("mirrored").getAsBoolean());
+        assertEquals("minecraft:iron_ingot", head.getAsJsonObject("key").getAsJsonObject("I")
+            .getAsJsonObject("ingredient").get("item").getAsString());
+        assertEquals("craftingToolHardHammer", head.getAsJsonObject("key").getAsJsonObject("h").get("tool").getAsString());
+        assertEquals("gt6modern:form_tool_head_hammer", head.getAsJsonObject("result").get("id").getAsString());
+        assertEquals("gt6modern:iron", head.getAsJsonObject("result").getAsJsonObject("components").get("gt6modern:material_id").getAsString());
+        var iron = read(folder, "iron_hardhammer");
+        assertEquals("gt6modern:source_shapeless", iron.get("type").getAsString());
+        var ingredients = iron.getAsJsonArray("ingredients");
+        assertEquals(2, ingredients.size());
+        var headInput = ingredients.get(0).getAsJsonObject().getAsJsonObject("ingredient");
+        assertEquals("gt6modern:form_tool_head_hammer", headInput.get("items").getAsString());
+        assertEquals("gt6modern:iron", headInput.getAsJsonObject("components").get("gt6modern:material_id").getAsString());
+        assertEquals("minecraft:stick", ingredients.get(1).getAsJsonObject().getAsJsonObject("ingredient").get("item").getAsString());
+        assertHammer(iron, "iron", 25600);
+        for (var name : List.of("stone_hardhammer", "iron_hammer_head", "iron_hardhammer")) {
+            var source = read(folder, name).getAsJsonObject("source");
+            assertEquals(4, source.size());
+            assertTrue(source.get("sourceEntryKey").getAsString().endsWith("@3703e40308c8c030763fd6297dea8b210d2a77b1"));
+        }
+        assertRows(read(folder, "stone_anvil"), List.of("RRR", "hR ", "RRR"), false);
+        assertRows(read(folder, "flint_knife"), List.of("SX"), true);
+        assertRows(read(folder, "iron_file_head"), List.of(" P ", " Pk"), false);
+        assertRows(read(folder, "iron_stick"), List.of("X ", " f"), false);
+        assertRows(read(folder, "iron_wrench"), List.of("PhP", " P ", " P "), false);
+        var anvil = read(folder, "stone_anvil");
+        assertEquals("minecraft:stone", ingredient(anvil, "R").get("item").getAsString());
+        assertToolBinding(anvil, "h", "craftingToolHardHammer");
+        assertEquals("gt6modern:machine/tool_machine/32025", anvil.getAsJsonObject("result").get("id").getAsString());
+        assertFalse(anvil.getAsJsonObject("result").has("components"));
+        var knife = read(folder, "flint_knife");
+        assertEquals("minecraft:stick", ingredient(knife, "S").get("item").getAsString());
+        assertEquals("minecraft:flint", ingredient(knife, "X").get("item").getAsString());
+        assertTool(knife, "knife", "flint", "wood", 4800);
+        var fileHead = read(folder, "iron_file_head");
+        assertMaterialIngredient(ingredient(fileHead, "P"), "plate");
+        assertToolBinding(fileHead, "k", "craftingToolKnife");
+        assertMaterialResult(fileHead, "tool_head_file");
+        var file = read(folder, "iron_file");
+        assertEquals("gt6modern:source_shapeless", file.get("type").getAsString());
+        assertEquals(2, file.getAsJsonArray("ingredients").size());
+        assertMaterialIngredient(file.getAsJsonArray("ingredients").get(0).getAsJsonObject().getAsJsonObject("ingredient"), "tool_head_file");
+        assertEquals("minecraft:stick", file.getAsJsonArray("ingredients").get(1).getAsJsonObject()
+            .getAsJsonObject("ingredient").get("item").getAsString());
+        assertTool(file, "file", "iron", "wood", 25600);
+        var stick = read(folder, "iron_stick");
+        assertEquals("minecraft:iron_ingot", ingredient(stick, "X").get("item").getAsString());
+        assertToolBinding(stick, "f", "craftingToolFile");
+        assertMaterialResult(stick, "stick");
+        var wrench = read(folder, "iron_wrench");
+        assertMaterialIngredient(ingredient(wrench, "P"), "plate");
+        assertToolBinding(wrench, "h", "craftingToolHardHammer");
+        assertTool(wrench, "wrench", "iron", "iron", 25600);
+        var sourceLines = java.util.Map.of("stone_anvil", "2185", "flint_knife", "258", "iron_file_head", "304",
+            "iron_file", "347", "iron_stick", "418", "iron_wrench", "310");
+        for (var entry : sourceLines.entrySet()) {
+            var recipe = read(folder, entry.getKey());
+            assertEquals(1, recipe.getAsJsonObject("result").get("count").getAsInt());
+            var source = recipe.getAsJsonObject("source");
+            assertEquals(4, source.size());
+            assertEquals(entry.getValue(), source.get("legacyLines").getAsString());
+            assertEquals("source/" + source.get("legacyPath").getAsString() + "#L" + entry.getValue()
+                + "#" + source.get("legacySymbol").getAsString() + "@3703e40308c8c030763fd6297dea8b210d2a77b1",
+                source.get("sourceEntryKey").getAsString());
+        }
+        // The three previously delivered contracts must remain byte-for-byte unchanged.
+        var committed = Path.of(System.getProperty("gt6modern.repoRoot"))
+            .resolve("neoforge/src/generated/resources/data/gt6modern/recipe/b02");
+        for (var name : List.of("stone_hardhammer", "iron_hammer_head", "iron_hardhammer"))
+            assertArrayEquals(Files.readAllBytes(committed.resolve(name + ".json")), Files.readAllBytes(folder.resolve(name + ".json")));
+        provider.run(CachedOutput.NO_CACHE).join();
+        try (var files = Files.walk(root)) { assertEquals(paths, files.filter(Files::isRegularFile).sorted().toList()); }
+        for (int i = 0; i < paths.size(); i++) assertEquals(before.get(i), Files.readString(paths.get(i)));
+    }
+    private static void assertHammer(JsonObject recipe, String material, long maximum) {
+        assertTool(recipe, "hardhammer", material, "wood", maximum);
+    }
+    private static void assertTool(JsonObject recipe, String form, String material, String handle, long maximum) {
+        var result = recipe.getAsJsonObject("result");
+        assertEquals("gt6modern:standalone_tool_" + form, result.get("id").getAsString());
+        assertEquals(1, result.get("count").getAsInt());
+        var state = result.getAsJsonObject("components").getAsJsonObject("gt6modern:tool_state");
+        assertEquals(1, state.get("version").getAsInt());
+        assertEquals("gt6modern:" + material, state.get("primary_material").getAsString());
+        assertEquals("gt6modern:" + handle, state.get("secondary_material").getAsString());
+        assertEquals(maximum, state.get("maximum_durability").getAsLong());
+        for (var field : List.of("damage", "stored_energy", "energy_capacity", "voltage")) assertEquals(0, state.get(field).getAsLong());
+        assertEquals(form, state.get("mode").getAsString());
+    }
+    private static void assertRows(JsonObject recipe, List<String> rows, boolean mirrored) {
+        assertEquals("gt6modern:source_crafting", recipe.get("type").getAsString());
+        assertEquals(rows, rows(recipe));
+        assertEquals(mirrored, recipe.get("mirrored").getAsBoolean());
+    }
+    private static JsonObject ingredient(JsonObject recipe, String key) {
+        return recipe.getAsJsonObject("key").getAsJsonObject(key).getAsJsonObject("ingredient");
+    }
+    private static void assertToolBinding(JsonObject recipe, String key, String name) {
+        var binding = recipe.getAsJsonObject("key").getAsJsonObject(key);
+        assertEquals(1, binding.size());
+        assertEquals(name, binding.get("tool").getAsString());
+    }
+    private static void assertMaterialIngredient(JsonObject ingredient, String form) {
+        assertEquals("neoforge:components", ingredient.get("type").getAsString());
+        assertEquals("gt6modern:form_" + form, ingredient.get("items").getAsString());
+        assertEquals("gt6modern:iron", ingredient.getAsJsonObject("components").get("gt6modern:material_id").getAsString());
+    }
+    private static void assertMaterialResult(JsonObject recipe, String form) {
+        var result = recipe.getAsJsonObject("result");
+        assertEquals("gt6modern:form_" + form, result.get("id").getAsString());
+        assertEquals(1, result.get("count").getAsInt());
+        assertEquals("gt6modern:iron", result.getAsJsonObject("components").get("gt6modern:material_id").getAsString());
+    }
+    private static List<String> rows(JsonObject recipe) {
+        return recipe.getAsJsonArray("pattern").asList().stream().map(value -> value.getAsString()).toList();
+    }
+    private static JsonObject read(Path folder, String name) throws Exception {
+        return JsonParser.parseString(Files.readString(folder.resolve(name + ".json"))).getAsJsonObject();
+    }
+}

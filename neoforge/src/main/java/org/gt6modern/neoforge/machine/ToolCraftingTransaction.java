@@ -34,6 +34,9 @@ public final class ToolCraftingTransaction {
         }
         return grid;
     }
+    static CraftingInput selectionInput(ToolCraftingTableBlockEntity table) {
+        return CraftingInput.of(3, 3, recipeGrid(table, snapshot(table)));
+    }
     public static ItemStack preview(ToolCraftingTableBlockEntity table) {
         var level = table.getLevel();
         if (level == null || level.isClientSide) return ItemStack.EMPTY;
@@ -43,21 +46,23 @@ public final class ToolCraftingTransaction {
     }
     public static boolean craft(ToolCraftingTableBlockEntity table, Player player, ToolCraftingTableMenu menu) {
         var level = table.getLevel();
-        if (level == null || level.isClientSide || !menu.stillValid(player) || player.isSpectator()) return false;
+        if (level == null || level.isClientSide || player.containerMenu != menu || !menu.stillValid(player) || player.isSpectator()) return false;
         List<ItemStack> original = snapshot(table);
         List<ItemStack> working = original.stream().map(ItemStack::copy)
             .collect(java.util.stream.Collectors.toCollection(ArrayList::new));
         var positioned = CraftingInput.ofPositioned(3, 3, recipeGrid(table, working));
         var input = positioned.input();
-        var found = level.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, input, level);
+        var found = menu.recipeForCraft(input);
         if (found.isEmpty()) return false;
         ItemStack output = found.get().value().assemble(input, level.registryAccess());
-        if (output.isEmpty()) return false;
+        if (output.isEmpty() || !menu.matchesSelectedOutput(output)) return false;
         ItemStack cursor = menu.getCarried().copy();
         if (!cursor.isEmpty() && !ItemStack.isSameItemSameComponents(cursor, output)) return false;
         if ((long) cursor.getCount() + output.getCount() > output.getMaxStackSize()) return false;
-        var remainders = found.get().value().getRemainingItems(input);
-        if (remainders.size() != input.size()) return false;
+        // The displayed grid selects the recipe, but stored tools may have different wear.
+        // Preserve source per-slot supply/remainder order; an earlier remainder may supply a later slot.
+        List<ItemStack> effective = input.items().stream().map(ItemStack::copy)
+            .collect(java.util.stream.Collectors.toCollection(ArrayList::new));
         List<ItemStack> next = working.stream().map(ItemStack::copy)
             .collect(java.util.stream.Collectors.toCollection(ArrayList::new));
         List<ItemStack> playerOriginal = player.getInventory().items.stream().map(ItemStack::copy).toList();
@@ -68,12 +73,24 @@ public final class ToolCraftingTransaction {
         for (int row = 0; row < input.height(); row++) for (int column = 0; column < input.width(); column++) {
             int recipeSlot = column + row * input.width();
             int physicalSlot = 21 + column + positioned.left() + (row + positioned.top()) * 3;
-            ItemStack remaining = remainders.get(recipeSlot).copy();
+            ItemStack remaining = ItemStack.EMPTY;
             int consumedSlot = physicalSlot;
             if (!input.getItem(recipeSlot).isEmpty()) {
-                consumedSlot = supplyingSlot(next, physicalSlot, input.getItem(recipeSlot));
+                consumedSlot = supplyingSlot(next, physicalSlot, input.getItem(recipeSlot), candidate -> {
+                    ItemStack previous = effective.set(recipeSlot, candidate.copyWithCount(1));
+                    boolean valid = found.get().value().matches(
+                        CraftingInput.of(input.width(), input.height(), effective), level);
+                    effective.set(recipeSlot, previous);
+                    return valid;
+                });
                 if (consumedSlot < 0) return false;
-                FluidPlan refill = planFluidRefill(table, input.getItem(recipeSlot), fluidPlans);
+                ItemStack supplied = next.get(consumedSlot).copyWithCount(1);
+                effective.set(recipeSlot, supplied);
+                var actualInput = CraftingInput.of(input.width(), input.height(), effective);
+                var remainders = found.get().value().getRemainingItems(actualInput);
+                if (remainders.size() != input.size()) return false;
+                remaining = remainders.get(recipeSlot).copy();
+                FluidPlan refill = planFluidRefill(table, supplied, fluidPlans);
                 if (refill != null) {
                     remaining = ItemStack.EMPTY;
                 } else {
@@ -92,6 +109,9 @@ public final class ToolCraftingTransaction {
             for (int slot = 0; slot < playerNext.size() && !remaining.isEmpty(); slot++) insertSlot(playerNext, slot, remaining);
             if (!remaining.isEmpty()) return false;
         }
+        var actualInput = CraftingInput.of(input.width(), input.height(), effective);
+        if (!found.get().value().matches(actualInput, level)
+            || !ItemStack.matches(output, found.get().value().assemble(actualInput, level.registryAccess()))) return false;
         if (!ItemStack.matches(cursor, menu.getCarried())) return false;
         for (int slot = 0; slot < 71; slot++) {
             if (!ItemStack.matches(original.get(slot), table.inventory().getStackInSlot(slot))) return false;
@@ -334,19 +354,20 @@ public final class ToolCraftingTransaction {
         if (moving.isEmpty()) inventory.set(source, ItemStack.EMPTY);
     }
     /** Source 407-413: retain the last grid item while a matching supply exists. */
-    private static int supplyingSlot(List<ItemStack> inventory, int ownGridSlot, ItemStack required) {
-        if (matchesSupply(inventory.get(ownGridSlot), required, 2)) return ownGridSlot;
+    private static int supplyingSlot(List<ItemStack> inventory, int ownGridSlot, ItemStack required,
+                                     java.util.function.Predicate<ItemStack> accepts) {
+        if (matchesSupply(inventory.get(ownGridSlot), required, 2) && accepts.test(inventory.get(ownGridSlot))) return ownGridSlot;
         for (int slot = 21; slot <= 29; slot++) {
-            if (matchesSupply(inventory.get(slot), required, 2)) return slot;
+            if (matchesSupply(inventory.get(slot), required, 2) && accepts.test(inventory.get(slot))) return slot;
         }
         for (int slot = 70; slot >= 35; slot--) {
-            if (matchesSupply(inventory.get(slot), required, 1)) return slot;
+            if (matchesSupply(inventory.get(slot), required, 1) && accepts.test(inventory.get(slot))) return slot;
         }
         for (int slot = 20; slot >= 0; slot--) {
-            if (matchesSupply(inventory.get(slot), required, 1)) return slot;
+            if (matchesSupply(inventory.get(slot), required, 1) && accepts.test(inventory.get(slot))) return slot;
         }
         for (int slot = 21; slot <= 29; slot++) {
-            if (matchesSupply(inventory.get(slot), required, 1)) return slot;
+            if (matchesSupply(inventory.get(slot), required, 1) && accepts.test(inventory.get(slot))) return slot;
         }
         return -1;
     }

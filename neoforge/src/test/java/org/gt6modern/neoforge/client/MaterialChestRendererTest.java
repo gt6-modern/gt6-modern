@@ -75,13 +75,44 @@ class MaterialChestRendererTest {
         var reloaded = new MaterialChestRenderer(context(layers)); var capture = new Capture();
         reloaded.render(new PoseStack(), capture, Direction.SOUTH, 0, -1, 37, 0);
         assertEquals(2, layers.baked); assertEquals(144, capture.seen.size());
-        for (String tail : List.of("32745", "7300183", "7500184", "4000185")) {
+        for (String tail : List.of("7300183", "7500184", "4000185")) {
             var block = Gt6Blocks.machineBlocks().get(ResourceLocation.parse("gt6modern:machine/storage_item/" + tail)).get();
             var empty = new Capture();
             new MassStorageRenderer<MachineBlockEntity>(context(null)).render(
                 new MachineBlockEntity(BlockPos.ZERO, block.defaultBlockState()), 0, new PoseStack(), empty, 0, 0);
             assertTrue(empty.seen.isEmpty(), tail + " must not enter the material Chest branch");
         }
+    }
+
+    @Test void standaloneLootChestUsesStoneTintAndLootSheetsWithoutJoiningMaterialFamily() {
+        var layers = new SingleChestModels();
+        var renderer = new MassStorageRenderer<MachineBlockEntity>(context(layers));
+        var block = Gt6Blocks.machineBlocks().get(ResourceLocation.parse("gt6modern:machine/storage_item/32745")).get();
+        int color = CompleteMaterialAppearance.require(org.gt6modern.core.material.MaterialId.gt6Modern("stone")).argb() | 0xff000000;
+        for (var facing : FACINGS) {
+            var machine = new MachineBlockEntity(BlockPos.ZERO, block.defaultBlockState()
+                .setValue(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING, facing));
+            assertTrue(MaterialChestLockerVariant.forEntry(machine.entry()).isEmpty());
+            assertFalse(machine.isMaterialChest());
+            assertEquals(new net.minecraft.world.phys.AABB(-1, 0, -1, 2, 2, 2), renderer.getRenderBoundingBox(machine));
+            var poses = new PoseStack(); var before = new org.joml.Matrix4f(poses.last().pose());
+            var capture = new Capture();
+            renderer.render(machine, 0.5F, poses, capture, 0x00300040, 0x000a000b);
+            assertEquals(before, poses.last().pose()); assertEquals(144, capture.seen.size());
+            var expected = new Capture();
+            new MaterialChestRenderer(ChestRenderer.createSingleBodyLayer().bakeRoot()).render(
+                new PoseStack(), expected, facing, 0, color, 0x00300040, 0x000a000b,
+                MaterialChestRenderer.LOOT_COLORED, MaterialChestRenderer.LOOT_PLAIN);
+            assertEquals(expected.seen, capture.seen);
+            for (int i = 0; i < 144; i++) {
+                var vertex = capture.seen.get(i);
+                assertSame(RenderType.entityCutout(i < 72 ? MaterialChestRenderer.LOOT_COLORED : MaterialChestRenderer.LOOT_PLAIN), vertex.type());
+                assertEquals(i < 72 ? color : 0xffffffff, vertex.argb());
+                assertEquals(0x00300040, vertex.light()); assertEquals(0x000a000b, vertex.overlay());
+            }
+        }
+        assertEquals(1, layers.baked);
+        assertEquals(180, MaterialChestLockerVariant.all().size());
     }
 
     @Test void sourceCubicLidAndLockShareHingeWhileBodyAndTextureCoordinatesStayStill() {
@@ -108,15 +139,17 @@ class MaterialChestRendererTest {
     }
 
     @Test void actualAnimatedSourceVerticesMatchEveryClosedItemFaceUvIncludingTopBottomAndLatch() throws Exception {
-        for (boolean wood : new boolean[]{false, true}) {
+        for (String sheet : List.of("metal", "wood", "loot")) {
         JsonObject model;
-        try (var stream = getClass().getResourceAsStream("/assets/gt6modern/models/block/machine/storage_item/" + (wood ? "wood" : "metal") + "_chest_closed.json")) {
+        try (var stream = getClass().getResourceAsStream("/assets/gt6modern/models/block/machine/storage_item/" + sheet + "_chest_closed.json")) {
             assertNotNull(stream);
             model = JsonParser.parseReader(new InputStreamReader(stream, StandardCharsets.UTF_8)).getAsJsonObject();
         }
         var capture = new Capture();
         new MaterialChestRenderer(ChestRenderer.createSingleBodyLayer().bakeRoot())
-            .render(new PoseStack(), capture, Direction.NORTH, 0, -1, 0, 0, wood);
+            .render(new PoseStack(), capture, Direction.NORTH, 0, -1, 0, 0,
+                ResourceLocation.parse("gt6modern:textures/block/machine/chests/" + sheet + "_colored.png"),
+                ResourceLocation.parse("gt6modern:textures/block/machine/chests/" + sheet + "_plain.png"));
         var elements = model.getAsJsonArray("elements"); assertEquals(6, elements.size());
         for (int index = 0; index < elements.size(); index++) {
             var element = elements.get(index).getAsJsonObject();

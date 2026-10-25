@@ -1,0 +1,29 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "R": {
+      "ingredient": {
+        "item": "minecraft:stone"
+      }
+    },
+    "h": {
+      "tool": "craftingToolHardHammer"
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "RRR",
+    "hR ",
+    "RRR"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:machine/tool_machine/32025"
+  },
+  "source": {
+    "legacyLines": "2185",
+    "legacyPath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
+    "legacySymbol": "MultiTileEntityAnvil",
+    "sourceEntryKey": "source/src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java#L2185#MultiTileEntityAnvil@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}

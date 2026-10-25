@@ -177,6 +177,12 @@ public final class Gt6DataGenerators {
             new B01WorldResourceRecipeProvider(event.getGenerator().getPackOutput())
         );
         event.getGenerator().addProvider(event.includeServer(),
+            new B02ToolManufacturingRecipeProvider(event.getGenerator().getPackOutput()));
+        event.getGenerator().addProvider(event.includeServer(),
+            new B03SteamTurbineRecipeProvider(event.getGenerator().getPackOutput()));
+        event.getGenerator().addProvider(event.includeServer(),
+            new B03CustomGearboxRecipeProvider(event.getGenerator().getPackOutput()));
+        event.getGenerator().addProvider(event.includeServer(),
             new ConveyorCoverCraftingRecipeProvider(event.getGenerator().getPackOutput()));
         event.getGenerator().addProvider(event.includeServer(),
             new PumpCoverCraftingRecipeProvider(event.getGenerator().getPackOutput()));
@@ -226,6 +232,10 @@ public final class Gt6DataGenerators {
             new FilterBlockCraftingRecipeProvider(event.getGenerator().getPackOutput()));
         event.getGenerator().addProvider(event.includeServer(),
             new UsbSwitchCraftingRecipeProvider(event.getGenerator().getPackOutput()));
+        event.getGenerator().addProvider(event.includeServer(),
+            new TachometerCraftingRecipeProvider(event.getGenerator().getPackOutput()));
+        event.getGenerator().addProvider(event.includeServer(),
+            new SensorCraftingRecipeProvider(event.getGenerator().getPackOutput()));
         event.getGenerator().addProvider(event.includeServer(),
             new BottleCrateCraftingRecipeProvider(event.getGenerator().getPackOutput()));
         event.getGenerator().addProvider(

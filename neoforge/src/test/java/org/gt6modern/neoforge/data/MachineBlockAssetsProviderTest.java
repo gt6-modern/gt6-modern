@@ -6,6 +6,10 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.google.gson.JsonObject;
 import net.minecraft.resources.ResourceLocation;
+import java.io.IOException;
+import org.gt6modern.core.machine.MachineCatalog;
+import org.gt6modern.core.machine.MachineCatalogEntry;
+import com.google.gson.JsonArray;
 import org.junit.jupiter.api.Test;
 
 class MachineBlockAssetsProviderTest {
@@ -449,6 +453,88 @@ class MachineBlockAssetsProviderTest {
                             throw new AssertionError(path, exception);
                         }
                     }
+     * The thirteen multiblock_energy mains this batch owns resolve through S9_MULTIBLOCK_MAINS to
+     * their own NBT_TEXTURE directory, and their colored layer carries the per-material tint
+     * while the overlay layer does not.
+     */
+    @Test
+    void remainingMultiblockEnergyMainsResolveTheirNbtTextureDirectories() throws IOException {
+        int[][] groups = {{17197, 17197}, {17211, 17214}, {17221, 17224}, {17231, 17234}};
+        String[] dirs = {"largeheatexchanger", "largeturbine", "largedynamo", "gasturbine"};
+        int checked = 0;
+        for (int g = 0; g < groups.length; g++) {
+            for (int tail = groups[g][0]; tail <= groups[g][1]; tail++) {
+                ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
+                    "gt6modern", "machine/multiblock_energy/" + tail);
+                MachineBlockAssetsProvider.S9Model model = MachineBlockAssetsProvider.s9Model(
+                    entryFor(tail), id);
+                assertTrue(model != null, "no S9 model for " + tail);
+                assertEquals(true, model.facing(), "mains are facing machines: " + tail);
+                JsonObject json = model.json();
+                JsonObject textures = json.getAsJsonObject("textures");
+                assertTrue(!textures.has("all"), id + " must not fall through to the placeholder");
+                assertEquals("gt6modern:block/machine/multiblockmains/" + dirs[g] + "/colored/side",
+                    textures.get("side").getAsString(), "side of " + tail);
+                // The base pass is tinted per material; the overlay pass is not.
+                JsonArray elements = json.getAsJsonArray("elements");
+                assertEquals(2, elements.size(), "base plus overlay: " + tail);
+                assertTrue(elements.get(0).getAsJsonObject().getAsJsonObject("faces")
+                    .getAsJsonObject("north").has("tintindex"), "base must be tinted: " + tail);
+                assertTrue(!elements.get(1).getAsJsonObject().getAsJsonObject("faces")
+                    .getAsJsonObject("north").has("tintindex"), "overlay must not be tinted: " + tail);
+                checked++;
+            }
+        }
+        assertEquals(13, checked, "the thirteen multiblock energy mains");
+    }
+
+    private static MachineCatalogEntry entryFor(int tail) {
+        return MachineCatalog.loadDefault().entries().stream()
+            .filter(e -> e.id().path().endsWith("/" + tail)).findFirst().orElseThrow();
+    }
+
+    /**
+     * The five large-boiler mains 17201-17205 resolve through S9_MULTIBLOCK_MAINS to their own
+     * NBT_TEXTURE directory, with the colored layer tinted per material and the overlay untinted.
+     */
+    @Test
+    void largeBoilerMainsUseTheNbtTextureMultiblockMainsShape() throws IOException {
+        for (int tail = 17201; tail <= 17205; tail++) {
+            int id = tail;
+            ResourceLocation loc = ResourceLocation.fromNamespaceAndPath(
+                "gt6modern", "machine/multiblock_energy/" + id);
+            MachineBlockAssetsProvider.S9Model model = MachineBlockAssetsProvider.s9Model(
+                MachineCatalog.loadDefault().entries().stream()
+                    .filter(e -> e.id().path().endsWith("/" + id)).findFirst().orElseThrow(),
+                loc);
+            assertTrue(model != null, "no S9 model for " + id);
+            assertEquals(true, model.facing(), "mains are facing machines: " + id);
+            JsonObject json = model.json();
+            JsonObject textures = json.getAsJsonObject("textures");
+            assertTrue(!textures.has("all"), loc + " must not fall through to the placeholder");
+            assertEquals("gt6modern:block/machine/multiblockmains/largeboiler/colored/side",
+                textures.get("side").getAsString(), "side of " + id);
+            JsonArray elements = json.getAsJsonArray("elements");
+            assertEquals(2, elements.size(), "base plus overlay: " + id);
+            assertTrue(elements.get(0).getAsJsonObject().getAsJsonObject("faces")
+                .getAsJsonObject("north").has("tintindex"), "base must be tinted: " + id);
+            assertTrue(!elements.get(1).getAsJsonObject().getAsJsonObject("faces")
+                .getAsJsonObject("north").has("tintindex"), "overlay must not be tinted: " + id);
+        }
+    }
+    @Test void exactlyThirteenCustomGearboxesHaveDedicatedThreeResourceDispatch() throws Exception {
+        var entries = MachineCatalog.loadDefault().entries().stream().filter(CustomGearboxAssets::handles).toList();
+        assertEquals(java.util.Set.of(24779,24789,24799,24809,24819,24829,24839,24849,24859,24869,24879,24889,24899),
+            entries.stream().map(MachineCatalogEntry::legacyId).collect(java.util.stream.Collectors.toSet()));
+        assertEquals(13, entries.size());
+        for (var entry : entries) {
+            var id = ResourceLocation.parse(entry.id().toString());
+            for (String type : new String[]{"blockstates/", "models/block/", "models/item/"}) {
+                try (var input = getClass().getResourceAsStream("/assets/gt6modern/" + type + id.getPath() + ".json")) {
+                    org.junit.jupiter.api.Assertions.assertNotNull(input);
+                    var actual = com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(input, java.nio.charset.StandardCharsets.UTF_8));
+                    assertEquals(type.equals("blockstates/") ? CustomGearboxAssets.blockstate(id)
+                        : type.equals("models/block/") ? CustomGearboxAssets.model(entry) : CustomGearboxAssets.item(id), actual);
                 }
             }
         }

@@ -40,6 +40,8 @@ public final class MachineBlockAssetsProvider implements DataProvider {
             chestLockerAssets.resolve("models/block/machine/storage_item/metal_chest_closed.json")));
         writes.add(DataProvider.saveStable(cache, materialChestClosedModel(true),
             chestLockerAssets.resolve("models/block/machine/storage_item/wood_chest_closed.json")));
+        writes.add(DataProvider.saveStable(cache, materialChestClosedModel("loot"),
+            chestLockerAssets.resolve("models/block/machine/storage_item/loot_chest_closed.json")));
         writes.add(DataProvider.saveStable(cache, materialLockerModel(true),
             chestLockerAssets.resolve("models/block/machine/storage_item/locker_vertical.json")));
         writes.add(DataProvider.saveStable(cache, materialDrawerModel(true),
@@ -50,6 +52,13 @@ public final class MachineBlockAssetsProvider implements DataProvider {
                 entry.id().namespace(), entry.id().path()
             );
             String path = id.getPath(); // e.g. machine/autotool/15001
+            if (CustomGearboxAssets.handles(entry)) {
+                Path assets = output.getOutputFolder(PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID);
+                writes.add(DataProvider.saveStable(cache, CustomGearboxAssets.blockstate(id), assets.resolve("blockstates/" + path + ".json")));
+                writes.add(DataProvider.saveStable(cache, CustomGearboxAssets.model(entry), assets.resolve("models/block/" + path + ".json")));
+                writes.add(DataProvider.saveStable(cache, CustomGearboxAssets.item(id), assets.resolve("models/item/" + path + ".json")));
+                continue;
+            }
             if (org.gt6modern.neoforge.machine.AdvancedButtonRuntime.handles(entry)) {
                 Path assets = output.getOutputFolder(PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID);
                 writes.add(DataProvider.saveStable(cache, AdvancedButtonAssets.blockstate(id), assets.resolve("blockstates/" + path + ".json")));
@@ -67,6 +76,15 @@ public final class MachineBlockAssetsProvider implements DataProvider {
                 writes.add(DataProvider.saveStable(cache, UsbSwitchAssets.blockstate(id), assets.resolve("blockstates/" + path + ".json")));
                 writes.add(DataProvider.saveStable(cache, UsbSwitchAssets.model(entry), assets.resolve("models/block/" + path + ".json")));
                 writes.add(DataProvider.saveStable(cache, itemJson(id), assets.resolve("models/item/" + path + ".json")));
+                continue;
+            }
+            if (org.gt6modern.neoforge.machine.CatalogChestRuntime.isLootChest(entry)) {
+                writes.add(DataProvider.saveStable(cache, bookshelfBlockstateJson(id),
+                    chestLockerAssets.resolve("blockstates/" + path + ".json")));
+                writes.add(DataProvider.saveStable(cache, materialChestWorldModel("loot"),
+                    chestLockerAssets.resolve("models/block/" + path + ".json")));
+                writes.add(DataProvider.saveStable(cache, materialChestItemModel("loot"),
+                    chestLockerAssets.resolve("models/item/" + path + ".json")));
                 continue;
             }
             var chestLocker = org.gt6modern.core.machine.MaterialChestLockerVariant.forEntry(entry);
@@ -320,13 +338,17 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         return model;
     }
 
-    /** Empty world shell: the shared storage renderer owns the complete animated metal chest. */
+    /** Empty world shell: the shared storage renderer owns the complete animated single chest. */
     static JsonObject materialChestWorldModel() { return materialChestWorldModel(false); }
 
     static JsonObject materialChestWorldModel(boolean wood) {
+        return materialChestWorldModel(wood ? "wood" : "metal");
+    }
+
+    static JsonObject materialChestWorldModel(String sheet) {
         JsonObject model = new JsonObject();
         JsonObject textures = new JsonObject();
-        textures.addProperty("particle", "gt6modern:block/machine/chests/" + (wood ? "wood" : "metal") + "_colored");
+        textures.addProperty("particle", "gt6modern:block/machine/chests/" + sheet + "_colored");
         model.add("textures", textures);
         model.add("elements", new JsonArray());
         return model;
@@ -335,8 +357,12 @@ public final class MachineBlockAssetsProvider implements DataProvider {
     static JsonObject materialChestItemModel() { return materialChestItemModel(false); }
 
     static JsonObject materialChestItemModel(boolean wood) {
+        return materialChestItemModel(wood ? "wood" : "metal");
+    }
+
+    static JsonObject materialChestItemModel(String sheet) {
         JsonObject model = new JsonObject();
-        model.addProperty("parent", "gt6modern:block/machine/storage_item/" + (wood ? "wood" : "metal") + "_chest_closed");
+        model.addProperty("parent", "gt6modern:block/machine/storage_item/" + sheet + "_chest_closed");
         return model;
     }
 
@@ -344,12 +370,16 @@ public final class MachineBlockAssetsProvider implements DataProvider {
     static JsonObject materialChestClosedModel() { return materialChestClosedModel(false); }
 
     static JsonObject materialChestClosedModel(boolean wood) {
+        return materialChestClosedModel(wood ? "wood" : "metal");
+    }
+
+    static JsonObject materialChestClosedModel(String sheet) {
         JsonObject model = new JsonObject();
         model.addProperty("parent", "minecraft:block/block");
         model.addProperty("render_type", "minecraft:cutout");
         JsonObject textures = new JsonObject();
-        textures.addProperty("base", "gt6modern:block/machine/chests/" + (wood ? "wood" : "metal") + "_colored");
-        textures.addProperty("overlay", "gt6modern:block/machine/chests/" + (wood ? "wood" : "metal") + "_plain");
+        textures.addProperty("base", "gt6modern:block/machine/chests/" + sheet + "_colored");
+        textures.addProperty("overlay", "gt6modern:block/machine/chests/" + sheet + "_plain");
         textures.addProperty("particle", "#base");
         model.add("textures", textures);
         JsonArray elements = new JsonArray();
@@ -1111,10 +1141,9 @@ public final class MachineBlockAssetsProvider implements DataProvider {
      * MultiTileEntityExtender with machines/extenders/&lt;name&gt;/colored/{in,out,side}) and
      * the long item pipeline endpoint 10060 (MultiTileEntityLongDistancePipelineItem,
      * machines/pipelines/item).
-     * Intentional differences: the three chest rows (0177 metalchest, 500178 woodchest,
-     * 32745 lootchest) keep the placeholder - legacy renders them through the
-     * MultiTileEntityModelChest TESR with 64x64 entity-model sheets, not block textures,
-     * and no D145 chest geometry exists yet; the safes' colored_open/overlay_open sets
+     * The metal/wood material chests and standalone 32745 lootchest bypass this path:
+     * their 64x64 source sheets use the animated single-chest renderer and closed item models.
+     * Intentional differences in this fallback: the safes' colored_open/overlay_open sets
      * are not ported (the lid state is player-driven, D145 has no open channel);
      * bookshelf plank variants and bottle-crate bottle fills render as the D136 material
      * placeholder. MultiTileEntityMassStorageBarrel/Box texture sets are shared by every
@@ -1122,11 +1151,13 @@ public final class MachineBlockAssetsProvider implements DataProvider {
      */
     record S9Model(JsonObject json, boolean facing) {}
 
-    private static S9Model s9Model(MachineCatalogEntry entry, ResourceLocation id) {
+    static S9Model s9Model(MachineCatalogEntry entry, ResourceLocation id) {
         boolean s9Family = entry.family() == MachineFamily.STORAGE_ITEM
             || entry.family() == MachineFamily.MULTIBLOCK_STORAGE || entry.family() == MachineFamily.MULTIBLOCK_PROCESSOR
             || entry.family() == MachineFamily.MULTIBLOCK_PART || entry.family() == MachineFamily.NUCLEAR_REACTOR
-            || entry.family() == MachineFamily.GEAR_BOX || entry.family() == MachineFamily.PLACEABLE;
+            || entry.family() == MachineFamily.GEAR_BOX || entry.family() == MachineFamily.PLACEABLE
+            // Turbine/dynamo/heat-exchanger mains resolve through S9_MULTIBLOCK_MAINS too.
+            || entry.family() == MachineFamily.MULTIBLOCK_ENERGY;
         if (!s9Family) return null;
         if (org.gt6modern.neoforge.machine.CatalogMechanicalSafeRuntime.handles(entry)) {
             return new S9Model(s9FacingJson("safes/mechanical", false, true), true);
@@ -1156,7 +1187,7 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         if (facingSet != null) return new S9Model(s9FacingJson(facingSet.dir(), facingSet.bottomTop(),
             tail == 6200187 || (tail >= 6983 && tail <= 6999)), true);
         String main = S9_MULTIBLOCK_MAINS.get(tail);
-        if (main != null) return new S9Model(s9MultiBlockMainJson(main), true);
+        if (main != null) return new S9Model(s9MultiBlockMainJson(main, isTintedMain(tail)), true);
         String part = S9_PART_CUBES.get(tail);
         if (part != null) return new S9Model(s7CubeOverlayJson(new S7Texture(part, "top", "bottom", "side", false)), false);
         S9CubeBottomTop bottomTop = S9_CUBE_BOTTOM_TOP.get(tail);
@@ -1389,6 +1420,20 @@ public final class MachineBlockAssetsProvider implements DataProvider {
      */
     private static final Map<Integer, String> S9_MULTIBLOCK_MAINS = buildS9MultiBlockMains();
 
+    /**
+     * The multiblock_energy mains registered with distinct materials: the large heat exchanger
+     * 17197, steam turbines 17211-17214, large dynamos 17221-17224 and gas turbines 17231-17234,
+     * plus the large boiler 17201-17205 which its own branch maps. Their colored layer must carry
+     * the per-material tint or every tier renders the same grey.
+     */
+    static boolean isTintedMain(int tail) {
+        return tail == 17197
+            || (tail >= 17201 && tail <= 17205)
+            || (tail >= 17211 && tail <= 17214)
+            || (tail >= 17221 && tail <= 17224)
+            || (tail >= 17231 && tail <= 17234);
+    }
+
     private static Map<Integer, String> buildS9MultiBlockMains() {
         Map<Integer, String> map = new java.util.HashMap<>();
         map.put(17001, "tankwood");
@@ -1401,6 +1446,14 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         map.put(17997, "logisticscore");
         map.put(17998, "lightningrod");
         map.put(17999, "bedrockdrill");
+        // Multiblock energy mains: NBT_TEXTURE names, legacy spelling (no underscores). The
+        // large boiler 17201-17205 belongs to its own branch and is added there.
+        map.put(17197, "largeheatexchanger");
+        // The large boiler 17201-17205 (MultiTileEntityLargeBoiler, NBT_TEXTURE "largeboiler").
+        for (int i = 17201; i <= 17205; i++) map.put(i, "largeboiler");
+        for (int i = 17211; i <= 17214; i++) map.put(i, "largeturbine");
+        for (int i = 17221; i <= 17224; i++) map.put(i, "largedynamo");
+        for (int i = 17231; i <= 17234; i++) map.put(i, "gasturbine");
         return Map.copyOf(map);
     }
 
@@ -1470,7 +1523,13 @@ public final class MachineBlockAssetsProvider implements DataProvider {
      * colored bottom/top/side base plus overlay, with the dedicated colored_front/overlay_front
      * set on the facing side. No active variants (structure state has no D145 channel).
      */
-    private static JsonObject s9MultiBlockMainJson(String dir) {
+    private static JsonObject s9MultiBlockMainJson(String dir) { return s9MultiBlockMainJson(dir, false); }
+
+    /**
+     * The multiblock_energy mains are registered with distinct materials, so their colored layer
+     * carries the per-material tint while the overlay stays untinted.
+     */
+    private static JsonObject s9MultiBlockMainJson(String dir, boolean tintBase) {
         String base = "gt6modern:block/machine/multiblockmains/" + dir + "/";
         JsonObject root = new JsonObject();
         root.addProperty("render_type", "minecraft:cutout_mipped");
@@ -1499,6 +1558,7 @@ public final class MachineBlockAssetsProvider implements DataProvider {
                     : side.equals("up") ? "top" : side.equals("down") ? "bottom" : "side";
                 JsonObject face = new JsonObject();
                 face.addProperty("texture", "#" + (overlay ? "overlay_" : "") + textureName);
+                if (tintBase && !overlay) face.addProperty("tintindex", 0);
                 face.addProperty("cullface", side);
                 faces.add(side, face);
             }

@@ -113,14 +113,14 @@ public final class B04ItemPipelineAcquisitionGameTests {
                 insert(welder, 0, form("platinum", "plate", 6));
                 insert(welder, 1, form("platinum", "stick_long", 2));
                 welder.basicProcessing().setRecipeSelector(0);
-                charge(welder, "light", PLATINUM_CASING_TICKS * 16);
+                charge(welder, Direction.UP, "light", PLATINUM_CASING_TICKS * 16);
             }
             for (MachineBlockEntity bender : platinumBenders) {
                 insert(bender, 0, form("platinum", "plate", 4));
-                charge(bender, "kinetic_rotation", 4 * PLATINUM_BEND_TICKS * 16);
+                charge(bender, bender.facing().getOpposite(), "kinetic_rotation", 4 * PLATINUM_BEND_TICKS * 16);
             }
             insert(electrumBender, 0, form("electrum", "plate", 12));
-            charge(electrumBender, "kinetic_rotation", 12 * ELECTRUM_BEND_TICKS * 16);
+            charge(electrumBender, electrumBender.facing().getOpposite(), "kinetic_rotation", 12 * ELECTRUM_BEND_TICKS * 16);
         }).thenIdle(1).thenExecute(() -> {
             for (MachineBlockEntity welder : welders) assertActive(welder, "forming/handlers_351/platinum", PLATINUM_CASING_TICKS, 16);
             for (MachineBlockEntity bender : platinumBenders) assertActive(bender, "forming/handlers_298/platinum", PLATINUM_BEND_TICKS, 16);
@@ -140,10 +140,12 @@ public final class B04ItemPipelineAcquisitionGameTests {
         }).thenSucceed();
     }
 
-    private static void charge(MachineBlockEntity machine, String energy, int units) {
+    private static void charge(MachineBlockEntity machine, Direction side, String energy, int units) {
         require(units % 512 == 0, "source budget must use whole packets");
         int packets = units / 512;
-        require(machine.nativeEnergyHandler(Direction.UP).receive(
+        var handler = machine.getLevel().getCapability(org.gt6modern.neoforge.energy.Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY, machine.getBlockPos(), side);
+        require(handler != null, "source machine energy capability missing on " + side);
+        require(handler.receive(
             new EnergyPacket(EnergyTypeId.gt6Modern(energy), 512, packets), false).acceptedPackets() == packets,
             "real machine rejected exact " + energy + " budget");
     }

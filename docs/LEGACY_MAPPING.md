@@ -6,6 +6,8 @@ Pinned legacy: `3703e40308c8c030763fd6297dea8b210d2a77b1`. This is the B00 repai
 
 | Pinned source / existing contract | Classification | Current follow-up mapping |
 | --- | --- | --- |
+| `gregtech/tileentity/energy/converters/MultiTileEntityLaserBuildcraft.java` (imports `buildcraft.api.power.ILaserTarget`; firing is `((ILaserTarget) tLaser.mTileEntity).receiveLaserEnergy(...)` gated on `EnergyCompat.BC_LASER`) | `DROP_PENDING` | D188: BuildCraft has no 1.21.1 version, so this row has no remaining behaviour once the external API is removed. 5 catalogue rows (10071-10075, `buildcraft_compat`). Not a delivery target; a presentation change for it is not progress. |
+| `gregapi/tileentity/energy/ITileEntityEnergyFluxHandler.java:22` (`import cofh.api.energy.IEnergyHandler`) and the seven `MultiTileEntity{Cooler,Dynamo,Engine,Heater,Laser,Magnet,Motor}Flux` converters | `DROP_PENDING` | D188: the energy unit is Redstone Flux, a CoFH protocol, not a GT6 one. 35 catalogue rows (7 classes x 5 tiers, `flux_compat`). Enum values stay because catalogue data references them; no modern runtime or protocol is attached. |
 | `gregtech/loaders/b/Loader_Worldgen.java:652`; `gregapi/worldgen/dungeon/WorldgenDungeonGT.java:141–159,169–176,250–295` | `TRANSLATE_MODEL` / `REWRITE_PLATFORM` | Pure-core `DungeonGenerationPlan` owns anchor eligibility, layout, room kinds, keys and room seeds; NeoForge `Gt6DungeonFeature` owns current-chunk placement and the bounded floor predicate. Exact legacy RNG/floor parity is not claimed. |
 | `gregapi/worldgen/dungeon/DungeonChunkBarracks.java:113–154`; `gregapi/tileentity/inventories/MultiTileEntityBookShelf.java:58,104–138,364` | `TRANSLATE_MODEL` | `bindSafes` preserves logical 28-slot rolls and key indices 0/1/3/4; `shelfSlot` folds 27→26 for the existing chest substitute. Logical ≥14 controls the hint. Full shelf behavior/loot remains B09; `DungeonChunkCorridor3.java:69,109,151,191` arm/key parity is a separate unresolved B09 defect. |
 | `gregapi/block/metatype/BlockColored.java:45–47,65–72`; `gregtech/blocks/BlockCFoam.java:37–45`, `BlockConcrete.java:49–58`, `BlockConcreteReinforced.java:39–47` | `REWRITE_PLATFORM` | Existing `cfoam`, `concrete` and `concrete_reinforced` full-block IDs now enter `LegacyColoredMaterialBlock`'s 16-`COLOR` dispatch, with matching generated assets. This repairs the full-block counterparts used by the existing slabs. First-review correction evaluates the registered loot table once before coloring surviving self loot or converting non-Silk glass/glowglass to Glass scrap (full 80/slab 40, pinned `BlockGlassClear.java:72` / `BlockGlassGlow.java:75`). Existing explosion conditions, empty/non-self output, counts and unrelated components remain authoritative. |
@@ -1252,3 +1254,99 @@ Implemented in PR #447, superseding only the earlier paused all-active-phases ti
 | MultiTileEntityProgressmeter:43–58 and MultiTileEntitySensorTE Post pipeline | KEEP_LOGIC / INTENTIONAL_CHANGE | Existing direct/universal forwarding and valid-reading pipeline remain. Unrepresentable modern raw blocked work is explicit no-sample, with no ring insertion or stale output; the last valid display is retained. This is distinct from the existing present ZERO for missing/unsupported sources. |
 
 The mapped existing real processing controller is Coke Oven 17000. Its `cokeoven` → `coke_oven` BasicProcessingConfig alias repairs the existing catalog/source_0775 routing mismatch; real canonical-coal admission/matching and a full 3,600-tick native recipe passed. This correction is not an INTENTIONAL_CHANGE. The D130 modern-work/zero-rate/no-sample differences above remain intentional and do not claim numerical legacy-work compatibility. Other B07 controllers without an implemented provider, real multiplayer/disconnect acceptance and full structural-package completion remain outstanding; support is not inferred from catalog membership. Pinned Bedrock Drill 17999 has no ITileEntityProgress provider; direct and valid-part Progressmeter reads remain present 0/0. This preserves unsupported behavior, not an outstanding provider.
+
+### B04 standalone loot chest presentation (#458, 2026-10-18)
+
+REWRITE_PLATFORM: pinned `Loader_MultiTileEntities.java:151` registers standalone
+32745 / `MultiTileEntityChest` / `MT.Stone` / `lootchest` independently of the
+L132/L133/L138 material families. Its two sheets and nested
+`MultiTileEntityChest.MultiTileEntityRendererChest` / `MultiTileEntityModelChest`
+map to the existing single-chest renderer and closed item model, with a finite
+standalone identity predicate. `MultiTileEntityChest.onTick` lid increments and
+sound thresholds reuse the existing transient opener controller; native menus,
+compact viewer count and scheduled rechecks now include 32745. No material-family
+membership, persistent storage/paid-cover policy, recipe or tag changes.
+
+## B02 D177 same-material result selection — 2026-10-18
+
+Pinned `Loader_Tools.java:333` and `AdvancedCraftingTool.java:64–137` map to `B02ToolManufacturingRecipeProvider`'s Iron-head + vanilla-stick Iron hardhammer (Iron primary, Wood handle, durability25600). D148's same-input Prospector and both original material/cost contracts are preserved. D177's owner-approved modern selection is implemented in `ToolCraftingTableMenu`, `ToolCraftingTableScreen` and the existing paid `ToolCraftingTransaction` path: independent menu previews, current native holders and revision-checked selection/payment. `RM.ToolHeads` remains a display-map reference, not an operational machine claim. [PR #467](https://github.com/gt6-modern/gt6-modern/pull/467) depends on #462; targeted evidence does not establish whole-B02 completion or replace latest-head hosted gates.
+
+## B02 low-tier hand-forming survival — 2026-10-19
+
+Pinned3703 `Loader_MultiTileEntities.java:2185`, `Loader_Tools.java:256–258,304,310,347,401–558`, `AdvancedCraftingTool.java:85–132`, `Loader_Recipes_Handlers.java:418` and `Loader_OreProcessing.java:512–554` map to six source-backed hand recipes (TRANSLATE_MODEL / REWRITE_PLATFORM): seven-Stone anvil; Flint/Wood knife4800; two-Iron-plate file head; Iron/Wood file25600; one-ingot/one-stick file route; four-plate Iron/Iron wrench25600. Existing paid tool remainders and native D177 selection are reused; all three earlier B02 recipe bytes remain unchanged.
+
+KEEP_LOGIC: `MultiTileEntityAnvil.java:95–133` and existing `AnvilRuleDefinitions` source175/193/208/214 preserve Iron ingot→double ingot→plate→curved plate and file-produced stick→ring. Unbuffed Stone anvil10000 exhausts on every success, returning48–63 Stone scraps and charging100 hammer wear; every replacement costs seven Stone plus400 crafting hammer wear. Source scrap stack size18 requires physical storage: the accepted fixture pays for three vanilla chests from harvested wood and transfers actual debris through native menus. Natural-block fixtures prove real harvest/crafting/fuel-smelting interactions, not natural generation. No shared runtime or intentional gameplay change. Higher-tier supply and complete B02 remain open; see the [stage report](reports/B02-HAND-FORMING-SURVIVAL-STAGE-2026-10-19.md).
+
+## B03 rotational axle candidate — 2026-10-18
+
+Pinned3703 `MultiTileEntityAxle.transferRotations/addToEnergyTransferred/onTick2`
+and the52 `Loader_MultiTileEntities.kinetic` axle registrations map to
+`RotationalAxleState` (KEEP_LOGIC / TRANSLATE_MODEL) and `CatalogAxleRuntime`
+(REWRITE_PLATFORM). Base09's explicit mask/paid wrench/reciprocal connections,
+Base11's straight-axis restriction and Base04's overload pop-off supply the
+platform behavior. `MultiTileEntityTachometer.mTransferredLast` remains a
+read-only downstream contract, not B04 dispatch in this stage. Exact-source
+compilation, focused tests, eight ordinary native cases and independent A/B/C
+restart acceptance pass. The report binds results to executed tree `bcae5857`
+and unchanged Java hashes; documentation heads have different trees. Latest-head
+review/official CI and merge gates remain separate, and B03 stays incomplete.
+See the [stage evidence report](reports/B03-ROTATIONAL-AXLE-STAGE-2026-10-18.md).
+
+## B04 Tachometer axle-source integration — 2026-10-19
+
+Pinned3703 `MultiTileEntityTachometer.java:42–56` axle branch maps to the exact TACHOMETER transport-flow kind and existing `CatalogTransportBlockEntity.axleRotationReading()` adapter (KEEP_LOGIC / TRANSLATE_MODEL / REWRITE_PLATFORM). `MultiTileEntityAxle.java:90–96,105–130` publishes prior-host-tick accepted RU units `abs(speed)*acceptedPower`; maximum remains `maxSpeed*maxPower`. Existing shared Post, one-hop forwarding, loaded-only identity, averaging/save, compact display and redstone contracts are reused unchanged. The distinct gearbox branch and31019 full survival acquisition from `Loader_MultiTileEntities.java:1998` remain DROP_PENDING. No recipe substitute or new intentional difference. See [stage report](reports/B04-TACHOMETER-AXLE-STAGE-2026-10-19.md) for source-bound validation, manual visuals NOT_OBSERVED under the Owner exemption, and separate MP01 scope. This evidence supersedes earlier historical statements that31019 is entirely undispatched only for the real axle source; it does not close B04.
+
+## B03 single-block steam-turbine stage (2026-10-19, candidate)
+
+- `gregtech/tileentity/energy/converters/MultiTileEntityTurbineSteam.java:48–138`
+  (`doConversion`, local `STEAM_PER_WATER`, fluid sides, plunger): KEEP_LOGIC
+  in `core.machine.SteamTurbine`; REWRITE_PLATFORM for dedicated native fluid,
+  RU and paid tool host. Source200 counter is independent of pending energy.
+- `gregapi/tileentity/energy/TileEntityBase10EnergyConverter.java:70–81,106–121`
+  and `gregapi/tileentity/behavior/TE_Behavior_Energy_Converter.doConversion`:
+  KEEP_LOGIC through the existing pure converter with steam limit/waste flags.
+- `gregapi/tileentity/energy/TileEntityBase11Motor.onToolClick2` and
+  `gregapi/tileentity/base/TileEntityBase09FacingSingle.onToolClick2`:
+  KEEP_LOGIC for 10000-work reversal/facing, 1-work magnifier and capacitor-only
+  reversal reset; platform payment uses the existing tool-state owner.
+- `gregtech/loaders/b/Loader_MultiTileEntities.java:794–811`,
+  `gregapi/data/MT.java:3690`, `gregapi/data/ANY.java:120`:
+  TRANSLATE_MODEL for all fifteen chassis/rotor assemblies, preserving the
+  literal shape and every supported ANY.Steel alternative; B02 part/tool supply
+  remains separate from these supplied-input assemblies.
+
+Candidate implementation and verification status: [stage report](reports/B03-STEAM-TURBINE-STAGE-2026-10-19.md).
+
+## B04 Tachometer source assembly/reset stage — 2026-10-19
+
+`Loader_MultiTileEntities.java:1998` (pinned3703e403): **TRANSLATE_MODEL** for source `WGW/YXY/WPW` component-aware assembly, **KEEP_LOGIC** for fresh canonical identity reset via existing fixed-output `SourceShapelessRecipe`. Registration preserves full Brass gears, four RedAlloy fine wires, TinAlloy double plate, colorless glass and consumed handheld10004. No measurement/runtime rewrite. Handheld10004 manufacturing (`MultiItemRandomTools.java:537`) remains B02 **DEFERRED_RECIPE** dependency; supplied assembly fixtures are not survival acquisition closure. Validation status and exact test reachability are in [the stage report](reports/B04-TACHOMETER-ASSEMBLY-RESET-STAGE-2026-10-19.md); this does not close B04.
+
+
+## B02 actual-supplier crafting wear repair — verification blocked (2026-10-21)
+
+Pinned AdvancedCraftingTable407–413/435–476 actual-slot container semantics are translated in ToolCraftingTransaction: per-slot actual supplier validation/remainder, original sequential routing and priority, recipe-owned ordinary ingredient behavior. Nine new native methods plus14 existing regressions are registered, but the red reproduction and fixed23-case run remain BLOCKED by the unchanged2GiB memory guard. Compilation/static review are not runtime PASS; old CI163 does not validate this changed product. See the hand-forming stage report for exact red source, retained attempts and remaining latest-head CI/review/native gates. B02 is not complete.
+
+## B02 actual-supplier crafting wear repair — native verified (2026-10-24)
+
+The earlier resource-blocked state is superseded by observed red→green evidence: the reconstructed original transaction paid stored5000 as400; the repaired transaction passed all23 frozen native methods (9 new +14 existing), including5400→5800 accumulation, breakage/fallback, same-craft remainder reuse, ordinary-ingredient consumption and source priority. The two-tool test explicitly selects its temporary recipe through the existing D177 menu, avoiding vanilla repair. Same-tree focused tests14/14 pass. Source/runtime details and retained failed attempts are in the hand-forming stage report. Main38557 and its D188 policy/mapping remain intact; latest published-head full CI and independent reviews are still merge gates. B02 is not complete; MP01 remains separate.
+
+## B04 nineteen sensor assembly/reset stage — 2026-10-23
+
+Pinned `Loader_MultiTileEntities.java:1979–1995,1997,1999` at3703e403:
+**TRANSLATE_MODEL** for the nineteen original non-mirrored assemblies using
+existing material/vanilla/native wire providers; **KEEP_LOGIC** for their fixed
+same-identity canonical resets. Existing core rule descriptors and NeoForge
+SourceCrafting/SourceShapeless/D177 payment own the behavior; no runtime sensor
+rewrite. Handheld10000/10003 and compact sensor12141 manufacturing remain B02
+dependencies. Tachometer31019 and Geiger31020 are excluded. Compile, 391 focused
+unit tests, double official datagen and 28 final native cases pass. Subsequent
+real integration of merged PR474 passes 51 native cases (28 B04 + 23 B02),
+double-run 51,831-content-file zero-diff datagen and full test/build
+(5,027 tests, zero failures/errors/skips). Final-head reviews and hosted CI
+remain pending. This is not
+a supplied-fixture survival or whole-B04 completion claim; see the
+[stage report](testing/B04-SENSOR-ASSEMBLY-RESET-2026-10-21.md).
+
+## B03 thirteen real Custom Gearboxes — 2026-10-22 candidate
+
+Pinned3703 `MultiTileEntityGearBox` maps to `CustomGearboxState` (KEEP_LOGIC for configuration/rotation/jam/lowest-speed loss/whole packets/gear overspeed loss) and the dedicated native block/BE/model (TRANSLATE_MODEL / REWRITE_PLATFORM). Loader's13 gearbox and13 medium machine-identity assemblies map to the new source recipe provider; those medium intermediates do not become functional transport axles. The Tachometer's gearbox branch reads real prior-tick emitted RU and `maximumSpeed*16`; all52 axle sources remain unchanged. Old generic HEAT save payloads are retained opaque, never converted to RU. D189 names the deliberate overflow/remainder/self-return, paid magnifier diagnostics and short-acceptance scheduling differences; D186 records cover-only skeleton convergence. Supplied-input acquisition, remaining source container equivalents, final-head unit/build/review gates and whole B03 remain open; recovered native/datagen evidence is individually recorded. See [stage report](reports/B03-CUSTOM-GEARBOX-STAGE-2026-10-21.md).

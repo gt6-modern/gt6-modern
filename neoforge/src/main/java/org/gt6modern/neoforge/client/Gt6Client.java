@@ -36,6 +36,7 @@ public final class Gt6Client {
     static final List<BakedModelInstaller> BAKED_MODEL_INSTALLERS = List.of(
         CellModels::install,
         ToolMoldModels::install,
+        CustomGearboxModels::install,
         ToolJuicerModels::install,
         FilterModels::install,
         MaterialBookshelfModels::install,
@@ -54,7 +55,9 @@ public final class Gt6Client {
         modEventBus.addListener(Gt6Client::registerF04BlockColors);
         modEventBus.addListener(Gt6Client::registerF04ItemColors);
         modEventBus.addListener(Gt6Client::registerMassStorageBlockColors);
+        modEventBus.addListener(Gt6Client::registerMultiblockMainBlockColors);
         modEventBus.addListener(Gt6Client::registerMassStorageItemColors);
+        modEventBus.addListener(Gt6Client::registerMultiblockMainItemColors);
     }
 
     private static void registerMassStorageBlockColors(
@@ -74,6 +77,7 @@ public final class Gt6Client {
                     || org.gt6modern.neoforge.machine.CatalogKeyLockedSafeRuntime.handles(entry)
                     || org.gt6modern.core.machine.MaterialStorageVariant.forEntry(entry).isPresent()
                     || org.gt6modern.core.machine.MaterialChestLockerVariant.forEntry(entry).isPresent()
+                    || org.gt6modern.neoforge.machine.CatalogChestRuntime.isLootChest(entry)
                     || org.gt6modern.core.machine.MaterialDrawerMassVariant.forEntry(entry).isPresent()
                     || org.gt6modern.core.machine.MaterialHopperVariant.forEntry(entry).isPresent()
                     || org.gt6modern.neoforge.machine.CatalogEnderGarbageBinRuntime.handles(entry)) {
@@ -88,6 +92,42 @@ public final class Gt6Client {
         });
     }
 
+    /**
+     * The multiblock_energy mains are registered with distinct materials (the heat exchanger, the
+     * three turbine tiers, the dynamo tiers and the large boiler), and their models carry a
+     * tintindex on the colored layer only, so the static shell is drawn tinted per material.
+     */
+    private static void registerMultiblockMainBlockColors(
+        net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.Block event
+    ) {
+        org.gt6modern.neoforge.registration.Gt6Blocks.machineBlocks().forEach((id, block) -> {
+            org.gt6modern.core.machine.MachineCatalogEntry entry =
+                block.get() instanceof org.gt6modern.neoforge.machine.MachineBlock machineBlock ? machineBlock.entry()
+                : null;
+            if (entry == null || entry.family() != org.gt6modern.core.machine.MachineFamily.MULTIBLOCK_ENERGY) return;
+            String material = entry.materialId();
+            if (material.isEmpty() || material.indexOf(':') < 0) return;
+            int color = org.gt6modern.neoforge.data.CompleteMaterialAppearance.display(
+                org.gt6modern.core.material.MaterialId.parse(material)).argb();
+            event.register((state, world, pos, tint) -> tint == 0 ? color : -1, block.get());
+        });
+    }
+
+    private static void registerMultiblockMainItemColors(
+        net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.Item event
+    ) {
+        org.gt6modern.neoforge.registration.Gt6Blocks.machineBlocks().forEach((id, block) -> {
+            org.gt6modern.core.machine.MachineCatalogEntry entry =
+                block.get() instanceof org.gt6modern.neoforge.machine.MachineBlock machineBlock ? machineBlock.entry()
+                : null;
+            if (entry == null || entry.family() != org.gt6modern.core.machine.MachineFamily.MULTIBLOCK_ENERGY) return;
+            String material = entry.materialId();
+            if (material.isEmpty() || material.indexOf(':') < 0) return;
+            int color = org.gt6modern.neoforge.data.CompleteMaterialAppearance.display(
+                org.gt6modern.core.material.MaterialId.parse(material)).argb();
+            event.register((stack, tint) -> tint == 0 ? color : -1, block.get().asItem());
+        });
+    }
     private static void registerMassStorageItemColors(
         net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.Item event
     ) {
@@ -105,6 +145,7 @@ public final class Gt6Client {
                     || org.gt6modern.neoforge.machine.CatalogKeyLockedSafeRuntime.handles(entry)
                     || org.gt6modern.core.machine.MaterialStorageVariant.forEntry(entry).isPresent()
                     || org.gt6modern.core.machine.MaterialChestLockerVariant.forEntry(entry).isPresent()
+                    || org.gt6modern.neoforge.machine.CatalogChestRuntime.isLootChest(entry)
                     || org.gt6modern.core.machine.MaterialDrawerMassVariant.forEntry(entry).isPresent()
                     || org.gt6modern.core.machine.MaterialHopperVariant.forEntry(entry).isPresent()
                     || org.gt6modern.neoforge.machine.CatalogEnderGarbageBinRuntime.handles(entry)) {
@@ -236,6 +277,14 @@ public final class Gt6Client {
         );
         event.registerBlockEntityRenderer(
             Gt6BlockEntities.ENERGY_CONVERTER.get(),
+            SideAttachmentRenderer::new
+        );
+        event.registerBlockEntityRenderer(
+            Gt6BlockEntities.STEAM_TURBINE.get(),
+            SideAttachmentRenderer::new
+        );
+        event.registerBlockEntityRenderer(
+            Gt6BlockEntities.CUSTOM_GEARBOX.get(),
             SideAttachmentRenderer::new
         );
         // P12-E02 S2: machines host covers too, so their family shells need the same renderer.

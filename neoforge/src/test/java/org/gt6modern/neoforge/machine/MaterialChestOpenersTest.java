@@ -23,7 +23,7 @@ class MaterialChestOpenersTest {
         return (MachineBlockEntity) block.newBlockEntity(BlockPos.ZERO, block.defaultBlockState());
     }
     @Test void lidMovesByTenthsInterpolatesAndSoundsOnlyAtSourceThresholds() {
-        for (String tail : java.util.List.of("0177", "500178", "526", "550")) {
+        for (String tail : java.util.List.of("0177", "500178", "526", "550", "32745")) {
         var lid = new MaterialChestOpeners(host(tail));
         lid.receive(2);
         assertNull(lid.advanceLid());
@@ -49,15 +49,17 @@ class MaterialChestOpenersTest {
         assertNull(lid.advanceLid()); assertEquals(before + 0.1F, lid.openness(1), 0.00001F);
     }
     @Test void compactUpdateHasNoChestContentsAndWorldSaveHasNoTransientOpenerState() {
-        var registries = RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY);
-        var host = host(); host.chest().setItem(0, new ItemStack(Items.DIAMOND, 63));
-        var update = host.getUpdateTag(registries);
-        assertTrue(update.contains("gt6modern_chest_openers"));
-        assertFalse(update.contains("catalog_chest"));
-        CompoundTag world = host.saveWithoutMetadata(registries);
-        assertFalse(world.getCompound("gt6modern_machine").contains("gt6modern_chest_openers"));
-        var restored = host(); restored.loadAdditional(world, registries);
-        assertEquals(0, restored.materialChestOpenerCount());
-        assertEquals(63, restored.chest().getItem(0).getCount());
+        for (String tail : java.util.List.of("0177", "32745")) {
+            var registries = RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY);
+            var host = host(tail); host.chest().setItem(0, new ItemStack(Items.DIAMOND, 63));
+            var update = host.getUpdateTag(registries);
+            assertTrue(update.contains("gt6modern_chest_openers"));
+            assertFalse(update.contains("catalog_chest"));
+            CompoundTag world = host.saveWithoutMetadata(registries);
+            assertFalse(world.getCompound("gt6modern_machine").contains("gt6modern_chest_openers"));
+            var restored = host(tail); restored.loadAdditional(world, registries);
+            assertEquals(0, restored.materialChestOpenerCount());
+            assertEquals(63, restored.chest().getItem(0).getCount());
+        }
     }
 }

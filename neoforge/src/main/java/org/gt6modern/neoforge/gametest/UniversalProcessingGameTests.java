@@ -82,8 +82,11 @@ public final class UniversalProcessingGameTests {
             if(!inputs.insertItem(0,new ItemStack(Items.ROTTEN_FLESH),false).isEmpty()
                     ||!inputs.insertItem(1,new ItemStack(BuiltInRegistries.ITEM.get(emptyCanId)),false).isEmpty())
                 throw new GameTestAssertException("world Canner did not admit its actual source food and empty can");
-            var received=machine.nativeEnergyHandler(Direction.NORTH).receive(
-                new EnergyPacket(StarterEnergyTypes.ELECTRICITY,32,16),false);
+            var energy=helper.getLevel().getCapability(
+                org.gt6modern.neoforge.energy.Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
+                helper.absolutePos(pos),machine.facing().getOpposite());
+            if(energy==null) throw new GameTestAssertException("Canner has no registered rear energy capability");
+            var received=energy.receive(new EnergyPacket(StarterEnergyTypes.ELECTRICITY,32,16),false);
             if(received.acceptedPackets()!=16)
                 throw new GameTestAssertException("Canner did not receive its real EU supply");
         }).thenIdle(40).thenExecute(()->{

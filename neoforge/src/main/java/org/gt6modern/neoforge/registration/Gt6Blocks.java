@@ -31,6 +31,7 @@ import org.gt6modern.neoforge.machine.ToolSmelteryBlock;
 import org.gt6modern.neoforge.machine.AutoToolBlock;
 import org.gt6modern.neoforge.machine.BatteryBoxBlock;
 import org.gt6modern.neoforge.machine.EnergyConverterBlock;
+import org.gt6modern.neoforge.machine.SteamTurbineBlock;
 import org.gt6modern.neoforge.machine.EnergyConverterBlockEntity;
 import org.gt6modern.neoforge.machine.PassiveBatteryBlock;
 import org.gt6modern.neoforge.machine.PassiveBatteryBlockEntity;
@@ -673,6 +674,14 @@ public final class Gt6Blocks {
                     // Legacy pure texture subclasses of TileEntityBase10EnergyBatBox (S6).
                     || entry.legacyClass().equals("MultiTileEntityCrystalCharger")
                     || entry.legacyClass().equals("MultiTileEntityCrystalChargerLarge")) ? new BatteryBoxBlock(
+                    BlockBehaviour.Properties.of()
+                        .strength(parseFloat(entry.hardness(), 4.0F), parseFloat(entry.resistance(), 6.0F))
+                        .sound(SoundType.METAL), entry
+                ) : org.gt6modern.core.machine.CustomGearboxDefinition.handles(entry) ? new org.gt6modern.neoforge.machine.CustomGearboxBlock(
+                    BlockBehaviour.Properties.of()
+                        .strength(parseFloat(entry.hardness(), 4.0F), parseFloat(entry.resistance(), 6.0F))
+                        .sound(SoundType.METAL), entry
+                ) : entry.legacyClass().equals("MultiTileEntityTurbineSteam") ? new SteamTurbineBlock(
                     BlockBehaviour.Properties.of()
                         .strength(parseFloat(entry.hardness(), 4.0F), parseFloat(entry.resistance(), 6.0F))
                         .sound(SoundType.METAL), entry

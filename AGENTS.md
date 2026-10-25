@@ -39,7 +39,10 @@ Do not guess legacy behavior when the source can be inspected.
 The Owner-approved plan effective 2026-10-03 is
 [`docs/PLANS/PROJECT-DELIVERY-2026-10-03.md`](docs/PLANS/PROJECT-DELIVERY-2026-10-03.md):
 **B00–B11** are the twelve base-content delivery packages, **B12** is optional
-compatibility, and **B13** is release hardening. Claim work only in the current
+compatibility, and **B13** is release hardening. **MP01** is the Owner-approved
+independent later real-multiplayer acceptance task (2026-10-18), outside
+implementation-package completion; see the active plan for its boundary.
+Claim work only in the current
 board at the top of [`docs/COORDINATION/CLAIMS.md`](docs/COORDINATION/CLAIMS.md).
 
 The old forty `P12-*` packages, 32–50 package-count rule, 3/5/10-task batches,
@@ -342,6 +345,12 @@ Commands/tests run and their results.
 
 ### Documentation updated
 Which of `LEGACY_MAPPING.md`, `DECISIONS.md`, `PARITY_MATRIX.md` changed.
+
+### Test reachability
+For every production class this task added or changed, name the test class **and the test method** that covers it — a filename alone is not enough. Use identifier-boundary matching, not bare substring, and do not count a class that merely appears in an import or as a parameter type. When the class has **10 or more public methods or the file is 200 lines or longer**, list the covering test per public method. List every uncovered class or method individually with the reason or the declared exemption; a pure datagen provider covered by the double-run zero-diff check, and a record/DTO with no testable behavior, are accepted exemptions. "Tests exist and pass" is not the same as "this class is reachable from a test". See `docs/WORKFLOW/CONVENTIONS.md` §9.1.
+
+### Duplication
+State whether this task introduced a **structural clone** — a second implementation of an existing capability where each copy is 100 lines or more, or where the duplicated body carries state, persistence, networking or registration logic. If it did, reference the `DECISIONS.md` entry that records why the duplication is necessary and what the convergence condition is. Mechanical small helpers (under 30 lines of stateless factory/constructor code) and `RuleCatalog` row tables are not blockers; record them only. Existing duplication is not retroactively in scope, and the bounded coexistence of the three transport lanes stays governed by D159. See `docs/WORKFLOW/CONVENTIONS.md` §9.2. Also state whether any production class you added exceeds 800 lines (generated artifacts exempt); if so, give the split plan or the governing issue. See §9.4.
 
 ### Risks / TODO
 Only unresolved items relevant to the completed task.

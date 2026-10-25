@@ -319,3 +319,52 @@ The current implementation does not promise conversion of 1.7.10 NBT.
 
 Each item requires a selected gameplay task and exact legacy inspection before
 implementation.
+
+## B03 axle candidate clarification (2026-10-18)
+
+Earlier T127D statements that52 axles were implemented described catalog and
+abstract conductor limits. On audited main48b446, ROTATIONAL_AXLE had no native
+world handler; only EU wire/cable and laser runtimes supplied those endpoints.
+The B03 candidate now adds real straight RU routing and explicit connection
+state without reusing the abstract reserve counter as a second budget. The
+source consumes first-spin power, unwinds actual accepted power, and pops an
+overloaded segment while billing the original offer. `mTransferredLast` is
+prior-host-tick absolute speed×accepted power, not instantaneous nominal speed.
+No getter, probe or save grants a fresh energy pulse. Current supported terminal
+scope is dedicated converters, rotational pumps and real BasicProcessing only.
+Custom gearboxes and other deferred providers remain incomplete. The executed
+source passed compilation/focused tests, eight ordinary native cases and three
+independent A/B/C restart processes; see the exact-source bindings and retained
+failed-run history in [the stage report](../reports/B03-ROTATIONAL-AXLE-STAGE-2026-10-18.md).
+Official CI passed 4,977 tests on `69d32c4` and 4,984 on integration head `9799d26`.
+Later source changes require their own validation and latest-head review/CI;
+these stage results do not complete B03.
+
+## B03 single-block steam turbine
+
+The fifteen `MultiTileEntityTurbineSteam` identities use a dedicated real-fluid
+runtime, not the generic energy-family shell. Recommended input I already
+contains the source `STEAM_PER_EU=2` multiplier. The rear tank holds 8I mB;
+a batch starts at I and consumes the whole tank. Each batch contributes
+floor(steam/2) capacitor units now and the same amount on the next tick,
+which takes priority over another tank batch. Steam's consumption-limited
+converter clamps output at twice nominal RU and drains the mode-scaled input
+maximum each tick, even when the receiver refuses. Capacitor storage is not
+artificially clamped to the packet-input capacity. Reversal changes signed RU
+and clears only capacitor storage; stopping prevents new fill, not already
+paid conversion. The front is an idle-configurable RU producer, never a packet
+input capable of creating steam.
+
+Both the piston engine and turbine declare class-local `STEAM_PER_WATER=200`;
+`CS`'s global160 does not replace either override. The turbine saves its
+modulo200 counter separately from deferred energy. Condensate is attempted on
+four perpendicular sides in pinned `FACING_SIDES` order; unaccepted water is
+explicitly discarded, with no drain capability or replay buffer.
+
+Dedicated schema1 saves preserve tank, capacitor, pending second half,
+condensate remainder, mode, direction, stopped state and catalog identity.
+Old modern generic-family outer IDs select the dedicated host. Their RU
+packet snapshot is retained as opaque migration data and is never interpreted
+as steam or used to restart the old unbacked shell production. Paid configured
+covers remain attached to the same catalog identity. Unknown/malformed owner
+data is retained opaquely and blocks runtime/capability/tool access.

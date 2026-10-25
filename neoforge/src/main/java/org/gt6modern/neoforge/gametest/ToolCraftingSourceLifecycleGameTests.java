@@ -173,7 +173,8 @@ public final class ToolCraftingSourceLifecycleGameTests {
     }
 
     private static void clickOutput(ToolCraftingTableMenu menu, net.minecraft.server.level.ServerPlayer player) {
-        menu.clicked(33, 0, ClickType.PICKUP, player);
+        menu.broadcastChanges();
+        menu.clickMenuButton(player, menu.resultRequest(ToolCraftingTableMenu.TAKE_RESULT));
     }
 
     private static ItemStack blueprint(GameTestHelper helper, List<ItemStack> grid) {
