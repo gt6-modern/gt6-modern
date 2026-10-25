@@ -483,6 +483,44 @@ class MachineBlockAssetsProviderTest {
                 .getAsJsonObject("north").has("tintindex"), "overlay must not be tinted: " + id);
         }
     }
+
+    /**
+     * The electric CO2 lasers 10101-10105 (MultiTileEntityLaserElectric) declare the S4
+     * front/back/side icon set with an overlay_active layer in machines/lasers/laser_electric,
+     * exactly like laser_flux. They previously fell through to the placeholder cube.
+     */
+    @Test
+    void electricLaserIdsResolveToTheirOwnCustomIconFamily() {
+        for (int tail = 10101; tail <= 10105; tail++) {
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
+                "gt6modern", "machine/laser_chain/" + tail);
+            MachineBlockAssetsProvider.S4Family family = MachineBlockAssetsProvider.s4Family(id);
+            assertTrue(family != null, "no S4 family for " + tail);
+            assertEquals("lasers/laser_electric", family.dir(), "family dir for " + tail);
+            assertEquals("colored", family.baseActive(), "base layer for " + tail);
+            assertEquals("overlay_active", family.overlayActive(), "overlay layer for " + tail);
+            // The six-face generator shape must not claim them.
+            assertEquals(null, MachineBlockAssetsProvider.s6GeneratorDir(id),
+                "id " + tail + " must not be a burning generator");
+        }
+        // A neighbouring non-laser id must not claim the family.
+        assertEquals(null, MachineBlockAssetsProvider.s4Family(
+            ResourceLocation.fromNamespaceAndPath("gt6modern", "machine/basic_processing/20001")));
+
+        // The nine referenced textures must be packaged.
+        for (String layer : new String[] {"colored", "overlay", "overlay_active"}) {
+            for (String face : new String[] {"front", "back", "side"}) {
+                String path = "/assets/gt6modern/textures/block/machine/lasers/laser_electric/"
+                    + layer + "/" + face + ".png";
+                try (java.io.InputStream stream = MachineBlockAssetsProviderTest.class.getResourceAsStream(path)) {
+                    assertTrue(stream != null, "missing imported texture: " + path);
+                } catch (java.io.IOException exception) {
+                    throw new AssertionError(path, exception);
+                }
+            }
+        }
+    }
+
     @Test void exactlyThirteenCustomGearboxesHaveDedicatedThreeResourceDispatch() throws Exception {
         var entries = MachineCatalog.loadDefault().entries().stream().filter(CustomGearboxAssets::handles).toList();
         assertEquals(java.util.Set.of(24779,24789,24799,24809,24819,24829,24839,24849,24859,24869,24879,24889,24899),
