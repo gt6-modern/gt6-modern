@@ -129,7 +129,7 @@ public final class T128TriageGenerator {
         // instead of silently dropping rows out of the triage.
         Set<String> knownResolutions = Set.of(
             "UNREVIEWED", "PARTIALLY_MIGRATED", "MIGRATED", "CANONICAL_ALIAS",
-            "MODERN_REPLACEMENT", "PHASE_13_COMPAT", "INTENTIONAL_DROP"
+            "MODERN_REPLACEMENT", "PHASE_13_COMPAT", "DROP_PENDING", "INTENTIONAL_DROP"
         );
         Set<String> seenKeys = new HashSet<>();
         List<JsonObject> unreviewed = new ArrayList<>();

@@ -58,6 +58,9 @@ final class SensorTransportMeasurements {
         if (blockEntity == null || blockEntity.isRemoved()) {
             return SensorReading.ZERO;
         }
+        if (kind == SensorMeasurementKind.TACHOMETER && blockEntity instanceof CustomGearboxBlockEntity gearbox) {
+            return gearbox.rotationReading();
+        }
         if (!(blockEntity instanceof CatalogTransportBlockEntity transport)) {
             return SensorReading.ZERO;
         }

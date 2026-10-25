@@ -177,6 +177,25 @@ class MachineBlockAssetsProviderTest {
     }
 
     /**
+     * D188 (#495 option 1): datagen must skip the 40 compatibility rows. The real
+     * output is proven by the double-run datagen gate; this test pins the shared
+     * predicate the provider uses, so the skip cannot silently drift.
+     */
+    @Test
+    void compatibilityFamiliesAreExcludedFromAssetGeneration() {
+        var compat = MachineCatalog.loadDefault().entries().stream()
+            .filter(entry -> !entry.family().isModernRegistrationEligible())
+            .toList();
+        assertEquals(40, compat.size());
+        assertTrue(compat.stream().allMatch(entry ->
+            entry.family() == org.gt6modern.core.machine.MachineFamily.FLUX_COMPAT
+                || entry.family() == org.gt6modern.core.machine.MachineFamily.BUILDCRAFT_COMPAT));
+        // Historical source textures remain packaged for provenance.
+        assertTrue(getClass().getResource(
+            "/assets/gt6modern/textures/block/machine/heaters/heat_flux/colored/front.png") != null);
+    }
+
+    /**
      * The burning_* / hot_fluid generators are the only S4 families whose legacy icon sets
      * name all six faces (bottom, top, left, front, right, back). Routing them through the
      * front/back/side S4 shape lost three of those faces: their dirs have no side.png, so
@@ -395,6 +414,70 @@ class MachineBlockAssetsProviderTest {
     }
 
     /**
+     * The AutoTool hammer (15001-15004) and igniter (15010-15015) declare the S4 icon set in
+     * machines/autotools. The hammer names front/back/side; the igniter only front/side, so its
+     * family must report hasBack=false and its back faces reuse side.
+     */
+    @Test
+    void autoToolIdsResolveToTheirOwnCustomIconFamilies() {
+        var expected = new java.util.LinkedHashMap<Integer, String>();
+        expected.put(15001, "autotools/hammer");
+        expected.put(15002, "autotools/hammer");
+        expected.put(15003, "autotools/hammer");
+        expected.put(15004, "autotools/hammer");
+        expected.put(15010, "autotools/igniter");
+        expected.put(15011, "autotools/igniter");
+        expected.put(15012, "autotools/igniter");
+        expected.put(15013, "autotools/igniter");
+        expected.put(15014, "autotools/igniter");
+        expected.put(15015, "autotools/igniter");
+
+        for (var entry : expected.entrySet()) {
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
+                "gt6modern", "machine/autotool/" + entry.getKey());
+            MachineBlockAssetsProvider.S4Family family = MachineBlockAssetsProvider.s4Family(id);
+            assertTrue(family != null, "no S4 family for " + entry.getKey());
+            assertEquals(entry.getValue(), family.dir(), "family dir for " + entry.getKey());
+            assertEquals("colored", family.baseActive(), "base layer for " + entry.getKey());
+            assertEquals("overlay", family.overlayActive(), "overlay layer for " + entry.getKey());
+        }
+        // Only the hammer names a back face; the igniter reuses side for it.
+        assertEquals(true, MachineBlockAssetsProvider.s4Family(
+            ResourceLocation.fromNamespaceAndPath("gt6modern", "machine/autotool/15001")).hasBack());
+        assertEquals(false, MachineBlockAssetsProvider.s4Family(
+            ResourceLocation.fromNamespaceAndPath("gt6modern", "machine/autotool/15010")).hasBack());
+        // A neighbouring non-autotool id must not claim the families.
+        assertEquals(null, MachineBlockAssetsProvider.s4Family(
+            ResourceLocation.fromNamespaceAndPath("gt6modern", "machine/basic_processing/20001")));
+
+        // Every referenced texture must be packaged.
+        for (String dir : new String[] {"autotools/hammer", "autotools/igniter"}) {
+            for (String layer : new String[] {"colored", "overlay"}) {
+                for (String face : new String[] {"front", "back", "side"}) {
+                    String path = "/assets/gt6modern/textures/block/machine/" + dir + "/"
+                        + layer + "/" + face + ".png";
+                    if (!dir.endsWith("igniter") || !face.equals("back")) {
+                        try (java.io.InputStream stream =
+                                 MachineBlockAssetsProviderTest.class.getResourceAsStream(path)) {
+                            assertTrue(stream != null, "missing imported texture: " + path);
+                        } catch (java.io.IOException exception) {
+                            throw new AssertionError(path, exception);
+                        }
+                    } else {
+                        // The igniter deliberately has no back art; its family reuses side.
+                        try (java.io.InputStream stream =
+                                 MachineBlockAssetsProviderTest.class.getResourceAsStream(path)) {
+                            assertEquals(null, stream, "igniter must not ship a back file: " + path);
+                        } catch (java.io.IOException exception) {
+                            throw new AssertionError(path, exception);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    /**
      * The thirteen multiblock_energy mains this batch owns resolve through S9_MULTIBLOCK_MAINS to
      * their own NBT_TEXTURE directory, and their colored layer carries the per-material tint
      * while the overlay layer does not.
@@ -462,6 +545,98 @@ class MachineBlockAssetsProviderTest {
                 .getAsJsonObject("north").has("tintindex"), "base must be tinted: " + id);
             assertTrue(!elements.get(1).getAsJsonObject().getAsJsonObject("faces")
                 .getAsJsonObject("north").has("tintindex"), "overlay must not be tinted: " + id);
+        }
+    }
+
+    /**
+     * The electric laser absorbers 10151-10155 (MultiTileEntityLaserAbsorberElectric) declare
+     * the S4 front/back/side icon set with an overlay_active layer in
+     * machines/laserabsorbers/electric_laser. They previously fell through to the placeholder.
+     */
+    @Test
+    void laserAbsorberIdsResolveToTheirOwnCustomIconFamily() {
+        for (int tail = 10151; tail <= 10155; tail++) {
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
+                "gt6modern", "machine/laser_chain/" + tail);
+            MachineBlockAssetsProvider.S4Family family = MachineBlockAssetsProvider.s4Family(id);
+            assertTrue(family != null, "no S4 family for " + tail);
+            assertEquals("laserabsorbers/electric_laser", family.dir(), "family dir for " + tail);
+            assertEquals("colored", family.baseActive(), "base layer for " + tail);
+            assertEquals("overlay_active", family.overlayActive(), "overlay layer for " + tail);
+            assertEquals(null, MachineBlockAssetsProvider.s6GeneratorDir(id),
+                "id " + tail + " must not be a burning generator");
+        }
+        // A neighbouring non-absorber id must not claim the family.
+        assertEquals(null, MachineBlockAssetsProvider.s4Family(
+            ResourceLocation.fromNamespaceAndPath("gt6modern", "machine/basic_processing/20001")));
+
+        // The nine referenced textures must be packaged.
+        for (String layer : new String[] {"colored", "overlay", "overlay_active"}) {
+            for (String face : new String[] {"front", "back", "side"}) {
+                String path = "/assets/gt6modern/textures/block/machine/laserabsorbers/electric_laser/"
+                    + layer + "/" + face + ".png";
+                try (java.io.InputStream stream = MachineBlockAssetsProviderTest.class.getResourceAsStream(path)) {
+                    assertTrue(stream != null, "missing imported texture: " + path);
+                } catch (java.io.IOException exception) {
+                    throw new AssertionError(path, exception);
+                }
+            }
+        }
+    }
+
+    /**
+     * The electric CO2 lasers 10101-10105 (MultiTileEntityLaserElectric) declare the S4
+     * front/back/side icon set with an overlay_active layer in machines/lasers/laser_electric,
+     * exactly like laser_flux. They previously fell through to the placeholder cube.
+     */
+    @Test
+    void electricLaserIdsResolveToTheirOwnCustomIconFamily() {
+        for (int tail = 10101; tail <= 10105; tail++) {
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
+                "gt6modern", "machine/laser_chain/" + tail);
+            MachineBlockAssetsProvider.S4Family family = MachineBlockAssetsProvider.s4Family(id);
+            assertTrue(family != null, "no S4 family for " + tail);
+            assertEquals("lasers/laser_electric", family.dir(), "family dir for " + tail);
+            assertEquals("colored", family.baseActive(), "base layer for " + tail);
+            assertEquals("overlay_active", family.overlayActive(), "overlay layer for " + tail);
+            // The six-face generator shape must not claim them.
+            assertEquals(null, MachineBlockAssetsProvider.s6GeneratorDir(id),
+                "id " + tail + " must not be a burning generator");
+        }
+        // A neighbouring non-laser id must not claim the family.
+        assertEquals(null, MachineBlockAssetsProvider.s4Family(
+            ResourceLocation.fromNamespaceAndPath("gt6modern", "machine/basic_processing/20001")));
+
+        // The nine referenced textures must be packaged.
+        for (String layer : new String[] {"colored", "overlay", "overlay_active"}) {
+            for (String face : new String[] {"front", "back", "side"}) {
+                String path = "/assets/gt6modern/textures/block/machine/lasers/laser_electric/"
+                    + layer + "/" + face + ".png";
+                try (java.io.InputStream stream = MachineBlockAssetsProviderTest.class.getResourceAsStream(path)) {
+                    assertTrue(stream != null, "missing imported texture: " + path);
+                } catch (java.io.IOException exception) {
+                    throw new AssertionError(path, exception);
+                }
+            }
+        }
+    }
+
+
+    @Test void exactlyThirteenCustomGearboxesHaveDedicatedThreeResourceDispatch() throws Exception {
+        var entries = MachineCatalog.loadDefault().entries().stream().filter(CustomGearboxAssets::handles).toList();
+        assertEquals(java.util.Set.of(24779,24789,24799,24809,24819,24829,24839,24849,24859,24869,24879,24889,24899),
+            entries.stream().map(MachineCatalogEntry::legacyId).collect(java.util.stream.Collectors.toSet()));
+        assertEquals(13, entries.size());
+        for (var entry : entries) {
+            var id = ResourceLocation.parse(entry.id().toString());
+            for (String type : new String[]{"blockstates/", "models/block/", "models/item/"}) {
+                try (var input = getClass().getResourceAsStream("/assets/gt6modern/" + type + id.getPath() + ".json")) {
+                    org.junit.jupiter.api.Assertions.assertNotNull(input);
+                    var actual = com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(input, java.nio.charset.StandardCharsets.UTF_8));
+                    assertEquals(type.equals("blockstates/") ? CustomGearboxAssets.blockstate(id)
+                        : type.equals("models/block/") ? CustomGearboxAssets.model(entry) : CustomGearboxAssets.item(id), actual);
+                }
+            }
         }
     }
 }

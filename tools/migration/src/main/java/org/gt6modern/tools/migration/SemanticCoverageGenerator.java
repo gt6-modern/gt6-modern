@@ -36,6 +36,7 @@ public final class SemanticCoverageGenerator {
         "CANONICAL_ALIAS",
         "MODERN_REPLACEMENT",
         "PHASE_13_COMPAT",
+        "DROP_PENDING",
         "INTENTIONAL_DROP"
     );
 
@@ -307,7 +308,7 @@ public final class SemanticCoverageGenerator {
                 requireDecision(resolution);
                 requireTests(resolution);
             }
-            case "PHASE_13_COMPAT", "INTENTIONAL_DROP" -> requireDecision(resolution);
+            case "PHASE_13_COMPAT", "DROP_PENDING", "INTENTIONAL_DROP" -> requireDecision(resolution);
             default -> throw new IllegalStateException("Unreachable resolution state");
         }
     }

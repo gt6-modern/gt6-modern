@@ -158,6 +158,12 @@ public final class Gt6BlockEntities {
             Set.copyOf(Gt6Blocks.machineBlocks().values().stream().map(Supplier::get)
                 .filter(block -> block instanceof org.gt6modern.neoforge.machine.SteamTurbineBlock).toList()), null
         ));
+    public static final Supplier<BlockEntityType<org.gt6modern.neoforge.machine.CustomGearboxBlockEntity>> CUSTOM_GEARBOX =
+        Gt6Registries.BLOCK_ENTITY_TYPES.register("custom_gearbox", () -> new BlockEntityType<>(
+            org.gt6modern.neoforge.machine.CustomGearboxBlockEntity::new,
+            Set.copyOf(Gt6Blocks.machineBlocks().values().stream().map(Supplier::get)
+                .filter(block -> block instanceof org.gt6modern.neoforge.machine.CustomGearboxBlock).toList()), null
+        ));
     public static final Supplier<BlockEntityType<org.gt6modern.neoforge.machine.PassiveBatteryBlockEntity>> PASSIVE_BATTERY =
         Gt6Registries.BLOCK_ENTITY_TYPES.register("passive_battery", () -> new BlockEntityType<>(
             org.gt6modern.neoforge.machine.PassiveBatteryBlockEntity::new,
@@ -361,6 +367,10 @@ public final class Gt6BlockEntities {
         }
         if (block instanceof org.gt6modern.neoforge.machine.SteamTurbineBlock) {
             return new org.gt6modern.neoforge.machine.SteamTurbineBlockEntity(pos, state);
+        }
+
+        if (block instanceof org.gt6modern.neoforge.machine.CustomGearboxBlock) {
+            return new org.gt6modern.neoforge.machine.CustomGearboxBlockEntity(pos, state);
         }
         if (block instanceof org.gt6modern.neoforge.machine.PassiveBatteryBlock) {
             return new org.gt6modern.neoforge.machine.PassiveBatteryBlockEntity(pos, state);
