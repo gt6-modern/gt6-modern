@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "qa/run-visual-qa.sh (publish step)",
+  "commit": "d379779c91a49d14199b0bb27cd0e717ec0b8dd4",
+  "note": "One entry per family the lane captured in a PASSING run. Written only after every gate in run-visual-qa.sh passed, so a failed run cannot produce it. derive-visual-families.js marks a family captured only when an entry exists with status=passed, its representative still matches the derivation, and the published PNG still hashes to sha256.",
+  "sha256Contract": "Hash of the published PNG bytes in docs/reports/screenshots/. Re-recording a family means re-running the lane and rewriting this file; it is never hand-edited.",
+  "families": {
+    "cross-plant": {
+      "representative": "bedrock_indicator_alpine_catchfly",
+      "status": "passed",
+      "screenshot": "t127h-family-cross-plant.png",
+      "sha256": "6a2d9feb02e710e4271ca6eef5dd9a531125b9a38f78452623c86504f35788c4"
+    },
+    "custom-element-cutout": {
+      "representative": "alexandrite_ore",
+      "status": "passed",
+      "screenshot": "t127h-family-custom-element-cutout.png",
+      "sha256": "2254c40880400ddb439444753d3152a48f0845468d7d1cfb7d3bcd21a696a769"
+    },
+    "liquid-fallback": {
+      "representative": "gas_natural_gas",
+      "status": "passed",
+      "screenshot": "t127h-family-liquid-fallback.png",
+      "sha256": "c80975a340d3af45783d4f3b6b1870d69467f2cb00623c6279690d2050bc9aaa"
+    },
+    "machine-oriented": {
+      "representative": "asphalt_slab",
+      "status": "passed",
+      "screenshot": "t127h-family-machine-oriented.png",
+      "sha256": "4ada647465e9c0f0d57166d951586e56c62e997e8dca0905e316a8df9f4e92bf"
+    },
+    "multi-variant": {
+      "representative": "fluid_spring",
+      "status": "passed",
+      "screenshot": "t127h-family-multi-variant.png",
+      "sha256": "9d887a6b31a0b60bff007b7f2ebb49b277113f658ab55eb637493023470c816b"
+    },
+    "plain-cube": {
+      "representative": "bale_crop",
+      "status": "passed",
+      "screenshot": "t127h-family-plain-cube.png",
+      "sha256": "c7cd79078a06c1880eda533a0c609aa1bac8689185fae4199a8aaa4441555a10"
+    },
+    "rotatable-pillar": {
+      "representative": "bluemahoe_beam",
+      "status": "passed",
+      "screenshot": "t127h-family-rotatable-pillar.png",
+      "sha256": "73ad11fb9334a5928822d16a1752ddb3d29da6e59a0460284855d3efc55588ca"
+    },
+    "single-variant": {
+      "representative": "machine/boiler_tank/1200",
+      "status": "passed",
+      "screenshot": "t127h-family-single-variant.png",
+      "sha256": "c3886d542f9c2e1089d0d0889485c0afa68adb40e50753e74143aed17248806d"
+    },
+    "top-bottom-side": {
+      "representative": "bumble_hive",
+      "status": "passed",
+      "screenshot": "t127h-family-top-bottom-side.png",
+      "sha256": "b11db31eee7e5783781ea65fa6aa534fba836c7fd9c0c1b9ede9085103e5821a"
+    }
+  }
+}
+
