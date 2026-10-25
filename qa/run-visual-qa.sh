@@ -731,7 +731,31 @@ const families = {};
 // one block, so a conditional multipart block is only captured disconnected - that
 // proves the fallback appearance, not the family's defining behaviour. Attesting them
 // would make the next run restore a claim that was deliberately withdrawn.
-const NOT_ATTESTABLE = new Set(['multipart-connection']);
+//
+// Coordination ruled that the three below stay pending for the same reason: the
+// screenshot the loop produces does not establish the family's defining behaviour, so
+// attesting them would upgrade "a PNG exists" into "the family was verified".
+//   - plain-cube: the bare single-texture case, which the loop's cleared area already
+//     exercises for every other family, so the capture adds no distinguishing evidence.
+//   - cross-plant: needs cross-shaped neighbour placement to be shown at all; one
+//     placed block renders the fallback, exactly like multipart-connection.
+//   - custom-element-cutout: the discriminating property is the cutout alpha of a
+//     custom element, which a single frame cannot distinguish from a solid cube.
+// Keeping this list in one place means the withdrawal cannot drift from the run that
+// writes the attestation: anything listed here is never attested, so the derivation
+// reports it pending-real-client and no run can silently restore the claim.
+const NOT_ATTESTABLE = new Set([
+  'multipart-connection',
+  'plain-cube',
+  'cross-plant',
+  'custom-element-cutout',
+]);
+const WITHDRAWAL_REASONS = {
+  'multipart-connection': 'a conditional multipart block is only captured disconnected, so the screenshot proves the fallback appearance rather than the connection behaviour',
+  'plain-cube': 'a bare single-texture cube adds no distinguishing evidence beyond the fallback every other family already shows',
+  'cross-plant': 'a single placed block renders the cross-plant fallback; the cross-shaped neighbour placement that defines the family is not evidenced',
+  'custom-element-cutout': 'a single frame cannot distinguish the cutout alpha of a custom element from a solid cube',
+};
 for (const row of fs.readFileSync(report, 'utf8').split(/\r?\n/)) {
   if (!row) continue;
   const [family, representative, png] = row.split('\t');
@@ -747,6 +771,13 @@ const doc = {
   commit,
   note: 'One entry per family the lane captured in a PASSING run. Written only after every gate in run-visual-qa.sh passed, so a failed run cannot produce it. derive-visual-families.js marks a family captured only when an entry exists with status=passed, its representative still matches the derivation, and the published PNG still hashes to sha256.',
   sha256Contract: 'Hash of the published PNG bytes in docs/reports/screenshots/. Re-recording a family means re-running the lane and rewriting this file; it is never hand-edited.',
+  // Recorded so the withdrawal itself survives regeneration: a reviewer diffing a
+  // re-run against this file must see the decisions, not a silently shorter list.
+  withdrawn: [...NOT_ATTESTABLE].sort().map(family => ({
+    family,
+    reason: WITHDRAWAL_REASONS[family],
+    by: 'coordination ruling',
+  })),
   families,
 };
 const sorted = {};

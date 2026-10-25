@@ -7,8 +7,8 @@
   "skipped": [],
   "captureAttestation": {
     "commit": "d379779c91a49d14199b0bb27cd0e717ec0b8dd4",
-    "recordedFamilies": 9,
-    "capturedFamilies": 9
+    "recordedFamilies": 6,
+    "capturedFamilies": 6
   },
   "families": [
     {
@@ -16,16 +16,16 @@
       "representative": "bedrock_indicator_alpine_catchfly",
       "blockstate": "assets/gt6modern/blockstates/bedrock_indicator_alpine_catchfly.json",
       "members": 26,
-      "screenshot": "t127h-family-cross-plant.png",
-      "status": "captured"
+      "screenshot": null,
+      "status": "pending-real-client"
     },
     {
       "family": "custom-element-cutout",
       "representative": "alexandrite_ore",
       "blockstate": "assets/gt6modern/blockstates/alexandrite_ore.json",
-      "members": 6432,
-      "screenshot": "t127h-family-custom-element-cutout.png",
-      "status": "captured"
+      "members": 6445,
+      "screenshot": null,
+      "status": "pending-real-client"
     },
     {
       "family": "liquid-fallback",
@@ -39,7 +39,7 @@
       "family": "machine-oriented",
       "representative": "asphalt_slab",
       "blockstate": "assets/gt6modern/blockstates/asphalt_slab.json",
-      "members": 1293,
+      "members": 1268,
       "screenshot": "t127h-family-machine-oriented.png",
       "status": "captured"
     },
@@ -63,9 +63,9 @@
       "family": "plain-cube",
       "representative": "bale_crop",
       "blockstate": "assets/gt6modern/blockstates/bale_crop.json",
-      "members": 1653,
-      "screenshot": "t127h-family-plain-cube.png",
-      "status": "captured"
+      "members": 1625,
+      "screenshot": null,
+      "status": "pending-real-client"
     },
     {
       "family": "rotatable-pillar",

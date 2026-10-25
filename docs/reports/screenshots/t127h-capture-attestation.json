@@ -5,18 +5,6 @@
   "note": "One entry per family the lane captured in a PASSING run. Written only after every gate in run-visual-qa.sh passed, so a failed run cannot produce it. derive-visual-families.js marks a family captured only when an entry exists with status=passed, its representative still matches the derivation, and the published PNG still hashes to sha256.",
   "sha256Contract": "Hash of the published PNG bytes in docs/reports/screenshots/. Re-recording a family means re-running the lane and rewriting this file; it is never hand-edited.",
   "families": {
-    "cross-plant": {
-      "representative": "bedrock_indicator_alpine_catchfly",
-      "status": "passed",
-      "screenshot": "t127h-family-cross-plant.png",
-      "sha256": "6a2d9feb02e710e4271ca6eef5dd9a531125b9a38f78452623c86504f35788c4"
-    },
-    "custom-element-cutout": {
-      "representative": "alexandrite_ore",
-      "status": "passed",
-      "screenshot": "t127h-family-custom-element-cutout.png",
-      "sha256": "2254c40880400ddb439444753d3152a48f0845468d7d1cfb7d3bcd21a696a769"
-    },
     "liquid-fallback": {
       "representative": "gas_natural_gas",
       "status": "passed",
@@ -34,12 +22,6 @@
       "status": "passed",
       "screenshot": "t127h-family-multi-variant.png",
       "sha256": "9d887a6b31a0b60bff007b7f2ebb49b277113f658ab55eb637493023470c816b"
-    },
-    "plain-cube": {
-      "representative": "bale_crop",
-      "status": "passed",
-      "screenshot": "t127h-family-plain-cube.png",
-      "sha256": "c7cd79078a06c1880eda533a0c609aa1bac8689185fae4199a8aaa4441555a10"
     },
     "rotatable-pillar": {
       "representative": "bluemahoe_beam",
@@ -59,6 +41,27 @@
       "screenshot": "t127h-family-top-bottom-side.png",
       "sha256": "b11db31eee7e5783781ea65fa6aa534fba836c7fd9c0c1b9ede9085103e5821a"
     }
-  }
+  },
+  "withdrawn": [
+    {
+      "family": "cross-plant",
+      "reason": "a single placed block renders the cross-plant fallback; the cross-shaped neighbour placement that defines the family is not evidenced",
+      "by": "coordination ruling"
+    },
+    {
+      "family": "custom-element-cutout",
+      "reason": "a single frame cannot distinguish the cutout alpha of a custom element from a solid cube",
+      "by": "coordination ruling"
+    },
+    {
+      "family": "multipart-connection",
+      "reason": "a conditional multipart block is only captured disconnected, so the screenshot proves the fallback appearance rather than the connection behaviour",
+      "by": "coordination ruling"
+    },
+    {
+      "family": "plain-cube",
+      "reason": "a bare single-texture cube adds no distinguishing evidence beyond the fallback every other family already shows",
+      "by": "coordination ruling"
+    }
+  ]
 }
-
