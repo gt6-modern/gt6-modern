@@ -726,6 +726,9 @@ public final class MachineBlockAssetsProvider implements DataProvider {
      */
     private static final Map<Integer, String> BASIC_PROCESSING_TEXTURES = Map.ofEntries(
         Map.entry(20001, "oven"), Map.entry(20002, "oven"), Map.entry(20003, "oven"), Map.entry(20004, "oven"),
+        // Bumblelyzer 20541-20545 (MultiTileEntityBasicMachineElectric, machines/basicmachines/bumblelyzer).
+        Map.entry(20541, "bumblelyzer"), Map.entry(20542, "bumblelyzer"), Map.entry(20543, "bumblelyzer"),
+        Map.entry(20544, "bumblelyzer"), Map.entry(20545, "bumblelyzer"),
         Map.entry(20011, "shredder"), Map.entry(20012, "shredder"), Map.entry(20013, "shredder"), Map.entry(20014, "shredder"),
         Map.entry(20041, "lathe"), Map.entry(20042, "lathe"), Map.entry(20043, "lathe"), Map.entry(20044, "lathe"),
         Map.entry(20071, "squeezer"), Map.entry(20072, "squeezer"), Map.entry(20073, "squeezer"), Map.entry(20074, "squeezer"),

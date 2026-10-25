@@ -1,7 +1,19 @@
 {
   "variants": {
-    "": {
+    "facing=east": {
+      "model": "gt6modern:block/bumblelyzer",
+      "y": 90
+    },
+    "facing=north": {
       "model": "gt6modern:block/bumblelyzer"
+    },
+    "facing=south": {
+      "model": "gt6modern:block/bumblelyzer",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "gt6modern:block/bumblelyzer",
+      "y": 270
     }
   }
 }

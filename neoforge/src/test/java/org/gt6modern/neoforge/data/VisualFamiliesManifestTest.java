@@ -70,7 +70,7 @@ class VisualFamiliesManifestTest {
         // was lost. Counting the surface directly is order-independent and
         // strictly stronger - it fails if any blockstate is dropped anywhere,
         // subtrees included.
-        int generated = countGeneratedBlockstates();
+        long generated = countGeneratedBlockstates();
         assertEquals(generated, members,
             "manifest members must sum to every generated blockstate, subtree included");
         assertTrue(members >= 3240, "member census covers the full blockstate surface");
@@ -78,17 +78,10 @@ class VisualFamiliesManifestTest {
             manifest.has("skipped") && manifest.getAsJsonArray("skipped").isEmpty(),
             "no blockstate may be silently skipped (skips are recorded in manifest.skipped)"
         );
-    }
-
-    /** Number of {@code .json} files under the generated blockstate directory. */
-    private static int countGeneratedBlockstates() throws IOException {
-        Path dir = repoRoot().resolve(
-            "neoforge/src/generated/resources/assets/gt6modern/blockstates");
-        try (var stream = Files.walk(dir)) {
-            return (int) stream.filter(Files::isRegularFile)
-                .filter(p -> p.getFileName().toString().endsWith(".json"))
-                .count();
-        }
+        assertTrue(
+            countBlockstatesUnder("machine") > 0 && countBlockstatesUnder("transport") > 0,
+            "the census source carries the machine/ and transport/ subtrees"
+        );
     }
 
     @Test
@@ -206,6 +199,36 @@ class VisualFamiliesManifestTest {
             throw new IllegalStateException("repository root not found above " + System.getProperty("user.dir"));
         }
         return dir;
+    }
+
+    /**
+     * Counts the generated blockstates the derivation walks. The derivation reads the
+     * unpacked generation output, so this is the census input rather than a classpath
+     * resource view (the machine/ and transport/ subtrees are 3,178 of the 9,868 files).
+     */
+    private static long countGeneratedBlockstates() throws IOException {
+        Path root = repoRoot().resolve(
+            "neoforge/src/generated/resources/assets/gt6modern/blockstates");
+        assertTrue(Files.isDirectory(root), "generated blockstate directory present: " + root);
+        try (var paths = Files.walk(root)) {
+            return paths.filter(Files::isRegularFile)
+                .filter(path -> path.getFileName().toString().endsWith(".json"))
+                .count();
+        }
+    }
+
+    /** Counts the generated blockstates under one subtree of the census source. */
+    private static long countBlockstatesUnder(String subtree) throws IOException {
+        Path root = repoRoot().resolve(
+            "neoforge/src/generated/resources/assets/gt6modern/blockstates/" + subtree);
+        if (!Files.isDirectory(root)) {
+            return 0;
+        }
+        try (var paths = Files.walk(root)) {
+            return paths.filter(Files::isRegularFile)
+                .filter(path -> path.getFileName().toString().endsWith(".json"))
+                .count();
+        }
     }
 
     private static boolean resourceNonEmpty(String path) throws IOException {

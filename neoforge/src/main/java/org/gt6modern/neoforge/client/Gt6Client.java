@@ -58,6 +58,9 @@ public final class Gt6Client {
         modEventBus.addListener(Gt6Client::registerMultiblockMainBlockColors);
         modEventBus.addListener(Gt6Client::registerMassStorageItemColors);
         modEventBus.addListener(Gt6Client::registerMultiblockMainItemColors);
+        // D187: the bee blocks' colored/* masks are greyscale and need a material colour.
+        modEventBus.addListener(BeeBlockColors::registerBlockColors);
+        modEventBus.addListener(BeeBlockColors::registerItemColors);
     }
 
     private static void registerMassStorageBlockColors(

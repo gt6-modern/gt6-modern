@@ -92,15 +92,27 @@ class BeeBlockAssetsTest {
         assertEquals(2, model.getAsJsonArray("elements").size());
     }
 
+    /**
+     * #457 gave the five Bumblelyzer tiers their own imported art, so this provider no
+     * longer leaves them on the vanilla beehive placeholder. The assertion is inverted
+     * rather than deleted: it now pins the new behaviour, so a later regression that
+     * silently drops the bumblelyzer art fails here instead of passing unnoticed.
+     */
     @Test
-    void bumblelyzerTiersKeepTheirOwnPlaceholderInThisProvider() {
-        // The five Bumblelyzer tiers are owned by the separate bumblelyzer batch; this
-        // provider must not claim their art, or the two windows would fight over one file.
-        JsonObject model = BumbliaryAssetsProvider.blockModelJson("bumblelyzer");
-        assertTrue(model.toString().contains("minecraft:block/beehive"),
-            "bumblelyzer tiers are out of this window and stay on the existing placeholder");
+    void bumblelyzerTiersRenderTheirOwnImportedArtNotThePlaceholder() {
+        JsonObject model = BumbliaryAssetsProvider.layeredBlockModelJson("basicmachines/bumblelyzer");
+        String json = model.toString();
+        assertTrue(json.contains("basicmachines/bumblelyzer"),
+            "the five tiers must reference their own imported art directory");
+        assertFalse(json.contains("minecraft:block/beehive"),
+            "the bumblelyzer tiers must no longer fall back to the vanilla beehive placeholder");
+        // Two coincident elements: the tintable colored base plus the static overlay.
+        assertEquals(2, model.getAsJsonArray("elements").size(),
+            "bumblelyzer is a colored+overlay layered model");
+        // The base pass must carry tint 0 or all five voltage tiers render the same grey (D187).
+        assertTrue(json.contains("\"tintindex\""),
+            "the colored base pass must be tintable so the five tiers differ");
     }
-
     @Test
     void everyImportedBeeTextureResolvesOnTheClasspath() throws IOException {
         Path root = repoRoot();
