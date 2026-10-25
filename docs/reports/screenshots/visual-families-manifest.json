@@ -8,7 +8,7 @@
   "captureAttestation": {
     "commit": "d379779c91a49d14199b0bb27cd0e717ec0b8dd4",
     "recordedFamilies": 6,
-    "capturedFamilies": 6
+    "capturedFamilies": 5
   },
   "families": [
     {
@@ -23,7 +23,7 @@
       "family": "custom-element-cutout",
       "representative": "alexandrite_ore",
       "blockstate": "assets/gt6modern/blockstates/alexandrite_ore.json",
-      "members": 6445,
+      "members": 6590,
       "screenshot": null,
       "status": "pending-real-client"
     },
@@ -63,7 +63,7 @@
       "family": "plain-cube",
       "representative": "bale_crop",
       "blockstate": "assets/gt6modern/blockstates/bale_crop.json",
-      "members": 1625,
+      "members": 1622,
       "screenshot": null,
       "status": "pending-real-client"
     },
@@ -79,17 +79,17 @@
       "family": "single-variant",
       "representative": "machine/boiler_tank/1200",
       "blockstate": "assets/gt6modern/blockstates/machine/boiler_tank/1200.json",
-      "members": 253,
+      "members": 114,
       "screenshot": "t127h-family-single-variant.png",
       "status": "captured"
     },
     {
       "family": "top-bottom-side",
-      "representative": "bumble_hive",
-      "blockstate": "assets/gt6modern/blockstates/bumble_hive.json",
-      "members": 57,
-      "screenshot": "t127h-family-top-bottom-side.png",
-      "status": "captured"
+      "representative": "bumblelyzer",
+      "blockstate": "assets/gt6modern/blockstates/bumblelyzer.json",
+      "members": 54,
+      "screenshot": null,
+      "status": "pending-real-client"
     }
   ]
 }

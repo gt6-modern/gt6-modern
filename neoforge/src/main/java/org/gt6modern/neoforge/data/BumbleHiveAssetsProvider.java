@@ -44,25 +44,18 @@ public final class BumbleHiveAssetsProvider implements DataProvider {
     }
 
     static JsonObject blockModelJson() {
-        JsonObject textures = new JsonObject();
-        textures.addProperty("particle", texture("side"));
-        textures.addProperty("bottom", texture("bottom"));
-        textures.addProperty("top", texture("top"));
-        textures.addProperty("side", texture("side"));
-        JsonObject root = new JsonObject();
-        root.addProperty("parent", "minecraft:block/cube_bottom_top");
-        root.add("textures", textures);
-        return root;
+        // D184: MultiTileEntityBumbleHive.getTexture2 composites
+        // sColoreds[FACES_TBS[aSide]] (times the row mRGBa) with sOverlays[FACES_TBS[aSide]],
+        // so the player-facing hive uses the imported pinned legacy art with a coincident
+        // overlay element instead of the project-original bumble_hive/*.png placeholders.
+        // Legacy leaf names here are top/bottom/side (singular), unlike the bumbliaries.
+        return BeeCubeModel.coloredOverlayCube("nature/bumblehive", "top", "bottom", "side");
     }
 
     static JsonObject itemModelJson() {
         JsonObject root = new JsonObject();
         root.addProperty("parent", Gt6ModernCore.MOD_ID + ":block/" + BLOCK_PATH);
         return root;
-    }
-
-    private static String texture(String face) {
-        return Gt6ModernCore.MOD_ID + ":block/bumble_hive/" + face;
     }
 
     private Path blockstatePath() {
