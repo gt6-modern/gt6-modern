@@ -39,6 +39,14 @@ public enum MachineResolution {
      * Historical generator vocabulary for the same terminal "not ported" case as
      * {@link #DROP_PENDING}. Kept so ledgers written before the rename still parse; both
      * values are non-registering.
+     *
+     * <p><strong>This is a terminal refusal, not a TODO.</strong> The name reads like "we
+     * will do compatibility in Phase 13", which is the opposite of what it means. B12
+     * compatibility is a separate future effort targeting the MC 1.21 ecosystem and has
+     * nothing to do with the 1.7.10 external-mod surface this value describes. The
+     * generator emits {@link #DROP_PENDING} for new rows; this spelling survives only so
+     * older ledgers keep parsing. Renaming it outright is tracked as follow-up work in
+     * #497, because the value appears in committed migration artifacts.</p>
      */
     PHASE_13_COMPAT(false);
 

@@ -17,6 +17,34 @@ import org.junit.jupiter.api.Test;
  * proves the published registries actually honour it.
  */
 class ResolutionRegistrationGateTest {
+    /**
+     * #497 gate 2: bind the two numbers in one assertion. Counting the rows the catalogue
+     * withholds and the rows registration actually omitted must give the same value — if
+     * someone adds a terminal disposition and forgets to consume it, or registers a row
+     * outside the catalogue, this is the assertion that goes red.
+     */
+    @Test
+    void catalogueWithheldRowsEqualRegistrationOmissions() {
+        MachineCatalog catalog = MachineCatalog.loadDefault();
+        long withheldByCatalogue = catalog.entries().stream()
+            .filter(entry -> entry.typedResolution() != MachineResolution.MIGRATED)
+            .count();
+        long omittedFromRegistration = catalog.entries().stream()
+            .filter(entry -> !Gt6Blocks.machineBlocks().containsKey(
+                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
+                    entry.id().namespace(), entry.id().path())))
+            .count();
+        assertEquals(withheldByCatalogue, omittedFromRegistration,
+            "every row the catalogue marks non-MIGRATED must be absent from registration,"
+                + " and nothing else may be");
+        // A second binding: published rows are exactly the MIGRATED ones.
+        long migrated = catalog.entries().stream()
+            .filter(entry -> entry.typedResolution() == MachineResolution.MIGRATED)
+            .count();
+        assertEquals(migrated, Gt6Blocks.machineBlocks().size(),
+            "the published block count must equal the MIGRATED row count");
+    }
+
     @Test
     void everyPublishedMachineBlockIsMigrated() {
         MachineCatalog catalog = MachineCatalog.loadDefault();
