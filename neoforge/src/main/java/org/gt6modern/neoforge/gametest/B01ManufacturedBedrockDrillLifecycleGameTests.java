@@ -28,7 +28,7 @@ public final class B01ManufacturedBedrockDrillLifecycleGameTests {
     private static final String PROCESS = UUID.randomUUID().toString();
     private static final BlockPos MARKER = CONTROLLER.east(3);
 
-    @GameTest(template = TEMPLATE, timeoutTicks = 23000, manualOnly = true)
+    @GameTest(template = TEMPLATE, timeoutTicks = 43000, manualOnly = true)
     public void prepareManufacturedDrillRestartAfterActualChunkEviction(GameTestHelper helper) {
         manufactureAndPlace(helper, oldMachine -> {
             var level = helper.getLevel();

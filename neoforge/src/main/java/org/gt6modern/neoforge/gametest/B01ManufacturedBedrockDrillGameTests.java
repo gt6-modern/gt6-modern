@@ -43,7 +43,7 @@ public final class B01ManufacturedBedrockDrillGameTests {
     static final String HEAD_ITEM = "gt6modern:machine/multiblock_part/18103";
     static final String WALL_ITEM = "gt6modern:machine/multiblock_part/18026";
 
-    @GameTest(template = TEMPLATE, timeoutTicks = 22000, manualOnly = true)
+    @GameTest(template = TEMPLATE, timeoutTicks = 42000, manualOnly = true)
     public void manufacturedTowerMinesNaturalBedrockWithoutDuplicateOutput(GameTestHelper helper) {
         manufactureAndPlace(helper, machine -> {
             var level = helper.getLevel();

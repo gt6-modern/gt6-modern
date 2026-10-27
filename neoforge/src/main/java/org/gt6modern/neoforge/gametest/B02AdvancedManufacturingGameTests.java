@@ -51,7 +51,8 @@ import org.gt6modern.neoforge.registration.Gt6Blocks;
 public final class B02AdvancedManufacturingGameTests {
     static final String TEMPLATE = B02ToolManufacturingGameTests.TEMPLATE;
 
-    @GameTest(template = TEMPLATE, timeoutTicks = 20000, manualOnly = true)
+    // Pinned source critical path32704ticks (TS block2880 + rolling11520 + casing17920 + advanced384).
+    @GameTest(template = TEMPLATE, timeoutTicks = 40000, manualOnly = true)
     public void suppliedInputsManufactureAllAdvancedDependencies(GameTestHelper helper) {
         manufacture(helper, factory -> {
             check(factory.count(tech(30502)) == 2, "two real ruby processors");
@@ -88,6 +89,7 @@ public final class B02AdvancedManufacturingGameTests {
         // Explicit DAG, not an acquisition solver. Only take() supplies manufactured intermediates.
         void next(Consumer<Factory> done) {
             jobs.clear();
+            com.mojang.logging.LogUtils.getLogger().info("B02_MANUFACTURING_STAGE stage={} gameTime={}", stage, helper.getLevel().getGameTime());
             switch (stage++) {
                 case 0 -> {
                     for (int i = 0; i < 20; i++) {
@@ -152,7 +154,6 @@ public final class B02AdvancedManufacturingGameTests {
             boolean complete = true;
             for (Job job : jobs) complete &= job.poll();
             if (complete) {
-                for (Job job : jobs) helper.getLevel().setBlockAndUpdate(job.pos, Blocks.AIR.defaultBlockState());
                 helper.runAfterDelay(1, () -> next(done));
             } else helper.runAfterDelay(1, () -> poll(done));
         }
@@ -209,10 +210,11 @@ public final class B02AdvancedManufacturingGameTests {
                     for (Direction side : Direction.values()) {
                         var energy = helper.getLevel().getCapability(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY, pos, side);
                         if (energy == null) continue;
-                        long rate = match.recipe().energy().unitsPerTick();
-                        var received = energy.receive(new EnergyPacket(energy.energyType(), rate, (total - energyOffered) / rate), false);
+                        // HU counts heat units, not nominal packet size (source sizeIrrelevant family).
+                        long packetSize = runtime.energyBuffer().family().sizeIrrelevant() ? 1 : match.recipe().energy().unitsPerTick();
+                        var received = energy.receive(new EnergyPacket(energy.energyType(), packetSize, (total - energyOffered) / packetSize), false);
                         check(!received.overcharged(), "source-sized packet overcharged machine");
-                        energyOffered += received.acceptedPackets() * rate;
+                        energyOffered += received.acceptedPackets() * packetSize;
                         break;
                     }
                 }
@@ -228,7 +230,10 @@ public final class B02AdvancedManufacturingGameTests {
                     check(remaining.getCount() == inputs.get(slot).getCount() - consumed, "input/catalyst conservation " + match.recipe().id());
                 }
                 for (int tank = 0; tank < runtime.fluids().inputView().getTanks(); tank++) check(runtime.fluids().inputView().getFluidInTank(tank).isEmpty(), "fluid remainder");
+                // Retire this supplied fixture immediately: completed hardware must not keep
+                // scanning the full published recipe set while longer sibling jobs run.
                 add(output.extractItem(0, expected.getCount(), false));
+                helper.getLevel().setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
                 complete = true;
                 return true;
             }

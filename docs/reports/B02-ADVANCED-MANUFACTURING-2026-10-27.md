@@ -73,3 +73,39 @@ fixture, **not full survival closure**. Actual upstream gaps remain helium/neon
 acquisition, titanium reduction, initial polymer production, wirecutter/screwdriver
 and production-machine acquisition, plus acquired energy integration. They need
 source-backed coordination; absent providers are not claimed implemented.
+
+### Ordinary-server probes and fixture correction
+
+Attempts1/2 never dispatched a test: initial38s server warmup exceeded the
+external driver's30s RCON deadline, then the requested class-prefixed name was
+invalid because NeoForge PrefixGameTestTemplate(false) registers method-only
+names. Both servers exited normally; external driver corrections preserve logs.
+
+Attempt3 on tree `3b2e19803421a82eba614793153ec3c8e6f2526f` actually dispatched
+`suppliedinputsmanufacturealladvanceddependencies` at14:05:41UTC with exact
+structure metadata and observed native running beacon. It ended abnormally
+under the300s single-tick watchdog, stack at UniversalRecipeIndex.findMachineDriven
+from BasicProcessingMachineRuntime.tryStartUniversal. This is **not native PASS**.
+The existing full-catalog lookup scalability concern remains recorded; it is not
+claimed fixed by the following test-fixture changes.
+
+Source inspection found a separate fixture defect: HU is a size-irrelevant
+family and normalizes physical packet size to1. The fixture now offers and counts
+accepted physical heat units, rather than multiplying them by nominal recipe
+rate. Each supplied fixture machine is retired only after actual output extraction
+and item/fluid/energy/catalyst conservation checks, instead of retaining an idle
+fleet until its slowest sibling finishes. Production runtime is unchanged.
+
+The real longest manufacturing dependency path is32704ticks (advanced384,
+block welding2880, rolling11520, dense casing welding17920), based on source
+quality multipliers, not mass. Test timeouts are now40000/42000/43000 with
+natural-world/unload allowance; no recipe durations, costs or production ticks
+are shortened or manually advanced. The corrected fixture compiles; native rerun
+and final full test/build are pending.
+
+Further upstream correction: RedstoneAlloy boule→plate→tiny-plate Cutter routes
+exist once these two forms are available. Boule crystallisation remains blocked
+by its own missing catalog-to-runtime map alias outside this stage. An initial
+energy-family concern was disproven: the actual basic-machine path uses
+findMachineDriven/planMachineDriven and binds numeric work to the machine family.
+No unnecessary electricity/heat recipe change is proposed.
