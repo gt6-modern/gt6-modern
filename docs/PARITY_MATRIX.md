@@ -1091,3 +1091,26 @@ separate follow-up. Viewing these rows as a presentation target is not progress.
 Full candidate test/build and native evidence are tracked in
 [the stage report](reports/B02-ADVANCED-MANUFACTURING-2026-10-27.md), not inferred
 from the separately attributed baseline5128/5137 test receipts.
+
+## B01 iron hand-tool dependency checkpoint — 2026-10-27
+
+Scope #514 permits the seven source hand-tool recipes needed by advanced emitter
+crafting, without broad B02 resumption. Candidate implementation and exact
+method-level acceptance are recorded in
+[the hand-tool report](reports/B02-HAND-TOOL-SUPPLY-2026-10-27.md). This checkpoint has not
+passed generation/tests/native/review/CI; supplied raw inputs and placed fixtures
+are not natural acquisition or full B01 survival closure. The dependent #511
+advanced-manufacturing stage retains its own evidence and merge gates.
+
+
+### B01 hand-tool prerequisite update — 2026-10-27 17:06 UTC
+
+The seven source recipes passed official double-generation with zero second-run
+delta and focused source/provider checks; #511 has since merged. #516 registers
+the exact three Iron/Wood audit contracts, and #517 registers the source-padded
+file-head transaction correction. Loader_Tools304's leading blank column and
+non-mirror contract are preserved rather than changed to evade the real native
+failure. The initial hosted audit failure and native TAKE failure remain in the
+[stage report](reports/B02-HAND-TOOL-SUPPLY-2026-10-27.md), together with concrete
+method reachability and current pending native/restart/final CI/review gates.
+No complete natural-resource or full B01 survival closure is claimed.

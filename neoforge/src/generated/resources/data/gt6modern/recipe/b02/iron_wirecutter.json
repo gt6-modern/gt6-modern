@@ -1,0 +1,70 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "P": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:iron"
+        },
+        "items": "gt6modern:form_plate"
+      }
+    },
+    "S": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:iron"
+        },
+        "items": "gt6modern:form_stick"
+      }
+    },
+    "T": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:iron"
+        },
+        "items": "gt6modern:form_screw"
+      }
+    },
+    "d": {
+      "tool": "craftingToolScrewdriver"
+    },
+    "f": {
+      "tool": "craftingToolFile"
+    },
+    "h": {
+      "tool": "craftingToolHardHammer"
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "PfP",
+    "hPd",
+    "STS"
+  ],
+  "result": {
+    "components": {
+      "gt6modern:tool_state": {
+        "damage": 0,
+        "energy_capacity": 0,
+        "maximum_durability": 25600,
+        "mode": "wirecutter",
+        "primary_material": "gt6modern:iron",
+        "secondary_material": "gt6modern:iron",
+        "stored_energy": 0,
+        "version": 1,
+        "voltage": 0
+      }
+    },
+    "count": 1,
+    "id": "gt6modern:standalone_tool_wirecutter"
+  },
+  "source": {
+    "legacyLines": "324",
+    "legacyPath": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+    "legacySymbol": "WIRECUTTER",
+    "sourceEntryKey": "source/src/main/java/gregtech/loaders/a/Loader_Tools.java#L324#WIRECUTTER@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}

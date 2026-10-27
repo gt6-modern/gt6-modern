@@ -139,7 +139,7 @@ class ToolsCraftBAuditTest {
     }
 
     @Test
-    void modernIdentitiesRetainHistoricalAuditExceptExactB02IronFile() throws IOException {
+    void modernIdentitiesRetainHistoricalAuditExceptThreeExactB02IronWoodTools() throws IOException {
         String legacy = Files.readString(root().resolve(
             "legacy-reference/src/main/java/gregapi/recipes/AdvancedCraftingTool.java"
         ), StandardCharsets.UTF_8);
@@ -186,10 +186,11 @@ class ToolsCraftBAuditTest {
             List<JsonElement> matchingRecipes = recipeDocuments.stream()
                 .filter(document -> document.contains(expected.modernToolId()))
                 .map(JsonParser::parseString).toList();
-            if (expected.modernToolId().equals("gt6modern:standalone_tool_file")) {
-                // B02 implements this one Iron/Wood specialization, not the full
-                // material-dynamic T128 family. Keep the ten historical keys UNREVIEWED.
-                assertEquals(List.of(JsonParser.parseString("""
+            if (Set.of("gt6modern:standalone_tool_file", "gt6modern:standalone_tool_screwdriver",
+                    "gt6modern:standalone_tool_saw").contains(expected.modernToolId())) {
+                // Exactly three Iron/Wood specializations, not the material-dynamic
+                // T128 families. Keep all ten historical keys UNREVIEWED.
+                JsonObject implemented = JsonParser.parseString("""
                     {
                       "type": "gt6modern:source_shapeless",
                       "ingredients": [
@@ -232,7 +233,28 @@ class ToolsCraftBAuditTest {
                         "sourceEntryKey": "source/src/main/java/gregtech/loaders/a/Loader_Tools.java#L347#FILE@3703e40308c8c030763fd6297dea8b210d2a77b1"
                       }
                     }
-                    """)), matchingRecipes, "only the exact B02 Iron file recipe is implemented");
+                    """).getAsJsonObject();
+                if (!expected.modernToolId().equals("gt6modern:standalone_tool_file")) {
+                    // Independently specified pinned L349/L350 contracts, never derived
+                    // from generated runtime JSON. The L347 file literal above is retained.
+                    boolean screwdriver = expected.modernToolId().equals("gt6modern:standalone_tool_screwdriver");
+                    String mode = screwdriver ? "screwdriver" : "saw";
+                    String line = screwdriver ? "349" : "350";
+                    String symbol = screwdriver ? "SCREWDRIVER" : "SAW";
+                    implemented.getAsJsonArray("ingredients").get(0).getAsJsonObject()
+                        .getAsJsonObject("ingredient").addProperty("items", "gt6modern:form_tool_head_" + mode);
+                    var result = implemented.getAsJsonObject("result");
+                    result.addProperty("id", "gt6modern:standalone_tool_" + mode);
+                    result.getAsJsonObject("components").getAsJsonObject("gt6modern:tool_state")
+                        .addProperty("mode", mode);
+                    var source = implemented.getAsJsonObject("source");
+                    source.addProperty("legacyLines", line);
+                    source.addProperty("legacySymbol", symbol);
+                    source.addProperty("sourceEntryKey", "source/src/main/java/gregtech/loaders/a/Loader_Tools.java#L"
+                        + line + "#" + symbol + "@3703e40308c8c030763fd6297dea8b210d2a77b1");
+                }
+                assertEquals(List.of(implemented), matchingRecipes,
+                    "only the exact pinned B02 Iron/Wood specialization is implemented: " + expected.modernToolId());
             } else {
                 assertTrue(matchingRecipes.isEmpty(),
                     "unexpected runtime recipe for " + expected.modernToolId());

@@ -1,0 +1,38 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "S": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:iron"
+        },
+        "items": "gt6modern:form_stick"
+      }
+    },
+    "f": {
+      "tool": "craftingToolFile"
+    },
+    "h": {
+      "tool": "craftingToolHardHammer"
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "hS",
+    "Sf"
+  ],
+  "result": {
+    "components": {
+      "gt6modern:material_id": "gt6modern:iron"
+    },
+    "count": 1,
+    "id": "gt6modern:form_tool_head_screwdriver"
+  },
+  "source": {
+    "legacyLines": "306",
+    "legacyPath": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+    "legacySymbol": "toolHeadScrewdriver",
+    "sourceEntryKey": "source/src/main/java/gregtech/loaders/a/Loader_Tools.java#L306#toolHeadScrewdriver@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}

@@ -79,14 +79,14 @@ public final class ToolCraftingTransaction {
                 consumedSlot = supplyingSlot(next, physicalSlot, input.getItem(recipeSlot), candidate -> {
                     ItemStack previous = effective.set(recipeSlot, candidate.copyWithCount(1));
                     boolean valid = found.get().value().matches(
-                        CraftingInput.of(input.width(), input.height(), effective), level);
+                        effectiveInput(positioned, effective), level);
                     effective.set(recipeSlot, previous);
                     return valid;
                 });
                 if (consumedSlot < 0) return false;
                 ItemStack supplied = next.get(consumedSlot).copyWithCount(1);
                 effective.set(recipeSlot, supplied);
-                var actualInput = CraftingInput.of(input.width(), input.height(), effective);
+                var actualInput = effectiveInput(positioned, effective);
                 var remainders = found.get().value().getRemainingItems(actualInput);
                 if (remainders.size() != input.size()) return false;
                 remaining = remainders.get(recipeSlot).copy();
@@ -109,7 +109,7 @@ public final class ToolCraftingTransaction {
             for (int slot = 0; slot < playerNext.size() && !remaining.isEmpty(); slot++) insertSlot(playerNext, slot, remaining);
             if (!remaining.isEmpty()) return false;
         }
-        var actualInput = CraftingInput.of(input.width(), input.height(), effective);
+        var actualInput = effectiveInput(positioned, effective);
         if (!found.get().value().matches(actualInput, level)
             || !ItemStack.matches(output, found.get().value().assemble(actualInput, level.registryAccess()))) return false;
         if (!ItemStack.matches(cursor, menu.getCarried())) return false;
@@ -144,6 +144,17 @@ public final class ToolCraftingTransaction {
         player.getInventory().setChanged();
         table.setChanged();
         return true;
+    }
+
+    /** Rebuilds actual-supplier inputs without changing the physical source mould. */
+    static CraftingInput effectiveInput(CraftingInput.Positioned positioned, List<ItemStack> effective) {
+        var input = positioned.input();
+        var physical = new ArrayList<ItemStack>(java.util.Collections.nCopies(9, ItemStack.EMPTY));
+        for (int row = 0; row < input.height(); row++) for (int column = 0; column < input.width(); column++) {
+            physical.set(column + positioned.left() + (row + positioned.top()) * 3,
+                effective.get(column + row * input.width()));
+        }
+        return CraftingInput.of(3, 3, physical);
     }
 
     private static FluidPlan planFluidRefill(ToolCraftingTableBlockEntity table, ItemStack container,

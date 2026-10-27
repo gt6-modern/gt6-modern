@@ -92,11 +92,70 @@ public final class B02ToolManufacturingRecipeProvider implements DataProvider {
         wrench.add("key", wrenchKeys);
         // OreProcessing_Tool uses the primary material as its handle when mUseNormalHandle=false.
         wrench.add("result", toolResult("wrench", "iron", "iron"));
+        var screwdriverHead = shaped(SOURCE, 306, "toolHeadScrewdriver", List.of("hS", "Sf"), false);
+        var screwdriverKeys = new JsonObject();
+        screwdriverKeys.add("S", material("iron", "stick"));
+        screwdriverKeys.add("h", tool("craftingToolHardHammer"));
+        screwdriverKeys.add("f", tool("craftingToolFile"));
+        screwdriverHead.add("key", screwdriverKeys);
+        screwdriverHead.add("result", materialResult("tool_head_screwdriver", "iron"));
+        var screwdriver = assembledTool(349, "SCREWDRIVER", "screwdriver");
+
+        var sawHead = shaped(SOURCE, 307, "toolHeadSaw", List.of("PP", "fh"), false);
+        var sawKeys = new JsonObject();
+        sawKeys.add("P", material("iron", "plate"));
+        sawKeys.add("f", tool("craftingToolFile"));
+        sawKeys.add("h", tool("craftingToolHardHammer"));
+        sawHead.add("key", sawKeys);
+        sawHead.add("result", materialResult("tool_head_saw", "iron"));
+        var saw = assembledTool(350, "SAW", "saw");
+
+        String processing = "src/main/java/gregtech/loaders/b/Loader_OreProcessing.java";
+        var bolt = shaped(processing, 164, "stick2bolt", List.of("s ", " S"), false);
+        var boltKeys = new JsonObject();
+        boltKeys.add("s", tool("craftingToolSaw"));
+        boltKeys.add("S", material("iron", "stick"));
+        bolt.add("key", boltKeys);
+        var bolts = materialResult("bolt", "iron");
+        bolts.addProperty("count", 2);
+        bolt.add("result", bolts);
+
+        var screw = shaped(processing, 165, "bolt2screw", List.of("fX", "X "), false);
+        var screwKeys = new JsonObject();
+        screwKeys.add("f", tool("craftingToolFile"));
+        screwKeys.add("X", material("iron", "bolt"));
+        screw.add("key", screwKeys);
+        screw.add("result", materialResult("screw", "iron"));
+
+        var wirecutter = shaped(SOURCE, 324, "WIRECUTTER", List.of("PfP", "hPd", "STS"), false);
+        var cutterKeys = new JsonObject();
+        cutterKeys.add("P", material("iron", "plate"));
+        cutterKeys.add("S", material("iron", "stick"));
+        cutterKeys.add("T", material("iron", "screw"));
+        cutterKeys.add("f", tool("craftingToolFile"));
+        cutterKeys.add("h", tool("craftingToolHardHammer"));
+        cutterKeys.add("d", tool("craftingToolScrewdriver"));
+        wirecutter.add("key", cutterKeys);
+        // The direct WIRECUTTER declaration has mUseNormalHandle=false, unlike head assembly.
+        wirecutter.add("result", toolResult("wirecutter", "iron", "iron"));
         return CompletableFuture.allOf(save(cache, "stone_hardhammer", stone),
             save(cache, "iron_hammer_head", head), save(cache, "iron_hardhammer", iron),
             save(cache, "stone_anvil", anvil), save(cache, "flint_knife", knife),
             save(cache, "iron_file_head", fileHead), save(cache, "iron_file", file),
-            save(cache, "iron_stick", stick), save(cache, "iron_wrench", wrench));
+            save(cache, "iron_stick", stick), save(cache, "iron_wrench", wrench),
+            save(cache, "iron_screwdriver_head", screwdriverHead), save(cache, "iron_screwdriver", screwdriver),
+            save(cache, "iron_saw_head", sawHead), save(cache, "iron_saw", saw),
+            save(cache, "iron_bolt", bolt), save(cache, "iron_screw", screw), save(cache, "iron_wirecutter", wirecutter));
+    }
+
+    private static JsonObject assembledTool(int line, String symbol, String form) {
+        var recipe = recipe(SOURCE, line, symbol, "gt6modern:source_shapeless");
+        var ingredients = new JsonArray();
+        ingredients.add(material("iron", "tool_head_" + form));
+        ingredients.add(item("minecraft:stick"));
+        recipe.add("ingredients", ingredients);
+        recipe.add("result", toolResult(form, "iron", "wood"));
+        return recipe;
     }
 
     private CompletableFuture<?> save(CachedOutput cache, String name, JsonObject recipe) {
