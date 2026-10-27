@@ -54,8 +54,9 @@ public final class B02RedstoneCrystalSupplyLifecycleGameTests {
         var marker = new CompoundTag();
         marker.putString("process", PROCESS); marker.putString("run", UUID.randomUUID().toString());
         long[] released = {0};
-        helper.startSequence().thenIdle(20).thenExecute(() -> {
-            check(machine.observedServerTicks() >= 20, "machine must bind admission on actual world ticks");
+        helper.startSequence().thenWaitUntil(() ->
+            check(machine.observedServerTicks() >= 20, "waiting actual remote machine ticks: " + machine.observedServerTicks())
+        ).thenExecute(() -> {
             check(machine.basicProcessing().state().phase() == ProcessingPhase.IDLE, "empty crucible started a recipe");
             var input = machine.itemHandler(Direction.UP);
             check(input.insertItem(0, new ItemStack(Items.COBBLESTONE), true).getCount() == 1, "wrong source item was admitted");

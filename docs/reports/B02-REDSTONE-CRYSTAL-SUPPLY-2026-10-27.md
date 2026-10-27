@@ -105,3 +105,20 @@ Native fixture compilation passed `:neoforge:compileJava` in36seconds, retaining
 existing deprecation warnings (`crystal-native-compile.log`). No GameTest was run
 by that compile command. Native actual processing/restart and exact-head full
 hosted build/review remain pending at this publication checkpoint.
+
+## First native attempt and fixture synchronization correction — 18:30 UTC
+
+`crystal-attempt1` prepare failed at18:28:38 before any recipe inputs or paid work:
+the fixture expected twenty observed remote-machine ticks after a fixed twenty
+GameTest ticks. Chunk/ticker startup had not reached that observation yet.
+Normal shutdown/exit0 at18:28:44 is not a native pass. Offline saved machine data
+confirms IDLE, empty inventory/fluids and zero stored HU; no prepared checkpoint
+or manufactured product existed. Raw logs/result/world are retained.
+
+The correction changes only the initial fixture wait to await the same actual
+`observedServerTicks() >= 20` condition. It does not lower the requirement, tick a
+machine directly, write progress, alter recipe timing or change production code.
+Fresh attempt2 is required after compilation/publication; the failed world is
+not reset or reused. Exact-head full CI/review must follow the changed fixture.
+
+Corrected fixture compilation passed in8seconds (`crystal-native-compile-startup-fix.log`); actual rerun remains pending.
