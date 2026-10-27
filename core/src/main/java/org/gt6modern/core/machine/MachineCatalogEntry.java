@@ -59,4 +59,23 @@ public record MachineCatalogEntry(
     public int compareTo(MachineCatalogEntry other) {
         return id.compareTo(other.id());
     }
+
+    /** The generated {@code resolution} string parsed into its typed disposition. */
+    public MachineResolution typedResolution() {
+        return MachineResolution.of(resolution);
+    }
+
+    /**
+     * Whether this row is delivered as a modern machine block and item.
+     *
+     * <p>Two independent decisions must agree: the terminal resolution recorded by the
+     * generator ({@link MachineResolution}, which is what "do not port" is expressed in
+     * after #496) and the family's delivery semantics
+     * ({@link MachineFamily#isModernRegistrationEligible()}). A row is registered only
+     * when both say yes, so either signal alone can withhold a row.</p>
+     */
+    public boolean isModernRegistrationEligible() {
+        return typedResolution().isModernRegistrationEligible()
+            && family().isModernRegistrationEligible();
+    }
 }

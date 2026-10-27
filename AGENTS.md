@@ -299,6 +299,27 @@ For implemented GT6 content with a direct visual match, prefer the pinned
 legacy repository's verified non-logo CC0 art over Minecraft built-in
 placeholders. Keep each imported path traceable in `docs/topics/ASSET_PROVENANCE.md`.
 
+### Delivery gating before any asset work (#497)
+
+Before importing or improving assets for a catalogue row, verify that row's
+terminal disposition and its `PARITY_MATRIX` classification.
+
+A catalogue row whose `resolution` is not `MIGRATED` — in particular
+`DROP_PENDING` / `PHASE_13_COMPAT` — **is not a delivery target**. Art being
+available, or already packaged, is not a reason to do the work. Presentation
+effort spent on such a row is not progress and will be rejected in review even
+when the geometry, tint and occlusion are technically correct.
+
+This rule exists because it has already failed once: `buildcraft_compat`
+10071–10075 carried complete art and a placeholder-free model while their only
+behavioural contract was a BuildCraft API that does not exist on 1.21.1, and
+several review rounds went into making a machine look right before anyone asked
+whether it should exist (D188, #495, #496). The machine catalogue records the
+answer in its `resolution` column; consult it first.
+
+The same question applies in review: a finding about a row's *appearance* is
+only actionable when that row is actually a delivery target.
+
 ### Resource paths and form names (hard constraint)
 
 A `ResourceLocation` (namespace and path) may contain **only lowercase letters,

@@ -402,8 +402,8 @@ public final class Gt6Items {
         Map<ResourceLocation, Supplier<? extends Item>> items = new LinkedHashMap<>();
         MachineCatalog catalog = MachineCatalog.loadDefault();
         for (MachineCatalogEntry entry : catalog.entries()) {
-            // D188: no BlockItem for the legacy external-mod compatibility families.
-            if (!entry.family().isModernRegistrationEligible()) continue;
+            // D188 / #496: no BlockItem for a row the generator marked as not ported.
+            if (!entry.isModernRegistrationEligible()) continue;
             ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
                 entry.id().namespace(), entry.id().path()
             );

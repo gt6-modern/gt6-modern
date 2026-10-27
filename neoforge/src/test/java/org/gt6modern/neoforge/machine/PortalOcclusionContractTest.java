@@ -85,7 +85,7 @@ class PortalOcclusionContractTest {
         // machine must keep its opaque cube behaviour.
         MachineCatalogEntry ordinary = MachineCatalog.loadDefault().entries().stream()
             .filter(e -> e.family() != MachineFamily.PORTAL)
-            .filter(e -> e.family().isModernRegistrationEligible())
+            .filter(e -> e.isModernRegistrationEligible())
             .filter(e -> !Gt6Blocks.isCatalogFluidStorage(e))
             .findFirst().orElseThrow();
         var id = ResourceLocation.fromNamespaceAndPath(ordinary.id().namespace(), ordinary.id().path());
