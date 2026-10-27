@@ -179,6 +179,8 @@ public final class Gt6DataGenerators {
         event.getGenerator().addProvider(event.includeServer(),
             new B02ToolManufacturingRecipeProvider(event.getGenerator().getPackOutput()));
         event.getGenerator().addProvider(event.includeServer(),
+            new B02AdvancedManufacturingRecipeProvider(event.getGenerator().getPackOutput()));
+        event.getGenerator().addProvider(event.includeServer(),
             new B03SteamTurbineRecipeProvider(event.getGenerator().getPackOutput()));
         event.getGenerator().addProvider(event.includeServer(),
             new B03CustomGearboxRecipeProvider(event.getGenerator().getPackOutput()));
