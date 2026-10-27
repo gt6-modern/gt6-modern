@@ -29,8 +29,9 @@ forces it for Si, Ge, RedstoneAlloy and NikolineAlloy. L197 defines `plateGem` a
 The modern catalog includes RedstoneAlloy `boule_gt` and `plate` but omits both
 crystalline plate forms. `LegacyFormContentCatalogGenerator.condition` currently
 recurses into a referenced prefix's condition without its forced-generation
-membership. The minimal prerequisite fix needs an independently coordinated
-write window outside this stage; no substitute ingredient or fabricated native
+membership. The narrow prerequisite scope is registered for review in PR #512: use the
+existing reviewed form-variant additions for only these two pairs, without a
+broad generator rewrite. Its write window must merge before those edits; no substitute ingredient or fabricated native
 item is introduced here. B00's prior completion is not retroactively reopened.
 
 ## Verification so far
@@ -42,8 +43,16 @@ item is introduced here. B00's prior completion is not retroactively reopened.
   Native lens tests3/3 and original early-machine regression tests7/7 PASS.
 - Candidate provider test2/2 PASS and platform compileJava/compileTestJava PASS.
 - Source-parity tests written, not yet executed.
-- Official datagen double run, full final test/build, native manufacture,
-  natural-bedrock and independent restart acceptance: **pending**.
+- Official runData twice PASS (46s each); first-run delta exactly the five
+  registered recipes; second-run full51,692-file output SHA256 manifest delta
+  zero (HashCache written0). The latest native GameTest code compiles.
+- Three new native test files implement the actual manufacturing DAG, paid
+  survival crafting, natural deposit tower, blocked output, physical unload
+  and process-bound independent-restart checks. Native execution remains pending
+  #512: BasicProcessingConfig also needs the two proven laserengraver and
+  rollingmill map-name aliases. No test-side runtime override is used.
+- Full final test/build, native manufacture, natural-bedrock and independent
+  restart acceptance: **pending**.
 
 ## Acceptance boundary
 

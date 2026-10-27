@@ -1,0 +1,36 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "B": {
+      "ingredient": {
+        "item": "gt6modern:standalone_multi_item_technological_30006"
+      }
+    },
+    "C": {
+      "ingredient": {
+        "tag": "gt6modern:circuit6"
+      }
+    },
+    "L": {
+      "ingredient": {
+        "item": "gt6modern:standalone_multi_item_technological_11006"
+      }
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "CLC",
+    "LBL",
+    "CLC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:standalone_multi_item_technological_30500"
+  },
+  "source": {
+    "legacyLines": "765",
+    "legacyPath": "src/main/java/gregtech/items/MultiItemTechnological.java",
+    "legacySymbol": "CR.shaped",
+    "sourceEntryKey": "source/src/main/java/gregtech/items/MultiItemTechnological.java#L765#CR.shaped@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}
