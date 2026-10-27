@@ -1091,3 +1091,13 @@ separate follow-up. Viewing these rows as a presentation target is not progress.
 Full candidate test/build and native evidence are tracked in
 [the stage report](reports/B02-ADVANCED-MANUFACTURING-2026-10-27.md), not inferred
 from the separately attributed baseline5128/5137 test receipts.
+
+## B01 iron hand-tool dependency checkpoint — 2026-10-27
+
+Scope #514 permits the seven source hand-tool recipes needed by advanced emitter
+crafting, without broad B02 resumption. Candidate implementation and exact
+method-level acceptance are recorded in
+[the hand-tool report](reports/B02-HAND-TOOL-SUPPLY-2026-10-27.md). This checkpoint has not
+passed generation/tests/native/review/CI; supplied raw inputs and placed fixtures
+are not natural acquisition or full B01 survival closure. The dependent #511
+advanced-manufacturing stage retains its own evidence and merge gates.

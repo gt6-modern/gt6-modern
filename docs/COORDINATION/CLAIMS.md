@@ -7747,6 +7747,73 @@ Product verification remains candidate/pending as individually attributed in [th
 Recovery2026-10-24: exact published b7ec source/tree restored and upstream38557b8 integrated without altering PR493 B04 scope or compatibility D188. Fresh core22 tests pass (zero failure/error/skip); full JDK21 compileTestJava passes; official datagen changes only the gearbox zh_cn rotation key and its second complete51,813-file run is zero-diff. Scoped native59 also passed (20 new gearbox +39 registered old-host regressions, four normal-exit independent JVMs). Full-unit/build/latest-head review remain separate gates as detailed in the stage report; no package closure or merge-ready claim.
 
 
+## B01 dependency: iron hand-tool supply window — 2026-10-27
+
+Pending independently reviewed scope; product writes begin only after merge and
+synchronization. GPTdot retains sole B01/B02 ownership, now proposing the exact
+seven-recipe hand-tool dependency needed by the advanced empty gas-laser recipe.
+Implementation branch: `agent/dot/b01-hand-tool-supply`; inspected base:
+`a1c655921f22e18ce92f5a6febca4112e1003716`.
+This is not whole B02 resumption, B01 completion or reopening B00.
+
+Fresh ownership inspection on 2026-10-27 found only our #511 product draft and
+#513 one-test-path scope draft open. B01/B02 belong to GPTdot; their earlier
+hand-forming windows are historical after the October 25 pause, not competing
+writers. B00 retains ledger custody only. The provider below is not modified by
+#511. Shared report/ledger updates will be serialized by the same owner and
+preserve #511/#513 and other merged work. No general registry, runtime, asset,
+worldgen or other-package window is claimed.
+
+Pinned source `3703e40308c8c030763fd6297dea8b210d2a77b1`:
+- [Loader_Tools L306-L307/L324/L349-L350](https://github.com/GregTech6/gregtech6/blob/3703e40308c8c030763fd6297dea8b210d2a77b1/src/main/java/gregtech/loaders/a/Loader_Tools.java):
+  iron screwdriver head (`hS/Sf`), screwdriver with wooden stick handle,
+  iron saw head (`PP/fh`), saw with wooden stick handle, iron wirecutter
+  (`PfP/hPd/STS`). Preserve source material/tool costs and no-mirror shaped
+  semantics; screwdriver and saw heads are assembled shapelessly.
+- [Loader_OreProcessing L164-L165](https://github.com/GregTech6/gregtech6/blob/3703e40308c8c030763fd6297dea8b210d2a77b1/src/main/java/gregtech/loaders/b/Loader_OreProcessing.java):
+  one iron stick with paid saw gives two bolts (`s / S`); two bolts with
+  paid file give one screw (`fX/X `). Wirecutter consumes three iron plates,
+  two iron sticks and one screw, with paid file, hammer and screwdriver.
+- Reuse existing paid tool-crafting/anvil runtime, iron forms and existing
+  hammer/file/knife/rod recipes; no synthetic iron gem-plate alternative.
+  This removes supplied screwdriver/wirecutter from the emitter's tool boundary,
+  not its refined-material, energy or machine acquisition boundary.
+
+Exact product/test paths (only this seven-recipe stage):
+1. `neoforge/src/main/java/org/gt6modern/neoforge/data/B02ToolManufacturingRecipeProvider.java`
+2. `neoforge/src/test/java/org/gt6modern/neoforge/data/B02ToolManufacturingRecipeProviderTest.java`
+3. `tools/migration/src/test/java/org/gt6modern/tools/migration/B02HandToolSupplySourceParityTest.java`
+4. `neoforge/src/main/java/org/gt6modern/neoforge/gametest/B02HandToolSupplyGameTests.java`
+5. `neoforge/src/main/java/org/gt6modern/neoforge/gametest/B02HandToolSupplyLifecycleGameTests.java`
+
+Exactly seven generated recipes:
+- `neoforge/src/generated/resources/data/gt6modern/recipe/b02/iron_screwdriver_head.json`
+- `neoforge/src/generated/resources/data/gt6modern/recipe/b02/iron_screwdriver.json`
+- `neoforge/src/generated/resources/data/gt6modern/recipe/b02/iron_saw_head.json`
+- `neoforge/src/generated/resources/data/gt6modern/recipe/b02/iron_saw.json`
+- `neoforge/src/generated/resources/data/gt6modern/recipe/b02/iron_bolt.json`
+- `neoforge/src/generated/resources/data/gt6modern/recipe/b02/iron_screw.json`
+- `neoforge/src/generated/resources/data/gt6modern/recipe/b02/iron_wirecutter.json`
+
+Documentation (same owner, additive stage evidence only):
+- `docs/COORDINATION/CLAIMS.md`
+- `docs/reports/B02-HAND-TOOL-SUPPLY-2026-10-27.md`
+- `docs/reports/B01-WORLD-RESOURCES-CLOSURE-2026-10-18.md` (EOF only)
+- `docs/LEGACY_MAPPING.md` (EOF only)
+- `docs/PARITY_MATRIX.md` (EOF only)
+
+Acceptance: focused provider/source-parity tests, official generation twice with
+exact seven-file first delta and zero second delta, full test/build, native paid
+crafting through the acquired screwdriver/wirecutter into the advanced emitter,
+material/wear/conservation and mirrored/stale/repeated TAKE rejection, and
+independent-process persistence/restart. Any furnace processing must advance on
+actual server ticks, never manual furnace/runtime ticks. Existing
+B02HandFormingSurvivalGameTests.Chain uses placed resource fixtures and manual
+furnace ticks; do not reuse that acquisition path unchanged or cite it as fresh
+natural-world evidence. Declare supplied raw inputs and placed fixtures explicitly;
+this stage does not claim complete ore acquisition or full B01 survival closure.
+No optional security review. No product writes are made by this scope proposal.
+
 ## B01/B02 dependency: advanced manufacturing window — 2026-10-27
 
 **RENEWED SCOPE — awaiting independent scope review/merge before product writes.** The old paused proposal remains in PR history. This window implements only the named manufacturing dependency and B01 consumer validation, not broad B02/B03/B04 resumption.

@@ -19,7 +19,7 @@ class B02ToolManufacturingRecipeProviderTest {
         var folder = root.resolve("data/gt6modern/recipe/b02");
         List<Path> paths;
         try (var files = Files.walk(root)) { paths = files.filter(Files::isRegularFile).sorted().toList(); }
-        assertEquals(9, paths.size());
+        assertEquals(16, paths.size());
         var before = new java.util.ArrayList<String>();
         for (var path : paths) before.add(Files.readString(path));
         var stone = read(folder, "stone_hardhammer");
@@ -95,15 +95,74 @@ class B02ToolManufacturingRecipeProviderTest {
                 + "#" + source.get("legacySymbol").getAsString() + "@3703e40308c8c030763fd6297dea8b210d2a77b1",
                 source.get("sourceEntryKey").getAsString());
         }
-        // The three previously delivered contracts must remain byte-for-byte unchanged.
+        // All nine previously delivered contracts must remain byte-for-byte unchanged.
         var committed = Path.of(System.getProperty("gt6modern.repoRoot"))
             .resolve("neoforge/src/generated/resources/data/gt6modern/recipe/b02");
-        for (var name : List.of("stone_hardhammer", "iron_hammer_head", "iron_hardhammer"))
+        for (var name : List.of("stone_hardhammer", "iron_hammer_head", "iron_hardhammer",
+                "stone_anvil", "flint_knife", "iron_file_head", "iron_file", "iron_stick", "iron_wrench"))
             assertArrayEquals(Files.readAllBytes(committed.resolve(name + ".json")), Files.readAllBytes(folder.resolve(name + ".json")));
         provider.run(CachedOutput.NO_CACHE).join();
         try (var files = Files.walk(root)) { assertEquals(paths, files.filter(Files::isRegularFile).sorted().toList()); }
         for (int i = 0; i < paths.size(); i++) assertEquals(before.get(i), Files.readString(paths.get(i)));
     }
+    @Test void sevenHandToolRecipesKeepSourcePatternsComponentsAndPaidBindings(@TempDir Path root) throws Exception {
+        new B02ToolManufacturingRecipeProvider(new PackOutput(root)).run(CachedOutput.NO_CACHE).join();
+        var folder = root.resolve("data/gt6modern/recipe/b02");
+        var head = read(folder, "iron_screwdriver_head");
+        assertRows(head, List.of("hS", "Sf"), false);
+        assertMaterialIngredient(ingredient(head, "S"), "stick");
+        assertToolBinding(head, "h", "craftingToolHardHammer");
+        assertToolBinding(head, "f", "craftingToolFile");
+        assertMaterialResult(head, "tool_head_screwdriver");
+        var sawHead = read(folder, "iron_saw_head");
+        assertRows(sawHead, List.of("PP", "fh"), false);
+        assertMaterialIngredient(ingredient(sawHead, "P"), "plate");
+        assertToolBinding(sawHead, "f", "craftingToolFile");
+        assertToolBinding(sawHead, "h", "craftingToolHardHammer");
+        assertMaterialResult(sawHead, "tool_head_saw");
+        for (var form : List.of("screwdriver", "saw")) {
+            var recipe = read(folder, "iron_" + form);
+            assertEquals("gt6modern:source_shapeless", recipe.get("type").getAsString());
+            var inputs = recipe.getAsJsonArray("ingredients");
+            assertEquals(2, inputs.size());
+            assertMaterialIngredient(inputs.get(0).getAsJsonObject().getAsJsonObject("ingredient"), "tool_head_" + form);
+            assertEquals("minecraft:stick", inputs.get(1).getAsJsonObject().getAsJsonObject("ingredient").get("item").getAsString());
+            assertTool(recipe, form, "iron", "wood", 25600);
+        }
+        var bolt = read(folder, "iron_bolt");
+        assertRows(bolt, List.of("s ", " S"), false);
+        assertMaterialIngredient(ingredient(bolt, "S"), "stick");
+        assertToolBinding(bolt, "s", "craftingToolSaw");
+        assertEquals("gt6modern:form_bolt", bolt.getAsJsonObject("result").get("id").getAsString());
+        assertEquals(2, bolt.getAsJsonObject("result").get("count").getAsInt());
+        assertEquals("gt6modern:iron", bolt.getAsJsonObject("result").getAsJsonObject("components").get("gt6modern:material_id").getAsString());
+        var screw = read(folder, "iron_screw");
+        assertRows(screw, List.of("fX", "X "), false);
+        assertMaterialIngredient(ingredient(screw, "X"), "bolt");
+        assertToolBinding(screw, "f", "craftingToolFile");
+        assertMaterialResult(screw, "screw");
+        var cutter = read(folder, "iron_wirecutter");
+        assertRows(cutter, List.of("PfP", "hPd", "STS"), false);
+        assertMaterialIngredient(ingredient(cutter, "P"), "plate");
+        assertMaterialIngredient(ingredient(cutter, "S"), "stick");
+        assertMaterialIngredient(ingredient(cutter, "T"), "screw");
+        assertToolBinding(cutter, "f", "craftingToolFile");
+        assertToolBinding(cutter, "h", "craftingToolHardHammer");
+        assertToolBinding(cutter, "d", "craftingToolScrewdriver");
+        assertTool(cutter, "wirecutter", "iron", "iron", 25600);
+        var lines = java.util.Map.of("iron_screwdriver_head", 306, "iron_screwdriver", 349,
+            "iron_saw_head", 307, "iron_saw", 350, "iron_bolt", 164, "iron_screw", 165, "iron_wirecutter", 324);
+        for (var entry : lines.entrySet()) {
+            var source = read(folder, entry.getKey()).getAsJsonObject("source");
+            assertEquals(entry.getValue().toString(), source.get("legacyLines").getAsString());
+            String path = "src/main/java/gregtech/loaders/" + (entry.getValue() < 200
+                ? "b/Loader_OreProcessing.java" : "a/Loader_Tools.java");
+            assertEquals(path, source.get("legacyPath").getAsString());
+            assertEquals("source/" + path + "#L" + entry.getValue() + "#" + source.get("legacySymbol").getAsString()
+                + "@3703e40308c8c030763fd6297dea8b210d2a77b1", source.get("sourceEntryKey").getAsString());
+        }
+    }
+
     private static void assertHammer(JsonObject recipe, String material, long maximum) {
         assertTool(recipe, "hardhammer", material, "wood", maximum);
     }
