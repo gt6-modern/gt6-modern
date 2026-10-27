@@ -7937,3 +7937,39 @@ exact one-path maintenance correction. The product test edit starts only after
 this scope PR is independently reviewed, merged and verified on main, and remains
 subject to the normal #511 independent code review and final test/build/native
 gates. B00 remains COMPLETE_ON_MAIN; all other scope boundaries are unchanged.
+
+### B01 hand-tool historical-audit maintenance amendment — 2026-10-27
+
+This adds exactly one consequential test-maintenance path to the reviewed
+iron hand-tool supply window (#514), not additional recipes or package scope.
+Same owner GPTdot; product branch `agent/dot/b01-hand-tool-supply`.
+No edit to this newly added path is permitted until this documentation scope
+is independently reviewed, merged and synchronized.
+
+Additional exact path:
+- `tools/migration/src/test/java/org/gt6modern/tools/migration/ToolsCraftBAuditTest.java`
+
+Review of #515 found that its generated-recipe scan permits only the exact
+Iron/Wood file specialization and still rejects all screwdriver and saw recipes.
+The registered hand-tool stage adds exactly one Iron/Wood screwdriver and one
+Iron/Wood saw. Extend only this modern runtime expectation with independently
+specified exact structural contracts for those two source specializations:
+[Loader_Tools L349-L350](https://github.com/GregTech6/gregtech6/blob/3703e40308c8c030763fd6297dea8b210d2a77b1/src/main/java/gregtech/loaders/a/Loader_Tools.java)
+and the pinned AdvancedCraftingTool head/handle rules. Retain the existing exact
+Iron/Wood file L347 contract, empty runtime-recipe assertions for the other
+seven tools, and all ten historical UNREVIEWED keys, source assertions, catalog
+identities and audit counts. Do not weaken to mere nonempty/allowed-ID checks
+or use the generated recipe itself as its expected oracle.
+
+A read-only scan covered all seven new outputs, provider/count pins and
+generated-runtime-recipe scans across core, NeoForge and migration tests.
+Only this additional existing test conflict was found; the other five new
+outputs are outside this audit's ten tool identities. The stage provider count
+is already updated from nine to sixteen under #514. Focused five-test and
+generation PASS did not cover this historical audit; #515 full validation and
+normal review remain separate gates. Re-run this audit and full test/build
+after the registered fix. Native work can continue independently meanwhile.
+
+This amendment changes no product behavior, no historical evidence, no B00
+completion status and no other owner. It uses the authorized task-branch/draft
+PR workflow, not direct-main publication. No optional security review.
