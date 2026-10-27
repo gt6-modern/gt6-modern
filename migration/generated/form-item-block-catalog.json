@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "formDefinitionCount": 452,
-  "materialFormVariantCount": 78682,
+  "materialFormVariantCount": 78684,
   "standaloneItemCount": 1397,
   "standaloneBlockCount": 111,
   "semantics": "Material/form availability is evaluated from pinned MT factory/property capabilities, exact OP conditions, force lists and blacklists, plus narrowly reviewed call-site additions; it is not a Cartesian product.",
@@ -75109,7 +75109,7 @@
     },
     {
       "materialId": "gt6modern:redstone_alloy",
-      "variantCount": 77,
+      "variantCount": 79,
       "formPaths": [
         "armor",
         "armor_boots",
@@ -75173,6 +75173,8 @@
         "plate_curved",
         "plate_dense",
         "plate_double",
+        "plate_gem",
+        "plate_gem_tiny",
         "plate_quadruple",
         "plate_quintuple",
         "plate_steamcraft",
@@ -97828,6 +97830,20 @@
       "formPath": "ore_raw",
       "obtainability": "T127G_W_I3C_WORLDGEN",
       "reason": "BlockCrystalOres.java L68-L76 emits exactly two component-backed OP.oreRaw stacks for each crystal material."
+    },
+    {
+      "batchId": "b02-advanced-redstone-alloy-boule",
+      "materialId": "gt6modern:redstone_alloy",
+      "formPath": "plate_gem",
+      "obtainability": "B02_ADVANCED_MANUFACTURING",
+      "reason": "OP.java L616 forces RedstoneAlloy bouleGt; L197 plateGem admits bouleGt with PLATES and L199 plateGemTiny inherits plateGem. OreDictPrefix.java L369-370 and L571-572 retain forced generation when a prefix is a condition. MultiItemTechnological.java L616 consumes this tiny gem plate. Narrow source-backed bridge while general recursive prefix exception evaluation remains deferred."
+    },
+    {
+      "batchId": "b02-advanced-redstone-alloy-boule",
+      "materialId": "gt6modern:redstone_alloy",
+      "formPath": "plate_gem_tiny",
+      "obtainability": "B02_ADVANCED_MANUFACTURING",
+      "reason": "OP.java L616 forces RedstoneAlloy bouleGt; L197 plateGem admits bouleGt with PLATES and L199 plateGemTiny inherits plateGem. OreDictPrefix.java L369-370 and L571-572 retain forced generation when a prefix is a condition. MultiItemTechnological.java L616 consumes this tiny gem plate. Narrow source-backed bridge while general recursive prefix exception evaluation remains deferred."
     },
     {
       "batchId": "f04-late-crystallisation-boules",

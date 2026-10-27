@@ -4,14 +4,14 @@
   "formDefinitionCount": 452,
   "activeFormCount": 326,
   "unusedFormCount": 126,
-  "materialFormVariantCount": 78682,
-  "reviewedVariantAdditionCount": 27,
+  "materialFormVariantCount": 78684,
+  "reviewedVariantAdditionCount": 29,
   "standaloneItemCount": 1397,
   "standaloneBlockCount": 111,
   "variantKindCounts": {
     "ARMOR": 2515,
     "BLOCK": 10068,
-    "ITEM": 43837,
+    "ITEM": 43839,
     "TOOL": 22262
   },
   "standaloneFamilyCounts": {

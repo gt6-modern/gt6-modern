@@ -1076,3 +1076,18 @@ Not covered: the 172 `MultiTileEntityBasicMachine` rows keep their ordinary
 machines and the `EnergyCompat`-gated optional branch is untouched; the 15 rows
 found by the #495 audit (IC2/OpenBlocks/AppleCore hard-dependency classes) are a
 separate follow-up. Viewing these rows as a presentation target is not progress.
+
+### B01 advanced manufacturing dependency — 2026-10-27 (candidate)
+
+| Contract | Implementation / evidence | Status |
+| --- | --- | --- |
+| Seven advanced native output families, exact counts/energy/fluids | `B02AdvancedManufacturingRecipes`, core tests and `B02AdvancedManufacturingSourceParityTest` | Candidate; prerequisite source forms in #512 |
+| Paid empty emitter/motor/socket/drill-tip crafting; material/cable identity | `B02AdvancedManufacturingRecipeProvider`, provider/source tests; official datagen twice, zero second output delta | Provider2/2PASS; source crafting/head2/2PASS |
+| Real native green/red lenses require one, consume zero | bounded `OtherEarlyMachineRuleDefinitions` additions; `B02AdvancedManufacturingLensTest` |3/3PASS; native pending |
+| Manufacturing→controller+9heads+35walls→natural deposit | `B02AdvancedManufacturingGameTests`, `B01ManufacturedBedrockDrillGameTests` | Compiles; native pending |
+| Physical eviction and independent-process continuation, no duplicate output | `B01ManufacturedBedrockDrillLifecycleGameTests` | Compiles; native pending |
+| Fresh-world survival acquisition of upstream materials/tools/machines/energy | Not established by supplied-input fixture | OPEN; no package completion |
+
+Full candidate test/build and native evidence are tracked in
+[the stage report](reports/B02-ADVANCED-MANUFACTURING-2026-10-27.md), not inferred
+from the separately attributed baseline5128/5137 test receipts.

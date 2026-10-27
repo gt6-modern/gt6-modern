@@ -15,12 +15,24 @@ import org.junit.jupiter.api.Test;
 
 class CompleteContentCatalogTest {
     @Test
+    void sourceForcedRedstoneAlloyBouleAdmitsOnlyTheTwoReviewedGemPlateForms() {
+        var catalog = CompleteContentCatalog.loadDefault();
+        var redstoneAlloy = MaterialId.gt6Modern("redstone_alloy");
+        assertTrue(catalog.supports(redstoneAlloy, "boule_gt"));
+        assertTrue(catalog.supports(redstoneAlloy, "plate_gem"));
+        assertTrue(catalog.supports(redstoneAlloy, "plate_gem_tiny"));
+        assertFalse(catalog.supports(MaterialId.gt6Modern("tungstensteel"), "plate_gem"));
+        assertFalse(catalog.supports(MaterialId.gt6Modern("silicon"), "plate_gem_tiny"),
+            "this bounded addition is not a global prefix-condition repair");
+    }
+
+    @Test
     void loadsCompleteReviewedCatalogWithoutCartesianExpansion() {
         CompleteContentCatalog catalog = CompleteContentCatalog.loadDefault();
 
         assertEquals(452, catalog.forms().size());
         assertEquals(326, catalog.activeForms().size());
-        assertEquals(78_682, catalog.variantCount());
+        assertEquals(78_684, catalog.variantCount());
         assertEquals(1_397, catalog.standaloneItems().size());
         assertEquals(111, catalog.standaloneBlocks().size());
         assertTrue(catalog.supports(MaterialId.gt6Modern("copper"), "ingot"));

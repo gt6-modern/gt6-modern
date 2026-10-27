@@ -1,67 +1,75 @@
 # B02 advanced manufacturing dependency for B01 — 2026-10-27
 
-Status: **ACTIVE, incomplete implementation checkpoint**. Scope PR #501 merged as
-`ea320f3593460d3f3e104ab142a6f61c40c02300`, tree
-`ca5a49bedcaf49f1297c470d89c2848f5cf7c905`, preserving all #510 changes.
-This stage does not complete B01 or reactivate unrelated B02–B04 work.
+Status: **ACTIVE, implementation candidate; native acceptance pending**.
+Scope #501 merged as `ea320f3593460d3f3e104ab142a6f61c40c02300`, preserving #510.
+The precisely evidenced prerequisite window #512 merged as
+`a1c655921f22e18ce92f5a6febca4112e1003716` before its eight additional files were
+changed. Product draft: #511. This stage does not complete B01 or reactivate
+unrelated B02–B04 work. B00 remains COMPLETE_ON_MAIN.
 
-## Implemented candidate
+## Implemented
 
 - Core immutable recipes preserve MultiItemTechnological source lines
   551/575/616/691/737/401/768 and outputs
   30000/30006/30106/30206/30306/11006/30502.
-- Soldering alloy is 72 mB (U2); helium-neon is 1000 mB (U).
-- Native green Ruby-processor and red platinum-wire lens options retain the
-  existing recipe IDs/tag routes; catalysts physically require one lens and
-  consume zero. No blanket lens material/color inference.
-- Five source-shaped crafting recipes preserve paid tools, material identity,
-  cable alternatives, circuit tiers and explicit non-mirroring.
+- Soldering alloy is72mB(U2); helium-neon is1000mB(U). Press uses kinetic push,
+  Canner electricity, Bath zero energy, and source durations/counts are retained.
+- Native green Ruby-processor and red platinum-wire lens options retain existing
+  recipe IDs/tag routes; physical catalysts require one lens and consume zero.
+  No blanket lens material/color inference.
+- Five source-shaped crafting recipes retain paid tools, material identity,
+  cable alternatives, circuit tiers and explicit non-mirroring. The source
+  tungstensteel gem-plate alternative is serialized but its input is correctly
+  unavailable; native manufacture uses the obtainable plate branch, not invented
+  gem plates.
 - Production registration is additive in the two registered entry points.
 
-## Newly proven prerequisite, not bypassed
+## Concrete prerequisites found and fixed
 
-Initial focused core execution found that the reviewed content catalog omits
-RedstoneAlloy `plate_gem` and `plate_gem_tiny`. The required source L616 input
-therefore fails fast; this checkpoint is **not runnable/ready for merge**.
-The legacy OP.java L183 declares `bouleGt` with condition FALSE; L616 explicitly
-forces it for Si, Ge, RedstoneAlloy and NikolineAlloy. L197 defines `plateGem` as
-`And(Or(gem,bouleGt),PLATES)` and L199 defines `plateGemTiny` through `plateGem`.
-The modern catalog includes RedstoneAlloy `boule_gt` and `plate` but omits both
-crystalline plate forms. `LegacyFormContentCatalogGenerator.condition` currently
-recurses into a referenced prefix's condition without its forced-generation
-membership. The narrow prerequisite scope is registered for review in PR #512: use the
-existing reviewed form-variant additions for only these two pairs, without a
-broad generator rewrite. Its write window must merge before those edits; no substitute ingredient or fabricated native
-item is introduced here. B00's prior completion is not retroactively reopened.
+Initial core execution correctly failed on missing RedstoneAlloy plate_gem_tiny,
+not a substituted metal tiny plate. Legacy OP.java L183 declares bouleGt with
+condition FALSE; L616 forces it for Si/Ge/RedstoneAlloy/NikolineAlloy. L197 defines
+plateGem through And(Or(gem,bouleGt),PLATES), L199 plateGemTiny through plateGem.
+OreDictPrefix L365/L571 includes forced membership when a prefix is referenced.
+The modern generator's recursive condition misses that membership. The existing
+reviewed additions mechanism now adds only RedstoneAlloy plate_gem and
+plate_gem_tiny, with source evidence; no broad generator rewrite was made.
 
-## Verification so far
+Actual catalog machines also required laserengraver→laser_engraver and
+rollingmill→rolling_mill canonical map aliases. Only those two mappings were
+added to BasicProcessingConfig; native tests do not override runtime maps.
 
-- Baseline scope head426a13ac: full test/build5128 tests, zero failures/errors/skips;
-  this is baseline evidence, not acceptance of these implementation changes.
-- Candidate core compilation PASS; focused run10/13 tests PASS, with three
-  advanced recipe tests failing initialization on the real missing input above.
-  Native lens tests3/3 and original early-machine regression tests7/7 PASS.
-- Candidate provider test2/2 PASS and platform compileJava/compileTestJava PASS.
-- Source-parity tests written, not yet executed.
-- Official runData twice PASS (46s each); first-run delta exactly the five
-  registered recipes; second-run full51,692-file output SHA256 manifest delta
-  zero (HashCache written0). The latest native GameTest code compiles.
-- Three new native test files implement the actual manufacturing DAG, paid
-  survival crafting, natural deposit tower, blocked output, physical unload
-  and process-bound independent-restart checks. Native execution remains pending
-  #512: BasicProcessingConfig also needs the two proven laserengraver and
-  rollingmill map-name aliases. No test-side runtime override is used.
-- Full final test/build, native manufacture, natural-bedrock and independent
-  restart acceptance: **pending**.
+## Verification
 
-## Acceptance boundary
+- Baseline scope426a13ac full test/build5128PASS; separate merged-main scope
+  d33d9f1 hostedCI5137PASS. These are baseline, not product acceptance.
+- Initial core13tests:10PASS(3lens+7old),3advanced fail on real missing input;
+  preserved in advanced-core-focused.log, superseded by fixed candidate below.
+- Fixed candidate core29/29PASS: recipe4,lens3,oldOther7,content6,config9.
+  Generator3/3PASS; source-parity4/4PASS; provider2/2PASS; zero failures/errors/skips.
+- Official form catalog generation twicePASS; exact first delta only three
+  registered generated files/two material-form pairs, second SHA256 delta zero.
+- Official runData twicePASS(46s each), first delta exactly five registered recipes,
+  second full51,692-file output manifest delta zero. Post-prerequisite official
+  runData also PASS and all51,692 outputs remain identical. Current native tests
+  compile; compilation is not native acceptance.
+- Full final product test/build, actual manufacturing, natural-bedrock and
+  independent restart acceptance: **pending**.
 
-The connected native stage must manufacture intermediates, controller, nine
-heads and35dense titanium walls through actual machine ticks/capabilities and
-paid survival crafting, then operate on natural bedrock and survive an independent
-restart. Supplying refined inputs, production machines, tools and energy is an
-explicit test fixture, **not full survival closure**. Actual upstream gaps remain:
-helium/neon acquisition, titanium reduction, initial polymer production,
-wirecutter/screwdriver and production-machine acquisition, plus acquired energy
-integration. Each requires source-backed coordination; this report does not
-claim any absent provider is implemented.
+## Reachability and acceptance boundary
+
+- B02AdvancedManufacturingRecipes.all → four B02AdvancedManufacturingRecipesTest
+  methods and source-parity tests; OtherEarlyMachineRuleDefinitions.all changed
+  lens routes → three B02AdvancedManufacturingLensTest methods plus old regression.
+- B02AdvancedManufacturingRecipeProvider → two provider tests and official
+  generation stability; BasicProcessingConfig.fromCatalog → actual native-tier
+  mapping test, preserving old config tests.
+- Three new native test files use actual machine ticks/capabilities, paid survival
+  TAKE, manufactured intermediates/controller/nine heads/35walls, natural deposit,
+  blocked output, physical eviction and process-bound independent restart.
+
+Supplying refined inputs, production machines, tools and energy is an explicit
+fixture, **not full survival closure**. Actual upstream gaps remain helium/neon
+acquisition, titanium reduction, initial polymer production, wirecutter/screwdriver
+and production-machine acquisition, plus acquired energy integration. They need
+source-backed coordination; absent providers are not claimed implemented.
