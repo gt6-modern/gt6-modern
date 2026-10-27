@@ -122,3 +122,41 @@ Fresh attempt2 is required after compilation/publication; the failed world is
 not reset or reused. Exact-head full CI/review must follow the changed fixture.
 
 Corrected fixture compilation passed in8seconds (`crystal-native-compile-startup-fix.log`); actual rerun remains pending.
+
+## Unplanned executor interruption and same-world continuation — 19:28 UTC
+
+Corrected prepare passed18:34:17 with actual100workticks/1600HU, empty buffer,
+real chunk eviction and normal shutdown. Independent verify dispatched18:37:13,
+but its executor/session disappeared after the last19:00:15 console/RCON record.
+There is no terminal raw-driver result or normal shutdown; that original verify
+is **incomplete, not PASS**. Original logs and world are preserved. The original
+verify process UUID had not yet been persisted and is unknown, not reconstructed.
+
+Read-only saved state at recovery: source685/helium PROCESSING27519/72000,
+pending actualboule1, consumed inputs/fluids, stored38400HU, all twelve64-count
+cobblestone blockers. Durable work plus energy equals478704HU; remaining payment
+is673296HU. Any unsaved ticks/energy are unknown and receive no credit. A frozen
+copy of the original saved regions/level.dat and hash receipt is retained in
+`crystal-attempt2/verify/frozen-before-continuation/`. Region1177.1177 SHA256:
+`0eef6d42467459ec99a43643e0cd309f03106d5bdcf91a020c32747aba473fce`.
+Original exec session is unavailable; an unchanged-file nonblocking shared POSIX
+world-session-lock probe confirmed no exclusive live world holder before launch.
+
+The coordinator authorized only a native-fixture continuation, not a reset or
+production change. The fixture retains its controlled100tick prepare contract.
+It additionally validates the same prepared run/process markers, real pending
+boule, consumed inputs, PROCESSING state, progress range, physical blockers and
+nonnegative/bounded buffer. It derives already-paid durable HU from actual
+progress×16+buffer, admits only the remainder, and requires the remaining real
+world ticks. Existing buffered energy may legitimately advance work during
+startup; progress plus buffer must conserve the same durable sum. No state,
+progress, input or output is seeded to recreate the lost run.
+
+The continued process logs its new UUID, prepare UUID/run, actual restored
+progress/buffer/payment and extra-interruption flag. Final evidence must retain
+those fields, exact1152000HU/38912RU totals and32tiny+4dust outputs. This proves
+completion after an extra unplanned interruption, not an uninterrupted original
+verify run. The fixture-only new head requires fresh normal review/full CI;
+actual continuation is pending at this checkpoint.
+
+Continuation fixture compile passed in9seconds (`crystal-continuation-compile.log`); this is not a native pass.

@@ -107,20 +107,42 @@ public final class B02RedstoneCrystalSupplyLifecycleGameTests {
         check(marker.getString("phase").equals("prepared") && !marker.getString("process").equals(PROCESS), "requires same checkpoint in independent JVM");
         var crucible = machine(level, BASE);
         var state = crucible.basicProcessing().state();
-        check(state.progressTicks() == 100 && state.durationTicks() == 72000
-            && state.energyUnitsPerTick() == 16 && state.selectedRecipeId().orElseThrow().toString().equals(marker.getString("recipe")), "restored actual pending recipe/progress changed");
-        check(marker.getLong("paid_hu") == 1600 && crucible.basicProcessing().energyBuffer().storedUnits() == 0, "restored paid HU budget changed");
+        long restoredProgress = state.progressTicks();
+        long restoredBuffer = crucible.basicProcessing().energyBuffer().storedUnits();
+        check(state.phase() == ProcessingPhase.PROCESSING && restoredProgress >= 100 && restoredProgress < 72000
+            && state.durationTicks() == 72000 && state.energyUnitsPerTick() == 16
+            && state.selectedRecipeId().orElseThrow().toString().equals(marker.getString("recipe"))
+            && marker.getString("recipe").endsWith("source_0685/helium"), "restored actual pending recipe/progress changed");
+        check(marker.getLong("paid_hu") == 1600 && marker.getLong("progress") == 100
+            && marker.getLong("duration") == 72000, "controlled prepare evidence changed");
+        UUID.fromString(marker.getString("run"));
+        UUID.fromString(marker.getString("process"));
         inputsEmpty(crucible);
-        // Declared storage blockers, not manufactured products; inserted after real recipe admission.
-        for (int slot = BasicProcessingInventory.OUTPUT_START; slot < BasicProcessingInventory.SLOT_COUNT; slot++)
-            crucible.basicProcessing().inventory().setStackInSlot(slot, new ItemStack(Items.COBBLESTONE, 64));
+        var pending = crucible.basicProcessing().save(level.registryAccess()).getList("universal_pending_items", 10);
+        check(pending.size() == 1 && ItemStack.matches(ItemStack.parseOptional(level.registryAccess(), pending.getCompound(0)),
+            material("boule_gt", 1)), "saved pending actual boule changed");
+        long restoredPaid = Math.addExact(Math.multiplyExact(restoredProgress, 16), restoredBuffer);
+        check(restoredBuffer >= 0 && restoredPaid >= 1600 && restoredPaid <= TOTAL_HU, "invalid durable paid HU budget");
+        boolean continuedAfterInterruption = restoredProgress != 100 || restoredBuffer != 0;
+        // Initial controlled restart adds declared blockers; interrupted continuation must retain them.
+        for (int slot = BasicProcessingInventory.OUTPUT_START; slot < BasicProcessingInventory.SLOT_COUNT; slot++) {
+            var existing = crucible.basicProcessing().inventory().getStackInSlot(slot);
+            if (continuedAfterInterruption) check(existing.is(Items.COBBLESTONE) && existing.getCount() == 64, "interrupted output blocker changed");
+            else {
+                check(existing.isEmpty(), "prepared output slot not empty");
+                crucible.basicProcessing().inventory().setStackInSlot(slot, new ItemStack(Items.COBBLESTONE, 64));
+            }
+        }
+        check(chest(level).getItem(14).isEmpty() && chest(level).getItem(15).isEmpty(), "checkpoint already contains manufactured final output");
+        com.mojang.logging.LogUtils.getLogger().info("B02_REDSTONE_CRYSTAL_CONTINUATION process={} prepareProcess={} run={} progress={} bufferHU={} durablePaidHU={} extraInterruption={}",
+            PROCESS, marker.getString("process"), marker.getString("run"), restoredProgress, restoredBuffer, restoredPaid, continuedAfterInterruption);
         long start = level.getGameTime();
-        long[] paid = {1600};
+        long[] paid = {restoredPaid};
         helper.startSequence().thenWaitUntil(() -> {
             paid[0] += offer(level, BASE, Direction.DOWN, TOTAL_HU - paid[0], 1);
             check(crucible.basicProcessing().state().phase() == ProcessingPhase.OUTPUT_BLOCKED, "waiting ordinary seventy-two-thousand-tick crystallisation");
         }).thenIdle(20).thenExecute(() -> {
-            check(level.getGameTime() - start >= 71900, "crystal processing bypassed real elapsed ticks");
+            check(level.getGameTime() - start >= 72000 - restoredProgress, "crystal processing bypassed real elapsed ticks");
             check(paid[0] == TOTAL_HU && crucible.basicProcessing().energyBuffer().storedUnits() == 0, "crystal HU conservation failed");
             check(crucible.basicProcessing().state().phase() == ProcessingPhase.OUTPUT_BLOCKED
                 && crucible.basicProcessing().state().progressTicks() == 72000, "blocked output lost completed work");
@@ -151,6 +173,9 @@ public final class B02RedstoneCrystalSupplyLifecycleGameTests {
                             && cutter.basicProcessing().energyBuffer().storedUnits() == 0, "repeat guard energy changed");
                         marker.putString("phase", "verified"); marker.putString("verify_process", PROCESS);
                         marker.putLong("paid_hu", paid[0]); marker.putLong("paid_ru", 38912);
+                        marker.putBoolean("extra_interruption", continuedAfterInterruption);
+                        marker.putLong("restored_progress", restoredProgress); marker.putLong("restored_buffer_hu", restoredBuffer);
+                        marker.putLong("restored_durable_paid_hu", restoredPaid);
                         marker.putInt("water_mb", 1216); marker.putInt("tiny_plates", 32); marker.putInt("tiny_dust_residues", 4);
                         write(level, marker); level.getChunkSource().save(true);
                         force(level, false);
