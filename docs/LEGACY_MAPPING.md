@@ -1350,3 +1350,24 @@ a supplied-fixture survival or whole-B04 completion claim; see the
 ## B03 thirteen real Custom Gearboxes — 2026-10-22 candidate
 
 Pinned3703 `MultiTileEntityGearBox` maps to `CustomGearboxState` (KEEP_LOGIC for configuration/rotation/jam/lowest-speed loss/whole packets/gear overspeed loss) and the dedicated native block/BE/model (TRANSLATE_MODEL / REWRITE_PLATFORM). Loader's13 gearbox and13 medium machine-identity assemblies map to the new source recipe provider; those medium intermediates do not become functional transport axles. The Tachometer's gearbox branch reads real prior-tick emitted RU and `maximumSpeed*16`; all52 axle sources remain unchanged. Old generic HEAT save payloads are retained opaque, never converted to RU. D189 names the deliberate overflow/remainder/self-return, paid magnifier diagnostics and short-acceptance scheduling differences; D186 records cover-only skeleton convergence. Supplied-input acquisition, remaining source container equivalents, final-head unit/build/review gates and whole B03 remain open; recovered native/datagen evidence is individually recorded. See [stage report](reports/B03-CUSTOM-GEARBOX-STAGE-2026-10-21.md).
+
+### B01 advanced manufacturing inputs — 2026-10-27 (candidate, PR #511)
+
+- **TRANSLATE_MODEL**: pinned `MultiItemTechnological.java` L551/575/616/691/737/401/768
+  becomes `B02AdvancedManufacturingRecipes`: actual source material selectors,
+  seven output families, native energy maps,72mB solder and1000mB HeNe retained.
+- **REWRITE_PLATFORM**: source crafting L385/412/765 and `Loader_Tools.java` L309
+  head branch become `B02AdvancedManufacturingRecipeProvider` using existing
+  paid-tool source crafting; no mirrored or reduced-cost alternatives.
+- **TRANSLATE_MODEL**: `Loader_Recipes_Other.java` L154/L160 plus pinned MT lens
+  declarations add finite physical native lens selectors, retaining existing
+  IDs/tag routes and zero-consumption catalysts.
+- **TRANSLATE_MODEL** prerequisite registered in #512: OP L183/197/199/616 and
+  OreDictPrefix L365/571 require RedstoneAlloy crystalline plate/tiny plate;
+  existing reviewed additions are used instead of changing all prefix recursion.
+  Catalog laserengraver/rollingmill names map to existing underscored runtime IDs.
+
+These are candidate implementation classifications, not B01/B02 package closure.
+See [the stage report](reports/B02-ADVANCED-MANUFACTURING-2026-10-27.md) for exact
+verification and remaining upstream providers. Refined-input fixtures do not
+establish full survival acquisition.

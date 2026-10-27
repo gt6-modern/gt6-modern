@@ -94,6 +94,7 @@ public final class OtherEarlyMachineRuleDefinitions {
     private static List<UniversalProcessingRecipe> definitions() {
         var result = new ArrayList<UniversalProcessingRecipe>();
         laserRecipes(result);
+        nativeAdvancedLenses(result);
         waterLoopRecipes(result);
         dryConcreteRecipes(result);
         result.sort(java.util.Comparator.comparing(UniversalProcessingRecipe::id));
@@ -135,6 +136,34 @@ public final class OtherEarlyMachineRuleDefinitions {
             List.of(input.orElseThrow(), lens), List.of(nativeItem(
                 "gt6modern:standalone_multi_item_technological_" + outputMeta, 1)),
             List.of(), List.of(), material.value().path());
+    }
+
+    /** MT lens declarations, not material RGB or a blanket form_lens tag. */
+    private static void nativeAdvancedLenses(List<UniversalProcessingRecipe> result) {
+        nativeLenses(result, 154, "MT.Ruby", "plate_gem", 1, 256, 30402, List.of(
+            "MT.DiamondGreen", "MT.Emerald", "MT.GreenSapphire", "MT.Spinel", "MT.JasperGreen",
+            "MT.TigerEyeGreen", "MT.AventurineGreen", "MT.Amazonite", "MT.Jade", "MT.GreenMiddle",
+            "MT.InfusedEarth", "MT.HexoriumGreen"));
+        nativeLenses(result, 160, "MT.Pt", "foil", 4, 16, 30005, List.of(
+            "MT.DiamondRed", "MT.Bixbite", "MT.Ruby", "MT.BalasRuby", "MT.Almandine", "MT.Spessartine",
+            "MT.Jasper", "MT.TigerEyeRed", "MT.AventurineRed", "MT.OnyxRed", "MT.CrimsonMiddle",
+            "MT.Zircon", "MT.Redstone", "MT.InfusedFire", "MT.HexoriumRed", "MT.OREMATS.Realgar"));
+    }
+
+    private static void nativeLenses(List<UniversalProcessingRecipe> result, int line, String inputSymbol,
+            String form, long count, long rate, int output, List<String> lensSymbols) {
+        MaterialId inputMaterial = material(inputSymbol);
+        var input = ingredient(inputMaterial, form, count).orElseThrow();
+        for (String symbol : lensSymbols) {
+            MaterialId lensMaterial = material(symbol);
+            // Physical resolution needs a positive count; the matching catalyst consumes zero.
+            var lens = ingredient(lensMaterial, "lens", 1);
+            if (lens.isEmpty()) continue;
+            add(result, line, StarterRecipeMaps.LASER_ENGRAVER, StarterEnergyTypes.LIGHT, rate, 64,
+                List.of(input, new RecipeIngredient(lens.orElseThrow().selector(), 0)),
+                List.of(nativeItem("gt6modern:standalone_multi_item_technological_" + output, 1)),
+                List.of(), List.of(), inputMaterial.value().path() + "/native_lens/" + lensMaterial.value().path());
+        }
     }
 
     private static void waterLoopRecipes(List<UniversalProcessingRecipe> result) {

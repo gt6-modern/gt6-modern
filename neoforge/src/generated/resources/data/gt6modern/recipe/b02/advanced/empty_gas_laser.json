@@ -1,0 +1,65 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "C": {
+      "ingredient": {
+        "tag": "gt6modern:circuit2"
+      }
+    },
+    "G": {
+      "ingredient": {
+        "tag": "c:glass_blocks/colorless"
+      }
+    },
+    "M": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:silver"
+        },
+        "items": "gt6modern:form_plate"
+      }
+    },
+    "T": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:stainless_steel"
+        },
+        "items": "gt6modern:form_screw"
+      }
+    },
+    "W": {
+      "ingredient": [
+        {
+          "item": "gt6modern:transport/electric_cable/28366"
+        },
+        {
+          "item": "gt6modern:transport/electric_cable/28416"
+        }
+      ]
+    },
+    "d": {
+      "tool": "craftingToolScrewdriver"
+    },
+    "x": {
+      "tool": "craftingToolWireCutter"
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "CWM",
+    "WGx",
+    "MTd"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:standalone_multi_item_technological_11000"
+  },
+  "source": {
+    "legacyLines": "385",
+    "legacyPath": "src/main/java/gregtech/items/MultiItemTechnological.java",
+    "legacySymbol": "CR.shaped",
+    "sourceEntryKey": "source/src/main/java/gregtech/items/MultiItemTechnological.java#L385#CR.shaped@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}

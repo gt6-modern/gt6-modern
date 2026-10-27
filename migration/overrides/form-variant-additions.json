@@ -191,6 +191,20 @@
       "formPath": "boule_gt",
       "obtainability": "F04_OTHER_CRYSTALLISATION_SOURCE",
       "reason": "OP.java L624 force-generates OP.bouleGt for every ANY.Sapphire member; Loader_Recipes_Other.java L700 and L706 emit Ruby boules."
+    },
+    {
+      "batchId": "b02-advanced-redstone-alloy-boule",
+      "materialId": "gt6modern:redstone_alloy",
+      "formPath": "plate_gem",
+      "obtainability": "B02_ADVANCED_MANUFACTURING",
+      "reason": "OP.java L616 forces RedstoneAlloy bouleGt; L197 plateGem admits bouleGt with PLATES and L199 plateGemTiny inherits plateGem. OreDictPrefix.java L369-370 and L571-572 retain forced generation when a prefix is a condition. MultiItemTechnological.java L616 consumes this tiny gem plate. Narrow source-backed bridge while general recursive prefix exception evaluation remains deferred."
+    },
+    {
+      "batchId": "b02-advanced-redstone-alloy-boule",
+      "materialId": "gt6modern:redstone_alloy",
+      "formPath": "plate_gem_tiny",
+      "obtainability": "B02_ADVANCED_MANUFACTURING",
+      "reason": "OP.java L616 forces RedstoneAlloy bouleGt; L197 plateGem admits bouleGt with PLATES and L199 plateGemTiny inherits plateGem. OreDictPrefix.java L369-370 and L571-572 retain forced generation when a prefix is a condition. MultiItemTechnological.java L616 consumes this tiny gem plate. Narrow source-backed bridge while general recursive prefix exception evaluation remains deferred."
     }
   ]
 }

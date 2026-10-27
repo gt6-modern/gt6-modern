@@ -104,3 +104,20 @@ None。现有人工客户端视觉豁免继续适用；未实际观察客户端�
 - 原始证据位于 `/workspace/shared/b01-validation-20261019/ordinary-prepare-r12`、`ordinary-verify-r12` 和保留世界 `ordinary-runtime-r9`；逐文件摘要与进程/同世界绑定见 `ordinary-r12-receipt.json`。外部 driver `run-b01-ordinary-r12-prepared.py` SHA256 `dd398cc2c4cd2d9d7872a5f861721007d2c9a9af311e0f2e4496b744bec3783a`。旧 r9–r11 与 correction receipt 同时保留。
 - 证据适用性只读核对：恢复的 `885571c` 对当前候选，core/NeoForge worldgen、自然基岩 fixture、BedrockDrillRuntime 与 QA 共 231 文件字节相同；旧三维审计结果按原 source/config/顺序保持历史归属。当前可用备份仅含历史 summary，引用的旧 ordinary/audit raw 未恢复；本次重新建立的是 ordinary9 raw，不冒称重跑完整三维 exact audit。最终包验收待高级供材闭合后再评估适用缺口，不因 main SHA 变化机械重跑整世界。
 - B02 高级部件实际制造供材仍开放；本节不声明完整生存制造链或 B01 `COMPLETE_ON_MAIN`，不解锁 B11。手动客户端视觉既有豁免和独立 MP01 边界不变。
+
+### 2026-10-27 advanced manufacturing continuation (candidate)
+
+B00 remains complete. B01 resumed under #501; actual code is preserved in draft
+#511 rather than treating its former proposal as implementation. The stage adds
+seven machine-output families, paid source crafting and native connected
+manufacturing/natural-bedrock/restart fixtures. Official datagen twice produced
+exactly five new recipes and zero second-run output delta; provider2/2 and
+native-lens3/3 focused checks passed. Native execution and full final gates are
+still pending; no endpoint acquisition or restart PASS is claimed from compilation.
+
+Actual implementation exposed two precise prerequisites, registered separately
+in #512: RedstoneAlloy crystalline plate/tiny-plate form availability and two
+native processing map aliases. They are not replaced with cheap ingredients or
+test runtime overrides. See [the current stage report](B02-ADVANCED-MANUFACTURING-2026-10-27.md).
+Supplied refined materials/machines/tools/energy remain explicit fixtures, not
+whole-B01 survival closure; the genuine upstream providers remain open.

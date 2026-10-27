@@ -25,6 +25,22 @@ class LegacyFormContentCatalogGeneratorTest {
         "3703e40308c8c030763fd6297dea8b210d2a77b1";
 
     @Test
+    void advancedManufacturingAddsOnlySourceBackedRedstoneAlloyGemPlates() throws IOException {
+        var files = LegacyFormContentCatalogGenerator.generate(Path.of(System.getProperty("gt6modern.repoRoot"))).files();
+        var catalog = JsonParser.parseString(files.get("migration/generated/form-item-block-catalog.json")).getAsJsonObject();
+        var additions = catalog.getAsJsonArray("reviewedVariantAdditions");
+        var forms = new java.util.HashSet<String>();
+        for (var element : additions) {
+            var addition = element.getAsJsonObject();
+            if (!addition.get("batchId").getAsString().equals("b02-advanced-redstone-alloy-boule")) continue;
+            assertEquals("gt6modern:redstone_alloy", addition.get("materialId").getAsString());
+            assertTrue(addition.get("reason").getAsString().contains("OP.java L616"));
+            forms.add(addition.get("formPath").getAsString());
+        }
+        assertEquals(java.util.Set.of("plate_gem", "plate_gem_tiny"), forms);
+    }
+
+    @Test
     void completeCatalogIsDeterministicAndCapabilityDerived() throws IOException {
         Path root = Path.of(System.getProperty("gt6modern.repoRoot"));
         var first = LegacyFormContentCatalogGenerator.generate(root);
@@ -36,8 +52,8 @@ class LegacyFormContentCatalogGeneratorTest {
         )).getAsJsonObject();
         assertEquals(452, summary.get("formDefinitionCount").getAsInt());
         assertEquals(326, summary.get("activeFormCount").getAsInt());
-        assertEquals(78_682, summary.get("materialFormVariantCount").getAsInt());
-        assertEquals(27, summary.get("reviewedVariantAdditionCount").getAsInt());
+        assertEquals(78_684, summary.get("materialFormVariantCount").getAsInt());
+        assertEquals(29, summary.get("reviewedVariantAdditionCount").getAsInt());
         assertEquals(1_397, summary.get("standaloneItemCount").getAsInt());
         assertEquals(111, summary.get("standaloneBlockCount").getAsInt());
         String resource = first.files().get(

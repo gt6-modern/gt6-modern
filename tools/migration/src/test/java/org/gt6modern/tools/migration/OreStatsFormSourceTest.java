@@ -37,7 +37,7 @@ class OreStatsFormSourceTest {
     @Test void restoredSourceAvailabilityKeepsAllFourteenReviewedWorldgenProvenanceRecords() throws IOException {
         var catalog = catalog();
         var proofs = catalog.getAsJsonArray("reviewedVariantAdditions");
-        assertEquals(27, proofs.size());
+        assertEquals(29, proofs.size());
         for (var element : proofs) {
             var proof = element.getAsJsonObject();
             String id = proof.get("materialId").getAsString();

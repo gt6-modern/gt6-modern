@@ -1,0 +1,61 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "P": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:tungstensteel"
+        },
+        "items": "gt6modern:form_plate"
+      }
+    },
+    "V": {
+      "ingredient": [
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:steel"
+          },
+          "items": "gt6modern:form_plate_curved"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:knightmetal"
+          },
+          "items": "gt6modern:form_plate_curved"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:meteoric_steel"
+          },
+          "items": "gt6modern:form_plate_curved"
+        }
+      ]
+    },
+    "h": {
+      "tool": "craftingToolHardHammer"
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "PVP",
+    "PVP",
+    "VhV"
+  ],
+  "result": {
+    "components": {
+      "gt6modern:material_id": "gt6modern:tungstensteel"
+    },
+    "count": 1,
+    "id": "gt6modern:form_tool_head_drill"
+  },
+  "source": {
+    "legacyLines": "309",
+    "legacyPath": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+    "legacySymbol": "OreProcessing_Tool",
+    "sourceEntryKey": "source/src/main/java/gregtech/loaders/a/Loader_Tools.java#L309#OreProcessing_Tool@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}

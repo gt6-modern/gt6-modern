@@ -27,6 +27,20 @@ import org.junit.jupiter.api.Test;
 
 class BasicProcessingConfigTest {
     @Test
+    void allNativeAdvancedLaserAndRollingTiersUseThePublishedRecipeMaps() {
+        var aliases = Map.of("laserengraver", StarterRecipeMaps.LASER_ENGRAVER,
+            "rollingmill", StarterRecipeMaps.ROLLING_MILL);
+        for (var alias : aliases.entrySet()) {
+            var entries = MachineCatalog.loadDefault().ofFamily(MachineFamily.BASIC_PROCESSING).stream()
+                .filter(e -> e.recipeMapId().equals("gt6modern:recipe_map/" + alias.getKey())).toList();
+            assertFalse(entries.isEmpty(), alias.getKey());
+            for (var entry : entries) {
+                assertEquals(alias.getValue(), BasicProcessingConfig.fromCatalog(entry).recipeMapId(), entry.id().toString());
+            }
+        }
+    }
+
+    @Test
     void crusherCatalogRowNormalizesMapEnergyWindowAndParallelDuration() {
         MachineCatalogEntry entry = MachineCatalog.loadDefault().getByLegacyId(20021).getFirst();
 

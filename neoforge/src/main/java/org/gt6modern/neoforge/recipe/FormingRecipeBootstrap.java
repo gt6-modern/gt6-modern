@@ -7,6 +7,7 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import org.gt6modern.core.recipe.rule.FormingRuleCatalog;
 import org.gt6modern.core.recipe.rule.OtherCokeOvenRuleDefinitions;
 import org.gt6modern.core.recipe.rule.OtherEarlyMachineRuleDefinitions;
+import org.gt6modern.core.recipe.rule.B02AdvancedManufacturingRecipes;
 import org.gt6modern.core.recipe.rule.OtherEarlyResidualRuleDefinitions;
 import org.gt6modern.core.recipe.rule.OtherExplosivePressRuleDefinitions;
 import org.gt6modern.core.recipe.rule.OtherImplosionRuleDefinitions;
@@ -45,6 +46,7 @@ public final class FormingRecipeBootstrap {
             UniversalProcessingRecipeManager.registerDomain("f04_wood_beam", WoodBeamProcessingRuleDefinitions::all);
             UniversalProcessingRecipeManager.registerDomain("f04_wood_plank", WoodPlankProcessingRuleDefinitions::all);
             UniversalProcessingRecipeManager.registerDomain("f04_early_machine", OtherEarlyMachineRuleDefinitions::all);
+            UniversalProcessingRecipeManager.registerDomain("b02_advanced_manufacturing", B02AdvancedManufacturingRecipes::all);
             UniversalProcessingRecipeManager.registerDomain("f04_early_residual", OtherEarlyResidualRuleDefinitions::all);
             UniversalProcessingRecipeManager.registerDomain("f04_mid_bath", OtherMidBathRuleDefinitions::all);
             UniversalProcessingRecipeManager.registerDomain("f04_late_specialty", OtherLateSpecialtyRuleDefinitions::all);
