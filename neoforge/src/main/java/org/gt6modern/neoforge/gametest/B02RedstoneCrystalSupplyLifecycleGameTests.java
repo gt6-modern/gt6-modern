@@ -121,9 +121,29 @@ public final class B02RedstoneCrystalSupplyLifecycleGameTests {
         var pending = crucible.basicProcessing().save(level.registryAccess()).getList("universal_pending_items", 10);
         check(pending.size() == 1 && ItemStack.matches(ItemStack.parseOptional(level.registryAccess(), pending.getCompound(0)),
             material("boule_gt", 1)), "saved pending actual boule changed");
-        long restoredPaid = Math.addExact(Math.multiplyExact(restoredProgress, 16), restoredBuffer);
-        check(restoredBuffer >= 0 && restoredPaid >= 1600 && restoredPaid <= TOTAL_HU, "invalid durable paid HU budget");
-        boolean continuedAfterInterruption = restoredProgress != 100 || restoredBuffer != 0;
+        // The independent external receipt is fixed before launch, never inferred from this candidate state.
+        String expectedRun = System.getProperty("gt6modern.crystal.expectedRun", "");
+        String expectedPrepare = System.getProperty("gt6modern.crystal.expectedPrepareProcess", "");
+        String expectedPayment = System.getProperty("gt6modern.crystal.expectedPaidHu", "");
+        boolean continuedAfterInterruption = !expectedRun.isEmpty() || !expectedPrepare.isEmpty() || !expectedPayment.isEmpty();
+        long restoredPaid;
+        if (continuedAfterInterruption) {
+            check(!expectedRun.isEmpty() && !expectedPrepare.isEmpty() && !expectedPayment.isEmpty(), "incomplete frozen checkpoint receipt");
+            long expectedPaid = Long.parseLong(expectedPayment);
+            UUID.fromString(expectedRun); UUID.fromString(expectedPrepare);
+            check(matchesFrozenCheckpoint(marker.getString("run"), marker.getString("process"), restoredProgress, restoredBuffer,
+                expectedRun, expectedPrepare, expectedPaid), "restored state differs from independent frozen checkpoint receipt");
+            restoredPaid = expectedPaid;
+        } else {
+            check(restoredProgress == 100 && restoredBuffer == 0, "controlled restart requires original 100tick/1600HU checkpoint");
+            restoredPaid = 1600;
+        }
+        // Regression for review P2: plausible source progress alone must never mint prior payment.
+        check(!matchesFrozenCheckpoint("run", "prepare", 71900, 0, "run", "prepare", 478704), "forged high progress minted paid HU");
+        check(!matchesFrozenCheckpoint("wrong-run", "prepare", 27519, 38400, "run", "prepare", 478704), "wrong run accepted frozen payment");
+        check(!matchesFrozenCheckpoint("run", "wrong-prepare", 27519, 38400, "run", "prepare", 478704), "wrong prepare identity accepted frozen payment");
+        check(matchesFrozenCheckpoint("run", "prepare", 27519, 38400, "run", "prepare", 478704)
+            && matchesFrozenCheckpoint("run", "prepare", 27620, 36784, "run", "prepare", 478704), "legitimate startup work did not conserve frozen payment");
         // Initial controlled restart adds declared blockers; interrupted continuation must retain them.
         for (int slot = BasicProcessingInventory.OUTPUT_START; slot < BasicProcessingInventory.SLOT_COUNT; slot++) {
             var existing = crucible.basicProcessing().inventory().getStackInSlot(slot);
@@ -206,6 +226,13 @@ public final class B02RedstoneCrystalSupplyLifecycleGameTests {
                 inputsEmpty(cutter);
                 done.run();
             });
+    }
+
+    private static boolean matchesFrozenCheckpoint(String run, String prepare, long progress, long buffer,
+                                                   String expectedRun, String expectedPrepare, long expectedPaid) {
+        return run.equals(expectedRun) && prepare.equals(expectedPrepare)
+            && progress >= 100 && progress < 72000 && buffer >= 0 && buffer <= TOTAL_HU
+            && expectedPaid >= 1600 && expectedPaid <= TOTAL_HU && progress * 16 + buffer == expectedPaid;
     }
 
     private static long offer(ServerLevel level, BlockPos pos, Direction side, long remaining, long size) {

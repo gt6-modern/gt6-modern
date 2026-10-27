@@ -160,3 +160,39 @@ verify run. The fixture-only new head requires fresh normal review/full CI;
 actual continuation is pending at this checkpoint.
 
 Continuation fixture compile passed in9seconds (`crystal-continuation-compile.log`); this is not a native pass.
+
+## Review P2 correction: independently bound replay receipt — 19:49 UTC
+
+Review correctly rejected the first continuation's self-derived prior payment:
+a forged high progress value could satisfy its bounds while minting energy credit.
+The actual run entered with the frozen478704HU sum, but that observation did not
+make the generalized test contract sound. It was gracefully stopped19:47:26;
+its raw result is INTERRUPTED and excluded from final acceptance. Its original
+world remains intact. A later refreeze exists for diagnostics but is NOT used to
+set the acceptance expectation.
+
+The corrected fixture requires three independent test parameters for recovery:
+expected run, expected prepare-process UUID and expected paid HU. All must be
+present, valid and equal to the restored identity/payment. The ordinary path
+without those parameters still requires the original100progress/zero-buffer
+controlled checkpoint and1600HU, independently. Negative assertions reject
+forged71900progress/zero-buffer against478704HU and reject wrong run/prepare
+identities; positive checks permit legitimate progress-to-buffer conversion.
+
+Coordinator approved a clearly separate isolated replay using the immutable
+**precontinuation** snapshot, not a reset of the original world. New case
+`crystal-frozen-replay1` restores only the actual saved level metadata and complete
+relevant scaffold/processing region files. The external runner verifies original
+and restored hashes before first launch and supplies fixed receipt constants:
+run`abf0c90b-8ae4-43a4-9afe-af446652fe91`, prepare process
+`93518b3f-a86c-4dd7-bb4a-4700205ebc87`, paidHU478704, region hash
+`0eef6d42467459ec99a43643e0cd309f03106d5bdcf91a020c32747aba473fce`.
+It never derives an expected value from the candidate being validated. Other
+terrain may regenerate from the saved seed; no resource-acquisition claim is made.
+The original prepare result is retained with its original case attribution.
+
+This replay must complete the original remaining work on normal ticks, preserve
+all outputs/residues and exact source totals, and record a new independent process.
+It is not the uninterrupted original verification run. Corrected fixture compile
+passed in7seconds (`crystal-strict-continuation-compile.log`); fresh current-head
+review/full CI and strict native replay remain pending. No production code changed.
