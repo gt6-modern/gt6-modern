@@ -96,3 +96,41 @@ The first attempted combined command used the wrong Gradle project selector
 the rejected command is counted. Full test/build, native ordinary-tick acceptance,
 independent restart and code review remain pending. The local JVM lane returned
 to #511 restart acceptance immediately after the focused run.
+
+## Audit contract correction and real native blocker — 2026-10-27 16:28 UTC
+
+Hosted run40533208269 on `35b3356502e9b51bd02e24727c22c265f5db341c`
+completed 5157 tests with exactly one failure and zero errors/skips: the existing
+ToolsCraftBAuditTest rejected the new screwdriver recipe. Core2220 and
+NeoForge2570 passed; tools367 contained that failure. Review identified the same
+P1. A seven-output/provider/count/generated-recipe audit found no other stale pin.
+
+Scope #516 merged as `819e91f2f6daa9be990bc21689a54a142476332f` and its exact CLAIMS
+blob was synchronized before editing the audit test. The renamed method
+`ToolsCraftBAuditTest.modernIdentitiesRetainHistoricalAuditExceptThreeExactB02IronWoodTools`
+retains the original exact Iron/Wood file JSON and independently specifies the
+screwdriver L349 / saw L350 contracts. All other seven tools still require no
+runtime recipes; all ten historical UNREVIEWED keys, catalog/source assertions
+and audit counts remain unchanged. No generated JSON serves as its expected
+oracle. Focused audit4 + hand-tool source-parity3 tests **PASS**, zero failures,
+errors or skips, in11s (`hand-tool-audit-focused.log`). This is not a new full pass.
+
+The first actual ordinary-tick native supply run **FAILED** at16:21:42 UTC with
+`legal D177 TAKE rejected`; normal shutdown/exit0 does not turn it into PASS.
+Saved table NBT shows the failure is the existing source iron-file-head recipe:
+two actually acquired Iron plates in slots22/25 and unworn Flint knife in26.
+Raw furnace processing, paid storage, stone/iron hammers, seven paid plates and
+knife acquisition had succeeded. Evidence is retained in
+`hand-tool-native/cases/supply-attempt1/supply/`, including result/console/RCON,
+failure lectern and `post-failure-table.jsonl`.
+
+Source diagnosis: `ToolCraftingTransaction` reconstructs effective trimmed inputs
+at candidate matching, remainder evaluation and final validation. This loses
+`SourceCraftingLayout`'s physical3x3/left1 metadata for the non-mirrored source
+pattern `" P ", " Pk"`; the cropped2x2 candidate is correctly rejected by the
+existing source-layout contract. Two independent source/NBT inspections agree.
+Changing the pattern, adding filler, seeding a file or weakening TAKE is not a
+fix. A narrow transaction/layout-regression scope must land before runtime edits.
+Current product is therefore still **blocked**, with native/restart/full rerun
+and final review outstanding. The audit-only correction does not fix that
+runtime defect and does not close B01.
