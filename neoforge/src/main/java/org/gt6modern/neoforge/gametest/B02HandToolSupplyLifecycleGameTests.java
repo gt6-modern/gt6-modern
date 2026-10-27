@@ -27,7 +27,7 @@ public final class B02HandToolSupplyLifecycleGameTests {
     private static final BlockPos BASE = new BlockPos(602032, 300, 602032);
     private static final BlockPos MARKER = BASE.offset(8, 0, 0);
 
-    @GameTest(template = TEMPLATE, timeoutTicks = 10000, manualOnly = true)
+    @GameTest(template = B02HandToolSupplyGameTests.TEMPLATE, timeoutTicks = 10000, manualOnly = true)
     public void prepareAcquiredToolsAndRealFurnaceChunkEviction(GameTestHelper helper) {
         manufacture(helper, BASE, chain -> {
             var level = helper.getLevel();
@@ -76,7 +76,7 @@ public final class B02HandToolSupplyLifecycleGameTests {
         });
     }
 
-    @GameTest(template = TEMPLATE, timeoutTicks = 7000, manualOnly = true)
+    @GameTest(template = B02HandToolSupplyGameTests.TEMPLATE, timeoutTicks = 7000, manualOnly = true)
     public void independentRestartFinishesRealFurnaceAndUsesAcquiredToolsOnce(GameTestHelper helper) {
         var level = helper.getLevel();
         force(level, BASE, true);

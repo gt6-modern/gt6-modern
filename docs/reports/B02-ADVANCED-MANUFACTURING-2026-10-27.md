@@ -58,15 +58,50 @@ added to BasicProcessingConfig; native tests do not override runtime maps.
 
 ## Reachability and acceptance boundary
 
-- B02AdvancedManufacturingRecipes.all → four B02AdvancedManufacturingRecipesTest
-  methods and source-parity tests; OtherEarlyMachineRuleDefinitions.all changed
-  lens routes → three B02AdvancedManufacturingLensTest methods plus old regression.
-- B02AdvancedManufacturingRecipeProvider → two provider tests and official
-  generation stability; BasicProcessingConfig.fromCatalog → actual native-tier
-  mapping test, preserving old config tests.
-- Three new native test files use actual machine ticks/capabilities, paid survival
-  TAKE, manufactured intermediates/controller/nine heads/35walls, natural deposit,
-  blocked output, physical eviction and process-bound independent restart.
+The following is a method-level reachability inventory, not a claim that every
+listed acceptance run has passed. Unit/provider/source checks passed as recorded
+above; native manufacturing passed at 15:00 UTC and natural mining at 15:30 UTC.
+Both restart methods remain pending. Corrected full test/build passed on exact
+head `3f850e60ee3d10e39e4ffc9039b860f4b9003fbd`; see the attributed receipt below.
+
+| Modified production class / public method | Concrete coverage and boundary |
+| --- | --- |
+| `B02AdvancedManufacturingRecipes.all()` | `B02AdvancedManufacturingRecipesTest.exactFamiliesAmountsEnergyAndConsumption`, `.sourceUltimatePartRequiresTheThreeDifferentMaterialsAndFourPartsForBoard`, `.everySupportedSourcePlasticAndSilicaPairIsPublished`, `.fluidInputsRejectWrongFluidAndOneMillibucketShort`: direct rule construction/matching, quantities, energy and rejection. These are not registration or native-machine tests. Native consumer coverage: `B02AdvancedManufacturingGameTests.suppliedInputsManufactureAllAdvancedDependencies` uses actual published recipes through machines, PASS. |
+| `OtherEarlyMachineRuleDefinitions.all()` | This is the **only public method** in the 416-line class (private constructor; public constants are data). Strengthened per-public-method coverage is therefore this row. `B02AdvancedManufacturingLensTest.nativeSourceLensesMatchWithoutTagsAndAreNeverConsumed`, `.colorAndMaterialAreNotInferredFromSharedLensCarrier`, `.originalTagRoutesAndIdsRemainUnchanged` directly match changed native lens routes and retained tag routes. Existing `OtherEarlyMachineConsumptionTest.everyCurrentDefinitionKeepsItsSourceMachineEnergyAndFlags`, `.laserCallbacksKeepTheRegisteredLensAsANonConsumedColorTag`, `.cryomixerUsesCanonicalTinyDustAndLiteralWaterFractions`, `.waterLoopExpandsFourSourceFluidsWithoutDuplicatingTheInvariantSkyStoneCall`, `.literalLVolumesRemainSourceExact`, `.asphaltRowsRetainTheirExactSourceColorDescriptorUntilARealCarrierExists`, `.dryingRowsRetainExactSourceOutputsUntilColorVariantsAreRepresentable` cover retained families. These are direct rule tests, not proof of every legacy row through every machine. Actual native Ruby/Platinum engraving and zero-consumption lenses are exercised by `B02AdvancedManufacturingGameTests.suppliedInputsManufactureAllAdvancedDependencies`, PASS. |
+| `FormingRecipeBootstrap.onCommonSetup(FMLCommonSetupEvent)` | Sole public method. No isolated JUnit invocation of the NeoForge event callback is claimed. Integration coverage is `B02AdvancedManufacturingGameTests.suppliedInputsManufactureAllAdvancedDependencies`: normal server startup publishes the new domain, actual Press/Bath/Canner consumers produce its outputs without test registration or injected recipe maps. Thus this tests the new registration-to-consumer path, not every unchanged domain registration. `B01ManufacturedBedrockDrillGameTests.manufacturedTowerMinesNaturalBedrockWithoutDuplicateOutput` extends it (PASS at 15:30 UTC); lifecycle methods below remain pending. |
+| `Gt6DataGenerators.bootstrap(IEventBus)` | Sole public method in this 261-line class, satisfying the strengthened public-method inventory. No isolated JUnit event-bus test is claimed. Its changed private `gatherData` provider registration is exercised through official `:neoforge:runData` twice: five expected advanced JSON files, no second-run hash delta. Explicit pure-datagen exemption under repository conventions: full official output generation/stability is the acceptance for this registration, not runtime recipe matching or all unchanged providers. |
+| `B02AdvancedManufacturingRecipeProvider(PackOutput)` and `.run(CachedOutput)` | `B02AdvancedManufacturingRecipeProviderTest.writesExactlyFiveStableRecipes` constructs the provider and invokes `run` twice, verifying exactly five stable outputs. Package-private `recipes()` is directly checked by `.preservesSourcePatternsToolsAndMaterialIdentity` for source patterns, materials, paid tools, counts and mirror flags. Official generation provides registration coverage above. Runtime crafting coverage is the native manufacturing method, PASS for obtainable plate branch; the unavailable tungstensteel gem-plate branch is serialized/source-checked only, not claimed obtainable. |
+| `B02AdvancedManufacturingRecipeProvider.getName()` | Explicit exemption: constant diagnostic label, no gameplay behavior; not directly asserted by a focused unit test. The provider's generation is checked independently as above. No other public methods exist. |
+| `BasicProcessingConfig.fromCatalog(MachineCatalogEntry)` | `BasicProcessingConfigTest.allNativeAdvancedLaserAndRollingTiersUseThePublishedRecipeMaps` directly calls this method for every native catalog tier of the two changed aliases and checks published map identities. `B02AdvancedManufacturingGameTests.suppliedInputsManufactureAllAdvancedDependencies` covers actual selected laser/rolling machine consumers, PASS; this is not native coverage of every tier. Existing `.crusherCatalogRowNormalizesMapEnergyWindowAndParallelDuration`, `.zeroCatalogParallelUsesOneAndTimeUnitNeedsNoExternalPacket`, `.steamCrackingCatalogSpellingNormalizesToLoadedRecipeMap`, `.cryoMixerCatalogSpellingNormalizesToLoadedRecipeMap`, `.pressureWasherCatalogSpellingNormalizesToLoadedRecipeMap`, `.allRealRollBenderTiersAdmitAndMatchProductionPlatinumAndElectrumBendingRecipes`, `.realCokeOvenAdmitsAndMatchesRegisteredCanonicalCoalRecipe`, `.everyLoadedFluidOnlyRecipeHasACompatibleBasicMachineConsumer` retain old normalization/consumer checks. |
+| `BasicProcessingConfig` canonical constructor and generated record accessors | Unchanged record contract. Valid construction/accessor paths are exercised via the named `BasicProcessingConfigTest` methods. This change adds no constructor branch or accessor; no new invalid-constructor or exhaustive accessor coverage is claimed. Generated record plumbing is exempt from new behavioral coverage; the changed alias behavior is covered in the preceding row. |
+
+Source parity is distinct from runtime reachability:
+`B02AdvancedManufacturingSourceParityTest.sevenPublishedFamiliesRetainPinnedSourceCountsAndDurations`,
+`.halfMaterialUnitOfMoltenSolderIs72MbButWholeGasUnitIs1000Mb`,
+`.craftingPatternsRetainCircuitCableMaterialAndToolSelectors`, and
+`.drillTipUsesOreProcessingToolHeadBranchWithBothUnmirroredPatterns` check pinned
+legacy declarations, not server registration or machine execution.
+
+The reviewed-additions data/resource delta has no new production Java class.
+`LegacyFormContentCatalogGeneratorTest.advancedManufacturingAddsOnlySourceBackedRedstoneAlloyGemPlates`,
+`.completeCatalogIsDeterministicAndCapabilityDerived`, and
+`.reviewedVariantFileRequiresApprovalCommitAndUniquePairs` check generation and
+proof restrictions; `CompleteContentCatalogTest.sourceForcedRedstoneAlloyBouleAdmitsOnlyTheTwoReviewedGemPlateForms`
+and `.loadsCompleteReviewedCatalogWithoutCartesianExpansion` check consumption.
+`OreStatsFormSourceTest.restoredSourceAvailabilityKeepsAllFourteenReviewedWorldgenProvenanceRecords`
+retains all fourteen worldgen proofs with the corrected total-additions pin;
+its corrected rerun passed in the exact-head hosted run below, not retroactively in the failed earlier run.
+
+Native acceptance methods, with separate evidence status:
+- `B02AdvancedManufacturingGameTests.suppliedInputsManufactureAllAdvancedDependencies`:
+  real published recipes, paid TAKE, intermediates and conservation; PASS as below.
+- `B01ManufacturedBedrockDrillGameTests.manufacturedTowerMinesNaturalBedrockWithoutDuplicateOutput`:
+  manufactured endpoint placement, natural deposit and blocked-output behavior;
+  PASS at 15:30 UTC as recorded below.
+- `B01ManufacturedBedrockDrillLifecycleGameTests.prepareManufacturedDrillRestartAfterActualChunkEviction`:
+  real chunk eviction and saved half-run; pending.
+- `B01ManufacturedBedrockDrillLifecycleGameTests.verifyManufacturedDrillIndependentRestartContinuesExactlyOnce`:
+  distinct JVM/process identity and exactly-once continuation; pending.
 
 Supplying refined inputs, production machines, tools and energy is an explicit
 fixture, **not full survival closure**. Actual upstream gaps remain helium/neon
@@ -135,3 +170,32 @@ before changing `OreStatsFormSourceTest`: only its total reviewed-additions coun
 source-provenance assertion are retained. The earlier full run remains 5153 tests
 with one failure; a fresh full test/build on the corrected candidate is pending,
 not retroactively PASS.
+
+
+## Hosted full validation and natural integration PASS — 2026-10-27 15:30 UTC
+
+Hosted [CI run 40527268466](https://github.com/gt6-modern/gt6-modern/actions/runs/40527268466)
+passed all workflow gates on exact product head
+`3f850e60ee3d10e39e4ffc9039b860f4b9003fbd` (tree
+`8655b9ea78c0b0e8e6f419fe9be2a2dfc0150630`). Raw JUnit: **5153 tests,
+zero failures/errors/skips**: core 2220, NeoForge 2569, tools 364. The build step
+took 15m52s. This is the corrected pin's real rerun; the earlier one-failure run
+is preserved as historical evidence. Subsequent reachability/evidence edits are
+report-only, not a claim that this CI ran their future commit SHA.
+
+Fresh ordinary-world `manufacturedTowerMinesNaturalBedrockWithoutDuplicateOutput`
+completed at 15:30:12 UTC after 29m38s. The driver verified the exact test metadata,
+observed the vanilla gray-to-lime beacon, and exited with normal shutdown and
+launcher exit 0. The complete manufacturing chain fed actual paid endpoint
+crafting and placement (one controller, nine heads, thirty-five walls), an actual
+natural powellite-bearing bedrock sample, one paid RU/lubricant cycle, blocked
+output retention, exact transfer and no duplicate output. Evidence is retained
+under `advanced-native/cases/natural-attempt1/natural/`: `result.json`, `console.log`,
+`rcon.jsonl`, and source hashes. Native fixture/production code is unchanged from
+the prior manufacturing PASS; this run used the corrected-pin candidate sources.
+
+Both independent restart phases remain pending. These PASS results still do not
+supply missing upstream survival providers or close B01. The method-level
+reachability correction above addresses review P1 with concrete test identifiers,
+registration-versus-direct-rule boundaries and explicit exemptions; it adds no
+new runtime coverage claim.

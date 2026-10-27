@@ -1,6 +1,6 @@
 # B01 dependency: acquired iron hand tools — 2026-10-27
 
-Status: implementation checkpoint, **not validated or complete**. Scope #514
+Status: compiled and focused/generated checks passed; **native/full gates and review pending**. Scope #514
 merged as `f040db376325bb58d12591cda2bf3c499cc0eb1c`, preserving #513. This stage
 is stacked on #511 advanced manufacturing and must not merge ahead of it.
 B00 remains complete; B01 and this bounded B02 dependency remain active.
@@ -47,7 +47,8 @@ helpers alone do not count as independent restart.
 ## Method-level reachability
 
 The modified production provider exceeds 200 lines; its full public-method
-inventory is below. These are authored test mappings, **not PASS claims**.
+inventory is below. The two provider and three source-parity methods passed;
+all native methods below remain pending, not PASS.
 
 | Production method | Concrete test / exemption |
 | --- | --- |
@@ -73,3 +74,25 @@ seven-recipe generation, focused tests, full test/build, all native methods,
 independent code review and current-head CI are pending. The shared local JVM
 lane currently belongs to #511 natural-bedrock acceptance; no second JVM was
 started. Do not infer product readiness from the merged documentation scope.
+
+
+## Focused validation and official generation — 2026-10-27 15:36 UTC
+
+Initial compile exposed two ambiguous static `TEMPLATE` imports in the new
+lifecycle fixture; both references were qualified to the intended class, with no
+behavioral shortcut. Recompile and official `:neoforge:runData` passed in 1m11s.
+The first generated delta was **exactly seven registered recipe JSON files**;
+all 51,692 pre-existing generated files retained their hashes. A second official
+run plus focused tests passed in 1m13s: **five tests, zero failures/errors/skips**
+(two provider tests, three pinned-source tests); all **51,699 generated output
+hashes were identical** and HashCache reported zero writes. Raw logs and receipts
+are retained as `hand-tool-datagen-first-retry.log`,
+`hand-tool-focused-second-datagen-retry.log`, and
+`hand-tool-focused-generation-receipt.json` in the task workspace.
+
+The first attempted combined command used the wrong Gradle project selector
+`:tools:migration:test`; Gradle rejected it before tests, and the actual existing
+`:migration-tools:test` selector was used for the successful run. No result from
+the rejected command is counted. Full test/build, native ordinary-tick acceptance,
+independent restart and code review remain pending. The local JVM lane returned
+to #511 restart acceptance immediately after the focused run.
