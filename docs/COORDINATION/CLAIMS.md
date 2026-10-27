@@ -7852,3 +7852,21 @@ Verify focused catalog/map/source tests, official generation twice with zero
 second-run diff and exact allowed first-run delta, full test/build, then real
 manufacturing/natural-bedrock/independent-restart acceptance. Supplied refined
 inputs are not full B01 survival closure. No optional security review is requested.
+
+#### B01 prerequisite test-pin bookkeeping correction — 2026-10-27
+
+The same #512 prerequisite window additionally includes exactly
+`tools/migration/src/test/java/org/gt6modern/tools/migration/OreStatsFormSourceTest.java`:
+update its total reviewed-additions assertion from27 to29 for the two already
+approved RedstoneAlloy forms. Retain the fourteen worldgen provenance records,
+all per-entry availability/reason assertions and all other behavior unchanged.
+Full candidate test execution exposed this existing aggregate pin; it is not a
+new product behavior or additional material-form pair. GPTdot retains sole
+ownership; fresh main/open-PR coordination found no overlapping writer.
+
+This additive documentation bookkeeping registration is submitted through a
+separate documentation-only scope PR, with task-coordinator approval of this
+exact one-path maintenance correction. The product test edit starts only after
+this scope PR is independently reviewed, merged and verified on main, and remains
+subject to the normal #511 independent code review and final test/build/native
+gates. B00 remains COMPLETE_ON_MAIN; all other scope boundaries are unchanged.
