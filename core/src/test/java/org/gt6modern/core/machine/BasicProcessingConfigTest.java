@@ -41,6 +41,52 @@ class BasicProcessingConfigTest {
     }
 
     @Test
+    void allFourCrucibleTiersAdmitActualRedstoneAlloyCrystalRecipesAndBindHuWork() {
+        var material = MaterialId.gt6Modern("redstone_alloy");
+        var recipes = OtherLateSpecialtyRuleDefinitions.all().stream()
+            .filter(recipe -> recipe.id().toString().contains("/source_0685/")
+                || recipe.id().toString().contains("/source_0689/")).toList();
+        assertEquals(12, recipes.size());
+        var index = new UniversalRecipeIndex(recipes);
+        long[] rates = {32, 128, 512, 2048};
+        for (int tier = 0; tier < rates.length; tier++) {
+            var entry = MachineCatalog.loadDefault().getByLegacyId(20251 + tier).getFirst();
+            var config = BasicProcessingConfig.fromCatalog(entry);
+            assertEquals("gt6modern:recipe_map/crystallisationcrucible", entry.recipeMapId());
+            assertEquals(StarterRecipeMaps.CRYSTALLISATION_CRUCIBLE, config.recipeMapId());
+            assertEquals(StarterEnergyTypes.HEAT, config.acceptedEnergyType());
+            assertEquals(rates[tier] / 2, config.minimumInputUnits());
+            assertEquals(rates[tier], config.recommendedInputUnits());
+            assertEquals(rates[tier] * 2, config.maximumInputUnits());
+            assertEquals(10_000, config.efficiencyBasisPoints());
+            assertEquals(1, config.parallelLimit());
+            assertFalse(config.parallelDuration());
+            assertFalse(config.timeUnit());
+            for (var expected : recipes) {
+                boolean bulk = expected.id().toString().contains("/source_0689/");
+                var seed = CatalogRecipeFormResolver.resolve(material, bulk ? "dust" : "dust_tiny", 1).orElseThrow();
+                assertTrue(index.containsInput(config.recipeMapId(), seed));
+                var matched = index.findMachineDriven(config.recipeMapId(), 0, List.of(seed),
+                    expected.fluidInputs(), config.maximumInputUnits()).orElseThrow().recipe();
+                assertEquals(expected.id(), matched.id());
+                var plan = UniversalProcessingPlanner.planMachineDriven(config, matched, List.of(seed),
+                    expected.fluidInputs(), 1, bound -> 0).orElseThrow();
+                assertEquals(matched.id(), plan.work().recipeId());
+                assertEquals(bulk ? 648000 : 72000, plan.work().durationTicks());
+                assertEquals(16, plan.work().energyUnitsPerTick());
+                assertEquals(List.of(CatalogRecipeFormResolver.resolve(material, "boule_gt", bulk ? 9 : 1).orElseThrow()),
+                    matched.itemOutputs());
+                assertTrue(index.findMachineDriven(config.recipeMapId(), 0, List.of(),
+                    expected.fluidInputs(), config.maximumInputUnits()).isEmpty());
+                assertTrue(index.findMachineDriven(config.recipeMapId(), 0, List.of(seed),
+                    List.of(), config.maximumInputUnits()).isEmpty());
+                assertTrue(index.findMachineDriven(config.recipeMapId(), 0, List.of(seed),
+                    expected.fluidInputs(), 15).isEmpty());
+            }
+        }
+    }
+
+    @Test
     void crusherCatalogRowNormalizesMapEnergyWindowAndParallelDuration() {
         MachineCatalogEntry entry = MachineCatalog.loadDefault().getByLegacyId(20021).getFirst();
 
