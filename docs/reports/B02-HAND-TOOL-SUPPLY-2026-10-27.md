@@ -1,8 +1,8 @@
 # B01 dependency: acquired iron hand tools — 2026-10-27
 
-Status: compiled and focused/generated checks passed; **native/full gates and review pending**. Scope #514
-merged as `f040db376325bb58d12591cda2bf3c499cc0eb1c`, preserving #513. This stage
-is stacked on #511 advanced manufacturing and must not merge ahead of it.
+Status: runtime-layout correction under validation; **native/restart/full gates and final review pending**. Scope #514
+merged as `f040db376325bb58d12591cda2bf3c499cc0eb1c`, preserving #513. Dependency #511
+advanced manufacturing merged as `4886a17fc2bb7d6ac3cc9e592651c49b83b28f5b`; this stage now targets main.
 B00 remains complete; B01 and this bounded B02 dependency remain active.
 
 ## Source and implementation
@@ -14,7 +14,8 @@ one stick -> two bolts with a paid saw, then two bolts -> one screw with a paid
 file. The provider preserves the nine existing recipes and adds these seven.
 Screwdriver and saw use wooden handles; direct wirecutter uses iron as secondary
 material. Source-shaped paths remain non-mirrored and consume real tools' wear.
-No unsupported iron gem-plate alternative, new registry or runtime is added.
+No unsupported iron gem-plate alternative or new registry is added. The necessary
+shared transaction correction is separately registered by #517 and described below.
 
 ## Acceptance boundaries and finite budget
 
@@ -67,7 +68,7 @@ Runtime consumers:
 - `B02HandToolSupplyLifecycleGameTests.prepareAcquiredToolsAndRealFurnaceChunkEviction`
 - `B02HandToolSupplyLifecycleGameTests.independentRestartFinishesRealFurnaceAndUsesAcquiredToolsOnce`
 
-## Current verification
+## Initial checkpoint verification (historical)
 
 Only static source inspection and `git diff --check` have passed. Official
 seven-recipe generation, focused tests, full test/build, all native methods,
@@ -134,3 +135,53 @@ fix. A narrow transaction/layout-regression scope must land before runtime edits
 Current product is therefore still **blocked**, with native/restart/full rerun
 and final review outstanding. The audit-only correction does not fix that
 runtime defect and does not close B01.
+
+## Physical-layout correction — 2026-10-27 17:05 UTC
+
+Scope #517 merged as `f4c353d0dbcd84962b0f24dd70a43242d6d5f770`; its exact CLAIMS
+blob was synchronized before implementation. The three effective-input creation
+sites in `ToolCraftingTransaction` now reconstruct the original physical 3x3
+coordinates from the trimmed input's position before ordinary `CraftingInput`
+creation. Supplier priority, trimmed remainder indices, earlier-remainder reuse,
+preflight and atomic commit remain unchanged. No recipe/source pattern, matcher,
+mixin, menu, resource port or storage algorithm changes are made.
+
+A regression run with the old reconstruction reproduced three failures out of
+eight tests: source-padded file head, legal vertical offset, and bottom-right
+layout preservation. The source-forbidden horizontal/reflected negative and the
+four existing `SourceCraftingRecipeTest` methods passed. Raw before-log:
+`hand-tool-layout-before.log`. This is fail-before evidence, not a passing gate.
+
+The native fixture acquires the existing padded `iron_file_head` with two actual
+plates and the acquired Flint knife through the same revision-bearing real menu
+transaction as the new recipes, checks exactly 100 knife wear, then assembles
+its acquired head and wooden handle. Horizontal-left translation and mirror are
+rejected without consumption; legal source pattern remains `" P ", " Pk"`.
+The stale-request fixture removes and restores an actually occupied slot rather
+than assuming the source pattern occupies its first slot. No finished file is
+supplied and no furnace or crafting runtime is manually ticked.
+
+### Strengthened transaction reachability (all public methods)
+
+`ToolCraftingTransaction` exceeds 400 lines. Its complete public-method inventory:
+
+| Method | Concrete coverage and boundary |
+| --- | --- |
+| `preview(ToolCraftingTableBlockEntity)` | `B02HandToolSupplyGameTests.rawInputsSmeltOnWorldTicksAndManufactureEmitterTools` and `B02HandToolSupplyLifecycleGameTests.prepareAcquiredToolsAndRealFurnaceChunkEviction` directly assert real file-head preview equals the actual registered recipe output through their `manufacture` → `tools` → `acquireFile` → `transaction` path. Native reruns pending; client/null-level early returns are not exercised by these server fixtures. |
+| `craft(ToolCraftingTableBlockEntity, Player, ToolCraftingTableMenu)` | The same two native methods plus `B02HandToolSupplyLifecycleGameTests.independentRestartFinishesRealFurnaceAndUsesAcquiredToolsOnce` reach the actual method via revision-bearing `ToolCraftingTableMenu.clickMenuButton` → TAKE. They check paid tool wear, output/input conservation, stale/replayed requests and blocked cursor. Native reruns pending. Existing unrelated fluid/adjacent-handler branches are unchanged and are not newly covered by this stage. |
+
+The extracted package-private `effectiveInput` is directly covered by
+`ToolCraftingTransactionLayoutTest.effectiveSupplierRetainsPaddedFileHeadMould`,
+`.reconstructionDoesNotTranslateOrReflectSourcePattern`,
+`.sourcePermittedVerticalOffsetRemainsValid`, and
+`.fullGridAndBottomRightInputsKeepTrimmedSlotOrder`. Their simple item stand-ins
+isolate geometry; only the native methods exercise actual Iron/Flint identities,
+paid wear and the registered recipe. They are not substitutes for native results.
+No new production class, structural clone, or class exceeding 800 lines is added.
+
+Pass-after focused validation: **10 tests, zero failures/errors/skips**, in36s
+(`hand-tool-layout-after.log`): four new layout regressions, four existing
+`SourceCraftingRecipeTest` methods, and two provider methods. The corrected native
+fixture compiled in that same run. Before/after XML copies are retained outside
+the repository. This does not replace the earlier audit4/source3 PASS, or the
+still-pending latest-head hosted full build and actual native lifecycle gates.

@@ -20,6 +20,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.neoforge.item.MaterialFormStacks;
 import org.gt6modern.neoforge.machine.ToolCraftingTableMenu;
+import org.gt6modern.neoforge.machine.ToolCraftingTransaction;
 import org.gt6modern.neoforge.machine.tool.ToolItemStateAdapter;
 import static org.gt6modern.neoforge.gametest.B02HandFormingSurvivalGameTests.*;
 
@@ -100,7 +101,7 @@ public final class B02HandToolSupplyGameTests {
         chain.stoneHammer(); // Six placed surface-rock fixtures -> actual collected items.
         chain.ironHammer();
         for (int i = 0; i < 7; i++) chain.plate();
-        chain.knife(); chain.file();
+        chain.knife(); acquireFile(chain);
         for (int i = 0; i < 5; i++) chain.rod();
 
         var grid = grid();
@@ -150,6 +151,24 @@ public final class B02HandToolSupplyGameTests {
         chain.assertTool("wirecutter", "iron", "iron", 25600, 0);
     }
 
+    private static void acquireFile(Chain chain) {
+        var actual = grid();
+        actual.set(1, chain.take(item("gt6modern:form_plate"), 1));
+        actual.set(4, chain.take(item("gt6modern:form_plate"), 1));
+        actual.set(5, chain.take(item("gt6modern:standalone_tool_knife"), 1));
+        CraftingRecipe recipe = (CraftingRecipe) chain.helper.getLevel().getRecipeManager()
+            .byKey(ResourceLocation.parse("gt6modern:b02/iron_file_head")).orElseThrow().value();
+        // Loader_Tools304 includes the leading blank column; do not move the paid source layout.
+        var shifted = grid(); shifted.set(0, actual.get(1)); shifted.set(3, actual.get(4)); shifted.set(4, actual.get(5));
+        check(!recipe.matches(CraftingInput.of(3, 3, shifted), chain.helper.getLevel()), "file head accepted horizontal translation");
+        var mirrored = grid(); mirrored.set(1, actual.get(1)); mirrored.set(4, actual.get(4)); mirrored.set(3, actual.get(5));
+        check(!recipe.matches(CraftingInput.of(3, 3, mirrored), chain.helper.getLevel()), "file head accepted source-forbidden mirror");
+        paid(chain, "iron_file_head", actual);
+        check(chain.damage("knife") == 100, "file head did not pay exactly 100 knife wear");
+        assemble(chain, "file");
+        chain.assertTool("file", "iron", "wood", 25600, 0);
+    }
+
     private static void assemble(Chain chain, String form) {
         var grid = grid(); grid.set(0, chain.take(item("gt6modern:form_tool_head_" + form), 1));
         grid.set(8, chain.take(Items.STICK, 1)); paid(chain, "iron_" + form, grid);
@@ -168,10 +187,15 @@ public final class B02HandToolSupplyGameTests {
             chain.table.inventory().setStackInSlot(21 + slot, grid.get(slot));
         }
         chain.menu.broadcastChanges();
+        if (id.equals("gt6modern:b02/iron_file_head"))
+            check(ItemStack.matches(ToolCraftingTransaction.preview(chain.table), expected), "padded file-head preview lost physical layout");
         int stale = chain.menu.resultRequest(ToolCraftingTableMenu.TAKE_RESULT);
-        var retained = chain.table.inventory().extractItem(21, 64, false);
+        int changedSlot = 0;
+        while (changedSlot < 9 && grid.get(changedSlot).isEmpty()) changedSlot++;
+        check(changedSlot < 9, "stale-request fixture requires an occupied input");
+        var retained = chain.table.inventory().extractItem(21 + changedSlot, 64, false);
         chain.menu.broadcastChanges();
-        chain.table.inventory().setStackInSlot(21, retained);
+        chain.table.inventory().setStackInSlot(21 + changedSlot, retained);
         chain.menu.broadcastChanges();
         check(!chain.menu.clickMenuButton(chain.player, stale) && chain.menu.getCarried().isEmpty(), "stale TAKE produced output");
         for (int attempt = 0; attempt < chain.menu.matchingResultCount() && !ItemStack.matches(chain.menu.getSlot(33).getItem(), expected); attempt++)
