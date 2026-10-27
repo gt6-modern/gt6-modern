@@ -788,11 +788,13 @@ public final class Gt6Blocks {
                             BlockBehaviour.Properties.of().strength(parseFloat(entry.hardness(), 4.0F),
                                 parseFloat(entry.resistance(), 6.0F)).sound(SoundType.METAL), entry)
                     : new MachineBlock(
-                        BlockBehaviour.Properties.of()
-                            .strength(
-                                parseFloat(entry.hardness(), 4.0F),
-                                parseFloat(entry.resistance(), 6.0F)
-                            )
+                        // The miniature portals carry a translucent animated pane; an opaque
+                        // shell would cull it and the faces around it (legacy: LIGHT_OPACITY_LEAVES).
+                        isMiniPortal(entry) ? BlockBehaviour.Properties.of()
+                            .strength(parseFloat(entry.hardness(), 4.0F), parseFloat(entry.resistance(), 6.0F))
+                            .sound(SoundType.METAL).noOcclusion()
+                            : BlockBehaviour.Properties.of()
+                            .strength(parseFloat(entry.hardness(), 4.0F), parseFloat(entry.resistance(), 6.0F))
                             .sound(SoundType.METAL),
                         entry
                     )
@@ -850,6 +852,18 @@ public final class Gt6Blocks {
     public static boolean isPorcelainCup(MachineCatalogEntry entry) {
         return entry.family() == MachineFamily.FLUID_TANK
             && PORCELAIN_CUP_LEGACY_IDS.contains(entry.legacyId());
+    }
+
+    /**
+     * The nineteen miniature portals render a thin frame around an animated translucent pane,
+     * so they must not be registered as opaque cubes: an opaque shell would cull the faces of
+     * whatever the portal is embedded in and darken the room around it. Legacy agrees on both
+     * counts - {@code MultiTileEntityMiniPortal.getLightOpacity()} returns LIGHT_OPACITY_LEAVES
+     * (1) and {@code isSurfaceSolid()} returns false. The matching block-side light and
+     * occlusion-shape overrides live in {@code MachineBlock}.
+     */
+    public static boolean isMiniPortal(MachineCatalogEntry entry) {
+        return entry.family() == MachineFamily.PORTAL;
     }
 
     public static boolean isCeramicJug(MachineCatalogEntry entry) {

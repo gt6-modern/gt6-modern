@@ -57,8 +57,42 @@ public class MachineBlock extends BaseEntityBlock {
         }
     }
 
+    /**
+     * Source crossings are an eleven-box sparse table: MultiTileEntityCrossing declares no opaque
+     * face, no solid side and no light opacity, so the full block shape must not cull neighbours.
+     * The predicate is a string compare on the cached catalog entry, never a catalog scan.
+     */
+    private boolean isToolCrossing() {
+        return entry != null && entry.legacyClass().equals("MultiTileEntityCrossing");
+    }
+
+    /**
+     * The miniature portals are a thin frame around an animated pane. Legacy declares
+     * {@code getLightOpacity() = LIGHT_OPACITY_LEAVES} and {@code isSurfaceSolid() = false},
+     * so they attenuate light without sealing it, and their frame must not cull the
+     * neighbouring faces of the pane they surround. The predicate reads the cached catalog
+     * entry's family, never a catalog scan.
+     */
+    private boolean isPortalPane() {
+        return entry != null && entry.family() == org.gt6modern.core.machine.MachineFamily.PORTAL;
+    }
+
+    @Override
+    protected net.minecraft.world.phys.shapes.VoxelShape getOcclusionShape(
+        BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos
+    ) {
+        if (isToolCrossing() || isPortalPane()) {
+            return net.minecraft.world.phys.shapes.Shapes.empty();
+        }
+        return super.getOcclusionShape(state, level, pos);
+    }
+
     @Override
     public int getLightBlock(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos) {
+        // Tool crossings are an eleven-box sparse table (MultiTileEntityCrossing getLightOpacity NONE).
+        if (isToolCrossing()) return 0;
+        // LIGHT_OPACITY_LEAVES (1): the pane darkens by one step instead of sealing the light.
+        if (isPortalPane()) return 1;
         // Base07 declares maximum opacity even though aUtilWood is not an opaque normal cube.
         if (org.gt6modern.core.machine.ItemBarrelBoxVariant.forEntry(entry).isPresent()) return 15;
         if (CatalogBottleCrateRuntime.handles(entry) || isMaterialChest() || CatalogChestRuntime.isLootChest(entry)) return 0;

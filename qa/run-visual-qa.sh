@@ -636,13 +636,6 @@ PYCOUNT
 captured_families="$(wc -l < "$families_report")"
 [[ $captured_families -eq $expected_families ]] \
     || fail "Family capture loop covered $captured_families of $expected_families manifest families"
-# R3: publish the captures into the tracked screenshot directory ONLY - the
-# manifest stays the pristine generator output (freshness gate stays green).
-publish_dir="$repository_root/docs/reports/screenshots"
-for png in "$screenshot_directory"/t127h-family-*.png; do
-    [[ -e $png ]] || continue
-    cp "$png" "$publish_dir/"
-done
 
 stop_client_gracefully
 
@@ -662,7 +655,6 @@ if [[ -n ${GT6_VISUAL_SERVER_LOG:-} ]]; then
     fi
 fi
 
-printf 'status=passed\n' > "$report_directory/summary.txt"
 if [[ -n ${GT6_VISUAL_MRPACK:-} ]]; then
     printf 'compatibility_pack=%s\n' "$(basename -- "$GT6_VISUAL_MRPACK")" \
         >> "$report_directory/summary.txt"
@@ -698,4 +690,147 @@ printf 't127_bulk_material_inventory_visual=passed\n' >> "$report_directory/summ
 if [[ -n ${GT6_VISUAL_SERVER_LOG:-} ]]; then
     printf 'server_gt6_stack_trace_scan=passed\n' >> "$report_directory/summary.txt"
 fi
+# R3: publish the captures into the tracked screenshot directory ONLY - the
+# manifest stays the pristine generator output (freshness gate stays green).
+#
+# Ordering matters here. This step runs AFTER every gate above, not before:
+# publishing first left all ten PNGs in the tracked directory even when the lane
+# then failed its missing-model/texture gate, so "the file exists" could not tell
+# a passing capture from a failed run. The attestation is written at the same
+# point, so only a run that reaches here can record a family as captured.
+publish_dir="$repository_root/docs/reports/screenshots"
+attestation="$publish_dir/t127h-capture-attestation.json"
+# Stage into the run's own directory first. Nothing is written into the tracked
+# tree until the staged attestation has been validated by the derivation, so a
+# failing derive/--check cannot leave a status=passed attestation behind.
+staged_dir="$report_directory/publish-staging"
+rm -rf "$staged_dir"
+mkdir -p "$staged_dir"
+published=0
+for png in "$screenshot_directory"/t127h-family-*.png; do
+    [[ -e $png ]] || continue
+    cp "$png" "$staged_dir/"
+    published=$((published + 1))
+done
+[[ $published -eq $expected_families ]] \
+    || fail "staged $published family PNGs, expected $expected_families"
+
+# Attestation binds each family to the representative this run actually placed,
+# the PNG it published, that PNG's sha256, and the commit under test.
+commit_sha="$(git -C "$repository_root" rev-parse HEAD 2>/dev/null || printf 'unknown')"
+NODE_NO_WARNINGS=1 node - "$staged_dir/t127h-capture-attestation.json" "$families_report" "$staged_dir" "$commit_sha" <<'JSATT'
+const crypto = require('crypto');
+const fs = require('fs');
+const path = require('path');
+
+const [attPath, report, publishDir, commit] = process.argv.slice(2);
+const families = {};
+// Strip a possible CR so a CRLF families report cannot smuggle a trailing \r into
+// the PNG filename (the failure would be an ENOENT at publish time).
+// Families the lane cannot actually evidence yet. The loop clears the area and places
+// one block, so a conditional multipart block is only captured disconnected - that
+// proves the fallback appearance, not the family's defining behaviour. Attesting them
+// would make the next run restore a claim that was deliberately withdrawn.
+//
+// Coordination ruled that the three below stay pending for the same reason: the
+// screenshot the loop produces does not establish the family's defining behaviour, so
+// attesting them would upgrade "a PNG exists" into "the family was verified".
+//   - plain-cube: the bare single-texture case, which the loop's cleared area already
+//     exercises for every other family, so the capture adds no distinguishing evidence.
+//   - cross-plant: needs cross-shaped neighbour placement to be shown at all; one
+//     placed block renders the fallback, exactly like multipart-connection.
+//   - custom-element-cutout: the discriminating property is the cutout alpha of a
+//     custom element, which a single frame cannot distinguish from a solid cube.
+// Keeping this list in one place means the withdrawal cannot drift from the run that
+// writes the attestation: anything listed here is never attested, so the derivation
+// reports it pending-real-client and no run can silently restore the claim.
+const NOT_ATTESTABLE = new Set([
+  'multipart-connection',
+  'plain-cube',
+  'cross-plant',
+  'custom-element-cutout',
+]);
+const WITHDRAWAL_REASONS = {
+  'multipart-connection': 'a conditional multipart block is only captured disconnected, so the screenshot proves the fallback appearance rather than the connection behaviour',
+  'plain-cube': 'a bare single-texture cube adds no distinguishing evidence beyond the fallback every other family already shows',
+  'cross-plant': 'a single placed block renders the cross-plant fallback; the cross-shaped neighbour placement that defines the family is not evidenced',
+  'custom-element-cutout': 'a single frame cannot distinguish the cutout alpha of a custom element from a solid cube',
+};
+for (const row of fs.readFileSync(report, 'utf8').split(/\r?\n/)) {
+  if (!row) continue;
+  const [family, representative, png] = row.split('\t');
+  if (NOT_ATTESTABLE.has(family)) continue;
+  const digest = crypto.createHash('sha256')
+    .update(fs.readFileSync(path.join(publishDir, png)))
+    .digest('hex');
+  families[family] = { representative, status: 'passed', screenshot: png, sha256: digest };
+}
+const doc = {
+  schemaVersion: 1,
+  generatedBy: 'qa/run-visual-qa.sh (publish step)',
+  commit,
+  note: 'One entry per family the lane captured in a PASSING run. Written only after every gate in run-visual-qa.sh passed, so a failed run cannot produce it. derive-visual-families.js marks a family captured only when an entry exists with status=passed, its representative still matches the derivation, and the published PNG still hashes to sha256.',
+  sha256Contract: 'Hash of the published PNG bytes in docs/reports/screenshots/. Re-recording a family means re-running the lane and rewriting this file; it is never hand-edited.',
+  // Recorded so the withdrawal itself survives regeneration: a reviewer diffing a
+  // re-run against this file must see the decisions, not a silently shorter list.
+  withdrawn: [...NOT_ATTESTABLE].sort().map(family => ({
+    family,
+    reason: WITHDRAWAL_REASONS[family],
+    by: 'coordination ruling',
+  })),
+  families,
+};
+const sorted = {};
+for (const key of Object.keys(families).sort()) sorted[key] = families[key];
+doc.families = sorted;
+fs.writeFileSync(attPath, JSON.stringify(doc, null, 2) + '\n');
+JSATT
+printf 'capture_attestation=%s\n' "$attestation" >> "$report_directory/summary.txt"
+printf 'captured_families=%s\n' "$published" >> "$report_directory/summary.txt"
+
+# The attestation just changed, and derive-visual-families.js serialises its commit
+# and attested counts into the tracked manifest. Regenerate before declaring PASS,
+# or --check and VisualFamiliesManifestTest fail on every successful run.
+# Staging succeeded: commit it into the tracked tree, then let the derivation read it.
+# Every staged PNG must actually land. Swallowing cp's failure here would let a run
+# report PASS while some family's evidence was never published: the derivation would
+# simply mark that family pending, --check would validate the new state, and the
+# summary would still claim a pass.
+for staged_png in "$staged_dir"/t127h-family-*.png; do
+    [[ -e $staged_png ]] || continue
+    cp "$staged_png" "$publish_dir/" \
+        || fail "Could not publish $(basename "$staged_png") into $publish_dir"
+done
+# The derivation reads the tracked directory, so publishing and validating cannot be
+# split. Back up what is there first and restore it on any failure, so a lane that does
+# not reach PASS leaves the tracked evidence exactly as it found it.
+manifest_path="$publish_dir/visual-families-manifest.json"
+restore_publication() {
+    if [[ -f $report_directory/publish-backup/attestation.json ]]; then
+        cp "$report_directory/publish-backup/attestation.json" "$attestation"
+    else
+        rm -f "$attestation"
+    fi
+    if [[ -f $report_directory/publish-backup/manifest.json ]]; then
+        cp "$report_directory/publish-backup/manifest.json" "$manifest_path"
+    fi
+}
+mkdir -p "$report_directory/publish-backup"
+[[ -f $attestation ]]   && cp "$attestation"   "$report_directory/publish-backup/attestation.json"
+[[ -f $manifest_path ]] && cp "$manifest_path" "$report_directory/publish-backup/manifest.json"
+
+cp "$staged_dir/t127h-capture-attestation.json" "$attestation"
+if ! node "$repository_root/qa/derive-visual-families.js" >> "$report_directory/derive.log" 2>&1; then
+    restore_publication
+    fail 'Could not regenerate the visual-family manifest after publishing the capture attestation'
+fi
+if ! node "$repository_root/qa/derive-visual-families.js" --check >> "$report_directory/derive.log" 2>&1; then
+    restore_publication
+    fail 'The regenerated manifest does not match the deterministic derivation'
+fi
+
+# Written last: everything above must have succeeded for the run to claim a pass.
+# Appended, not truncated - the fields accumulated above are the run's evidence.
+printf 'status=passed\n' >> "$report_directory/summary.txt"
+
 printf '[GT6 visual QA] PASS: %s\n' "$screenshot_directory"

@@ -60,6 +60,20 @@ public final class MaterialLockerModels {
         }
     }
 
+    /**
+     * Reusable entry point for the same reload-owned fullbright wrapper: the block's world states and
+     * its inventory model are wrapped so that tintindex-0 quads light themselves, leaving every
+     * untinted overlay quad on ambient light. Used by the GLOWING tool crossings as well as the
+     * furniture families above, so the quad rewriting exists once.
+     */
+    public static void installGlowingBlock(Map<ModelResourceLocation, BakedModel> models,
+            net.minecraft.world.level.block.Block block, ResourceLocation id) {
+        for (var state : block.getStateDefinition().getPossibleStates()) {
+            models.computeIfPresent(BlockModelShaper.stateToModelLocation(state), (key, original) -> new LockerModel(original));
+        }
+        models.computeIfPresent(ModelResourceLocation.inventory(id), (key, original) -> new LockerModel(original));
+    }
+
     private static final class LockerModel extends BakedModelWrapper<BakedModel> {
         private final Map<BakedQuad, BakedQuad> coloredLayers = new ConcurrentHashMap<>();
         LockerModel(BakedModel original) { super(original); }

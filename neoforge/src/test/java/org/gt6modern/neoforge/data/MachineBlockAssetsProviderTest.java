@@ -414,6 +414,70 @@ class MachineBlockAssetsProviderTest {
     }
 
     /**
+     * The AutoTool hammer (15001-15004) and igniter (15010-15015) declare the S4 icon set in
+     * machines/autotools. The hammer names front/back/side; the igniter only front/side, so its
+     * family must report hasBack=false and its back faces reuse side.
+     */
+    @Test
+    void autoToolIdsResolveToTheirOwnCustomIconFamilies() {
+        var expected = new java.util.LinkedHashMap<Integer, String>();
+        expected.put(15001, "autotools/hammer");
+        expected.put(15002, "autotools/hammer");
+        expected.put(15003, "autotools/hammer");
+        expected.put(15004, "autotools/hammer");
+        expected.put(15010, "autotools/igniter");
+        expected.put(15011, "autotools/igniter");
+        expected.put(15012, "autotools/igniter");
+        expected.put(15013, "autotools/igniter");
+        expected.put(15014, "autotools/igniter");
+        expected.put(15015, "autotools/igniter");
+
+        for (var entry : expected.entrySet()) {
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
+                "gt6modern", "machine/autotool/" + entry.getKey());
+            MachineBlockAssetsProvider.S4Family family = MachineBlockAssetsProvider.s4Family(id);
+            assertTrue(family != null, "no S4 family for " + entry.getKey());
+            assertEquals(entry.getValue(), family.dir(), "family dir for " + entry.getKey());
+            assertEquals("colored", family.baseActive(), "base layer for " + entry.getKey());
+            assertEquals("overlay", family.overlayActive(), "overlay layer for " + entry.getKey());
+        }
+        // Only the hammer names a back face; the igniter reuses side for it.
+        assertEquals(true, MachineBlockAssetsProvider.s4Family(
+            ResourceLocation.fromNamespaceAndPath("gt6modern", "machine/autotool/15001")).hasBack());
+        assertEquals(false, MachineBlockAssetsProvider.s4Family(
+            ResourceLocation.fromNamespaceAndPath("gt6modern", "machine/autotool/15010")).hasBack());
+        // A neighbouring non-autotool id must not claim the families.
+        assertEquals(null, MachineBlockAssetsProvider.s4Family(
+            ResourceLocation.fromNamespaceAndPath("gt6modern", "machine/basic_processing/20001")));
+
+        // Every referenced texture must be packaged.
+        for (String dir : new String[] {"autotools/hammer", "autotools/igniter"}) {
+            for (String layer : new String[] {"colored", "overlay"}) {
+                for (String face : new String[] {"front", "back", "side"}) {
+                    String path = "/assets/gt6modern/textures/block/machine/" + dir + "/"
+                        + layer + "/" + face + ".png";
+                    if (!dir.endsWith("igniter") || !face.equals("back")) {
+                        try (java.io.InputStream stream =
+                                 MachineBlockAssetsProviderTest.class.getResourceAsStream(path)) {
+                            assertTrue(stream != null, "missing imported texture: " + path);
+                        } catch (java.io.IOException exception) {
+                            throw new AssertionError(path, exception);
+                        }
+                    } else {
+                        // The igniter deliberately has no back art; its family reuses side.
+                        try (java.io.InputStream stream =
+                                 MachineBlockAssetsProviderTest.class.getResourceAsStream(path)) {
+                            assertEquals(null, stream, "igniter must not ship a back file: " + path);
+                        } catch (java.io.IOException exception) {
+                            throw new AssertionError(path, exception);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    /**
      * The thirteen multiblock_energy mains this batch owns resolve through S9_MULTIBLOCK_MAINS to
      * their own NBT_TEXTURE directory, and their colored layer carries the per-material tint
      * while the overlay layer does not.
@@ -447,6 +511,98 @@ class MachineBlockAssetsProviderTest {
             }
         }
         assertEquals(13, checked, "the thirteen multiblock energy mains");
+    }
+
+    /**
+     * B10: the three remaining Bumble placeable rows resolve to the source CustomIcon sets
+     * instead of the cube_all/iron_block placeholder.
+     *
+     * <p>Authority for every expectation is the pinned legacy class body, not the task brief.
+     * All three {@code getTexture2} implementations are the identical
+     * {@code BlockTextureMulti.get(BlockTextureDefault.get(sColoreds[FACES_TBS[aSide]], mRGBa),
+     * BlockTextureDefault.get(sOverlays[FACES_TBS[aSide]]))} expression, i.e. they index the
+     * top/bottom/side triple and never read a facing state, so {@code facing} is false for all
+     * three and the shared cube-overlay shell is the right shape. The leaf names differ on
+     * purpose: both bumbliaries declare {@code .../colored/sides} while the hive declares
+     * {@code nature/bumblehive/colored/side} (singular). Unifying them would break one row.
+     */
+    @Test
+    void bumbleRowsResolveToTheirSourceCustomIconSets() throws IOException {
+        // tail -> {family dir, side leaf, class name}; the side leaf is the row-specific one.
+        var expected = new java.util.LinkedHashMap<Integer, String[]>();
+        expected.put(32741, new String[] {"tools/bumbliary", "sides", "MultiTileEntityBumbliary"});
+        expected.put(32007, new String[] {"tools/bumbliary_adv", "sides", "MultiTileEntityBumbliaryAdvanced"});
+        expected.put(32755, new String[] {"nature/bumblehive", "side", "MultiTileEntityBumbleHive"});
+        assertEquals(3, expected.size(), "three bumble rows");
+
+        for (var row : expected.entrySet()) {
+            int tail = row.getKey();
+            String dir = row.getValue()[0];
+            String sideLeaf = row.getValue()[1];
+            var id = ResourceLocation.fromNamespaceAndPath("gt6modern", "machine/placeable/" + tail);
+            MachineCatalogEntry entry = entryFor(tail);
+            assertEquals(row.getValue()[2], entry.legacyClass(), "legacy class of " + tail);
+
+            MachineBlockAssetsProvider.S9Model model = MachineBlockAssetsProvider.s9Model(entry, id);
+            assertTrue(model != null, "no S9 model for " + tail);
+            // FACES_TBS has no facing channel, so the emitted blockstate must not rotate.
+            // Note the scope of this assertion: the S9_PLACEABLE_CUBEOVERLAY branch hardcodes
+            // S9Model(..., false), so it asserts the OUTCOME (the row renders unrotated) and
+            // does not prove the S7Texture.facing component is read — in this branch it is
+            // inert, exactly as it is for every other row of that map.
+            assertEquals(false, model.facing(), "the bumble rows are not facing machines: " + tail);
+
+            JsonObject json = model.json();
+            JsonObject textures = json.getAsJsonObject("textures");
+            assertTrue(!textures.has("all"), id + " must not fall through to the placeholder");
+            String base = "gt6modern:block/machine/" + dir + "/";
+            assertEquals(base + "colored/top", textures.get("top").getAsString(), "top of " + tail);
+            assertEquals(base + "colored/bottom", textures.get("bottom").getAsString(), "bottom of " + tail);
+            assertEquals(base + "colored/" + sideLeaf, textures.get("side").getAsString(), "side of " + tail);
+            assertEquals(base + "overlay/top", textures.get("overlay_top").getAsString(), "overlay top of " + tail);
+            assertEquals(base + "overlay/bottom", textures.get("overlay_bottom").getAsString(),
+                "overlay bottom of " + tail);
+            assertEquals(base + "overlay/" + sideLeaf, textures.get("overlay_side").getAsString(),
+                "overlay side of " + tail);
+
+            // Two passes: the colored base carries the material tint, the overlay does not.
+            JsonArray elements = json.getAsJsonArray("elements");
+            assertEquals(2, elements.size(), "colored plus overlay: " + tail);
+            for (String face : new String[] {"north", "south", "east", "west", "up", "down"}) {
+                var baseFace = elements.get(0).getAsJsonObject().getAsJsonObject("faces")
+                    .getAsJsonObject(face);
+                assertTrue(baseFace.get("texture").getAsString().startsWith("#")
+                    && !baseFace.get("texture").getAsString().startsWith("#overlay_"),
+                    "base pass must use the colored layer on " + face + " of " + tail);
+                var overlayFace = elements.get(1).getAsJsonObject().getAsJsonObject("faces")
+                    .getAsJsonObject(face);
+                assertEquals("#overlay_" + (face.equals("up") ? "top" : face.equals("down") ? "bottom" : "side"),
+                    overlayFace.get("texture").getAsString(), "overlay pass on " + face + " of " + tail);
+            }
+
+            // Every referenced texture must actually be packaged, otherwise the model is valid
+            // JSON that bakes to the missing-texture placeholder.
+            for (String layer : new String[] {"colored", "overlay"}) {
+                for (String face : new String[] {"top", "bottom", sideLeaf}) {
+                    String path = "/assets/gt6modern/textures/block/machine/" + dir
+                        + "/" + layer + "/" + face + ".png";
+                    try (java.io.InputStream stream = MachineBlockAssetsProviderTest.class.getResourceAsStream(path)) {
+                        assertTrue(stream != null, "missing imported texture: " + path);
+                    }
+                }
+            }
+        }
+
+        // Neighbouring rows must not be hijacked by the three new entries: the fluid-tap
+        // 32728 keeps its own set, and the coin 32700 keeps its bottom/top shape.
+        assertEquals("gt6modern:block/machine/tools/tap/colored/side", MachineBlockAssetsProvider.s9Model(
+            entryFor(32728), ResourceLocation.fromNamespaceAndPath("gt6modern", "machine/placeable/32728"))
+            .json().getAsJsonObject("textures").get("side").getAsString());
+        assertTrue(MachineBlockAssetsProvider.s9Model(
+            entryFor(32700), ResourceLocation.fromNamespaceAndPath("gt6modern", "machine/placeable/32700"))
+            .json().getAsJsonObject("textures").get("side").getAsString()
+            .startsWith("gt6modern:block/machine/placeablesets/coin/"),
+            "the coin row must keep its own iconset set");
     }
 
     private static MachineCatalogEntry entryFor(int tail) {
@@ -483,6 +639,306 @@ class MachineBlockAssetsProviderTest {
                 .getAsJsonObject("north").has("tintindex"), "overlay must not be tinted: " + id);
         }
     }
+
+    /**
+     * The 39 tool crossing rows (MultiTileEntityCrossing) are a flat cross table built from
+     * eleven axis-aligned boxes and drawn with the material's own solid block texture tinted by
+     * its colour, so they need neither a per-row CustomIcon nor a per-row asset.
+     */
+    @Test
+    void crossingRowsUseTheElevenBoxTintedTableShape() throws IOException {
+        var entries = MachineCatalog.loadDefault().entries();
+        int checked = 0;
+        for (int idx = 0; idx < entries.size(); idx++) {
+            MachineCatalogEntry entry = entries.get(idx);
+            if (!entry.legacyClass().equals("MultiTileEntityCrossing")) continue;
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
+                "gt6modern", entry.id().path());
+            MachineBlockAssetsProvider.S9Model model = MachineBlockAssetsProvider.s9Model(entry, id);
+            assertTrue(model != null, "no S9 model for " + entry.id().path());
+            assertEquals(false, model.facing(), "crossings are not facing machines: " + id);
+
+            JsonObject json = model.json();
+            JsonObject textures = json.getAsJsonObject("textures");
+            assertTrue(!textures.has("all"), "id " + id + " must not fall through to the placeholder");
+            String base = textures.get("base").getAsString();
+            assertTrue(base.startsWith("gt6modern:block/material_family/"),
+                "crossing base must come from the material family: " + base);
+            assertTrue(base.endsWith("/blocksolid"), "crossing base must be blocksolid: " + base);
+            assertEquals(base + "_overlay", textures.get("overlay").getAsString(),
+                "overlay of " + id);
+
+            // Eleven boxes, twice: the tinted base pass and the untinted overlay pass.
+            JsonArray elements = json.getAsJsonArray("elements");
+            assertEquals(22, elements.size(), "boxes of " + id);
+            JsonObject firstFace = elements.get(0).getAsJsonObject()
+                .getAsJsonObject("faces").getAsJsonObject("north");
+            assertEquals(0, firstFace.get("tintindex").getAsInt(), "base pass is tinted: " + id);
+            JsonObject overlayFace = elements.get(11).getAsJsonObject()
+                .getAsJsonObject("faces").getAsJsonObject("north");
+            assertTrue(!overlayFace.has("tintindex"), "overlay pass is not tinted: " + id);
+            checked++;
+        }
+        assertEquals(39, checked, "the thirty-nine tool crossings");
+    }
+
+    /**
+     * The electric laser absorbers 10151-10155 (MultiTileEntityLaserAbsorberElectric) declare
+     * the S4 front/back/side icon set with an overlay_active layer in
+     * machines/laserabsorbers/electric_laser. They previously fell through to the placeholder.
+     */
+    @Test
+    void laserAbsorberIdsResolveToTheirOwnCustomIconFamily() {
+        for (int tail = 10151; tail <= 10155; tail++) {
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
+                "gt6modern", "machine/laser_chain/" + tail);
+            MachineBlockAssetsProvider.S4Family family = MachineBlockAssetsProvider.s4Family(id);
+            assertTrue(family != null, "no S4 family for " + tail);
+            assertEquals("laserabsorbers/electric_laser", family.dir(), "family dir for " + tail);
+            assertEquals("colored", family.baseActive(), "base layer for " + tail);
+            assertEquals("overlay_active", family.overlayActive(), "overlay layer for " + tail);
+            assertEquals(null, MachineBlockAssetsProvider.s6GeneratorDir(id),
+                "id " + tail + " must not be a burning generator");
+        }
+        // A neighbouring non-absorber id must not claim the family.
+        assertEquals(null, MachineBlockAssetsProvider.s4Family(
+            ResourceLocation.fromNamespaceAndPath("gt6modern", "machine/basic_processing/20001")));
+
+        // The nine referenced textures must be packaged.
+        for (String layer : new String[] {"colored", "overlay", "overlay_active"}) {
+            for (String face : new String[] {"front", "back", "side"}) {
+                String path = "/assets/gt6modern/textures/block/machine/laserabsorbers/electric_laser/"
+                    + layer + "/" + face + ".png";
+                try (java.io.InputStream stream = MachineBlockAssetsProviderTest.class.getResourceAsStream(path)) {
+                    assertTrue(stream != null, "missing imported texture: " + path);
+                } catch (java.io.IOException exception) {
+                    throw new AssertionError(path, exception);
+                }
+            }
+        }
+    }
+
+    /**
+     * The electric CO2 lasers 10101-10105 (MultiTileEntityLaserElectric) declare the S4
+     * front/back/side icon set with an overlay_active layer in machines/lasers/laser_electric,
+     * exactly like laser_flux. They previously fell through to the placeholder cube.
+     */
+    @Test
+    void electricLaserIdsResolveToTheirOwnCustomIconFamily() {
+        for (int tail = 10101; tail <= 10105; tail++) {
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
+                "gt6modern", "machine/laser_chain/" + tail);
+            MachineBlockAssetsProvider.S4Family family = MachineBlockAssetsProvider.s4Family(id);
+            assertTrue(family != null, "no S4 family for " + tail);
+            assertEquals("lasers/laser_electric", family.dir(), "family dir for " + tail);
+            assertEquals("colored", family.baseActive(), "base layer for " + tail);
+            assertEquals("overlay_active", family.overlayActive(), "overlay layer for " + tail);
+            // The six-face generator shape must not claim them.
+            assertEquals(null, MachineBlockAssetsProvider.s6GeneratorDir(id),
+                "id " + tail + " must not be a burning generator");
+        }
+        // A neighbouring non-laser id must not claim the family.
+        assertEquals(null, MachineBlockAssetsProvider.s4Family(
+            ResourceLocation.fromNamespaceAndPath("gt6modern", "machine/basic_processing/20001")));
+
+        // The nine referenced textures must be packaged.
+        for (String layer : new String[] {"colored", "overlay", "overlay_active"}) {
+            for (String face : new String[] {"front", "back", "side"}) {
+                String path = "/assets/gt6modern/textures/block/machine/lasers/laser_electric/"
+                    + layer + "/" + face + ".png";
+                try (java.io.InputStream stream = MachineBlockAssetsProviderTest.class.getResourceAsStream(path)) {
+                    assertTrue(stream != null, "missing imported texture: " + path);
+                } catch (java.io.IOException exception) {
+                    throw new AssertionError(path, exception);
+                }
+            }
+        }
+    }
+
+
+    /**
+     * The nineteen miniature portal rows reproduce {@code MultiTileEntityMiniPortal.sBlockBounds}
+     * box for box. Every coordinate is asserted, not just the element count: the previous lock
+     * counted thirteen elements and passed while four of them were zero-thickness
+     * {@code z: 0->0} planes that sheared the model, so a count is not evidence of shape.
+     *
+     * <p>Expected bounds are the pinned source's {@code PX_P[n] = n/16} / {@code PX_N[n] =
+     * 1 - n/16} pixel values, written out independently of the generator table so that editing
+     * one coordinate in either place fails here.
+     */
+    @Test
+    void miniPortalRowsUseTheThirteenSourceBoxes() throws IOException {
+        int[][] expected = {
+            {1, 1, 1, 15, 15, 15},   // pass 0 pane, L283
+            {0, 0, 0, 16, 2, 2},     // pass 1, L285
+            {0, 2, 0, 2, 14, 2},     // pass 2, L286
+            {0, 0, 0, 2, 2, 16},     // pass 3, L287
+            {14, 0, 0, 16, 2, 16},   // pass 4, L288
+            {14, 2, 0, 16, 14, 2},   // pass 5, L289
+            {0, 14, 0, 2, 16, 16},   // pass 6, L290
+            {0, 14, 0, 16, 16, 2},   // pass 7, L291
+            {0, 2, 14, 2, 14, 16},   // pass 8, L292
+            {0, 0, 14, 16, 2, 16},   // pass 9, L293
+            {0, 14, 14, 16, 16, 16}, // pass 10, L294
+            {14, 2, 14, 16, 14, 16}, // pass 11, L295
+            {14, 14, 0, 16, 16, 16}, // pass 12, L296
+        };
+        var entries = MachineCatalog.loadDefault().entries();
+        int checked = 0;
+        for (MachineCatalogEntry entry : entries) {
+            if (entry.family() != org.gt6modern.core.machine.MachineFamily.PORTAL) continue;
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
+                "gt6modern", entry.id().path());
+            MachineBlockAssetsProvider.S9Model model = MachineBlockAssetsProvider.s9Model(entry, id);
+            assertTrue(model != null, "no S9 model for " + entry.id().path());
+            JsonObject json = model.json();
+            assertTrue(!json.getAsJsonObject("textures").has("all"),
+                "id " + id + " must not fall through to the placeholder");
+            JsonArray elements = json.getAsJsonArray("elements");
+            assertEquals(13, elements.size(), "boxes of " + id);
+            for (int pass = 0; pass < expected.length; pass++) {
+                JsonObject element = elements.get(pass).getAsJsonObject();
+                int[] from = ints(element.getAsJsonArray("from"));
+                int[] to = ints(element.getAsJsonArray("to"));
+                for (int axis = 0; axis < 3; axis++) {
+                    assertEquals(expected[pass][axis], from[axis],
+                        "pass " + pass + " from[" + axis + "] of " + id);
+                    assertEquals(expected[pass][axis + 3], to[axis],
+                        "pass " + pass + " to[" + axis + "] of " + id);
+                    assertTrue(to[axis] > from[axis],
+                        "pass " + pass + " axis " + axis + " must span, not be a plane: " + id);
+                }
+            }
+            checked++;
+        }
+        assertEquals(19, checked, "the nineteen miniature portals");
+    }
+
+    /**
+     * The pane must render in the translucent pass: its texture is the animated semi-transparent
+     * nether portal, which {@code cutout_mipped} would alpha-test into opaque speckle.
+     */
+    @Test
+    void miniPortalRowsRenderThePaneTranslucently() throws IOException {
+        var entries = MachineCatalog.loadDefault().entries();
+        int checked = 0;
+        for (MachineCatalogEntry entry : entries) {
+            if (entry.family() != org.gt6modern.core.machine.MachineFamily.PORTAL) continue;
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
+                "gt6modern", entry.id().path());
+            JsonObject json = MachineBlockAssetsProvider.s9Model(entry, id).json();
+            assertEquals("minecraft:translucent", json.get("render_type").getAsString(),
+                "render type of " + id);
+            JsonArray elements = json.getAsJsonArray("elements");
+            for (int pass = 0; pass < 13; pass++) {
+                JsonObject faces = elements.get(pass).getAsJsonObject().getAsJsonObject("faces");
+                String expectedTexture = pass == 0 ? "#portal" : "#frame";
+                for (int side = 0; side < FACES.size(); side++) {
+                    boolean rendered = MINI_PORTAL_SIDES[pass][side];
+                    assertEquals(rendered, faces.has(FACES.get(side)),
+                        "pass " + pass + " face " + FACES.get(side) + " of " + id);
+                    if (rendered) {
+                        assertEquals(expectedTexture,
+                            faces.getAsJsonObject(FACES.get(side)).get("texture").getAsString(),
+                            "pass " + pass + " face " + FACES.get(side) + " of " + id);
+                    }
+                }
+            }
+            checked++;
+        }
+        assertEquals(19, checked, "the nineteen miniature portals");
+    }
+
+    /** Source face order: SIDE_Y_NEG, SIDE_Y_POS, SIDE_Z_NEG, SIDE_Z_POS, SIDE_X_NEG, SIDE_X_POS. */
+    private static final java.util.List<String> FACES =
+        java.util.List.of("down", "up", "north", "south", "west", "east");
+
+    /** {@code MultiTileEntityMiniPortal.sRenderedSides} L300-313, pass order, source side order. */
+    private static final boolean[][] MINI_PORTAL_SIDES = {
+        {true, true, true, true, true, true},
+        {true, true, true, true, false, false},
+        {false, false, true, true, true, true},
+        {true, true, false, false, true, true},
+        {true, true, false, false, true, true},
+        {false, false, true, true, true, true},
+        {true, true, false, false, true, true},
+        {true, true, true, true, false, false},
+        {false, false, true, true, true, true},
+        {true, true, true, true, false, false},
+        {true, true, true, true, false, false},
+        {false, false, true, true, true, true},
+        {true, true, false, false, true, true},
+    };
+
+    /**
+     * Every row's frame and pane texture, read from its own subclass's
+     * {@code getFrameTexture}/{@code getPortalTexture} declaration in the pinned source, including
+     * the {@code ST.block(mod, name, <replacement>)} third argument for the mod-compat rows.
+     * Three rows are the #455 counterexamples: Erebus 32002 falls back to stone (not the portal),
+     * Aroma 32096 to stone bricks, Atum 32005 to the GT limestone stone host.
+     */
+    @Test
+    void miniPortalRowsCarryTheirOwnSubclassTextures() throws IOException {
+        java.util.Map<String, String[]> expected = java.util.Map.ofEntries(
+            java.util.Map.entry("32766", new String[]{
+                "minecraft:block/obsidian", "minecraft:block/nether_portal"}),
+            java.util.Map.entry("32000", new String[]{
+                "minecraft:block/end_portal_frame_top", "minecraft:block/nether_portal"}),
+            java.util.Map.entry("32001", new String[]{
+                "minecraft:block/grass_block_top", "minecraft:block/nether_portal"}),
+            java.util.Map.entry("32002", new String[]{
+                "minecraft:block/stone", "minecraft:block/nether_portal"}),
+            java.util.Map.entry("32005", new String[]{
+                "gt6modern:block/legacy/stone_hosts/gt.stone.limestone/stone",
+                "minecraft:block/nether_portal"}),
+            java.util.Map.entry("32006", new String[]{
+                "minecraft:block/stone", "minecraft:block/nether_portal"}),
+            java.util.Map.entry("32015", new String[]{
+                "minecraft:block/glowstone", "minecraft:block/nether_portal"}),
+            java.util.Map.entry("32051", new String[]{
+                "minecraft:block/bedrock", "minecraft:block/nether_portal"}),
+            java.util.Map.entry("32096", new String[]{
+                "minecraft:block/stone_bricks", "minecraft:block/nether_portal"}),
+            java.util.Map.entry("32097", new String[]{
+                "minecraft:block/mossy_cobblestone", "minecraft:block/nether_portal"}),
+            java.util.Map.entry("32098", new String[]{
+                "minecraft:block/mossy_cobblestone", "minecraft:block/nether_portal"}),
+            java.util.Map.entry("32099", new String[]{
+                "minecraft:block/mossy_cobblestone", "minecraft:block/nether_portal"}),
+            java.util.Map.entry("32100", new String[]{
+                "minecraft:block/mossy_cobblestone", "minecraft:block/nether_portal"}),
+            java.util.Map.entry("32101", new String[]{
+                "minecraft:block/mossy_cobblestone", "minecraft:block/nether_portal"}),
+            java.util.Map.entry("32052", new String[]{
+                "minecraft:block/oak_planks", "minecraft:block/nether_portal"}),
+            java.util.Map.entry("32053", new String[]{
+                "minecraft:block/oak_planks", "minecraft:block/nether_portal"}),
+            java.util.Map.entry("32054", new String[]{
+                "minecraft:block/quartz_block_side", "minecraft:block/nether_portal"}),
+            java.util.Map.entry("32003", new String[]{
+                "minecraft:block/bedrock", "minecraft:block/nether_portal"}),
+            java.util.Map.entry("32004", new String[]{
+                "minecraft:block/cracked_stone_bricks", "minecraft:block/nether_portal"})
+        );
+        var entries = MachineCatalog.loadDefault().entries();
+        int checked = 0;
+        for (MachineCatalogEntry entry : entries) {
+            if (entry.family() != org.gt6modern.core.machine.MachineFamily.PORTAL) continue;
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
+                "gt6modern", entry.id().path());
+            String tail = id.getPath().substring(id.getPath().lastIndexOf('/') + 1);
+            String[] textures = expected.get(tail);
+            assertTrue(textures != null, "unexpected portal row " + id);
+            JsonObject json = MachineBlockAssetsProvider.s9Model(entry, id).json()
+                .getAsJsonObject("textures");
+            assertEquals(textures[0], json.get("frame").getAsString(), "frame of " + id);
+            assertEquals(textures[1], json.get("portal").getAsString(), "pane of " + id);
+            assertEquals(textures[0], json.get("particle").getAsString(), "particle of " + id);
+            checked++;
+        }
+        assertEquals(19, checked, "the nineteen miniature portals");
+    }
+
     @Test void exactlyThirteenCustomGearboxesHaveDedicatedThreeResourceDispatch() throws Exception {
         var entries = MachineCatalog.loadDefault().entries().stream().filter(CustomGearboxAssets::handles).toList();
         assertEquals(java.util.Set.of(24779,24789,24799,24809,24819,24829,24839,24849,24859,24869,24879,24889,24899),
@@ -499,5 +955,11 @@ class MachineBlockAssetsProviderTest {
                 }
             }
         }
+    }
+
+    private static int[] ints(JsonArray array) {
+        int[] values = new int[array.size()];
+        for (int i = 0; i < values.length; i++) values[i] = array.get(i).getAsInt();
+        return values;
     }
 }

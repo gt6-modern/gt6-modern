@@ -15,6 +15,8 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import org.gt6modern.core.machine.MachineCatalog;
+import org.gt6modern.core.machine.MachineCatalogEntry;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -26,10 +28,10 @@ import org.junit.jupiter.api.Test;
  */
 class VisualFamiliesManifestTest {
     private static final List<String> EXPECTED_FAMILIES = List.of(
-        "cross-plant", "custom-element-cutout", "liquid-fallback",
+        "cross-plant", "custom-element-cutout", "liquid-fallback", "low-tinted-table",
         "machine-oriented", "multi-variant", "multipart-connection",
         "plain-cube", "rotatable-pillar", "single-variant",
-        "top-bottom-side"
+        "top-bottom-side", "translucent-elements"
     );
 
     @Test
@@ -60,17 +62,61 @@ class VisualFamiliesManifestTest {
         assertEquals(EXPECTED_FAMILIES, seen.stream().sorted().toList(),
             "family census must match the derivation script");
         // R1: the census must cover the FULL blockstate surface including
-        // the machine/ and transport/ subtrees (3,245 blockstates total).
+        // the machine/ and transport/ subtrees.
+        //
+        // This used to be asserted as "at least one representative contains a
+        // slash", i.e. is a machine/ or transport/ id. That check only held by
+        // alphabetical luck (a family's representative is its first member by
+        // sort order): once bumble_hive joined single-variant it sorted ahead of
+        // machine/boiler_tank/1200 and the assertion broke even though nothing
+        // was lost. Counting the surface directly is order-independent and
+        // strictly stronger - it fails if any blockstate is dropped anywhere,
+        // subtrees included.
+        long generated = countGeneratedBlockstates();
+        assertEquals(generated, members,
+            "manifest members must sum to every generated blockstate, subtree included");
         assertTrue(members >= 3240, "member census covers the full blockstate surface");
         assertTrue(
             manifest.has("skipped") && manifest.getAsJsonArray("skipped").isEmpty(),
             "no blockstate may be silently skipped (skips are recorded in manifest.skipped)"
         );
-        boolean subtreeRepresentative = manifest.getAsJsonArray("families").asList().stream()
-            .map(e -> e.getAsJsonObject().get("representative").getAsString())
-            .anyMatch(id -> id.contains("/"));
-        assertTrue(subtreeRepresentative,
-            "at least one representative comes from the machine/ or transport/ subtree");
+        assertTrue(
+            countBlockstatesUnder("machine") > 0 && countBlockstatesUnder("transport") > 0,
+            "the census source carries the machine/ and transport/ subtrees"
+        );
+    }
+
+    /**
+     * B10: the 39 tool crossings are a low tinted sparse table, not a generic single-variant cube.
+     * Without their own family the capture lane keeps loading machine/boiler_tank/1200 and never
+     * renders a crossing; a representative outside the crossing subtree, or a member count that
+     * drifts off the 39 catalog rows, fails here.
+     */
+    @Test
+    void toolCrossingsGetTheirOwnCaptureFamilyAndRepresentative() throws IOException {
+        JsonObject manifest = loadManifest();
+        JsonObject family = null;
+        for (var element : manifest.getAsJsonArray("families")) {
+            if (element.getAsJsonObject().get("family").getAsString().equals("low-tinted-table")) {
+                family = element.getAsJsonObject();
+            }
+        }
+        assertNotNull(family, "the tool crossings need their own visual family");
+        assertEquals(39, family.get("members").getAsInt(),
+            "exactly the 39 MultiTileEntityCrossing rows, not a neighbouring shape");
+        String representative = family.get("representative").getAsString();
+        assertTrue(representative.startsWith("machine/placeable/"),
+            "the crossing representative comes from the crossing subtree: " + representative);
+        assertEquals(
+            "MultiTileEntityCrossing",
+            MachineCatalog.loadDefault().entries().stream()
+                .filter(e -> e.id().toString().equals("gt6modern:" + representative))
+                .map(MachineCatalogEntry::legacyClass).findFirst().orElse("missing"),
+            "the representative is a MultiTileEntityCrossing row");
+        assertTrue(
+            resourceNonEmpty("assets/gt6modern/blockstates/" + representative + ".json"),
+            "the crossing representative blockstate is generated"
+        );
     }
 
     @Test
@@ -145,6 +191,29 @@ class VisualFamiliesManifestTest {
         );
     }
 
+    /**
+     * P2-4 (#455): the translucent element models must be their own family with a portal
+     * representative. Before this split the nineteen miniature portals counted into
+     * {@code single-variant}, whose representative is a boiler tank, so the capture lane could
+     * never place a portal and the shape was never observed on a client.
+     */
+    @Test
+    void translucentElementFamilySelectsAPortalRepresentative() throws IOException {
+        JsonObject manifest = loadManifest();
+        JsonObject translucent = null;
+        for (var element : manifest.getAsJsonArray("families")) {
+            if (element.getAsJsonObject().get("family").getAsString()
+                    .equals("translucent-elements")) {
+                translucent = element.getAsJsonObject();
+            }
+        }
+        assertNotNull(translucent, "translucent-elements family present");
+        assertTrue(translucent.get("members").getAsInt() >= 19,
+            "at least the nineteen portal rows are in the family");
+        assertTrue(translucent.get("representative").getAsString().startsWith("machine/portal/"),
+            "representative is a portal row: " + translucent.get("representative"));
+    }
+
     private static JsonObject loadManifest() throws IOException {
         Path manifest = repoRoot().resolve("docs/reports/screenshots/visual-families-manifest.json");
         assertTrue(Files.exists(manifest), "tracked manifest exists");
@@ -165,6 +234,36 @@ class VisualFamiliesManifestTest {
             throw new IllegalStateException("repository root not found above " + System.getProperty("user.dir"));
         }
         return dir;
+    }
+
+    /**
+     * Counts the generated blockstates the derivation walks. The derivation reads the
+     * unpacked generation output, so this is the census input rather than a classpath
+     * resource view (the machine/ and transport/ subtrees are 3,178 of the 9,868 files).
+     */
+    private static long countGeneratedBlockstates() throws IOException {
+        Path root = repoRoot().resolve(
+            "neoforge/src/generated/resources/assets/gt6modern/blockstates");
+        assertTrue(Files.isDirectory(root), "generated blockstate directory present: " + root);
+        try (var paths = Files.walk(root)) {
+            return paths.filter(Files::isRegularFile)
+                .filter(path -> path.getFileName().toString().endsWith(".json"))
+                .count();
+        }
+    }
+
+    /** Counts the generated blockstates under one subtree of the census source. */
+    private static long countBlockstatesUnder(String subtree) throws IOException {
+        Path root = repoRoot().resolve(
+            "neoforge/src/generated/resources/assets/gt6modern/blockstates/" + subtree);
+        if (!Files.isDirectory(root)) {
+            return 0;
+        }
+        try (var paths = Files.walk(root)) {
+            return paths.filter(Files::isRegularFile)
+                .filter(path -> path.getFileName().toString().endsWith(".json"))
+                .count();
+        }
     }
 
     private static boolean resourceNonEmpty(String path) throws IOException {

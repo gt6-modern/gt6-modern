@@ -33,7 +33,7 @@ public final class NetherRackAssetsProvider implements DataProvider {
         for (NetherRackPayload payload : NetherRackPayload.values()) {
             writes.add(DataProvider.saveStable(
                 cache,
-                modelJson(texture(payload)),
+                modelJson(texture(payload), endTexture(payload)),
                 blockModelPath(payload)
             ));
         }
@@ -60,10 +60,23 @@ public final class NetherRackAssetsProvider implements DataProvider {
         return root;
     }
 
-    static JsonObject modelJson(String texture) {
+    /**
+     * D185: the rack is a low-profile cube, so a {@code cube_column} source block
+     * (basalt, ancient debris) needs its end texture on {@code up}/{@code down}
+     * and its side texture elsewhere. {@code minecraft:block/basalt} and
+     * {@code minecraft:block/ancient_debris} do not exist in 1.21.1 — referencing
+     * them produced a magenta low-profile rack that only a client could report.
+     *
+     * @param side {@code all} texture, or the side texture of a column host
+     * @param end  {@code up}/{@code down} texture; {@code null} means "same as side"
+     */
+    static JsonObject modelJson(String side, String end) {
         JsonObject textures = new JsonObject();
-        textures.addProperty("particle", texture);
-        textures.addProperty("all", texture);
+        textures.addProperty("particle", side);
+        textures.addProperty("all", side);
+        if (end != null) {
+            textures.addProperty("end", end);
+        }
 
         JsonObject element = new JsonObject();
         element.add("from", vector(4, 0, 4));
@@ -71,7 +84,9 @@ public final class NetherRackAssetsProvider implements DataProvider {
         JsonObject faces = new JsonObject();
         for (String direction : List.of("down", "up", "north", "south", "west", "east")) {
             JsonObject face = new JsonObject();
-            face.addProperty("texture", "#all");
+            boolean vertical = direction.equals("up") || direction.equals("down");
+            face.addProperty(
+                "texture", end != null && vertical ? "#end" : "#all");
             faces.add(direction, face);
         }
         element.add("faces", faces);
@@ -94,17 +109,33 @@ public final class NetherRackAssetsProvider implements DataProvider {
         return vector;
     }
 
+    /** Side (and {@code all}) texture for the payload. */
     private static String texture(NetherRackPayload payload) {
         return switch (payload) {
             case NETHER_QUARTZ_GEM -> "minecraft:block/nether_quartz_ore";
             case GLOWSTONE_GEM -> "minecraft:block/glowstone";
-            case ANCIENT_DEBRIS_RAW_ORE, ANCIENT_DEBRIS_ROCK -> "minecraft:block/ancient_debris";
+            case ANCIENT_DEBRIS_RAW_ORE, ANCIENT_DEBRIS_ROCK ->
+                "minecraft:block/ancient_debris_side";
             case OBSIDIAN_ROCK -> "minecraft:block/obsidian";
             case GLOOMSTONE_GEM -> "minecraft:block/soul_sand";
-            case BASALT_ROCK -> "minecraft:block/basalt";
+            case BASALT_ROCK -> "minecraft:block/basalt_side";
             case BLACKSTONE_ROCK -> "minecraft:block/blackstone";
             case FLINT -> "minecraft:block/deepslate";
             case EMPTY -> "minecraft:block/netherrack";
+        };
+    }
+
+    /**
+     * {@code up}/{@code down} texture for a {@code cube_column} host, or
+     * {@code null} when the source block is {@code cube_all} and one texture
+     * covers every face.
+     */
+    private static String endTexture(NetherRackPayload payload) {
+        return switch (payload) {
+            case ANCIENT_DEBRIS_RAW_ORE, ANCIENT_DEBRIS_ROCK ->
+                "minecraft:block/ancient_debris_top";
+            case BASALT_ROCK -> "minecraft:block/basalt_top";
+            default -> null;
         };
     }
 
