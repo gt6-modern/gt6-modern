@@ -109,3 +109,29 @@ by its own missing catalog-to-runtime map alias outside this stage. An initial
 energy-family concern was disproven: the actual basic-machine path uses
 findMachineDriven/planMachineDriven and binds numeric work to the machine family.
 No unnecessary electricity/heat recipe change is proposed.
+
+## Native manufacturing PASS and consequential pin correction — 2026-10-27 15:00 UTC
+
+The ordinary-server `suppliedinputsmanufacturealladvanceddependencies` run on
+candidate `7755f95733e596f80573196815aa6863b0551e1c` completed all eight stages.
+The external driver verified the requested test structure, observed the vanilla
+ReportGameListener gray-to-lime result, and stopped the server normally (exit 0)
+at 15:00:17 UTC. Duration was 29m35s, with original source work costs and ordinary
+server ticks. This includes actual manufacturing, paid crafting, input/output,
+fluid, catalyst and energy conservation; no endpoint was seeded as its output.
+Evidence is retained under `advanced-native/cases/b02-attempt4/b02/` in the task
+workspace: `result.json`, `console.log`, `rcon.jsonl`, and source hashes.
+The prior attempt3 watchdog remains recorded above; fixture cleanup is not a
+claim that global recipe lookup scalability has been fixed.
+
+This PASS is explicitly supplied-refined-input/machine/tool/energy manufacturing,
+not complete survival acquisition. Fresh natural-bedrock integration and genuine
+independent-process restart are still pending. Their existing fixture sources
+are unchanged by the following test-only correction.
+
+Scope #513 merged as `7a2c3de75db90a3f55bbccefe8a1ad9c595ef536` and was synchronized
+before changing `OreStatsFormSourceTest`: only its total reviewed-additions count
+27 -> 29, reflecting the two registered forms. All 14 worldgen entries and every
+source-provenance assertion are retained. The earlier full run remains 5153 tests
+with one failure; a fresh full test/build on the corrected candidate is pending,
+not retroactively PASS.
