@@ -7973,3 +7973,52 @@ after the registered fix. Native work can continue independently meanwhile.
 This amendment changes no product behavior, no historical evidence, no B00
 completion status and no other owner. It uses the authorized task-branch/draft
 PR workflow, not direct-main publication. No optional security review.
+
+### B01 hand-tool paid-transaction layout prerequisite — 2026-10-27
+
+Pending independently reviewed scope, not permission to edit before merge.
+Owner GPTdot serializes the shared transaction path for the B01-required
+hand-tool stage on `agent/dot/b01-hand-tool-supply`; base inspected:
+`819e91f2f6daa9be990bc21689a54a142476332f`.
+Only our #515 is open. Current B02 owner is GPTdot; prior actual-supplier windows
+are historical and paused, not competing writers. B10's asset/registration
+scope does not include this transaction. B00 completion and unrelated owners
+remain unchanged; no broad B02/B05/B07 resumption is authorized.
+
+Actual ordinary-tick #515 acquisition failed at the existing iron-file-head
+paid TAKE after furnace/hammer/seven-plate/knife acquisition succeeded. Saved
+table slots22/25 contain the actual Iron plates and26 the unworn Flint knife.
+Pinned [Loader_Tools L304](https://github.com/GregTech6/gregtech6/blob/3703e40308c8c030763fd6297dea8b210d2a77b1/src/main/java/gregtech/loaders/a/Loader_Tools.java)
+requires the unmirrored `" P ", " Pk"` source pattern. Current
+SourceCraftingLayout/mixin preserves its physical3x3/left1 view, but
+ToolCraftingTransaction's candidate-match, remainder and final-validation
+reconstructions drop that layout and present a cropped2x2 input.
+Existing SourceCraftingRecipeTest explicitly protects leading whitespace and
+rejects translated/cropped alternatives. Two independent source/NBT inspections
+confirm this is a real transaction defect, not permission to alter the recipe.
+
+Exact additional write paths:
+1. `neoforge/src/main/java/org/gt6modern/neoforge/machine/ToolCraftingTransaction.java`
+   — only preserve the original physical layout while reconstructing effective
+   actual-supplier inputs at those three sites, plus the minimal local helper
+   needed to test that representation. Preserve trimmed slot correspondence,
+   source supplier priority, per-slot remainder ordering/reuse, actual tool wear,
+   selected-recipe/output identity, D177 revision/cursor checks and atomic commit.
+2. `neoforge/src/test/java/org/gt6modern/neoforge/machine/ToolCraftingTransactionLayoutTest.java`
+   — focused raw/trimmed/offset reconstruction and source-pattern regressions.
+
+The already registered B02HandToolSupplyGameTests/LifecycleGameTests may add
+focused real paid-file-head rejection/acceptance diagnostics and repeat the
+complete acquired-tool chain. Check original source offsets, mirrored/translated
+rejection, stale/replayed/blocked TAKE, exact wear and input/output conservation.
+Demonstrate fail-before/pass-after with the real transaction; do not use a
+substitute recipe, filler input, seeded file, shifted source mould or direct
+transaction bypass. Existing source matcher, mixin, menu, table storage/port
+algorithms and provider recipes are outside this new production edit.
+
+Existing stage report/EOF ledger windows remain available for exact method-level
+reachability, preserved failure and new validation evidence. Require focused
+and applicable existing crafting regressions, full test/build/current-head CI,
+ordinary-tick acquisition and independent restart, and latest-head normal review.
+Historical audit maintenance from #516 remains independently preserved. No
+optional security review and no completion claim is added by this scope.
