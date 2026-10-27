@@ -2,6 +2,13 @@
 package org.gt6modern.neoforge.gametest;
 
 import java.util.UUID;
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.nio.ByteBuffer;
+import java.nio.channels.FileChannel;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
@@ -158,8 +165,16 @@ public final class B02RedstoneCrystalSupplyLifecycleGameTests {
             PROCESS, marker.getString("process"), marker.getString("run"), restoredProgress, restoredBuffer, restoredPaid, continuedAfterInterruption);
         long start = level.getGameTime();
         long[] paid = {restoredPaid};
+        String ledger = System.getProperty("gt6modern.crystal.paymentLedger", "");
+        String ledgerIdentity = marker.getString("run") + "\t" + marker.getString("process") + "\t" + PROCESS;
+        if (!ledger.isEmpty()) appendPayment(ledger, "v1\t" + ledgerIdentity + "\t0\t0\t" + restoredPaid, true);
+        long[] paymentSequence = {0};
         helper.startSequence().thenWaitUntil(() -> {
-            paid[0] += offer(level, BASE, Direction.DOWN, TOTAL_HU - paid[0], 1);
+            long accepted = offer(level, BASE, Direction.DOWN, TOTAL_HU - paid[0], 1);
+            check(accepted >= 0 && accepted <= TOTAL_HU - paid[0], "actual HU acceptance exceeded remaining source payment");
+            paid[0] += accepted;
+            if (!ledger.isEmpty() && accepted > 0) appendPayment(ledger, "v1\t" + ledgerIdentity + "\t"
+                + (++paymentSequence[0]) + "\t" + accepted + "\t" + paid[0], false);
             check(crucible.basicProcessing().state().phase() == ProcessingPhase.OUTPUT_BLOCKED, "waiting ordinary seventy-two-thousand-tick crystallisation");
         }).thenIdle(20).thenExecute(() -> {
             check(level.getGameTime() - start >= 72000 - restoredProgress, "crystal processing bypassed real elapsed ticks");
@@ -226,6 +241,21 @@ public final class B02RedstoneCrystalSupplyLifecycleGameTests {
                 inputsEmpty(cutter);
                 done.run();
             });
+    }
+
+    // Test-only external receipt. A crash between receive, fsync and world save is not
+    // repaired from candidate progress: the driver must reject any ledger/save mismatch.
+    private static void appendPayment(String destination, String row, boolean first) {
+        var options = first
+            ? new StandardOpenOption[] {StandardOpenOption.CREATE_NEW, StandardOpenOption.WRITE}
+            : new StandardOpenOption[] {StandardOpenOption.WRITE, StandardOpenOption.APPEND};
+        try (var channel = FileChannel.open(Path.of(destination), options)) {
+            var bytes = ByteBuffer.wrap((row + "\n").getBytes(StandardCharsets.UTF_8));
+            while (bytes.hasRemaining()) channel.write(bytes);
+            channel.force(true);
+        } catch (IOException failure) {
+            throw new UncheckedIOException("Cannot persist actual accepted HU receipt", failure);
+        }
     }
 
     private static boolean matchesFrozenCheckpoint(String run, String prepare, long progress, long buffer,

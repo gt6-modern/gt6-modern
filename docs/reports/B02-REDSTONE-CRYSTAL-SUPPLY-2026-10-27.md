@@ -196,3 +196,34 @@ all outputs/residues and exact source totals, and record a new independent proce
 It is not the uninterrupted original verification run. Corrected fixture compile
 passed in7seconds (`crystal-strict-continuation-compile.log`); fresh current-head
 review/full CI and strict native replay remain pending. No production code changed.
+
+## Durable actual-payment ledger correction (2026-10-27 20:30 UTC)
+
+The strict isolated replay was interrupted again at 20:14:22 UTC with no terminal
+result. Its saved 53,722 ticks plus 38,400 HU are diagnostic only: converting that
+candidate state into a new payment receipt would be circular and is not accepted.
+Neither this interrupted replay nor the earlier weak continuation is native PASS.
+
+The registered native fixture now optionally writes an external, create-new v1
+TSV payment ledger. The initial row identifies run, original prepare process,
+current process and the independently pinned starting payment. Every subsequent
+row records a monotonic sequence, the **actual successful capability.receive
+return quantity**, and the cumulative payment incremented only by those returns.
+Each append is forced to durable storage. No progress or buffer value is used to
+calculate this cumulative payment. Production, source duration and energy
+capabilities are unchanged; this is test evidence, not a general ledger framework.
+
+A fresh explicitly isolated case starts from the original immutable 478,704-HU
+snapshot. External observation stops each intermediate phase normally after about
+12 minutes; intermediate phases are checkpoints, not PASS. Only after normal
+shutdown may the independently summed ledger be compared with saved work plus
+buffer, and that ledger sum passed as the next process's expected payment. A
+crash between receive, ledger fsync and world save can leave a mismatch: such a
+checkpoint is rejected, never repaired by deriving expected payment from the
+candidate. Original interrupted worlds and receipts remain preserved.
+
+The existing forged-71,900/zero-buffer and wrong-identity native negatives remain.
+The final native test still requires all 72,000 actual work ticks, exact total
+1,152,000 HU, actual cutters (38,912 RU, 1,216 water), 32 tiny plates and four tiny
+dust residues, blocked output and no repeat. Compile validation and new exact-head
+review/CI are recorded separately; this correction does not claim native PASS.
