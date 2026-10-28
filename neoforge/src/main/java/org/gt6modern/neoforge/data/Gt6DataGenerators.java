@@ -16,6 +16,10 @@ public final class Gt6DataGenerators {
     private static void gatherData(GatherDataEvent event) {
         event.getGenerator().addProvider(event.includeClient() || event.includeServer(),
             new BasaltBrickDataProvider(event.getGenerator().getPackOutput()));
+        // #483: the dungeon safe was registered with no resources at all; this emits its
+        // 24-state blockstate, models and self-drop loot table.
+        event.getGenerator().addProvider(event.includeClient() || event.includeServer(),
+            new DungeonSafeAssetsProvider(event.getGenerator().getPackOutput()));
         event.getGenerator().addProvider(
             event.includeClient(),
             new StarterLanguageProvider(
