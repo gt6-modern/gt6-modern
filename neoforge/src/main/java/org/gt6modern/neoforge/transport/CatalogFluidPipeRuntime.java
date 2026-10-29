@@ -254,6 +254,24 @@ final class CatalogFluidPipeRuntime {
         return new SensorReading(thermalState.temperatureKelvin(), definition.maximumTemperature());
     }
 
+    /** Contact uses the last admitted thermal observation, never a new flow/temperature tick. */
+    void entityInside(CatalogTransportBlockEntity owner, net.minecraft.world.entity.Entity entity) {
+        if (!isAvailable() || owner.isRemoved() || owner.fluidPipeRuntime() != this
+                || !definition.hasFlag("CONTACT_DAMAGE")
+                || !(entity instanceof net.minecraft.world.entity.LivingEntity living)
+                || !living.isAlive()
+                || !(owner.getLevel() instanceof net.minecraft.server.level.ServerLevel level)
+                || entity.level() != level) return;
+        var pos = owner.getBlockPos();
+        var chunk = level.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4);
+        if (chunk == null || chunk.getBlockEntities().get(pos) != owner) return;
+        float damage = thermalState.contactDamage();
+        long kelvin = thermalState.temperatureKelvin();
+        if (damage > 0 && !org.gt6modern.neoforge.machine.ToolThermalProtection.protects(living, kelvin)) {
+            living.hurt(kelvin > 320 ? level.damageSources().hotFloor() : level.damageSources().freeze(), damage);
+        }
+    }
+
     // ------------------------------------------------------------------
     // Fluid acceptance
     // ------------------------------------------------------------------

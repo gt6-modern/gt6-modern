@@ -1581,3 +1581,22 @@ Complete corrected #462 head `7afc0242` and main `2786350f` are integrated, pres
 - **Intentional difference — collision shape:** `getCollisionShape` for these rows stays the untouched inherited shape. Only occlusion and light opacity changed; the deferred collision shape remains deferred.
 - **Consequence:** Closing either intentional difference later needs the state channel and the collision shape only, not a re-import of art or a second tint path.
 - **Links.** docs/topics/ASSET_PROVENANCE.md (S9 material_family blocksolid for the tool crossings), docs/COORDINATION/CLAIMS.md (B10 #454 window), `.tmp/reports/E-454-fix.md`.
+
+### B04 contact-stage clarification of D171 (2026-10-29)
+
+Contact consumes the existing ephemeral fluid-pipe wall temperature; it does not
+introduce a new sample, scheduler, schema, flow debit or temperature persistence.
+The pinned contact formula uses multiplier 1 and cap 5, unlike pressure-valve
+exhaust's multiplier 2 and cap 10. Existing nonnegative medium validation remains;
+the pure observation state's signed-long domain is bounded before cold subtraction
+so extreme negative samples cannot wrap the frost magnitude. Such samples are not
+claimed as obtainable fluids.
+
+Reuse the existing NeoForge hotFloor/freeze damage-source adaptation and
+ToolThermalProtection membership rather than creating a new damage registry.
+These standard sources have modern engine armor/entity effects and death text;
+this is not bit-for-bit parity with legacy DamageSourceHeat/DamageSourceFrost.
+Current catalog hosts expose no dried-foam state, so this stage covers only their
+reachable unfoamed state and makes no foam claim. Preserve D171's 293 K new-runtime
+reset and next-observation resampling. Full stage evidence belongs to
+`reports/B04-PIPE-CONTACT-SCOPE-2026-10-29.md`.

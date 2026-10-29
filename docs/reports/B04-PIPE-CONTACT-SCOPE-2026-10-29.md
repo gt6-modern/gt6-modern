@@ -1,6 +1,6 @@
-# B04 fluid-pipe contact thermal damage — proposed implementation window
+# B04 fluid-pipe contact thermal damage — scope and delivery evidence
 
-Status: scope proposal only; no product changes or new test PASS. Base main:
+Historical scope proposal (approved via #546); implementation evidence follows below. Original base main:
 `55dd9b9c5b180c2fb388ab649018060594182dc3`. Parent integrates CLAIMS serially;
 implementation starts only after independent scope review, merge and handoff.
 
@@ -153,3 +153,90 @@ candidate. SHA256 of the NUL-terminated `git ls-tree -r -z` entries excluding
 Thus this documentation-only proposal introduces no product delta to that tested
 tree. This binding does not claim new native acceptance, Actions success or B04
 completion; changed product implementation still needs its own prescribed gates.
+
+
+## Implementation candidate after scope merge
+
+Implemented on scope-approved main `569443c4d5602f5597242865924b7ac93cdb67ab`,
+branch `agent/dot/b04-pipe-contact-20261029`, within the registered 11 paths.
+The three production edits add 34 lines: pure retained-state contact magnitude,
+live/registered-owner server contact with existing equipment protection, and the
+fluid-only block dispatch. No flow, NBT schema, registration, generated asset,
+recipe, shared generator or B03/Lead file changes.
+
+The pure method uses 260/320 K strict thresholds and 1–5 magnitude, including the
+signed-long observation boundary noted in DECISIONS. Runtime checks the real
+current chunk's BE identity without loading chunks, refuses removed/unavailable
+hosts, and consumes existing thermal state. It never mutates fluid or thermal
+state. Native tests use accepted registered steam and a real accepted catalog
+cold fluid, actual movement through the block cell, and actual equipment.
+The player case creates an ordinary ServerPlayer with a simulated connection;
+it waits out the existing 60-tick spawn immunity. This is server-authority
+implementation evidence, not a real network session or MP01.
+
+### Validation history (retain failures)
+
+- Red core test failed with `NoSuchMethodException` for the absent contact
+  calculation. The final test uses a direct call; no reflection remains there.
+- Initial focused Java checks passed. Native launch attempt 1 failed before
+  startup because the toolchain trust store lacked the environment proxy CA.
+  A workspace copy of the system Java trust store plus the provided environment
+  CA restored official NeoForge DevLaunch download; TLS verification stayed on.
+- Native attempt 1: 12/13 new cases passed. The player case failed because
+  Minecraft's makeMockServerPlayerInLevel overrides isCreative to always true,
+  and newly created players have spawn immunity. Fixture-only correction uses an
+  ordinary ServerPlayer and waits 65 ticks; production code was unchanged.
+- Native attempt 2: all 13 new cases passed, each after an acknowledged official
+  `/test run <id>` and metadata binding at structure position 0,80,3 to that exact
+  ID. The official lime marker at -1,79,2 proves completion. The previous fixture
+  and marker were cleared before every dispatch. All required flags/assertions
+  and timeouts are unchanged; no full-server green claim is made.
+- The physical unload case requires the old chunk absent and old BE removed,
+  checks contact cannot reload it, observes a new LevelChunk and BE, exact named
+  fluid/amount retention, initial 293 K and next actual tick's 373 K. It is real
+  same-process unload/reload, not a separate-process restart.
+
+### Production reachability
+
+Identifier-boundary searches and call-path inspection were used; imports alone
+are not counted. Existing unrelated methods are listed honestly below rather
+than inventing coverage for the entire large transport class.
+
+| Production method | Test class.method / evidence |
+| --- | --- |
+| CatalogFluidPipeThermalState constructor, beginObservation, observeChannel, endObservation, temperatureKelvin | CatalogFluidPipeThermalStateTest.contactDamageUsesRetainedTemperatureThresholdsAndCapsWithoutMutation; existing hotColdOccupiedThenEmptySequence |
+| CatalogFluidPipeThermalState.contactDamage | CatalogFluidPipeThermalStateTest.contactDamageUsesRetainedTemperatureThresholdsAndCapsWithoutMutation |
+| CatalogFluidPipeRuntime.entityInside | B04FluidPipeContactGameTests.hotMovementContact, coldMovementContact, heatSuitContact, frostSuitContact, universalSuitContact, partialSuitContact, partialFrostSuitContact, mixedSuitContact, fireResistanceContact, nonContactIronwood, serverPlayerSurvivalAndCreativeContact; B04FluidPipeContactLifecycleGameTests.physicalUnloadRebuildResetsHeatAndDisablesOldContact |
+| CatalogTransportBlock.entityInside (changed protected callback) | B04FluidPipeContactGameTests.hotMovementContact and coldMovementContact via real entity movement and engine callback; serverPlayerSurvivalAndCreativeContact |
+| CatalogTransportBlock constructor, definition | B04FluidPipeThermalRuntimeTest.allRegisteredCatalogBlocksInstantiateHostWithExactKindProvider; contactOnDetachedHostIsReadOnlyForAllCatalogDefinitions |
+| CatalogTransportBlock.newBlockEntity, getTicker | B04FluidPipeContactGameTests.hotMovementContact via actual world placement/ticks; B04FluidPipeContactLifecycleGameTests.physicalUnloadRebuildResetsHeatAndDisablesOldContact via new BE reconstruction |
+| CatalogTransportBlock.onDestroyedByPlayer | Unchanged; not exercised by this stage's contact cases. No new destruction behavior claimed. |
+| CatalogTransportBlock.canHarvestBlock | Unchanged; not exercised by this stage's contact cases. |
+| CatalogTransportBlock.onBlockExploded | Unchanged; not exercised by this stage's contact cases. |
+| CatalogTransportBlock.canEntityDestroy | Unchanged; not exercised by this stage's contact cases. |
+| CatalogTransportBlock.getStateForPlacement | Unchanged; these fixtures place registered states, not player BlockItem placement. |
+| CatalogTransportBlock.setPlacedBy | Unchanged axle-only callback; not exercised by this fluid stage. |
+| CatalogTransportBlock.hasDynamicLightEmission | Unchanged redstone/energy presentation; not exercised by this stage. |
+| CatalogTransportBlock.getLightEmission | Unchanged redstone/energy presentation; not exercised by this stage. |
+| CatalogTransportBlock.stepOn | Unchanged drain-cover callback; not exercised by this contact stage. |
+
+CatalogFluidPipeRuntime is package-private, with no public methods on the outer
+class. For completeness, public methods of its existing anonymous/interface
+implementations (unchanged) map as follows:
+
+| Existing interface methods | Direct existing test reachability |
+| --- | --- |
+| PipeFluidHandler.getTanks, fill, getFluidInTank, drain | CatalogFluidPipeRuntimeTest.nineChannelFillAndOverflowAndCopiesImmutable; quadrupleFillAndDrainNamedChannel |
+| PipeFluidHandler.getTankCapacity, isFluidValid | B04FluidPipeThermalGameTests.readAndSimulateArePure |
+| pumpSource.getTanks, getFluidInTank, getTankCapacity, isFluidValid, fill | Not individually exercised by this contact stage; unchanged transactional adapter delegates to the existing sided handler. |
+| pumpSource.drain(int) | Not separately exercised by this contact stage; unchanged simulation-only untyped debit path. |
+| pumpSource.drain(FluidStack), restoreExactly | CatalogFluidPipeRuntimeTest.pumpRollbackReturnsOnlyTheMatchingOriginalChannel |
+| pumpSource.close | CatalogFluidPipeRuntimeTest.pumpSessionRejectsClosedOrReplacedOwnership |
+| drainTarget.fill, commit, close | DrainCoverOwnedTargetTest.catalogRollbackStaysOnOriginalChannelAndRestoresExactReceivedMask; anyIsOneOwnedPathAndDoesNotInventAReceivedDirection |
+| cauldron adapter current, set | Not individually attributed by this stage; unchanged existing cauldron adapter. |
+
+This stage introduces no structural clone, no new production class, no class over
+800 lines, and no registry or framework. The already-large fluid runtime remains
+existing code with one 18-line contact entry. The two new native holders contain
+only test fixtures and tests. Historical uncovered methods above are not silently
+claimed covered or changed to satisfy a contact-only task.
