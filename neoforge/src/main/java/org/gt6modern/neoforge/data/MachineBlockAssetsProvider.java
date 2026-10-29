@@ -50,7 +50,7 @@ public final class MachineBlockAssetsProvider implements DataProvider {
             if (Gt6Blocks.isTreeHole(entry) || Gt6Blocks.isSapBag(entry)) continue; // Specialized CC0 tree geometry provider.
             // D188 / #496: no generated blockstate/model/item model for a row the generator
             // marked as not ported; its historical PNGs stay in the tree.
-            if (!entry.isModernRegistrationEligible()) continue;
+            if (!Gt6Blocks.ownsItsCatalogShell(entry)) continue;
             ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
                 entry.id().namespace(), entry.id().path()
             );

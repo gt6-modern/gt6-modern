@@ -408,7 +408,7 @@ public final class Gt6Items {
         MachineCatalog catalog = MachineCatalog.loadDefault();
         for (MachineCatalogEntry entry : catalog.entries()) {
             // D188 / #496: no BlockItem for a row the generator marked as not ported.
-            if (!entry.isModernRegistrationEligible()) continue;
+            if (!Gt6Blocks.ownsItsCatalogShell(entry)) continue;
             ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
                 entry.id().namespace(), entry.id().path()
             );
