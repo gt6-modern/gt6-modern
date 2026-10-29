@@ -35,12 +35,14 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import org.gt6modern.core.machine.sensor.SensorMode;
 import org.gt6modern.core.machine.sensor.SensorState;
 import org.gt6modern.core.material.MaterialId;
+import org.gt6modern.core.machine.tool.ToolItemState;
+import org.gt6modern.neoforge.machine.tool.ToolItemStateAdapter;
 import org.gt6modern.neoforge.gametest.GameTestPlayers;
 import org.gt6modern.neoforge.item.MaterialFormStacks;
 import org.gt6modern.neoforge.registration.Gt6Blocks;
 import org.gt6modern.neoforge.transport.CatalogTransportBlockEntity;
 
-/** Supplied exact upstream parts; actual assembly/reset transactions and placed control consumer. */
+/** Supplied refined parts/manual tool; paid handheld manufacture, assembly/reset and placed control. */
 @GameTestHolder("gt6modern")
 @PrefixGameTestTemplate(false)
 public final class B04TachometerAcquisitionGameTests {
@@ -50,7 +52,36 @@ public final class B04TachometerAcquisitionGameTests {
     @GameTest(template = TEMPLATE, timeoutTicks = 180)
     public static void assembledSensorPaysNineInputsAndControlsRealAxleLamp(GameTestHelper helper) {
         Fixture f = new Fixture(helper);
-        f.grid(assemblyGrid());
+        f.grid(handheldGrid(new ItemStack(Items.REDSTONE)));
+        f.assertRejectedClicksPreserveGrid();
+        var before = f.table.inventory().serializeNBT(helper.getLevel().registryAccess());
+        f.menu.setCarried(new ItemStack(Items.STICK));
+        require(!f.menu.clickMenuButton(f.player, f.menu.resultRequest(ToolCraftingTableMenu.TAKE_RESULT)), "blocked cursor accepted handheld TAKE");
+        require(f.menu.getCarried().is(Items.STICK) && f.menu.getCarried().getCount() == 1
+            && before.equals(f.table.inventory().serializeNBT(helper.getLevel().registryAccess())), "blocked TAKE spent inputs/tool");
+        f.menu.setCarried(ItemStack.EMPTY);
+        int stale = f.menu.resultRequest(ToolCraftingTableMenu.TAKE_RESULT);
+        f.table.inventory().setStackInSlot(21, ItemStack.EMPTY);
+        f.menu.clickMenuButton(f.player, stale);
+        require(f.menu.getCarried().isEmpty(), "removed screw paid stale handheld request");
+        f.grid(handheldGrid(new ItemStack(Items.REDSTONE)));
+        before = f.table.inventory().serializeNBT(helper.getLevel().registryAccess());
+        f.menu.clickMenuButton(f.player, stale);
+        require(f.menu.getCarried().isEmpty() && before.equals(f.table.inventory().serializeNBT(helper.getLevel().registryAccess())), "stale revision consumed restored grid");
+        ItemStack handheld = f.take("b02/handheld_tachometer");
+        require(ItemStack.matches(handheld, item(HANDHELD)), "handheld manufacture output changed");
+        for (int slot = 0; slot < 9; slot++) {
+            var remainder = f.table.inventory().getStackInSlot(21 + slot);
+            if (slot == 7) {
+                var expected = screwdriver();
+                ToolItemStateAdapter.write(expected, ToolItemStateAdapter.read(expected).orElseThrow().use(400, true).orElseThrow());
+                require(ItemStack.matches(remainder, expected), "manual screwdriver remainder did not pay exact400 wear");
+            } else require(remainder.isEmpty(), "handheld material not consumed at " + slot);
+        }
+        require(f.player.getInventory().add(f.table.inventory().extractItem(28, 1, false)), "paid screwdriver remainder lost");
+        f.assertEmptyGrid();
+        // Transfer the actual paid10004 stack. No fixture-created handheld enters this chain.
+        f.grid(assemblyGrid(handheld));
         f.assertRejectedClicksPreserveGrid();
         ItemStack output = f.take("tachometer");
         require(ItemStack.matches(output, item(SENSOR)), "assembly did not create canonical sensor");
@@ -153,6 +184,45 @@ public final class B04TachometerAcquisitionGameTests {
         f.assertEmptyGrid(); helper.succeed();
     }
 
+    @GameTest(template = TEMPLATE)
+    public static void handheldAcceptsSourceRedstoneMembersAndRejectsWrongInputs(GameTestHelper helper) {
+        Fixture f = new Fixture(helper);
+        var recipe = f.recipe("b02/handheld_tachometer");
+        for (var input : List.of(new ItemStack(Items.REDSTONE), part("gem_flawless", "redstone"),
+                part("gem", "redstone"), part("gem", "redstonia"), part("dust", "redstonia"),
+                part("plate_gem", "redstone"), part("plate_gem", "redstonia"), part("crystal", "redstone")))
+            require(recipe.matches(CraftingInput.of(3, 3, handheldGrid(input)), helper.getLevel()), "source itemRedstone member rejected: " + input);
+        for (int slot = 0; slot < 9; slot++) {
+            var grid = handheldGrid(new ItemStack(Items.REDSTONE)); grid.set(slot, ItemStack.EMPTY); f.reject(recipe, grid);
+        }
+        for (var input : List.of(part("crystal", "redstonia"), part("gem_flawless", "redstonia"),
+                new ItemStack(Items.REDSTONE_TORCH), new ItemStack(Items.GLOWSTONE_DUST))) {
+            var grid = handheldGrid(input); f.reject(recipe, grid);
+        }
+        for (int slot : List.of(0, 1, 3)) {
+            var grid = handheldGrid(new ItemStack(Items.REDSTONE));
+            grid.set(slot, part(slot == 0 ? "screw" : slot == 1 ? "gear_gt_small" : "plate", "iron")); f.reject(recipe, grid);
+        }
+        var grid = handheldGrid(new ItemStack(Items.REDSTONE));
+        java.util.Collections.swap(grid, 1, 7); f.reject(recipe, grid);
+        grid = handheldGrid(new ItemStack(Items.REDSTONE)); grid.set(7, item("gt6modern:standalone_tool_screwdriver")); f.reject(recipe, grid);
+        var broken = screwdriver(); var state = ToolItemStateAdapter.read(broken).orElseThrow();
+        ToolItemStateAdapter.write(broken, state.use(state.maximumDurability(), true).orElseThrow());
+        grid = handheldGrid(new ItemStack(Items.REDSTONE)); grid.set(7, broken); f.reject(recipe, grid);
+        helper.succeed();
+    }
+
+    private static ItemStack screwdriver() {
+        var tool = item("gt6modern:standalone_tool_screwdriver");
+        ToolItemStateAdapter.write(tool, new ToolItemState(1, MaterialId.gt6Modern("iron"), MaterialId.gt6Modern("wood"),
+            25600, 0, 0, 0, 0, "screwdriver"));
+        return tool;
+    }
+    private static List<ItemStack> handheldGrid(ItemStack redstone) {
+        return new ArrayList<>(List.of(part("screw", "brass"), part("gear_gt_small", "brass"), part("screw", "brass"),
+            part("plate", "brass"), redstone, part("plate", "brass"), part("screw", "brass"), screwdriver(), part("screw", "brass")));
+    }
+
     private static void assertDefault(MachineBlockEntity sensor) {
         require(sensor.entry().id().toString().equals(SENSOR), "placed sensor identity changed");
         Direction input = sensor.facing();
@@ -163,9 +233,10 @@ public final class B04TachometerAcquisitionGameTests {
     private static ItemStack item(String id) { return new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(id))); }
     private static ItemStack part(String form, String material) { return MaterialFormStacks.create(MaterialId.parse("gt6modern:" + material), form, 1); }
     private static List<ItemStack> emptyGrid() { return new ArrayList<>(java.util.Collections.nCopies(9, ItemStack.EMPTY)); }
-    private static List<ItemStack> assemblyGrid() {
+    private static List<ItemStack> assemblyGrid() { return assemblyGrid(item(HANDHELD)); }
+    private static List<ItemStack> assemblyGrid(ItemStack handheld) {
         return new ArrayList<>(List.of(part("wire_fine", "red_alloy"), new ItemStack(Items.GLASS), part("wire_fine", "red_alloy"),
-            part("gear_gt", "brass"), item(HANDHELD), part("gear_gt", "brass"), part("wire_fine", "red_alloy"),
+            part("gear_gt", "brass"), handheld, part("gear_gt", "brass"), part("wire_fine", "red_alloy"),
             part("plate_double", "tin_alloy"), part("wire_fine", "red_alloy")));
     }
 
@@ -193,7 +264,7 @@ public final class B04TachometerAcquisitionGameTests {
             menu = (ToolCraftingTableMenu) player.containerMenu;
         }
         CraftingRecipe recipe(String name) {
-            return (CraftingRecipe) helper.getLevel().getRecipeManager().byKey(ResourceLocation.parse("gt6modern:b04/" + name)).orElseThrow().value();
+            return (CraftingRecipe) helper.getLevel().getRecipeManager().byKey(ResourceLocation.parse("gt6modern:" + (name.contains("/") ? name : "b04/" + name))).orElseThrow().value();
         }
         void grid(List<ItemStack> grid) {
             require(menu.getCarried().isEmpty(), "test would overwrite paid cursor");

@@ -19,7 +19,7 @@ class B02ToolManufacturingRecipeProviderTest {
         var folder = root.resolve("data/gt6modern/recipe/b02");
         List<Path> paths;
         try (var files = Files.walk(root)) { paths = files.filter(Files::isRegularFile).sorted().toList(); }
-        assertEquals(16, paths.size());
+        assertEquals(17, paths.size());
         var before = new java.util.ArrayList<String>();
         for (var path : paths) before.add(Files.readString(path));
         var stone = read(folder, "stone_hardhammer");
@@ -95,11 +95,13 @@ class B02ToolManufacturingRecipeProviderTest {
                 + "#" + source.get("legacySymbol").getAsString() + "@3703e40308c8c030763fd6297dea8b210d2a77b1",
                 source.get("sourceEntryKey").getAsString());
         }
-        // All nine previously delivered contracts must remain byte-for-byte unchanged.
+        // All sixteen previously delivered contracts must remain byte-for-byte unchanged.
         var committed = Path.of(System.getProperty("gt6modern.repoRoot"))
             .resolve("neoforge/src/generated/resources/data/gt6modern/recipe/b02");
         for (var name : List.of("stone_hardhammer", "iron_hammer_head", "iron_hardhammer",
-                "stone_anvil", "flint_knife", "iron_file_head", "iron_file", "iron_stick", "iron_wrench"))
+                "stone_anvil", "flint_knife", "iron_file_head", "iron_file", "iron_stick", "iron_wrench",
+                "iron_screwdriver_head", "iron_screwdriver", "iron_saw_head", "iron_saw",
+                "iron_bolt", "iron_screw", "iron_wirecutter"))
             assertArrayEquals(Files.readAllBytes(committed.resolve(name + ".json")), Files.readAllBytes(folder.resolve(name + ".json")));
         provider.run(CachedOutput.NO_CACHE).join();
         try (var files = Files.walk(root)) { assertEquals(paths, files.filter(Files::isRegularFile).sorted().toList()); }
@@ -161,6 +163,36 @@ class B02ToolManufacturingRecipeProviderTest {
             assertEquals("source/" + path + "#L" + entry.getValue() + "#" + source.get("legacySymbol").getAsString()
                 + "@3703e40308c8c030763fd6297dea8b210d2a77b1", source.get("sourceEntryKey").getAsString());
         }
+    }
+
+    @Test void handheldTachometerKeepsSourcePatternBrassAndAllNativeRedstoneMembers(@TempDir Path root) throws Exception {
+        new B02ToolManufacturingRecipeProvider(new PackOutput(root)).run(CachedOutput.NO_CACHE).join();
+        var recipe = read(root.resolve("data/gt6modern/recipe/b02"), "handheld_tachometer");
+        assertRows(recipe, List.of("TXT", "PCP", "TdT"), false);
+        for (var entry : java.util.Map.of("T", "screw", "X", "gear_gt_small", "P", "plate").entrySet()) {
+            var input = ingredient(recipe, entry.getKey());
+            assertEquals("gt6modern:form_" + entry.getValue(), input.get("items").getAsString());
+            assertEquals("gt6modern:brass", input.getAsJsonObject("components").get("gt6modern:material_id").getAsString());
+        }
+        assertToolBinding(recipe, "d", "craftingToolScrewdriver");
+        var choices = recipe.getAsJsonObject("key").getAsJsonObject("C").getAsJsonArray("ingredient");
+        var members = new java.util.HashSet<String>();
+        for (var choice : choices) {
+            var input = choice.getAsJsonObject();
+            String identity = input.has("item") ? input.get("item").getAsString()
+                : input.get("items").getAsString() + "@" + input.getAsJsonObject("components").get("gt6modern:material_id").getAsString();
+            assertTrue(members.add(identity), "duplicate alternative");
+        }
+        assertEquals(java.util.Set.of("minecraft:redstone", "gt6modern:form_gem_flawless@gt6modern:redstone",
+            "gt6modern:form_gem@gt6modern:redstone", "gt6modern:form_gem@gt6modern:redstonia",
+            "gt6modern:form_dust@gt6modern:redstonia", "gt6modern:form_plate_gem@gt6modern:redstone",
+            "gt6modern:form_plate_gem@gt6modern:redstonia", "gt6modern:form_crystal@gt6modern:redstone"), members);
+        assertEquals("gt6modern:standalone_multi_item_random_tools_10004", recipe.getAsJsonObject("result").get("id").getAsString());
+        assertEquals(1, recipe.getAsJsonObject("result").get("count").getAsInt());
+        var source = recipe.getAsJsonObject("source");
+        assertEquals("source/src/main/java/gregtech/items/MultiItemRandomTools.java#L537#IL.Tacho_Meter@3703e40308c8c030763fd6297dea8b210d2a77b1",
+            source.get("sourceEntryKey").getAsString());
+        assertEquals("537", source.get("legacyLines").getAsString());
     }
 
     private static void assertHammer(JsonObject recipe, String material, long maximum) {
