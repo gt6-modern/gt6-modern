@@ -1,7 +1,7 @@
-# B04 catalog fluid-pipe gas leakage — scope proposal
+# B04 catalog fluid-pipe gas leakage — scope and implementation evidence
 
-Status: documentation only; product writes await ordinary independent scope review,
-merge and parent handoff. Base main:
+Historical scope proposal (approved #552; implementation authorized after merge
+`f43640b00b19715b7f6819f84380c548a9cd5270`). Original base main:
 `be69732c81e213b8da2bb1590573573bb745fd43` (merged contact stage #551).
 Scope branch: `agent/dot/b04-gas-leak-scope-20261029`.
 
@@ -110,3 +110,67 @@ Those are prior receipts, not new runs or evidence for the unimplemented leakage
 stage. Documentation validation must confirm the exact 12 unique paths, B04-only
 board-row change, preservation of B03's 24-path world scope and all other owners,
 valid relative links and git diff whitespace checks. No B04 completion claim.
+
+## Implemented candidate
+
+Only the registered twelve paths change. NativeTransportRuntime removes its
+single gas-proof admission rejection; catalog kind and all other hazard guards
+remain. CatalogFluidPipeThermalState adds the pure multiplier-2/cap-10 query.
+CatalogFluidPipeRuntime observes each positive channel, commits at most 8 mB into
+the existing pool through the existing owned tank debit, counts it, emits fizz
+and applies thermal effects, then performs ordinary flow. Prefix temperature is
+not replaced by an early all-channel scan. Actual effects require a committed
+leak and a current loaded host. No client requests or new packets are involved.
+
+Tests use actual registered uranium hexafluoride (329 K), named full-component
+identities, actual wood one/four/nine channels, existing gas-proof pipes and
+actual heat/universal suits. No synthetic cold gas is registered. The natural
+block ticker drives range damage, while controlled same-tick and remote FULL
+chunk fixtures make exact per-tick and physical-unload assertions deterministic.
+A removed cached runtime cannot deposit or reload the chunk; reconstructed pipe
+contents preserve components and resume exact accounting. Pool SavedData is
+saved during this test but remains the same in-memory save-wide instance; this
+is not a process-restart test.
+
+### Test reachability
+
+| Changed production method | Executing test class.method |
+| --- | --- |
+| NativeTransportRuntime constructor, definition, energyFamily | NativeTransportRuntimeTest.everyDefinitionConstructsAnExactRuntimeWithoutFamilyCollapse |
+| NativeTransportRuntime.reserve, usedUnitsThisTick, beginTick | NativeTransportRuntimeTest.itemAndFluidBudgetsAreTransactionalAndResetPerTick |
+| NativeTransportRuntime.accepts | NativeTransportRuntimeTest.gasAdmissionChangesOnlyCatalogPipesAndKeepsOtherHazardGuards; fluidProofsAndEnergyLossUseCatalogLimits |
+| NativeTransportRuntime.transferEnergy | NativeTransportRuntimeTest.laserAdapterPreservesPacketWithoutLoss; fluidProofsAndEnergyLossUseCatalogLimits |
+| NativeTransportRuntime.setRedstoneSignal | Unchanged; not individually attributed by this gas stage. |
+| NativeTransportRuntime.redstoneSignal | Unchanged; not individually attributed by this gas stage. |
+| CatalogFluidPipeThermalState constructor, beginObservation, observeChannel, temperatureKelvin, gasLeakDamage | CatalogFluidPipeThermalStateTest.gasLeakUsesDoubleMagnitudeWithoutChangingObservation |
+| CatalogFluidPipeThermalState.endObservation | CatalogFluidPipeThermalStateTest.hotColdOccupiedThenEmptySequence |
+| CatalogFluidPipeThermalState.contactDamage | CatalogFluidPipeThermalStateTest.contactDamageUsesRetainedTemperatureThresholdsAndCapsWithoutMutation |
+| CatalogFluidPipeRuntime constructor, accepts, leaksGas, leakGasChannel, progressReading | B04FluidPipeGasLeakRuntimeTest.boundedLeakPreservesComponentsAndShortRemainder; poolRejectionRollsBackExactSourceAndAllowsRetry; invalidationDuringDebitRestoresAndProofPipeDoesNotLeak |
+| CatalogFluidPipeRuntime.tickServer, gasLeakEffects, fluidTemperatureKelvin | B04FluidPipeGasLeakGameTests.gasLeakNaturalTickerHasSourceRangeAndArmor; gasLeakChannelsCommitOnceAndRejectedPoolRestores; gasLeakNineChannelsAndDownstreamConserve |
+| CatalogFluidPipeRuntime.save, load, fluidHandler | B04FluidPipeGasLeakLifecycleGameTests.gasLeakPhysicalUnloadConservesPoolAndRemainingComponents |
+
+CatalogFluidPipeRuntime has no public methods on its package-private outer class.
+Its unchanged public interface adapters are mapped explicitly below. Test-holder
+classes add no production feature or runtime registration beyond native tests;
+each public GameTest method is executed by the native runner under its exact id.
+
+| Existing public interface method | Reachability or limitation |
+| --- | --- |
+| PipeFluidHandler.getTanks, fill, getFluidInTank, drain | CatalogFluidPipeRuntimeTest.nineChannelFillAndOverflowAndCopiesImmutable; quadrupleFillAndDrainNamedChannel |
+| PipeFluidHandler.getTankCapacity, isFluidValid | Existing B04FluidPipeThermalGameTests.readAndSimulateArePure; not rerun as native in this stage. |
+| pumpSource.getTanks | Unchanged; not individually exercised by this gas stage. |
+| pumpSource.getFluidInTank | Unchanged; not individually exercised by this gas stage. |
+| pumpSource.getTankCapacity | Unchanged; not individually exercised by this gas stage. |
+| pumpSource.isFluidValid | Unchanged; not individually exercised by this gas stage. |
+| pumpSource.fill | Unchanged; not individually exercised by this gas stage. |
+| pumpSource.drain(int) | Unchanged; not individually exercised by this gas stage. |
+| pumpSource.drain(FluidStack), restoreExactly | CatalogFluidPipeRuntimeTest.pumpRollbackReturnsOnlyTheMatchingOriginalChannel |
+| pumpSource.close | CatalogFluidPipeRuntimeTest.pumpSessionRejectsClosedOrReplacedOwnership |
+| drainTarget.fill, commit, close | DrainCoverOwnedTargetTest.catalogRollbackStaysOnOriginalChannelAndRestoresExactReceivedMask; anyIsOneOwnedPathAndDoesNotInventAReceivedDirection |
+| cauldron adapter current | Unchanged; not individually attributed by this stage. |
+| cauldron adapter set | Unchanged; not individually attributed by this stage. |
+
+No structural clone, new framework, schema, registration family or production
+class over 800 lines is introduced. The pre-existing large runtime receives only
+the bounded leakage phase. The small catalog lookup is stateless and under 30
+lines; existing contact fixture helpers are reused by native tests.

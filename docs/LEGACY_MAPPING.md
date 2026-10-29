@@ -1424,3 +1424,19 @@ observation; it never ticks flow, drains contents or changes persistence.
 Only currently reachable unfoamed catalog pipes are covered. Leakage, meltdown,
 foam and complete B04 acceptance are not claimed. Evidence and platform damage
 source boundary: `reports/B04-PIPE-CONTACT-SCOPE-2026-10-29.md`.
+
+### B04 gas-leak functional stage (2026-10-29)
+
+- `MultiTileEntityPipeFluid.fill:463–486` → NativeTransportRuntime.accepts:
+  KEEP_LOGIC for gas-tightness admission; other hazard guards remain open parity.
+- `MultiTileEntityPipeFluid.onServerTickPre:296–300` →
+  CatalogFluidPipeRuntime.tickServer/leakGasChannel/gasLeakEffects and
+  CatalogFluidPipeThermalState.gasLeakDamage: KEEP_LOGIC for 8 mB per channel,
+  ordered temperature observation, transfer accounting and multiplier 2/cap 10;
+  REWRITE_PLATFORM for loaded-host authority, bounded entity box and thermal armor.
+- `CS.GarbageGT.trash:1419–1445` → existing EnderGarbageFluidPool.deposit:
+  TRANSLATE_MODEL for component-preserving transactional deposit and exact rejection
+  rollback. Ordinary removal drainDiscard is explicitly outside this stage.
+
+Candidate evidence and exact remaining boundaries:
+`reports/B04-FLUID-PIPE-GAS-LEAK-STAGE-2026-10-29.md`.

@@ -1600,3 +1600,26 @@ Current catalog hosts expose no dried-foam state, so this stage covers only thei
 reachable unfoamed state and makes no foam claim. Preserve D171's 293 K new-runtime
 reset and next-observation resampling. Full stage evidence belongs to
 `reports/B04-PIPE-CONTACT-SCOPE-2026-10-29.md`.
+
+### B04 gas-leak stage: catalog admission and transactional disposal (2026-10-29)
+
+Catalog pipes now admit gas regardless of GAS_PROOF, matching pinned pipe fill;
+non-proof pipes instead leak up to 8 mB per occupied gas channel per server tick
+before distribution. NativeTransportRuntime remains restricted to FLUID_PIPE and
+retains maximum-temperature/acid/plasma/magic guards. Bronze Drum and other
+machine acceptance policies are unchanged; D119 is not a permanent pipe waiver.
+
+Leakage deposits the complete fluid identity in the existing EnderGarbageFluidPool.
+If the pool rejects its debit or the current host becomes unavailable, restore
+that debit exactly and do not count it or emit effects. This transactional
+adaptation preserves conservation in the modern shared-pool ownership model.
+Committed amounts count toward transfer readings. The retained running channel
+maximum supplies range damage (multiplier 2, cap 10), using the existing modern
+hotFloor/freeze and ToolThermalProtection adaptation described above. No new
+persistent schema or pool exists. Gas classification resolves registry identity
+and catalog lookup directly in the tick path, without scanning the fluid catalog.
+
+Ordinary removal disposal, foam, melting/fire and the remaining hazard guards
+are still open. Real cold GAS remains B12's prerequisite. Registered 329 K gas
+fixtures establish this stage's behavior without claiming a nuclear acquisition
+chain, process restart or MP01. Evidence: `reports/B04-FLUID-PIPE-GAS-LEAK-STAGE-2026-10-29.md`.

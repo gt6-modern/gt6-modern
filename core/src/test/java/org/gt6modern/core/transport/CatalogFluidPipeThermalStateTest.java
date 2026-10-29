@@ -441,4 +441,15 @@ class CatalogFluidPipeThermalStateTest {
         towardMax.endObservation(Long.MAX_VALUE);
         assertEquals(Long.MAX_VALUE, towardMax.temperatureKelvin());
     }
+    @org.junit.jupiter.api.Test
+    void gasLeakUsesDoubleMagnitudeWithoutChangingObservation() {
+        long[] temperatures = {Long.MIN_VALUE, 145, 259, 260, 320, 321, 329, 550, Long.MAX_VALUE};
+        float[] damages = {10, 10, 1, 0, 0, 1, 1.16F, 10, 10};
+        var state = new CatalogFluidPipeThermalState();
+        for (int i = 0; i < temperatures.length; i++) {
+            state.beginObservation(); state.observeChannel(1, temperatures[i]);
+            org.junit.jupiter.api.Assertions.assertEquals(damages[i], state.gasLeakDamage(), .0001F);
+            org.junit.jupiter.api.Assertions.assertEquals(temperatures[i], state.temperatureKelvin());
+        }
+    }
 }

@@ -49,7 +49,6 @@ public final class NativeTransportRuntime {
         if (definition.kind() != TransportKind.FLUID_PIPE) return false;
         if (definition.maximumTemperature() > 0
                 && medium.temperatureKelvin() > definition.maximumTemperature()) return false;
-        if (medium.gas() && !definition.hasFlag("GAS_PROOF")) return false;
         if (medium.acid() && !definition.hasFlag("ACID_PROOF")) return false;
         if (medium.plasma() && !definition.hasFlag("PLASMA_PROOF")) return false;
         return !medium.magic() || definition.hasFlag("MAGIC_PROOF");
