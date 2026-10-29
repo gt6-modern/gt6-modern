@@ -685,6 +685,10 @@ public final class Gt6Blocks {
                     BlockBehaviour.Properties.of()
                         .strength(parseFloat(entry.hardness(), 4.0F), parseFloat(entry.resistance(), 6.0F))
                         .sound(SoundType.METAL), entry
+                ) : org.gt6modern.core.machine.LiquidMotorDefinition.forEntry(entry).isPresent() ? new org.gt6modern.neoforge.machine.LiquidMotorBlock(
+                    BlockBehaviour.Properties.of()
+                        .strength(parseFloat(entry.hardness(), 4.0F), parseFloat(entry.resistance(), 6.0F))
+                        .sound(SoundType.METAL), entry
                 ) : entry.legacyClass().equals("MultiTileEntityTurbineSteam") ? new SteamTurbineBlock(
                     BlockBehaviour.Properties.of()
                         .strength(parseFloat(entry.hardness(), 4.0F), parseFloat(entry.resistance(), 6.0F))

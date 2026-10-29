@@ -185,6 +185,8 @@ public final class CatalogAxleRuntime {
             return crank.getBlockState().getValue(HandCrankBlock.FACING) == face.getOpposite();
         if (other instanceof EnergyConverterBlockEntity converter
                 && converter.emitsEnergyTo(StarterEnergyTypes.KINETIC_ROTATION, face.getOpposite())) return true;
+        if (other instanceof org.gt6modern.neoforge.machine.LiquidMotorBlockEntity motor
+                && motor.emitsEnergyTo(StarterEnergyTypes.KINETIC_ROTATION, face.getOpposite())) return true;
         if (other instanceof SteamTurbineBlockEntity turbine
                 && turbine.emitsEnergyTo(StarterEnergyTypes.KINETIC_ROTATION, face.getOpposite())) return true;
         return chunk.getBlockState(target).isAir() || !chunk.getFluidState(target).isEmpty()

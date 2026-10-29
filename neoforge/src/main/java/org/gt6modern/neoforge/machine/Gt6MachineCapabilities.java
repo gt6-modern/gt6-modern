@@ -147,6 +147,10 @@ public final class Gt6MachineCapabilities {
             Gt6BlockEntities.STEAM_TURBINE.get(), SteamTurbineBlockEntity::fluidHandler);
         event.registerBlockEntity(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
             Gt6BlockEntities.STEAM_TURBINE.get(), SteamTurbineBlockEntity::nativeEnergyHandler);
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK,
+            Gt6BlockEntities.LIQUID_MOTOR.get(), LiquidMotorBlockEntity::fluidHandler);
+        event.registerBlockEntity(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
+            Gt6BlockEntities.LIQUID_MOTOR.get(), LiquidMotorBlockEntity::nativeEnergyHandler);
         event.registerBlockEntity(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
             Gt6BlockEntities.CUSTOM_GEARBOX.get(), CustomGearboxBlockEntity::nativeEnergyHandler);
         // P12-E06 S5: the dedicated passive battery BE owns the single-block battery
