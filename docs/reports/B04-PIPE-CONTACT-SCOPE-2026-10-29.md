@@ -75,19 +75,30 @@ assets, recipes, native reporter, or other owners' files. No new framework.
 ## Acceptance
 
 - Pure unit boundaries: 259/260 K, 320/321 K, minimum/cap, occupied max and empty
-  cooling; keep existing thermal-state tests intact.
+  cooling; keep existing thermal-state tests intact. Both 259 K and 321 K cause
+  the minimum 1 point; temperatures at or below 145 K or at or above 550 K reach
+  the 5-point cap. Normal medium input rejects negative Kelvin in
+  `TransportMediumProperties`; do not invent a negative-temperature native fluid
+  or silently equate negative values with no frost damage.
 - Verify real catalog contact and non-contact identities and 1/4/9-channel
   observations. Damage never advances the observation, drains fluid or changes
   transfer counters. Invalid/stale hosts and nonliving entities do not act.
 - Native server cases use registered accepted hot/cold fluids and actual
   player/entity collisions: exposed damage magnitude, complete heat/frost hazmat,
   partial suit, creative immunity, fire resistance, non-contact pipe, wire
-  regression and Thermometer agreement. Cold LIQUID is valid for this contact
+  regression and Thermometer agreement. Include mixed heat/frost-specific and
+  universal equipment where applicable, matching the existing protection helper.
+  Exercise natural entity movement into the open part of a thin pipe's block
+  cell so the engine invokes `entityInside`; a direct runtime call alone is not
+  collision acceptance. Keep collision geometry unchanged. Cold LIQUID is valid for this contact
   contract, unlike the unchanged B12 valve cold-GAS prerequisite.
 - Lifecycle: drain then residual-temperature cooldown; actual save/unload/new BE
   follows D171's ephemeral 293 K reset, then resamples persisted real contents;
   removed owners cannot damage. Preserve exact fluid components/amounts and
   unloaded-chunk behavior. Do not claim simulated clients as MP01 evidence.
+- The existing `hotFloor`/`freeze` source adaptation is not a claim that all
+  modern armor reduction/entity multipliers equal legacy custom Heat/Frost
+  damage sources. Record this platform boundary explicitly with actual tests.
 - On the implemented candidate run Java 21 `./gradlew test` and
   `./gradlew build`, focused tests and applicable official native tests. Retain
   exact candidate/JAR receipts and all failures. Developer-cloud verification
