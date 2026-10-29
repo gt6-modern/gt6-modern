@@ -19,7 +19,7 @@ class B02ToolManufacturingRecipeProviderTest {
         var folder = root.resolve("data/gt6modern/recipe/b02");
         List<Path> paths;
         try (var files = Files.walk(root)) { paths = files.filter(Files::isRegularFile).sorted().toList(); }
-        assertEquals(25, paths.size());
+        assertEquals(27, paths.size());
         var before = new java.util.ArrayList<String>();
         for (var path : paths) before.add(Files.readString(path));
         var stone = read(folder, "stone_hardhammer");
@@ -252,6 +252,31 @@ class B02ToolManufacturingRecipeProviderTest {
         assertEquals("gt6modern:standalone_multi_item_random_tools_10000",recipe.getAsJsonObject("result").get("id").getAsString());
         assertFalse(recipe.getAsJsonObject("result").has("components"));
         assertEquals("534",recipe.getAsJsonObject("source").get("legacyLines").getAsString());
+    }
+
+    @Test void electricalInstrumentsKeepDistinctWiresAlloysAndCircuitTier(@TempDir Path root) throws Exception {
+        new B02ToolManufacturingRecipeProvider(new PackOutput(root)).run(CachedOutput.NO_CACHE).join();
+        var folder=root.resolve("data/gt6modern/recipe/b02");
+        var meter=read(folder,"handheld_electrometer");assertRows(meter,List.of("TXT","PCP","TdT"),false);
+        assertEquals("gt6modern:standalone_multi_item_random_tools_10003",meter.getAsJsonObject("result").get("id").getAsString());
+        for(var symbol:List.of("T","P"))assertEquals("gt6modern:steel_galvanized",ingredient(meter,symbol).getAsJsonObject("components").get("gt6modern:material_id").getAsString());
+        assertEquals("gt6modern:form_screw",ingredient(meter,"T").get("items").getAsString());
+        assertEquals("gt6modern:form_plate",ingredient(meter,"P").get("items").getAsString());
+        assertToolBinding(meter,"d","craftingToolScrewdriver");
+        var copper=meter.getAsJsonObject("key").getAsJsonObject("X").getAsJsonArray("ingredient");
+        assertEquals(2,copper.size());assertEquals(java.util.Set.of("gt6modern:copper","gt6modern:annealed_copper"),copper.asList().stream().map(e->e.getAsJsonObject().getAsJsonObject("components").get("gt6modern:material_id").getAsString()).collect(java.util.stream.Collectors.toSet()));
+        for(var e:copper)assertEquals("gt6modern:form_wire_fine",e.getAsJsonObject().get("items").getAsString());
+        var sensor=read(folder,"compact_lv_sensor");assertRows(sensor,List.of("P Q","PS ","CPP"),false);
+        assertEquals("gt6modern:standalone_multi_item_technological_12141",sensor.getAsJsonObject("result").get("id").getAsString());
+        assertEquals("gt6modern:transport/electric_wire/28050",ingredient(sensor,"S").get("item").getAsString());
+        assertEquals("gt6modern:form_plate_curved",ingredient(sensor,"P").get("items").getAsString());
+        assertEquals("gt6modern:steel_galvanized",ingredient(sensor,"P").getAsJsonObject("components").get("gt6modern:material_id").getAsString());
+        var gems=sensor.getAsJsonObject("key").getAsJsonObject("Q").getAsJsonArray("ingredient");
+        assertEquals(16,gems.size());
+        assertEquals(java.util.Set.of("minecraft:quartz","gt6modern:milky_quartz","gt6modern:void_quartz","gt6modern:sunny_quartz","gt6modern:lavender_quartz","gt6modern:red_quartz","gt6modern:blaze_quartz","gt6modern:smokey_quartz","gt6modern:mana_quartz","gt6modern:elven_quartz","gt6modern:quartz_black","gt6modern:certus_quartz","gt6modern:charged_certus_quartz","gt6modern:fluix","gt6modern:quartzite","gt6modern:glass"),gems.asList().stream().map(e->{var v=e.getAsJsonObject();return v.has("item")?v.get("item").getAsString():v.getAsJsonObject("components").get("gt6modern:material_id").getAsString();}).collect(java.util.stream.Collectors.toSet()));
+        for(var recipe:List.of(meter,sensor)) {assertEquals("gt6modern:circuit1",ingredient(recipe,"C").get("tag").getAsString());assertFalse(recipe.getAsJsonObject("result").has("components"));}
+        assertEquals("536",meter.getAsJsonObject("source").get("legacyLines").getAsString());
+        assertEquals("448",sensor.getAsJsonObject("source").get("legacyLines").getAsString());
     }
 
     private static void assertHammer(JsonObject recipe, String material, long maximum) {
