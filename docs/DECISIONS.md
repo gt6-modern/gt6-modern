@@ -1629,3 +1629,23 @@ pitch 2. This preserves the fizz cue, not UT.Sounds' legacy volume-1 client pitc
 sequence / two-tick client sound deduplication (UT.java:2720–2732 and
 PacketSound.process). That old client sound scheduler is not introduced here;
 range, debit and damage semantics are independent of sound presentation.
+
+### B04 ordinary fluid-pipe removal recovery (2026-10-29)
+
+Preserve the existing neighbor-transfer phase, then recover the remaining channel
+contents into EnderGarbageFluidPool instead of deleting them. Source
+MultiTileEntityPipeFluid.breakBlock:431–444 and CS.GarbageGT:1419–1445 establish
+this distinction: neighbor movement increments transfer accounting; final trash
+recovery does not. Preserve full modern components, long quantities and the
+existing pool's saturation/intentional void-excess policy.
+
+Each bounded debit uses the existing tank session. Pool rejection or lost current
+ownership restores that debit exactly and returns only successfully recovered
+amounts. Never bypass the pool session guard, which protects another operation's
+rollback. This is a helper guarantee, not cancellation of block destruction or
+unconditional recovery under arbitrary external reentrancy. Inspected ordinary
+server calls release funnel/tap/nozzle sessions synchronously; normal neighbor
+capability fill opens none. Full callgraph and evidence:
+`reports/B04-FLUID-PIPE-REMOVAL-RECOVERY-STAGE-2026-10-29.md`.
+
+No new ownership framework, queue, schema, foam or meltdown behavior is introduced.

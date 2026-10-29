@@ -700,10 +700,11 @@ private static long acceptedAgainst(IFluidHandler handler, FluidStack sourceStac
 }
 
 long flushOnRemoval(net.minecraft.server.level.ServerLevel level, CatalogTransportBlockEntity owner) {
-    if (level == null || owner == null) {
+    if (level == null || owner == null || !isAvailable() || owner.fluidPipeRuntime() != this
+            || !PumpCoverHosts.current(level, owner)) {
         return 0L;
     }
-    long discardedTotal = 0L;
+    long recoveredTotal = 0L;
     for (int channel = 0; channel < tanks.length; channel++) {
         long sourceLong = tanks[channel].storedAmount();
         if (sourceLong > 0L) {
@@ -724,7 +725,9 @@ long flushOnRemoval(net.minecraft.server.level.ServerLevel level, CatalogTranspo
             }
             long remainder = tanks[channel].storedAmount();
             if (remainder > 0L) {
-                discardedTotal += drainDiscard(tanks[channel], remainder);
+                recoveredTotal += recoverRemovalRemainder(channel,
+                    org.gt6modern.neoforge.machine.EnderGarbageFluidPool.get(level),
+                    () -> PumpCoverHosts.current(level, owner));
             }
         }
         if (receivedFrom[channel] != 0) {
@@ -732,29 +735,31 @@ long flushOnRemoval(net.minecraft.server.level.ServerLevel level, CatalogTranspo
         }
     }
     changed.run();
-    return discardedTotal;
+    return recoveredTotal;
 }
 
-private long drainDiscard(ComponentFluidPipeTank tank, long amountLong) {
-    if (amountLong <= 0L) {
-        return 0L;
-    }
-    long removed = 0L;
-    long remaining = amountLong;
-    while (remaining > 0L) {
-        int slice = (int) Math.min(Integer.MAX_VALUE, remaining);
-        FluidStack drained = tank.drain(slice, IFluidHandler.FluidAction.EXECUTE);
-        int drainedAmount = drained == null ? 0 : drained.getAmount();
-        if (drainedAmount <= 0) {
-            break;
+/** Recover only the remaining channel contents; rejection restores this helper's debit. */
+long recoverRemovalRemainder(int channel, org.gt6modern.neoforge.machine.EnderGarbageFluidPool pool,
+                             BooleanSupplier current) {
+    ComponentFluidPipeTank tank = tanks[channel];
+    if (!isAvailable() || !current.getAsBoolean() || tank.storedAmount() <= 0) return 0;
+    long recovered = 0;
+    try (var session = tank.openTransfer(() -> isAvailable() && current.getAsBoolean() && tanks[channel] == tank)) {
+        while (tank.storedAmount() > 0) {
+            FluidStack debit = session.drain(Integer.MAX_VALUE, IFluidHandler.FluidAction.EXECUTE);
+            if (debit.isEmpty()) break;
+            boolean committed = false;
+            try {
+                if (!isAvailable() || !current.getAsBoolean() || tanks[channel] != tank) break;
+                committed = pool.deposit(debit, debit.getAmount()) == debit.getAmount();
+                if (!committed) break;
+                recovered += debit.getAmount();
+            } finally {
+                if (!committed) session.restoreExactly(debit);
+            }
         }
-        removed += drainedAmount;
-        remaining -= drainedAmount;
-        if (drainedAmount < slice) {
-            break;
-        }
     }
-    return removed;
+    return recovered;
 }
 
 private long flowChannel(net.minecraft.server.level.ServerLevel level, CatalogTransportBlockEntity owner, int channel, long sourceLong) {
