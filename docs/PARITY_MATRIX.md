@@ -1140,3 +1140,17 @@ Candidate validation and exact limitations are recorded in
 `reports/B04-PIPE-CONTACT-SCOPE-2026-10-29.md`; this is not COMPLETE_ON_MAIN.
 Dried foam, leakage/meltdown and whole-package closure remain open; MP01 and the
 B12 cold-GAS prerequisite retain their existing independent ownership.
+
+### B04 gas-leak functional stage candidate (2026-10-29)
+
+Catalog fluid pipes admit non-gas-proof gas and leak up to 8 mB per occupied
+channel per tick before ordinary distribution. Leakage preserves complete fluid
+components in the existing world garbage pool, rolls back rejected ownership
+transactions, contributes to transfer readings, and applies the source thermal
+range using existing modern protection. Actual 329 K registered gas exercises
+this path. Evidence: `reports/B04-FLUID-PIPE-GAS-LEAK-STAGE-2026-10-29.md`.
+
+This is a review candidate, not COMPLETE_ON_MAIN or whole-B04 completion.
+Ordinary removal recovery, foam, melting/fire and acid/plasma/magic hazards remain
+open. Existing admission guards for those unimplemented hazards remain; B12 cold
+GAS and independent MP01 stay outside this stage.

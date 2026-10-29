@@ -59,7 +59,7 @@ class NativeTransportRuntimeTest {
         assertFalse(wood.accepts(new TransportMediumProperties(
             341, false, false, false, false
         )));
-        assertFalse(wood.accepts(new TransportMediumProperties(
+        assertTrue(wood.accepts(new TransportMediumProperties(
             300, true, false, false, false
         )));
 
@@ -73,6 +73,25 @@ class NativeTransportRuntimeTest {
             new EnergyPacket(StarterEnergyTypes.ELECTRICITY, 32, 1), false
         ));
     }
+    @Test
+    void gasAdmissionChangesOnlyCatalogPipesAndKeepsOtherHazardGuards() {
+        int nonProof = 0;
+        for (var entry : CompleteTransportCatalog.loadDefault().entries()) {
+            var runtime = new NativeTransportRuntime(entry);
+            if (entry.kind() != TransportKind.FLUID_PIPE) {
+                assertFalse(runtime.accepts(new TransportMediumProperties(300, true, false, false, false)));
+            } else if (!entry.hasFlag("GAS_PROOF")) {
+                nonProof++;
+                assertTrue(runtime.accepts(new TransportMediumProperties(329, true, false, false, false)));
+                assertFalse(runtime.accepts(new TransportMediumProperties(341, true, false, false, false)));
+                assertFalse(runtime.accepts(new TransportMediumProperties(329, true, true, false, false)));
+                assertFalse(runtime.accepts(new TransportMediumProperties(329, true, false, true, false)));
+                assertFalse(runtime.accepts(new TransportMediumProperties(329, true, false, false, true)));
+            }
+        }
+        assertEquals(14, nonProof);
+    }
+
     @Test
     void laserAdapterPreservesPacketWithoutLoss() {
         CompleteTransportCatalog catalog = CompleteTransportCatalog.loadDefault();
