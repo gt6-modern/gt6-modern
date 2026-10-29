@@ -71,6 +71,8 @@ public record BasicProcessingConfig(
             recipeMapPath = "laser_engraver";
         } else if (recipeMapPath.equals("rollingmill")) {
             recipeMapPath = "rolling_mill";
+        } else if (recipeMapPath.equals("crystallisationcrucible")) {
+            recipeMapPath = "crystallisation_crucible";
         }
         RecipeMapId recipeMapId = new RecipeMapId(catalogMap.namespace(), recipeMapPath);
         String acceptedSymbol = entry.energyAccepted().trim();

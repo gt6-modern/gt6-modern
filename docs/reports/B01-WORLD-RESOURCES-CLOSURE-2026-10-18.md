@@ -144,3 +144,18 @@ failure. The initial hosted audit failure and native TAKE failure remain in the
 [stage report](B02-HAND-TOOL-SUPPLY-2026-10-27.md), together with concrete
 method reachability and current pending native/restart/final CI/review gates.
 No complete natural-resource or full B01 survival closure is claimed.
+
+
+### B01 Redstone Alloy consumer prerequisite — 2026-10-27
+
+Scope #518 merged3605c2e66a8cc355897f56b5e9d0ae58f7455c0a registers only the
+existing crystallisation-crucible map alias and focused source/runtime tests.
+Classification: TRANSLATE_MODEL for catalog-to-canonical map identity;
+KEEP_LOGIC for unchanged Loader_Recipes_Other685/689 and
+Loader_Recipes_Handlers644/637 recipes. Existing forms and publication are reused.
+Candidate acceptance is one paid72000-tick boule process across independent JVMs,
+then actual cutters yielding32tiny gem plates and4tiny dust residues. Gas,
+molten alloy/seed, machines and energy are supplied boundaries, not acquisition.
+[The stage report](B02-REDSTONE-CRYSTAL-SUPPLY-2026-10-27.md) tracks concrete methods and pending gates.
+This checkpoint is not a native/full-CI pass or complete B01 survival closure;
+B00 remains complete and broad B05/B07 cryo-tower work is outside this scope.
