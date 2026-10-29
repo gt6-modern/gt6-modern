@@ -127,14 +127,21 @@ class B03CustomGearboxRecipeProviderTest {
         }
     }
 
-    @Test void assemblyNeverSubstitutesTransportIdentityWrongMaterialOrFreeUnpaidTool() {
+    @Test void assemblyAcceptsOnlyItsOwnAxleAndRejectsWrongMaterialOrFreeUnpaidTool() {
         var recipes = B03CustomGearboxRecipeProvider.recipes();
         for (int index = 0; index < 13; index++) {
             var recipe = parse(recipes.get("custom_gearbox_" + (24779 + index * 10)));
+            // #485 / #456: the axle this recipe consumes is the transport lane's block, which is
+            // now the only block registered for that legacy id. So the positive control is that
+            // the assembled input matches, and the negative is a *foreign* axle: the next
+            // material's, which has the same shape and a different identity.
+            assertTrue(recipe.matches(input(boxInputs(index, "lubricant")), null),
+                "the assembled gearbox input must match its own recipe: index " + index);
             var stacks = boxInputs(index, "lubricant");
             int axleSlot = index == 3 ? 3 : 1;
-            stacks.set(axleSlot, item("gt6modern:transport/rotational_axle/" + (24771 + index * 10)));
-            assertFalse(recipe.matches(input(stacks), null));
+            stacks.set(axleSlot, item("gt6modern:transport/rotational_axle/" + (24771 + ((index + 1) % 13) * 10)));
+            assertFalse(recipe.matches(input(stacks), null),
+                "another material's axle must not be accepted: index " + index);
             stacks = boxInputs(index, "lubricant");
             int materialSlot = index == 3 ? 0 : 4;
             stacks.set(materialSlot, part("copper", index == 3 ? "plate" : "casing_machine"));
