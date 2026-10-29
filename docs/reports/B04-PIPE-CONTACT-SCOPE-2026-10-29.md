@@ -124,3 +124,32 @@ the new bounded ACTIVE scope rather than reuse historical claims.
 The next closure work after this stage is a current-main combined B04 consumer
 acceptance inventory, reusing merged evidence and identifying only real remaining
 requirements. It is not implemented or claimed here.
+
+## Scope-only synchronization and validation receipt
+
+Merged main `988112e176cd30e314fb5ff6f4f65f88f258b2a0` (#545) into this scope
+branch. The CLAIMS conflict was resolved by retaining the complete main version,
+replacing only its B04 row with this proposal and appending only the B04 window.
+Every non-B04 board row, including B03, compares byte-for-byte equal to main;
+B03's appended scope is retained. The B04 list contains exactly 11 unique paths.
+The branch differs from this main only in CLAIMS and this report. Diff whitespace
+and conflict-marker checks pass. No product code or generated output changed.
+
+The existing [#545 Java 21 validation receipt](https://github.com/gt6-modern/gt6-modern/pull/545#issuecomment-6507230353)
+reports `./gradlew build test --no-daemon --stacktrace` PASS at
+2026-10-29T20:10:41Z on `36b7c3b6d694b1797788c23910bf5d28da5bfd4a`:
+5,194 tests / 1,072 XML files, zero failure/error/skip, with test results reused
+UP-TO-DATE from product `efd960dcf`; 56 tasks, 4 executed and 52 UP-TO-DATE.
+That receipt is reused evidence, not a new build or fresh execution in this B04
+scope task. Its reported evidence SHA256 is
+`4a9572ecf8facdbb561f5f1ec4675937d74d950ab0099b739abfd8b46fcb3cbf`.
+
+Independent local product-tree comparison on this branch confirms all 73,170
+non-`docs/` Git entries (paths, modes, object identities) are identical between
+`efd960dcf`, the validated #545 head, merged main `988112e17`, and this scope
+candidate. SHA256 of the NUL-terminated `git ls-tree -r -z` entries excluding
+`docs/` is, for all four:
+`127d9fe279c4f68469c82e94a4e5f5d6f0ae7fd66332f568ddbc54dd13548536`.
+Thus this documentation-only proposal introduces no product delta to that tested
+tree. This binding does not claim new native acceptance, Actions success or B04
+completion; changed product implementation still needs its own prescribed gates.
