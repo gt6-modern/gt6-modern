@@ -93,6 +93,31 @@ public final class Gt6GameTestReportSubscriber {
     private static void writeDiscovered(File dir) {
         List<TestFunction> functions = new ArrayList<>();
         GameTestRegistry.getAllTestFunctions().forEach(functions::add);
+
+        File file = new File(dir, DISCOVERED_FILE);
+        if (file.exists()) {
+            throw new IllegalStateException("Refusing to overwrite existing GameTest evidence: " + file);
+        }
+        String manifest = renderDiscoveredManifest(functions);
+        try (BufferedWriter writer = Files.newBufferedWriter(
+                file.toPath(), StandardCharsets.UTF_8, StandardOpenOption.CREATE_NEW)) {
+            writer.write(manifest);
+        } catch (IOException exception) {
+            throw new IllegalStateException("Failed to write GameTest manifest: " + file, exception);
+        }
+    }
+
+    /**
+     * The manifest text for a discovered set: one {@code name<TAB>required} line per test,
+     * sorted by test name.
+     *
+     * <p>Pure so the shape can be asserted without a GameTest server (#442). The two failure
+     * modes that would silently corrupt every later verdict — an empty registry and a
+     * duplicate id — are rejections here rather than writes.</p>
+     *
+     * @throws IllegalStateException when the set is empty or contains a duplicate id
+     */
+    static String renderDiscoveredManifest(List<TestFunction> functions) {
         if (functions.isEmpty()) {
             throw new IllegalStateException("No GameTest functions registered; refusing empty manifest");
         }
@@ -111,17 +136,32 @@ public final class Gt6GameTestReportSubscriber {
         List<TestFunction> sorted = new ArrayList<>(functions);
         sorted.sort(Comparator.comparing(TestFunction::testName));
 
-        File file = new File(dir, DISCOVERED_FILE);
-        if (file.exists()) {
-            throw new IllegalStateException("Refusing to overwrite existing GameTest evidence: " + file);
+        StringBuilder manifest = new StringBuilder();
+        for (TestFunction function : sorted) {
+            manifest.append(function.testName())
+                .append('\t')
+                .append(function.required() ? '1' : '0')
+                .append('\n');
         }
-        try (BufferedWriter writer = Files.newBufferedWriter(
-                file.toPath(), StandardCharsets.UTF_8, StandardOpenOption.CREATE_NEW)) {
-            for (TestFunction function : sorted) {
-                writer.write(function.testName() + "\t" + (function.required() ? "1" : "0") + "\n");
-            }
+        return manifest.toString();
+    }
+
+    /**
+     * Writes the completion marker, refusing to replace an existing one.
+     *
+     * <p>Separate from the reporter so a test can drive the ordering directly: the marker
+     * must only appear after the native reporter returned, because its presence is what the
+     * gate reads as "this run finished and its XML is complete".</p>
+     */
+    static void writeCompleteMarker(File marker) {
+        try {
+            Files.writeString(
+                marker.toPath(),
+                "complete\n",
+                StandardCharsets.UTF_8,
+                StandardOpenOption.CREATE_NEW);
         } catch (IOException exception) {
-            throw new IllegalStateException("Failed to write GameTest manifest: " + file, exception);
+            throw new IllegalStateException("Failed to write completion marker: " + marker, exception);
         }
     }
 
@@ -130,12 +170,12 @@ public final class Gt6GameTestReportSubscriber {
      * full failure stack traces, and writes the completion marker only after the native
      * reporter finished cleanly.
      */
-    private static final class CompositeTestReporter implements TestReporter {
+    static final class CompositeTestReporter implements TestReporter {
         private final TestReporter logging;
         private final TestReporter nativeReporter;
         private final File marker;
 
-        private CompositeTestReporter(TestReporter logging, TestReporter nativeReporter, File marker) {
+        CompositeTestReporter(TestReporter logging, TestReporter nativeReporter, File marker) {
             this.logging = logging;
             this.nativeReporter = nativeReporter;
             this.marker = marker;
@@ -160,15 +200,7 @@ public final class Gt6GameTestReportSubscriber {
         public void finish() {
             logging.finish();
             nativeReporter.finish();
-            try {
-                Files.writeString(
-                    marker.toPath(),
-                    "complete\n",
-                    StandardCharsets.UTF_8,
-                    StandardOpenOption.CREATE_NEW);
-            } catch (IOException exception) {
-                throw new IllegalStateException("Failed to write completion marker: " + marker, exception);
-            }
+            writeCompleteMarker(marker);
         }
     }
 }
