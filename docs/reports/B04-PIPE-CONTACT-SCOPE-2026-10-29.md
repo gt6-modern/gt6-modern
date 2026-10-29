@@ -245,3 +245,34 @@ This stage introduces no structural clone, no new production class, no class ove
 existing code with one 18-line contact entry. The two new native holders contain
 only test fixtures and tests. Historical uncovered methods above are not silently
 claimed covered or changed to satisfy a contact-only task.
+
+
+### Candidate integration and evidence binding
+
+- Source implementation commit `fda49766ef2d9d1eeeac7609a53d54b53729084a`, tree
+  `c7b35067f3988725562a42f3d1557fb02d8dcf2b`, passed full Java 21
+  `./gradlew test build --no-daemon --console=plain` with a 3 GiB Gradle heap,
+  two workers and the environment-CA trust store. Result: 5,196 tests in 1,072 XML
+  files, zero failures/errors/skips (core 2,222; NeoForge 2,593; migration 378;
+  localization 3). 56 tasks: 31 executed, 25 UP-TO-DATE; 4m53s. Test tasks for
+  core/NeoForge/migration executed; localization reused its unchanged results.
+- After the 13 new native cases passed, six existing native regressions passed:
+  bareTinWireContactDamages, insulatedCableNoContactDamage,
+  nativeFourChannelsHotFirst, nativeNineChannelsHotLast,
+  thermometerSixInputsProviderBeforeLava, and
+  naturalThermometerPlayerInstalledCoverStopsAndResumesFlow. The server stopped
+  normally with Gradle exit 0; all temporary forced chunks were removed.
+- Main `0029fb449469318756b473cfabfc53d27c4228dc` (#547 coordination and #548 B03
+  core) was merged without conflict, producing candidate
+  `b65be647ffb68b34eb9f462778c42bd9aa49843d`. Every one of the seven B04
+  production/test source files remains byte-identical to the native-tested
+  source. The 19 native results remain bound to that unchanged B04 source;
+  unrelated B03 native coverage is not claimed or rerun.
+- The candidate differs from this main in exactly the 11 registered paths.
+  CLAIMS is identical to main. Generated/resources remain unchanged: 51,766
+  tracked entries across neoforge/src/generated, migration/generated and
+  core/src/main/resources; SHA256 of their NUL-terminated git ls-tree listing:
+  `fb08362b2e4d8e31de7eafab9186485e3589ef95754ed76bdbc449ac36b24d29`.
+  No generator or generated content changed, so no datagen regeneration was
+  needed; build verification tasks still run. This is a stability check, not a
+  claim of two fresh datagen executions.
