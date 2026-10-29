@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 0,
+  "ingredient": {
+    "item": "gt6modern:standalone_multi_item_random_tools_995"
+  },
+  "result": {
+    "count": 1,
+    "id": "gt6modern:machine/tool_machine/32706"
+  },
+  "source": {
+    "legacyLines": "2177",
+    "legacyPath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
+    "legacySymbol": "RM.add_smelting",
+    "sourceEntryKey": "source/src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java#L2177#RM.add_smelting@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}

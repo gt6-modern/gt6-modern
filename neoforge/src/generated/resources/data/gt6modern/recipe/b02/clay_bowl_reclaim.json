@@ -1,0 +1,20 @@
+{
+  "type": "gt6modern:source_shapeless",
+  "ingredients": [
+    {
+      "ingredient": {
+        "item": "gt6modern:standalone_multi_item_random_tools_995"
+      }
+    }
+  ],
+  "result": {
+    "count": 5,
+    "id": "minecraft:clay_ball"
+  },
+  "source": {
+    "legacyLines": "119",
+    "legacyPath": "src/main/java/gregtech/items/MultiItemRandomTools.java",
+    "legacySymbol": "IL.Ceramic_Bowl_Raw",
+    "sourceEntryKey": "source/src/main/java/gregtech/items/MultiItemRandomTools.java#L119#IL.Ceramic_Bowl_Raw@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "I": {
+      "ingredient": {
+        "item": "minecraft:gold_ingot"
+      }
+    },
+    "S": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:gold"
+        },
+        "items": "gt6modern:form_stick"
+      }
+    },
+    "f": {
+      "tool": "craftingToolFile"
+    }
+  },
+  "mirrored": true,
+  "pattern": [
+    "  S",
+    " I ",
+    "S f"
+  ],
+  "result": {
+    "components": {
+      "gt6modern:tool_state": {
+        "damage": 0,
+        "energy_capacity": 0,
+        "maximum_durability": 6400,
+        "mode": "rolling_pin",
+        "primary_material": "gt6modern:gold",
+        "secondary_material": "gt6modern:gold",
+        "stored_energy": 0,
+        "version": 1,
+        "voltage": 0
+      }
+    },
+    "count": 1,
+    "id": "gt6modern:standalone_tool_rolling_pin"
+  },
+  "source": {
+    "legacyLines": "251",
+    "legacyPath": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+    "legacySymbol": "ROLLING_PIN",
+    "sourceEntryKey": "source/src/main/java/gregtech/loaders/a/Loader_Tools.java#L251#ROLLING_PIN@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}

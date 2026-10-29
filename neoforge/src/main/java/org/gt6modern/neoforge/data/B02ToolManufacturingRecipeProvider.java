@@ -162,7 +162,7 @@ public final class B02ToolManufacturingRecipeProvider implements DataProvider {
         tachometerKeys.add("C", binding(redstone));
         tachometer.add("key", tachometerKeys);
         tachometer.add("result", result("gt6modern:standalone_multi_item_random_tools_10004"));
-        return CompletableFuture.allOf(save(cache, "handheld_tachometer", tachometer), save(cache, "stone_hardhammer", stone),
+        return CompletableFuture.allOf(mortarRecipes(cache), save(cache, "handheld_tachometer", tachometer), save(cache, "stone_hardhammer", stone),
             save(cache, "iron_hammer_head", head), save(cache, "iron_hardhammer", iron),
             save(cache, "stone_anvil", anvil), save(cache, "flint_knife", knife),
             save(cache, "iron_file_head", fileHead), save(cache, "iron_file", file),
@@ -170,6 +170,45 @@ public final class B02ToolManufacturingRecipeProvider implements DataProvider {
             save(cache, "iron_screwdriver_head", screwdriverHead), save(cache, "iron_screwdriver", screwdriver),
             save(cache, "iron_saw_head", sawHead), save(cache, "iron_saw", saw),
             save(cache, "iron_bolt", bolt), save(cache, "iron_screw", screw), save(cache, "iron_wirecutter", wirecutter));
+    }
+
+    private CompletableFuture<?> mortarRecipes(CachedOutput cache) {
+        var rod = shaped("src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
+            418, "stick.addListener", List.of("X ", " f"), false);
+        var keys = new JsonObject(); keys.add("X", item("minecraft:gold_ingot")); keys.add("f", tool("craftingToolFile"));
+        rod.add("key", keys); rod.add("result", materialResult("stick", "gold"));
+        var pin = shaped(SOURCE, 251, "ROLLING_PIN", List.of("  S", " I ", "S f"), true);
+        keys = new JsonObject(); keys.add("S", material("gold", "stick"));
+        keys.add("I", item("minecraft:gold_ingot")); keys.add("f", tool("craftingToolFile"));
+        pin.add("key", keys); pin.add("result", toolResult("rolling_pin", "gold", "gold"));
+        String items = "src/main/java/gregtech/items/MultiItemRandomTools.java";
+        String machines = "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java";
+        String raw = "gt6modern:standalone_multi_item_random_tools_995";
+        String fired = "gt6modern:machine/tool_machine/32706";
+        var bowl = shaped(items, 132, "IL.Ceramic_Bowl_Raw", List.of("k R", "C C", "CCC"), false);
+        keys = new JsonObject(); keys.add("C", item("minecraft:clay_ball"));
+        keys.add("k", tool("craftingToolKnife")); keys.add("R", tool("craftingToolRollingPin"));
+        bowl.add("key", keys); bowl.add("result", result(raw));
+        var reclaim = recipe(items, 119, "IL.Ceramic_Bowl_Raw", "gt6modern:source_shapeless");
+        var inputs = new JsonArray(); inputs.add(item(raw)); reclaim.add("ingredients", inputs);
+        var clay = result("minecraft:clay_ball"); clay.addProperty("count", 5); reclaim.add("result", clay);
+        var smelting = recipe(machines, 2177, "RM.add_smelting", "minecraft:smelting");
+        smelting.add("ingredient", item(raw).get("ingredient")); smelting.add("result", result(fired));
+        smelting.addProperty("category", "misc"); smelting.addProperty("experience", 0); smelting.addProperty("cookingtime", 200);
+        // Source F,F,T permits normal furnace and blast, not smoker. Map to native 1.21 recipes.
+        var blasting = smelting.deepCopy(); blasting.addProperty("type", "minecraft:blasting"); blasting.addProperty("cookingtime", 100);
+        var mortar = shaped(machines, 2179, "MultiTileEntityMortar", List.of("P", "B"), false);
+        var iron = new JsonArray();
+        for (var profile : RuleMaterialProfiles.members("Iron")) {
+            CatalogRecipeFormResolver.resolve(profile.materialId(), "ingot", 1).ifPresent(stack ->
+                iron.add((stack.components().isEmpty() ? item(stack.itemId().toString())
+                    : material(profile.materialId().value().path(), "ingot")).get("ingredient")));
+        }
+        keys = new JsonObject(); keys.add("P", binding(iron)); keys.add("B", item(fired));
+        mortar.add("key", keys); mortar.add("result", result("gt6modern:machine/tool_machine/32735"));
+        return CompletableFuture.allOf(save(cache, "gold_stick", rod), save(cache, "gold_rolling_pin", pin),
+            save(cache, "clay_bowl", bowl), save(cache, "clay_bowl_reclaim", reclaim),
+            save(cache, "ceramic_bowl_smelting", smelting), save(cache, "ceramic_bowl_blasting", blasting), save(cache, "mortar", mortar));
     }
 
     private static JsonObject assembledTool(int line, String symbol, String form) {

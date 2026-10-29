@@ -23,6 +23,7 @@ public final class ToolCraftingStateAdapter {
             case "softhammer" -> "craftingToolSoftHammer".equals(legacyToolName);
             case "scissors" -> "craftingToolScissors".equals(legacyToolName);
             case "bending_cylinder" -> "craftingToolBendingCylinder".equals(legacyToolName);
+            case "rolling_pin" -> "craftingToolRollingPin".equals(legacyToolName);
             default -> false;
         };
     }
@@ -34,6 +35,7 @@ public final class ToolCraftingStateAdapter {
         long cost = switch (form) {
             case "hardhammer", "file", "wirecutter" -> 400;
             case "screwdriver" -> 400;
+            case "rolling_pin" -> 50;
             case "wrench", "softhammer" -> 800;
             default -> 100;
         };
@@ -48,6 +50,7 @@ public final class ToolCraftingStateAdapter {
                 case "knife", "screwdriver" -> 5;
                 case "wrench" -> 17;
                 case "scissors" -> 11;
+                case "rolling_pin" -> 9;
                 default -> 17;
             };
             ItemStack scrap = new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(
@@ -65,7 +68,7 @@ public final class ToolCraftingStateAdapter {
     private static boolean isCraftingForm(String form) {
         return switch (form) {
             case "hardhammer", "file", "wirecutter", "saw", "axe", "knife",
-                "screwdriver", "wrench", "softhammer", "scissors", "bending_cylinder" -> true;
+                "screwdriver", "wrench", "softhammer", "scissors", "bending_cylinder", "rolling_pin" -> true;
             default -> false;
         };
     }
