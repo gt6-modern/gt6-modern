@@ -1623,3 +1623,9 @@ Ordinary removal disposal, foam, melting/fire and the remaining hazard guards
 are still open. Real cold GAS remains B12's prerequisite. Registered 329 K gas
 fixtures establish this stage's behavior without claiming a nuclear acquisition
 chain, process restart or MP01. Evidence: `reports/B04-FLUID-PIPE-GAS-LEAK-STAGE-2026-10-29.md`.
+
+Gas-leak sound uses the existing modern lava-extinguish event at volume 0.5 and
+pitch 2. This preserves the fizz cue, not UT.Sounds' legacy volume-1 client pitch
+sequence / two-tick client sound deduplication (UT.java:2720–2732 and
+PacketSound.process). That old client sound scheduler is not introduced here;
+range, debit and damage semantics are independent of sound presentation.

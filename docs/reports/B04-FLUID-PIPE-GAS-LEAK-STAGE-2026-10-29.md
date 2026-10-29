@@ -223,3 +223,43 @@ records all twelve exact paths and unchanged resources; `final-receipt.json`
 records per-module totals, JAR and tested tree. Per-module XML archives retain
 raw test results. No pending implementation blocker; independent product review
 and parent-managed merge remain required.
+
+### B03 integration verification
+
+Parent reported merged B03 world adapter #553 at
+`ee44794f82435cea5cd57ecb136e2866babb2259` after the standalone candidate was
+validated. Integrated it without conflicts in
+`665b28f9170efb8a8805394508207a4bb979a32a`, tree
+`cc806b4e6544e3331c3369324ab96d101230385c`. Its 24 paths are disjoint; relative
+to this new main, B04 still changes exactly the registered twelve paths.
+
+The first combined build failed because two Gradle invocations concurrently
+compiled into the same build/classes directory: javac reported missing existing
+class files while the other compile regenerated them. Raw failure is preserved
+in `combined-test-build.log`; this is not reported as successful validation.
+Stopped concurrent build work and completed native compilation before the
+serial combined build below. No source workaround or unrelated edit was made.
+
+Sound presentation is an explicit adaptation: modern lava-extinguish, volume
+0.5/pitch 2, instead of the legacy UT.Sounds volume-1 client pitch sequence and
+PacketSound two-tick client deduplication. No client audio audition or identical
+legacy sound scheduling is claimed; see the gas-leak decision clarification.
+
+Serial combined Java 21 `./gradlew test build` passed in 4m12s:
+56 tasks, 7 executed/49 UP-TO-DATE. Total 5,364 tests in 1,080 XML suites,
+zero failures/errors/skips: core 2,377; NeoForge 2,603; migration 381;
+localization 3. NeoForge reran; unchanged other-module successful results reused.
+All four new native methods passed again on combined commit `665b28f917` and
+that dedicated server exited successfully. Five prior contact regression receipts
+remain attributed to the preceding B04 product; no unrelated native rerun.
+
+Combined JAR: 43,284,141 bytes, SHA256
+`e94d080ef15312188a8bb1e2af8b39115c627a0c454e610cc1a22c7b4c72965a`.
+Combined non-doc tree listing SHA256:
+`18e761eda4aaf53039f055ccff47fe0346a7785cb22095a7a4bbdad6b19ceb8f`.
+`combined-source-binding.json` confirms the twelve-path scope and zero B03 overlap
+or generated/resource delta against `ee44794f8`. `final-receipt.json`, archived
+XML, `combined-serial-test-build.log`, `native-combined.log` and
+`native-combined-results.jsonl` retain exact results. Final receipt edits affect
+only this report and the decision clarification, preserving tested product bytes.
+The temporary compile-output conflict is resolved; no pending blocker.
