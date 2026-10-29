@@ -1,0 +1,77 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "D": {
+      "ingredient": {
+        "tag": "c:dyes/red"
+      }
+    },
+    "G": {
+      "ingredient": {
+        "item": "minecraft:glass_pane"
+      }
+    },
+    "P": {
+      "ingredient": [
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:copper"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:annealed_copper"
+          },
+          "items": "gt6modern:form_plate"
+        }
+      ]
+    },
+    "Q": {
+      "ingredient": [
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:mercury"
+          },
+          "items": "gt6modern:form_dust"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:mercury"
+          },
+          "items": "gt6modern:form_ingot"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:mercury"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "item": "gt6modern:standalone_multi_item_bottles_32765"
+        }
+      ]
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    " GD",
+    "GQG",
+    "PG "
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:standalone_multi_item_random_tools_10000"
+  },
+  "source": {
+    "legacyLines": "534",
+    "legacyPath": "src/main/java/gregtech/items/MultiItemRandomTools.java",
+    "legacySymbol": "IL.Thermometer_Quicksilver",
+    "sourceEntryKey": "source/src/main/java/gregtech/items/MultiItemRandomTools.java#L534#IL.Thermometer_Quicksilver@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}

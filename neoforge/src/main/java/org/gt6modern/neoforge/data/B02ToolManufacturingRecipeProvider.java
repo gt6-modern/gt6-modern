@@ -162,7 +162,7 @@ public final class B02ToolManufacturingRecipeProvider implements DataProvider {
         tachometerKeys.add("C", binding(redstone));
         tachometer.add("key", tachometerKeys);
         tachometer.add("result", result("gt6modern:standalone_multi_item_random_tools_10004"));
-        return CompletableFuture.allOf(mortarRecipes(cache), save(cache, "handheld_tachometer", tachometer), save(cache, "stone_hardhammer", stone),
+        return CompletableFuture.allOf(thermometerRecipe(cache), mortarRecipes(cache), save(cache, "handheld_tachometer", tachometer), save(cache, "stone_hardhammer", stone),
             save(cache, "iron_hammer_head", head), save(cache, "iron_hardhammer", iron),
             save(cache, "stone_anvil", anvil), save(cache, "flint_knife", knife),
             save(cache, "iron_file_head", fileHead), save(cache, "iron_file", file),
@@ -170,6 +170,31 @@ public final class B02ToolManufacturingRecipeProvider implements DataProvider {
             save(cache, "iron_screwdriver_head", screwdriverHead), save(cache, "iron_screwdriver", screwdriver),
             save(cache, "iron_saw_head", sawHead), save(cache, "iron_saw", saw),
             save(cache, "iron_bolt", bolt), save(cache, "iron_screw", screw), save(cache, "iron_wirecutter", wirecutter));
+    }
+
+    private CompletableFuture<?> thermometerRecipe(CachedOutput cache) {
+        var recipe = shaped("src/main/java/gregtech/items/MultiItemRandomTools.java", 534,
+            "IL.Thermometer_Quicksilver", List.of(" GD", "GQG", "PG "), false);
+        var keys = new JsonObject();
+        var copper = new JsonArray();
+        for (var profile : RuleMaterialProfiles.members("Cu")) {
+            CatalogRecipeFormResolver.resolve(profile.materialId(), "plate", 1).ifPresent(stack ->
+                copper.add(material(profile.materialId().value().path(), "plate").get("ingredient")));
+        }
+        keys.add("P", binding(copper));
+        keys.add("G", item("minecraft:glass_pane"));
+        var dye = new JsonObject(); dye.addProperty("tag", "c:dyes/red"); keys.add("D", binding(dye));
+        var mercury = new JsonArray();
+        // LoaderOreDictReRegistrations492-499: only source-listed, resolvable forms.
+        // raw_ore_chunk is not ore_raw; absent gem forms must not be invented.
+        for (String form : List.of("ore_raw", "gem_flawless", "gem", "dust", "ingot", "plate", "plate_gem", "crystal")) {
+            CatalogRecipeFormResolver.resolve(MaterialId.gt6Modern("mercury"), form, 1).ifPresent(stack ->
+                mercury.add(material("mercury", form).get("ingredient")));
+        }
+        mercury.add(item("gt6modern:standalone_multi_item_bottles_32765").get("ingredient"));
+        keys.add("Q", binding(mercury)); recipe.add("key", keys);
+        recipe.add("result", result("gt6modern:standalone_multi_item_random_tools_10000"));
+        return save(cache, "handheld_thermometer", recipe);
     }
 
     private CompletableFuture<?> mortarRecipes(CachedOutput cache) {

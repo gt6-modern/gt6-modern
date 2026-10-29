@@ -12,6 +12,15 @@ import net.minecraft.resources.ResourceLocation;
 import org.junit.jupiter.api.Test;
 
 class Gt6ItemsTest {
+    @Test void mercuryBottleReturnsOneGlassBottleAndKeepsSourceStackLimit() {
+        var bottle=new net.minecraft.world.item.ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(
+            ResourceLocation.parse("gt6modern:standalone_multi_item_bottles_32765")),2);
+        assertFalse(bottle.isEmpty());assertEquals(64,bottle.getMaxStackSize());
+        var empty=bottle.getCraftingRemainingItem();
+        assertTrue(empty.is(net.minecraft.world.item.Items.GLASS_BOTTLE));assertEquals(1,empty.getCount());
+        assertEquals(2,bottle.getCount());
+    }
+
     @Test
     void deferredItemsExactlyMatchTheApprovedStarterPlan() {
         Set<ResourceLocation> planned = StarterRegistrationPlan.materialFormItems().stream()
