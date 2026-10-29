@@ -159,3 +159,62 @@ molten alloy/seed, machines and energy are supplied boundaries, not acquisition.
 [The stage report](B02-REDSTONE-CRYSTAL-SUPPLY-2026-10-27.md) tracks concrete methods and pending gates.
 This checkpoint is not a native/full-CI pass or complete B01 survival closure;
 B00 remains complete and broad B05/B07 cryo-tower work is outside this scope.
+
+
+## 2026-10-29 收尾证据核对（不是整包完成声明）
+
+### 正式边界与最小下一阶段
+
+当前 main 为 `d97958026861da403eb59e520d707845d59cede1`。正式计划 B01 的
+DoD 是自然发现/开采/正确材料、固定 seed/config/顺序零差异，以及存取档、
+掉落和适用自动化资源/呈现；高级零件制造依赖 B02。B05 化工、B07 低温塔
+及 B11 全生存可达性不能递归变成 B01 的新实现范围。
+因此本次只追加后续证据、核对其适用性，不修改产品，不宣称 B01 完成。
+气体、精炼材料、机器和能量仍是明确供应接口，不称自然取得。
+
+### 已合阶段的后续事实
+
+- [#511 最终回执](https://github.com/gt6-modern/gt6-modern/pull/511#issuecomment-6447213852)：
+  head `2c5e36bd4e9836f6da1d229a47e4543d7b81a321`，CI40532539453，5153 项零失败/错误/跳过。
+  真实制造、1 控制器/9 钻头/35 墙的付费放置、天然基岩开采和重启准备已通过。
+  独立重启原始观察器仍为 FAILED observation timeout；另存的精确方法 metadata、
+  vanilla lime、不同进程 UUID、相同 checkpoint 与实际保存产物证明 native 断言完成。
+  不能把观察器结果改成 PASS。该回执取代上文当时的 lifecycle pending，不抹掉失败。
+- [#515 最终回执](https://github.com/gt6-modern/gt6-modern/pull/515#issuecomment-6449045507)：
+  head `d80011d51f84a061285e315440b92e457d0517d6`，CI40547916501，5161 项零失败/错误/跳过。
+  正常 furnace/工具制造与重启准备通过；独立 verify 原始观察器为 INTERRUPTED，
+  另存世界证据证明真实 callback、精确方法/lime/进程身份、32 铁锭、1 空发射器及工具损耗。
+  这不是重新运行，也不是将原始观察器改记 PASS。
+- [#519 维护者决定](https://github.com/gt6-modern/gt6-modern/pull/519#issuecomment-6485674743)：
+  head `329e47823128d29c4b57e7d9963608949e730646` 的普通复审干净，CI194/40579006263
+  5164 项零失败/错误/跳过。2026-10-29 接受已有验证并豁免剩余长时 native 门，
+  已合入上述 main。中断后外部 545680 HU 与存档 542688 HU 相差 2992，续验曾被拒绝；
+  仍不是 native PASS，不再重跑此项，也不扩大豁免到其他测试。
+
+### 本工作区实际完成的验证
+
+- 已 fetch main、核对唯一工作树与开放 PR；仅 #520 开放，未触碰其共享入口。
+- 已恢复固定 legacy submodule `3703e40308c8c030763fd6297dea8b210d2a77b1`；
+  工作区未带入旧 world/raw logs。本次依据远端回执，不声称重新读取旧 MCA/NBT。
+- 当前三份 #511 native fixture SHA256 逐一等于最终回执：advanced manufacturing
+  `20212e0fe9be45dff92d54d416e80f1b3f5b20130af174605874e5705621e4c2`；natural drill
+  `f79233d6ea0dab75387acc03b8783d6b7bf92952b24c38f35908ddb4ded0148f`；drill lifecycle
+  `b288e6180090ee5884cfb3288225fbfa506df57e65d95482423a724e9aab1be3`。
+- #515 head 至当前 main 的 ToolCraftingTransaction、手工具 supply/lifecycle 三文件无差异。
+  #519 head 至 main 全树无文件差异。上述是源码适用性证据，不是新 native 运行。
+- ordinary9 基线 `76cde87338d3d37027844e8b35b8b88fdf05aa87` 至当前 main 的
+  core material、NeoForge worldgen、worldgen data 与 biome modifier 路径无差异；
+  QA 目录存在四个其他改动，不宣称整个 QA/调用图都相同或整个旧验收自动适用。
+- 本次未运行 Gradle/native/datagen；这是两文件文档候选，既有 CI 结果按原 head 归属。
+
+### 尚待收口
+
+独立核对 B01 完整验收矩阵与当前组合变更的对应关系，尤其共享运行时变化是否
+影响旧自然资源、保存/卸载或资源呈现证据；明确必要的补验后才申请整包状态转换。
+没有发现需要在本阶段新增低温塔的 B01 条款。现有 EU→CU cooler 分派存在于
+EnergyConverterBlockEntity；17111 低温塔消费者缺口属于 B07，氦氖上游属 B05/B07，
+此次不实现或声称其可达。不重复 #511/#515/#519 已交付功能。
+
+本阶段无生产类变化、无新增测试可达性或结构克隆；LEGACY_MAPPING、DECISIONS、
+PARITY_MATRIX 不变。B01 保持 ACTIVE，B11 不解锁。下一阶段为上述 B01 收尾判定，
+之后按用户顺序推进 B02；新产品范围先登记并审查合入。
