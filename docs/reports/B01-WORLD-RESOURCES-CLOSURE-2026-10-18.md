@@ -159,3 +159,129 @@ molten alloy/seed, machines and energy are supplied boundaries, not acquisition.
 [The stage report](B02-REDSTONE-CRYSTAL-SUPPLY-2026-10-27.md) tracks concrete methods and pending gates.
 This checkpoint is not a native/full-CI pass or complete B01 survival closure;
 B00 remains complete and broad B05/B07 cryo-tower work is outside this scope.
+
+
+## 2026-10-29 收尾证据核对（不是整包完成声明）
+
+### 正式边界与最小下一阶段
+
+当前 main 为 `d97958026861da403eb59e520d707845d59cede1`。正式计划 B01 的
+DoD 是自然发现/开采/正确材料、固定 seed/config/顺序零差异，以及存取档、
+掉落和适用自动化资源/呈现；高级零件制造依赖 B02。B05 化工、B07 低温塔
+及 B11 全生存可达性不能递归变成 B01 的新实现范围。
+因此本次只追加后续证据、核对其适用性，不修改产品，不宣称 B01 完成。
+气体、精炼材料、机器和能量仍是明确供应接口，不称自然取得。
+
+### 已合阶段的后续事实
+
+- [#511 最终回执](https://github.com/gt6-modern/gt6-modern/pull/511#issuecomment-6447213852)：
+  head `2c5e36bd4e9836f6da1d229a47e4543d7b81a321`，CI40532539453，5153 项零失败/错误/跳过。
+  真实制造、1 控制器/9 钻头/35 墙的付费放置、天然基岩开采和重启准备已通过。
+  独立重启原始观察器仍为 FAILED observation timeout；另存的精确方法 metadata、
+  vanilla lime、不同进程 UUID、相同 checkpoint 与实际保存产物证明 native 断言完成。
+  不能把观察器结果改成 PASS。该回执取代上文当时的 lifecycle pending，不抹掉失败。
+- [#515 最终回执](https://github.com/gt6-modern/gt6-modern/pull/515#issuecomment-6449045507)：
+  head `d80011d51f84a061285e315440b92e457d0517d6`，CI40547916501，5161 项零失败/错误/跳过。
+  正常 furnace/工具制造与重启准备通过；独立 verify 原始观察器为 INTERRUPTED，
+  另存世界证据证明真实 callback、精确方法/lime/进程身份、32 铁锭、1 空发射器及工具损耗。
+  这不是重新运行，也不是将原始观察器改记 PASS。
+- [#519 维护者决定](https://github.com/gt6-modern/gt6-modern/pull/519#issuecomment-6485674743)：
+  head `329e47823128d29c4b57e7d9963608949e730646` 的普通复审干净，CI194/40579006263
+  5164 项零失败/错误/跳过。2026-10-29 接受已有验证并豁免剩余长时 native 门，
+  已合入上述 main。中断后外部 545680 HU 与存档 542688 HU 相差 2992，续验曾被拒绝；
+  仍不是 native PASS，不再重跑此项，也不扩大豁免到其他测试。
+
+### 本工作区实际完成的验证
+
+- 已 fetch main、核对唯一工作树与开放 PR；仅 #520 开放，未触碰其共享入口。
+- 已恢复固定 legacy submodule `3703e40308c8c030763fd6297dea8b210d2a77b1`；
+  工作区未带入旧 world/raw logs。本次依据远端回执，不声称重新读取旧 MCA/NBT。
+- 当前三份 #511 native fixture SHA256 逐一等于最终回执：advanced manufacturing
+  `20212e0fe9be45dff92d54d416e80f1b3f5b20130af174605874e5705621e4c2`；natural drill
+  `f79233d6ea0dab75387acc03b8783d6b7bf92952b24c38f35908ddb4ded0148f`；drill lifecycle
+  `b288e6180090ee5884cfb3288225fbfa506df57e65d95482423a724e9aab1be3`。
+- #515 head 至当前 main 的 ToolCraftingTransaction、手工具 supply/lifecycle 三文件无差异。
+  #519 head 至 main 全树无文件差异。上述是源码适用性证据，不是新 native 运行。
+- ordinary9 基线 `76cde87338d3d37027844e8b35b8b88fdf05aa87` 至当前 main 的
+  core material、NeoForge worldgen、worldgen data 与 biome modifier 路径无差异；
+  QA 目录存在四个其他改动，不宣称整个 QA/调用图都相同或整个旧验收自动适用。
+- 本次未运行 Gradle/native/datagen；这是两文件文档候选，既有 CI 结果按原 head 归属。
+
+### 尚待收口
+
+独立核对 B01 完整验收矩阵与当前组合变更的对应关系，尤其共享运行时变化是否
+影响旧自然资源、保存/卸载或资源呈现证据；明确必要的补验后才申请整包状态转换。
+没有发现需要在本阶段新增低温塔的 B01 条款。现有 EU→CU cooler 分派存在于
+EnergyConverterBlockEntity；17111 低温塔消费者缺口属于 B07，氦氖上游属 B05/B07，
+此次不实现或声称其可达。不重复 #511/#515/#519 已交付功能。
+
+本阶段无生产类变化、无新增测试可达性或结构克隆；LEGACY_MAPPING、DECISIONS、
+PARITY_MATRIX 不变。B01 保持 ACTIVE，B11 不解锁。下一阶段为上述 B01 收尾判定，
+之后按用户顺序推进 B02；新产品范围先登记并审查合入。
+
+### 2026-10-29 当前组合验收矩阵与共享变更核查
+
+对照 ordinary9 基线 `76cde87338d3d37027844e8b35b8b88fdf05aa87` 与
+`d97958026861da403eb59e520d707845d59cede1`，本次只读结果如下；没有启动新 native。
+
+| 正式 B01 条款 | 已有证据与当前适用性 | 收尾处理 |
+| --- | --- | --- |
+| 三维度资源发现、固定种子/配置/顺序零差异 | 2026-10-08 验收报告记录三维度 exact digest、total/max delta=0；2026-10-19 ordinary9 报告记录后续适用性核对。当前 worldgen/data/biome modifier 无差异 | 保留原候选归属；未发现生成规则变化要求重跑三世界 |
+| 正确材料、自然开采、掉落 | ordinary9 的主世界/下界基岩、G02/G04 自然取得及树产品证据；当前相关生产源码未变 | 沿用明确记录的历史结果，不声称本环境重跑 |
+| 存取档、区块卸载、无重复 | ordinary9 与 #511 的实际卸载/独立重启回执；#511 verify 原始观察失败与另存 native 成功证明分开 | 保留观察失败；#519 豁免不扩大到此处 |
+| 探矿器和钻机端点消费者 | #462 的 24+3 定向结果；#511 实际制造→付费放置→天然基岩；#515 工具消费者 | B02 供材阶段已合；供应精炼原料/机器/能量界面保持显式 |
+| 自动化资源/呈现 | B01VisualResourcesTest 验证探矿器、泉及资源；后续 FormOreHostModelsTest 覆盖实际 vanilla 纹理、柱形顶面及提交模型与 provider 输出一致 | 当前普通 CI 必须覆盖现有测试；不能只把旧视觉证据套到修复后的模型 |
+| 手动客户端/真实多人 | B01 手动客户端视觉既有豁免；多人独立 MP01 | 不增加门槛，不伪称 PASS |
+| 全包状态 | 当前仅文档候选，普通复审及当前 CI 尚待 | 保持 ACTIVE，不解锁 B11 |
+
+源码核查的可复现边界：在 core/neoforge 的 `src/main/java` 中选择路径含
+`worldgen`、`BedrockDrill`、`Prospector`、`SurfaceRock`、`OreBlock`、`Spring`
+或 `LayerStone`，排除 `/gametest/`，共 210 个生产文件；逐 Git blob 比较无变化。
+这是一组明确的领域文件，不声称覆盖全部传递依赖。额外读取共享变更：
+
+- MachineBlockEntity、BedrockDrillRuntime、B01NaturalBedrockLifecycleGameTests、
+  B01WorldResourceAcquisitionGameTests 未变；B01 endpoint recipes/provider 未变。
+- Gt6Blocks 增加 terminal-resolution/family 注册过滤；解码前后机器目录，
+  17999/18103/18026/20332 四整行逐字一致，均为 MIGRATED，所属原有 family
+  未被改为不注册。新 SteamTurbine/CustomGearbox 专用分派不匹配这些 B01 行。
+- Gt6BlockEntities/Gt6MachineCapabilities 新增涡轮/齿轮箱类型与 capability，
+  没有替换 B01 的通用机器/多方块端口。MachineBlock 的新遮挡分支仅 crossing/portal。
+- BasicProcessingConfig 只新增 laserengraver、rollingmill、crystallisationcrucible
+  三个 map alias；FormingRecipeBootstrap 添加高级制造域，已有 B01 域保留。
+  #511 实际制造后的共享 machine/registration 差异只剩 ToolCraftingTransaction；
+  该变更已有 #515 后续实机/重启回执，当前字节不变。
+- FormOreHostCatalog/Provider 的 basalt 顶面/侧面修复确实影响矿石呈现。
+  现有测试 `providerOutputEqualsTheCommittedModels`、
+  `everyReferencedHostTextureExistsInTheVanillaResourcePack`、
+  `columnHostsCarryTheirEndTextureOnVerticalFaces` 精确覆盖该变化，不新造重复测试。
+
+结论：本次核查没有证实新的 B01 产品缺陷，不申请产品写入扩围。
+最小剩余交付为文档候选的独立复审和当前普通 CI，以及主线程对上述矩阵的
+整包状态裁定。CI 查询 `gh run list --branch agent/dot/b01-closure-evidence-20261029`
+被 api.github.com 返回 Forbidden；没有 dispatch、没有新 run URL，已交主线程处理。
+这不是测试失败，也不是 CI PASS。已有 #519 的 CI194 仍仅归属其原提交。
+
+
+### B01 结项裁定与主线状态转换
+
+**裁定：按正式 B01 范围，现有实现、已合阶段验收及明确豁免覆盖全部功能 DoD；
+本轮没有剩余产品实现缺口。** 上表逐项给出最终证据及适用性，不把天然氦氖、
+化学精炼或完整机器/供能取得当成 B01 新缺陷。其职责分别归 B05 化工、B07
+专用多方块、B02 制造、B03 动力；全部内容天然可达的组合门归 B11。
+B01 仍须如实披露测试供应界面，不能把本结项裁定宣传为完整生存工业链完成。
+
+当前状态由 ACTIVE 改为 **DELIVERED_PR（#521 结项候选）**，因为已无在写产品，
+剩余工作是最终文档提交的独立复审、普通 CI 和合入后的主线一致性确认。
+不是继续无限制收集证据。当前 CI 应运行仓库现有完整检查；本轮没有依据要求
+重跑已有效的自然世界/固定顺序审计，也不允许重启 #519 已豁免的长时运行。
+
+这三个门通过后，主线程可将唯一 B01 当前行转为 **COMPLETE_ON_MAIN**，填写
+实际合并 SHA、最终 CI run 和独立审查回执，释放本次两文件窗口；无需追加产品 PR。
+不在这些事实发生前预填 SHA、伪称 CI 成功或提前写 COMPLETE_ON_MAIN。
+此为准备好的明确状态转换条件，不要求用户再次批准已授权的 B01 收尾。
+B11 仍因其他交付包未完成而不解锁。
+
+本节冻结 #521 的最终文档范围：CLAIMS 与本报告，产品不变。
+早先 api.github.com 的 Forbidden 只描述该 CLI 查询；主线程已找到可用 CI
+执行入口，该执行阻塞已解除。最终 CI/复审由主线程对冻结提交各启动一次。
+下一工作转为独立 B02 范围登记，不再把 B02 产品或规划混入本 PR。
