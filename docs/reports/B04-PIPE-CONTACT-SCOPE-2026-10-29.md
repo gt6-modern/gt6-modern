@@ -228,12 +228,17 @@ implementations (unchanged) map as follows:
 | --- | --- |
 | PipeFluidHandler.getTanks, fill, getFluidInTank, drain | CatalogFluidPipeRuntimeTest.nineChannelFillAndOverflowAndCopiesImmutable; quadrupleFillAndDrainNamedChannel |
 | PipeFluidHandler.getTankCapacity, isFluidValid | B04FluidPipeThermalGameTests.readAndSimulateArePure |
-| pumpSource.getTanks, getFluidInTank, getTankCapacity, isFluidValid, fill | Not individually exercised by this contact stage; unchanged transactional adapter delegates to the existing sided handler. |
+| pumpSource.getTanks | Not individually exercised by this contact stage; unchanged transactional adapter. |
+| pumpSource.getFluidInTank | Not individually exercised by this contact stage; unchanged transactional adapter. |
+| pumpSource.getTankCapacity | Not individually exercised by this contact stage; unchanged transactional adapter. |
+| pumpSource.isFluidValid | Not individually exercised by this contact stage; unchanged transactional adapter. |
+| pumpSource.fill | Not individually exercised by this contact stage; unchanged transactional adapter. |
 | pumpSource.drain(int) | Not separately exercised by this contact stage; unchanged simulation-only untyped debit path. |
 | pumpSource.drain(FluidStack), restoreExactly | CatalogFluidPipeRuntimeTest.pumpRollbackReturnsOnlyTheMatchingOriginalChannel |
 | pumpSource.close | CatalogFluidPipeRuntimeTest.pumpSessionRejectsClosedOrReplacedOwnership |
 | drainTarget.fill, commit, close | DrainCoverOwnedTargetTest.catalogRollbackStaysOnOriginalChannelAndRestoresExactReceivedMask; anyIsOneOwnedPathAndDoesNotInventAReceivedDirection |
-| cauldron adapter current, set | Not individually attributed by this stage; unchanged existing cauldron adapter. |
+| cauldron adapter current | Not individually attributed by this stage; unchanged existing cauldron adapter. |
+| cauldron adapter set | Not individually attributed by this stage; unchanged existing cauldron adapter. |
 
 This stage introduces no structural clone, no new production class, no class over
 800 lines, and no registry or framework. The already-large fluid runtime remains
