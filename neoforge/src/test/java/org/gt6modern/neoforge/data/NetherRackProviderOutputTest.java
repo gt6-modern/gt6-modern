@@ -156,6 +156,49 @@ class NetherRackProviderOutputTest {
             "provider output size must be one blockstate plus one model per payload");
     }
 
+    @Test
+    @org.junit.jupiter.api.Timeout(15)
+    void recordingCacheRetainsEveryConcurrentWrite() throws Exception {
+        // saveStable invokes this cache from multiple background workers. Distinct
+        // paths must retain both their map entries and exact serialized content.
+        int writers = 8;
+        int entriesPerWriter = 256;
+        var executor = java.util.concurrent.Executors.newFixedThreadPool(writers);
+        try {
+            for (int round = 0; round < 4; round++) {
+                RecordingCache cache = new RecordingCache();
+                var ready = new java.util.concurrent.CountDownLatch(writers);
+                var start = new java.util.concurrent.CountDownLatch(1);
+                List<java.util.concurrent.Future<?>> writes = new ArrayList<>();
+                for (int writer = 0; writer < writers; writer++) {
+                    int worker = writer;
+                    writes.add(executor.submit(() -> {
+                        ready.countDown();
+                        assertTrue(start.await(5, java.util.concurrent.TimeUnit.SECONDS));
+                        for (int entry = 0; entry < entriesPerWriter; entry++) {
+                            String key = "assets/gt6modern/models/concurrent/" + worker + "_" + entry + ".json";
+                            cache.writeIfNeeded(Path.of(key), key.getBytes(StandardCharsets.UTF_8),
+                                com.google.common.hash.HashCode.fromInt(entry));
+                        }
+                        return null;
+                    }));
+                }
+                assertTrue(ready.await(5, java.util.concurrent.TimeUnit.SECONDS));
+                start.countDown();
+                for (var write : writes) write.get(5, java.util.concurrent.TimeUnit.SECONDS);
+                assertEquals(writers * entriesPerWriter, cache.entries().size());
+                for (int writer = 0; writer < writers; writer++) {
+                    for (int entry = 0; entry < entriesPerWriter; entry++) {
+                        String key = "assets/gt6modern/models/concurrent/" + writer + "_" + entry + ".json";
+                        assertEquals(key, cache.entries().get(key));
+                    }
+                }
+            }
+        } finally {
+            executor.shutdownNow();
+        }
+    }
+
     // ------------------------------------------------------------------ helpers
 
     /** The committed text for a provider-relative path, or {@code null} if absent. */
@@ -209,7 +252,9 @@ class NetherRackProviderOutputTest {
      * so the comparison sees exactly the provider's own output.
      */
     private static final class RecordingCache implements net.minecraft.data.CachedOutput {
-        private final java.util.Map<String, String> entries = new java.util.LinkedHashMap<>();
+        // DataProvider.saveStable calls writeIfNeeded concurrently; join only orders later reads.
+        private final java.util.Map<String, String> entries =
+            java.util.Collections.synchronizedMap(new java.util.LinkedHashMap<>());
 
         @Override
         public void writeIfNeeded(
