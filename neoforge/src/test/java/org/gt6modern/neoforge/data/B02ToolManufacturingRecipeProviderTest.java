@@ -19,7 +19,7 @@ class B02ToolManufacturingRecipeProviderTest {
         var folder = root.resolve("data/gt6modern/recipe/b02");
         List<Path> paths;
         try (var files = Files.walk(root)) { paths = files.filter(Files::isRegularFile).sorted().toList(); }
-        assertEquals(17, paths.size());
+        assertEquals(24, paths.size());
         var before = new java.util.ArrayList<String>();
         for (var path : paths) before.add(Files.readString(path));
         var stone = read(folder, "stone_hardhammer");
@@ -95,13 +95,13 @@ class B02ToolManufacturingRecipeProviderTest {
                 + "#" + source.get("legacySymbol").getAsString() + "@3703e40308c8c030763fd6297dea8b210d2a77b1",
                 source.get("sourceEntryKey").getAsString());
         }
-        // All sixteen previously delivered contracts must remain byte-for-byte unchanged.
+        // All seventeen previously delivered contracts must remain byte-for-byte unchanged.
         var committed = Path.of(System.getProperty("gt6modern.repoRoot"))
             .resolve("neoforge/src/generated/resources/data/gt6modern/recipe/b02");
         for (var name : List.of("stone_hardhammer", "iron_hammer_head", "iron_hardhammer",
                 "stone_anvil", "flint_knife", "iron_file_head", "iron_file", "iron_stick", "iron_wrench",
                 "iron_screwdriver_head", "iron_screwdriver", "iron_saw_head", "iron_saw",
-                "iron_bolt", "iron_screw", "iron_wirecutter"))
+                "iron_bolt", "iron_screw", "iron_wirecutter", "handheld_tachometer"))
             assertArrayEquals(Files.readAllBytes(committed.resolve(name + ".json")), Files.readAllBytes(folder.resolve(name + ".json")));
         provider.run(CachedOutput.NO_CACHE).join();
         try (var files = Files.walk(root)) { assertEquals(paths, files.filter(Files::isRegularFile).sorted().toList()); }
@@ -193,6 +193,44 @@ class B02ToolManufacturingRecipeProviderTest {
         assertEquals("source/src/main/java/gregtech/items/MultiItemRandomTools.java#L537#IL.Tacho_Meter@3703e40308c8c030763fd6297dea8b210d2a77b1",
             source.get("sourceEntryKey").getAsString());
         assertEquals("537", source.get("legacyLines").getAsString());
+    }
+
+    @Test void mortarChainKeepsGoldClayFurnaceFlagsAndIronFamily(@TempDir Path root) throws Exception {
+        new B02ToolManufacturingRecipeProvider(new PackOutput(root)).run(CachedOutput.NO_CACHE).join();
+        var folder=root.resolve("data/gt6modern/recipe/b02");
+        var rod=read(folder,"gold_stick"); assertRows(rod,List.of("X "," f"),false);
+        assertEquals("minecraft:gold_ingot",ingredient(rod,"X").get("item").getAsString());
+        assertToolBinding(rod,"f","craftingToolFile");
+        assertEquals("gt6modern:gold",rod.getAsJsonObject("result").getAsJsonObject("components").get("gt6modern:material_id").getAsString());
+        var pin=read(folder,"gold_rolling_pin"); assertRows(pin,List.of("  S"," I ","S f"),true);
+        assertTool(pin,"rolling_pin","gold","gold",6400); assertToolBinding(pin,"f","craftingToolFile");
+        assertEquals("gt6modern:gold",ingredient(pin,"S").getAsJsonObject("components").get("gt6modern:material_id").getAsString());
+        var bowl=read(folder,"clay_bowl"); assertRows(bowl,List.of("k R","C C","CCC"),false);
+        assertToolBinding(bowl,"k","craftingToolKnife"); assertToolBinding(bowl,"R","craftingToolRollingPin");
+        assertEquals("minecraft:clay_ball",ingredient(bowl,"C").get("item").getAsString());
+        assertEquals("gt6modern:standalone_multi_item_random_tools_995",bowl.getAsJsonObject("result").get("id").getAsString());
+        var reclaim=read(folder,"clay_bowl_reclaim");
+        assertEquals("gt6modern:source_shapeless",reclaim.get("type").getAsString());
+        assertEquals(1,reclaim.getAsJsonArray("ingredients").size());
+        assertEquals("minecraft:clay_ball",reclaim.getAsJsonObject("result").get("id").getAsString());
+        assertEquals(5,reclaim.getAsJsonObject("result").get("count").getAsInt());
+        for(var kind:List.of("smelting","blasting")) {
+            var fired=read(folder,"ceramic_bowl_"+kind);
+            assertEquals("minecraft:"+kind,fired.get("type").getAsString());
+            assertEquals("gt6modern:standalone_multi_item_random_tools_995",fired.getAsJsonObject("ingredient").get("item").getAsString());
+            assertEquals("gt6modern:machine/tool_machine/32706",fired.getAsJsonObject("result").get("id").getAsString());
+            assertEquals(0,fired.get("experience").getAsFloat());
+            assertEquals(kind.equals("smelting")?200:100,fired.get("cookingtime").getAsInt());
+        }
+        assertFalse(Files.exists(folder.resolve("ceramic_bowl_smoking.json")));
+        var mortar=read(folder,"mortar"); assertRows(mortar,List.of("P","B"),false);
+        assertEquals("gt6modern:machine/tool_machine/32706",ingredient(mortar,"B").get("item").getAsString());
+        var alternatives=mortar.getAsJsonObject("key").getAsJsonObject("P").getAsJsonArray("ingredient");
+        var members=new java.util.HashSet<String>();
+        for(var e:alternatives) { var v=e.getAsJsonObject(); members.add(v.has("item")?v.get("item").getAsString():v.getAsJsonObject("components").get("gt6modern:material_id").getAsString()); }
+        assertEquals(java.util.Set.of("minecraft:iron_ingot","gt6modern:wrought_iron","gt6modern:cast_iron","gt6modern:iron_compressed","gt6modern:pig_iron","gt6modern:meteoric_iron","gt6modern:meteorite","gt6modern:steel","gt6modern:knightmetal","gt6modern:meteoric_steel"),members);
+        assertEquals(10,alternatives.size());
+        assertEquals("gt6modern:machine/tool_machine/32735",mortar.getAsJsonObject("result").get("id").getAsString());
     }
 
     private static void assertHammer(JsonObject recipe, String material, long maximum) {

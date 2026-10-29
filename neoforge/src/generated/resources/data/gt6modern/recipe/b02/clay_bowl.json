@@ -1,0 +1,32 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "C": {
+      "ingredient": {
+        "item": "minecraft:clay_ball"
+      }
+    },
+    "R": {
+      "tool": "craftingToolRollingPin"
+    },
+    "k": {
+      "tool": "craftingToolKnife"
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "k R",
+    "C C",
+    "CCC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:standalone_multi_item_random_tools_995"
+  },
+  "source": {
+    "legacyLines": "132",
+    "legacyPath": "src/main/java/gregtech/items/MultiItemRandomTools.java",
+    "legacySymbol": "IL.Ceramic_Bowl_Raw",
+    "sourceEntryKey": "source/src/main/java/gregtech/items/MultiItemRandomTools.java#L132#IL.Ceramic_Bowl_Raw@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}
