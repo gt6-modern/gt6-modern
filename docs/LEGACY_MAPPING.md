@@ -1409,3 +1409,18 @@ molten alloy/seed, machines and energy are supplied boundaries, not acquisition.
 [The stage report](reports/B02-REDSTONE-CRYSTAL-SUPPLY-2026-10-27.md) tracks concrete methods and pending gates.
 This checkpoint is not a native/full-CI pass or complete B01 survival closure;
 B00 remains complete and broad B05/B07 cryo-tower work is outside this scope.
+
+### B04 catalog fluid-pipe contact thermal damage (2026-10-29)
+
+`KEEP_LOGIC` / `REWRITE_PLATFORM`: pinned
+`gregapi/tileentity/connectors/MultiTileEntityPipeFluid.onEntityCollidedWithBlock`
+(line 460), `gregapi/util/UT.Entities.applyTemperatureDamage` (2983–2986), and
+heat/frost hazmat membership (2868–2878) map to
+`CatalogFluidPipeThermalState.contactDamage`,
+`CatalogFluidPipeRuntime.entityInside`, and the fluid branch of
+`CatalogTransportBlock.entityInside`. The existing 168 contact-enabled and 112
+non-contact definitions are unchanged. Collision consumes D171's retained
+observation; it never ticks flow, drains contents or changes persistence.
+Only currently reachable unfoamed catalog pipes are covered. Leakage, meltdown,
+foam and complete B04 acceptance are not claimed. Evidence and platform damage
+source boundary: `reports/B04-PIPE-CONTACT-SCOPE-2026-10-29.md`.

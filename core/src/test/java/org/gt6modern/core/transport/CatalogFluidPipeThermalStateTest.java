@@ -8,6 +8,25 @@ import org.junit.jupiter.api.Test;
 class CatalogFluidPipeThermalStateTest {
 
     @Test
+    void contactDamageUsesRetainedTemperatureThresholdsAndCapsWithoutMutation() {
+        var state = new CatalogFluidPipeThermalState();
+        long[] temperatures = {0, 145, 200, 245, 259, 260, 293, 320, 321, 350, 400, 550, Long.MAX_VALUE};
+        float[] expected = {5, 5, 2.8F, 1, 1, 0, 0, 0, 1, 1, 2, 5, 5};
+        for (int i = 0; i < temperatures.length; i++) {
+            state.beginObservation();
+            state.observeChannel(1, temperatures[i]);
+            assertEquals(expected[i], state.contactDamage(), .0001F, "Kelvin " + temperatures[i]);
+            assertEquals(temperatures[i], state.temperatureKelvin());
+        }
+        state.beginObservation();
+        state.observeChannel(1, 321);
+        state.endObservation(293);
+        state.beginObservation();
+        state.endObservation(293);
+        assertEquals(0F, state.contactDamage());
+    }
+
+    @Test
     void newStateIs293AndInstancesAreIndependent() {
         CatalogFluidPipeThermalState first = new CatalogFluidPipeThermalState();
         assertEquals(293L, first.temperatureKelvin());

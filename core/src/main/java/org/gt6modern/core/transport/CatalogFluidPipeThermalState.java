@@ -44,4 +44,16 @@ public final class CatalogFluidPipeThermalState {
     public long temperatureKelvin() {
         return temperatureKelvin;
     }
+
+    /** Pinned pipe contact: multiplier 1, minimum 1 and cap 5; observation is unchanged. */
+    public float contactDamage() {
+        if (temperatureKelvin > 320) {
+            return Math.max(1F, Math.min(5F, (temperatureKelvin - 300) / 50F));
+        }
+        if (temperatureKelvin < 260) {
+            // Clamp before subtraction: the observation state also accepts signed long samples.
+            return temperatureKelvin <= 145 ? 5F : Math.max(1F, (270 - temperatureKelvin) / 25F);
+        }
+        return 0F;
+    }
 }

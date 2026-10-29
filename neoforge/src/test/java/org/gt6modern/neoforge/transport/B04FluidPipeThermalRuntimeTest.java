@@ -51,6 +51,24 @@ import static org.junit.jupiter.api.Assertions.*;
  */
 class B04FluidPipeThermalRuntimeTest {
 
+    @Test
+    void contactOnDetachedHostIsReadOnlyForAllCatalogDefinitions() {
+        int contact = 0;
+        int quiet = 0;
+        for (var definition : CompleteTransportCatalog.loadDefault().entries()) {
+            if (definition.kind() != TransportKind.FLUID_PIPE) continue;
+            var host = hostEntity(definition.legacyId());
+            var runtime = host.fluidPipeRuntime();
+            var before = runtime.save(REGISTRIES);
+            runtime.entityInside(host, null);
+            assertEquals(before, runtime.save(REGISTRIES));
+            assertEquals(293, runtime.temperatureReading().value());
+            if (definition.hasFlag("CONTACT_DAMAGE")) contact++; else quiet++;
+        }
+        assertEquals(168, contact);
+        assertEquals(112, quiet);
+    }
+
     private static final RegistryAccess REGISTRIES =
             RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY);
 

@@ -1129,3 +1129,14 @@ molten alloy/seed, machines and energy are supplied boundaries, not acquisition.
 [The stage report](reports/B02-REDSTONE-CRYSTAL-SUPPLY-2026-10-27.md) tracks concrete methods and pending gates.
 This checkpoint is not a native/full-CI pass or complete B01 survival closure;
 B00 remains complete and broad B05/B07 cryo-tower work is outside this scope.
+
+### B04 fluid-pipe contact stage (2026-10-29, candidate)
+
+The registered three-production-file stage adds the missing fluid dispatch to
+actual block collision, gates on the existing CONTACT_DAMAGE flag, uses retained
+thermal state with multiplier 1 and cap 5, and reuses actual heat/frost protection.
+All 280 identities and existing transport/save semantics remain unchanged.
+Candidate validation and exact limitations are recorded in
+`reports/B04-PIPE-CONTACT-SCOPE-2026-10-29.md`; this is not COMPLETE_ON_MAIN.
+Dried foam, leakage/meltdown and whole-package closure remain open; MP01 and the
+B12 cold-GAS prerequisite retain their existing independent ownership.
