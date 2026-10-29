@@ -158,6 +158,12 @@ public final class Gt6BlockEntities {
             Set.copyOf(Gt6Blocks.machineBlocks().values().stream().map(Supplier::get)
                 .filter(block -> block instanceof org.gt6modern.neoforge.machine.SteamTurbineBlock).toList()), null
         ));
+    public static final Supplier<BlockEntityType<org.gt6modern.neoforge.machine.LiquidMotorBlockEntity>> LIQUID_MOTOR =
+        Gt6Registries.BLOCK_ENTITY_TYPES.register("liquid_motor", () -> new BlockEntityType<>(
+            org.gt6modern.neoforge.machine.LiquidMotorBlockEntity::new,
+            Set.copyOf(Gt6Blocks.machineBlocks().values().stream().map(Supplier::get)
+                .filter(block -> block instanceof org.gt6modern.neoforge.machine.LiquidMotorBlock).toList()), null
+        ));
     public static final Supplier<BlockEntityType<org.gt6modern.neoforge.machine.CustomGearboxBlockEntity>> CUSTOM_GEARBOX =
         Gt6Registries.BLOCK_ENTITY_TYPES.register("custom_gearbox", () -> new BlockEntityType<>(
             org.gt6modern.neoforge.machine.CustomGearboxBlockEntity::new,
@@ -364,6 +370,9 @@ public final class Gt6BlockEntities {
         }
         if (block instanceof org.gt6modern.neoforge.machine.EnergyConverterBlock) {
             return new org.gt6modern.neoforge.machine.EnergyConverterBlockEntity(pos, state);
+        }
+        if (block instanceof org.gt6modern.neoforge.machine.LiquidMotorBlock) {
+            return new org.gt6modern.neoforge.machine.LiquidMotorBlockEntity(pos, state);
         }
         if (block instanceof org.gt6modern.neoforge.machine.SteamTurbineBlock) {
             return new org.gt6modern.neoforge.machine.SteamTurbineBlockEntity(pos, state);
