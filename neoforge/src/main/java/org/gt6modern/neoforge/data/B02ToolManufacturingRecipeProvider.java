@@ -2,6 +2,7 @@
 package org.gt6modern.neoforge.data;
 
 import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
@@ -10,6 +11,7 @@ import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
 import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.recipe.rule.RuleMaterialProfiles;
+import org.gt6modern.core.recipe.rule.CatalogRecipeFormResolver;
 
 /** Source-backed low-tier hand manufacturing, using the existing paid-tool and anvil runtime. */
 public final class B02ToolManufacturingRecipeProvider implements DataProvider {
@@ -138,7 +140,29 @@ public final class B02ToolManufacturingRecipeProvider implements DataProvider {
         wirecutter.add("key", cutterKeys);
         // The direct WIRECUTTER declaration has mUseNormalHandle=false, unlike head assembly.
         wirecutter.add("result", toolResult("wirecutter", "iron", "iron"));
-        return CompletableFuture.allOf(save(cache, "stone_hardhammer", stone),
+        var tachometer = shaped("src/main/java/gregtech/items/MultiItemRandomTools.java",
+            537, "IL.Tacho_Meter", List.of("TXT", "PCP", "TdT"), false);
+        var tachometerKeys = new JsonObject();
+        tachometerKeys.add("T", material("brass", "screw"));
+        tachometerKeys.add("X", material("brass", "gear_gt_small"));
+        tachometerKeys.add("P", material("brass", "plate"));
+        tachometerKeys.add("d", tool("craftingToolScrewdriver"));
+        // LoaderOreDictReRegistrations480-491: only source-listed itemRedstone forms.
+        // oreRaw/ordinary plates have no native descriptor; external redstoneCrystal
+        // has no native binding. In particular, Redstonia crystal is NOT source-listed.
+        var redstone = new JsonArray();
+        for (String pair : List.of("redstone/ore_raw", "redstone/gem_flawless", "redstone/gem",
+                "redstonia/gem", "redstone/dust", "redstonia/dust", "redstone/plate",
+                "redstonia/plate", "redstone/plate_gem", "redstonia/plate_gem", "redstone/crystal")) {
+            var parts = pair.split("/");
+            CatalogRecipeFormResolver.resolve(MaterialId.gt6Modern(parts[0]), parts[1], 1).ifPresent(stack ->
+                redstone.add((stack.components().isEmpty() ? item(stack.itemId().toString())
+                    : material(parts[0], parts[1])).get("ingredient")));
+        }
+        tachometerKeys.add("C", binding(redstone));
+        tachometer.add("key", tachometerKeys);
+        tachometer.add("result", result("gt6modern:standalone_multi_item_random_tools_10004"));
+        return CompletableFuture.allOf(save(cache, "handheld_tachometer", tachometer), save(cache, "stone_hardhammer", stone),
             save(cache, "iron_hammer_head", head), save(cache, "iron_hardhammer", iron),
             save(cache, "stone_anvil", anvil), save(cache, "flint_knife", knife),
             save(cache, "iron_file_head", fileHead), save(cache, "iron_file", file),
@@ -251,7 +275,7 @@ public final class B02ToolManufacturingRecipeProvider implements DataProvider {
         return binding(ingredient);
     }
 
-    private static JsonObject binding(JsonObject ingredient) {
+    private static JsonObject binding(JsonElement ingredient) {
         var binding = new JsonObject();
         binding.add("ingredient", ingredient);
         return binding;
