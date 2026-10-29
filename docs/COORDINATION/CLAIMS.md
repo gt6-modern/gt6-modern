@@ -8154,9 +8154,13 @@ and its single-output recipe `TXT / PCP / TdT`: four Brass screws, two Brass
 plates, one Brass small gear, one itemRedstone, and screwdriver tool `d`.
 `gregapi/util/CR.java:161-164,342` establishes DEF_REV (no MIR) and automatic
 screwdriver binding. Preserve source material/form identity, quantities, output
-count, non-mirroring and actual tool damage/remainder behavior. Verify the pinned
-ToolStats crafting wear via the existing paid-tool contract; do not invent a new
-wear value or consume the screwdriver as an ordinary ingredient.
+count, non-mirroring and actual tool damage/remainder behavior. Pinned `gregtech/items/tools/machine/GT_Tool_Screwdriver.java:70-71`
+overrides container crafting wear to400; do not use ToolStats default100.
+`gregapi/item/multiitem/MultiItemTool.java:538,548` applies that crafting wear.
+The current ToolCraftingStateAdapter already charges400 for manual screwdriver;
+use a valid supplied Iron screwdriver and assert exact400 damage plus the actual
+remainder. Electric screwdrivers have separate source behavior and remain outside
+this manual-tool fixture; do not change existing runtime/tool eligibility.
 
 `Loader_MultiTileEntities.java:1998` and existing `b04/tachometer` then consume
 that exact handheld with four Red Alloy fine wires, two Brass gears, one colorless
@@ -8201,13 +8205,22 @@ IDs, assets and translations are reused, not replaced.
 Core: no new domain algorithm; reuse existing source-crafting and paid-tool
 contracts. NeoForge: one data recipe plus the actual menu/inventory consumer.
 Material components must distinguish Brass from other metals. The source
-itemRedstone binding must use the existing supported canonical redstone route,
-with source-parity proof; do not substitute a cheaper ingredient or weaken a tag.
+itemRedstone binding must preserve all currently representable native members
+of `gregapi/load/LoaderOreDictReRegistrations.java:480-491`, not only vanilla
+redstone. Reuse an ingredient union inside this one provider/output (no new tag
+provider or shared registration). `LoaderUnificationTargets.java:1307` establishes
+vanilla redstone as the Redstone dust target. Resolve the listed source forms
+through the existing catalog/form resolver and test every represented member;
+do not add Redstonia crystal merely because it exists, since the source list
+only includes Redstone crystal. Unavailable/external members remain explicitly
+reported, not invented. No cheaper substitutions or material-free generic forms.
 
 Focused provider/source tests check counts, patterns, component identities,
 source metadata, flags and stable bytes. Negative matching checks cover missing
-or wrong material/tool; the asymmetric screwdriver position makes mirror rejection
-observable despite otherwise symmetric ingredients. Native menu checks must
+or wrong material/tool and misplaced ingredients. The pattern is horizontally
+symmetric (screwdriver is bottom-centre), so a mirrored-grid rejection is NOT a
+valid assertion: verify `mirrored=false` against the source flags instead.
+Native menu checks must
 observe blocked-cursor rejection, stale/replayed TAKE rejection, exact consumed
 counts, actual screwdriver damage/remainder and no duplicate output, then the
 existing paid31019 assembly and placed axle/lamp consumer. Preserve existing
@@ -8226,3 +8239,25 @@ new runtime class, optional security scan or external coding API is planned.
 Product draft requires latest-head independent ordinary review and CI; parent
 owns merge. Any blocker is reported immediately and escalated with a next step
 if it lasts over one hour.
+
+
+Pre-implementation source check (same window, no product changes): the generated
+content catalog contains Brass plate/screw/gear_gt_small. Existing Redstone forms
+include gem, gem_flawless, plate_gem and crystal; existing Redstonia includes gem,
+dust and plate_gem among the source-listed possibilities. Resolve native fallback
+identities via existing catalog infrastructure when implementing the union, and
+verify exact members in source tests. No new material/form registration is needed.
+The existing Fixture currently hardcodes the `b04/` recipe namespace and its
+assemblyGrid seeds10004; the already-authorized test file may accept an exact
+recipe id and an acquired10004 stack for this one scenario. Preserve all existing
+B04 scenario behavior and do not leave a hidden seeded handheld in the new chain.
+After manual crafting, check eight consumed material slots and the returned tool
+before moving it aside; do not reuse assertEmptyGrid before handling the remainder.
+
+The first implementation does not require new Brass refining or tool runtime:
+refined Brass parts and a supplied valid screwdriver are explicit inputs, with
+its existing #515 manufacturing contract retained separately. Five product/test
+paths remain sufficient. Ordinary source/provider/native validation cannot finish
+until NeoForge dependencies are available; do not bypass the recorded403 or
+replace actual native acceptance with source inspection. Scope review/merge also
+remains a prerequisite to any product edit.
