@@ -95,4 +95,11 @@ class BasicProcessingMenuTest {
         assertEquals(9,client.recipeSelector());assertEquals("EU",client.energySymbol());
         assertTrue(client.stillValid(null));
     }
+    @Test void menuTitleUsesExistingCatalogItemTranslation(){
+        for(var entry:MachineCatalog.loadDefault().ofFamily(org.gt6modern.core.machine.MachineFamily.BASIC_PROCESSING)){
+            assertTrue(org.gt6modern.neoforge.data.StarterTranslations.hasMachineVariantKey(entry));
+            var host=new MachineBlockEntity(BlockEntityType.FURNACE,BlockPos.ZERO,Blocks.FURNACE.defaultBlockState(),entry);
+            assertEquals(net.minecraft.network.chat.Component.translatable(org.gt6modern.neoforge.data.StarterTranslations.machineVariantTranslationKey(entry)),host.basicProcessingMenuProvider().getDisplayName());
+        }
+    }
 }

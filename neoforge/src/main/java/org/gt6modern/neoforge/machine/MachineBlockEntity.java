@@ -643,7 +643,8 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         if (entry.family() != MachineFamily.BASIC_PROCESSING || basicProcessing == null) return null;
         return new net.minecraft.world.SimpleMenuProvider(
             (id, inventory, player) -> new BasicProcessingMenu(id, inventory, this),
-            getBlockState().getBlock().getName());
+            net.minecraft.network.chat.Component.translatable(
+                org.gt6modern.neoforge.data.StarterTranslations.machineVariantTranslationKey(entry)));
     }
 
     public BasicProcessingMachineRuntime basicProcessing() {
