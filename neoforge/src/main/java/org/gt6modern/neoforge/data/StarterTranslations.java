@@ -33,6 +33,17 @@ public final class StarterTranslations {
     public static Map<String, String> catalog(String locale) {
         Map<String, String> translations = new TreeMap<>();
         addBootstrapTranslations(translations, locale);
+        translations.put("gui.gt6modern.basic_processing.inputs", locale.equals(ZH_CN) ? "输入" : "Inputs");
+        translations.put("gui.gt6modern.basic_processing.outputs", locale.equals(ZH_CN) ? "输出" : "Outputs");
+        translations.put("gui.gt6modern.basic_processing.fluid_inputs", locale.equals(ZH_CN) ? "流体输入" : "Fluids in");
+        translations.put("gui.gt6modern.basic_processing.fluid_outputs", locale.equals(ZH_CN) ? "流体输出" : "Fluids out");
+        translations.put("gui.gt6modern.basic_processing.fluid_amount", locale.equals(ZH_CN) ? "数量：%1$s mB" : "Amount: %1$s mB");
+        translations.put("gui.gt6modern.basic_processing.fluid_readonly", locale.equals(ZH_CN) ? "仅显示；使用龙头或喷嘴提取" : "Display only; extract with a Tap or Nozzle");
+        translations.put("gui.gt6modern.basic_processing.energy", locale.equals(ZH_CN) ? "储存：%1$s %2$s" : "Stored: %1$s %2$s");
+        translations.put("gui.gt6modern.basic_processing.status", locale.equals(ZH_CN) ? "%1$s · 选择器：%2$s" : "%1$s · Selector: %2$s");
+        translations.put("gui.gt6modern.basic_processing.phase.idle", locale.equals(ZH_CN) ? "空闲" : "Idle");
+        translations.put("gui.gt6modern.basic_processing.phase.processing", locale.equals(ZH_CN) ? "加工中" : "Processing");
+        translations.put("gui.gt6modern.basic_processing.phase.output_blocked", locale.equals(ZH_CN) ? "输出受阻" : "Output blocked");
         org.gt6modern.neoforge.machine.AdvancedButtonTranslations.add(translations, locale);
         org.gt6modern.neoforge.machine.UsbSwitchTranslations.add(translations, locale);
         addBuilderWandTranslations(translations, locale);

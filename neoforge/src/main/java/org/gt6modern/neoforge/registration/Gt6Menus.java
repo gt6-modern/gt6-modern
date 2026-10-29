@@ -9,6 +9,9 @@ import org.gt6modern.neoforge.machine.ToolCraftingTableMenu;
 
 /** Menu registrations for server-authoritative machine interaction. */
 public final class Gt6Menus {
+    public static final Supplier<MenuType<org.gt6modern.neoforge.machine.BasicProcessingMenu>> BASIC_PROCESSING =
+        Gt6Registries.MENUS.register("basic_processing", () -> new MenuType<>(
+            org.gt6modern.neoforge.machine.BasicProcessingMenu::new, FeatureFlags.VANILLA_SET));
     public static final Supplier<MenuType<ToolCraftingTableMenu>> TOOL_CRAFTING_TABLE =
         Gt6Registries.MENUS.register("tool_crafting_table",
             () -> new MenuType<>(ToolCraftingTableMenu::new, FeatureFlags.VANILLA_SET));

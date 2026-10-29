@@ -639,6 +639,13 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         return lastEmittedUnits;
     }
 
+    public net.minecraft.world.MenuProvider basicProcessingMenuProvider() {
+        if (entry.family() != MachineFamily.BASIC_PROCESSING || basicProcessing == null) return null;
+        return new net.minecraft.world.SimpleMenuProvider(
+            (id, inventory, player) -> new BasicProcessingMenu(id, inventory, this),
+            getBlockState().getBlock().getName());
+    }
+
     public BasicProcessingMachineRuntime basicProcessing() {
         return basicProcessing;
     }

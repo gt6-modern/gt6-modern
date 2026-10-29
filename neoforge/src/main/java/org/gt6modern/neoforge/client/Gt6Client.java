@@ -274,6 +274,7 @@ public final class Gt6Client {
     }
 
     private static void registerScreens(RegisterMenuScreensEvent event) {
+        event.register(Gt6Menus.BASIC_PROCESSING.get(), BasicProcessingScreen::new);
         event.register(Gt6Menus.ENDER_GARBAGE_BIN.get(), EnderGarbageBinScreen::new);
         event.register(Gt6Menus.MECHANICAL_SAFE.get(), MechanicalSafeScreen::new);
         event.register(Gt6Menus.KINETIC_CRUSHER.get(), CrusherScreen::new);

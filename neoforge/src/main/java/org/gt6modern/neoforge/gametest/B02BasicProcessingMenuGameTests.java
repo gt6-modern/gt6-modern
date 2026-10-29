@@ -1,0 +1,171 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package org.gt6modern.neoforge.gametest;
+
+import java.util.List;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.gametest.framework.*;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import org.gt6modern.core.energy.EnergyPacket;
+import org.gt6modern.core.fluid.FluidVolume;
+import org.gt6modern.core.machine.*;
+import org.gt6modern.core.recipe.*;
+import org.gt6modern.neoforge.energy.Gt6EnergyCapabilities;
+import org.gt6modern.neoforge.machine.*;
+import org.gt6modern.neoforge.recipe.*;
+import org.gt6modern.neoforge.registration.Gt6Blocks;
+
+@GameTestHolder("gt6modern")
+@PrefixGameTestTemplate(false)
+public final class B02BasicProcessingMenuGameTests {
+    @GameTest(template=B02ToolManufacturingGameTests.TEMPLATE,timeoutTicks=1500)
+    public void playerMenuPaysCannerRecipeAndConservesPartialAndFullTransfers(GameTestHelper helper){
+        new Job(helper,"canner",0,List.of(new ItemStack(Items.ROTTEN_FLESH),item("standalone_multi_item_random_tools_998")),List.of(),false,true).start();
+    }
+    @GameTest(template=B02ToolManufacturingGameTests.TEMPLATE,timeoutTicks=1500)
+    public void fluidMenuRoundtripResumesPaidRecipeAndUnblocksExactlyOnce(GameTestHelper helper){
+        new Job(helper,"canner",0,List.of(item("standalone_multi_item_technological_11000")),List.of(B02AdvancedManufacturingGameTests.fluid("heliumneon",1000)),true,false).start();
+    }
+    @GameTest(template=B02ToolManufacturingGameTests.TEMPLATE,timeoutTicks=1500)
+    public void menuPreservesNonconsumingLensAndPublishedSelector(GameTestHelper helper){
+        new Job(helper,"laser_engraver",0,List.of(material(helper,"platinum","foil",4),material(helper,"ruby","lens",1)),List.of(),false,false).start();
+    }
+    private static ItemStack material(GameTestHelper helper,String material,String form,int count){
+        var stack=org.gt6modern.core.recipe.rule.CatalogRecipeFormResolver.resolve(org.gt6modern.core.material.MaterialId.gt6Modern(material),form,count).orElseThrow();
+        return new ItemStackRecipeAdapter().toMinecraftOutput(stack,helper.getLevel().registryAccess());
+    }
+    private static ItemStack item(String path){return new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("gt6modern",path)));}
+    private static void check(boolean ok,String message){if(!ok)throw new GameTestAssertException(message);}
+    private static final class Job {
+        final GameTestHelper helper;
+        final List<ItemStack> inputs;
+        final List<FluidVolume> fluids;
+        final boolean roundtrip,transfers;
+        final UniversalRecipeMatch match;
+        final BlockPos pos;
+        final ServerPlayer player;
+        final ItemStack expected;
+        MachineBlockEntity host;
+        BasicProcessingMenu menu;
+        long offered;
+        boolean reloaded,unblocked;
+        Job(GameTestHelper helper,String map,int selector,List<ItemStack> inputs,List<FluidVolume> fluids,boolean roundtrip,boolean transfers){
+            this.helper=helper;this.inputs=inputs;this.fluids=fluids;this.roundtrip=roundtrip;this.transfers=transfers;
+            var adapter=new ItemStackRecipeAdapter();
+            var nativeInputs=inputs.stream().map(s->adapter.toRecipeInput(s,helper.getLevel().registryAccess()).orElseThrow()).toList();
+            match=UniversalProcessingRecipeManager.instance().index(helper.getLevel().registryAccess()).findMachineDriven(RecipeMapId.gt6Modern(map),selector,nativeInputs,fluids,Long.MAX_VALUE).orElseThrow();
+            expected=adapter.toMinecraftOutput(match.recipe().itemOutputs().getFirst(),helper.getLevel().registryAccess());
+            var entry=MachineCatalog.loadDefault().ofFamily(MachineFamily.BASIC_PROCESSING).stream().filter(row->{
+                var c=BasicProcessingConfig.fromCatalog(row);long rate=match.recipe().energy().unitsPerTick();
+                return c.recipeMapId().equals(match.recipe().recipeMapId())&&c.efficiencyBasisPoints()==10000&&(rate==0||c.minimumInputUnits()<=rate&&c.maximumInputUnits()>=rate);
+            }).findFirst().orElseThrow();
+            pos=helper.absolutePos(new BlockPos(3,1,3));
+            helper.getLevel().setBlockAndUpdate(pos,Gt6Blocks.machineBlocks().get(ResourceLocation.parse(entry.id().toString())).get().defaultBlockState());
+            host=(MachineBlockEntity)helper.getLevel().getBlockEntity(pos);
+            player=B02CraftingResultSelectionGameTests.realPlayer(helper);player.setGameMode(GameType.SURVIVAL);player.setPos(pos.getX()+2,pos.getY(),pos.getZ());
+        }
+        void open(){
+            player.setItemInHand(InteractionHand.MAIN_HAND,ItemStack.EMPTY);
+            player.gameMode.useItemOn(player,helper.getLevel(),ItemStack.EMPTY,InteractionHand.MAIN_HAND,new BlockHitResult(Vec3.atCenterOf(pos).add(0,.5,0),Direction.UP,pos,false));
+            check(player.containerMenu instanceof BasicProcessingMenu,"actual empty-hand player click did not open catalog menu");
+            menu=(BasicProcessingMenu)player.containerMenu;check(menu.stillValid(player),"opened menu invalid");
+        }
+        void start(){helper.runAfterDelay(2,()->{
+            open();
+            if(transfers)transferChecks();
+            host.basicProcessing().setRecipeSelector(match.recipe().selector());
+            for(int i=0;i<inputs.size();i++){
+                menu.setCarried(inputs.get(i).copy());menu.clicked(i,0,ClickType.PICKUP,player);
+                check(menu.getCarried().isEmpty(),"player input insertion rejected");
+            }
+            menu.setCarried(new ItemStack(Items.DIRT));menu.clicked(12,0,ClickType.PICKUP,player);
+            check(menu.getCarried().is(Items.DIRT)&&menu.getSlot(12).getItem().isEmpty(),"output accepted player insertion");menu.setCarried(ItemStack.EMPTY);
+            for(var volume:fluids){var tank=helper.getLevel().getCapability(Capabilities.FluidHandler.BLOCK,pos,Direction.UP);
+                check(tank!=null&&tank.fill(new FluidStack(BuiltInRegistries.FLUID.get(ResourceLocation.parse(volume.fluidId().toString())),Math.toIntExact(volume.amountMb())),IFluidHandler.FluidAction.EXECUTE)==volume.amountMb(),"fluid capability rejected supply");}
+            menu.broadcastChanges();
+            if(!fluids.isEmpty()){
+                check(menu.displayedFluid(0).getAmount()==fluids.getFirst().amountMb(),"fluid display amount");
+                for(var type:ClickType.values())menu.clicked(24,0,type,player);
+                check(menu.quickMoveStack(player,24).isEmpty()&&menu.getCarried().isEmpty(),"ghost fluid extracted");
+                check(host.basicProcessing().fluids().inputView().getFluidInTank(0).getAmount()==fluids.getFirst().amountMb(),"ghost clicks changed tank");
+            }
+            poll();
+        });}
+        void transferChecks(){
+            // Declared inventory-capacity fixtures; these are inputs/blockers, never recipe outputs.
+            menu.setCarried(new ItemStack(Items.ROTTEN_FLESH,64));menu.clicked(0,0,ClickType.PICKUP,player);
+            check(menu.getCarried().isEmpty()&&menu.getSlot(0).getItem().getCount()==64,"input stack limit");
+            for(int i=0;i<36;i++)player.getInventory().setItem(i,new ItemStack(Items.DIRT,64));
+            check(menu.quickMoveStack(player,0).isEmpty()&&menu.getSlot(0).getItem().getCount()==64,"full inventory transfer lost input");
+            player.getInventory().setItem(9,new ItemStack(Items.ROTTEN_FLESH,63));
+            check(!menu.quickMoveStack(player,0).isEmpty()&&menu.getSlot(0).getItem().getCount()==63&&player.getInventory().getItem(9).getCount()==64,"partial transfer conservation");
+            player.getInventory().clearContent();menu.clicked(0,0,ClickType.PICKUP,player);
+            check(menu.getCarried().getCount()==63,"remaining transfer input");menu.setCarried(ItemStack.EMPTY);
+            player.getInventory().setItem(9,new ItemStack(Items.ROTTEN_FLESH));
+            check(!menu.quickMoveStack(player,39).isEmpty()&&player.getInventory().getItem(9).isEmpty()&&menu.getSlot(0).getItem().getCount()==1,"player shift-click input routing");
+            menu.clicked(0,0,ClickType.PICKUP,player);check(menu.getCarried().getCount()==1,"retrieve fixture");menu.setCarried(ItemStack.EMPTY);
+            player.setPos(pos.getX()+20,pos.getY(),pos.getZ());
+            menu.setCarried(new ItemStack(Items.ROTTEN_FLESH));menu.clicked(0,0,ClickType.PICKUP,player);
+            check(!menu.stillValid(player)&&menu.getCarried().getCount()==1&&menu.getSlot(0).getItem().isEmpty(),"distant stale menu consumed item");menu.setCarried(ItemStack.EMPTY);
+            player.setPos(pos.getX()+2,pos.getY(),pos.getZ());
+            player.setGameMode(GameType.SPECTATOR);check(!menu.stillValid(player),"spectator menu valid");player.setGameMode(GameType.SURVIVAL);
+        }
+        void poll(){
+            var runtime=host.basicProcessing();
+            long total=match.recipe().durationTicks()*match.recipe().energy().unitsPerTick();
+            if(offered<total)for(var side:Direction.values()){
+                var energy=helper.getLevel().getCapability(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,pos,side);if(energy==null)continue;
+                long size=runtime.energyBuffer().family().sizeIrrelevant()?1:match.recipe().energy().unitsPerTick();
+                var result=energy.receive(new EnergyPacket(energy.energyType(),size,(total-offered)/size),false);
+                check(!result.overcharged(),"source-sized energy overcharge");offered+=result.acceptedPackets()*size;break;
+            }
+            menu.broadcastChanges();
+            check(menu.progressTicks()==runtime.state().progressTicks()&&menu.durationTicks()==runtime.state().durationTicks()&&menu.storedEnergy()==runtime.energyBuffer().storedUnits()&&menu.phase()==runtime.state().phase()&&menu.recipeSelector()==runtime.recipeSelector(),"menu runtime sync");
+            if(roundtrip&&!reloaded&&runtime.state().progressTicks()>0){
+                check(runtime.state().phase()==ProcessingPhase.PROCESSING,"roundtrip not in progress");
+                var saved=host.saveWithFullMetadata(helper.getLevel().registryAccess());player.closeContainer();
+                helper.getLevel().removeBlockEntity(pos);host=(MachineBlockEntity)((net.minecraft.world.level.block.EntityBlock)helper.getLevel().getBlockState(pos).getBlock()).newBlockEntity(pos,helper.getLevel().getBlockState(pos));
+                host.loadWithComponents(saved,helper.getLevel().registryAccess());helper.getLevel().setBlockEntity(host);
+                check(saved.equals(host.saveWithFullMetadata(helper.getLevel().registryAccess())),"NBT processing roundtrip changed state");
+                open();runtime=host.basicProcessing();reloaded=true;
+                for(int i=12;i<24;i++)runtime.inventory().setStackInSlot(i,new ItemStack(Items.DIRT,64));
+            }
+            if(roundtrip&&runtime.state().phase()==ProcessingPhase.OUTPUT_BLOCKED){
+                check(reloaded&&!unblocked,"unexpected repeated blocked output");
+                for(int i=12;i<24;i++){menu.quickMoveStack(player,i);check(menu.getSlot(i).getItem().isEmpty(),"player could not remove blocker");}
+                player.getInventory().clearContent();unblocked=true;
+            }
+            if(!menu.getSlot(12).getItem().isEmpty()&&ItemStack.isSameItemSameComponents(menu.getSlot(12).getItem(),expected)){
+                check(!roundtrip||reloaded&&unblocked,"roundtrip/blocked phases not observed");
+                check(ItemStack.matches(expected,menu.getSlot(12).getItem()),"published output count");
+                check(offered==total&&runtime.energyBuffer().storedUnits()==0,"energy conservation");
+                for(int i=0;i<inputs.size();i++){int slot=i;long used=match.itemAllocations().stream().filter(a->a.slotIndex()==slot).mapToLong(a->a.consumedCount()).sum();
+                    check(runtime.inventory().getStackInSlot(i).getCount()==inputs.get(i).getCount()-used,"input/template conservation");}
+                for(int i=0;i<6;i++)check(runtime.fluids().inputView().getFluidInTank(i).isEmpty(),"fluid conservation");
+                check(!menu.quickMoveStack(player,12).isEmpty()&&menu.getSlot(12).getItem().isEmpty(),"actual output extraction");
+                check(menu.quickMoveStack(player,12).isEmpty(),"replayed output duplicated");
+                int count=player.getInventory().items.stream().filter(s->ItemStack.isSameItemSameComponents(s,expected)).mapToInt(ItemStack::getCount).sum();
+                check(count==expected.getCount(),"player paid output count");
+                player.closeContainer();helper.getLevel().setBlockAndUpdate(pos,Blocks.AIR.defaultBlockState());
+                check(!menu.stillValid(player),"removed host remains valid");
+                helper.succeed();return;
+            }
+            helper.runAfterDelay(1,this::poll);
+        }
+    }
+}
