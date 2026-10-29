@@ -276,3 +276,35 @@ claimed covered or changed to satisfy a contact-only task.
   No generator or generated content changed, so no datagen regeneration was
   needed; build verification tasks still run. This is a stability check, not a
   claim of two fresh datagen executions.
+
+### Final combined gate
+
+Combined Java 21 `test build` on the product tree of
+`b65be647ffb68b34eb9f462778c42bd9aa49843d` passed in 4m46s:
+**5,352 tests / 1,075 XML**, zero failures, errors or skips. Core 2,375,
+NeoForge 2,593 and migration 381 executed; localization's unchanged 3 tests were
+UP-TO-DATE. 56 Gradle tasks: 33 executed, 23 UP-TO-DATE. The increase from the
+first 5,196-test gate comes from the integrated B03 tests, not invented B04 cases.
+
+During this gate, docs-only main `980b3d6811320caaccffdc228d617712293f4e76`
+(B02 report) was merged as `b89ee26893c50c66c892d9dac35aed06f21dbcf4`. All 73,177
+non-doc Git entries are identical to the tested combination. Their NUL-terminated
+`git ls-tree -r -z` listing, excluding docs/, has SHA256
+`f0e4126eecff2537b21e451940a8f1ea86536435f8ec8832e136e11c959ef1e0`.
+Final additions after that merge are this report only; no new test run is claimed
+for documentation edits.
+
+Built NeoForge JAR: 43,240,149 bytes, SHA256
+`fcfffbb27b7e0ae5886c97da3f496cbd02faf99f508259109a331de69e57d1b4`.
+The raw logs, per-target native metadata/markers, first/final Java counts, source
+binding and final XML are retained in `/workspace/b04-contact-evidence` and the
+handoff archive `/workspace/b04-contact-evidence.tar.gz` in this execution
+environment. Commands use the repository wrapper and official GameTest command
+path. TLS remains verified; only the workspace trust-store copy was adjusted.
+
+Remaining gates: parent-owned PR, independent review and merge. No full unfiltered
+native run, Actions result, real-network multiplayer session, separate-process
+restart, foam/leakage/meltdown completion or all-B04 completion is claimed. The
+waived #519 72000-tick gate was not run. No external contributor message, security
+review activation, upstream PR merge, shared-owner product edit or optional
+framework was performed.
