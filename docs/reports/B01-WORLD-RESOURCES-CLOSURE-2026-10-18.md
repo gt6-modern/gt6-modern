@@ -218,3 +218,45 @@ EnergyConverterBlockEntity；17111 低温塔消费者缺口属于 B07，氦氖�
 本阶段无生产类变化、无新增测试可达性或结构克隆；LEGACY_MAPPING、DECISIONS、
 PARITY_MATRIX 不变。B01 保持 ACTIVE，B11 不解锁。下一阶段为上述 B01 收尾判定，
 之后按用户顺序推进 B02；新产品范围先登记并审查合入。
+
+### 2026-10-29 当前组合验收矩阵与共享变更核查
+
+对照 ordinary9 基线 `76cde87338d3d37027844e8b35b8b88fdf05aa87` 与
+`d97958026861da403eb59e520d707845d59cede1`，本次只读结果如下；没有启动新 native。
+
+| 正式 B01 条款 | 已有证据与当前适用性 | 收尾处理 |
+| --- | --- | --- |
+| 三维度资源发现、固定种子/配置/顺序零差异 | 2026-10-08 验收报告记录三维度 exact digest、total/max delta=0；2026-10-19 ordinary9 报告记录后续适用性核对。当前 worldgen/data/biome modifier 无差异 | 保留原候选归属；未发现生成规则变化要求重跑三世界 |
+| 正确材料、自然开采、掉落 | ordinary9 的主世界/下界基岩、G02/G04 自然取得及树产品证据；当前相关生产源码未变 | 沿用明确记录的历史结果，不声称本环境重跑 |
+| 存取档、区块卸载、无重复 | ordinary9 与 #511 的实际卸载/独立重启回执；#511 verify 原始观察失败与另存 native 成功证明分开 | 保留观察失败；#519 豁免不扩大到此处 |
+| 探矿器和钻机端点消费者 | #462 的 24+3 定向结果；#511 实际制造→付费放置→天然基岩；#515 工具消费者 | B02 供材阶段已合；供应精炼原料/机器/能量界面保持显式 |
+| 自动化资源/呈现 | B01VisualResourcesTest 验证探矿器、泉及资源；后续 FormOreHostModelsTest 覆盖实际 vanilla 纹理、柱形顶面及提交模型与 provider 输出一致 | 当前普通 CI 必须覆盖现有测试；不能只把旧视觉证据套到修复后的模型 |
+| 手动客户端/真实多人 | B01 手动客户端视觉既有豁免；多人独立 MP01 | 不增加门槛，不伪称 PASS |
+| 全包状态 | 当前仅文档候选，普通复审及当前 CI 尚待 | 保持 ACTIVE，不解锁 B11 |
+
+源码核查的可复现边界：在 core/neoforge 的 `src/main/java` 中选择路径含
+`worldgen`、`BedrockDrill`、`Prospector`、`SurfaceRock`、`OreBlock`、`Spring`
+或 `LayerStone`，排除 `/gametest/`，共 210 个生产文件；逐 Git blob 比较无变化。
+这是一组明确的领域文件，不声称覆盖全部传递依赖。额外读取共享变更：
+
+- MachineBlockEntity、BedrockDrillRuntime、B01NaturalBedrockLifecycleGameTests、
+  B01WorldResourceAcquisitionGameTests 未变；B01 endpoint recipes/provider 未变。
+- Gt6Blocks 增加 terminal-resolution/family 注册过滤；解码前后机器目录，
+  17999/18103/18026/20332 四整行逐字一致，均为 MIGRATED，所属原有 family
+  未被改为不注册。新 SteamTurbine/CustomGearbox 专用分派不匹配这些 B01 行。
+- Gt6BlockEntities/Gt6MachineCapabilities 新增涡轮/齿轮箱类型与 capability，
+  没有替换 B01 的通用机器/多方块端口。MachineBlock 的新遮挡分支仅 crossing/portal。
+- BasicProcessingConfig 只新增 laserengraver、rollingmill、crystallisationcrucible
+  三个 map alias；FormingRecipeBootstrap 添加高级制造域，已有 B01 域保留。
+  #511 实际制造后的共享 machine/registration 差异只剩 ToolCraftingTransaction；
+  该变更已有 #515 后续实机/重启回执，当前字节不变。
+- FormOreHostCatalog/Provider 的 basalt 顶面/侧面修复确实影响矿石呈现。
+  现有测试 `providerOutputEqualsTheCommittedModels`、
+  `everyReferencedHostTextureExistsInTheVanillaResourcePack`、
+  `columnHostsCarryTheirEndTextureOnVerticalFaces` 精确覆盖该变化，不新造重复测试。
+
+结论：本次核查没有证实新的 B01 产品缺陷，不申请产品写入扩围。
+最小剩余交付为文档候选的独立复审和当前普通 CI，以及主线程对上述矩阵的
+整包状态裁定。CI 查询 `gh run list --branch agent/dot/b01-closure-evidence-20261029`
+被 api.github.com 返回 Forbidden；没有 dispatch、没有新 run URL，已交主线程处理。
+这不是测试失败，也不是 CI PASS。已有 #519 的 CI194 仍仅归属其原提交。
