@@ -162,7 +162,7 @@ public final class B02ToolManufacturingRecipeProvider implements DataProvider {
         tachometerKeys.add("C", binding(redstone));
         tachometer.add("key", tachometerKeys);
         tachometer.add("result", result("gt6modern:standalone_multi_item_random_tools_10004"));
-        return CompletableFuture.allOf(thermometerRecipe(cache), mortarRecipes(cache), save(cache, "handheld_tachometer", tachometer), save(cache, "stone_hardhammer", stone),
+        return CompletableFuture.allOf(electricalRecipes(cache), thermometerRecipe(cache), mortarRecipes(cache), save(cache, "handheld_tachometer", tachometer), save(cache, "stone_hardhammer", stone),
             save(cache, "iron_hammer_head", head), save(cache, "iron_hardhammer", iron),
             save(cache, "stone_anvil", anvil), save(cache, "flint_knife", knife),
             save(cache, "iron_file_head", fileHead), save(cache, "iron_file", file),
@@ -170,6 +170,39 @@ public final class B02ToolManufacturingRecipeProvider implements DataProvider {
             save(cache, "iron_screwdriver_head", screwdriverHead), save(cache, "iron_screwdriver", screwdriver),
             save(cache, "iron_saw_head", sawHead), save(cache, "iron_saw", saw),
             save(cache, "iron_bolt", bolt), save(cache, "iron_screw", screw), save(cache, "iron_wirecutter", wirecutter));
+    }
+
+    private CompletableFuture<?> electricalRecipes(CachedOutput cache) {
+        var meter = shaped("src/main/java/gregtech/items/MultiItemRandomTools.java", 536,
+            "IL.Electro_Meter", List.of("TXT", "PCP", "TdT"), false);
+        var keys = new JsonObject();
+        keys.add("T", material("steel_galvanized", "screw"));
+        keys.add("P", material("steel_galvanized", "plate"));
+        keys.add("d", tool("craftingToolScrewdriver"));
+        var circuits = new JsonObject(); circuits.addProperty("tag", "gt6modern:circuit1");
+        keys.add("C", binding(circuits));
+        var copper = new JsonArray();
+        for (var member : RuleMaterialProfiles.members("Cu")) {
+            CatalogRecipeFormResolver.resolve(member.materialId(), "wire_fine", 1).ifPresent(stack ->
+                copper.add(material(member.materialId().value().path(), "wire_fine").get("ingredient")));
+        }
+        keys.add("X", binding(copper)); meter.add("key", keys);
+        meter.add("result", result("gt6modern:standalone_multi_item_random_tools_10003"));
+        var sensor = shaped("src/main/java/gregtech/items/MultiItemTechnological.java", 448,
+            "IL.SENSORS[1]", List.of("P Q", "PS ", "CPP"), false);
+        keys = new JsonObject(); keys.add("P", material("steel_galvanized", "plate_curved"));
+        // MT.DATA.WIRES_01[1] is bare tin, distinct from copper and from fine wire.
+        keys.add("S", item(CatalogRecipeFormResolver.resolve(MaterialId.gt6Modern("tin"), "wire_gt01", 1).orElseThrow().itemId().toString()));
+        keys.add("C", binding(circuits.deepCopy()));
+        var silica = new JsonArray();
+        for (var member : RuleMaterialProfiles.members("SiO2")) {
+            CatalogRecipeFormResolver.resolve(member.materialId(), "gem", 1).ifPresent(stack ->
+                silica.add((stack.components().isEmpty() ? item(stack.itemId().toString())
+                    : material(member.materialId().value().path(), "gem")).get("ingredient")));
+        }
+        keys.add("Q", binding(silica)); sensor.add("key", keys);
+        sensor.add("result", result("gt6modern:standalone_multi_item_technological_12141"));
+        return CompletableFuture.allOf(save(cache, "handheld_electrometer", meter), save(cache, "compact_lv_sensor", sensor));
     }
 
     private CompletableFuture<?> thermometerRecipe(CachedOutput cache) {
