@@ -12,6 +12,7 @@
 | Filter blocks 30256–30259 | `FilterMenu` / `FilterScreen` (normal and prefix menu types) | No: display-only ghost/prefix samples, rule modes and independent output directions; no process, tank or energy widget |
 | Mechanical and Key Locked Safes | `MechanicalSafeMenu` / `MechanicalSafeScreen` | No: fixed 15 physical slots with server-authoritative access, no progress, tank or energy widget |
 | USB/HDD Switches 19000/19001 | `UsbSwitchMenu` / `UsbSwitchScreen` (USB and HDD menu types) | No: 16-slot 4×4 USB or one-slot HDD layout and distinct source backgrounds, no process, tank, energy or interactive selector widget |
+| Basic-processing catalog machines | `BasicProcessingMenu` / `BasicProcessingScreen` | Existing 24-item/15-read-only-fluid storage, wide progress and catalog energy telemetry; one generic catalog view, no shared widget framework |
 | Bronze Steam Engine | No menu; server-authoritative world interaction | No: a menu would be invented scope |
 
 The pinned legacy reference supplies generic client/container classes and a
@@ -32,7 +33,7 @@ following separately when that happens:
 - selectors, filters, tooltips and accessibility narration.
 
 The `verifyMachineUiExtractionGate` Gradle task is wired into `check`. It expects
-the current reviewed eight-screen inventory and deliberately fails when that
+the current reviewed nine-screen inventory and deliberately fails when that
 inventory changes. The original two-screen comparison found only the container
 screen lifecycle boilerplate supplied by Minecraft; their machine-specific
 layout and state presentation do not establish a shared GT6 widget contract.
@@ -66,3 +67,24 @@ The historical four-, five- and six-screen statements above describe their indiv
 Mechanical Safe uses a fixed 15-slot source layout, also reused by Key Locked Safe through the same menu contract; ownership/key permissions remain server-side. USB/HDD use one screen with distinct real menus: sixteen single-media slots at source 4×4 coordinates versus one disk slot, and distinct backgrounds. USB suppresses its title over the top slot row; HDD keeps the title. Synchronized mode is read-only and the screen does not render an interactive mode selector. Neither addition supplies a repeated progress/tank/energy widget. Shared vanilla lifecycle and physical slot rendering alone still do not justify a custom GT6 screen base or widget framework.
 
 The exact inventory gate adds only UsbSwitchScreen to its existing seven entries, retains MechanicalSafeScreen, and verifies both USB_SWITCH and HDD_SWITCH registrations independently. Existing Filter dual-registration checks remain. This audit is not client visual acceptance.
+
+
+## B02 basic-processing menu review (2026-10-29)
+
+The current composed inventory has nine real screens. BasicProcessingScreen
+reuses the existing catalog runtime through native menu slots/data; it does not
+create storage, processing, persistence or networking alternatives. Its 24 real
+item slots and 15 read-only fluid displays use one 300×232 layout, rather than
+CrusherScreen's two-slot furnace texture. Both show process progress and stored
+energy, but the catalog view additionally presents the catalog energy family,
+phase and existing selector; it does not add selector controls. Fluid tooltips
+preserve full components and amounts and retain the source Tap/Nozzle boundary.
+
+Shared needs are native container lifecycle and small stateless drawing calls.
+Different slot groups, progress placement, fluid presentation and energy data
+contracts do not justify a new screen superclass/widget framework. Keep those
+small calls local and reuse the authoritative runtime. The strict gate adds only
+BasicProcessingScreen and its registration check, retaining all eight prior
+entries and assertions, including Filter and USB/HDD dual-menu checks. This
+semantic audit is not graphical-client acceptance; actual rendering evidence
+must be reported separately from constructor/layout tests.

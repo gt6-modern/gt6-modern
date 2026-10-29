@@ -1337,6 +1337,22 @@ facing would need the block state to expose that facing, which it does not.
 The B04 composed candidate has eight real screen classes. MechanicalSafeScreen was already included in the strict gate; UsbSwitchScreen was omitted although USB_SWITCH and HDD_SWITCH were registered. Retain the exact inventory comparison and every existing registration check, add this one screen and both specific menu bindings, and reconcile the UI audit. Safe's fixed 15-slot layout and USB/HDD's sixteen/one media slots do not establish a shared progress, tank or energy widget contract; vanilla container lifecycle remains sufficient. No shared UI framework is introduced and no gate is bypassed. See topics/UI_COMPONENT_AUDIT.md for the full current inventory and semantic comparison.
 
 
+#### T113/D061 basic-processing ninth-screen reconciliation — 2026-10-29
+
+The B02 catalog menu adds BasicProcessingScreen to the existing eight-screen
+inventory and checks its exact Gt6Client registration. Preserve strict inventory
+equality and every existing binding assertion, including both Filter and USB/HDD
+menu pairs. No gate is skipped or generalized. The catalog screen presents the
+existing 24-slot inventory, 15 read-only fluid displays and wide progress,
+energy-family, phase and selector telemetry. Unlike the two-slot KU Crusher
+screen, its layout and fluid/data contracts are catalog-wide. Common progress
+and energy labels plus vanilla lifecycle are small stateless operations, not a
+reason to duplicate runtime state or extract a shared widget framework. Retain
+one generic catalog view and native menu synchronization; selector is read-only.
+See UI_COMPONENT_AUDIT.md for the semantic comparison. This audit does not claim
+that constructor/layout tests observed actual client rendering.
+
+
 ### D130 supplement — B04 phase-aware modern processing progress (2026-10-17)
 
 - **Status:** IMPLEMENTED IN PR #447. Focused, native, physical-unload and A/B/C restart evidence is recorded with source attribution in PARITY_MATRIX. Hosted full test/build for published product head `3a9e0eab9f7c` is PASS; final documentation review/merge gates remain open.

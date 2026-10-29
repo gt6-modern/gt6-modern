@@ -328,6 +328,14 @@ public class MachineBlock extends BaseEntityBlock {
             }
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
+        if (entry.family() == org.gt6modern.core.machine.MachineFamily.BASIC_PROCESSING) {
+            if (!level.isClientSide && !player.isSpectator() && level.mayInteract(player, pos)
+                    && level.getBlockEntity(pos) instanceof MachineBlockEntity machine) {
+                var menu = machine.basicProcessingMenuProvider();
+                if (menu != null) player.openMenu(menu);
+            }
+            return InteractionResult.sidedSuccess(level.isClientSide);
+        }
         if (isChest()) {
             if (!level.isClientSide && level.getBlockEntity(pos) instanceof MachineBlockEntity machine
                 && machine.canOpenChest(player)) {

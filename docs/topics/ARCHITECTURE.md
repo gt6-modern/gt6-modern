@@ -375,6 +375,15 @@ B04 Ender Garbage Bin (2026-10-12) adds the fifth reviewed screen and its exact 
 
 B04 composed reconciliation (2026-10-16) reviews eight screen classes, including Filter, Mechanical Safe and USB/HDD Switch alongside the prior inventory. Fixed safe slots and USB/HDD media layouts add no shared progress/tank/energy widget contract. The exact inventory gate and both USB/HDD menu registrations remain enforced; see UI_COMPONENT_AUDIT.md for the per-screen comparison. Historical stage counts above are not the current combined count.
 
+B02 basic-processing reconciliation (2026-10-29) adds the ninth real screen,
+BasicProcessingScreen, and its exact menu registration to the strict gate.
+One generic view wraps the existing 24-item/15-fluid runtime with native menu
+synchronization; no new processing, persistence, packet or shared-widget layer
+is introduced. Progress/energy overlap with CrusherScreen is limited to small
+stateless drawing operations, while slot groups, fluid tooltips and catalog
+energy/phase/selector telemetry differ. The per-screen comparison is recorded
+in UI_COMPONENT_AUDIT.md; graphical-client acceptance is reported separately.
+
 Separate:
 - processing rules;
 - stored state;
