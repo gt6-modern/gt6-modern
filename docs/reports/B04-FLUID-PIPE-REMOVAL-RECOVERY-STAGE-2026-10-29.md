@@ -1,7 +1,7 @@
-# B04 ordinary catalog fluid-pipe removal recovery — scope proposal
+# B04 ordinary catalog fluid-pipe removal recovery — scope and evidence
 
-Status: documentation only. Product work awaits independent scope review, merge
-and parent handoff. Base main: `cf64fbde15a56668c7977deefe60fd8bfa784fb9`.
+Historical scope proposal approved in #556, merged
+`a62f4b92385002d5fc2990cc6dc43018312f0542`; product authorized by parent. Original base main: `cf64fbde15a56668c7977deefe60fd8bfa784fb9`.
 Gas-leak #554 is merged at `6784ef3d7fa4e2808b9dbf0db450e9325d2aca49`.
 Scope branch: `agent/dot/b04-removal-recovery-scope-20261029`.
 Future product branch: `agent/dot/b04-removal-recovery-20261029`.
@@ -106,3 +106,62 @@ and all other owner rows verbatim. This stage does not complete B04.
 This proposal changes only CLAIMS and this report. No product/resource changes;
 no new full-build result is claimed. Gas-leak #554's 5,364-test combined receipt
 remains attributed to its exact tested product, not to new removal behavior.
+
+## Implementation candidate
+
+Only the seven registered paths change. The sole production file is
+CatalogFluidPipeRuntime: flushOnRemoval retains its neighbor-transfer loop, then
+recovers the remainder through the existing tank session and pool deposit. A
+current-host check rejects removed/replaced cached runtimes. Each accepted debit
+is counted once; rejection restores that exact debit. Recovery does not inflate
+the transfer sensor. Existing pool ownership, schemas, saturation and component
+matching remain unchanged. No new core logic or registration is needed.
+
+The native red test used an actual ServerPlayer in survival with an embedded
+connection, called player.gameMode.destroyBlock, verified world removal, then
+failed exactly at missing remainder credit. It is not the always-creative mock
+helper. These actors prove native server interaction, not independent MP01.
+Pool persistence tests are serialization round trips, not JVM restarts.
+
+### Method reachability
+
+CatalogFluidPipeRuntime is package-private and its outer methods are not public.
+Both changed methods and the public methods of its unchanged adapters are listed
+explicitly; imports or parameter types do not count as coverage.
+
+| Method | Test class.method / limitation |
+| --- | --- |
+| flushOnRemoval | B04FluidPipeRemovalGameTests.removalSingleChannelNoNeighbor; removalFourChannelsNoNeighbor; removalNineChannelsNoNeighbor; removalPartialNeighborBeforeRecovery; removalNeighborGarbageBinConserves, all via player removal and unchanged block onRemove; repeated stale invocation also checked |
+| recoverRemovalRemainder | B04FluidPipeRemovalRuntimeTest.namedRemainderDepositsOnceWithoutTransferInflation; rejectedHelperRestoresExactDebitButDoesNotClaimRemovalCancellation; realLongCapacitySlicesAndExistingSaturationSurvivePoolSaveLoad |
+| PipeFluidHandler.getTanks, fill, getFluidInTank, drain(int), drain(FluidStack) | CatalogFluidPipeRuntimeTest.nineChannelFillAndOverflowAndCopiesImmutable; quadrupleFillAndDrainNamedChannel |
+| PipeFluidHandler.getTankCapacity, isFluidValid | Existing B04FluidPipeThermalGameTests.readAndSimulateArePure; not attributed as a new native run here |
+| pumpSource.getTanks | Unchanged; not individually exercised by this stage |
+| pumpSource.getFluidInTank | Unchanged; not individually exercised by this stage |
+| pumpSource.getTankCapacity | Unchanged; not individually exercised by this stage |
+| pumpSource.isFluidValid | Unchanged; not individually exercised by this stage |
+| pumpSource.fill | Unchanged; not individually exercised by this stage |
+| pumpSource.drain(int) | Unchanged; not individually exercised by this stage |
+| pumpSource.drain(FluidStack), restoreExactly | CatalogFluidPipeRuntimeTest.pumpRollbackReturnsOnlyTheMatchingOriginalChannel |
+| pumpSource.close | CatalogFluidPipeRuntimeTest.pumpSessionRejectsClosedOrReplacedOwnership |
+| drainTarget.fill, commit, close | DrainCoverOwnedTargetTest.catalogRollbackStaysOnOriginalChannelAndRestoresExactReceivedMask; anyIsOneOwnedPathAndDoesNotInventAReceivedDirection |
+| cauldron adapter current | Unchanged; not individually attributed by this stage |
+| cauldron adapter set | Unchanged; not individually attributed by this stage |
+
+The new native holder contains only tests; each public GameTest method is run by
+its exact native id. No structural clone, new state/persistence framework, or new
+production class over 800 lines is introduced. Existing helpers are reused; the
+already-large runtime only replaces its bounded removal-remainder step.
+
+### Validation progression
+
+Implementation base: `a62f4b92385002d5fc2990cc6dc43018312f0542` (#556).
+Native red `removalSingleChannelNoNeighbor` failed specifically at the missing
+pool remainder credit after actual survival-player removal; raw native-red.log
+and native-red-result.jsonl preserve it. Focused three-test unit suite passed.
+
+First implemented native pass reached all recovery/neighbor assertions, then
+all five cases failed an incorrect fixture assumption that a second
+ServerPlayerGameMode.destroyBlock call on air returns false. The engine can
+return true without changing air. Corrected the fixture to perform the second
+call and assert air plus unchanged pool accounting. No production workaround.
+Both the initial failures and corrected receipts are retained.

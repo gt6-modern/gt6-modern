@@ -1154,3 +1154,17 @@ This is a review candidate, not COMPLETE_ON_MAIN or whole-B04 completion.
 Ordinary removal recovery, foam, melting/fire and acid/plasma/magic hazards remain
 open. Existing admission guards for those unimplemented hazards remain; B12 cold
 GAS and independent MP01 stay outside this stage.
+
+### B04 ordinary fluid-pipe removal recovery candidate (2026-10-29)
+
+Ordinary catalog-pipe removal preserves neighbor transfer, then deposits remaining
+fluid into the existing garbage pool with exact component/quantity accounting.
+No-neighbor, partial-neighbor, garbage-bin and one/four/nine-channel player-removal
+cases belong to this stage's acceptance. Existing pool save/load is exercised;
+a serialization round trip is not a process restart. Pool rejection restores only
+the helper's debit; it does not cancel destruction or promise arbitrary external
+reentrant recovery. See
+`reports/B04-FLUID-PIPE-REMOVAL-RECOVERY-STAGE-2026-10-29.md`.
+
+Candidate status only, not COMPLETE_ON_MAIN or whole-B04 closure. Foam, melting/
+fire, remaining hazard admission/effects, B12 cold gas and MP01 remain separate.

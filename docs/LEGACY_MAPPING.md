@@ -1440,3 +1440,18 @@ source boundary: `reports/B04-PIPE-CONTACT-SCOPE-2026-10-29.md`.
 
 Candidate evidence and exact remaining boundaries:
 `reports/B04-FLUID-PIPE-GAS-LEAK-STAGE-2026-10-29.md`.
+
+### B04 ordinary catalog fluid-pipe removal recovery (2026-10-29)
+
+- `MultiTileEntityPipeFluid.breakBlock:431–444`: KEEP_LOGIC for connected-neighbor
+  transfer followed by remainder recovery; existing modern neighbor iteration
+  and side/cover behavior are unchanged by this stage.
+- `CS.GarbageGT.trash:1419–1445`: TRANSLATE_MODEL through
+  CatalogFluidPipeRuntime.recoverRemovalRemainder and existing
+  EnderGarbageFluidPool.deposit, preserving full components and long accounting.
+- `CatalogTransportBlock.onRemove` remains the unchanged REWRITE_PLATFORM entry;
+  native survival-player removal exercises it rather than directly invoking only
+  the recovery helper.
+
+Scope, rejection boundary and receipts:
+`reports/B04-FLUID-PIPE-REMOVAL-RECOVERY-STAGE-2026-10-29.md`.
