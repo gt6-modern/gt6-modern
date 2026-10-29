@@ -45,6 +45,68 @@ public final class B02BasicProcessingMenuGameTests {
     public void menuPreservesNonconsumingLensAndPublishedSelector(GameTestHelper helper){
         new Job(helper,"laser_engraver",0,List.of(material(helper,"platinum","foil",4),material(helper,"ruby","lens",1)),List.of(),false,false).start();
     }
+    @GameTest(template=B02ToolManufacturingGameTests.TEMPLATE,timeoutTicks=650)
+    public void partialOutputTransferSurvivesPhysicalChunkReload(GameTestHelper helper){
+        persistenceTransfer(helper,true,new BlockPos(48704,200,48704));
+    }
+    @GameTest(template=B02ToolManufacturingGameTests.TEMPLATE,timeoutTicks=650)
+    public void existingInputMergeSurvivesPhysicalChunkReload(GameTestHelper helper){
+        persistenceTransfer(helper,false,new BlockPos(48736,200,48736));
+    }
+    private static void persistenceTransfer(GameTestHelper helper,boolean output,BlockPos pos){
+        var level=helper.getLevel();var cache=level.getChunkSource();
+        var chunkPos=new net.minecraft.world.level.ChunkPos(pos);
+        check(!level.getForcedChunks().contains(chunkPos.toLong()),"persistence fixture already forced");
+        var chunk=cache.getChunk(chunkPos.x,chunkPos.z,net.minecraft.world.level.chunk.status.ChunkStatus.FULL,true);
+        check(level.isEmptyBlock(pos),"persistence fixture occupied");
+        var player=B02CraftingResultSelectionGameTests.realPlayer(helper);
+        var cleaned=new java.util.concurrent.atomic.AtomicBoolean();
+        helper.testInfo.addListener(new GameTestListener(){
+            private void cleanup(){
+                if(!cleaned.compareAndSet(false,true))return;
+                player.closeContainer();player.setPos(Vec3.atCenterOf(helper.absolutePos(BlockPos.ZERO)));
+                cache.getChunk(chunkPos.x,chunkPos.z,net.minecraft.world.level.chunk.status.ChunkStatus.FULL,true);
+                level.setBlockAndUpdate(pos,Blocks.AIR.defaultBlockState());
+                level.setChunkForced(chunkPos.x,chunkPos.z,false);
+            }
+            @Override public void testStructureLoaded(GameTestInfo info){}
+            @Override public void testPassed(GameTestInfo info,GameTestRunner runner){cleanup();}
+            @Override public void testFailed(GameTestInfo info,GameTestRunner runner){cleanup();}
+            @Override public void testAddedForRerun(GameTestInfo oldInfo,GameTestInfo newInfo,GameTestRunner runner){cleanup();}
+        });
+        var entry=MachineCatalog.loadDefault().ofFamily(MachineFamily.BASIC_PROCESSING).stream()
+            .filter(row->BasicProcessingConfig.fromCatalog(row).recipeMapId().equals(RecipeMapId.gt6Modern("canner"))).findFirst().orElseThrow();
+        level.setBlockAndUpdate(pos,Gt6Blocks.machineBlocks().get(ResourceLocation.parse(entry.id().toString())).get().defaultBlockState());
+        var old=(MachineBlockEntity)level.getBlockEntity(pos);
+        old.basicProcessing().tick(UniversalProcessingRecipeManager.instance().index(level.registryAccess()),level.registryAccess());
+        player.setGameMode(GameType.SURVIVAL);player.setPos(Vec3.atCenterOf(pos).add(2,0,0));
+        player.openMenu(old.basicProcessingMenuProvider());
+        var menu=(BasicProcessingMenu)player.containerMenu;
+        // Explicit transfer-only fixtures; paid recipe manufacturing is covered by the three tests above.
+        int slot=output?12:0;
+        old.basicProcessing().inventory().setStackInSlot(slot,new ItemStack(Items.ROTTEN_FLESH,output?2:63));
+        if(output){
+            for(int i=0;i<36;i++)player.getInventory().setItem(i,new ItemStack(Items.DIRT,64));
+            player.getInventory().setItem(9,new ItemStack(Items.ROTTEN_FLESH,63));
+        }else player.getInventory().setItem(9,new ItemStack(Items.ROTTEN_FLESH));
+        cache.save(true);chunk.setUnsaved(false);
+        check(!chunk.isUnsaved(),"saved idle fixture was dirty before transfer");
+        check(!menu.quickMoveStack(player,output?12:39).isEmpty(),"transfer did not execute");
+        int remaining=output?1:64,held=output?64:0;
+        check(menu.getSlot(slot).getItem().getCount()==remaining&&player.getInventory().countItem(Items.ROTTEN_FLESH)==held,"transfer count conservation");
+        check(chunk.isUnsaved(),output?"partial output extraction did not dirty saved chunk":"input stack merge did not dirty saved chunk");
+        player.closeContainer();player.setPos(Vec3.atCenterOf(helper.absolutePos(BlockPos.ZERO)));
+        helper.startSequence().thenWaitUntil(()->{
+            check(cache.getChunkNow(chunkPos.x,chunkPos.z)==null&&old.isRemoved(),"waiting for physical chunk eviction");
+        }).thenIdle(25).thenExecute(()->{
+            cache.getChunk(chunkPos.x,chunkPos.z,net.minecraft.world.level.chunk.status.ChunkStatus.FULL,true);
+            check(level.getBlockEntity(pos) instanceof MachineBlockEntity fresh&&fresh!=old,"physical reload reused old host");
+            var fresh=(MachineBlockEntity)level.getBlockEntity(pos);
+            check(fresh.basicProcessing().inventory().getStackInSlot(slot).getCount()==remaining,"physical chunk reload restored pre-transfer count");
+            check(player.getInventory().countItem(Items.ROTTEN_FLESH)==held,"player count changed across chunk cycle");
+            check(remaining+held==(output?65:64),"chunk cycle duplicated or lost transferred items");
+        }).thenSucceed();
+    }
     private static ItemStack material(GameTestHelper helper,String material,String form,int count){
         var stack=org.gt6modern.core.recipe.rule.CatalogRecipeFormResolver.resolve(org.gt6modern.core.material.MaterialId.gt6Modern(material),form,count).orElseThrow();
         return new ItemStackRecipeAdapter().toMinecraftOutput(stack,helper.getLevel().registryAccess());

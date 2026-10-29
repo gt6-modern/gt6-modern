@@ -51,6 +51,11 @@ public final class BasicProcessingMenu extends AbstractContainerMenu {
             int local=index%BasicProcessingInventory.INPUT_SLOTS;
             addSlot(new SlotItemHandler(inventory,index,(output?180:8)+(local%6)*18,34+(local/6)*18){
                 @Override public boolean mayPlace(ItemStack stack){return !output&&super.mayPlace(stack);}
+                @Override public void setChanged(){
+                    super.setChanged();
+                    // Vanilla stack merges mutate the handler's stack without calling setStackInSlot.
+                    if(host!=null)host.setChanged();
+                }
             });
         }
         for(int index=0;index<TANKS;index++){
