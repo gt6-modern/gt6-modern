@@ -1,0 +1,112 @@
+# B04 catalog fluid-pipe gas leakage — scope proposal
+
+Status: documentation only; product writes await ordinary independent scope review,
+merge and parent handoff. Base main:
+`be69732c81e213b8da2bb1590573573bb745fd43` (merged contact stage #551).
+Scope branch: `agent/dot/b04-gas-leak-scope-20261029`.
+
+## Concrete gap and retained boundaries
+
+Pinned `gregapi/tileentity/connectors/MultiTileEntityPipeFluid.java:463–486`
+admits connected fluids into matching/empty channels without a gas-proof gate.
+Lines 296–300 remove up to 8 mB from each occupied gas channel of a non-gas-proof
+pipe, count it in mTransferredAmount, fizz and apply thermal effects in the
+relative box (-2,-2,-2) to (+3,+3,+3), multiplier 2 and cap 10. This happens after
+the channel's retained-temperature observation and before normal distribution;
+use the running observed maximum at that point, not a new global sample.
+
+The current `NativeTransportRuntime.accepts` rejects gas in non-gas-proof pipes,
+so that behavior is unreachable. Only 14 of the 280 catalog fluid definitions
+lack GAS_PROOF: Wood and WoodTreated, each with seven size/channel variants.
+`CS.GarbageGT:1419–1445` deposits trashed fluid in the world garbage pool: leakage
+must not simply delete fluid. Reuse existing EnderGarbageFluidPool and
+ComponentFluidPipeTank transfer/restore transactions; do not introduce a new pool,
+queue, transaction framework, global scheduler or schema.
+
+Only the gas-tightness rejection is removed. Keep FLUID_PIPE kind checking and
+all existing maximum-temperature, acid, plasma and magic guards. These remaining
+hazards are open parity work; no waiver or completion is inferred from D119.
+D119 itself concerns the Bronze Drum stage, not permanent pipe hazard exemption.
+
+Production search finds NativeTransportRuntime construction only in
+CatalogTransportBlockEntity and CatalogFluidPipeRuntime. The former's accepts
+method delegates unchanged; the latter uses it for the actual fluid capability.
+No machine/drum policy is routed through this predicate. BronzeDrumFluidTank uses
+BronzeDrumState and BronzeDrumDefinition.allows independently. Preserve those
+classes and policies; no energy transfer/reservation, wire or other-kind changes.
+
+Ordinary removal `drainDiscard` recovery, melting/fire, acid/plasma/magic effects,
+foam lifecycle/ownership/presentation and real multiplayer remain separate.
+In particular do not change flushOnRemoval or drainDiscard in this stage, and do
+not add a foam boolean shortcut. B12 retains the actual cold-GAS compatibility
+case. Registered 329 K uranium hexafluoride / uranium-235 hexafluoride /
+uranium-238 hexafluoride provide real hot-gas fixtures below the wood 340 K limit;
+MT.java:1181/1183/1185 and the generated fluid catalog identify them. Fixtures use
+supplied registered gas and do not claim nuclear/chemical acquisition.
+
+## Exact twelve-path window
+
+- `core/src/main/java/org/gt6modern/core/transport/NativeTransportRuntime.java`
+- `core/src/main/java/org/gt6modern/core/transport/CatalogFluidPipeThermalState.java`
+- `core/src/test/java/org/gt6modern/core/transport/NativeTransportRuntimeTest.java`
+- `core/src/test/java/org/gt6modern/core/transport/CatalogFluidPipeThermalStateTest.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/transport/CatalogFluidPipeRuntime.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/transport/B04FluidPipeGasLeakRuntimeTest.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/transport/B04FluidPipeGasLeakGameTests.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/transport/B04FluidPipeGasLeakLifecycleGameTests.java`
+- `docs/reports/B04-FLUID-PIPE-GAS-LEAK-STAGE-2026-10-29.md`
+- `docs/LEGACY_MAPPING.md`
+- `docs/PARITY_MATRIX.md`
+- `docs/DECISIONS.md`
+
+NativeTransportRuntime changes only catalog gas admission. Thermal state adds
+only the distinct source gas-leak magnitude query; existing contact multiplier
+1/cap5 and D171 sampling remain intact. Runtime adds only the gas leakage phase,
+existing-pool deposit/rollback, committed transfer accounting, sound and nearby
+thermal damage using ToolThermalProtection. All shared ledgers receive bounded
+parent-serialized additions; no concurrent decision-number allocation.
+
+EnderGarbageFluidPool, ComponentFluidPipeTank, ToolThermalProtection and existing
+classification helpers are read-only dependencies. No changes to
+CatalogTransportBlock/Entity, MachineBlock/Entity, B03 world adapter's 24 paths,
+MachineBlockAssetsProvider, Gt6DataGenerators, Lead/#520, recipes, registrations,
+assets, locales, native reporter or generated payloads.
+
+## Required acceptance after scope approval
+
+1. Red tests prove real non-gas-proof catalog admission/leakage is missing. Keep
+   the remaining unsafe-medium rejection assertions and independent drum policy
+   regressions. Validate all 14 non-gas-proof identities and gas-proof controls.
+2. For 1/4/9 channels: debit min(8, actual contents) once per admitted tick, preserve
+   full fluid components, permit ordinary remaining flow, and add only committed
+   leakage to transfer telemetry. Simulations, reads and duplicate-time ticks do
+   not leak or create pool state. Liquid and gas-proof cases do not leak.
+3. Debit/deposit is one existing transaction: if the pool's existing active
+   funnel/source session refuses deposit, restore the exact original channel,
+   contents/components and counters; do not emit successful-leak effects.
+   Saturation follows the pool's existing accepted/void-excess contract. No
+   pool interface change is authorized to make a test pass.
+4. Native cases consume actual registered 329 K gas, verify 1.16 source damage,
+   the actual source box, full heat/universal protection and exposed actors,
+   real garbage-pool quantity increase and ordinary downstream conservation.
+   Retain existing contact, gas-proof transport and independent drum regressions.
+   No synthetic cold gas or demand for full upstream chemistry.
+5. Physical unload/reload and stale-host checks preserve pipe and pool quantities
+   without duplicate leakage; preserve D171 ephemeral temperature reset. Record
+   exact actual lifecycle evidence without claiming a JVM restart from NBT copies.
+6. Run full Java 21 cloud test/build, relevant native tests and generated stability;
+   datagen, if needed, uses separate invocations and double-run zero payload diff.
+   Provide exact tested head/tree/JAR and raw receipts, method-level reachability,
+   duplication/size reporting and independent product review. Do not activate
+   security review, require Actions, or rerun waived #519 long native.
+
+## Scope validation and product binding
+
+This proposal introduces no product or generated change. Merged #551 main's
+73,177 non-doc entries match the previously validated 5,352-test product and
+19-native-case candidate exactly; listing SHA256:
+`f0e4126eecff2537b21e451940a8f1ea86536435f8ec8832e136e11c959ef1e0`.
+Those are prior receipts, not new runs or evidence for the unimplemented leakage
+stage. Documentation validation must confirm the exact 12 unique paths, B04-only
+board-row change, preservation of B03's 24-path world scope and all other owners,
+valid relative links and git diff whitespace checks. No B04 completion claim.
