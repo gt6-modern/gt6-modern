@@ -178,7 +178,7 @@ class B03CustomGearboxRecipeProviderTest {
     }
     private static List<ItemStack> boxInputs(int index, String oil) {
         String material = MATERIALS.get(index);
-        var axle = item("gt6modern:machine/" + (index == 3 ? "transport/" : "gear_box/") + (24771 + index * 10));
+        var axle = item("gt6modern:transport/rotational_axle/" + (24771 + index * 10));
         if (index == 3) return new ArrayList<>(List.of(part(material, "plate"), tool("saw"), part(material, "plate"),
             axle.copy(), item("gt6modern:" + oil + "_bucket"), axle.copy(), part(material, "plate"), axle.copy(), part(material, "plate")));
         return new ArrayList<>(List.of(tool("wrench"), axle.copy(), item("gt6modern:" + oil + "_bucket"),
