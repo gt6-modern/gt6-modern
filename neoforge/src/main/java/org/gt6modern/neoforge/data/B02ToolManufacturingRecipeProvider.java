@@ -162,7 +162,7 @@ public final class B02ToolManufacturingRecipeProvider implements DataProvider {
         tachometerKeys.add("C", binding(redstone));
         tachometer.add("key", tachometerKeys);
         tachometer.add("result", result("gt6modern:standalone_multi_item_random_tools_10004"));
-        return CompletableFuture.allOf(electricalRecipes(cache), thermometerRecipe(cache), mortarRecipes(cache), save(cache, "handheld_tachometer", tachometer), save(cache, "stone_hardhammer", stone),
+        return CompletableFuture.allOf(leadTableRecipes(cache), electricalRecipes(cache), thermometerRecipe(cache), mortarRecipes(cache), save(cache, "handheld_tachometer", tachometer), save(cache, "stone_hardhammer", stone),
             save(cache, "iron_hammer_head", head), save(cache, "iron_hardhammer", iron),
             save(cache, "stone_anvil", anvil), save(cache, "flint_knife", knife),
             save(cache, "iron_file_head", fileHead), save(cache, "iron_file", file),
@@ -170,6 +170,30 @@ public final class B02ToolManufacturingRecipeProvider implements DataProvider {
             save(cache, "iron_screwdriver_head", screwdriverHead), save(cache, "iron_screwdriver", screwdriver),
             save(cache, "iron_saw_head", sawHead), save(cache, "iron_saw", saw),
             save(cache, "iron_bolt", bolt), save(cache, "iron_screw", screw), save(cache, "iron_wirecutter", wirecutter));
+    }
+
+    private CompletableFuture<?> leadTableRecipes(CachedOutput cache) {
+        var rod = shaped("src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
+            418, "stick.addListener", List.of("X ", " f"), false);
+        var keys = new JsonObject(); keys.add("X", material("lead", "ingot")); keys.add("f", tool("craftingToolFile"));
+        rod.add("key", keys); rod.add("result", materialResult("stick", "lead"));
+        String processing = "src/main/java/gregtech/loaders/b/Loader_OreProcessing.java";
+        var bolt = shaped(processing, 164, "stick2bolt", List.of("s ", " S"), false);
+        keys = new JsonObject(); keys.add("s", tool("craftingToolSaw")); keys.add("S", material("lead", "stick"));
+        bolt.add("key", keys); var bolts = materialResult("bolt", "lead"); bolts.addProperty("count", 2); bolt.add("result", bolts);
+        var screw = shaped(processing, 165, "bolt2screw", List.of("fX", "X "), false);
+        keys = new JsonObject(); keys.add("f", tool("craftingToolFile")); keys.add("X", material("lead", "bolt"));
+        screw.add("key", keys); screw.add("result", materialResult("screw", "lead"));
+        // metalset(Pb,0): retain the existing migrated key and its modern stack64 compatibility.
+        var table = shaped("src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
+            136, "MultiTileEntityAdvancedCraftingTable", List.of("PdP", "TWT", "PCP"), false);
+        keys = new JsonObject(); keys.add("P", material("lead", "plate")); keys.add("T", material("lead", "screw"));
+        keys.add("d", tool("craftingToolScrewdriver")); keys.add("W", item("minecraft:crafting_table"));
+        var chests = new JsonArray(); chests.add(item("minecraft:chest").get("ingredient"));
+        chests.add(item("minecraft:trapped_chest").get("ingredient")); keys.add("C", binding(chests));
+        table.add("key", keys); table.add("result", result("gt6modern:machine/tool_machine/5000181"));
+        return CompletableFuture.allOf(save(cache, "lead_stick", rod), save(cache, "lead_bolt", bolt),
+            save(cache, "lead_screw", screw), save(cache, "lead_advanced_crafting_table", table));
     }
 
     private CompletableFuture<?> electricalRecipes(CachedOutput cache) {

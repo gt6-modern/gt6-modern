@@ -19,7 +19,7 @@ class B02ToolManufacturingRecipeProviderTest {
         var folder = root.resolve("data/gt6modern/recipe/b02");
         List<Path> paths;
         try (var files = Files.walk(root)) { paths = files.filter(Files::isRegularFile).sorted().toList(); }
-        assertEquals(27, paths.size());
+        assertEquals(31, paths.size());
         var before = new java.util.ArrayList<String>();
         for (var path : paths) before.add(Files.readString(path));
         var stone = read(folder, "stone_hardhammer");
@@ -277,6 +277,39 @@ class B02ToolManufacturingRecipeProviderTest {
         for(var recipe:List.of(meter,sensor)) {assertEquals("gt6modern:circuit1",ingredient(recipe,"C").get("tag").getAsString());assertFalse(recipe.getAsJsonObject("result").has("components"));}
         assertEquals("536",meter.getAsJsonObject("source").get("legacyLines").getAsString());
         assertEquals("448",sensor.getAsJsonObject("source").get("legacyLines").getAsString());
+    }
+
+    @Test void leadTableChainKeepsExactIdentityPatternsAndMaterial(@TempDir Path root) throws Exception {
+        new B02ToolManufacturingRecipeProvider(new PackOutput(root)).run(CachedOutput.NO_CACHE).join();
+        var folder=root.resolve("data/gt6modern/recipe/b02");
+        var rod=read(folder,"lead_stick");assertRows(rod,List.of("X "," f"),false);
+        var bolt=read(folder,"lead_bolt");assertRows(bolt,List.of("s "," S"),false);
+        var screw=read(folder,"lead_screw");assertRows(screw,List.of("fX","X "),false);
+        for(var entry:java.util.Map.of(rod,"ingot",bolt,"stick",screw,"bolt").entrySet()) {
+            var input=ingredient(entry.getKey(),entry.getKey()==bolt?"S":"X");
+            assertEquals("gt6modern:form_"+entry.getValue(),input.get("items").getAsString());
+            assertEquals("gt6modern:lead",input.getAsJsonObject("components").get("gt6modern:material_id").getAsString());
+        }
+        for(var entry:java.util.Map.of(rod,"stick",bolt,"bolt",screw,"screw").entrySet()) {
+            var result=entry.getKey().getAsJsonObject("result");
+            assertEquals("gt6modern:form_"+entry.getValue(),result.get("id").getAsString());
+            assertEquals("gt6modern:lead",result.getAsJsonObject("components").get("gt6modern:material_id").getAsString());
+            assertEquals(entry.getKey()==bolt?2:1,result.get("count").getAsInt());
+        }
+        assertToolBinding(rod,"f","craftingToolFile");assertToolBinding(bolt,"s","craftingToolSaw");assertToolBinding(screw,"f","craftingToolFile");
+        var table=read(folder,"lead_advanced_crafting_table");assertRows(table,List.of("PdP","TWT","PCP"),false);
+        for(var e:java.util.Map.of("P","plate","T","screw").entrySet()) {
+            assertEquals("gt6modern:form_"+e.getValue(),ingredient(table,e.getKey()).get("items").getAsString());
+            assertEquals("gt6modern:lead",ingredient(table,e.getKey()).getAsJsonObject("components").get("gt6modern:material_id").getAsString());
+        }
+        assertToolBinding(table,"d","craftingToolScrewdriver");
+        assertEquals("minecraft:crafting_table",ingredient(table,"W").get("item").getAsString());
+        assertEquals(List.of("minecraft:chest","minecraft:trapped_chest"),table.getAsJsonObject("key").getAsJsonObject("C").getAsJsonArray("ingredient").asList().stream().map(e->e.getAsJsonObject().get("item").getAsString()).toList());
+        assertEquals("gt6modern:machine/tool_machine/5000181",table.getAsJsonObject("result").get("id").getAsString());
+        assertEquals(1,table.getAsJsonObject("result").get("count").getAsInt());
+        assertFalse(table.getAsJsonObject("result").has("components"));
+        for(var entry:java.util.Map.of(rod,"418",bolt,"164",screw,"165",table,"136").entrySet())
+            assertEquals(entry.getValue(),entry.getKey().getAsJsonObject("source").get("legacyLines").getAsString());
     }
 
     private static void assertHammer(JsonObject recipe, String material, long maximum) {
