@@ -79,16 +79,16 @@
   ],
   "render_type": "minecraft:cutout_mipped",
   "textures": {
-    "back": "gt6modern:block/machine/multiblockmains/tankwood/colored/side",
-    "bottom": "gt6modern:block/machine/multiblockmains/tankwood/colored/bottom",
-    "front": "gt6modern:block/machine/multiblockmains/tankwood/colored_front/side",
-    "overlay_back": "gt6modern:block/machine/multiblockmains/tankwood/overlay/side",
-    "overlay_bottom": "gt6modern:block/machine/multiblockmains/tankwood/overlay/bottom",
-    "overlay_front": "gt6modern:block/machine/multiblockmains/tankwood/overlay_front/side",
-    "overlay_side": "gt6modern:block/machine/multiblockmains/tankwood/overlay/side",
-    "overlay_top": "gt6modern:block/machine/multiblockmains/tankwood/overlay/top",
-    "particle": "gt6modern:block/machine/multiblockmains/tankwood/colored/side",
-    "side": "gt6modern:block/machine/multiblockmains/tankwood/colored/side",
-    "top": "gt6modern:block/machine/multiblockmains/tankwood/colored/top"
+    "back": "gt6modern:block/machine/multiblockmains/tank_wood/colored/side",
+    "bottom": "gt6modern:block/machine/multiblockmains/tank_wood/colored/bottom",
+    "front": "gt6modern:block/machine/multiblockmains/tank_wood/colored_front/side",
+    "overlay_back": "gt6modern:block/machine/multiblockmains/tank_wood/overlay/side",
+    "overlay_bottom": "gt6modern:block/machine/multiblockmains/tank_wood/overlay/bottom",
+    "overlay_front": "gt6modern:block/machine/multiblockmains/tank_wood/overlay_front/side",
+    "overlay_side": "gt6modern:block/machine/multiblockmains/tank_wood/overlay/side",
+    "overlay_top": "gt6modern:block/machine/multiblockmains/tank_wood/overlay/top",
+    "particle": "gt6modern:block/machine/multiblockmains/tank_wood/colored/side",
+    "side": "gt6modern:block/machine/multiblockmains/tank_wood/colored/side",
+    "top": "gt6modern:block/machine/multiblockmains/tank_wood/colored/top"
   }
 }

@@ -79,16 +79,16 @@
   ],
   "render_type": "minecraft:cutout_mipped",
   "textures": {
-    "back": "gt6modern:block/machine/multiblockmains/lightningrod/colored/side",
-    "bottom": "gt6modern:block/machine/multiblockmains/lightningrod/colored/bottom",
-    "front": "gt6modern:block/machine/multiblockmains/lightningrod/colored_front/side",
-    "overlay_back": "gt6modern:block/machine/multiblockmains/lightningrod/overlay/side",
-    "overlay_bottom": "gt6modern:block/machine/multiblockmains/lightningrod/overlay/bottom",
-    "overlay_front": "gt6modern:block/machine/multiblockmains/lightningrod/overlay_front/side",
-    "overlay_side": "gt6modern:block/machine/multiblockmains/lightningrod/overlay/side",
-    "overlay_top": "gt6modern:block/machine/multiblockmains/lightningrod/overlay/top",
-    "particle": "gt6modern:block/machine/multiblockmains/lightningrod/colored/side",
-    "side": "gt6modern:block/machine/multiblockmains/lightningrod/colored/side",
-    "top": "gt6modern:block/machine/multiblockmains/lightningrod/colored/top"
+    "back": "gt6modern:block/machine/multiblockmains/lightning_rod/colored/side",
+    "bottom": "gt6modern:block/machine/multiblockmains/lightning_rod/colored/bottom",
+    "front": "gt6modern:block/machine/multiblockmains/lightning_rod/colored_front/side",
+    "overlay_back": "gt6modern:block/machine/multiblockmains/lightning_rod/overlay/side",
+    "overlay_bottom": "gt6modern:block/machine/multiblockmains/lightning_rod/overlay/bottom",
+    "overlay_front": "gt6modern:block/machine/multiblockmains/lightning_rod/overlay_front/side",
+    "overlay_side": "gt6modern:block/machine/multiblockmains/lightning_rod/overlay/side",
+    "overlay_top": "gt6modern:block/machine/multiblockmains/lightning_rod/overlay/top",
+    "particle": "gt6modern:block/machine/multiblockmains/lightning_rod/colored/side",
+    "side": "gt6modern:block/machine/multiblockmains/lightning_rod/colored/side",
+    "top": "gt6modern:block/machine/multiblockmains/lightning_rod/colored/top"
   }
 }
