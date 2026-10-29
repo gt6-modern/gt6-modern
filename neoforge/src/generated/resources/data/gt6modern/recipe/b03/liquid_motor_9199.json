@@ -1,0 +1,103 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "C": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:iridium"
+        },
+        "items": "gt6modern:form_gear_gt_small"
+      }
+    },
+    "G": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:iridium"
+        },
+        "items": "gt6modern:form_gear_gt"
+      }
+    },
+    "L": {
+      "ingredient": [
+        {
+          "item": "gt6modern:standalone_multi_item_bottles_32764"
+        },
+        {
+          "item": "gt6modern:lubricant_bucket"
+        },
+        {
+          "item": "gt6modern:standalone_multi_item_random_tools_2010"
+        },
+        {
+          "item": "gt6modern:standalone_multi_item_random_tools_2110"
+        },
+        {
+          "item": "gt6modern:standalone_multi_item_random_tools_2210"
+        },
+        {
+          "item": "gt6modern:standalone_multi_item_random_tools_2310"
+        },
+        {
+          "item": "gt6modern:standalone_multi_item_random_tools_2410"
+        },
+        {
+          "item": "gt6modern:standalone_multi_item_random_tools_2510"
+        },
+        {
+          "item": "gt6modern:standalone_multi_item_random_tools_2610"
+        },
+        {
+          "item": "gt6modern:standalone_multi_item_random_tools_2710"
+        },
+        {
+          "item": "gt6modern:standalone_multi_item_random_tools_2810"
+        }
+      ]
+    },
+    "M": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:iridium"
+        },
+        "items": "gt6modern:form_casing_machine_double"
+      }
+    },
+    "P": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:iridium"
+        },
+        "items": "gt6modern:form_plate_curved"
+      }
+    },
+    "S": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:iridium"
+        },
+        "items": "gt6modern:form_stick"
+      }
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "PLP",
+    "SMS",
+    "GPC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:machine/energy_converter/9199"
+  },
+  "source": {
+    "legacyLines": "729",
+    "legacyPath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
+    "legacySymbol": "MultiTileEntityMotorLiquid",
+    "sourceEntryKey": "source/src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java#L729#MultiTileEntityMotorLiquid@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}

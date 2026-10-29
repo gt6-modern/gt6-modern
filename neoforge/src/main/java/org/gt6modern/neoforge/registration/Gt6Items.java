@@ -9,6 +9,7 @@ import java.util.function.Supplier;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Items;
 import net.neoforged.bus.api.IEventBus;
@@ -343,6 +344,31 @@ public final class Gt6Items {
         // glass-bottle crafting remainder, but retains its source stack64 limit.
         if (entry.registryPath().equals("standalone_multi_item_bottles_32765")) {
             return new Item(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(64));
+        }
+        // Exact lubricant identities only; generic material containers have no empty-item contract.
+        if (entry.registryPath().equals("standalone_multi_item_bottles_32764")) {
+            return new Item(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(64));
+        }
+        String emptyLubricantBucket = switch (entry.registryPath()) {
+            case "standalone_multi_item_random_tools_2010" -> "standalone_multi_item_random_tools_2000";
+            case "standalone_multi_item_random_tools_2110" -> "standalone_multi_item_random_tools_2100";
+            case "standalone_multi_item_random_tools_2210" -> "standalone_multi_item_random_tools_2200";
+            case "standalone_multi_item_random_tools_2310" -> "standalone_multi_item_random_tools_2300";
+            case "standalone_multi_item_random_tools_2410" -> "standalone_multi_item_random_tools_2400";
+            case "standalone_multi_item_random_tools_2510" -> "standalone_multi_item_random_tools_2500";
+            case "standalone_multi_item_random_tools_2610" -> "standalone_multi_item_random_tools_2600";
+            case "standalone_multi_item_random_tools_2710" -> "standalone_multi_item_random_tools_2700";
+            case "standalone_multi_item_random_tools_2810" -> "standalone_multi_item_random_tools_2800";
+            default -> null;
+        };
+        if (emptyLubricantBucket != null) {
+            return new Item(new Item.Properties().stacksTo(1)) {
+                @Override public boolean hasCraftingRemainingItem(ItemStack stack) { return true; }
+                @Override public ItemStack getCraftingRemainingItem(ItemStack stack) {
+                    return new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(
+                        ResourceLocation.fromNamespaceAndPath(Gt6ModernCore.MOD_ID, emptyLubricantBucket)));
+                }
+            };
         }
         Item.Properties properties = new Item.Properties();
         if (entry.stateOwnership().equals("VANILLA_DURABILITY")) {
