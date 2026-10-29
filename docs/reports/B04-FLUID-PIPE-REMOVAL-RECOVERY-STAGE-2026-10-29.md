@@ -165,3 +165,34 @@ ServerPlayerGameMode.destroyBlock call on air returns false. The engine can
 return true without changing air. Corrected the fixture to perform the second
 call and assert air plus unchanged pool accounting. No production workaround.
 Both the initial failures and corrected receipts are retained.
+
+### Final validation and binding
+
+Validated implementation commit `500b19e3f1bcc7e9f428a2b1f1a0f861986d3795`,
+tree `0cb4c875466e748120b9c00817d805d09295ec64`, based on
+`a62f4b92385002d5fc2990cc6dc43018312f0542` (origin/main rechecked unchanged
+before final push). Final receipt commit changes this report only.
+
+- Java 21 full `./gradlew test build --no-daemon --console=plain` passed in
+  4m08s: 56 tasks, 7 executed/49 UP-TO-DATE. 5,367 tests in 1,081 XML suites,
+  zero failures/errors/skips: core 2,377; NeoForge 2,606; migration 381;
+  localization 3. NeoForge tests executed; unchanged other-module successful
+  results were reused. Trust uses the environment CA store, not disabled TLS.
+- All five new native player-removal methods passed after the fixture correction.
+  Four existing gas-leak native regressions passed: natural ticker range/armor,
+  channel rejection, nine-channel/downstream conservation, and physical unload.
+  Dedicated server exited successfully. Driver bound exact test ids to structure
+  metadata and reset/check official pass/fail markers; no all-native claim.
+- Exactly seven registered paths differ from the base. No generated/resource
+  delta, registration/provider change or datagen run. No B03 active path changed.
+- JAR: 43,288,995 bytes, SHA256
+  `89dd95ba970101244165376b1eb3adb706a4376138fa47c4f67c458bf46934be`.
+- Non-doc `git ls-tree -r -z` listing SHA256:
+  `fd400684aecb072c97c03f51e96b42301c3194c474afbc6954cea514875618d1`.
+
+Raw evidence: `/workspace/b04-removal-evidence` contains red/focused/full logs,
+initial fixture-failure logs, final native JSONL/metadata, source-binding.json,
+final-receipt.json and per-module XML archives. Final documentation head is
+bound to the same tested product. No pending blocker; independent product
+review and parent-managed merge remain required. No whole-B04, restart or MP01
+completion claim; foam/meltdown and other hazard work remain separate.
