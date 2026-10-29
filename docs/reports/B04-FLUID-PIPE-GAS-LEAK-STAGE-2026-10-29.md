@@ -156,7 +156,7 @@ each public GameTest method is executed by the native runner under its exact id.
 
 | Existing public interface method | Reachability or limitation |
 | --- | --- |
-| PipeFluidHandler.getTanks, fill, getFluidInTank, drain | CatalogFluidPipeRuntimeTest.nineChannelFillAndOverflowAndCopiesImmutable; quadrupleFillAndDrainNamedChannel |
+| PipeFluidHandler.getTanks, fill, getFluidInTank, drain(int), drain(FluidStack) | CatalogFluidPipeRuntimeTest.nineChannelFillAndOverflowAndCopiesImmutable; quadrupleFillAndDrainNamedChannel |
 | PipeFluidHandler.getTankCapacity, isFluidValid | Existing B04FluidPipeThermalGameTests.readAndSimulateArePure; not rerun as native in this stage. |
 | pumpSource.getTanks | Unchanged; not individually exercised by this gas stage. |
 | pumpSource.getFluidInTank | Unchanged; not individually exercised by this gas stage. |
@@ -174,3 +174,52 @@ No structural clone, new framework, schema, registration family or production
 class over 800 lines is introduced. The pre-existing large runtime receives only
 the bounded leakage phase. The small catalog lookup is stateless and under 30
 lines; existing contact fixture helpers are reused by native tests.
+
+### Validation receipts
+
+- Red admission test: the old gas-proof rejection failed the changed assertion
+  at NativeTransportRuntimeTest line 62 (4 tests, 1 failure), before production
+  changes. Raw `red-admission.log`.
+- Focused core and transactional runtime suites passed (`focused.log`).
+- First Java 21 full `./gradlew test build --no-daemon --console=plain` passed in
+  5m11s: 56 tasks, 32 executed/24 UP-TO-DATE. XML: 5,357 tests in 1,076 suites,
+  zero failures/errors/skips (core 2,377; NeoForge 2,596; migration 381;
+  localization 3). Localization reused unchanged prior results. The final
+  native-holder additions require the final candidate build receipt below.
+- Four distinct new native methods passed: gasLeakNaturalTickerHasSourceRangeAndArmor,
+  gasLeakChannelsCommitOnceAndRejectedPoolRestores,
+  gasLeakNineChannelsAndDownstreamConserve and
+  gasLeakPhysicalUnloadConservesPoolAndRemainingComponents. Range test ran again
+  after adding universal armor. Five existing contact regressions passed:
+  hotMovementContact, coldMovementContact, heatSuitContact,
+  drainedPipeRetainsContactHeatThenCools and
+  physicalUnloadRebuildResetsHeatAndDisablesOldContact.
+- Native RCON driver binds each exact test id to structure metadata and checks
+  the official pass/fail beacon after resetting the structure. Both server runs
+  exited successfully. Initial RCON connection before readiness was refused;
+  retry after the recorded RCON-ready line succeeded. Offline-server public-key
+  fetch warnings are retained in raw logs; they did not prevent startup/tests.
+- No generated/resource path changed and no datagen producer changed. No datagen
+  rerun, Actions, security review, broad all-native pass or MP01 claim is made.
+- Raw evidence directory: `/workspace/b04-gas-leak-evidence` (red/focused/full and
+  final logs, native stdout/JSONL/metadata, source binding and XML receipts).
+
+### Final candidate binding
+
+Tested implementation commit: `1ffae03f318558844b6d15342dd1465864d02777`,
+tree `ce29c64110577550a3b3c560558885d9d1a9b1e7`, based on scope merge
+`f43640b00b19715b7f6819f84380c548a9cd5270` (origin/main rechecked unchanged).
+Final full Java 21 `./gradlew test build` succeeded in 4m16s, 56 tasks:
+7 executed/49 UP-TO-DATE. NeoForge tests reran for the updated native holders;
+core/migration/localization reused their successful unchanged results from the
+full run above. Aggregate remains 5,357 tests, zero failures/errors/skips.
+
+Final JAR: 43,250,031 bytes, SHA256
+`d6e511518ec21a4a07d8c363d3e5cf9e3563f14e8c25f8f20a6ca9bb047d8b8c`.
+Non-doc `git ls-tree -r -z` listing SHA256:
+`90764ae81fe7d29d2dbd70532249486e697a99bf51fe0e9a064614b1ffb3bc34`.
+The subsequent receipt commit changes this report only. `source-binding.json`
+records all twelve exact paths and unchanged resources; `final-receipt.json`
+records per-module totals, JAR and tested tree. Per-module XML archives retain
+raw test results. No pending implementation blocker; independent product review
+and parent-managed merge remain required.
