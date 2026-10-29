@@ -339,6 +339,11 @@ public final class Gt6Items {
             return new org.gt6modern.neoforge.item.DuctTapeItem(
                 new Item.Properties().stacksTo(64));
         }
+        // MultiItemBottles399/419-425: exact Mercury Bottle is quicksilver with a
+        // glass-bottle crafting remainder, but retains its source stack64 limit.
+        if (entry.registryPath().equals("standalone_multi_item_bottles_32765")) {
+            return new Item(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(64));
+        }
         Item.Properties properties = new Item.Properties();
         if (entry.stateOwnership().equals("VANILLA_DURABILITY")) {
             properties.durability(256);

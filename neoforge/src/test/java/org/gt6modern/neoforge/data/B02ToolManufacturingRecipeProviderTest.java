@@ -19,7 +19,7 @@ class B02ToolManufacturingRecipeProviderTest {
         var folder = root.resolve("data/gt6modern/recipe/b02");
         List<Path> paths;
         try (var files = Files.walk(root)) { paths = files.filter(Files::isRegularFile).sorted().toList(); }
-        assertEquals(24, paths.size());
+        assertEquals(25, paths.size());
         var before = new java.util.ArrayList<String>();
         for (var path : paths) before.add(Files.readString(path));
         var stone = read(folder, "stone_hardhammer");
@@ -231,6 +231,27 @@ class B02ToolManufacturingRecipeProviderTest {
         assertEquals(java.util.Set.of("minecraft:iron_ingot","gt6modern:wrought_iron","gt6modern:cast_iron","gt6modern:iron_compressed","gt6modern:pig_iron","gt6modern:meteoric_iron","gt6modern:meteorite","gt6modern:steel","gt6modern:knightmetal","gt6modern:meteoric_steel"),members);
         assertEquals(10,alternatives.size());
         assertEquals("gt6modern:machine/tool_machine/32735",mortar.getAsJsonObject("result").get("id").getAsString());
+    }
+
+    @Test void thermometerKeepsLiteralPatternAndExactAvailableIngredients(@TempDir Path root) throws Exception {
+        new B02ToolManufacturingRecipeProvider(new PackOutput(root)).run(CachedOutput.NO_CACHE).join();
+        var recipe=read(root.resolve("data/gt6modern/recipe/b02"),"handheld_thermometer");
+        assertRows(recipe,List.of(" GD","GQG","PG "),false);
+        assertEquals("minecraft:glass_pane",ingredient(recipe,"G").get("item").getAsString());
+        assertEquals("c:dyes/red",ingredient(recipe,"D").get("tag").getAsString());
+        var copper=recipe.getAsJsonObject("key").getAsJsonObject("P").getAsJsonArray("ingredient");
+        assertEquals(java.util.Set.of("gt6modern:copper","gt6modern:annealed_copper"),copper.asList().stream()
+            .map(e->e.getAsJsonObject().getAsJsonObject("components").get("gt6modern:material_id").getAsString()).collect(java.util.stream.Collectors.toSet()));
+        assertEquals(2,copper.size());
+        var mercury=recipe.getAsJsonObject("key").getAsJsonObject("Q").getAsJsonArray("ingredient");
+        assertEquals(java.util.Set.of("gt6modern:form_dust","gt6modern:form_ingot","gt6modern:form_plate","gt6modern:standalone_multi_item_bottles_32765"),mercury.asList().stream()
+            .map(e->e.getAsJsonObject().get(e.getAsJsonObject().has("item")?"item":"items").getAsString()).collect(java.util.stream.Collectors.toSet()));
+        assertEquals(4,mercury.size());
+        for(var e:mercury)if(e.getAsJsonObject().has("components"))
+            assertEquals("gt6modern:mercury",e.getAsJsonObject().getAsJsonObject("components").get("gt6modern:material_id").getAsString());
+        assertEquals("gt6modern:standalone_multi_item_random_tools_10000",recipe.getAsJsonObject("result").get("id").getAsString());
+        assertFalse(recipe.getAsJsonObject("result").has("components"));
+        assertEquals("534",recipe.getAsJsonObject("source").get("legacyLines").getAsString());
     }
 
     private static void assertHammer(JsonObject recipe, String material, long maximum) {
