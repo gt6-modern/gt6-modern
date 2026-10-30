@@ -1,7 +1,8 @@
-# B04 catalog fluid-pipe overtemperature — scope proposal
+# B04 catalog fluid-pipe overtemperature — implementation candidate
 
-Documentation only; product awaits independent scope review, merge and parent
-handoff. Base main: `085378e41fca7baef3298bc8d30dcc591c89a363` (#558 removal
+Historical scope registration (approved and merged as #560); implementation
+base is c82457f0634676ec55daf80a7950ab3c1ac53deb. Product branch is
+`agent/dot/b04-overtemperature-20261030`. The following scope history is retained. Base main: `085378e41fca7baef3298bc8d30dcc591c89a363` (#558 removal
 recovery merged). Main also includes B03 acquisition #557 at
 `684cb364342297530bc593fff844d1666c76bc79`.
 Scope branch: `agent/dot/b04-overtemperature-scope-20261029`.
@@ -157,3 +158,54 @@ other owner rows unchanged. This stage does not complete B04.
 Only CLAIMS and this report change. Validate eleven unique paths, unchanged B03
 and other owner rows, preserved existing claim history, relative links and diff
 whitespace. No new product test/build result is claimed for this docs proposal.
+
+
+## Implemented behavior and method reachability
+
+Only the eleven registered paths change. Core admission removes only the catalog
+pipe maximum-temperature refusal; the thermal state provides a strict comparison.
+World tick observes/leaks before each overheat check, ignites six loaded neighbors,
+rolls once per overheated channel (including empty), recovers all remaining full
+component stacks before center replacement and returns. Recovery rejection keeps
+the pipe intact. The existing removal callback sees empty tanks after melting.
+There is no new schema, registry, framework or new production class. The existing
+runtime exceeds 800 lines; this stage adds only its bounded hazard step and two
+local eligibility helpers. No structural clone is introduced.
+
+| Production class/method | Covering test class.method / explicit limitation |
+| --- | --- |
+| NativeTransportRuntime constructor, definition, energyFamily | NativeTransportRuntimeTest.everyDefinitionConstructsAnExactRuntimeWithoutFamilyCollapse |
+| NativeTransportRuntime.reserve, usedUnitsThisTick, beginTick | NativeTransportRuntimeTest.itemAndFluidBudgetsAreTransactionalAndResetPerTick |
+| NativeTransportRuntime.accepts | NativeTransportRuntimeTest.fluidProofsAndEnergyLossUseCatalogLimits; gasAdmissionChangesOnlyCatalogPipesAndKeepsOtherHazardGuards |
+| NativeTransportRuntime.transferEnergy | NativeTransportRuntimeTest.laserAdapterPreservesPacketWithoutLoss; fluidProofsAndEnergyLossUseCatalogLimits |
+| NativeTransportRuntime.setRedstoneSignal | Unchanged, not individually attributed to this stage |
+| NativeTransportRuntime.redstoneSignal | Unchanged, not individually attributed to this stage |
+| CatalogFluidPipeThermalState constructor, temperatureKelvin | CatalogFluidPipeThermalStateTest.newStateIs293AndInstancesAreIndependent |
+| CatalogFluidPipeThermalState.beginObservation, observeChannel | CatalogFluidPipeThermalStateTest.beginPreservesTemperatureAndResetFlagLetsColderFirstFluidReplace |
+| CatalogFluidPipeThermalState.endObservation | CatalogFluidPipeThermalStateTest.emptyApproachesHotterColderAndEqualAmbientOnePerRound |
+| CatalogFluidPipeThermalState.contactDamage | CatalogFluidPipeThermalStateTest.contactDamageUsesRetainedTemperatureThresholdsAndCapsWithoutMutation |
+| CatalogFluidPipeThermalState.gasLeakDamage | CatalogFluidPipeThermalStateTest.gasLeakUsesDoubleMagnitudeWithoutChangingObservation |
+| CatalogFluidPipeThermalState.overheated | CatalogFluidPipeThermalStateTest.overheatIsStrictAndRetainedEmptyChannelsPrecedeLaterObservation |
+| CatalogFluidPipeRuntime.tickServer production overload | B04FluidPipeOvertemperatureGameTests.overheatNaturalTickerIgnitesAndConserves |
+| CatalogFluidPipeRuntime.tickServer bounded-RNG overload | B04FluidPipeOvertemperatureGameTests.overheatPerChannelAndRetainedEmptyOrdering; overheatMeltsAfterAllChannelRecoveryWithoutNeighborFlush; overheatPoolRejectionPreventsDestruction; overheatPhysicalUnloadResetsAndResamples |
+| CatalogFluidPipeRuntime.igniteNeighbor, ignitionProtected | B04FluidPipeOvertemperatureGameTests.overheatConcreteFireEligibilityMatrix; B04FluidPipeOvertemperatureRuntimeTest.ignitionProtectionUsesConcreteRegisteredClassesAndThreeWaterIdentities |
+| PipeFluidHandler.getTanks, fill, getFluidInTank, drain(int), drain(FluidStack) | CatalogFluidPipeRuntimeTest.nineChannelFillAndOverflowAndCopiesImmutable; quadrupleFillAndDrainNamedChannel; B04FluidPipeOvertemperatureRuntimeTest.actualSteamAdmissionIsPureAcrossEveryCatalogPipe covers actual hot fill |
+| PipeFluidHandler.getTankCapacity | Unchanged; existing B04FluidPipeThermalGameTests.readAndSimulateArePure, not a new native run here |
+| PipeFluidHandler.isFluidValid | Unchanged; existing B04FluidPipeThermalGameTests.readAndSimulateArePure, not a new native run here |
+| pumpSource.getTanks | Unchanged, not individually attributed to this stage |
+| pumpSource.getFluidInTank | Unchanged, not individually attributed to this stage |
+| pumpSource.getTankCapacity | Unchanged, not individually attributed to this stage |
+| pumpSource.isFluidValid | Unchanged, not individually attributed to this stage |
+| pumpSource.fill | Unchanged, not individually attributed to this stage |
+| pumpSource.drain(int) | Unchanged, not individually attributed to this stage |
+| pumpSource.drain(FluidStack), restoreExactly | CatalogFluidPipeRuntimeTest.pumpRollbackReturnsOnlyTheMatchingOriginalChannel |
+| pumpSource.close | CatalogFluidPipeRuntimeTest.pumpSessionRejectsClosedOrReplacedOwnership |
+| drainTarget.fill, commit, close | DrainCoverOwnedTargetTest.catalogRollbackStaysOnOriginalChannelAndRestoresExactReceivedMask; anyIsOneOwnedPathAndDoesNotInventAReceivedDirection |
+| cauldron adapter current | Unchanged, not individually attributed to this stage |
+| cauldron adapter set | Unchanged, not individually attributed to this stage |
+
+The outer runtime is package-private; its unchanged public adapter methods are
+explicitly accounted above. New native holder methods are test entrypoints, not
+production APIs; each is executed by its exact native ID. No blanket coverage
+claim is made for unrelated old methods. Actual unload is chunk reconstruction,
+not JVM restart or MP01. Vanilla fire support/lifetime remain engine behavior.
