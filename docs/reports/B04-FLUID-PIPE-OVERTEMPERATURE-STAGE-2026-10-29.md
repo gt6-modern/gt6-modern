@@ -209,3 +209,45 @@ explicitly accounted above. New native holder methods are test entrypoints, not
 production APIs; each is executed by its exact native ID. No blanket coverage
 claim is made for unrelated old methods. Actual unload is chunk reconstruction,
 not JVM restart or MP01. Vanilla fire support/lifetime remain engine behavior.
+
+
+## Final validation receipt
+
+Validated implementation head `5136c51407a081169b271b80755df0daa4d4449c`,
+tree `073dfc59013197d0f02be8dd0e1937a9663d15f4`, base
+`c82457f0634676ec55daf80a7950ab3c1ac53deb`. Latest main was rechecked unchanged.
+Final receipt commit changes only this report, with identical non-document tree.
+
+- Actual prior-implementation core red: two admission assertions failed. Focused
+  core/NeoForge tests passed after implementation. Additional missing-world-hazard
+  discrimination temporarily disabled only the overheat branch: native
+  overheatPerChannelAndRetainedEmptyOrdering failed precisely at its per-channel
+  RNG assertion. This is a deliberate branch-disabled control, not a claim that
+  the final source failed. Restored byte-identical green runtime before full build.
+- All six new native methods passed: overheatPerChannelAndRetainedEmptyOrdering,
+  overheatMeltsAfterAllChannelRecoveryWithoutNeighborFlush,
+  overheatPoolRejectionPreventsDestruction, overheatConcreteFireEligibilityMatrix,
+  overheatNaturalTickerIgnitesAndConserves, overheatPhysicalUnloadResetsAndResamples.
+  Eight existing native regressions passed: three gas-leak range/rejection/channel
+  methods and all five ordinary-removal methods. Driver binds exact IDs to
+  structure metadata and official pass/fail markers; both servers exited cleanly.
+- Java 21.0.11 full `./gradlew test build --no-daemon --console=plain` passed in
+  4m46s: 56 tasks, 30 executed, 1 from cache, 25 UP-TO-DATE. 5,374 tests across
+  1,085 XML suites; zero failures/errors/skips. Core 2,378, NeoForge 2,610 and
+  migration 383 tests actually executed; localization's unchanged 3 tests reused.
+  No Actions, security review, waived #519 long test or all-native claim.
+- Exactly eleven allowed paths change; no CLAIMS, other owner, resource/generated
+  or registration change. No datagen run was necessary for this runtime-only
+  change; tracked generated/resource bytes remain unchanged.
+- JAR: 43,317,328 bytes; SHA256
+  `aabfd8a652c26b1954ff651a25fd85e204bd003c880f80b2ff1e5714e7ba1254`.
+- Non-doc tree listing SHA256:
+  `fab7c9923ff76f525f16d394d3c3d2c2c26a33a304d2d581b6adc4d5314f26a2`.
+- Full-build log SHA256:
+  `61b41eaeec5319c8e48b4cc164212d80f3589e402a75c8488d3d48515ca971fd`.
+
+Raw evidence in `/workspace/b04-overheat-evidence`: red/focused/full/native logs,
+exact-ID result JSONL, source-binding.json, final-receipt.json and four module XML
+archives. Source bytes are bound to the tested commit. No implementation blocker;
+independent review and parent-managed merge remain pending. This stage does not
+complete B04; foam and remaining hazard effects retain their separate boundary.
