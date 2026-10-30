@@ -1168,3 +1168,15 @@ reentrant recovery. See
 
 Candidate status only, not COMPLETE_ON_MAIN or whole-B04 closure. Foam, melting/
 fire, remaining hazard admission/effects, B12 cold gas and MP01 remain separate.
+
+### B04 fluid-pipe overtemperature implementation candidate (2026-10-30)
+
+Catalog pipes now admit overtemperature fluid and perform source-ordered ignition
+/1-in-100 per-channel melting, including retained-hot empty channels. All remaining
+components go to the existing garbage pool before fire replacement; no neighbor
+flush, duplicate disposal or throughput inflation. Rejection prevents destruction.
+Native fixtures cover 1/4/9 channels, concrete fire identities, natural ticker and
+physical unload/D171 reset. Other hazard guards remain. This supersedes the
+overtemperature admission/melting gap in prior stage notes, not whole-B04 status.
+Foam, other hazardous-fluid effects, B12 and MP01 remain separate. Evidence:
+`reports/B04-FLUID-PIPE-OVERTEMPERATURE-STAGE-2026-10-29.md`.

@@ -452,4 +452,21 @@ class CatalogFluidPipeThermalStateTest {
             org.junit.jupiter.api.Assertions.assertEquals(temperatures[i], state.temperatureKelvin());
         }
     }
+    @org.junit.jupiter.api.Test
+    void overheatIsStrictAndRetainedEmptyChannelsPrecedeLaterObservation() {
+        var state = new CatalogFluidPipeThermalState();
+        for (long kelvin : new long[]{339, 340, 341, Long.MAX_VALUE}) {
+            state.beginObservation(); state.observeChannel(1, kelvin);
+            org.junit.jupiter.api.Assertions.assertEquals(kelvin > 340, state.overheated(340));
+        }
+        state.beginObservation(); state.observeChannel(1, 373); state.endObservation(293);
+        state.beginObservation(); state.observeChannel(0, 300);
+        org.junit.jupiter.api.Assertions.assertTrue(state.overheated(340));
+        state.observeChannel(1, 300);
+        org.junit.jupiter.api.Assertions.assertFalse(state.overheated(340));
+        state.observeChannel(1, 373);
+        org.junit.jupiter.api.Assertions.assertTrue(state.overheated(340));
+        state.beginObservation(); state.endObservation(293);
+        org.junit.jupiter.api.Assertions.assertEquals(372, state.temperatureKelvin());
+    }
 }
