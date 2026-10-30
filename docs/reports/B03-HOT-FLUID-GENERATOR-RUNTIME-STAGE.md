@@ -1,8 +1,9 @@
 # B03 — HOT heat-fluid generator runtime stage
 
-Status: runtime implemented; validation receipts below. Independent ordinary
-Codex review is required. The bounded cover-validation duplication decision is
-still a merge prerequisite, as recorded below. This stage does not complete B03.
+Status: runtime implemented; validation receipts below. The bounded cover
+prevalidation decision is recorded under the parent-coordinated docs-only
+supplement. Ordinary Codex rereview of the documentation update is required.
+This stage does not complete B03.
 
 ## Scope and source
 
@@ -303,18 +304,21 @@ stopped/exhaust state machine. Fuel maps, fluid registry, covered block/base,
 attachment renderer, energy packets and transaction interfaces remain shared.
 No new production class exceeds 800 lines.
 
-There is bounded duplication in `validateCoverPayloads` / `validatedCovers`: the
-existing motor's equivalent validation is private, while the shared cover loader
-logs and skips malformed input. HOT must validate before that loader so paid
-cover data is quarantined rather than silently erased. Actual attachment parsing
-still uses `SideAttachmentComponent`. Under AGENTS/CONVENTIONS §9.2, this repeated
-persistence validation needs a decision record, or a coordinated common validated
-loader. This stage's approved scope explicitly excludes DECISIONS and restricts
-the shared base to its machine-ID branch. No unregistered edit was made. **Before
-merge, the parent must coordinate the minimal decision entry or shared-loader
-scope; this report does not grant its own duplication exception.** The proposed
-convergence point is a shared loader that returns a staged validated result
-without silently skipping malformed paid-cover data.
+There is bounded duplication in `validateCoverPayloads` / `validatedCovers` and
+the motor's private `validateCovers` / `checkedCoverComponent`. The shared loader
+logs and skips malformed input; prevalidation preserves unreadable paid-cover
+data before that path. Attachment parsing still uses `SideAttachmentComponent`.
+The [HOT/motor decision](../DECISIONS.md#b03-hotmotor-bounded-cover-prevalidation-2026-10-30)
+records this bounded coexistence and its convergence trigger: before a third
+copy or synchronized correction, register a joint exact window and regress both
+hosts. It does not authorize a current framework or shared-loader refactor.
+
+The parent coordinated the [docs-only supplement](../COORDINATION/CLAIMS.md#b03-hotmotor-cover-prevalidation-decision-supplement--2026-10-30)
+after B04 froze #562 at `9a2515fbfb7a8e67e9dcad24f445b893e8bad193` and released
+DECISIONS writes. Only CLAIMS, the independent appended decision, and this report
+change. All non-document bytes remain those validated on
+`e99fccb4e21d1d16e391ad59aac5170c8111891d`; the full/native/datagen receipts above
+are reused with complete non-document tree equality, not claimed as rerun.
 
 Manufacturing, presentation/tint parity and complete upstream fluid sourcing
 remain deferred. Existing stack64 and nonoperating UP representation are the
