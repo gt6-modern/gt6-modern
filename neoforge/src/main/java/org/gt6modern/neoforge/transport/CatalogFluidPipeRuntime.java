@@ -529,6 +529,12 @@ private static final int DIRECTION_COUNT = 6;
 private record LoadedTarget(IFluidHandler handler, boolean pipe, long stored, long capacity, Direction side) {}
 
 long tickServer(net.minecraft.server.level.ServerLevel level, CatalogTransportBlockEntity owner) {
+    return tickServer(level, owner, bound -> level.random.nextInt(bound));
+}
+
+/** Narrow bounded-RNG seam; production always uses the server level's random source. */
+long tickServer(net.minecraft.server.level.ServerLevel level, CatalogTransportBlockEntity owner,
+                java.util.function.IntUnaryOperator random) {
     if (level == null || owner == null) {
         return 0L;
     }
@@ -538,6 +544,7 @@ long tickServer(net.minecraft.server.level.ServerLevel level, CatalogTransportBl
     if (level.isClientSide()) {
         return 0L;
     }
+    if (owner.fluidPipeRuntime() != this || !PumpCoverHosts.current(level, owner)) return 0L;
     long now = level.getGameTime();
     if (this.lastFlowGameTime == now) {
         return 0L;
@@ -565,6 +572,25 @@ long tickServer(net.minecraft.server.level.ServerLevel level, CatalogTransportBl
                 }
             }
         }
+        // Source checks outside the occupied guard: empty channels retain the current prefix heat.
+        if (thermalState.overheated(definition.maximumTemperature())) {
+            for (Direction side : Direction.values()) igniteNeighbor(level, owner.getBlockPos().relative(side));
+            if (!PumpCoverHosts.current(level, owner)) return totalMoved;
+            if (random.applyAsInt(100) == 0) {
+                for (int remaining = 0; remaining < tanks.length; remaining++) {
+                    if (tanks[remaining].storedAmount() > 0) {
+                        recoverRemovalRemainder(remaining,
+                            org.gt6modern.neoforge.machine.EnderGarbageFluidPool.get(level),
+                            () -> PumpCoverHosts.current(level, owner));
+                        if (tanks[remaining].storedAmount() > 0) return totalMoved;
+                    }
+                }
+                if (PumpCoverHosts.current(level, owner)) {
+                    level.setBlock(owner.getBlockPos(), net.minecraft.world.level.block.Blocks.FIRE.defaultBlockState(), 3);
+                }
+                return totalMoved;
+            }
+        }
         totalMoved += fillCauldrons(level, owner, channel);
         long sourceLong = tanks[channel].storedAmount();
         if (sourceLong > 0L) {
@@ -577,6 +603,35 @@ long tickServer(net.minecraft.server.level.ServerLevel level, CatalogTransportBl
     }
     this.thermalState.endObservation(ToolThermalEnvironment.ambientKelvin(level, owner.getBlockPos()));
     return totalMoved;
+}
+
+/** Source IItemGT counterparts which can pass the neutral collision gate. */
+static boolean ignitionProtected(net.minecraft.world.level.block.Block block) {
+    if (block instanceof org.gt6modern.neoforge.block.SurfaceRockBlock
+        || block instanceof org.gt6modern.neoforge.block.StoneLayerIndicatorRockBlock
+        || block instanceof org.gt6modern.neoforge.block.NetherRackBlock
+        || block instanceof org.gt6modern.neoforge.block.SurfaceStickBlock
+        || block instanceof org.gt6modern.neoforge.block.SapBagBlock
+        || block instanceof org.gt6modern.neoforge.machine.AdvancedButtonBlock
+        || block instanceof org.gt6modern.neoforge.block.Gt6SaplingBlock
+        || block instanceof org.gt6modern.neoforge.block.BedrockIndicatorFlowerBlock) return true;
+    var registered = org.gt6modern.neoforge.registration.Gt6Blocks.surfaceWaterBlocks()
+        .get(BuiltInRegistries.BLOCK.getKey(block));
+    return registered != null && registered.get() == block;
+}
+
+/** WD.fire(..., false): flammable candidates precede source-owned protection. */
+static boolean igniteNeighbor(net.minecraft.server.level.ServerLevel level, net.minecraft.core.BlockPos pos) {
+    var chunk = PumpCoverHosts.loadedChunk(level, pos);
+    if (chunk == null || !level.getWorldBorder().isWithinBounds(pos)) return false;
+    var state = chunk.getBlockState(pos);
+    if (state.is(net.minecraft.world.level.block.Blocks.FIRE)
+        || state.is(net.minecraft.world.level.block.Blocks.SOUL_FIRE)
+        || state.getFluidState().is(net.minecraft.tags.FluidTags.LAVA)) return false;
+    if (!(state.getBlock() instanceof net.minecraft.world.level.block.CarpetBlock)
+        && !state.getCollisionShape(CatalogTransportBlockEntity.loadedSignalView(level), pos).isEmpty()) return false;
+    if (!state.isFlammable(level, pos, Direction.UP) && ignitionProtected(state.getBlock())) return false;
+    return level.setBlock(pos, net.minecraft.world.level.block.Blocks.FIRE.defaultBlockState(), 3);
 }
 
 private long transferSlices(net.minecraft.server.level.ServerLevel level, CatalogTransportBlockEntity owner, int channel, Direction side, long amountLong, boolean removing) {

@@ -1,7 +1,8 @@
-# B04 catalog fluid-pipe overtemperature — scope proposal
+# B04 catalog fluid-pipe overtemperature — implementation candidate
 
-Documentation only; product awaits independent scope review, merge and parent
-handoff. Base main: `085378e41fca7baef3298bc8d30dcc591c89a363` (#558 removal
+Historical scope registration (approved and merged as #560); implementation
+base is c82457f0634676ec55daf80a7950ab3c1ac53deb. Product branch is
+`agent/dot/b04-overtemperature-20261030`. The following scope history is retained. Base main: `085378e41fca7baef3298bc8d30dcc591c89a363` (#558 removal
 recovery merged). Main also includes B03 acquisition #557 at
 `684cb364342297530bc593fff844d1666c76bc79`.
 Scope branch: `agent/dot/b04-overtemperature-scope-20261029`.
@@ -157,3 +158,96 @@ other owner rows unchanged. This stage does not complete B04.
 Only CLAIMS and this report change. Validate eleven unique paths, unchanged B03
 and other owner rows, preserved existing claim history, relative links and diff
 whitespace. No new product test/build result is claimed for this docs proposal.
+
+
+## Implemented behavior and method reachability
+
+Only the eleven registered paths change. Core admission removes only the catalog
+pipe maximum-temperature refusal; the thermal state provides a strict comparison.
+World tick observes/leaks before each overheat check, ignites six loaded neighbors,
+rolls once per overheated channel (including empty), recovers all remaining full
+component stacks before center replacement and returns. Recovery rejection keeps
+the pipe intact. The existing removal callback sees empty tanks after melting.
+There is no new schema, registry, framework or new production class. The existing
+runtime exceeds 800 lines; this stage adds only its bounded hazard step and two
+local eligibility helpers. No structural clone is introduced.
+
+| Production class/method | Covering test class.method / explicit limitation |
+| --- | --- |
+| NativeTransportRuntime constructor, definition, energyFamily | NativeTransportRuntimeTest.everyDefinitionConstructsAnExactRuntimeWithoutFamilyCollapse |
+| NativeTransportRuntime.reserve, usedUnitsThisTick, beginTick | NativeTransportRuntimeTest.itemAndFluidBudgetsAreTransactionalAndResetPerTick |
+| NativeTransportRuntime.accepts | NativeTransportRuntimeTest.fluidProofsAndEnergyLossUseCatalogLimits; gasAdmissionChangesOnlyCatalogPipesAndKeepsOtherHazardGuards |
+| NativeTransportRuntime.transferEnergy | NativeTransportRuntimeTest.laserAdapterPreservesPacketWithoutLoss; fluidProofsAndEnergyLossUseCatalogLimits |
+| NativeTransportRuntime.setRedstoneSignal | Unchanged, not individually attributed to this stage |
+| NativeTransportRuntime.redstoneSignal | Unchanged, not individually attributed to this stage |
+| CatalogFluidPipeThermalState constructor, temperatureKelvin | CatalogFluidPipeThermalStateTest.newStateIs293AndInstancesAreIndependent |
+| CatalogFluidPipeThermalState.beginObservation, observeChannel | CatalogFluidPipeThermalStateTest.beginPreservesTemperatureAndResetFlagLetsColderFirstFluidReplace |
+| CatalogFluidPipeThermalState.endObservation | CatalogFluidPipeThermalStateTest.emptyApproachesHotterColderAndEqualAmbientOnePerRound |
+| CatalogFluidPipeThermalState.contactDamage | CatalogFluidPipeThermalStateTest.contactDamageUsesRetainedTemperatureThresholdsAndCapsWithoutMutation |
+| CatalogFluidPipeThermalState.gasLeakDamage | CatalogFluidPipeThermalStateTest.gasLeakUsesDoubleMagnitudeWithoutChangingObservation |
+| CatalogFluidPipeThermalState.overheated | CatalogFluidPipeThermalStateTest.overheatIsStrictAndRetainedEmptyChannelsPrecedeLaterObservation |
+| CatalogFluidPipeRuntime.tickServer production overload | B04FluidPipeOvertemperatureGameTests.overheatNaturalTickerIgnitesAndConserves |
+| CatalogFluidPipeRuntime.tickServer bounded-RNG overload | B04FluidPipeOvertemperatureGameTests.overheatPerChannelAndRetainedEmptyOrdering; overheatMeltsAfterAllChannelRecoveryWithoutNeighborFlush; overheatPoolRejectionPreventsDestruction; overheatPhysicalUnloadResetsAndResamples |
+| CatalogFluidPipeRuntime.igniteNeighbor, ignitionProtected | B04FluidPipeOvertemperatureGameTests.overheatConcreteFireEligibilityMatrix; B04FluidPipeOvertemperatureRuntimeTest.ignitionProtectionUsesConcreteRegisteredClassesAndThreeWaterIdentities |
+| PipeFluidHandler.getTanks, fill, getFluidInTank, drain(int), drain(FluidStack) | CatalogFluidPipeRuntimeTest.nineChannelFillAndOverflowAndCopiesImmutable; quadrupleFillAndDrainNamedChannel; B04FluidPipeOvertemperatureRuntimeTest.actualSteamAdmissionIsPureAcrossEveryCatalogPipe covers actual hot fill |
+| PipeFluidHandler.getTankCapacity | Unchanged; existing B04FluidPipeThermalGameTests.readAndSimulateArePure, not a new native run here |
+| PipeFluidHandler.isFluidValid | Unchanged; existing B04FluidPipeThermalGameTests.readAndSimulateArePure, not a new native run here |
+| pumpSource.getTanks | Unchanged, not individually attributed to this stage |
+| pumpSource.getFluidInTank | Unchanged, not individually attributed to this stage |
+| pumpSource.getTankCapacity | Unchanged, not individually attributed to this stage |
+| pumpSource.isFluidValid | Unchanged, not individually attributed to this stage |
+| pumpSource.fill | Unchanged, not individually attributed to this stage |
+| pumpSource.drain(int) | Unchanged, not individually attributed to this stage |
+| pumpSource.drain(FluidStack), restoreExactly | CatalogFluidPipeRuntimeTest.pumpRollbackReturnsOnlyTheMatchingOriginalChannel |
+| pumpSource.close | CatalogFluidPipeRuntimeTest.pumpSessionRejectsClosedOrReplacedOwnership |
+| drainTarget.fill, commit, close | DrainCoverOwnedTargetTest.catalogRollbackStaysOnOriginalChannelAndRestoresExactReceivedMask; anyIsOneOwnedPathAndDoesNotInventAReceivedDirection |
+| cauldron adapter current | Unchanged, not individually attributed to this stage |
+| cauldron adapter set | Unchanged, not individually attributed to this stage |
+
+The outer runtime is package-private; its unchanged public adapter methods are
+explicitly accounted above. New native holder methods are test entrypoints, not
+production APIs; each is executed by its exact native ID. No blanket coverage
+claim is made for unrelated old methods. Actual unload is chunk reconstruction,
+not JVM restart or MP01. Vanilla fire support/lifetime remain engine behavior.
+
+
+## Final validation receipt
+
+Validated implementation head `5136c51407a081169b271b80755df0daa4d4449c`,
+tree `073dfc59013197d0f02be8dd0e1937a9663d15f4`, base
+`c82457f0634676ec55daf80a7950ab3c1ac53deb`. Latest main was rechecked unchanged.
+Final receipt commit changes only this report, with identical non-document tree.
+
+- Actual prior-implementation core red: two admission assertions failed. Focused
+  core/NeoForge tests passed after implementation. Additional missing-world-hazard
+  discrimination temporarily disabled only the overheat branch: native
+  overheatPerChannelAndRetainedEmptyOrdering failed precisely at its per-channel
+  RNG assertion. This is a deliberate branch-disabled control, not a claim that
+  the final source failed. Restored byte-identical green runtime before full build.
+- All six new native methods passed: overheatPerChannelAndRetainedEmptyOrdering,
+  overheatMeltsAfterAllChannelRecoveryWithoutNeighborFlush,
+  overheatPoolRejectionPreventsDestruction, overheatConcreteFireEligibilityMatrix,
+  overheatNaturalTickerIgnitesAndConserves, overheatPhysicalUnloadResetsAndResamples.
+  Eight existing native regressions passed: three gas-leak range/rejection/channel
+  methods and all five ordinary-removal methods. Driver binds exact IDs to
+  structure metadata and official pass/fail markers; both servers exited cleanly.
+- Java 21.0.11 full `./gradlew test build --no-daemon --console=plain` passed in
+  4m46s: 56 tasks, 30 executed, 1 from cache, 25 UP-TO-DATE. 5,374 tests across
+  1,085 XML suites; zero failures/errors/skips. Core 2,378, NeoForge 2,610 and
+  migration 383 tests actually executed; localization's unchanged 3 tests reused.
+  No Actions, security review, waived #519 long test or all-native claim.
+- Exactly eleven allowed paths change; no CLAIMS, other owner, resource/generated
+  or registration change. No datagen run was necessary for this runtime-only
+  change; tracked generated/resource bytes remain unchanged.
+- JAR: 43,317,328 bytes; SHA256
+  `aabfd8a652c26b1954ff651a25fd85e204bd003c880f80b2ff1e5714e7ba1254`.
+- Non-doc tree listing SHA256:
+  `fab7c9923ff76f525f16d394d3c3d2c2c26a33a304d2d581b6adc4d5314f26a2`.
+- Full-build log SHA256:
+  `61b41eaeec5319c8e48b4cc164212d80f3589e402a75c8488d3d48515ca971fd`.
+
+Raw evidence in `/workspace/b04-overheat-evidence`: red/focused/full/native logs,
+exact-ID result JSONL, source-binding.json, final-receipt.json and four module XML
+archives. Source bytes are bound to the tested commit. No implementation blocker;
+independent review and parent-managed merge remain pending. This stage does not
+complete B04; foam and remaining hazard effects retain their separate boundary.

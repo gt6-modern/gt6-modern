@@ -1649,3 +1649,21 @@ capability fill opens none. Full callgraph and evidence:
 `reports/B04-FLUID-PIPE-REMOVAL-RECOVERY-STAGE-2026-10-29.md`.
 
 No new ownership framework, queue, schema, foam or meltdown behavior is introduced.
+
+### B04 fluid-pipe overtemperature adaptation (2026-10-30)
+
+Use the source strict retained-heat threshold after gas leakage for every channel,
+including empty channels; one independent rng(100) roll per overheated channel.
+Melting recovers all remaining full-component contents through the existing pool
+before ordinary FIRE replaces the center. Rejected recovery leaves the host
+intact, without bypassing another pool session or adding a queue. Disposal is not
+transfer throughput. D171 ephemeral 293 K reconstruction remains unchanged.
+
+Map WD.fire collision/material/IItemGT rules to actual modern collision shapes,
+CarpetBlock, lava/fire exclusions and the exact concrete counterparts documented
+in the stage report. Flammability wins before source-owned protection. Vanilla
+water remains eligible; only the three registered GT surface waters are protected.
+World support and subsequent fire lifecycle use the current vanilla engine;
+loaded-only neighbor checks do not load chunks to ignite them. Optional Thaumcraft
+INode remains outside B12 scope, with no substitute. No shared fire framework.
+See `reports/B04-FLUID-PIPE-OVERTEMPERATURE-STAGE-2026-10-29.md`.

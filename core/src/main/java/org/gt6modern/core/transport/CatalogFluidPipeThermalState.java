@@ -66,4 +66,8 @@ public final class CatalogFluidPipeThermalState {
         }
         return 0F;
     }
+    /** Source checks retained heat for every channel, including empty channels. */
+    public boolean overheated(long maximumKelvin) {
+        return temperatureKelvin > maximumKelvin;
+    }
 }

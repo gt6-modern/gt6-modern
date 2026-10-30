@@ -56,7 +56,7 @@ class NativeTransportRuntimeTest {
         assertTrue(wood.accepts(new TransportMediumProperties(
             300, false, false, false, false
         )));
-        assertFalse(wood.accepts(new TransportMediumProperties(
+        assertTrue(wood.accepts(new TransportMediumProperties(
             341, false, false, false, false
         )));
         assertTrue(wood.accepts(new TransportMediumProperties(
@@ -83,7 +83,7 @@ class NativeTransportRuntimeTest {
             } else if (!entry.hasFlag("GAS_PROOF")) {
                 nonProof++;
                 assertTrue(runtime.accepts(new TransportMediumProperties(329, true, false, false, false)));
-                assertFalse(runtime.accepts(new TransportMediumProperties(341, true, false, false, false)));
+                assertTrue(runtime.accepts(new TransportMediumProperties(341, true, false, false, false)));
                 assertFalse(runtime.accepts(new TransportMediumProperties(329, true, true, false, false)));
                 assertFalse(runtime.accepts(new TransportMediumProperties(329, true, false, true, false)));
                 assertFalse(runtime.accepts(new TransportMediumProperties(329, true, false, false, true)));

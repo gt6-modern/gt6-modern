@@ -1455,3 +1455,18 @@ Candidate evidence and exact remaining boundaries:
 
 Scope, rejection boundary and receipts:
 `reports/B04-FLUID-PIPE-REMOVAL-RECOVERY-STAGE-2026-10-29.md`.
+
+### B04 fluid-pipe overtemperature (2026-10-30)
+
+- KEEP_LOGIC: MultiTileEntityPipeFluid.onServerTickPre:279–337 strict retained
+  overheat check after gas leakage, independent per-channel rng(100), all-tank
+  trash before replacement and immediate return. CatalogFluidPipeThermalState
+  owns the pure comparison; CatalogFluidPipeRuntime owns world sequencing.
+- REWRITE_PLATFORM: TileEntityBase01Root.setOnFire/setToFire:852–853 and
+  WD.burn/fire:702–723 map to six loaded neighbor candidates and ordinary FIRE.
+  Concrete IItemGT counterpart classes/three water identities and flammability
+  precedence are documented and exercised in the stage report.
+- TRANSLATE_MODEL: CS.GarbageGT disposal uses the existing component-preserving
+  EnderGarbageFluidPool and rollback helper; rejected recovery prevents melting.
+
+See `reports/B04-FLUID-PIPE-OVERTEMPERATURE-STAGE-2026-10-29.md`.
