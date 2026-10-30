@@ -56,7 +56,7 @@ blob, and in the pinned subtrees a change to binary blobs pinned by byte asserti
 | **P2** | Legacy-imported PNGs are removed from `src/main/resources` in batches as generated replacements land; `legacy-reference` stays read-only reference. |
 | **P3** | **No mixed encodings inside one file.** A file declares exactly one representation (`char` or `index`, §5.2); a file never mixes them. |
 | **P4** | All colour arithmetic is **integer fixed-point**. No floating point, no RNG, in any part of the pipeline. |
-| **P5** | Generated PNGs are **committed to git** and act as a build cache; rendering is skipped when the cache key matches (§14). |
+| **P5** | Generated PNGs are **committed to git** and act as a build cache; rendering is skipped when the cache key matches (§12). |
 
 P1 is forced by measurement: re-encoding 6 sampled legacy PNGs through `ImageIO` produced 6/6
 different SHA-256 values with identical pixels, because the originals carry `pHYs`/`tIME`/`bKGD`
@@ -88,7 +88,7 @@ neoforge/texture-src/
   sprites/form/plate.tsl
   variants/form/plate@copper.tsl        # optional; trivial variants live in bindings
   bindings/material_family.tsv
-  manifest.tsv                          # committed build cache (§14)
+  manifest.tsv                          # committed build cache (§12)
 neoforge/src/generated/resources/assets/gt6modern/textures/...   # build product
 ```
 
