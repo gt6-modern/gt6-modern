@@ -148,6 +148,10 @@ public final class Gt6MachineCapabilities {
         event.registerBlockEntity(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
             Gt6BlockEntities.STEAM_TURBINE.get(), SteamTurbineBlockEntity::nativeEnergyHandler);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK,
+            Gt6BlockEntities.HOT_FLUID_GENERATOR.get(), HotFluidGeneratorBlockEntity::fluidHandler);
+        event.registerBlockEntity(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
+            Gt6BlockEntities.HOT_FLUID_GENERATOR.get(), HotFluidGeneratorBlockEntity::nativeEnergyHandler);
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK,
             Gt6BlockEntities.LIQUID_MOTOR.get(), LiquidMotorBlockEntity::fluidHandler);
         event.registerBlockEntity(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
             Gt6BlockEntities.LIQUID_MOTOR.get(), LiquidMotorBlockEntity::nativeEnergyHandler);
