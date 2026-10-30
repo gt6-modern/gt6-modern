@@ -56,6 +56,7 @@ blob, and in the pinned subtrees a change to binary blobs pinned by byte asserti
 | **P2** | Legacy-imported PNGs are removed from `src/main/resources` in batches as generated replacements land; `legacy-reference` stays read-only reference. |
 | **P3** | **No mixed encodings inside one file.** A file declares exactly one representation (`char` or `index`, §5.2); a file never mixes them. |
 | **P4** | All colour arithmetic is **integer fixed-point**. No floating point, no RNG, in any part of the pipeline. |
+| **P5** | Generated PNGs are **committed to git** and act as a build cache; rendering is skipped when the cache key matches (§14). |
 
 P1 is forced by measurement: re-encoding 6 sampled legacy PNGs through `ImageIO` produced 6/6
 different SHA-256 values with identical pixels, because the originals carry `pHYs`/`tIME`/`bKGD`
@@ -87,6 +88,7 @@ neoforge/texture-src/
   sprites/form/plate.tsl
   variants/form/plate@copper.tsl        # optional; trivial variants live in bindings
   bindings/material_family.tsv
+  manifest.tsv                          # committed build cache (§14)
 neoforge/src/generated/resources/assets/gt6modern/textures/...   # build product
 ```
 
@@ -312,7 +314,88 @@ textures should be validated against these 12 files before being trusted.
 
 ---
 
-## 12. Open questions
+## 12. Incremental build and manifest
+
+Goal: a committed PNG is a **cache entry**, not a source. Nothing is re-rendered when the cache key
+matches, and the expensive checks do not re-run when nothing changed.
+
+### 12.1 Cache key is a transitive closure, not a file hash
+
+A `sprite` references a `palette`; a `variant` extends a `sprite`; a `palette` may `derives` another
+`palette`. The key is therefore:
+
+```
+key = hash( sprite source
+          + every reachable palette source (full closure)
+          + the expanded binding row
+          + generatorVersion
+          + encoder settings )
+```
+
+Hashing only the `.tsl` file itself is the classic silent failure: editing a base palette leaves
+every dependent key unchanged, so every PNG is stale while the build reports success.
+
+### 12.2 The skip must happen *inside* the provider
+
+If the whole provider is skipped on a cache hit, the committed PNG becomes an **untracked file under
+the generated root** and the next full datagen run deletes it during the `HashCache` purge
+(`FormIconAssetsProvider.java:37-40` is the precedent).
+
+Correct shape: on a cache hit, do not render, but still call
+`writeIfNeeded(path, cachedBytes)` so tracking is preserved. Cost is a file read plus a hash — no
+rasterisation.
+
+### 12.3 Do not use git state as the skip predicate
+
+`git diff` is not a usable gate here: CI runs with `fetch-depth: 1` and is manually triggered
+(`.github/workflows/ci.yml`), so "no changes since the last commit" is trivially true in CI and the
+gate would never execute.
+
+Use content hashing plus the build system's own up-to-date mechanism (`inputs.dir` / `outputs.dir`,
+`@CacheableTask`) instead. That behaves identically locally and in CI, and forcing a full pass is
+`--rerun-tasks`, not "pretend there is no diff".
+
+### 12.4 `java.version` must not enter the key
+
+CI uses `setup-java` with `temurin` 21, whose patch level drifts. In the key it invalidates the whole
+cache on every image bump; out of the key it risks a **false hit** after a `Deflater`/`ImageIO`
+behaviour change.
+
+Therefore: the key carries a hand-bumped `generatorVersion` constant only, and encoder drift is
+caught on the slow path (§12.5, level C).
+
+### 12.5 Three test levels instead of "run or skip"
+
+| Level | When | Content | Cost |
+|---|---|---|---|
+| **A — always** | every `check` | manifest self-consistency, bindings resolve, no orphan definitions or dead bindings, lowercase paths, `.mcmeta` frame count | sub-second, reads no images |
+| **B — incremental** | cache-key closure changed | re-render only the affected outputs and compare pixels | proportional to the change |
+| **C — full** | explicit / nightly | re-render everything and compare against the committed PNGs, catching encoder drift | whole library |
+
+This satisfies both requirements without weakening the gate: a matching key skips rendering (B), and an
+unchanged tree still runs level A — which never touches image bytes and therefore costs nothing.
+
+### 12.6 Manifest format
+
+One line per output, human-reviewable and diffable:
+
+```
+output_path                                   def_closure_hash   gen_ver   output_sha256
+block/material_family/copper/plate.png        a3f19c…            3         7C59F0F8…
+item/material_family/iron/bolt.png            c81b04…            3         2E9A5D41…
+```
+
+The manifest carries three jobs at once: the incremental-build decision, the pixel-equality baseline
+after P2 removes the legacy PNGs from `src/main/resources`, and the review trail that shows which
+outputs changed and why.
+
+**Q7 (open):** commit the manifest, or regenerate it every run? Recommendation: **commit** it — once
+P2 lands it is the only audit baseline for pixel equality, and an uncommitted baseline cannot be
+reviewed or rolled back.
+
+---
+
+## 13. Open questions
 
 | # | Question | Status |
 |---|---|---|
@@ -322,10 +405,11 @@ textures should be validated against these 12 files before being trusted.
 | Q4 | Integer fixed-point colour math only | **Accepted (P4)** |
 | Q5 | Does TSL bake material colour, or keep the existing tint channel? | **Open** — recommendation: keep the tint channel (§7) |
 | Q6 | The 12 `iCCP` fluid textures | **Resolved as a non-defect** (§11) |
+| Q7 | Is `manifest.tsv` committed to git? | **Open** — recommendation: commit it (§12.6) |
 
 ---
 
-## 13. Non-goals
+## 14. Non-goals
 
 - No GUI layout description. Screen geometry is locked by `verifyMachineUiExtractionGate`
   (`neoforge/build.gradle:304-360`) and by the extraction rule in `docs/topics/UI_COMPONENT_AUDIT.md`;
