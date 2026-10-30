@@ -1,7 +1,7 @@
 # TSL — Texel Source Language (proposal, spec v0)
 
 **Status:** Proposal for Owner ruling. No implementation, no asset change, no generator exists.
-**Date:** 2026-10-30
+**Date:** 2026-10-30 (P6/P7 rulings added 2026-10-31)
 **Scope:** all shipped texture assets under `neoforge/src/main/resources/assets/gt6modern/textures/`
 
 This document specifies a textual source representation for GT6 Modern's pixel art. PNG stops
@@ -48,7 +48,7 @@ blob, and in the pinned subtrees a change to binary blobs pinned by byte asserti
 
 ---
 
-## 2. Decisions already taken
+## 2. Decisions (P1–P7, all accepted)
 
 | # | Decision |
 |---|---|
@@ -57,6 +57,8 @@ blob, and in the pinned subtrees a change to binary blobs pinned by byte asserti
 | **P3** | **No mixed encodings inside one file.** A file declares exactly one representation (`char` or `index`, §5.2); a file never mixes them. |
 | **P4** | All colour arithmetic is **integer fixed-point**. No floating point, no RNG, in any part of the pipeline. |
 | **P5** | Generated PNGs are **committed to git** and act as a build cache; rendering is skipped when the cache key matches (§12). |
+| **P6** | **TSL does not bake material colour.** Textures stay neutral shape masks; material colour remains owned by `CompleteMaterialAppearance` and is applied through the existing model `color` / `tintindex` channel (§7). |
+| **P7** | `manifest.tsv` **is committed to git** alongside the PNGs, as the auditable pixel-equality baseline (§12.6). |
 
 P1 is forced by measurement: re-encoding 6 sampled legacy PNGs through `ImageIO` produced 6/6
 different SHA-256 values with identical pixels, because the originals carry `pHYs`/`tIME`/`bKGD`
@@ -88,7 +90,7 @@ neoforge/texture-src/
   sprites/form/plate.tsl
   variants/form/plate@copper.tsl        # optional; trivial variants live in bindings
   bindings/material_family.tsv
-  manifest.tsv                          # committed build cache (§12)
+  manifest.tsv                          # committed build cache (P7, §12)
 neoforge/src/generated/resources/assets/gt6modern/textures/...   # build product
 ```
 
@@ -234,7 +236,7 @@ gradient is one line instead of 32 copies.
 
 ---
 
-## 7. Relationship to the existing tint channel (open, needs ruling)
+## 7. Material colour stays outside the texture (P6)
 
 Measured current state (2026-10-30):
 
@@ -246,16 +248,15 @@ Measured current state (2026-10-30):
 | Material appearance source | `CompleteMaterialAppearance` resolves `textureSet` + ARGB by parsing the pinned legacy `MT.java` factories at runtime |
 | Colour handlers registered | `Gt6Client.java:48-53` (pipeline, F04, mass storage) |
 
-So today: textures are **neutral shape masks**; colour is applied outside the texture (block
+Textures are therefore **neutral shape masks**; colour is applied outside the texture (block
 `tintindex` + handler where it exists, a constant multiplier for form items, and per-material
 colour still deferred per the recorded D-series placeholders).
 
-Recommendation encoded in this spec: **TSL stores shape and neutral luminance only; it does not
-bake material colour.** Baking colour into a palette per material would duplicate what
-`CompleteMaterialAppearance` already computes from legacy source, and would create a second source
-of truth for material colour.
-
-This is the one question (Q5) still open for the Owner.
+**P6 (accepted):** TSL stores shape and neutral luminance only and does **not** bake material
+colour. Baking colour into a per-material palette would duplicate what `CompleteMaterialAppearance`
+already computes from legacy source, create a second source of truth for material colour, and
+multiply against the model-side `color`/`tintindex` channel to produce a colour shift that does not
+exist today.
 
 ---
 
@@ -280,7 +281,7 @@ This is the one question (Q5) still open for the Owner.
 | A2 | Generation is idempotent | second datagen pass writes 0 files (`CachedOutput`) |
 | A3 | No orphan definitions or dead bindings | `verifyTextureSources`: every binding resolves, every sprite is bound or marked `unused` |
 | A4 | Paths stay lowercase; `.mcmeta` frame count matches | reuse `ResourcePathLowercaseTest` rules |
-| A5 | Generator output is deterministic | fixed encoder settings + pinned output SHA manifest |
+| A5 | Generator output is deterministic | fixed encoder settings + committed `manifest.tsv` (P7) |
 | A6 | Untouched subtrees keep their existing byte assertions green | no change to the pinned subtrees in the same PR |
 
 `generateTextureSources` / `verifyTextureSources` follow the existing paired-task discipline
@@ -375,7 +376,7 @@ caught on the slow path (§12.5, level C).
 This satisfies both requirements without weakening the gate: a matching key skips rendering (B), and an
 unchanged tree still runs level A — which never touches image bytes and therefore costs nothing.
 
-### 12.6 Manifest format
+### 12.6 Manifest format (P7: committed)
 
 One line per output, human-reviewable and diffable:
 
@@ -389,23 +390,25 @@ The manifest carries three jobs at once: the incremental-build decision, the pix
 after P2 removes the legacy PNGs from `src/main/resources`, and the review trail that shows which
 outputs changed and why.
 
-**Q7 (open):** commit the manifest, or regenerate it every run? Recommendation: **commit** it — once
-P2 lands it is the only audit baseline for pixel equality, and an uncommitted baseline cannot be
-reviewed or rolled back.
+**P7 (accepted):** `manifest.tsv` is committed. Once P2 lands it is the only auditable baseline for
+pixel equality, and an uncommitted baseline can neither be reviewed nor rolled back.
 
 ---
 
-## 13. Open questions
+## 13. Question ledger
 
-| # | Question | Status |
+| # | Question | Outcome |
 |---|---|---|
 | Q1 | Pixel equality as the equivalence definition | **Accepted (P1)** |
 | Q2 | Legacy PNGs leave `src/main/resources` in batches | **Accepted (P2)** |
 | Q3 | Mixed `char`/`index` inside one file | **Rejected (P3): one encoding per file, declared** |
 | Q4 | Integer fixed-point colour math only | **Accepted (P4)** |
-| Q5 | Does TSL bake material colour, or keep the existing tint channel? | **Open** — recommendation: keep the tint channel (§7) |
+| Q5 | Does TSL bake material colour, or keep the existing tint channel? | **Accepted (P6): keep the tint channel** |
 | Q6 | The 12 `iCCP` fluid textures | **Resolved as a non-defect** (§11) |
-| Q7 | Is `manifest.tsv` committed to git? | **Open** — recommendation: commit it (§12.6) |
+| Q7 | Is `manifest.tsv` committed to git? | **Accepted (P7): yes** |
+
+No open questions remain. Implementation still requires a separate approved task; this document is a
+specification, not a delivery claim.
 
 ---
 
@@ -419,4 +422,4 @@ reviewed or rolled back.
   `submodules: false` (`.github/workflows/ci.yml`); any editor is an authoring-side tool.
 - No machine, recipe, worldgen or datapack behaviour change.
 - No change to material identity: `CompleteMaterialAppearance` remains the only source of material
-  colour.
+  colour (P6).
