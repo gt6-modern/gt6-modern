@@ -31,7 +31,7 @@ REPO = Path(__file__).resolve().parents[2]
 DOC = REPO / "docs/topics/ASSET_PROVENANCE.md"
 
 STAGING = "E:/src/gt6-modern/.wt/f02/"
-FAMILY = re.compile(r"^- \*\*(?P<family>[^*]+)\*\*\s*$")
+FAMILY = re.compile(r"^- \*\*(?P<family>[^*]+)\*\*.*$")
 ROW = re.compile(
     r"^(?P<indent>\s*)- `(?P<paths>[^`]*E:/src/gt6-modern/\.wt/f02/[^`]*)`"
     r" SHA-256 `(?P<hash>[0-9A-Fa-f]{64})`\s*$"
@@ -89,6 +89,31 @@ def iconset_index() -> dict[str, str]:
     return index
 
 
+HASH_INDEX: dict[str, list[str]] | None = None
+
+
+def legacy_hash_index() -> dict[str, list[str]]:
+    """SHA-256 -> legacy texture paths, built once from the pinned tree.
+
+    Only used as the final fallback, and only when it yields exactly one hit: a hash that
+    matches two files does not identify a source, so it must not be recorded as one.
+    """
+    global HASH_INDEX
+    if HASH_INDEX is not None:
+        return HASH_INDEX
+    root = REPO / "legacy-reference/src/main/resources/assets/gregtech/textures"
+    index: dict[str, list[str]] = {}
+    if root.is_dir():
+        for path in root.rglob("*.png"):
+            try:
+                index.setdefault(sha256(path), []).append(
+                    str(path.relative_to(REPO)).replace("\\", "/"))
+            except OSError:
+                continue
+    HASH_INDEX = index
+    return index
+
+
 def resolve_legacy(family: str, rel: str, recorded: str) -> str | None:
     """The legacy relative path for a family/rel pair, or None when no candidate verifies.
 
@@ -116,6 +141,15 @@ def resolve_legacy(family: str, rel: str, recorded: str) -> str | None:
         candidate = ICONSETS.get(name.replace("/", "").replace("_", "").upper())
         if candidate is not None and matches(REPO / candidate, rel, recorded):
             return candidate
+
+    # Last resort: the content itself. If exactly one file in the pinned legacy texture tree
+    # hashes to the recorded value, that file *is* the source, whatever its name - which is how
+    # rows whose modern directory was renamed (plate_gem <- plateGem) or whose sprite uses a
+    # different singular (coin/sides <- COIN_SIDE) get resolved without anyone guessing a name.
+    # Two or more hits stay unresolved: then the hash does not identify a single source.
+    hits = legacy_hash_index().get(recorded, ())
+    if len(hits) == 1:
+        return hits[0]
     return None
 
 
