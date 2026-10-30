@@ -26,6 +26,18 @@ class FluidStackAdapterTest {
     }
 
     @Test
+    void vanillaLavaRoundTripsWithoutChangingWaterOrCatalogRoutes() {
+        var lava = new FluidVolume(FluidId.parse("minecraft:lava"), 1_000);
+        assertEquals(lava, adapter.toCore(new FluidStack(Fluids.LAVA, 1_000)).orElseThrow());
+        assertEquals(Fluids.LAVA, adapter.toPlatform(lava).getFluid());
+        assertEquals(1_000, adapter.toPlatform(lava).getAmount());
+        assertEquals(Fluids.WATER, adapter.toPlatform(new FluidVolume(StarterFluids.WATER, 37)).getFluid());
+        assertEquals(new FluidVolume(StarterFluids.WATER, 37),
+            adapter.toCore(new FluidStack(Fluids.WATER, 37)).orElseThrow());
+        everyApprovedFluidRoundTripsByStableIdentityAndAmount();
+    }
+
+    @Test
     void everyOwnedFluidTypePreservesPhysicalCatalogProperties() {
         for (var entry : Gt6Fluids.catalog().entries()) {
             var type = Gt6Fluids.source(entry.id()).get().getFluidType();
@@ -40,7 +52,7 @@ class FluidStackAdapterTest {
     void unapprovedPlatformAndCoreFluidsFailClosed() {
         assertEquals(
             java.util.Optional.empty(),
-            adapter.toCore(new FluidStack(Fluids.LAVA, 1_000))
+            adapter.toCore(FluidStack.EMPTY)
         );
         assertThrows(
             IllegalArgumentException.class,

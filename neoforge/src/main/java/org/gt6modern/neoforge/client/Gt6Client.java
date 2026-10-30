@@ -331,6 +331,10 @@ public final class Gt6Client {
             SideAttachmentRenderer::new
         );
         event.registerBlockEntityRenderer(
+            Gt6BlockEntities.HOT_FLUID_GENERATOR.get(),
+            SideAttachmentRenderer::new
+        );
+        event.registerBlockEntityRenderer(
             Gt6BlockEntities.LIQUID_MOTOR.get(),
             SideAttachmentRenderer::new
         );

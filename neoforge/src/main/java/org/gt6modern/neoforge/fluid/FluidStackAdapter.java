@@ -15,6 +15,8 @@ public final class FluidStackAdapter {
         FluidId fluidId;
         if (Fluids.WATER.isSame(stack.getFluid())) {
             fluidId = StarterFluids.WATER;
+        } else if (Fluids.LAVA.isSame(stack.getFluid())) {
+            fluidId = FluidId.parse("minecraft:lava");
         } else {
             fluidId = Gt6Fluids.idOf(stack.getFluid()).orElse(null);
             if (fluidId == null) return Optional.empty();
@@ -26,6 +28,9 @@ public final class FluidStackAdapter {
         int amount = Math.toIntExact(volume.amountMb());
         if (volume.fluidId().equals(StarterFluids.WATER)) {
             return new FluidStack(Fluids.WATER, amount);
+        }
+        if (volume.fluidId().equals(FluidId.parse("minecraft:lava"))) {
+            return new FluidStack(Fluids.LAVA, amount);
         }
         return new FluidStack(Gt6Fluids.source(volume.fluidId()).get(), amount);
     }

@@ -1667,3 +1667,23 @@ World support and subsequent fire lifecycle use the current vanilla engine;
 loaded-only neighbor checks do not load chunks to ignite them. Optional Thaumcraft
 INode remains outside B12 scope, with no substitute. No shared fire framework.
 See `reports/B04-FLUID-PIPE-OVERTEMPERATURE-STAGE-2026-10-29.md`.
+
+### B03 HOT/motor bounded cover prevalidation (2026-10-30)
+
+Retain the bounded duplication between HotFluidGeneratorBlockEntity's
+validateCoverPayloads/validatedCovers and LiquidMotorBlockEntity's
+validateCovers/checkedCoverComponent for this stage. The existing motor
+helpers are private, while CoveredEnergyBlockEntity's loader catches and
+skips malformed cover payloads. HOT must reject such payloads before
+commit so paid cover records remain recoverable. Attachment decoding
+continues to use SideAttachmentComponent; no second cover state owner,
+codec framework or save schema is introduced.
+
+Before a third host copies this validation, or a correction requires
+synchronized changes to both copies, register a joint exact window to
+evaluate a shared staged-validation result and regress both hosts.
+Until then, applicable fixes must be checked against both copies.
+This decision authorizes no current shared-loader refactor and changes
+no fuel, energy, cover behavior or review gate. Evidence: [PR563](https://github.com/gt6-modern/gt6-modern/pull/563)
+and [HOT runtime report](reports/B03-HOT-FLUID-GENERATOR-RUNTIME-STAGE.md).
+The independent appended window is recorded in the [B03 supplement](COORDINATION/CLAIMS.md#b03-hotmotor-cover-prevalidation-decision-supplement--2026-10-30).
