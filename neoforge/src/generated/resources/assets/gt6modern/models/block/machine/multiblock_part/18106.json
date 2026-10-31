@@ -80,12 +80,12 @@
   ],
   "render_type": "minecraft:cutout_mipped",
   "textures": {
-    "bottom": "gt6modern:block/machine/multiblockparts/sluiceparts/0/colored/bottom",
-    "overlay_bottom": "gt6modern:block/machine/multiblockparts/sluiceparts/0/overlay/bottom",
-    "overlay_side": "gt6modern:block/machine/multiblockparts/sluiceparts/0/overlay/side",
-    "overlay_top": "gt6modern:block/machine/multiblockparts/sluiceparts/0/overlay/top",
-    "particle": "gt6modern:block/machine/multiblockparts/sluiceparts/0/colored/side",
-    "side": "gt6modern:block/machine/multiblockparts/sluiceparts/0/colored/side",
-    "top": "gt6modern:block/machine/multiblockparts/sluiceparts/0/colored/top"
+    "bottom": "gt6modern:block/machine/multiblockparts/sluice_parts/0/colored/bottom",
+    "overlay_bottom": "gt6modern:block/machine/multiblockparts/sluice_parts/0/overlay/bottom",
+    "overlay_side": "gt6modern:block/machine/multiblockparts/sluice_parts/0/overlay/side",
+    "overlay_top": "gt6modern:block/machine/multiblockparts/sluice_parts/0/overlay/top",
+    "particle": "gt6modern:block/machine/multiblockparts/sluice_parts/0/colored/side",
+    "side": "gt6modern:block/machine/multiblockparts/sluice_parts/0/colored/side",
+    "top": "gt6modern:block/machine/multiblockparts/sluice_parts/0/colored/top"
   }
 }
