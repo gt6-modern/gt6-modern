@@ -105,6 +105,12 @@ public final class Gt6DataGenerators {
             event.includeClient(),
             new TransportConnectionModelProvider(event.getGenerator().getPackOutput())
         );
+        // #566: the 1,096 catalog transport blocks get a multipart blockstate from the same
+        // geometry their collision box uses, so what is drawn is what is collided with.
+        event.getGenerator().addProvider(
+            event.includeClient(),
+            new TransportShellAssetsProvider(event.getGenerator().getPackOutput())
+        );
         event.getGenerator().addProvider(
             event.includeClient(),
             new StarterItemModelProvider(
