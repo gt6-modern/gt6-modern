@@ -28,3 +28,5 @@ tmp_out_energy/
 # .superpowers/ 临时会话产物不入库；仅已跟踪的历史报告保留（docs/topics/REPO-HOUSEKEEPING.md）
 .superpowers/*
 !.superpowers/*.md
+# Fixture trees for the qa python tests (qa/tests/test_repair_staging_paths.py).
+.tmp-test/
