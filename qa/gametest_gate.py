@@ -33,6 +33,12 @@ DISCOVERED_FILE = "discovered.tsv"
 RESULTS_FILE = "results.xml"
 CONSOLE_FILE = "console.log"
 SUMMARY_FILE = "summary.json"
+KNOWN_RED_FILE = "gametest-known-red.json"
+
+# A red is only tolerable when someone has said which kind it is. The vocabulary is closed on
+# purpose: "product-bug" is a real defect we have not fixed yet, "stale-expectation" is a test that
+# still describes legacy behaviour, "environment" is a fixture that cannot run here.
+KNOWN_RED_ATTRIBUTIONS = frozenset({"product-bug", "stale-expectation", "environment"})
 
 VALID_STATUSES = ("passed", "failed")
 _TRUE_FLAGS = ("1", "true")
@@ -682,6 +688,91 @@ def compare_summaries(actual: dict, baseline: dict) -> dict:
     }
 
 
+def load_known_red(path: str) -> dict:
+    """Load and validate the partial known-red ledger (#389).
+
+    The ledger names every red the project has *decided* to live with, and says why. It is
+    deliberately small: only failures go in it, not the full 1,400-test inventory, so ordinary
+    test churn does not touch it.
+    """
+    with open(path, encoding="utf-8") as handle:
+        data = json.load(handle)
+    if not isinstance(data, dict):
+        raise ValueError("known-red ledger must be a JSON object")
+    entries = data.get("entries")
+    if not isinstance(entries, list):
+        raise ValueError("known-red ledger needs an 'entries' array")
+    seen: set[str] = set()
+    for index, entry in enumerate(entries):
+        where = f"entries[{index}]"
+        if not isinstance(entry, dict):
+            raise ValueError(f"{where} must be an object")
+        test_id = entry.get("testId")
+        if not isinstance(test_id, str) or not test_id.strip():
+            raise ValueError(f"{where} needs a non-empty 'testId'")
+        if test_id in seen:
+            raise ValueError(f"duplicate known-red entry for {test_id}")
+        seen.add(test_id)
+        attribution = entry.get("attribution")
+        if attribution not in KNOWN_RED_ATTRIBUTIONS:
+            raise ValueError(
+                f"{where} ({test_id}) attribution must be one of "
+                + ", ".join(sorted(KNOWN_RED_ATTRIBUTIONS))
+                + f"; got {attribution!r}"
+            )
+        note = entry.get("note")
+        if not isinstance(note, str) or not note.strip():
+            raise ValueError(f"{where} ({test_id}) needs a non-empty 'note'")
+    return data
+
+
+def check_known_red(actual: dict, known: dict) -> dict:
+    """Compare a run against the known-red ledger.
+
+    Two directions, and both matter:
+
+    * a failure that is not in the ledger is a **new** red and fails the gate - this is what
+      stops the ledger from being a rubber stamp;
+    * a ledger entry that is no longer red is **stale** and also fails, because a baseline that
+      nobody prunes stops describing the project and starts hiding fixes.
+    """
+    failed = sorted(t["id"] for t in actual["tests"] if t["status"] == "failed")
+    attributed_ids = {entry["testId"] for entry in known["entries"]}
+    attributed = [tid for tid in failed if tid in attributed_ids]
+    new_red = [tid for tid in failed if tid not in attributed_ids]
+    stale = sorted(attributed_ids - set(failed))
+    by_id = {entry["testId"]: entry for entry in known["entries"]}
+    return {
+        "attributed": [
+            {"id": tid, "attribution": by_id[tid]["attribution"], "note": by_id[tid]["note"]}
+            for tid in attributed
+        ],
+        "new_red": new_red,
+        "stale_entries": stale,
+        "ok": not new_red and not stale,
+    }
+
+
+def cmd_known_red(args: argparse.Namespace) -> int:
+    known_path = args.file or os.path.join(
+        os.path.abspath(os.path.join(os.path.dirname(__file__), "..")), "qa", KNOWN_RED_FILE
+    )
+    try:
+        actual = load_summary(args.actual)
+        validate_summary(actual)
+        require_complete_actual(actual, "actual")
+        known = load_known_red(known_path)
+    except (ValueError, OSError) as exc:
+        log(f"error: {exc}")
+        return 2
+
+    result = check_known_red(actual, known)
+    result["actual"] = args.actual
+    result["known_red_file"] = known_path
+    print(json.dumps(result, indent=2, sort_keys=True))
+    return 0 if result["ok"] else 1
+
+
 def cmd_compare(args: argparse.Namespace) -> int:
     try:
         actual = load_summary(args.actual)
@@ -719,6 +810,11 @@ def build_parser() -> argparse.ArgumentParser:
     cmp_parser.add_argument("--actual", required=True, help="current candidate summary.json")
     cmp_parser.add_argument("--baseline", required=True, help="prior complete actual summary.json")
     cmp_parser.set_defaults(func=cmd_compare)
+
+    kr_parser = sub.add_parser("known-red", help="compare a run against the known-red attribution ledger")
+    kr_parser.add_argument("--actual", required=True, help="current candidate summary.json")
+    kr_parser.add_argument("--file", default=None, help="known-red ledger (default: qa/gametest-known-red.json)")
+    kr_parser.set_defaults(func=cmd_known_red)
     return parser
 
 
