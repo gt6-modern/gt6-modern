@@ -1,6 +1,6 @@
 # B04 catalog fluid-pipe acid leakage — scope proposal
 
-Documentation-only proposal, base main `9d510b0cef7adfc0461447ffec627ac64b835def`. Scope branch `agent/dot/b04-acid-leak-scope-20261103` is stacked on #574 head `2563c380254a7d444e9f4c6e5aed7f882ab88f26` to preserve B03's in-flight CLAIMS change. Product branch would be `agent/dot/b04-acid-leak-20261103`. Independent ordinary scope review/merge and parent handoff precede all product edits. No B04 completion claim.
+Documentation-only proposal, base main `9d510b0cef7adfc0461447ffec627ac64b835def`. Scope branch `agent/dot/b04-acid-leak-scope-20261103` was stacked on #574 head `2563c380254a7d444e9f4c6e5aed7f882ab88f26` to preserve B03's CLAIMS change. #574 subsequently merged as main `b7c91a324f9a916aa6162003fb3053215ec89655`; a future scope PR should target main. Product branch would be `agent/dot/b04-acid-leak-20261103`. Independent ordinary scope review/merge and parent handoff precede all product edits. No B04 completion claim.
 
 ## Source contract
 
