@@ -83,7 +83,7 @@ class SurvivalSteamRuntimeTest {
 
     @org.junit.jupiter.params.ParameterizedTest
     @org.junit.jupiter.params.provider.ValueSource(ints = {1102, 1199, 1202})
-    void completeCoverlessSteamRecoveryClearsOldLayoutButPartialUpdateDoesNot(int id) {
+    void coverlessSteamRecoveryClearsQuarantinedLayoutAndPreservesNormalLoads(int id) {
         var side=org.gt6modern.core.attachment.AttachmentSide.UP;
         for(boolean rejectedFirst:new boolean[]{true,false}) {
             var live=machine(id);
@@ -102,7 +102,14 @@ class SurvivalSteamRuntimeTest {
             }
             live.loadAdditional(clean,registries());
             assertFalse(live.hasUnreadableSurvivalSteamState());
-            assertTrue(live.attachments().attachment(side).isEmpty(),"accepted coverless envelope resurrected old cover");
+            if(!rejectedFirst) {
+                assertTrue(live.attachments().attachment(side).isPresent(),"normal coverless load must retain the existing layout");
+                var normalSaved=new net.minecraft.nbt.CompoundTag();live.saveAdditional(normalSaved,registries());
+                var normalReload=machine(id);normalReload.loadAdditional(normalSaved,registries());
+                assertTrue(normalReload.attachments().attachment(side).isPresent(),"normal retained layout must persist");
+                continue;
+            }
+            assertTrue(live.attachments().attachment(side).isEmpty(),"accepted coverless recovery resurrected old cover");
             assertTrue(live.attachments().remove(side).isEmpty(),"old cover refunded after recovery");
             var fresh=machine(id);fresh.loadAdditional(clean,registries());
             var liveSaved=new net.minecraft.nbt.CompoundTag();live.saveAdditional(liveSaved,registries());

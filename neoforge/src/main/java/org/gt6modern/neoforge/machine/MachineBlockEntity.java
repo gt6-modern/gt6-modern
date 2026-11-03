@@ -3315,6 +3315,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         Tag rawMachine = tag.get(MACHINE_DATA);
         if (survivalSteam != null) {
             if (rawMachine == null) return; // Partial updates do not discard a retained envelope.
+            boolean recovering = hasUnreadableSurvivalSteamState();
             try {
                 if (!(rawMachine instanceof CompoundTag machine))
                     throw new IllegalArgumentException("non-compound machine envelope");
@@ -3326,8 +3327,8 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
                     throw new IllegalArgumentException("unsupported machine schema");
                 require(machine, "survival_steam", Tag.TAG_COMPOUND);
                 survivalSteam.load(machine.getCompound("survival_steam"));
-                if (!machine.contains("covers")) {
-                    // An accepted complete owner replaces its layout; only an absent MACHINE_DATA is partial.
+                if (recovering && !machine.contains("covers")) {
+                    // Recovery must not revive stale covers. Ordinary omitted-cover loads keep their old contract.
                     commitStagedCovers(new SideAttachmentComponent(Gt6Attachments.REGISTRY, () -> { }));
                 } else if (!readCovers(machine)) throw new IllegalArgumentException("unreadable steam covers");
                 survivalSteamUnreadableEnvelope = null;
