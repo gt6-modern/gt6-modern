@@ -1470,3 +1470,22 @@ Scope, rejection boundary and receipts:
   EnderGarbageFluidPool and rollback helper; rejected recovery prevents melting.
 
 See `reports/B04-FLUID-PIPE-OVERTEMPERATURE-STAGE-2026-10-29.md`.
+
+## B04 plasma leakage candidate (2026-11-03)
+
+- `gregapi/tileentity/connectors/MultiTileEntityPipeFluid.java:279–337`,
+  `gregapi/data/FL.java:758–771,1092–1114`, and
+  `gregtech/loaders/a/Loader_Fluids.java:40–41` at pinned `3703e403`:
+  KEEP_LOGIC / TRANSLATE_MODEL. Catalog plasma is admitted independently of
+  PLASMA_PROOF; the immutable initial sample drives gas 8 mB then plasma 64 mB,
+  including plasma effect after gas empties the channel. Proofs suppress their
+  respective leaks, never the material temperature ceiling. Existing per-channel
+  overtemperature and distribution follow both branches.
+- `UT.Entities.applyTemperatureDamage` (`gregapi/util/UT.java:2980–2986`):
+  REWRITE_PLATFORM with the existing loaded-world box, protection and capped
+  effect. Two attempted branches retain ordinary Minecraft hurt cooldown.
+- Existing full-component TransferSession/pool ownership is reused; rejected
+  debits restore exactly and suppress that branch's effect/throughput. This
+  modern rejection case is distinct from a successful zero remainder.
+  Candidate evidence/status: [stage report](reports/B04-FLUID-PIPE-PLASMA-LEAK-STAGE-2026-10-30.md).
+  This candidate does not close B04, acid/magic effects, foam or MP01.

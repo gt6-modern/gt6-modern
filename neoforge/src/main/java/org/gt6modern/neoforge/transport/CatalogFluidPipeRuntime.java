@@ -486,22 +486,42 @@ private static final int DIRECTION_COUNT = 6;
         ResourceLocation key = BuiltInRegistries.FLUID.getKey(candidate);
         var entry = Gt6Fluids.catalog().get(new FluidId(key.getNamespace(), key.getPath()));
         return entry.isPresent() && candidate.isSame(original)
-            ? entry.get().phase() == org.gt6modern.core.fluid.FluidPhase.GAS
+            ? (entry.get().phase() == org.gt6modern.core.fluid.FluidPhase.GAS
+                || entry.get().phase() == org.gt6modern.core.fluid.FluidPhase.PLASMA)
             : original.getFluidType().isLighterThanAir();
+    }
+
+    private boolean leaksPlasma(FluidStack stack) {
+        if (definition.hasFlag("PLASMA_PROOF") || stack.isEmpty()) return false;
+        return CeramicJugFluidPolicy.classify(stack).map(CeramicJugFluid::plasma).orElse(false);
     }
 
     int leakGasChannel(int channel, org.gt6modern.neoforge.machine.EnderGarbageFluidPool pool,
                        BooleanSupplier current) {
+        if (!leaksGas(tanks[channel].getFluidInTank(0))) return 0;
+        return Math.max(0, leakChannel(channel, 8, pool, current));
+    }
+
+    /** The initial sample survives gas drainage. Zero is a valid empty remainder; -1 rejects effects. */
+    int leakPlasmaChannel(int channel, FluidStack observed,
+                          org.gt6modern.neoforge.machine.EnderGarbageFluidPool pool, BooleanSupplier current) {
+        if (!leaksPlasma(observed)) return -1;
+        return leakChannel(channel, 64, pool, current);
+    }
+
+    /** Full-component pool transaction shared by both caps. Failed ownership restores the exact debit. */
+    private int leakChannel(int channel, int amount,
+                            org.gt6modern.neoforge.machine.EnderGarbageFluidPool pool, BooleanSupplier current) {
         ComponentFluidPipeTank tank = tanks[channel];
-        if (!isAvailable() || !current.getAsBoolean() || !leaksGas(tank.getFluidInTank(0))) return 0;
+        if (!isAvailable() || !current.getAsBoolean()) return -1;
         try (var session = tank.openTransfer(() -> isAvailable() && current.getAsBoolean() && tanks[channel] == tank)) {
-            FluidStack debit = session.drain(8, IFluidHandler.FluidAction.EXECUTE);
-            if (debit.isEmpty()) return 0;
+            FluidStack debit = session.drain(amount, IFluidHandler.FluidAction.EXECUTE);
+            if (debit.isEmpty()) return tank.storedAmount() == 0 ? 0 : -1;
             boolean committed = false;
             try {
-                if (!isAvailable() || !current.getAsBoolean() || tanks[channel] != tank) return 0;
+                if (!isAvailable() || !current.getAsBoolean() || tanks[channel] != tank) return -1;
                 committed = pool.deposit(debit, debit.getAmount()) == debit.getAmount();
-                if (!committed) return 0;
+                if (!committed) return -1;
                 transferredAmount += debit.getAmount();
                 changed.run();
                 return debit.getAmount();
@@ -558,7 +578,7 @@ long tickServer(net.minecraft.server.level.ServerLevel level, CatalogTransportBl
         ComponentFluidPipeTank tank = tanks[channel];
         long amount = tank.storedAmount();
         if (amount > 0L) {
-            FluidStack observed = tank.getFluidInTank(0);
+            FluidStack observed = tank.getFluidInTank(0).copy();
             if (!observed.isEmpty()) {
                 this.thermalState.observeChannel(amount, fluidTemperatureKelvin(observed));
                 if (leaksGas(observed) && PumpCoverHosts.current(level, owner)) {
@@ -566,6 +586,17 @@ long tickServer(net.minecraft.server.level.ServerLevel level, CatalogTransportBl
                         () -> !owner.isRemoved() && owner.fluidPipeRuntime() == this
                             && PumpCoverHosts.current(level, owner));
                     if (leaked > 0) {
+                        totalMoved += leaked;
+                        gasLeakEffects(level, owner.getBlockPos());
+                    }
+                }
+                // Source captures tFluid before either debit, including gas-emptied channels.
+                if (leaksPlasma(observed) && PumpCoverHosts.current(level, owner)) {
+                    int leaked = leakPlasmaChannel(channel, observed,
+                        org.gt6modern.neoforge.machine.EnderGarbageFluidPool.get(level),
+                        () -> !owner.isRemoved() && owner.fluidPipeRuntime() == this
+                            && PumpCoverHosts.current(level, owner));
+                    if (leaked >= 0) {
                         totalMoved += leaked;
                         gasLeakEffects(level, owner.getBlockPos());
                     }

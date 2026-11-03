@@ -10112,3 +10112,11 @@ Parent 在 B04 #564 冻结后串行开放本窗口；范围分支
 不触碰 #520 providers、Gt6DataGenerators、Gt6Items、Gt6Blocks、渲染/材质/
 本地化、延期 Lead 或 B04 pipe/plasma 产品。无 DECISIONS 写窗口，无新框架。
 本报告和 CLAIMS 是范围文档，不算产品第16/17路径，不表示 B03 整包完成。
+
+### B04 plasma candidate handoff — 2026-11-03
+
+The registered nine-path window continues on `agent/dot/b04-plasma-leak-20261030`;
+initial candidate `a1216b7c9d4cabe127956c39bdb451f3192f6fc1`, draft #573.
+Parent allocated this serialized CLAIMS/DECISIONS append window. Preserve B03
+and all other owners. Focused 6 core and 27 NeoForge tests passed; full build
+and native evidence remain pending in the stage report. This is not B04 closure.

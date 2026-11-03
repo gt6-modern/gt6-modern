@@ -1687,3 +1687,15 @@ This decision authorizes no current shared-loader refactor and changes
 no fuel, energy, cover behavior or review gate. Evidence: [PR563](https://github.com/gt6-modern/gt6-modern/pull/563)
 and [HOT runtime report](reports/B03-HOT-FLUID-GENERATOR-RUNTIME-STAGE.md).
 The independent appended window is recorded in the [B03 supplement](COORDINATION/CLAIMS.md#b03-hotmotor-cover-prevalidation-decision-supplement--2026-10-30).
+
+### B04 plasma leakage transaction adaptation (2026-11-03)
+
+Catalog pipe gas and plasma hazards use the initial occupied sample, in that
+order, before existing overtemperature handling. The independent gas and plasma
+proofs suppress their respective debits; neither changes maximum temperature.
+Modern pool ownership can reject a nonempty debit: the existing transaction
+restores its exact component identity and amount, with no throughput or branch
+effect. A gas debit that successfully empties the channel is different: the
+initial plasma sample still drives the plasma effect with zero further debit.
+The existing fizz presentation and D171 ephemeral thermal state remain in use.
+This candidate does not implement acid/magic effects or complete B04.
