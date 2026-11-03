@@ -160,14 +160,16 @@ public final class B04FluidPipeAcidLeakGameTests {
         var bare=cow(h,pos);bare.setPos(pos.getX()+1.4,pos.getY()+.8,pos.getZ()+.5);
         var armored=cow(h,pos);armored.setPos(pos.getX()+1.4,pos.getY()+.8,pos.getZ()+.5);
         armored.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST,new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND_CHESTPLATE));
-        ChemicalPipeDamage.apply(h.getLevel(),pos);
-        float bareHealth=bare.getHealth(), armoredHealth=armored.getHealth();
-        require(bareHealth==bare.getMaxHealth()-2F,"unarmored chemical damage");
-        require(armoredHealth>bareHealth&&armoredHealth<armored.getMaxHealth(),"normal armor reduces chemical damage");
-        ChemicalPipeDamage.apply(h.getLevel(),pos);
-        require(bare.getHealth()==bareHealth&&armored.getHealth()==armoredHealth,"normal hurt cooldown remains active");
-        require(bare.getEffect(MobEffects.POISON).getDuration()==400,"poison extends even during cooldown");
-        bare.discard();armored.discard();h.succeed();
+        h.startSequence().thenIdle(2).thenExecute(()->{
+            ChemicalPipeDamage.apply(h.getLevel(),pos);
+            float bareHealth=bare.getHealth(), armoredHealth=armored.getHealth();
+            require(bareHealth==bare.getMaxHealth()-2F,"unarmored chemical damage");
+            require(armoredHealth>bareHealth&&armoredHealth<armored.getMaxHealth(),"normal armor reduces chemical damage");
+            ChemicalPipeDamage.apply(h.getLevel(),pos);
+            require(bare.getHealth()==bareHealth&&armored.getHealth()==armoredHealth,"normal hurt cooldown remains active");
+            require(bare.getEffect(MobEffects.POISON).getDuration()==400,"poison extends even during cooldown");
+            bare.discard();armored.discard();
+        }).thenSucceed();
     }
     @GameTest(template=TEMPLATE,timeoutTicks=120)
     public static void acidRejectedDebitRetriesOnNextTickAndDuplicateTickIsInert(GameTestHelper h) {
