@@ -5,6 +5,45 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 
 class SurvivalSteamTest {
+    @org.junit.jupiter.params.ParameterizedTest
+    @org.junit.jupiter.params.provider.CsvSource({"1102, 1", "1102, 64", "1199, 1", "1199, 64"})
+    void differentFuelFormsCannotMergeOrRetagRejectedInventory(int id, int count) {
+        for (String storedForm : new String[]{"dust_tiny", "vanilla_coal"}) {
+            String offeredForm = storedForm.equals("dust_tiny") ? "vanilla_coal" : "dust_tiny";
+            var box = new SolidBurningBox(id);
+            assertEquals(count, box.insert("gt6modern:coal", storedForm, count, false));
+            var before = box.snapshot();
+            assertEquals(0, box.insert("gt6modern:coal", offeredForm, 1, true));
+            assertEquals(before, box.snapshot());
+            assertEquals(0, box.insert("gt6modern:coal", offeredForm, 1, false));
+            assertEquals(before, box.snapshot(), "rejected insertion must preserve exact form");
+            var restored = new SolidBurningBox(id);
+            restored.restore(box.snapshot());
+            assertEquals(storedForm, restored.snapshot().fuelForm());
+            assertEquals(count, restored.extractFuel(64, true));
+            assertEquals(before, restored.snapshot());
+            assertEquals(count, restored.extractFuel(64, false));
+            assertEquals(0, restored.snapshot().fuelCount());
+            assertEquals(1, restored.insert("gt6modern:coal", offeredForm, 1, false));
+            assertEquals(offeredForm, restored.snapshot().fuelForm());
+        }
+    }
+
+    @org.junit.jupiter.params.ParameterizedTest
+    @org.junit.jupiter.params.provider.ValueSource(ints = {1102, 1199})
+    void identicalFuelFormsStillStackToCapacityWithoutChangingRejectedState(int id) {
+        var box = new SolidBurningBox(id);
+        assertEquals(63, box.insert("gt6modern:coal", "dust_tiny", 63, false));
+        var before = box.snapshot();
+        assertEquals(1, box.insert("gt6modern:coal", "dust_tiny", 2, true));
+        assertEquals(before, box.snapshot());
+        assertEquals(1, box.insert("gt6modern:coal", "dust_tiny", 2, false));
+        var full = box.snapshot();
+        assertEquals(0, box.insert("gt6modern:coal", "dust_tiny", 1, false));
+        assertEquals(full, box.snapshot());
+        assertEquals(64, box.extractFuel(64, false));
+    }
+
     @Test void brick1199UsesQuarterFurnaceFuelAndSixteenHuWithPaidAsh() {
         var box = new SolidBurningBox(1199);
         box.insert("gt6modern:coal", "dust", 1, false);

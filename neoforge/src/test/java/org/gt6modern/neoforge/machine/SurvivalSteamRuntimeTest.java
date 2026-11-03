@@ -12,6 +12,35 @@ import org.junit.jupiter.api.Test;
 
 /** Production boundaries required by legacy GeneratorSolid and BoilerTank. */
 class SurvivalSteamRuntimeTest {
+    @org.junit.jupiter.params.ParameterizedTest
+    @org.junit.jupiter.params.provider.CsvSource({"1102, 1", "1102, 64", "1199, 1", "1199, 64"})
+    void rejectedDifferentFuelFormSurvivesSaveAndPlayerExtraction(int id, int count) {
+        var dust = org.gt6modern.neoforge.item.MaterialFormStacks.create(
+            org.gt6modern.core.material.MaterialId.parse("gt6modern:coal"), "dust_tiny", count);
+        var coal = new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.COAL, count);
+        for (boolean storeDust : new boolean[]{true, false}) {
+            var stored = (storeDust ? dust : coal).copy();
+            var offered = (storeDust ? coal : dust).copyWithCount(1);
+            var box = machine(id);
+            assertTrue(box.itemHandler(Direction.UP).insertItem(0, stored, false).isEmpty());
+            var before = box.survivalSteam().save();
+            for (boolean simulate : new boolean[]{true, false}) {
+                var rejected = box.itemHandler(Direction.UP).insertItem(0, offered, simulate);
+                assertTrue(net.minecraft.world.item.ItemStack.matches(offered, rejected), "different form must be returned intact");
+                assertEquals(before, box.survivalSteam().save(), "rejection must not retag stored fuel");
+            }
+            var saved = new net.minecraft.nbt.CompoundTag();
+            box.saveAdditional(saved, registries());
+            var restored = machine(id);
+            restored.loadAdditional(saved, registries());
+            assertTrue(net.minecraft.world.item.ItemStack.matches(stored, restored.itemHandler(Direction.UP).getStackInSlot(0)));
+            assertTrue(net.minecraft.world.item.ItemStack.matches(stored, restored.survivalSteam().playerExtract()), "player must recover the original form and count");
+            assertTrue(restored.survivalSteam().playerExtract().isEmpty(), "no replay extraction");
+            assertTrue(restored.itemHandler(Direction.UP).insertItem(0, offered, false).isEmpty());
+            assertTrue(net.minecraft.world.item.ItemStack.matches(offered, restored.survivalSteam().playerExtract()));
+        }
+    }
+
     @Test
     void brick1199HasRealInventoryAndItsOwnRate() {
         var box = machine(1199);

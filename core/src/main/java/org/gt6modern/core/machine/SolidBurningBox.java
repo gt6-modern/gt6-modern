@@ -57,16 +57,17 @@ public final class SolidBurningBox {
             state.heat, true);
     }
 
-    /** Accepts more items of the burning material, or the first one; M1 slot semantics. */
+    /** Accepts the same fuel material and form, or the first stack; M1 slot semantics. */
     public int insert(String fuelMaterial, String fuelForm, int amount, boolean simulate) {
         Objects.requireNonNull(fuelMaterial, "fuelMaterial");
         Objects.requireNonNull(fuelForm, "fuelForm");
         if (SolidFuels.byMaterial(org.gt6modern.core.registry.NamespacedId.parse(fuelMaterial)) == null) {
             throw new IllegalArgumentException("not a burning material: " + fuelMaterial);
         }
-        if (amount <= 0 || (state.fuelCount > 0 && !fuelMaterial.equals(state.fuelMaterial))) return 0;
+        if (amount <= 0 || (state.fuelCount > 0
+            && (!fuelMaterial.equals(state.fuelMaterial) || !fuelForm.equals(state.fuelForm)))) return 0;
         int accepted = Math.min(amount, 64 - state.fuelCount);
-        if (!simulate) state = new Snapshot(2, fuelMaterial, fuelForm, state.fuelCount + accepted,
+        if (!simulate && accepted > 0) state = new Snapshot(2, fuelMaterial, fuelForm, state.fuelCount + accepted,
             state.ashMaterial, state.ashCount, state.pendingMaterial, state.pendingAsh,
             state.heat, state.burning);
         return accepted;
