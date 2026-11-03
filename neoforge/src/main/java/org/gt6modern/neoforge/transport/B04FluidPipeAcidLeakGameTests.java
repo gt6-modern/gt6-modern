@@ -34,7 +34,7 @@ public final class B04FluidPipeAcidLeakGameTests {
         fill(pipe,stack);var calls=new java.util.concurrent.atomic.AtomicInteger();
         require(pipe.fluidPipeRuntime().tickServer(h.getLevel(),pipe,bound->{calls.incrementAndGet();return 99;})==8,"gas only debit");
         require(calls.get()>=1,"acid rolls even after gas empties");
-        require(cow.hasEffect(MobEffects.POISON)&&cow.getEffect(MobEffects.POISON).getDuration()==200,"acid poison on original sample");
+        require(cow.hasEffect(MobEffects.POISON)&&cow.getEffect(MobEffects.POISON).getDuration()==200&&cow.getEffect(MobEffects.POISON).getAmplifier()==1,"acid poison on original sample");
         require(quantity(pool,stack)-before==8&&pipe.fluidPipeRuntime().progressReading().value()==8,"committed accounting");
         cow.discard();h.succeed();
     }
@@ -89,14 +89,17 @@ public final class B04FluidPipeAcidLeakGameTests {
         var pos=h.absolutePos(new BlockPos(2,2,2));var pipe=place(h,26003,pos);
         var mixed=cow(h,pos);mixed.setPos(pos.getX()+1.4,pos.getY()+.8,pos.getZ()+.5);suit(mixed,"biochemgas");
         mixed.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST,new net.minecraft.world.item.ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse("gt6modern:standalone_armor_hazmat_universal_chest"))));
+        mixed.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD,new net.minecraft.world.item.ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse("gt6modern:standalone_armor_hazmat_biochemgas_boots"))));
+        var universal=cow(h,pos);universal.setPos(pos.getX()+1.4,pos.getY()+.8,pos.getZ()+.5);suit(universal,"universal");
         var partial=cow(h,pos);partial.setPos(pos.getX()+1.4,pos.getY()+.8,pos.getZ()+.5);suit(partial,"biochemgas");partial.setItemSlot(net.minecraft.world.entity.EquipmentSlot.FEET,net.minecraft.world.item.ItemStack.EMPTY);
         var skeleton=net.minecraft.world.entity.EntityType.SKELETON.create(h.getLevel());require(skeleton!=null,"skeleton exists");skeleton.setNoAi(true);skeleton.setPos(pos.getX()+1.4,pos.getY()+.8,pos.getZ()+.5);require(h.getLevel().addFreshEntity(skeleton),"skeleton spawned");
         var creative=new net.neoforged.neoforge.common.util.FakePlayer(h.getLevel(),new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(),"acid-creative"));creative.setGameMode(net.minecraft.world.level.GameType.CREATIVE);creative.setPos(pos.getX()+1.4,pos.getY()+.8,pos.getZ()+.5);require(h.getLevel().addFreshEntity(creative),"creative enters world");
         fill(pipe,acid("sulfuric_acid",40,"acid-suits"));pipe.fluidPipeRuntime().tickServer(h.getLevel(),pipe,bound->99);
         require(!mixed.hasEffect(MobEffects.POISON)&&mixed.getHealth()==mixed.getMaxHealth(),"mixed approved pieces protect");
+        require(!universal.hasEffect(MobEffects.POISON)&&universal.getHealth()==universal.getMaxHealth(),"full universal protects");
         require(partial.hasEffect(MobEffects.POISON),"partial suit fails");
         require(!skeleton.hasEffect(MobEffects.POISON)&&skeleton.getHealth()==skeleton.getMaxHealth(),"exact skeleton protected");
-        require(!creative.hasEffect(MobEffects.POISON),"creative protected");mixed.discard();partial.discard();skeleton.discard();creative.discard();h.succeed();
+        require(!creative.hasEffect(MobEffects.POISON),"creative protected");mixed.discard();universal.discard();partial.discard();skeleton.discard();creative.discard();h.succeed();
     }
     @GameTest(template=TEMPLATE,timeoutTicks=1200)
     public static void acidPhysicalEvictionRestoresComponentsAndStaleHostIsInert(GameTestHelper h) {
@@ -129,5 +132,17 @@ public final class B04FluidPipeAcidLeakGameTests {
             require(quantity(pool,stack)-before==8&&pipe.fluidPipeRuntime().storedAmount(0)==0,"natural debit");
             require(cow.hasEffect(MobEffects.POISON),"natural chemical effect");cow.discard();
         }).thenSucceed();
+    }
+    @GameTest(template=TEMPLATE)
+    public static void acidCorrosionRejectedRecoveryKeepsHostAfterCommittedLeak(GameTestHelper h) {
+        var pos=h.absolutePos(new BlockPos(2,2,2));var pipe=place(h,26003,pos);
+        var stack=acid("sulfuric_acid",40,"acid-recovery-reject");var pool=EnderGarbageFluidPool.get(h.getLevel());long before=quantity(pool,stack);fill(pipe,stack);
+        var held=new org.gt6modern.neoforge.machine.FluidFunnelTransactionalTarget[1];
+        try {
+            require(pipe.fluidPipeRuntime().tickServer(h.getLevel(),pipe,bound->{held[0]=pool.openFunnel(()->true);return 0;})==16,"initial committed acid debit");
+            require(held[0]!=null&&h.getLevel().getBlockEntity(pos)==pipe&&!pipe.isRemoved(),"failed recovery keeps host");
+            require(pipe.fluidPipeRuntime().storedAmount(0)==24&&quantity(pool,stack)-before==16,"remaining debit restored exactly");
+            require(pipe.fluidPipeRuntime().progressReading().value()==16,"recovery is not throughput");
+        } finally {if(held[0]!=null)held[0].close();}h.succeed();
     }
 }

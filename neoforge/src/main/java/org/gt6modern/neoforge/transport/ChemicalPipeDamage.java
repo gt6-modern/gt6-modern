@@ -21,7 +21,16 @@ import net.minecraft.world.phys.AABB;
 final class ChemicalPipeDamage {
     private static final ResourceKey<DamageType> TYPE = ResourceKey.create(Registries.DAMAGE_TYPE,
         ResourceLocation.fromNamespaceAndPath("gt6modern", "chemical_pipe"));
+    private static final java.util.Set<String> CHEMICAL_ARMOR = chemicalArmor();
     private ChemicalPipeDamage() { }
+
+    private static java.util.Set<String> chemicalArmor() {
+        var result = new java.util.HashSet<String>();
+        for (String family : new String[]{"biochemgas", "universal"})
+            for (String part : new String[]{"head", "chest", "legs", "boots"})
+                result.add("gt6modern:standalone_armor_hazmat_" + family + "_" + part);
+        return java.util.Set.copyOf(result);
+    }
 
     static boolean protectedFromChemical(LivingEntity entity) {
         if (entity.getClass() == Skeleton.class || entity instanceof Player p && p.getAbilities().instabuild) return true;
@@ -29,9 +38,7 @@ final class ChemicalPipeDamage {
             var stack = entity.getItemBySlot(slot);
             if (stack.isEmpty()) return false;
             var id = BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
-            String part = switch (slot) { case HEAD -> "head"; case CHEST -> "chest"; case LEGS -> "legs"; case FEET -> "boots"; default -> throw new IllegalStateException(); };
-            if (!id.equals("gt6modern:standalone_armor_hazmat_biochemgas_" + part)
-                && !id.equals("gt6modern:standalone_armor_hazmat_universal_" + part)) return false;
+            if (!CHEMICAL_ARMOR.contains(id)) return false;
         }
         return true;
     }
