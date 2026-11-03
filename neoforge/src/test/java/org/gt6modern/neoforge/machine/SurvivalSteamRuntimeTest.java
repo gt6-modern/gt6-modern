@@ -13,6 +13,17 @@ import org.junit.jupiter.api.Test;
 /** Production boundaries required by legacy GeneratorSolid and BoilerTank. */
 class SurvivalSteamRuntimeTest {
     @Test
+    void brick1199HasRealInventoryAndItsOwnRate() {
+        var box = machine(1199);
+        assertNotNull(box.itemHandler(Direction.UP));
+        assertEquals(2, box.itemHandler(Direction.UP).getSlots());
+        assertTrue(box.itemHandler(Direction.UP).insertItem(0, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.COAL), false).isEmpty());
+        box.survivalSteam().ignite(); box.survivalSteam().box.tick(true);
+        assertEquals(10000, box.survivalSteam().box.snapshot().heat());
+        assertEquals(16, box.survivalSteam().box.tick(true).heat());
+    }
+
+    @Test
     void solidBurningBoxHasRealFuelAndAshInventory() {
         // A catalog shell without a fuel inventory cannot implement fuel consumption.
         MachineBlockEntity box = machine(1102);

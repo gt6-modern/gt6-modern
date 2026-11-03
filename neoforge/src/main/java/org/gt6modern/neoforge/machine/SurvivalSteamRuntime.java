@@ -30,12 +30,14 @@ import org.gt6modern.neoforge.registration.Gt6DataComponents;
 /** Platform adapter for the two reviewed M1 machines; semantic state has a single owner. */
 final class SurvivalSteamRuntime {
     private final Runnable changed;
+    private final int legacyId;
     final SolidBurningBox box;
     final SteamBoiler boiler;
     private boolean exploding;
     SurvivalSteamRuntime(int legacyId, Runnable changed) {
         this.changed = changed;
-        box = legacyId == 1102 ? new SolidBurningBox() : null;
+        this.legacyId = legacyId;
+        box = legacyId == 1102 || legacyId == 1199 ? new SolidBurningBox(legacyId) : null;
         boiler = legacyId == 1202 ? new SteamBoiler() : null;
     }
     IItemHandler items(Direction side, Direction front) { return box == null || side == front ? null : inventory; }
@@ -54,7 +56,7 @@ final class SurvivalSteamRuntime {
                 Gt6EnergyHandler receiver = level.getCapability(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
                     pos.above(), Direction.DOWN);
                 if (receiver != null) receiver.receive(new EnergyPacket(StarterEnergyTypes.HEAT, 1, result.heat()), false);
-                if (level.random.nextInt(7500) == 0) igniteBlock(level,
+                if (level.random.nextInt(legacyId == 1199 ? 2500 : 7500) == 0) igniteBlock(level,
                     pos.offset(level.random.nextInt(7)-3, level.random.nextInt(5)-1, level.random.nextInt(7)-3));
             }
             if (result.burnFront()) {
@@ -101,7 +103,7 @@ final class SurvivalSteamRuntime {
         level.removeBlock(pos, false);
         level.explode(null, pos.getX()+0.5, pos.getY()+0.5, pos.getZ()+0.5, power, Level.ExplosionInteraction.BLOCK);
     }
-    float contactDamage() { return box != null ? (box.snapshot().burning() ? 2.4f : 0) : boiler.contactDamage(); }
+    float contactDamage() { return box != null ? (box.snapshot().burning() ? (legacyId == 1199 ? 1.6f : 2.4f) : 0) : boiler.contactDamage(); }
     ItemStack playerExtract() {
         if (box == null) return ItemStack.EMPTY;
         if (box.snapshot().ashCount() > 0) return inventory.extractItem(1, 64, false);
@@ -218,7 +220,7 @@ final class SurvivalSteamRuntime {
         tag.putInt("schema", 2);
         if (box != null) {
             var s = box.snapshot();
-            tag.putString("kind", "solid_bronze");
+            tag.putString("kind", legacyId == 1199 ? "solid_brick" : "solid_bronze");
             tag.putString("fuel", orEmpty(s.fuelMaterial())); tag.putString("fuel_form", orEmpty(s.fuelForm()));
             tag.putInt("fuel_count", s.fuelCount());
             tag.putString("ash", orEmpty(s.ashMaterial())); tag.putInt("ash_count", s.ashCount());
@@ -237,7 +239,7 @@ final class SurvivalSteamRuntime {
         int schema = tag.getInt("schema");
         if (schema != 1 && schema != 2) throw new IllegalArgumentException("unsupported steam schema");
         if (box != null) {
-            if (!tag.getString("kind").equals("solid_bronze")) throw new IllegalArgumentException("foreign solid state");
+            if (!tag.getString("kind").equals(legacyId == 1199 ? "solid_brick" : "solid_bronze")) throw new IllegalArgumentException("foreign solid state");
             if (schema == 1) loadLegacySolid(tag); else loadSolid(tag);
         } else {
             if (!tag.getString("kind").equals("boiler_bronze")) throw new IllegalArgumentException("foreign boiler state");

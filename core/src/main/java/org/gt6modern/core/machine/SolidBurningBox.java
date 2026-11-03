@@ -37,6 +37,14 @@ public final class SolidBurningBox {
         }
     }
     public record Tick(long heat, boolean burnFront) {}
+    private final int rate;
+    private final int efficiency;
+    public SolidBurningBox() { this(1102); }
+    public SolidBurningBox(int legacyId) {
+        if (legacyId != 1102 && legacyId != 1199) throw new IllegalArgumentException("unsupported solid box");
+        rate = legacyId == 1199 ? 16 : 24;
+        efficiency = legacyId == 1199 ? 2500 : 7500;
+    }
     private Snapshot state = new Snapshot(2, null, null, 0, null, 0, null, 0, 0, false);
     public Snapshot snapshot() { return state; }
     public void restore(Snapshot value) { state = Objects.requireNonNull(value); }
@@ -85,9 +93,9 @@ public final class SolidBurningBox {
     }
     public Tick tick(boolean air) {
         if (!state.burning) return new Tick(0, false);
-        long offered = state.heat >= 24 ? 24 : 0;
+        long offered = state.heat >= rate ? rate : 0;
         long heat = state.heat - offered;
-        boolean burnFront = heat < 48;
+        boolean burnFront = heat < rate * 2;
         int fuel = state.fuelCount, ash = state.ashCount, pending = state.pendingAsh;
         String ashMaterial = state.ashMaterial, pendingMaterial = state.pendingMaterial;
         if (burnFront) {
@@ -101,7 +109,7 @@ public final class SolidBurningBox {
                 SolidFuels.Row row = SolidFuels.byMaterial(
                     org.gt6modern.core.registry.NamespacedId.parse(state.fuelMaterial));
                 fuel--;
-                heat += SolidFuels.heatPerItem(row);
+                heat += row.burnTicks() * 25 * efficiency / 10000;
                 // RecipeMapFurnaceFuel ash view: each burned item leaves the row's
                 // ash stack (MT.java setBurning; PeatBituminous leaves nothing).
                 if (row.hasAsh()) {
@@ -113,7 +121,7 @@ public final class SolidBurningBox {
         String fuelMaterial = fuel == 0 ? null : state.fuelMaterial;
         String fuelForm = fuel == 0 ? null : state.fuelForm;
         state = new Snapshot(2, fuelMaterial, fuelForm, fuel, ashMaterial, ash, pendingMaterial,
-            pending, heat, heat >= 24);
+            pending, heat, heat >= rate);
         return new Tick(offered, burnFront);
     }
 }

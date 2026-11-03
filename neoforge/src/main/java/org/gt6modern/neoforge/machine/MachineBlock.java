@@ -625,7 +625,7 @@ public class MachineBlock extends BaseEntityBlock {
         if (isMaterialChest()) return Block.box(1, 0, 1, 15, 14, 15);
         if (CatalogBookshelfRuntime.handles(entry)) return bookshelfShape(state);
         if (CatalogBottleCrateRuntime.handles(entry)) return Block.box(0, 0, 0, 16, 10, 16);
-        if (entry != null && entry.legacyId() == 1102) return Block.box(0, 0, 0, 16, 14, 16);
+        if (entry != null && (entry.legacyId() == 1102 || entry.legacyId() == 1199)) return Block.box(0, 0, 0, 16, 14, 16);
         if (entry != null && entry.legacyId() == 1202) return Block.box(2, 2, 2, 14, 14, 14);
         return super.getCollisionShape(state, level, pos, context);
     }
@@ -851,7 +851,7 @@ public class MachineBlock extends BaseEntityBlock {
         super.onRemove(state, level, pos, replacement, moving);
     }
 
-    private boolean isSurvivalSteam() { return entry != null && (entry.legacyId() == 1102 || entry.legacyId() == 1202); }
+    private boolean isSurvivalSteam() { return entry != null && (entry.legacyId() == 1102 || entry.legacyId() == 1199 || entry.legacyId() == 1202); }
 
     private boolean isChest() {
         return CatalogChestRuntime.handles(entry);

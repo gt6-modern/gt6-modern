@@ -5,6 +5,20 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 
 class SurvivalSteamTest {
+    @Test void brick1199UsesQuarterFurnaceFuelAndSixteenHuWithPaidAsh() {
+        var box = new SolidBurningBox(1199);
+        box.insert("gt6modern:coal", "dust", 1, false);
+        box.ignite();
+        assertEquals(0, box.tick(true).heat());
+        assertEquals(10000, box.snapshot().heat());
+        assertEquals(1, box.snapshot().pendingAsh());
+        assertEquals(16, box.tick(true).heat());
+        assertEquals(9984, box.snapshot().heat());
+        var restored = new SolidBurningBox(1199); restored.restore(box.snapshot());
+        assertEquals(box.tick(true), restored.tick(true));
+        assertEquals(box.snapshot(), restored.snapshot());
+    }
+
     @Test void restoredOverpressureIsAHazardInsteadOfAnOverflowingConversion() {
         SteamBoiler boiler = new SteamBoiler();
         boiler.restore(new SteamBoiler.Snapshot(1, 80, 1, false, 509920, 10000, 128));

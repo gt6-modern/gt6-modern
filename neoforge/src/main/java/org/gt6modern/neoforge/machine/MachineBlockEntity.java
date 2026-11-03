@@ -406,7 +406,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
             ? new SensorRuntime(entry.legacyClass()) : null;
         this.extender = ExtenderRuntime.supports(entry) ? new ExtenderRuntime(this, entry) : null;
         this.filter = FilterRuntime.supports(entry) ? new FilterRuntime(this, entry, this::storageAutomationAllowed) : null;
-        survivalSteam = entry.legacyId() == 1102 || entry.legacyId() == 1202
+        survivalSteam = entry.legacyId() == 1102 || entry.legacyId() == 1199 || entry.legacyId() == 1202
             ? new SurvivalSteamRuntime(entry.legacyId(), this::setChanged) : null;
         if (entry.family() == MachineFamily.BASIC_PROCESSING
                 || MultiblockMachineStructures.forEntry(entry).isPresent()) {
