@@ -145,4 +145,13 @@ public final class B04FluidPipeAcidLeakGameTests {
             require(pipe.fluidPipeRuntime().progressReading().value()==16,"recovery is not throughput");
         } finally {if(held[0]!=null)held[0].close();}h.succeed();
     }
+    @GameTest(template=TEMPLATE)
+    public static void acidDeathMessageKeepsChemicalKeyWithKillCredit(GameTestHelper h) {
+        var pos=h.absolutePos(new BlockPos(2,2,2));var victim=cow(h,pos);var attacker=cow(h,pos);
+        victim.setLastHurtByMob(attacker);
+        var message=ChemicalPipeDamage.source(h.getLevel()).getLocalizedDeathMessage(victim);
+        require(message.getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents content
+            && content.getKey().equals("death.attack.gt6modern.chemical_pipe"),"chemical message even with kill credit");
+        victim.discard();attacker.discard();h.succeed();
+    }
 }

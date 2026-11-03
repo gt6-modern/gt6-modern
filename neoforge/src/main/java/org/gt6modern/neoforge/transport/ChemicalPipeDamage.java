@@ -43,6 +43,17 @@ final class ChemicalPipeDamage {
         return true;
     }
 
+    static DamageSource source(ServerLevel level) {
+        var holder = level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(TYPE);
+        return new DamageSource(holder) {
+            @Override public net.minecraft.network.chat.Component getLocalizedDeathMessage(LivingEntity victim) {
+                return net.minecraft.network.chat.Component.translatable("death.attack.gt6modern.chemical_pipe",
+                    victim.getName().copy().withStyle(net.minecraft.ChatFormatting.RED))
+                    .withStyle(net.minecraft.ChatFormatting.WHITE);
+            }
+        };
+    }
+
     static void apply(ServerLevel level, BlockPos pos) {
         level.playSound(null, pos, net.minecraft.sounds.SoundEvents.LAVA_EXTINGUISH,
             net.minecraft.sounds.SoundSource.BLOCKS, .5F, 2F);
@@ -50,8 +61,7 @@ final class ChemicalPipeDamage {
             pos.getX()+2, pos.getY()+2, pos.getZ()+2);
         for (var living : level.getEntitiesOfClass(LivingEntity.class, box)) {
             if (!living.isAlive() || protectedFromChemical(living)) continue;
-            var holder = level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(TYPE);
-            living.hurt(new DamageSource(holder), 2F);
+            living.hurt(source(level), 2F);
             var existing = living.getEffect(MobEffects.POISON);
             int old = existing == null ? 0 : Math.max(0, existing.getDuration());
             int duration = old > Integer.MAX_VALUE - 200 ? Integer.MAX_VALUE : old + 200;
