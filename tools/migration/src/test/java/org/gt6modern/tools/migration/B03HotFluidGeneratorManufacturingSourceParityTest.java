@@ -27,7 +27,8 @@ class B03HotFluidGeneratorManufacturingSourceParityTest {
             assertTrue(r.getAsJsonObject("source").get("sourceEntryKey").getAsString().endsWith("@3703e40308c8c030763fd6297dea8b210d2a77b1"));
         }
         var cr=Files.readString(root().resolve("legacy-reference/src/main/java/gregapi/util/CR.java"));
-        assertTrue(cr.contains("craftingToolWrench"));
+        assertTrue(cr.contains("case 'w': tRecipeList.add(c); tRecipeList.add(OreDictToolNames.wrench"));
+        assertTrue(Files.readString(root().resolve("legacy-reference/src/main/java/gregapi/data/CS.java")).contains("craftingToolWrench"));
         var wrench=Files.readString(root().resolve("legacy-reference/src/main/java/gregtech/items/tools/machine/GT_Tool_Wrench.java"));
         assertTrue(wrench.contains("800"));
     }
