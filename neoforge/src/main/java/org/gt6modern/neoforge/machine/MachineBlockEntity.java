@@ -3338,7 +3338,15 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
                     entry.id(), getBlockPos(), exception.getMessage());
             }
             if (recovering != hasUnreadableSurvivalSteamState() && level != null && !level.isClientSide) {
-                level.updateNeighborsAt(getBlockPos(), getBlockState().getBlock());
+                BlockPos pos = getBlockPos();
+                var block = getBlockState().getBlock();
+                level.updateNeighborsAt(pos, block);
+                for (Direction direction : Direction.values()) {
+                    BlockPos conductor = pos.relative(direction);
+                    if (level.hasChunkAt(conductor) && level.getBlockState(conductor).isRedstoneConductor(level, conductor)) {
+                        level.updateNeighborsAtExceptFromFacing(conductor, block, direction.getOpposite());
+                    }
+                }
             }
             return;
         }

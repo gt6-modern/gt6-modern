@@ -54,6 +54,26 @@ public final class B03BrickBurningBoxGameTests {
             .thenSucceed();
     }
 
+    @GameTest(template=TEMPLATE,timeoutTicks=80)
+    public static void emitterQuarantineThroughStone1199(GameTestHelper helper){
+        var level=helper.getLevel();var pos=helper.absolutePos(new BlockPos(3,2,3));var stone=pos.east();var lamp=stone.east();
+        var block=Gt6Blocks.machineBlocks().get(ResourceLocation.parse("gt6modern:machine/burning_box_generator/1199")).get();
+        level.setBlockAndUpdate(pos,block.defaultBlockState());var host=(MachineBlockEntity)level.getBlockEntity(pos);
+        host.attachments().install(org.gt6modern.core.attachment.AttachmentSide.EAST,
+            org.gt6modern.neoforge.attachment.Gt6Attachments.REDSTONE_EMITTER.defaultAttachment()
+                .withState(org.gt6modern.core.attachment.AttachmentFields.of("signal","15"))
+                .withConfiguration(org.gt6modern.core.attachment.AttachmentFields.of("strong","1")));
+        level.setBlockAndUpdate(stone,Blocks.STONE.defaultBlockState());level.setBlockAndUpdate(lamp,Blocks.REDSTONE_LAMP.defaultBlockState());
+        level.updateNeighborsAtExceptFromFacing(stone,block,Direction.WEST);
+        var valid=host.saveWithoutMetadata(level.registryAccess());var bad=valid.copy();bad.getCompound("gt6modern_machine").getCompound("survival_steam").remove("heat");
+        helper.startSequence().thenWaitUntil(()->require(level.getBlockState(lamp).getValue(BlockStateProperties.LIT),"baseline stone lamp not powered"))
+            .thenExecute(()->host.loadAdditional(bad,level.registryAccess()))
+            .thenWaitUntil(()->require(!level.getBlockState(lamp).getValue(BlockStateProperties.LIT),"stone lamp not notified on quarantine"))
+            .thenExecute(()->host.loadAdditional(valid,level.registryAccess()))
+            .thenWaitUntil(()->require(level.getBlockState(lamp).getValue(BlockStateProperties.LIT),"stone lamp not notified on recovery"))
+            .thenSucceed();
+    }
+
     @GameTest(template=TEMPLATE,timeoutTicks=100)
     public static void unreadableSteam1102Cold(GameTestHelper helper) { unreadableSteam(helper,1102,false); }
     @GameTest(template=TEMPLATE,timeoutTicks=100)
