@@ -74,4 +74,60 @@ public final class B04FluidPipeAcidLeakGameTests {
         }
         cow.discard();h.succeed();
     }
+    @GameTest(template=TEMPLATE)
+    public static void acidNativeProofProtectionAndSimulation(GameTestHelper h) {
+        var pos=h.absolutePos(new BlockPos(2,2,2));var proof=place(h,26300,pos);
+        var sample=acid("sulfuric_acid",40,"acid-proof");var handler=proof.fluidHandler(Direction.UP);
+        require(handler.fill(sample,net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.SIMULATE)==40,"proof accepts simulation");
+        require(proof.fluidPipeRuntime().storedAmount(0)==0,"simulation pure");fill(proof,sample);
+        var cow=cow(h,pos);cow.setPos(pos.getX()+1.4,pos.getY()+.8,pos.getZ()+.5);
+        require(proof.fluidPipeRuntime().tickServer(h.getLevel(),proof,bound->{throw new AssertionError("proof rolled");})==0,"proof skips leak");
+        require(proof.fluidPipeRuntime().storedAmount(0)==40&&!cow.hasEffect(MobEffects.POISON),"proof protects contents and entities");cow.discard();h.succeed();
+    }
+    @GameTest(template=TEMPLATE)
+    public static void acidProtectionMixedPartialCreativeAndSkeleton(GameTestHelper h) {
+        var pos=h.absolutePos(new BlockPos(2,2,2));var pipe=place(h,26003,pos);
+        var mixed=cow(h,pos);mixed.setPos(pos.getX()+1.4,pos.getY()+.8,pos.getZ()+.5);suit(mixed,"biochemgas");
+        mixed.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST,new net.minecraft.world.item.ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse("gt6modern:standalone_armor_hazmat_universal_chest"))));
+        var partial=cow(h,pos);partial.setPos(pos.getX()+1.4,pos.getY()+.8,pos.getZ()+.5);suit(partial,"biochemgas");partial.setItemSlot(net.minecraft.world.entity.EquipmentSlot.FEET,net.minecraft.world.item.ItemStack.EMPTY);
+        var skeleton=net.minecraft.world.entity.EntityType.SKELETON.create(h.getLevel());require(skeleton!=null,"skeleton exists");skeleton.setNoAi(true);skeleton.setPos(pos.getX()+1.4,pos.getY()+.8,pos.getZ()+.5);require(h.getLevel().addFreshEntity(skeleton),"skeleton spawned");
+        var creative=new net.neoforged.neoforge.common.util.FakePlayer(h.getLevel(),new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(),"acid-creative"));creative.setGameMode(net.minecraft.world.level.GameType.CREATIVE);creative.setPos(pos.getX()+1.4,pos.getY()+.8,pos.getZ()+.5);require(h.getLevel().addFreshEntity(creative),"creative enters world");
+        fill(pipe,acid("sulfuric_acid",40,"acid-suits"));pipe.fluidPipeRuntime().tickServer(h.getLevel(),pipe,bound->99);
+        require(!mixed.hasEffect(MobEffects.POISON)&&mixed.getHealth()==mixed.getMaxHealth(),"mixed approved pieces protect");
+        require(partial.hasEffect(MobEffects.POISON),"partial suit fails");
+        require(!skeleton.hasEffect(MobEffects.POISON)&&skeleton.getHealth()==skeleton.getMaxHealth(),"exact skeleton protected");
+        require(!creative.hasEffect(MobEffects.POISON),"creative protected");mixed.discard();partial.discard();skeleton.discard();creative.discard();h.succeed();
+    }
+    @GameTest(template=TEMPLATE,timeoutTicks=1200)
+    public static void acidPhysicalEvictionRestoresComponentsAndStaleHostIsInert(GameTestHelper h) {
+        var level=h.getLevel();var pos=new BlockPos(940520,100,940520);var cp=new net.minecraft.world.level.ChunkPos(pos);
+        var ticket=net.minecraft.server.level.TicketType.create("b04_acid",java.util.Comparator.comparingLong(net.minecraft.world.level.ChunkPos::toLong));
+        level.getChunkSource().addRegionTicket(ticket,cp,0,cp);var oldChunk=level.getChunk(cp.x,cp.z);
+        var pipe=place(h,26003,pos);var stale=pipe.fluidHandler(Direction.UP);var stack=acid("sulfuric_acid",100,"acid-unload");var pool=EnderGarbageFluidPool.get(level);long before=quantity(pool,stack);fill(pipe,stack);
+        require(pipe.fluidPipeRuntime().tickServer(level,pipe,bound->99)==16,"first acid debit");
+        level.getChunkSource().save(true);level.getChunkSource().removeRegionTicket(ticket,cp,0,cp);
+        h.startSequence().thenWaitUntil(()->require(level.getChunkSource().getChunkNow(cp.x,cp.z)==null&&pipe.isRemoved(),"physical eviction pending"))
+        .thenExecute(()->{
+            require(pipe.fluidPipeRuntime().tickServer(level,pipe,bound->{throw new AssertionError("stale RNG");})==0,"old runtime inert");
+            require(stale.fill(stack,net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE)==0&&stale.drain(10,net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE).isEmpty(),"stale capability inert");
+            require(level.getChunkSource().getChunkNow(cp.x,cp.z)==null&&quantity(pool,stack)-before==16,"no reload/deposit");
+            level.getChunkSource().addRegionTicket(ticket,cp,0,cp);var chunk=level.getChunk(cp.x,cp.z);var rebuilt=(CatalogTransportBlockEntity)chunk.getBlockEntities().get(pos);
+            require(chunk!=oldChunk&&rebuilt!=null&&rebuilt!=pipe,"physical reconstruction");
+            require(rebuilt.fluidPipeRuntime().temperatureReading().value()==293,"D171 reset");
+            var remaining=rebuilt.fluidHandler(Direction.UP).getFluidInTank(0);
+            require(remaining.getAmount()==84&&FluidStack.isSameFluidSameComponents(stack,remaining),"full components retained");
+            require(rebuilt.fluidPipeRuntime().tickServer(level,rebuilt,bound->99)==16,"resampled acid");
+            require(quantity(pool,stack)-before==32&&rebuilt.fluidPipeRuntime().storedAmount(0)==68,"conservation after rebuild");
+            level.removeBlock(pos,false);level.getChunkSource().removeRegionTicket(ticket,cp,0,cp);
+        }).thenSucceed();
+    }
+    @GameTest(template=TEMPLATE,timeoutTicks=120)
+    public static void acidNaturalTickerDrainsAndPoisons(GameTestHelper h) {
+        var pos=h.absolutePos(new BlockPos(2,2,2));var pipe=place(h,26003,pos);var stack=acid("sulfuric_acid",8,"acid-natural");
+        var pool=EnderGarbageFluidPool.get(h.getLevel());long before=quantity(pool,stack);var cow=cow(h,pos);cow.setPos(pos.getX()+1.4,pos.getY()+.8,pos.getZ()+.5);fill(pipe,stack);
+        h.startSequence().thenIdle(2).thenExecute(()->{
+            require(quantity(pool,stack)-before==8&&pipe.fluidPipeRuntime().storedAmount(0)==0,"natural debit");
+            require(cow.hasEffect(MobEffects.POISON),"natural chemical effect");cow.discard();
+        }).thenSucceed();
+    }
 }
