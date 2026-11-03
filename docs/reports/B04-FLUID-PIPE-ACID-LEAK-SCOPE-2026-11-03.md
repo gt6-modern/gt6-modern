@@ -16,7 +16,7 @@ Reuse existing full-component `TransferSession`, `EnderGarbageFluidPool`, `leakC
 
 On corrosion roll, recover every remaining channel before replacing host with air; rejected recovery must leave the host intact and not mark disposal as throughput. Prevent onRemove neighbor flush/double deposit; preserve current-host/stale-handler, duplicate-tick, physical unload, components, retained/prefix temperature and overtemperature behavior. Do not add ownership queues or modify the pool.
 
-## Exact sixteen proposed product paths
+## Exact nineteen proposed product paths
 
 1. `core/src/main/java/org/gt6modern/core/transport/NativeTransportRuntime.java`
 2. `core/src/test/java/org/gt6modern/core/transport/NativeTransportRuntimeTest.java`
@@ -27,15 +27,18 @@ On corrosion roll, recover every remaining channel before replacing host with ai
 7. `neoforge/src/generated/resources/assets/gt6modern/lang/en_us.json`
 8. `neoforge/src/generated/resources/assets/gt6modern/lang/zh_cn.json`
 9. `neoforge/src/generated/resources/assets/gt6modern/lang/coverage/zh_cn.json`
-10. `neoforge/src/test/java/org/gt6modern/neoforge/transport/B04FluidPipeAcidLeakRuntimeTest.java`
-11. `neoforge/src/test/java/org/gt6modern/neoforge/transport/ChemicalPipeDamageResourceTest.java`
-12. `neoforge/src/main/java/org/gt6modern/neoforge/transport/B04FluidPipeAcidLeakGameTests.java`
-13. `docs/LEGACY_MAPPING.md`
-14. `docs/PARITY_MATRIX.md`
-15. `docs/DECISIONS.md`
-16. `docs/reports/B04-FLUID-PIPE-ACID-LEAK-STAGE-2026-11-03.md`
+10. `migration/generated/community-translation-reconciliation.json`
+11. `migration/generated/localization-qa.json`
+12. `migration/generated/reviewed-content-manifest.json`
+13. `neoforge/src/test/java/org/gt6modern/neoforge/transport/B04FluidPipeAcidLeakRuntimeTest.java`
+14. `neoforge/src/test/java/org/gt6modern/neoforge/transport/ChemicalPipeDamageResourceTest.java`
+15. `neoforge/src/main/java/org/gt6modern/neoforge/transport/B04FluidPipeAcidLeakGameTests.java`
+16. `docs/LEGACY_MAPPING.md`
+17. `docs/PARITY_MATRIX.md`
+18. `docs/DECISIONS.md`
+19. `docs/reports/B04-FLUID-PIPE-ACID-LEAK-STAGE-2026-11-03.md`
 
-Only bounded death-message key addition is permitted in StarterTranslations and the corresponding two generated locale catalogs plus zh_cn coverage metadata; preserve all other keys and coordinate those shared paths. ChemicalPipeDamage is a narrow effect/protection and damage-source helper, not a general new damage framework; chemical_pipe damage type is a resource under the existing damage-type datapack. Other approved paths are limited to this stage. If actual source/test inspection demands another path, stop and register a revised scope first.
+Only bounded death-message key addition is permitted in StarterTranslations and the corresponding two generated locale catalogs plus zh_cn coverage metadata and the three derived migration reports; preserve all other keys and coordinate those shared paths and the B00-held aggregate outputs before product work. ChemicalPipeDamage is a narrow effect/protection and damage-source helper, not a general new damage framework; chemical_pipe damage type is a resource under the existing damage-type datapack. Other approved paths are limited to this stage. If actual source/test inspection demands another path, stop and register a revised scope first.
 
 ## Verification and gates
 
@@ -43,7 +46,7 @@ Only bounded death-message key addition is permitted in StarterTranslations and 
 - Deterministic 1/4/9 channels: sulfuric acid and carbon trioxide; non-acid controls; independent proofs; gas 8 then acid 16, samples 1/8/9/16/24/greater; component identity, zero-remainder effects, throughput, transactional rejection and retry, duplicate tick.
 - Real native entities: exact in/out range, regular armor, biochem/universal/mixed/partial equipment, creative and exact skeleton counterpart, poison duration extension/amplifier and normal hurt cooldown. Validate data-driven damage type, armor semantics and translated EN/ZH death messages.
 - Controlled 1/100 corrosion success/failure, existing overheat independent RNG/order, all-channel recovery, blocked pool leaves block intact, no neighbor flush/double credit, side-by-side gas/plasma/overheat/removal regressions. Natural ticker and actual chunk eviction/reconstruction must check stale handlers, full components and D171. Do not call chunk eviction a JVM restart.
-- Java 21 complete `./gradlew test` and `./gradlew build`, applicable focused/native tests, and twice datagen with zero second-run diff for the locale and coverage files; source-bound logs/XML, per-method reachability and duplication report. Disclose full GameTest NOT_RUN and #569 independently.
+- Java 21 complete `./gradlew test` and `./gradlew build`, applicable focused/native tests, and twice datagen with zero second-run diff for locale/coverage files, followed by separate reviewed-content generation and verification of all three derived migration outputs; source-bound logs/XML, per-method reachability and duplication report. Disclose full GameTest NOT_RUN and #569 independently.
 - Preserve #520/#561/#568 assets/registration, #574 B03 ownership and all other claims. Claims and decision writes are parent-serialized; no Lead/tint, acid chemistry acquisition, magic/Thaumcraft, foam, other container policies, B12 or MP01.
 
 This proposed scope is not implementation evidence. The executor currently reports no usable environment; no local worktree, datagen or test has been run for this proposal. Fresh worktree/branch and ownership inspection remains mandatory before product handoff; do not claim it complete.
