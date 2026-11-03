@@ -1,0 +1,72 @@
+# B04 catalog fluid-pipe plasma leakage — implementation in progress
+
+Scope: merged #564, main `99aed478303b240311b6fe8363a330ebc7ccb6df`.
+Branch: `agent/dot/b04-plasma-leak-20261030`. Exact nine-path window remains
+in force. No CLAIMS or DECISIONS edit until the parent coordinates shared writes.
+
+Implemented candidate: catalog plasma admission retains kind/acid/magic checks;
+GAS and PLASMA both trigger the existing gas branch. The initial sample survives
+8 mB gas debit and drives a subsequent at-most-64 mB plasma debit before existing
+overtemperature and distribution. The private debit helper reuses the original
+TransferSession and component-preserving pool transaction. Rejection is -1;
+a successful empty remainder is zero and still emits the source effect.
+
+Source inspected at pinned `3703e40308c8c030763fd6297dea8b210d2a77b1`:
+`MultiTileEntityPipeFluid.onServerTickPre` 279–337, `FL.gas`/`FL.plasma`
+758–771, `FL.create` 1092–1114, `Loader_Fluids` 40–41, and
+`UT.Entities.applyTemperatureDamage` 2980–2986. Core owns admission; NeoForge
+owns real fluid identity, pool transaction and loaded-world effect ordering.
+
+## Validation status — not complete
+
+- Actual pre-implementation core test run: 6 tests, 2 expected failures on
+  plasma admission. Raw log and XML retained in `/workspace/b04-plasma-evidence`.
+- NeoForge real registered-fluid capability red test: 1 test, 1 expected
+  failure at real pipe isFluidValid. Raw log/XML preserved.
+- Focused core 6 and NeoForge 27 tests passed (zero failures/errors/skips).
+  Full `test build` is running; native regressions are not yet run.
+- Prior 5,391 tests do not validate this candidate. Issue #569's reported full
+  GameTest cast crash remains independent and unresolved; no all-native claim.
+- No generated/resource change, datagen run, Lead/tint, B03 product change,
+  security review or Viito invocation. No delivery or B04-completion claim.
+
+## Pending parent-coordinated decision append
+
+Proposed independent heading: `B04 plasma leakage transaction adaptation (2026-11-03)`.
+Document the modern pool-ownership rejection case: exact rollback and no effect
+for rejected nonempty debit; a gas-emptied original plasma sample still emits its
+plasma effect with zero additional volume. Retain existing fizz presentation,
+D171 thermal lifetime, and independent proof versus maximum-temperature checks.
+No new framework, production class, schema or structural clone is proposed.
+
+## Method reachability
+
+| Production method | Test method / explicit limitation |
+| --- | --- |
+| NativeTransportRuntime constructor, definition, energyFamily | NativeTransportRuntimeTest.everyDefinitionConstructsAnExactRuntimeWithoutFamilyCollapse |
+| NativeTransportRuntime.reserve, usedUnitsThisTick, beginTick | NativeTransportRuntimeTest.itemAndFluidBudgetsAreTransactionalAndResetPerTick |
+| NativeTransportRuntime.accepts | NativeTransportRuntimeTest.plasmaAdmissionAcrossCatalogRetainsKindAcidAndMagicGuards; gasAdmissionChangesOnlyCatalogPipesAndKeepsOtherHazardGuards |
+| NativeTransportRuntime.transferEnergy | NativeTransportRuntimeTest.laserAdapterPreservesPacketWithoutLoss; fluidProofsAndEnergyLossUseCatalogLimits |
+| NativeTransportRuntime.setRedstoneSignal | Unchanged; no individual coverage attributed by this stage |
+| NativeTransportRuntime.redstoneSignal | Unchanged; no individual coverage attributed by this stage |
+| CatalogFluidPipeRuntime.accepts / PipeFluidHandler.fill, isFluidValid, getFluidInTank | B04FluidPipePlasmaLeakRuntimeTest.bothRegisteredPlasmasEnterEveryCatalogPipeWithoutSimulationMutation |
+| CatalogFluidPipeRuntime.leaksGas, leaksPlasma, leakGasChannel, leakPlasmaChannel, leakChannel | B04FluidPipePlasmaLeakRuntimeTest.orderedCapsComponentsAndProofsAcrossAllChannelCounts; rejectedPlasmaDebitIsDistinctFromGasEmptiedZeroRemainder; invalidationDuringPlasmaDebitRollsBackWithoutThroughput; ordinaryLiquidAndGasNeverEnterPlasmaBranch |
+| CatalogFluidPipeRuntime.tickServer, gasLeakEffects | B04FluidPipePlasmaLeakGameTests.plasmaGasEmptiedSampleStillAttemptsBothEffectsAndNormalCooldown; plasmaSourceRangeEquipmentCreativeAndImmuneEntities; plasmaOrderedCapsEveryChannelProofAndRetainedHeat; plasmaRejectionSuppressesEffectsAndMeltdownRestoresExactContents; plasmaLeakPrecedesMeltingAllChannelsWithoutNeighborFlush; plasmaNaturalTickerRunsBothBranches; plasmaPhysicalUnloadPreservesComponentsAndResamples; plasmaDistributionFollowsLeaksAndInitiallyEmptyDoesNotLeak (execution pending) |
+| PipeFluidHandler.getTanks, drain(int), drain(FluidStack) | CatalogFluidPipeRuntimeTest.nineChannelFillAndOverflowAndCopiesImmutable; quadrupleFillAndDrainNamedChannel |
+| PipeFluidHandler.getTankCapacity | Unchanged; B04FluidPipeThermalGameTests.readAndSimulateArePure exists, not a native run claimed here |
+| pumpSource.getTanks | Unchanged; no individual coverage attributed by this stage |
+| pumpSource.getFluidInTank | Unchanged; no individual coverage attributed by this stage |
+| pumpSource.getTankCapacity | Unchanged; no individual coverage attributed by this stage |
+| pumpSource.isFluidValid | Unchanged; no individual coverage attributed by this stage |
+| pumpSource.fill | Unchanged; no individual coverage attributed by this stage |
+| pumpSource.drain(int) | Unchanged; no individual coverage attributed by this stage |
+| pumpSource.drain(FluidStack), restoreExactly | CatalogFluidPipeRuntimeTest.pumpRollbackReturnsOnlyTheMatchingOriginalChannel |
+| pumpSource.close | CatalogFluidPipeRuntimeTest.pumpSessionRejectsClosedOrReplacedOwnership |
+| drainTarget.fill, commit, close | DrainCoverOwnedTargetTest.catalogRollbackStaysOnOriginalChannelAndRestoresExactReceivedMask; anyIsOneOwnedPathAndDoesNotInventAReceivedDirection |
+| cauldron adapter current | Unchanged; no individual coverage attributed by this stage |
+| cauldron adapter set | Unchanged; no individual coverage attributed by this stage |
+
+No new production class or structural clone; a private amount-parameterized
+transaction helper replaces the existing gas-only debit. The existing runtime
+already exceeds 800 lines; no new production class crosses that threshold.
+Native holder/ObservedCow are test-only instrumentation, with normal hurt rules.

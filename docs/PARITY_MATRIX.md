@@ -1180,3 +1180,15 @@ physical unload/D171 reset. Other hazard guards remain. This supersedes the
 overtemperature admission/melting gap in prior stage notes, not whole-B04 status.
 Foam, other hazardous-fluid effects, B12 and MP01 remain separate. Evidence:
 `reports/B04-FLUID-PIPE-OVERTEMPERATURE-STAGE-2026-10-29.md`.
+
+### B04 catalog-pipe plasma leakage candidate — 2026-11-03
+
+`MultiTileEntityPipeFluid.onServerTickPre` plasma admission and gas/plasma ordered
+leakage are implemented in the bounded #564 product candidate. Both real catalog
+plasmas use original-sample classification, independent proofs, 8 then 64 mB
+component-preserving disposal and existing range effects before overtemperature.
+Modern ownership rejection remains exact rollback; zero remainder still runs
+its plasma effect. Full/native validation and independent review status are
+tracked in the [stage report](reports/B04-FLUID-PIPE-PLASMA-LEAK-STAGE-2026-10-30.md).
+Not COMPLETE_ON_MAIN; no all-native/B04 completion or survival plasma acquisition
+claim, and no change to pending acid, magic, foam, B12 or MP01 boundaries.
