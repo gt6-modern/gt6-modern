@@ -179,7 +179,25 @@ public final class B04FluidPipeAcidLeakGameTests {
         require(pipe.fluidPipeRuntime().tickServer(h.getLevel(),pipe,bound->{throw new AssertionError("duplicate tick rolled");})==0,"same tick inert");
         require(pipe.fluidPipeRuntime().storedAmount(0)==40&&quantity(pool,stack)==before,"rejection retains components");
         h.startSequence().thenWaitUntil(()->require(pipe.fluidPipeRuntime().storedAmount(0)<40,"retry pending"))
-        .thenExecute(()->require(pipe.fluidPipeRuntime().storedAmount(0)==24&&quantity(pool,stack)-before==16,"natural next tick retries debit"))
+        .thenExecute(()->{
+            long deposited=quantity(pool,stack)-before;
+            if(pipe.isRemoved()) require(pipe.fluidPipeRuntime().storedAmount(0)==0&&deposited==40,"successful corrosion recovers the remainder");
+            else require(pipe.fluidPipeRuntime().storedAmount(0)==24&&deposited==16,"natural next tick retries debit");
+        })
         .thenSucceed();
+    }
+    @GameTest(template=TEMPLATE)
+    public static void hotAcidCorrosionRollPrecedesIndependentOverheatRoll(GameTestHelper h) {
+        var pos=h.absolutePos(new BlockPos(2,2,2));h.getLevel().setBlock(pos.below(),Blocks.STONE.defaultBlockState(),3);
+        var pipe=place(h,26003,pos);var stack=acid("molten_aluminium_fluoride",40,"hot-acid");
+        var pool=EnderGarbageFluidPool.get(h.getLevel());long before=quantity(pool,stack);fill(pipe,stack);
+        var rolls=new java.util.concurrent.atomic.AtomicInteger();
+        require(pipe.fluidPipeRuntime().tickServer(h.getLevel(),pipe,bound->{
+            require(bound==100,"both rolls use the source bound");
+            return rolls.getAndIncrement()==0?99:0;
+        })==16,"chemical debit precedes melting");
+        require(rolls.get()==2&&h.getLevel().getBlockState(pos).is(Blocks.FIRE)&&pipe.isRemoved(),"failed corrosion followed by successful overheat");
+        require(quantity(pool,stack)-before==40&&pipe.fluidPipeRuntime().progressReading().value()==16,"melting recovers the remainder without throughput");
+        h.succeed();
     }
 }
