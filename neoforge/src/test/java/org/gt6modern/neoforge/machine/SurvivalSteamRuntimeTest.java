@@ -13,7 +13,7 @@ import org.junit.jupiter.api.Test;
 /** Production boundaries required by legacy GeneratorSolid and BoilerTank. */
 class SurvivalSteamRuntimeTest {
     @org.junit.jupiter.params.ParameterizedTest
-    @org.junit.jupiter.params.provider.CsvSource({"1102, unknown", "1199, unknown", "1102, missing", "1199, missing", "1202, missing", "1102, type", "1199, type", "1202, type", "1102, future", "1199, future", "1202, future", "1102, count", "1199, count", "1102, boolean", "1199, boolean", "1202, boolean", "1102, form", "1199, form", "1102, identity", "1199, identity", "1202, identity", "1102, covers", "1199, covers", "1202, covers"})
+    @org.junit.jupiter.params.provider.CsvSource({"1102, unknown", "1199, unknown", "1102, missing", "1199, missing", "1202, missing", "1102, type", "1199, type", "1202, type", "1102, future", "1199, future", "1202, future", "1102, count", "1199, count", "1102, boolean", "1199, boolean", "1202, boolean", "1102, form", "1199, form", "1102, identity", "1199, identity", "1202, identity", "1102, covers", "1199, covers", "1202, covers", "1102, cover_sides", "1199, cover_sides", "1202, cover_sides", "1102, cover_host", "1199, cover_host", "1202, cover_host"})
     void unreadableColdAndLiveStateRoundTripsWithoutExposingItemsOrOverwritingRawData(int id, String damage) {
         for (boolean alreadyLoaded : new boolean[]{false, true}) {
             var source = machine(id);
@@ -33,6 +33,18 @@ class SurvivalSteamRuntimeTest {
                 case "form" -> { steam.putString("ash", "gt6modern:dark_ashes"); steam.putInt("ash_count",1); steam.putString("ash_form","unknown_form"); }
                 case "identity" -> envelope.putString("machine_id", "gt6modern:foreign");
                 case "covers" -> envelope.putString("covers", "invalid cover payload");
+                case "cover_sides" -> {
+                    var sides = new net.minecraft.nbt.ListTag();
+                    sides.add(net.minecraft.nbt.StringTag.valueOf("paid cover data must survive"));
+                    var covers=source.attachments().savePersistent(); covers.put("sides", sides);
+                    envelope.put("covers",covers);
+                    assertEquals(net.minecraft.nbt.Tag.TAG_STRING,((net.minecraft.nbt.ListTag)envelope.getCompound("covers").get("sides")).getElementType());
+                }
+                case "cover_host" -> {
+                    var covers=source.attachments().savePersistent();covers.putString("host_state","unreadable host state");
+                    envelope.put("covers",covers);
+                    assertTrue(envelope.getCompound("covers").contains("host_state",net.minecraft.nbt.Tag.TAG_STRING));
+                }
                 case "missing" -> steam.remove("heat");
                 case "future" -> steam.putInt("schema", 97);
                 case "type" -> bad.putString("gt6modern_machine", "opaque wrong-type envelope");
@@ -66,6 +78,65 @@ class SurvivalSteamRuntimeTest {
                 assertEquals(3, cold.survivalSteam().playerExtract().getCount());
                 assertTrue(cold.survivalSteam().playerExtract().isEmpty());
             } else assertEquals(1000, cold.fluidHandler(Direction.DOWN).getFluidInTank(0).getAmount());
+        }
+    }
+
+    @org.junit.jupiter.params.ParameterizedTest
+    @org.junit.jupiter.params.provider.ValueSource(ints = {1102, 1199, 1202})
+    void completeCoverlessSteamRecoveryClearsOldLayoutButPartialUpdateDoesNot(int id) {
+        var side=org.gt6modern.core.attachment.AttachmentSide.UP;
+        for(boolean rejectedFirst:new boolean[]{true,false}) {
+            var live=machine(id);
+            live.attachments().install(side,org.gt6modern.neoforge.attachment.Gt6Attachments.SHUTTER.defaultAttachment());
+            live.loadAdditional(new net.minecraft.nbt.CompoundTag(),registries());
+            assertTrue(live.attachments().attachment(side).isPresent(),"partial update discarded live cover");
+            var clean=new net.minecraft.nbt.CompoundTag();machine(id).saveAdditional(clean,registries());
+            clean.getCompound("gt6modern_machine").remove("covers");
+            if(rejectedFirst) {
+                var bad=clean.copy();bad.getCompound("gt6modern_machine").getCompound("survival_steam").remove("heat");
+                live.loadAdditional(bad,registries());
+                live.loadAdditional(new net.minecraft.nbt.CompoundTag(),registries());
+                assertTrue(live.hasUnreadableSurvivalSteamState(),"partial update released rejected owner");
+                var retained=new net.minecraft.nbt.CompoundTag();live.saveAdditional(retained,registries());
+                assertEquals(bad.get("gt6modern_machine"),retained.get("gt6modern_machine"));
+            }
+            live.loadAdditional(clean,registries());
+            assertFalse(live.hasUnreadableSurvivalSteamState());
+            assertTrue(live.attachments().attachment(side).isEmpty(),"accepted coverless envelope resurrected old cover");
+            assertTrue(live.attachments().remove(side).isEmpty(),"old cover refunded after recovery");
+            var fresh=machine(id);fresh.loadAdditional(clean,registries());
+            var liveSaved=new net.minecraft.nbt.CompoundTag();live.saveAdditional(liveSaved,registries());
+            var freshSaved=new net.minecraft.nbt.CompoundTag();fresh.saveAdditional(freshSaved,registries());
+            assertEquals(freshSaved.get("gt6modern_machine"),liveSaved.get("gt6modern_machine"),"cold/live recovery differ");
+            var again=machine(id);again.loadAdditional(liveSaved,registries());
+            assertTrue(again.attachments().attachment(side).isEmpty(),"old cover persisted again");
+        }
+    }
+
+    @org.junit.jupiter.params.ParameterizedTest
+    @org.junit.jupiter.params.provider.ValueSource(ints = {1102, 1199, 1202})
+    void supportedCoverShapesAndUnknownExtensionKeysDoNotBlockSteamLoad(int id) {
+        for (String shape : new String[]{"current", "without_host", "legacy_list", "absent", "extensions"}) {
+            var source=machine(id);
+            source.attachments().install(org.gt6modern.core.attachment.AttachmentSide.UP,org.gt6modern.neoforge.attachment.Gt6Attachments.SHUTTER.defaultAttachment());
+            if(id!=1202) source.survivalSteam().insert(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.COAL,2));
+            var tag=new net.minecraft.nbt.CompoundTag();source.saveAdditional(tag,registries());
+            var envelope=tag.getCompound("gt6modern_machine");
+            var covers=envelope.getCompound("covers");
+            switch(shape) {
+                case "without_host" -> covers.remove("host_state");
+                case "legacy_list" -> envelope.put("covers",new net.minecraft.nbt.ListTag());
+                case "absent" -> envelope.remove("covers");
+                case "extensions" -> { covers.putString("future_extension","allowed");covers.getCompound("host_state").putString("future_extension","allowed"); }
+            }
+            var first=machine(id);first.loadAdditional(tag,registries());
+            assertFalse(first.hasUnreadableSurvivalSteamState(),shape);
+            var saved=new net.minecraft.nbt.CompoundTag();first.saveAdditional(saved,registries());
+            var second=machine(id);second.loadAdditional(saved,registries());
+            assertFalse(second.hasUnreadableSurvivalSteamState(),shape);
+            assertEquals(!shape.equals("absent")&&!shape.equals("legacy_list"),second.attachments().attachment(org.gt6modern.core.attachment.AttachmentSide.UP).isPresent(),shape);
+            if(id!=1202) { assertEquals(2,second.survivalSteam().playerExtract().getCount());assertTrue(second.survivalSteam().playerExtract().isEmpty()); }
+            else assertNotNull(second.fluidHandler(Direction.DOWN));
         }
     }
 

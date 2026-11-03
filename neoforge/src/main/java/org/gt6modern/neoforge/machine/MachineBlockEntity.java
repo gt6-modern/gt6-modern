@@ -890,7 +890,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
             if (!(payload instanceof CompoundTag compound)) {
                 throw new IllegalArgumentException("Pending covers are not a compound");
             }
-            validateMechanicalSafeCoverShape(compound);
+            validateCoverShape(compound);
             staged.loadPersistent(compound);
             return staged;
         } catch (Exception exception) {
@@ -2829,7 +2829,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
             SideAttachmentComponent staged =
                 new SideAttachmentComponent(Gt6Attachments.REGISTRY, () -> { });
             try {
-                if (mechanicalSafe != null) validateMechanicalSafeCoverShape(machine.getCompound("covers"));
+                if (mechanicalSafe != null || survivalSteam != null) validateCoverShape(machine.getCompound("covers"));
                 staged.loadPersistent(machine.getCompound("covers"));
             } catch (Exception exception) {
                 LOGGER.warn("Skipping corrupt cover attachments for {}: {}",
@@ -2882,13 +2882,13 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     }
 
     /** Reject shapes that the shared legacy codec otherwise normalizes to empty/default state. */
-    private static void validateMechanicalSafeCoverShape(CompoundTag covers) {
+    private static void validateCoverShape(CompoundTag covers) {
         if (covers.get("sides") instanceof net.minecraft.nbt.ListTag sides
                 && !sides.isEmpty() && sides.getElementType() != Tag.TAG_COMPOUND) {
-            throw new IllegalArgumentException("Safe cover sides are not compounds");
+            throw new IllegalArgumentException("Cover sides are not compounds");
         }
         if (covers.contains("host_state") && !covers.contains("host_state", Tag.TAG_COMPOUND)) {
-            throw new IllegalArgumentException("Safe cover host state is not a compound");
+            throw new IllegalArgumentException("Cover host state is not a compound");
         }
     }
 
@@ -3326,7 +3326,10 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
                     throw new IllegalArgumentException("unsupported machine schema");
                 require(machine, "survival_steam", Tag.TAG_COMPOUND);
                 survivalSteam.load(machine.getCompound("survival_steam"));
-                if (!readCovers(machine)) throw new IllegalArgumentException("unreadable steam covers");
+                if (!machine.contains("covers")) {
+                    // An accepted complete owner replaces its layout; only an absent MACHINE_DATA is partial.
+                    commitStagedCovers(new SideAttachmentComponent(Gt6Attachments.REGISTRY, () -> { }));
+                } else if (!readCovers(machine)) throw new IllegalArgumentException("unreadable steam covers");
                 survivalSteamUnreadableEnvelope = null;
             } catch (IllegalArgumentException exception) {
                 survivalSteamUnreadableEnvelope = rawMachine.copy();
