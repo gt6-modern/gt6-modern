@@ -18,4 +18,14 @@ class ChemicalPipeDamageResourceTest {
             assertNotNull(in);assertFalse(new String(in.readAllBytes(),StandardCharsets.UTF_8).contains("gt6modern:chemical_pipe"));
         }
     }
+    @Test void bothGeneratedLocalesTranslateTheChemicalDeathMessage() throws Exception {
+        for(String locale:new String[]{"en_us", "zh_cn"}) {
+            try(var in=getClass().getResourceAsStream("/assets/gt6modern/lang/"+locale+".json")) {
+                assertNotNull(in,locale);
+                var json=JsonParser.parseReader(new InputStreamReader(in,StandardCharsets.UTF_8)).getAsJsonObject();
+                var value=json.get("death.attack.gt6modern.chemical_pipe");
+                assertNotNull(value,locale);assertTrue(value.getAsString().contains("%1$s"),locale);
+            }
+        }
+    }
 }

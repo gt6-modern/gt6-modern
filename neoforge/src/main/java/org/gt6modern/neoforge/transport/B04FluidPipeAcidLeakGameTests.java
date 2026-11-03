@@ -154,4 +154,32 @@ public final class B04FluidPipeAcidLeakGameTests {
             && content.getKey().equals("death.attack.gt6modern.chemical_pipe"),"chemical message even with kill credit");
         victim.discard();attacker.discard();h.succeed();
     }
+    @GameTest(template=TEMPLATE)
+    public static void acidRespectsNormalArmorAndHurtCooldown(GameTestHelper h) {
+        var pos=h.absolutePos(new BlockPos(2,2,2));
+        var bare=cow(h,pos);bare.setPos(pos.getX()+1.4,pos.getY()+.8,pos.getZ()+.5);
+        var armored=cow(h,pos);armored.setPos(pos.getX()+1.4,pos.getY()+.8,pos.getZ()+.5);
+        armored.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST,new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND_CHESTPLATE));
+        ChemicalPipeDamage.apply(h.getLevel(),pos);
+        float bareHealth=bare.getHealth(), armoredHealth=armored.getHealth();
+        require(bareHealth==bare.getMaxHealth()-2F,"unarmored chemical damage");
+        require(armoredHealth>bareHealth&&armoredHealth<armored.getMaxHealth(),"normal armor reduces chemical damage");
+        ChemicalPipeDamage.apply(h.getLevel(),pos);
+        require(bare.getHealth()==bareHealth&&armored.getHealth()==armoredHealth,"normal hurt cooldown remains active");
+        require(bare.getEffect(MobEffects.POISON).getDuration()==400,"poison extends even during cooldown");
+        bare.discard();armored.discard();h.succeed();
+    }
+    @GameTest(template=TEMPLATE,timeoutTicks=120)
+    public static void acidRejectedDebitRetriesOnNextTickAndDuplicateTickIsInert(GameTestHelper h) {
+        var pos=h.absolutePos(new BlockPos(2,2,2));var pipe=place(h,26003,pos);
+        var stack=acid("sulfuric_acid",40,"acid-retry");var pool=EnderGarbageFluidPool.get(h.getLevel());long before=quantity(pool,stack);fill(pipe,stack);
+        try(var held=pool.openFunnel(()->true)) {
+            require(pipe.fluidPipeRuntime().tickServer(h.getLevel(),pipe,bound->{throw new AssertionError("rejected debit rolled");})==0,"rejected debit");
+        }
+        require(pipe.fluidPipeRuntime().tickServer(h.getLevel(),pipe,bound->{throw new AssertionError("duplicate tick rolled");})==0,"same tick inert");
+        require(pipe.fluidPipeRuntime().storedAmount(0)==40&&quantity(pool,stack)==before,"rejection retains components");
+        h.startSequence().thenWaitUntil(()->require(pipe.fluidPipeRuntime().storedAmount(0)<40,"retry pending"))
+        .thenExecute(()->require(pipe.fluidPipeRuntime().storedAmount(0)==24&&quantity(pool,stack)-before==16,"natural next tick retries debit"))
+        .thenSucceed();
+    }
 }
