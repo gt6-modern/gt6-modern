@@ -496,6 +496,17 @@ private static final int DIRECTION_COUNT = 6;
         return CeramicJugFluidPolicy.classify(stack).map(CeramicJugFluid::plasma).orElse(false);
     }
 
+    private boolean leaksAcid(FluidStack stack) {
+        if (definition.hasFlag("ACID_PROOF") || stack.isEmpty()) return false;
+        return CeramicJugFluidPolicy.classify(stack).map(CeramicJugFluid::acid).orElse(false);
+    }
+
+    int leakAcidChannel(int channel, FluidStack observed,
+                        org.gt6modern.neoforge.machine.EnderGarbageFluidPool pool, BooleanSupplier current) {
+        if (!leaksAcid(observed)) return -1;
+        return leakChannel(channel, 16, pool, current);
+    }
+
     int leakGasChannel(int channel, org.gt6modern.neoforge.machine.EnderGarbageFluidPool pool,
                        BooleanSupplier current) {
         if (!leaksGas(tanks[channel].getFluidInTank(0))) return 0;
@@ -599,6 +610,29 @@ long tickServer(net.minecraft.server.level.ServerLevel level, CatalogTransportBl
                     if (leaked >= 0) {
                         totalMoved += leaked;
                         gasLeakEffects(level, owner.getBlockPos());
+                    }
+                }
+                if (leaksAcid(observed) && PumpCoverHosts.current(level, owner)) {
+                    int leaked = leakAcidChannel(channel, observed,
+                        org.gt6modern.neoforge.machine.EnderGarbageFluidPool.get(level),
+                        () -> !owner.isRemoved() && owner.fluidPipeRuntime() == this
+                            && PumpCoverHosts.current(level, owner));
+                    if (leaked >= 0) {
+                        totalMoved += leaked;
+                        ChemicalPipeDamage.apply(level, owner.getBlockPos());
+                        if (!PumpCoverHosts.current(level, owner)) return totalMoved;
+                        if (random.applyAsInt(100) == 0) {
+                            for (int remaining = 0; remaining < tanks.length; remaining++) {
+                                if (tanks[remaining].storedAmount() > 0) {
+                                    recoverRemovalRemainder(remaining,
+                                        org.gt6modern.neoforge.machine.EnderGarbageFluidPool.get(level),
+                                        () -> PumpCoverHosts.current(level, owner));
+                                    if (tanks[remaining].storedAmount() > 0) return totalMoved;
+                                }
+                            }
+                            if (PumpCoverHosts.current(level, owner)) level.removeBlock(owner.getBlockPos(), false);
+                            return totalMoved;
+                        }
                     }
                 }
             }
