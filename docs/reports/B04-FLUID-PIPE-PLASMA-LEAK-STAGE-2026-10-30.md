@@ -1,4 +1,4 @@
-# B04 catalog fluid-pipe plasma leakage — implementation in progress
+# B04 catalog fluid-pipe plasma leakage — validated stage candidate
 
 Scope: merged #564, main `99aed478303b240311b6fe8363a330ebc7ccb6df`.
 Branch: `agent/dot/b04-plasma-leak-20261030`. Exact nine-path window remains
@@ -17,12 +17,13 @@ Source inspected at pinned `3703e40308c8c030763fd6297dea8b210d2a77b1`:
 `UT.Entities.applyTemperatureDamage` 2980–2986. Core owns admission; NeoForge
 owns real fluid identity, pool transaction and loaded-world effect ordering.
 
-## Validation status — not complete
+## Validation status — candidate stage
 
 - Actual pre-implementation core test run: 6 tests, 2 expected failures on
   plasma admission. Raw log and XML retained in `/workspace/b04-plasma-evidence`.
 - NeoForge real registered-fluid capability red test: 1 test, 1 expected
   failure at real pipe isFluidValid. Raw log/XML preserved.
+- A deliberately plasma-branch-disabled control ran native `plasmagasemptiedsamplestillattemptsbotheffectsandnormalcooldown` and failed at `two capped source branch attempts even after gas empties`. This is a deliberate control, not a failure of the delivered source; the original runtime was restored byte-identically afterward. Raw red marker and server log are retained in `/workspace/b04-plasma-evidence/disabled-results.jsonl` and `native-disabled-server.log`.
 - Focused core 6 and NeoForge 27 tests passed (zero failures/errors/skips).
   Full `test build` passed in 12m32s: 5397 tests / 1093 XML suites, zero failures/errors/skips; core 2384, NeoForge 2624 and migration 386 executed, localization 3 reused. 23 targeted native GameTests passed (8 new and 15 gas, unload, overheat and removal regressions). JAR SHA256 `2e0ce4793bd2d615fb5fcf6431420b22beb1f031807ade41b397554fdfcc3ef2`.
 - Prior 5,391 tests do not validate this candidate. Issue #569's reported full
@@ -30,14 +31,14 @@ owns real fluid identity, pool transaction and loaded-world effect ordering.
 - No generated/resource change, datagen run, Lead/tint, B03 product change,
   security review or Viito invocation. No delivery or B04-completion claim.
 
-## Pending parent-coordinated decision append
+## Parent-coordinated decision append
 
-Proposed independent heading: `B04 plasma leakage transaction adaptation (2026-11-03)`.
-Document the modern pool-ownership rejection case: exact rollback and no effect
+Recorded at commit `5ee693e16` under: `B04 plasma leakage transaction adaptation (2026-11-03)`.
+The decision records the modern pool-ownership rejection case: exact rollback and no effect
 for rejected nonempty debit; a gas-emptied original plasma sample still emits its
 plasma effect with zero additional volume. Retain existing fizz presentation,
 D171 thermal lifetime, and independent proof versus maximum-temperature checks.
-No new framework, production class, schema or structural clone is proposed.
+No new framework, production class, schema or structural clone was introduced.
 
 ## Method reachability
 
