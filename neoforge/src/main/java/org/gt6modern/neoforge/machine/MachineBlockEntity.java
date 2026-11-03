@@ -3337,6 +3337,9 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
                 LOGGER.warn("Preserving unreadable survival steam state for {} at {}; access and removal blocked: {}",
                     entry.id(), getBlockPos(), exception.getMessage());
             }
+            if (recovering != hasUnreadableSurvivalSteamState() && level != null && !level.isClientSide) {
+                level.updateNeighborsAt(getBlockPos(), getBlockState().getBlock());
+            }
             return;
         }
         CompoundTag stagedStorageMachine = null;

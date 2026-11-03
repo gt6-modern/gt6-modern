@@ -383,6 +383,8 @@ public class MachineBlock extends BaseEntityBlock {
     @Override
     public int getSignal(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos,
         net.minecraft.core.Direction direction) {
+        if (level.getBlockEntity(pos) instanceof MachineBlockEntity machine
+            && machine.hasUnreadableSurvivalSteamState()) return 0;
         if (CatalogEnderGarbageBinRuntime.handles(entry) || CatalogBottleCrateRuntime.handles(entry) || isMaterialChest()) return 0;
         if (CatalogBookshelfRuntime.handles(entry)
                 && level.getBlockEntity(pos) instanceof MachineBlockEntity shelfHost
@@ -495,6 +497,8 @@ public class MachineBlock extends BaseEntityBlock {
     @Override
     protected int getDirectSignal(BlockState state, net.minecraft.world.level.BlockGetter level,
         BlockPos pos, net.minecraft.core.Direction direction) {
+        if (level.getBlockEntity(pos) instanceof MachineBlockEntity machine
+            && machine.hasUnreadableSurvivalSteamState()) return 0;
         if (CatalogEnderGarbageBinRuntime.handles(entry) || CatalogBottleCrateRuntime.handles(entry) || isMaterialChest()) return 0;
         if (level.getBlockEntity(pos) instanceof MachineBlockEntity universal
             && universal.extender() != null && universal.extender().supportsRedstone()) {

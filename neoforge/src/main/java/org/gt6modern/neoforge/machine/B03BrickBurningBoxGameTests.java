@@ -25,6 +25,35 @@ import org.gt6modern.neoforge.registration.Gt6Blocks;
 
 @GameTestHolder("gt6modern") @PrefixGameTestTemplate(false)
 public final class B03BrickBurningBoxGameTests {
+    @GameTest(template=TEMPLATE,timeoutTicks=160)
+    public static void emitterQuarantineAndRecovery1102(GameTestHelper helper){emitterQuarantineAndRecovery(helper,1102);}
+    @GameTest(template=TEMPLATE,timeoutTicks=160)
+    public static void emitterQuarantineAndRecovery1199(GameTestHelper helper){emitterQuarantineAndRecovery(helper,1199);}
+    @GameTest(template=TEMPLATE,timeoutTicks=160)
+    public static void emitterQuarantineAndRecovery1202(GameTestHelper helper){emitterQuarantineAndRecovery(helper,1202);}
+    private static void emitterQuarantineAndRecovery(GameTestHelper helper,int id){
+        var level=helper.getLevel();var pos=helper.absolutePos(new BlockPos(3,2,3));var lamp=pos.east();
+        var block=Gt6Blocks.machineBlocks().get(ResourceLocation.parse("gt6modern:machine/"+(id==1202?"boiler_tank/":"burning_box_generator/")+id)).get();
+        level.setBlockAndUpdate(pos,block.defaultBlockState());var host=(MachineBlockEntity)level.getBlockEntity(pos);
+        host.attachments().install(org.gt6modern.core.attachment.AttachmentSide.EAST,
+            org.gt6modern.neoforge.attachment.Gt6Attachments.REDSTONE_EMITTER.defaultAttachment()
+                .withState(org.gt6modern.core.attachment.AttachmentFields.of("signal","15"))
+                .withConfiguration(org.gt6modern.core.attachment.AttachmentFields.of("strong","1")));
+        level.setBlockAndUpdate(lamp,Blocks.REDSTONE_LAMP.defaultBlockState());level.updateNeighborsAt(pos,block);
+        var valid=host.saveWithoutMetadata(level.registryAccess());var bad=valid.copy();bad.getCompound("gt6modern_machine").getCompound("survival_steam").remove("heat");
+        helper.startSequence().thenWaitUntil(()->require(level.getBlockState(lamp).getValue(BlockStateProperties.LIT),"baseline emitter did not power lamp"))
+            .thenExecute(()->{host.loadAdditional(bad,level.registryAccess());require(host.hasUnreadableSurvivalSteamState(),"bad state accepted");
+                require(host.getBlockState().getSignal(level,pos,Direction.WEST)==0,"quarantined weak output");
+                require(host.getBlockState().getDirectSignal(level,pos,Direction.WEST)==0,"quarantined strong output");})
+            .thenWaitUntil(()->require(!level.getBlockState(lamp).getValue(BlockStateProperties.LIT),"lamp not notified on quarantine"))
+            .thenExecute(()->host.loadAdditional(valid,level.registryAccess()))
+            .thenWaitUntil(()->{require(!host.hasUnreadableSurvivalSteamState(),"valid recovery rejected");
+                require(host.getBlockState().getSignal(level,pos,Direction.WEST)==15,"recovered weak output");
+                require(host.getBlockState().getDirectSignal(level,pos,Direction.WEST)==15,"recovered strong output");
+                require(level.getBlockState(lamp).getValue(BlockStateProperties.LIT),"lamp not notified on recovery");})
+            .thenSucceed();
+    }
+
     @GameTest(template=TEMPLATE,timeoutTicks=100)
     public static void unreadableSteam1102Cold(GameTestHelper helper) { unreadableSteam(helper,1102,false); }
     @GameTest(template=TEMPLATE,timeoutTicks=100)
