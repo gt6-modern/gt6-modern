@@ -2,7 +2,7 @@
 
 Scope: merged #564, main `99aed478303b240311b6fe8363a330ebc7ccb6df`.
 Branch: `agent/dot/b04-plasma-leak-20261030`. Exact nine-path window remains
-in force. No CLAIMS or DECISIONS edit until the parent coordinates shared writes.
+in force. Parent coordinated the CLAIMS/DECISIONS append at commit `5ee693e16`; shared window is released.
 
 Implemented candidate: catalog plasma admission retains kind/acid/magic checks;
 GAS and PLASMA both trigger the existing gas branch. The initial sample survives
@@ -24,7 +24,7 @@ owns real fluid identity, pool transaction and loaded-world effect ordering.
 - NeoForge real registered-fluid capability red test: 1 test, 1 expected
   failure at real pipe isFluidValid. Raw log/XML preserved.
 - Focused core 6 and NeoForge 27 tests passed (zero failures/errors/skips).
-  Full `test build` is running; native regressions are not yet run.
+  Full `test build` passed in 12m32s: 5397 tests / 1093 XML suites, zero failures/errors/skips; core 2384, NeoForge 2624 and migration 386 executed, localization 3 reused. 23 targeted native GameTests passed (8 new and 15 gas, unload, overheat and removal regressions). JAR SHA256 `2e0ce4793bd2d615fb5fcf6431420b22beb1f031807ade41b397554fdfcc3ef2`.
 - Prior 5,391 tests do not validate this candidate. Issue #569's reported full
   GameTest cast crash remains independent and unresolved; no all-native claim.
 - No generated/resource change, datagen run, Lead/tint, B03 product change,
@@ -51,7 +51,7 @@ No new framework, production class, schema or structural clone is proposed.
 | NativeTransportRuntime.redstoneSignal | Unchanged; no individual coverage attributed by this stage |
 | CatalogFluidPipeRuntime.accepts / PipeFluidHandler.fill, isFluidValid, getFluidInTank | B04FluidPipePlasmaLeakRuntimeTest.bothRegisteredPlasmasEnterEveryCatalogPipeWithoutSimulationMutation |
 | CatalogFluidPipeRuntime.leaksGas, leaksPlasma, leakGasChannel, leakPlasmaChannel, leakChannel | B04FluidPipePlasmaLeakRuntimeTest.orderedCapsComponentsAndProofsAcrossAllChannelCounts; rejectedPlasmaDebitIsDistinctFromGasEmptiedZeroRemainder; invalidationDuringPlasmaDebitRollsBackWithoutThroughput; ordinaryLiquidAndGasNeverEnterPlasmaBranch |
-| CatalogFluidPipeRuntime.tickServer, gasLeakEffects | B04FluidPipePlasmaLeakGameTests.plasmaGasEmptiedSampleStillAttemptsBothEffectsAndNormalCooldown; plasmaSourceRangeEquipmentCreativeAndImmuneEntities; plasmaOrderedCapsEveryChannelProofAndRetainedHeat; plasmaRejectionSuppressesEffectsAndMeltdownRestoresExactContents; plasmaLeakPrecedesMeltingAllChannelsWithoutNeighborFlush; plasmaNaturalTickerRunsBothBranches; plasmaPhysicalUnloadPreservesComponentsAndResamples; plasmaDistributionFollowsLeaksAndInitiallyEmptyDoesNotLeak (execution pending) |
+| CatalogFluidPipeRuntime.tickServer, gasLeakEffects | B04FluidPipePlasmaLeakGameTests.plasmaGasEmptiedSampleStillAttemptsBothEffectsAndNormalCooldown; plasmaSourceRangeEquipmentCreativeAndImmuneEntities; plasmaOrderedCapsEveryChannelProofAndRetainedHeat; plasmaRejectionSuppressesEffectsAndMeltdownRestoresExactContents; plasmaLeakPrecedesMeltingAllChannelsWithoutNeighborFlush; plasmaNaturalTickerRunsBothBranches; plasmaPhysicalUnloadPreservesComponentsAndResamples; plasmaDistributionFollowsLeaksAndInitiallyEmptyDoesNotLeak (executed and passed) |
 | PipeFluidHandler.getTanks, drain(int), drain(FluidStack) | CatalogFluidPipeRuntimeTest.nineChannelFillAndOverflowAndCopiesImmutable; quadrupleFillAndDrainNamedChannel |
 | PipeFluidHandler.getTankCapacity | Unchanged; B04FluidPipeThermalGameTests.readAndSimulateArePure exists, not a native run claimed here |
 | pumpSource.getTanks | Unchanged; no individual coverage attributed by this stage |
@@ -70,3 +70,31 @@ No new production class or structural clone; a private amount-parameterized
 transaction helper replaces the existing gas-only debit. The existing runtime
 already exceeds 800 lines; no new production class crosses that threshold.
 Native holder/ObservedCow are test-only instrumentation, with normal hurt rules.
+
+## Targeted native evidence
+
+Each command ran one exact method ID; its structure metadata and green terminal marker were checked. Normal damage cooldown remained enabled. Both actual fluid identities, physical chunk eviction and reconstruction, stale handler inertness, committed pool accounting, overtemperature recovery and the existing gas/removal regressions were exercised. Raw JSONL and server logs are in `/workspace/b04-plasma-evidence`. First server startup failed TLS trust and the first driver used wrong IDs and did not report test results; those logs are retained. Corrected server and driver produced the results below. This is not a full GameTest run, JVM restart, or MP01.
+
+- `plasmagasemptiedsamplestillattemptsbotheffectsandnormalcooldown`: passed.
+- `plasmasourcerangeequipmentcreativeandimmuneentities`: passed.
+- `plasmaorderedcapseverychannelproofandretainedheat`: passed.
+- `plasmarejectionsuppresseseffectsandmeltdownrestoresexactcontents`: passed.
+- `plasmaleakprecedesmeltingallchannelswithoutneighborflush`: passed.
+- `plasmanaturaltickerrunsbothbranches`: passed.
+- `plasmaphysicalunloadpreservescomponentsandresamples`: passed.
+- `plasmadistributionfollowsleaksandinitiallyemptydoesnotleak`: passed.
+- `gasleaknaturaltickerhassourcerangeandarmor`: passed.
+- `gasleakchannelscommitonceandrejectedpoolrestores`: passed.
+- `gasleakninechannelsanddownstreamconserve`: passed.
+- `gasleakphysicalunloadconservespoolandremainingcomponents`: passed.
+- `overheatperchannelandretainedemptyordering`: passed.
+- `overheatmeltsafterallchannelrecoverywithoutneighborflush`: passed.
+- `overheatpoolrejectionpreventsdestruction`: passed.
+- `overheatconcretefireeligibilitymatrix`: passed.
+- `overheatnaturaltickerignitesandconserves`: passed.
+- `overheatphysicalunloadresetsandresamples`: passed.
+- `removalsinglechannelnoneighbor`: passed.
+- `removalfourchannelsnoneighbor`: passed.
+- `removalninechannelsnoneighbor`: passed.
+- `removalpartialneighborbeforerecovery`: passed.
+- `removalneighborgarbagebinconserves`: passed.
