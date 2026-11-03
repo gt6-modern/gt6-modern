@@ -46,6 +46,49 @@ public final class B03HotFluidGeneratorAcquisitionGameTests {
         }
         helper.succeed();
     }
+    @GameTest(template=TEMPLATE,timeoutTicks=200)
+    public static void invalidPartsAndMissingInputsNeverPay(GameTestHelper helper) {
+        var player=GameTestPlayers.create(helper);player.setGameMode(GameType.SURVIVAL);
+        var pos=helper.absolutePos(new BlockPos(1,1,1));helper.setBlock(new BlockPos(1,1,1),Blocks.CRAFTING_TABLE);
+        var menu=new CraftingMenu(0,player.getInventory(),ContainerLevelAccess.create(helper.getLevel(),pos));player.containerMenu=menu;
+        var cases=new ArrayList<List<ItemStack>>();
+        for(int missing=0;missing<9;missing++){var g=grid(0,false);g.set(missing,ItemStack.EMPTY);cases.add(g);}
+        for(var wrong:List.of(part("plate","iron"),part("plate_double","lead"))){var g=grid(0,false);g.set(0,wrong);cases.add(g);}
+        var casing=grid(0,false);casing.set(7,part("casing_machine","steel"));cases.add(casing);
+        var pipe=grid(0,false);pipe.set(3,item("transport/fluid_pipe/26103"));cases.add(pipe);
+        var tool=grid(0,false);tool.set(4,tool("screwdriver"));cases.add(tool);
+        for(var g:cases){
+            for(int j=0;j<9;j++)menu.getSlot(j+1).set(g.get(j).copy());
+            require(menu.getSlot(0).getItem().isEmpty(),"invalid preview");menu.clicked(0,0,ClickType.PICKUP,player);
+            require(menu.getCarried().isEmpty(),"invalid TAKE");
+            for(int j=0;j<9;j++){require(ItemStack.matches(g.get(j),menu.getSlot(j+1).getItem()),"invalid input charged");menu.getSlot(j+1).set(ItemStack.EMPTY);}
+        }
+        helper.succeed();
+    }
+    @GameTest(template=TEMPLATE,timeoutTicks=400)
+    public static void acquiredExchangerFeedsActualBoilerAndTurbine(GameTestHelper helper) {
+        var level=helper.getLevel();var player=GameTestPlayers.create(helper);player.setGameMode(GameType.SURVIVAL);
+        var bench=helper.absolutePos(new BlockPos(1,1,1));helper.setBlock(new BlockPos(1,1,1),Blocks.CRAFTING_TABLE);
+        var menu=new CraftingMenu(0,player.getInventory(),ContainerLevelAccess.create(level,bench));player.containerMenu=menu;
+        var parts=grid(7,false);for(int j=0;j<9;j++)menu.getSlot(j+1).set(parts.get(j));
+        menu.clicked(0,0,ClickType.PICKUP,player);var paid=menu.getCarried();menu.setCarried(ItemStack.EMPTY);
+        require(paid.is(item("machine/burning_box_generator/9159").getItem())&&paid.getCount()==1,"consumer requires acquired output");
+        var pos=helper.absolutePos(new BlockPos(3,2,3));player.setPos(pos.getCenter().add(0,0,2));
+        level.setBlockAndUpdate(pos,Blocks.AIR.defaultBlockState());level.setBlockAndUpdate(pos.east(),Blocks.STONE.defaultBlockState());
+        player.setItemInHand(InteractionHand.MAIN_HAND,paid);
+        require(((BlockItem)paid.getItem()).place(new BlockPlaceContext(player,InteractionHand.MAIN_HAND,paid,hit(pos.east(),Direction.WEST))).consumesAction()&&paid.isEmpty(),"acquired output placement payment");
+        var host=(HotFluidGeneratorBlockEntity)level.getBlockEntity(pos);
+        level.setBlockAndUpdate(pos.above(),machine("boiler_tank",1202));
+        level.setBlockAndUpdate(pos.above(2),turbine(1512,Direction.UP));
+        var consumer=(SteamTurbineBlockEntity)level.getBlockEntity(pos.above(2));var boiler=(MachineBlockEntity)level.getBlockEntity(pos.above());
+        require(input(level,pos.above(),Direction.NORTH).fill(new net.neoforged.neoforge.fluids.FluidStack(net.minecraft.world.level.material.Fluids.WATER,3000),FluidAction.EXECUTE)==3000,"water payment");
+        require(input(level,pos,Direction.DOWN).fill(B03HotFluidGeneratorGameTests.lava(2000),FluidAction.EXECUTE)==2000,"fuel payment");
+        helper.startSequence().thenWaitUntil(()->{
+            require(consumer.consumedSteam()>0,"no downstream steam consumption");
+            var saved=boiler.saveWithoutMetadata(level.registryAccess()).getCompound("gt6modern_machine").getCompound("survival_steam");
+            require(saved.getInt("water")<3000&&(host.state().input()==null||host.state().input().amountMb()<2000),"unpaid fuel or water");
+        }).thenSucceed();
+    }
     private static List<ItemStack> grid(int i,boolean alternate) {
         String[] casing={"invar",alternate?"tungsten_sintered":"tungsten","tungstensteel","tantalum_hafnium_carbide"};
         var p=part(i<4?"plate":"plate_quadruple","lead");
