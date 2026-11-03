@@ -1,6 +1,6 @@
 # B04 fluid-pipe acid leakage — bounded implementation
 
-Scope: #575 merged as `29bd5eb6b042aeadefea9a03154ee891b67b78f9`; branch `agent/dot/b04-acid-leak-20261103`, draft PR #577. This stage does not complete B04. The B00 aggregate-output window was used and released; CLAIMS and DECISIONS remain separately coordinated.
+Scope: #575 merged as `29bd5eb6b042aeadefea9a03154ee891b67b78f9`; branch `agent/dot/b04-acid-leak-20261103`, draft PR #577. This stage does not complete B04. The B00 aggregate-output window was used and released. The acid decision was appended in the separately granted DECISIONS window; CLAIMS remains separately coordinated.
 
 The candidate admits catalog acid into fluid pipes while retaining magic and kind checks. It samples the original fluid before gas, plasma and acid handling, commits at most 16 mB acid per channel, applies chemical damage and poison, and rolls corrosion before the existing overtemperature path. Pool rejection preserves the full fluid components and does not count as throughput; successful corrosion recovers all channels before removing the host. Protection follows the pinned GT6 chemical hazmat membership, creative-player and exact Skeleton rules; the new damage type respects normal armor and supplies English and Chinese death-message entries.
 
