@@ -94,6 +94,10 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     private long lastEmittedUnits;
     private SolarPanelState solar;
     private final SurvivalSteamRuntime survivalSteam;
+    // Retain the entire rejected envelope; defaults or stale live state must never overwrite it.
+    private Tag survivalSteamUnreadableEnvelope;
+
+    boolean hasUnreadableSurvivalSteamState() { return survivalSteamUnreadableEnvelope != null; }
     /** Ordinary Chest world-host runtime, or null for every non-chest machine. */
     private final CatalogChestRuntime chest;
     private final org.gt6modern.core.machine.MaterialChestLockerVariant chestLockerVariant;
@@ -407,7 +411,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         this.extender = ExtenderRuntime.supports(entry) ? new ExtenderRuntime(this, entry) : null;
         this.filter = FilterRuntime.supports(entry) ? new FilterRuntime(this, entry, this::storageAutomationAllowed) : null;
         survivalSteam = entry.legacyId() == 1102 || entry.legacyId() == 1199 || entry.legacyId() == 1202
-            ? new SurvivalSteamRuntime(entry.legacyId(), this::setChanged) : null;
+            ? new SurvivalSteamRuntime(entry.legacyId(), this::setChanged, () -> !hasUnreadableSurvivalSteamState()) : null;
         if (entry.family() == MachineFamily.BASIC_PROCESSING
                 || MultiblockMachineStructures.forEntry(entry).isPresent()) {
             // Final fields are assigned exactly once below; the try/catch works on locals.
@@ -1048,6 +1052,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
 
     @Override
     public boolean canInstallAttachment(AttachmentSide side) {
+        if (hasUnreadableSurvivalSteamState()) return false;
         if (advancedButton != null) return false;
         if (hasUnreadableB04StorageCovers()) return false;
         if (enderGarbageBin != null || bottleCrate != null || isMaterialChest() || StorageInserterInteractions.handles(entry)) return false;
@@ -2072,6 +2077,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         // Do not consume cached pending covers while their complete disk envelope is opaque.
         if (blockEntity.keyLockedSafeUnreadableEnvelope != null) return;
         if (blockEntity.mechanicalSafeUnreadableEnvelope != null) return;
+        if (blockEntity.hasUnreadableSurvivalSteamState()) return;
         if (blockEntity.hasUnreadableB04StorageSnapshot()) return;
         blockEntity.dropMechanicalSafeLegacyCovers(level, pos);
         blockEntity.dropKeyLockedSafeLegacyCovers(level, pos);
@@ -2998,6 +3004,10 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
+        if (survivalSteamUnreadableEnvelope != null) {
+            tag.put(MACHINE_DATA, survivalSteamUnreadableEnvelope.copy());
+            return;
+        }
         if (advancedButton != null) { tag.put(MACHINE_DATA, advancedButton.save()); return; }
         if (usbSwitch != null) { tag.put(MACHINE_DATA, usbSwitch.save(registries)); return; }
         // Preserve rejected control routing separately: do not discard existing paid cover/wrench updates.
@@ -3303,6 +3313,28 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         // A missing root can be a partial update and retains the historical no-op contract.
         // Present unreadable data is different: never apply it, but retain its exact type and bytes.
         Tag rawMachine = tag.get(MACHINE_DATA);
+        if (survivalSteam != null) {
+            if (rawMachine == null) return; // Partial updates do not discard a retained envelope.
+            try {
+                if (!(rawMachine instanceof CompoundTag machine))
+                    throw new IllegalArgumentException("non-compound machine envelope");
+                require(machine, SCHEMA, Tag.TAG_INT);
+                require(machine, MACHINE_ID, Tag.TAG_STRING);
+                if (!machine.getString(MACHINE_ID).equals(entry.id().toString()))
+                    throw new IllegalArgumentException("foreign machine identity");
+                if (machine.getInt(SCHEMA) != PERSISTENCE_SCHEMA_VERSION)
+                    throw new IllegalArgumentException("unsupported machine schema");
+                require(machine, "survival_steam", Tag.TAG_COMPOUND);
+                survivalSteam.load(machine.getCompound("survival_steam"));
+                if (!readCovers(machine)) throw new IllegalArgumentException("unreadable steam covers");
+                survivalSteamUnreadableEnvelope = null;
+            } catch (IllegalArgumentException exception) {
+                survivalSteamUnreadableEnvelope = rawMachine.copy();
+                LOGGER.warn("Preserving unreadable survival steam state for {} at {}; access and removal blocked: {}",
+                    entry.id(), getBlockPos(), exception.getMessage());
+            }
+            return;
+        }
         CompoundTag stagedStorageMachine = null;
         if (rawMachine != null && preservesB04LiveCovers() && !isMaterialLocker()) {
             try {
@@ -3359,25 +3391,6 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         }
         if (!tag.contains(MACHINE_DATA, Tag.TAG_COMPOUND)) return;
         CompoundTag machine = stagedStorageMachine == null ? tag.getCompound(MACHINE_DATA) : stagedStorageMachine;
-        if (survivalSteam != null) {
-            try {
-                require(machine, SCHEMA, Tag.TAG_INT);
-                require(machine, MACHINE_ID, Tag.TAG_STRING);
-                if (!machine.getString(MACHINE_ID).equals(entry.id().toString()))
-                    throw new IllegalArgumentException("foreign machine identity");
-                if (machine.getInt(SCHEMA) != PERSISTENCE_SCHEMA_VERSION)
-                    throw new IllegalArgumentException("unsupported machine schema");
-                require(machine, "survival_steam", Tag.TAG_COMPOUND);
-                survivalSteam.load(machine.getCompound("survival_steam"));
-            } catch (IllegalArgumentException exception) {
-                LOGGER.warn("Skipping corrupt survival steam state for {}: {}", entry.id(), exception.getMessage());
-                return;
-            }
-            // Cover state is applied only once the versioned payload passed its validation, so an
-            // invalid save leaves the live attachments untouched (fail-closed).
-            readCovers(machine);
-            return;
-        }
         int schemaVersion = machine.getInt(SCHEMA);
         if (schemaVersion != 1 && schemaVersion != PERSISTENCE_SCHEMA_VERSION) {
             LOGGER.warn(

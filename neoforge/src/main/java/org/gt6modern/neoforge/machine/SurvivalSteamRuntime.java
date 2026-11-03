@@ -30,21 +30,24 @@ import org.gt6modern.neoforge.registration.Gt6DataComponents;
 /** Platform adapter for the two reviewed M1 machines; semantic state has a single owner. */
 final class SurvivalSteamRuntime {
     private final Runnable changed;
+    private final java.util.function.BooleanSupplier operational;
     private final int legacyId;
     final SolidBurningBox box;
     final SteamBoiler boiler;
     private boolean exploding;
-    SurvivalSteamRuntime(int legacyId, Runnable changed) {
+    SurvivalSteamRuntime(int legacyId, Runnable changed, java.util.function.BooleanSupplier operational) {
+        this.operational = operational;
         this.changed = changed;
         this.legacyId = legacyId;
         box = legacyId == 1102 || legacyId == 1199 ? new SolidBurningBox(legacyId) : null;
         boiler = legacyId == 1202 ? new SteamBoiler() : null;
     }
-    IItemHandler items(Direction side, Direction front) { return box == null || side == front ? null : inventory; }
-    IFluidHandler fluids(Direction side) { return boiler == null || side == Direction.UP ? null : water; }
-    Gt6EnergyHandler energy() { return boiler == null ? null : heat; }
+    IItemHandler items(Direction side, Direction front) { return !operational.getAsBoolean() || box == null || side == front ? null : inventory; }
+    IFluidHandler fluids(Direction side) { return !operational.getAsBoolean() || boiler == null || side == Direction.UP ? null : water; }
+    Gt6EnergyHandler energy() { return !operational.getAsBoolean() || boiler == null ? null : heat; }
 
     void tick(Level level, BlockPos pos, Direction front) {
+        if (!operational.getAsBoolean()) return;
         if (box != null) {
             BlockPos mouth = pos.relative(front);
             if (!box.snapshot().burning() && level.random.nextInt(200) == 0
@@ -97,25 +100,25 @@ final class SurvivalSteamRuntime {
         if (flammable) level.setBlockAndUpdate(pos, Blocks.FIRE.defaultBlockState());
     }
     void explode(Level level, BlockPos pos) {
-        if (exploding || boiler == null || level.isClientSide) return;
+        if (!operational.getAsBoolean() || exploding || boiler == null || level.isClientSide) return;
         exploding = true;
         float power = boiler.explosionPower();
         level.removeBlock(pos, false);
         level.explode(null, pos.getX()+0.5, pos.getY()+0.5, pos.getZ()+0.5, power, Level.ExplosionInteraction.BLOCK);
     }
-    float contactDamage() { return box != null ? (box.snapshot().burning() ? (legacyId == 1199 ? 1.6f : 2.4f) : 0) : boiler.contactDamage(); }
+    float contactDamage() { if (!operational.getAsBoolean()) return 0; return box != null ? (box.snapshot().burning() ? (legacyId == 1199 ? 1.6f : 2.4f) : 0) : boiler.contactDamage(); }
     ItemStack playerExtract() {
-        if (box == null) return ItemStack.EMPTY;
+        if (!operational.getAsBoolean() || box == null) return ItemStack.EMPTY;
         if (box.snapshot().ashCount() > 0) return inventory.extractItem(1, 64, false);
         SolidBurningBox.Snapshot s = box.snapshot();
         ItemStack fuel = fuelStack(s.fuelMaterial(), s.fuelForm(), box.extractFuel(64, false));
         changed.run();
         return fuel;
     }
-    void ignite() { if (box != null) { box.ignite(); changed.run(); } }
+    void ignite() { if (operational.getAsBoolean() && box != null) { box.ignite(); changed.run(); } }
     ItemStack insert(ItemStack stack) { return inventory.insertItem(0, stack, false); }
     ItemStack pendingAsh() {
-        if (box == null) return ItemStack.EMPTY;
+        if (!operational.getAsBoolean() || box == null) return ItemStack.EMPTY;
         SolidBurningBox.Snapshot s = box.snapshot();
         return ashStack(s.pendingMaterial(), s.pendingForm(), s.pendingAsh());
     }
@@ -124,12 +127,14 @@ final class SurvivalSteamRuntime {
         public int getSlots() { return 2; }
         public ItemStack getStackInSlot(int slot) {
             checkSlot(slot);
+            if (!operational.getAsBoolean()) return ItemStack.EMPTY;
             SolidBurningBox.Snapshot s = box.snapshot();
             return slot == 0 ? fuelStack(s.fuelMaterial(), s.fuelForm(), s.fuelCount())
                 : ashStack(s.ashMaterial(), s.ashForm(), s.ashCount());
         }
         public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
             checkSlot(slot);
+            if (!operational.getAsBoolean()) return stack;
             FuelRef fuel = fuel(stack);
             if (slot != 0 || fuel == null) return stack;
             int accepted = box.insert(fuel.material(), fuel.form(), stack.getCount(), simulate);
@@ -140,7 +145,7 @@ final class SurvivalSteamRuntime {
         }
         public ItemStack extractItem(int slot, int amount, boolean simulate) {
             checkSlot(slot);
-            if (slot != 1) return ItemStack.EMPTY;
+            if (!operational.getAsBoolean() || slot != 1) return ItemStack.EMPTY;
             String ashMaterial = box.snapshot().ashMaterial();
             String ashForm = box.snapshot().ashForm();
             int extracted = box.extractAsh(amount, simulate);
@@ -148,7 +153,7 @@ final class SurvivalSteamRuntime {
             return ashStack(ashMaterial, ashForm, extracted);
         }
         public int getSlotLimit(int slot) { checkSlot(slot); return 64; }
-        public boolean isItemValid(int slot, ItemStack stack) { checkSlot(slot); return slot == 0 && fuel(stack) != null; }
+        public boolean isItemValid(int slot, ItemStack stack) { checkSlot(slot); return operational.getAsBoolean() && slot == 0 && fuel(stack) != null; }
     };
     private static void checkSlot(int slot) { if (slot < 0 || slot > 1) throw new IllegalArgumentException("slot"); }
     /** Platform-side identity of a burning stack: reviewed material plus an opaque form tag. */
@@ -182,12 +187,12 @@ final class SurvivalSteamRuntime {
         public int getTanks() { return 1; }
         public FluidStack getFluidInTank(int tank) {
             if (tank != 0) throw new IllegalArgumentException("tank");
-            return boiler.snapshot().water() == 0 ? FluidStack.EMPTY : new FluidStack(
+            return !operational.getAsBoolean() || boiler.snapshot().water() == 0 ? FluidStack.EMPTY : new FluidStack(
                 boiler.snapshot().distilled() ? Gt6Fluids.DISTILLED_WATER.get() : Fluids.WATER, boiler.snapshot().water());
         }
         public int getTankCapacity(int tank) { if (tank != 0) throw new IllegalArgumentException("tank"); return 4000; }
         public boolean isFluidValid(int tank, FluidStack fluid) {
-            return tank == 0 && (fluid.is(Fluids.WATER) || fluid.is(Gt6Fluids.DISTILLED_WATER.get()));
+            return operational.getAsBoolean() && tank == 0 && (fluid.is(Fluids.WATER) || fluid.is(Gt6Fluids.DISTILLED_WATER.get()));
         }
         public int fill(FluidStack fluid, FluidAction action) {
             if (!isFluidValid(0, fluid)) return 0;
@@ -201,7 +206,7 @@ final class SurvivalSteamRuntime {
     private final Gt6EnergyHandler heat = new Gt6EnergyHandler() {
         public EnergyTypeId energyType() { return StarterEnergyTypes.HEAT; }
         public EnergyReception receive(EnergyPacket packet, boolean simulate) {
-            if (!packet.energyType().equals(energyType())) return new EnergyReception(0, 0, false);
+            if (!operational.getAsBoolean() || !packet.energyType().equals(energyType())) return new EnergyReception(0, 0, false);
             long amount;
             try { amount = packet.totalAbsoluteUnits(); }
             catch (ArithmeticException exception) { return new EnergyReception(0, 0, false); }

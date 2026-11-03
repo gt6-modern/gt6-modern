@@ -25,6 +25,57 @@ import org.gt6modern.neoforge.registration.Gt6Blocks;
 
 @GameTestHolder("gt6modern") @PrefixGameTestTemplate(false)
 public final class B03BrickBurningBoxGameTests {
+    @GameTest(template=TEMPLATE,timeoutTicks=100)
+    public static void unreadableSteam1102Cold(GameTestHelper helper) { unreadableSteam(helper,1102,false); }
+    @GameTest(template=TEMPLATE,timeoutTicks=100)
+    public static void unreadableSteam1102Live(GameTestHelper helper) { unreadableSteam(helper,1102,true); }
+    @GameTest(template=TEMPLATE,timeoutTicks=100)
+    public static void unreadableSteam1199Cold(GameTestHelper helper) { unreadableSteam(helper,1199,false); }
+    @GameTest(template=TEMPLATE,timeoutTicks=100)
+    public static void unreadableSteam1199Live(GameTestHelper helper) { unreadableSteam(helper,1199,true); }
+    @GameTest(template=TEMPLATE,timeoutTicks=100)
+    public static void unreadableSteam1202Cold(GameTestHelper helper) { unreadableSteam(helper,1202,false); }
+    @GameTest(template=TEMPLATE,timeoutTicks=100)
+    public static void unreadableSteam1202Live(GameTestHelper helper) { unreadableSteam(helper,1202,true); }
+    private static void unreadableSteam(GameTestHelper helper, int id, boolean live) {
+        var level=helper.getLevel(); var pos=helper.absolutePos(new BlockPos(3,2,3));
+        var block=Gt6Blocks.machineBlocks().get(ResourceLocation.parse("gt6modern:machine/"+(id==1202?"boiler_tank/":"burning_box_generator/")+id)).get();
+        level.setBlockAndUpdate(pos,block.defaultBlockState());
+        var host=(MachineBlockEntity)level.getBlockEntity(pos);
+        if(id!=1202) host.itemHandler(Direction.UP).insertItem(0,new ItemStack(Items.COAL,3),false);
+        else host.fluidHandler(Direction.DOWN).fill(new FluidStack(Fluids.WATER,1000),FluidAction.EXECUTE);
+        var valid=host.saveWithoutMetadata(level.registryAccess()); var bad=valid.copy();
+        var steam=bad.getCompound("gt6modern_machine").getCompound("survival_steam");
+        if(id==1202) steam.remove("heat");
+        else { steam.putInt("schema",2); steam.putString("pending_type","gt6modern:unknown");steam.putInt("pending_ash",1); }
+        if(!live) { level.removeBlockEntity(pos);host=new MachineBlockEntity(pos,block.defaultBlockState());level.setBlockEntity(host); }
+        host.loadAdditional(bad,level.registryAccess());
+        var before=host.survivalSteam().save();
+        for(int i=0;i<10;i++) MachineBlockEntity.serverTick(level,pos,host.getBlockState(),host);
+        require(before.equals(host.survivalSteam().save()),"rejected owner ticked");
+        var saved=host.saveWithoutMetadata(level.registryAccess());
+        require(bad.get("gt6modern_machine").equals(saved.get("gt6modern_machine")),"raw data overwritten");
+        level.removeBlockEntity(pos);host=new MachineBlockEntity(pos,block.defaultBlockState());level.setBlockEntity(host);
+        host.loadAdditional(saved,level.registryAccess());
+        require(bad.get("gt6modern_machine").equals(host.saveWithoutMetadata(level.registryAccess()).get("gt6modern_machine")),"second cold save lost raw data");
+        var player=helper.makeMockPlayer(GameType.SURVIVAL);
+        var hit=new BlockHitResult(Vec3.atCenterOf(pos),Direction.NORTH,pos,false);
+        player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(id==1202?Items.WATER_BUCKET:Items.COAL));
+        var held=player.getMainHandItem().copy();
+        require(((MachineBlock)block).useItemOn(player.getMainHandItem(),host.getBlockState(),level,pos,player,InteractionHand.MAIN_HAND,hit)==net.minecraft.world.ItemInteractionResult.FAIL,"rejected interaction allowed");
+        require(ItemStack.matches(held,player.getMainHandItem()),"rejected interaction spent input");
+        require(((MachineBlock)block).useWithoutItem(host.getBlockState(),level,pos,player,hit)==net.minecraft.world.InteractionResult.FAIL,"rejected extraction allowed");
+        require(!block.onDestroyedByPlayer(host.getBlockState(),level,pos,player,true,level.getFluidState(pos)),"player removed unreadable owner");
+        var explosion=new net.minecraft.world.level.Explosion(level,null,pos.getX(),pos.getY(),pos.getZ(),4,false,net.minecraft.world.level.Explosion.BlockInteraction.DESTROY);
+        block.onBlockExploded(host.getBlockState(),level,pos,explosion);
+        require(level.getBlockEntity(pos)==host,"explosion removed unreadable owner");
+        // Forced world replacement bypasses removal gates, but must never drop stale contents.
+        var area=new AABB(pos).inflate(1);
+        require(level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,area).isEmpty(),"dirty drop fixture");
+        level.setBlockAndUpdate(pos,Blocks.AIR.defaultBlockState());
+        require(level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,area).isEmpty(),"rejected owner exported items");
+        helper.succeed();
+    }
     private static final String TEMPLATE="transportconnectiongametests.itempipeconnectstoexistingneighbouronplace";
     private static void require(boolean condition,String message){if(!condition)throw new GameTestAssertException(message);}
     private static ItemStack boxItem(){return new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse("gt6modern:machine/burning_box_generator/1199")));}

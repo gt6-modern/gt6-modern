@@ -13,6 +13,91 @@ import org.junit.jupiter.api.Test;
 /** Production boundaries required by legacy GeneratorSolid and BoilerTank. */
 class SurvivalSteamRuntimeTest {
     @org.junit.jupiter.params.ParameterizedTest
+    @org.junit.jupiter.params.provider.CsvSource({"1102, unknown", "1199, unknown", "1102, missing", "1199, missing", "1202, missing", "1102, type", "1199, type", "1202, type", "1102, future", "1199, future", "1202, future", "1102, count", "1199, count", "1102, boolean", "1199, boolean", "1202, boolean", "1102, form", "1199, form", "1102, identity", "1199, identity", "1202, identity", "1102, covers", "1199, covers", "1202, covers"})
+    void unreadableColdAndLiveStateRoundTripsWithoutExposingItemsOrOverwritingRawData(int id, String damage) {
+        for (boolean alreadyLoaded : new boolean[]{false, true}) {
+            var source = machine(id);
+            if (id != 1202) source.itemHandler(Direction.UP).insertItem(0,
+                new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.COAL, 3), false);
+            else source.fluidHandler(Direction.DOWN).fill(new net.neoforged.neoforge.fluids.FluidStack(
+                net.minecraft.world.level.material.Fluids.WATER, 1000), net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
+            var valid = new net.minecraft.nbt.CompoundTag(); source.saveAdditional(valid, registries());
+            var bad = valid.copy();
+            var envelope = bad.getCompound("gt6modern_machine");
+            envelope.putString("unknown_extension", "preserve exactly");
+            var steam = envelope.getCompound("survival_steam");
+            switch (damage) {
+                case "unknown" -> { steam.putInt("schema", 2); steam.remove("ash_form"); steam.remove("pending_form"); steam.putString("pending_type", "gt6modern:unknown"); steam.putInt("pending_ash", 1); }
+                case "count" -> steam.putInt("fuel_count", -1);
+                case "boolean" -> steam.putByte(id==1202?"distilled":"burning", (byte)2);
+                case "form" -> { steam.putString("ash", "gt6modern:dark_ashes"); steam.putInt("ash_count",1); steam.putString("ash_form","unknown_form"); }
+                case "identity" -> envelope.putString("machine_id", "gt6modern:foreign");
+                case "covers" -> envelope.putString("covers", "invalid cover payload");
+                case "missing" -> steam.remove("heat");
+                case "future" -> steam.putInt("schema", 97);
+                case "type" -> bad.putString("gt6modern_machine", "opaque wrong-type envelope");
+                default -> throw new AssertionError(damage);
+            }
+            var host = machine(id);
+            if (alreadyLoaded) host.loadAdditional(valid, registries());
+            var staleItems = host.itemHandler(Direction.UP);
+            var staleWater = host.fluidHandler(Direction.DOWN);
+            var staleEnergy = host.nativeEnergyHandler(Direction.DOWN);
+            host.loadAdditional(bad, registries());
+            host.loadAdditional(new net.minecraft.nbt.CompoundTag(), registries()); // Missing root is a partial update.
+            var saved = new net.minecraft.nbt.CompoundTag(); host.saveAdditional(saved, registries());
+            assertEquals(bad.get("gt6modern_machine"), saved.get("gt6modern_machine"), "cold/live save must preserve original failed tag");
+            assertNull(host.itemHandler(Direction.UP)); assertNull(host.fluidHandler(Direction.DOWN)); assertNull(host.nativeEnergyHandler(Direction.DOWN));
+            assertTrue(host.survivalSteam().playerExtract().isEmpty());
+            assertTrue(host.survivalSteam().pendingAsh().isEmpty());
+            if (staleItems != null) {
+                assertTrue(staleItems.getStackInSlot(0).isEmpty());
+                assertEquals(1, staleItems.insertItem(0, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.COAL), false).getCount());
+                assertTrue(staleItems.extractItem(1, 64, false).isEmpty());
+            }
+            if (staleWater != null) { assertTrue(staleWater.getFluidInTank(0).isEmpty()); assertEquals(0, staleWater.fill(new net.neoforged.neoforge.fluids.FluidStack(net.minecraft.world.level.material.Fluids.WATER, 1000), net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE)); }
+            if (staleEnergy != null) assertEquals(0, staleEnergy.receive(new org.gt6modern.core.energy.EnergyPacket(org.gt6modern.core.energy.StarterEnergyTypes.HEAT, 1, 24), false).acceptedPackets());
+            var cold = machine(id); cold.loadAdditional(saved, registries());
+            var savedAgain = new net.minecraft.nbt.CompoundTag(); cold.saveAdditional(savedAgain, registries());
+            assertEquals(bad.get("gt6modern_machine"), savedAgain.get("gt6modern_machine"), "second cold reload/save must retain raw tag");
+            // A clean reload is the recovery boundary; no item could be taken while quarantined.
+            cold.loadAdditional(valid, registries());
+            if (id != 1202) {
+                assertEquals(3, cold.survivalSteam().playerExtract().getCount());
+                assertTrue(cold.survivalSteam().playerExtract().isEmpty());
+            } else assertEquals(1000, cold.fluidHandler(Direction.DOWN).getFluidInTank(0).getAmount());
+        }
+    }
+
+    @org.junit.jupiter.params.ParameterizedTest
+    @org.junit.jupiter.params.provider.CsvSource({"1102,1", "1102,2", "1102,3", "1199,1", "1199,2", "1199,3", "1202,1", "1202,2"})
+    void validSolidAndBoilerSchemasSurviveTwoColdOwnerLoads(int id, int schema) {
+        var original = machine(id);
+        if (id != 1202) original.itemHandler(Direction.UP).insertItem(0,new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.COAL,2),false);
+        var saved = new net.minecraft.nbt.CompoundTag(); original.saveAdditional(saved,registries());
+        var steam = saved.getCompound("gt6modern_machine").getCompound("survival_steam");
+        steam.putInt("schema",schema);
+        if (id != 1202 && schema < 3) { steam.remove("ash_form"); steam.remove("pending_form"); }
+        if (id != 1202) {
+            steam.putString("ash",schema==1?"coal":"gt6modern:dark_ashes");steam.putInt("ash_count",2);
+            steam.putString("pending_type",schema==1?"coal":"gt6modern:dark_ashes");steam.putInt("pending_ash",1);
+            if(schema==3) { steam.putString("ash_form","tiny_dust");steam.putString("pending_form","dust"); }
+            if(schema==1) steam.putString("fuel","coal");
+        }
+        var first=machine(id);first.loadAdditional(saved,registries());
+        var next=new net.minecraft.nbt.CompoundTag();first.saveAdditional(next,registries());
+        var second=machine(id);second.loadAdditional(next,registries());
+        if(id!=1202) {
+            assertEquals(schema==3?"tiny_dust":"dust_small",second.survivalSteam().box.snapshot().ashForm());
+            assertEquals(schema==3?"dust":"dust_small",second.survivalSteam().box.snapshot().pendingForm());
+            assertEquals(1,second.survivalSteam().pendingAsh().getCount());
+            assertEquals(2,second.survivalSteam().playerExtract().getCount()); // Ash first, then fuel exactly once.
+            assertEquals(2,second.survivalSteam().playerExtract().getCount());
+            assertTrue(second.survivalSteam().playerExtract().isEmpty());
+        } else assertNotNull(second.fluidHandler(Direction.DOWN));
+    }
+
+    @org.junit.jupiter.params.ParameterizedTest
     @org.junit.jupiter.params.provider.ValueSource(ints = {1102, 1199})
     void legacySolidSchemasPreservePreviouslyVisibleAshInsteadOfGuessingFromCurrentFuel(int id) {
         for (int schema : new int[]{1, 2}) {
