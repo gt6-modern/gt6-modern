@@ -162,7 +162,7 @@ public final class B02ToolManufacturingRecipeProvider implements DataProvider {
         tachometerKeys.add("C", binding(redstone));
         tachometer.add("key", tachometerKeys);
         tachometer.add("result", result("gt6modern:standalone_multi_item_random_tools_10004"));
-        return CompletableFuture.allOf(liquidMotorRecipes(cache), leadTableRecipes(cache), electricalRecipes(cache), thermometerRecipe(cache), mortarRecipes(cache), save(cache, "handheld_tachometer", tachometer), save(cache, "stone_hardhammer", stone),
+        return CompletableFuture.allOf(hotFluidGeneratorRecipes(cache), liquidMotorRecipes(cache), leadTableRecipes(cache), electricalRecipes(cache), thermometerRecipe(cache), mortarRecipes(cache), save(cache, "handheld_tachometer", tachometer), save(cache, "stone_hardhammer", stone),
             save(cache, "iron_hammer_head", head), save(cache, "iron_hardhammer", iron),
             save(cache, "stone_anvil", anvil), save(cache, "flint_knife", knife),
             save(cache, "iron_file_head", fileHead), save(cache, "iron_file", file),
@@ -170,6 +170,42 @@ public final class B02ToolManufacturingRecipeProvider implements DataProvider {
             save(cache, "iron_screwdriver_head", screwdriverHead), save(cache, "iron_screwdriver", screwdriver),
             save(cache, "iron_saw_head", sawHead), save(cache, "iron_saw", saw),
             save(cache, "iron_bolt", bolt), save(cache, "iron_screw", screw), save(cache, "iron_wirecutter", wirecutter));
+    }
+
+    private CompletableFuture<?> hotFluidGeneratorRecipes(CachedOutput cache) {
+        int[] ids = {9103, 9107, 9108, 9109, 9153, 9157, 9158, 9159};
+        int[] lines = {709, 710, 711, 712, 714, 715, 716, 717};
+        String[] casings = {"invar", "tungsten", "tungstensteel", "tantalum_hafnium_carbide"};
+        var saves = new java.util.ArrayList<CompletableFuture<?>>();
+        for (int i = 0; i < ids.length; i++) {
+            var recipe = shaped("src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
+                lines[i], "MultiTileEntityGeneratorHotFluid", List.of("PCP", "OwO", "PMP"), false);
+            var keys = new JsonObject();
+            keys.add("P", material("lead", i < 4 ? "plate" : "plate_quadruple"));
+            String casingForm = i < 4 ? "casing_machine" : "casing_machine_quadruple";
+            if (i % 4 == 1) {
+                var members = new JsonArray();
+                for (var member : RuleMaterialProfiles.members("W")) {
+                    members.add(material(member.materialId().value().path(), casingForm).get("ingredient"));
+                }
+                keys.add("M", binding(members));
+            } else keys.add("M", material(casings[i % 4], casingForm));
+            String plateForm = i < 4 ? "plate_double" : "plate_dense";
+            if (i % 4 == 0) {
+                var members = new JsonArray();
+                for (var member : RuleMaterialProfiles.members("Cu")) {
+                    members.add(material(member.materialId().value().path(), plateForm).get("ingredient"));
+                }
+                keys.add("C", binding(members));
+            } else keys.add("C", material("annealed_copper", plateForm));
+            keys.add("O", item("gt6modern:transport/fluid_pipe/" + (i < 4 ? 26101 : 26103)));
+            keys.add("w", tool("craftingToolWrench"));
+            recipe.add("key", keys);
+            recipe.add("result", result("gt6modern:machine/burning_box_generator/" + ids[i]));
+            saves.add(DataProvider.saveStable(cache, recipe, output.getOutputFolder(PackOutput.Target.DATA_PACK)
+                .resolve("gt6modern/recipe/b03/hot_fluid_generator_" + ids[i] + ".json")));
+        }
+        return CompletableFuture.allOf(saves.toArray(CompletableFuture[]::new));
     }
 
     private CompletableFuture<?> liquidMotorRecipes(CachedOutput cache) {
