@@ -48,7 +48,7 @@ public final class B03BrickBurningBoxGameTests {
     }
     @GameTest(template=TEMPLATE,timeoutTicks=200)
     public static void paidBrickBoxRecipesAndInvalidInputs(GameTestHelper helper){
-        var player=GameTestPlayers.create(helper);player.setGameMode(GameType.SURVIVAL);var menu=bench(helper,player);
+        var player=GameTestPlayers.create(helper);player.setGameMode(GameType.SURVIVAL);player.getAbilities().instabuild=false;var menu=bench(helper,player);
         take(menu,player,Items.FIRE_CHARGE);take(menu,player,Items.FLINT_AND_STEEL);
         for(int missing=0;missing<9;missing++){
             for(int slot=0;slot<9;slot++)menu.getSlot(slot+1).set(slot==missing?ItemStack.EMPTY:new ItemStack(slot==7?Items.FIRE_CHARGE:Items.BRICK));
@@ -60,7 +60,7 @@ public final class B03BrickBurningBoxGameTests {
     }
     @GameTest(template=TEMPLATE,timeoutTicks=400)
     public static void acquiredBrickBoxConsumesCoalAndPowersActualBoilerTurbine(GameTestHelper helper){
-        var player=GameTestPlayers.create(helper);player.setGameMode(GameType.SURVIVAL);var level=helper.getLevel();
+        var player=GameTestPlayers.create(helper);player.setGameMode(GameType.SURVIVAL);player.getAbilities().instabuild=false;var level=helper.getLevel();
         var paid=take(bench(helper,player),player,Items.FIRE_CHARGE);var pos=helper.absolutePos(new BlockPos(3,2,3));
         level.setBlockAndUpdate(pos,Blocks.AIR.defaultBlockState());level.setBlockAndUpdate(pos.east(),Blocks.STONE.defaultBlockState());
         player.setPos(pos.getCenter().add(0,0,2));player.setItemInHand(InteractionHand.MAIN_HAND,paid);
@@ -68,12 +68,13 @@ public final class B03BrickBurningBoxGameTests {
         require(((BlockItem)paid.getItem()).place(new BlockPlaceContext(player,InteractionHand.MAIN_HAND,paid,hit)).consumesAction()&&paid.isEmpty(),"unpaid placement");
         var box=(MachineBlockEntity)level.getBlockEntity(pos);var face=box.getBlockState().getValue(HorizontalDirectionalBlock.FACING);
         level.setBlockAndUpdate(pos.relative(face),Blocks.AIR.defaultBlockState());
+        var worker=helper.makeMockPlayer(GameType.SURVIVAL);
         var block=(MachineBlock)box.getBlockState().getBlock();var frontHit=new BlockHitResult(Vec3.atCenterOf(pos),face,pos,false);
-        player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.COAL,32));
-        block.useItemOn(player.getMainHandItem(),box.getBlockState(),level,pos,player,InteractionHand.MAIN_HAND,frontHit);
-        require(player.getMainHandItem().isEmpty(),"coal unpaid");
-        player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.FLINT_AND_STEEL));
-        block.useItemOn(player.getMainHandItem(),box.getBlockState(),level,pos,player,InteractionHand.MAIN_HAND,frontHit);
+        worker.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.COAL,32));
+        var activation=block.useItemOn(worker.getMainHandItem(),box.getBlockState(),level,pos,worker,InteractionHand.MAIN_HAND,frontHit);
+        require(worker.getMainHandItem().isEmpty(),"coal unpaid: result="+activation+" mayBuild="+worker.mayBuild()+" creative="+worker.isCreative()+" held="+worker.getMainHandItem()+" fuel="+box.survivalSteam().box.snapshot().fuelCount());
+        worker.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.FLINT_AND_STEEL));
+        block.useItemOn(worker.getMainHandItem(),box.getBlockState(),level,pos,worker,InteractionHand.MAIN_HAND,frontHit);
         require(box.survivalSteam().box.snapshot().burning(),"ignition failed");
         level.setBlockAndUpdate(pos.above(),Gt6Blocks.machineBlocks().get(ResourceLocation.parse("gt6modern:machine/boiler_tank/1202")).get().defaultBlockState());
         level.setBlockAndUpdate(pos.above(2),Gt6Blocks.machineBlocks().get(ResourceLocation.parse("gt6modern:machine/energy_converter/1512")).get().defaultBlockState().setValue(BlockStateProperties.FACING,Direction.UP));

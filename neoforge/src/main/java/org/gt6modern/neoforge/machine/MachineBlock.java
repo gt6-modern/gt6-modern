@@ -362,7 +362,7 @@ public class MachineBlock extends BaseEntityBlock {
                 net.minecraft.world.item.ItemStack extracted = runtime.playerExtract();
                 if (!extracted.isEmpty()) {
                     player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, extracted);
-                    if (hotAsh) player.hurt(level.damageSources().hotFloor(), 1.2f);
+                    if (hotAsh) player.hurt(level.damageSources().hotFloor(), entry.legacyId() == 1199 ? 1.0f : 1.2f);
                 }
             }
             return InteractionResult.sidedSuccess(level.isClientSide);

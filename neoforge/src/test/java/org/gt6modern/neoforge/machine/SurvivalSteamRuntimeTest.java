@@ -24,6 +24,19 @@ class SurvivalSteamRuntimeTest {
     }
 
     @Test
+    void brick1199RoundTripsPaidFuelAndRejectsBronzeState() {
+        var box = machine(1199);
+        assertTrue(box.itemHandler(Direction.UP).insertItem(0, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.COAL, 2), false).isEmpty());
+        box.survivalSteam().ignite(); box.survivalSteam().box.tick(true);
+        var saved = new net.minecraft.nbt.CompoundTag(); box.saveAdditional(saved, registries());
+        var restored = machine(1199); restored.loadAdditional(saved, registries());
+        assertEquals(box.survivalSteam().box.snapshot(), restored.survivalSteam().box.snapshot());
+        var before = restored.survivalSteam().box.snapshot();
+        var bad=saved.copy();bad.getCompound("gt6modern_machine").getCompound("survival_steam").putString("kind", "solid_bronze");
+        restored.loadAdditional(bad, registries());assertEquals(before,restored.survivalSteam().box.snapshot());
+    }
+
+    @Test
     void solidBurningBoxHasRealFuelAndAshInventory() {
         // A catalog shell without a fuel inventory cannot implement fuel consumption.
         MachineBlockEntity box = machine(1102);

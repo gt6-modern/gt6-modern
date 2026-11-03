@@ -5,7 +5,7 @@ import java.util.Objects;
 import org.gt6modern.core.fuel.SolidFuels;
 
 /**
- * Bronze 1102 semantics from MultiTileEntityGeneratorSolid. P12-F06 S3 makes
+ * Bronze 1102 and brick 1199 semantics from MultiTileEntityGeneratorSolid. P12-F06 S3 makes
  * the box fuel-map driven: the M1 {@code Fuel} enum collapses into the
  * reviewed solid-fuel rows ({@link SolidFuels}, the eleven legacy burning
  * materials of MT.java L1521-1531), and the per-item heat anchors to the
