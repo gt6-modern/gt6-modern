@@ -99,7 +99,7 @@ public final class SolidBurningBox {
         int fuel = state.fuelCount, ash = state.ashCount, pending = state.pendingAsh;
         String ashMaterial = state.ashMaterial, pendingMaterial = state.pendingMaterial;
         if (burnFront) {
-            if (pending > 0 && ash < 64 && (ash == 0 || ashMaterial.equals(pendingMaterial))) {
+            if (pending > 0 && ash + pending <= 64 && (ash == 0 || ashMaterial.equals(pendingMaterial))) {
                 ashMaterial = pendingMaterial;
                 ash += pending;
                 pending = 0;

@@ -1,0 +1,36 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "B": {
+      "ingredient": {
+        "item": "minecraft:brick"
+      }
+    },
+    "F": {
+      "ingredient": [
+        {
+          "item": "minecraft:flint_and_steel"
+        },
+        {
+          "item": "minecraft:fire_charge"
+        }
+      ]
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "BBB",
+    "BBB",
+    "BFB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:machine/burning_box_generator/1199"
+  },
+  "source": {
+    "legacyLines": "519",
+    "legacyPath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
+    "legacySymbol": "MultiTileEntityGeneratorBrick",
+    "sourceEntryKey": "source/src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java#L519#MultiTileEntityGeneratorBrick@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}

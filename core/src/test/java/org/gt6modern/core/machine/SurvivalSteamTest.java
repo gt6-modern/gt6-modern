@@ -19,6 +19,16 @@ class SurvivalSteamTest {
         assertEquals(box.snapshot(), restored.snapshot());
     }
 
+    @Test void brick1199LeavesPendingAshWhenWholeStackCannotFit() {
+        var box = new SolidBurningBox(1199);
+        box.restore(new SolidBurningBox.Snapshot(2, "gt6modern:coal", "dust", 1,
+            "gt6modern:dark_ashes", 63, "gt6modern:dark_ashes", 2, 16, true));
+        assertEquals(16, box.tick(true).heat());
+        assertEquals(63, box.snapshot().ashCount());
+        assertEquals(2, box.snapshot().pendingAsh());
+        assertEquals(1, box.snapshot().fuelCount());
+    }
+
     @Test void restoredOverpressureIsAHazardInsteadOfAnOverflowingConversion() {
         SteamBoiler boiler = new SteamBoiler();
         boiler.restore(new SteamBoiler.Snapshot(1, 80, 1, false, 509920, 10000, 128));
