@@ -117,7 +117,7 @@ final class SurvivalSteamRuntime {
     ItemStack pendingAsh() {
         if (box == null) return ItemStack.EMPTY;
         SolidBurningBox.Snapshot s = box.snapshot();
-        return ashStack(s.pendingMaterial(), s.pendingAsh());
+        return ashStack(s.pendingMaterial(), s.pendingForm(), s.pendingAsh());
     }
 
     private final IItemHandler inventory = new IItemHandler() {
@@ -126,7 +126,7 @@ final class SurvivalSteamRuntime {
             checkSlot(slot);
             SolidBurningBox.Snapshot s = box.snapshot();
             return slot == 0 ? fuelStack(s.fuelMaterial(), s.fuelForm(), s.fuelCount())
-                : ashStack(s.ashMaterial(), s.ashCount());
+                : ashStack(s.ashMaterial(), s.ashForm(), s.ashCount());
         }
         public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
             checkSlot(slot);
@@ -142,9 +142,10 @@ final class SurvivalSteamRuntime {
             checkSlot(slot);
             if (slot != 1) return ItemStack.EMPTY;
             String ashMaterial = box.snapshot().ashMaterial();
+            String ashForm = box.snapshot().ashForm();
             int extracted = box.extractAsh(amount, simulate);
             if (!simulate && extracted > 0) changed.run();
-            return ashStack(ashMaterial, extracted);
+            return ashStack(ashMaterial, ashForm, extracted);
         }
         public int getSlotLimit(int slot) { checkSlot(slot); return 64; }
         public boolean isItemValid(int slot, ItemStack stack) { checkSlot(slot); return slot == 0 && fuel(stack) != null; }
@@ -173,14 +174,9 @@ final class SurvivalSteamRuntime {
         if (VANILLA_CHARCOAL_FORM.equals(form)) return new ItemStack(Items.CHARCOAL, amount);
         return MaterialFormStacks.create(MaterialId.parse(material), form, amount);
     }
-    private static ItemStack ashStack(String ashMaterial, int amount) {
-        if (ashMaterial == null || amount <= 0) return ItemStack.EMPTY;
-        for (SolidFuels.Row row : SolidFuels.rows()) {
-            if (row.hasAsh() && row.ashMaterial().toString().equals(ashMaterial)) {
-                return MaterialFormStacks.create(MaterialId.parse(ashMaterial), row.ashForm(), amount);
-            }
-        }
-        return ItemStack.EMPTY;
+    private static ItemStack ashStack(String material, String form, int amount) {
+        if (material == null || form == null || amount <= 0) return ItemStack.EMPTY;
+        return MaterialFormStacks.create(MaterialId.parse(material), form, amount);
     }
     private final IFluidHandler water = new IFluidHandler() {
         public int getTanks() { return 1; }
@@ -217,13 +213,15 @@ final class SurvivalSteamRuntime {
 
     CompoundTag save() {
         CompoundTag tag = new CompoundTag();
-        tag.putInt("schema", 2);
+        tag.putInt("schema", box != null ? 3 : 2);
         if (box != null) {
             var s = box.snapshot();
             tag.putString("kind", legacyId == 1199 ? "solid_brick" : "solid_bronze");
             tag.putString("fuel", orEmpty(s.fuelMaterial())); tag.putString("fuel_form", orEmpty(s.fuelForm()));
             tag.putInt("fuel_count", s.fuelCount());
+            tag.putString("ash_form", orEmpty(s.ashForm()));
             tag.putString("ash", orEmpty(s.ashMaterial())); tag.putInt("ash_count", s.ashCount());
+            tag.putString("pending_form", orEmpty(s.pendingForm()));
             tag.putString("pending_type", orEmpty(s.pendingMaterial())); tag.putInt("pending_ash", s.pendingAsh());
             tag.putLong("heat", s.heat()); tag.putBoolean("burning", s.burning());
         } else {
@@ -237,10 +235,10 @@ final class SurvivalSteamRuntime {
     void load(CompoundTag tag) {
         require(tag, "schema", Tag.TAG_INT); require(tag, "kind", Tag.TAG_STRING); require(tag, "heat", Tag.TAG_LONG);
         int schema = tag.getInt("schema");
-        if (schema != 1 && schema != 2) throw new IllegalArgumentException("unsupported steam schema");
+        if (schema != 1 && schema != 2 && !(box != null && schema == 3)) throw new IllegalArgumentException("unsupported steam schema");
         if (box != null) {
             if (!tag.getString("kind").equals(legacyId == 1199 ? "solid_brick" : "solid_bronze")) throw new IllegalArgumentException("foreign solid state");
-            if (schema == 1) loadLegacySolid(tag); else loadSolid(tag);
+            if (schema == 1) loadLegacySolid(tag); else loadSolid(tag, schema);
         } else {
             if (!tag.getString("kind").equals("boiler_bronze")) throw new IllegalArgumentException("foreign boiler state");
             for (String key : new String[]{"water", "efficiency", "cooldown"}) require(tag,key,Tag.TAG_INT);
@@ -249,14 +247,18 @@ final class SurvivalSteamRuntime {
                 tag.getBoolean("distilled"), tag.getLong("steam"), tag.getInt("efficiency"), tag.getInt("cooldown")));
         }
     }
-    private void loadSolid(CompoundTag tag) {
+    private void loadSolid(CompoundTag tag, int schema) {
         for (String key : new String[]{"fuel", "fuel_form", "ash", "pending_type"}) require(tag,key,Tag.TAG_STRING);
         for (String key : new String[]{"fuel_count", "ash_count", "pending_ash"}) require(tag,key,Tag.TAG_INT);
         require(tag,"burning",Tag.TAG_BYTE);
-        box.restore(new SolidBurningBox.Snapshot(2, emptyToNull(tag.getString("fuel")),
+        if (schema == 3) {
+            require(tag, "ash_form", Tag.TAG_STRING); require(tag, "pending_form", Tag.TAG_STRING);
+        }
+        String ash = emptyToNull(tag.getString("ash")), pending = emptyToNull(tag.getString("pending_type"));
+        box.restore(new SolidBurningBox.Snapshot(3, emptyToNull(tag.getString("fuel")),
             emptyToNull(tag.getString("fuel_form")), tag.getInt("fuel_count"),
-            emptyToNull(tag.getString("ash")), tag.getInt("ash_count"),
-            emptyToNull(tag.getString("pending_type")), tag.getInt("pending_ash"),
+            ash, schema == 3 ? emptyToNull(tag.getString("ash_form")) : legacyAshForm(ash), tag.getInt("ash_count"),
+            pending, schema == 3 ? emptyToNull(tag.getString("pending_form")) : legacyAshForm(pending), tag.getInt("pending_ash"),
             tag.getLong("heat"), tag.getBoolean("burning")));
     }
     /** Schema 1 saves carry the M1 Fuel enum names; M1 stacks were vanilla coal/charcoal only. */
@@ -266,12 +268,19 @@ final class SurvivalSteamRuntime {
         require(tag,"burning",Tag.TAG_BYTE);
         int fuelCount = tag.getInt("fuel_count");
         String fuel = migrateLegacyFuel(tag.getString("fuel"));
-        box.restore(new SolidBurningBox.Snapshot(2, fuelCount > 0 ? fuel : null,
+        box.restore(new SolidBurningBox.Snapshot(3, fuelCount > 0 ? fuel : null,
             fuelCount > 0 ? legacyForm(fuel) : null, fuelCount,
             tag.getInt("ash_count") > 0 ? migrateLegacyAsh(tag.getString("ash")) : null,
-            tag.getInt("ash_count"),
+            tag.getInt("ash_count") > 0 ? "dust_small" : null, tag.getInt("ash_count"),
             tag.getInt("pending_ash") > 0 ? migrateLegacyAsh(tag.getString("pending_type")) : null,
+            tag.getInt("pending_ash") > 0 ? "dust_small" : null,
             tag.getInt("pending_ash"), tag.getLong("heat"), tag.getBoolean("burning")));
+    }
+    /** Schema 2 lost the originating form. Preserve its old visible output; never guess from current fuel. */
+    private static String legacyAshForm(String material) {
+        if (material == null) return null;
+        if (material.equals("gt6modern:ashes") || material.equals("gt6modern:dark_ashes")) return "dust_small";
+        throw new IllegalArgumentException("unknown legacy ash material");
     }
     private static String legacyForm(String material) {
         return "gt6modern:charcoal".equals(material) ? VANILLA_CHARCOAL_FORM : VANILLA_COAL_FORM;

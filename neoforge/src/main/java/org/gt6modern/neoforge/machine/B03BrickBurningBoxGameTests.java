@@ -89,4 +89,93 @@ public final class B03BrickBurningBoxGameTests {
         require(box.survivalSteam().box.snapshot().fuelCount()<32&&boiler.survivalSteam().boiler.snapshot().water()<3000,"fuel or water not spent");
         helper.succeed();
     }
+
+    @GameTest(template=TEMPLATE,timeoutTicks=100)
+    public static void validationAshDestruction1102coalcokePending(GameTestHelper helper) { validationAshDrop(helper,1102,"coal_coke","tiny_dust",false); }
+
+    @GameTest(template=TEMPLATE,timeoutTicks=100)
+    public static void validationAshDestruction1102coalcokeStored(GameTestHelper helper) { validationAshDrop(helper,1102,"coal_coke","tiny_dust",true); }
+
+    @GameTest(template=TEMPLATE,timeoutTicks=100)
+    public static void validationAshDestruction1102prismanePending(GameTestHelper helper) { validationAshDrop(helper,1102,"prismane","dust",false); }
+
+    @GameTest(template=TEMPLATE,timeoutTicks=100)
+    public static void validationAshDestruction1102prismaneStored(GameTestHelper helper) { validationAshDrop(helper,1102,"prismane","dust",true); }
+
+    @GameTest(template=TEMPLATE,timeoutTicks=100)
+    public static void validationAshDestruction1199coalcokePending(GameTestHelper helper) { validationAshDrop(helper,1199,"coal_coke","tiny_dust",false); }
+
+    @GameTest(template=TEMPLATE,timeoutTicks=100)
+    public static void validationAshDestruction1199coalcokeStored(GameTestHelper helper) { validationAshDrop(helper,1199,"coal_coke","tiny_dust",true); }
+
+    @GameTest(template=TEMPLATE,timeoutTicks=100)
+    public static void validationAshDestruction1199prismanePending(GameTestHelper helper) { validationAshDrop(helper,1199,"prismane","dust",false); }
+
+    @GameTest(template=TEMPLATE,timeoutTicks=100)
+    public static void validationAshDestruction1199prismaneStored(GameTestHelper helper) { validationAshDrop(helper,1199,"prismane","dust",true); }
+
+    private static void validationAshDrop(GameTestHelper helper,int id,String fuel,String form,boolean stored) {
+        var level=helper.getLevel(); var pos=helper.absolutePos(new BlockPos(3,2,3));
+        level.setBlockAndUpdate(pos,Gt6Blocks.machineBlocks().get(ResourceLocation.parse("gt6modern:machine/burning_box_generator/"+id)).get().defaultBlockState());
+        var box=(MachineBlockEntity)level.getBlockEntity(pos);
+        var input=org.gt6modern.neoforge.item.MaterialFormStacks.create(org.gt6modern.core.material.MaterialId.parse("gt6modern:"+fuel),"dust",1);
+        require(box.itemHandler(Direction.UP).insertItem(0,input,false).isEmpty(),"real fuel accepted");
+        box.survivalSteam().ignite(); box.survivalSteam().box.tick(true);
+        if(stored) for(int i=0;i<30000;i++) box.survivalSteam().box.tick(true);
+        require((stored?box.survivalSteam().box.snapshot().ashCount():box.survivalSteam().box.snapshot().pendingAsh())==1,"paid ash produced");
+        level.setBlockAndUpdate(pos,Blocks.AIR.defaultBlockState());
+        var drops=level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,new AABB(pos).inflate(1));
+        var expected=org.gt6modern.neoforge.item.MaterialFormStacks.create(org.gt6modern.core.material.MaterialId.parse("gt6modern:dark_ashes"),form,1);
+        require(drops.size()==1&&ItemStack.matches(drops.getFirst().getItem(),expected),"wrong actual destruction drop: "+drops.stream().map(e->e.getItem().toString()).toList()+" expected "+expected);
+        helper.succeed();
+    }
+
+    @GameTest(template=TEMPLATE,timeoutTicks=1000,batch="solid_ash_lifecycle")
+    public static void ashPhysicalUnload1102coalcoke(GameTestHelper helper) {
+        assertAshPhysicalUnload(helper,1102,"coal_coke",60000);
+    }
+
+    @GameTest(template=TEMPLATE,timeoutTicks=1000,batch="solid_ash_lifecycle")
+    public static void ashPhysicalUnload1102prismane(GameTestHelper helper) {
+        assertAshPhysicalUnload(helper,1102,"prismane",180000);
+    }
+
+    @GameTest(template=TEMPLATE,timeoutTicks=1000,batch="solid_ash_lifecycle")
+    public static void ashPhysicalUnload1199coalcoke(GameTestHelper helper) {
+        assertAshPhysicalUnload(helper,1199,"coal_coke",20000);
+    }
+
+    @GameTest(template=TEMPLATE,timeoutTicks=1000,batch="solid_ash_lifecycle")
+    public static void ashPhysicalUnload1199prismane(GameTestHelper helper) {
+        assertAshPhysicalUnload(helper,1199,"prismane",60000);
+    }
+    private static void assertAshPhysicalUnload(GameTestHelper helper,int id,String fuel,long heat) {
+        var level=helper.getLevel();
+        var pos=new BlockPos(954000+(id-1102)*32+(fuel.equals("prismane")?16:0),200,954000);
+        var cp=new net.minecraft.world.level.ChunkPos(pos); var cache=level.getChunkSource();
+        var oldChunk=level.getChunk(cp.x,cp.z);
+        require(level.isEmptyBlock(pos),"fresh lifecycle fixture required");
+        level.setBlockAndUpdate(pos,Gt6Blocks.machineBlocks().get(ResourceLocation.parse("gt6modern:machine/burning_box_generator/"+id)).get().defaultBlockState());
+        var old=(MachineBlockEntity)level.getBlockEntity(pos);
+        var front=old.getBlockState().getValue(HorizontalDirectionalBlock.FACING);
+        level.setBlockAndUpdate(pos.relative(front),Blocks.AIR.defaultBlockState());
+        require(!level.isPositionEntityTicking(pos),"fixture must not tick naturally");
+        var input=org.gt6modern.neoforge.item.MaterialFormStacks.create(org.gt6modern.core.material.MaterialId.parse("gt6modern:"+fuel),"dust",2);
+        require(old.itemHandler(Direction.UP).insertItem(0,input,false).isEmpty(),"paid fuel insertion");
+        old.survivalSteam().ignite(); MachineBlockEntity.serverTick(level,pos,old.getBlockState(),old);
+        var expected=old.survivalSteam().box.snapshot();
+        require(expected.heat()==heat&&expected.fuelCount()==1&&expected.pendingAsh()==1,"paid combustion state");
+        require(expected.pendingForm().equals(fuel.equals("coal_coke")?"tiny_dust":"dust"),"exact pending form");
+        cache.save(true);
+        helper.startSequence().thenWaitUntil(()->require(cache.getChunkNow(cp.x,cp.z)==null&&old.isRemoved(),"waiting physical eviction"))
+            .thenExecute(()->{
+                var chunk=level.getChunk(cp.x,cp.z); var fresh=(MachineBlockEntity)level.getBlockEntity(pos);
+                require(chunk!=oldChunk&&fresh!=null&&fresh!=old,"distinct disk-loaded identities");
+                require(expected.equals(fresh.survivalSteam().box.snapshot()),"disk reload changed paid state or ash form");
+                MachineBlockEntity.serverTick(level,pos,fresh.getBlockState(),fresh);
+                var after=fresh.survivalSteam().box.snapshot();
+                require(after.heat()==heat-(id==1102?24:16)&&after.fuelCount()==1&&after.pendingForm().equals(expected.pendingForm()),"reload changed form or repeated burn");
+                level.removeBlock(pos,false);
+            }).thenSucceed();
+    }
 }

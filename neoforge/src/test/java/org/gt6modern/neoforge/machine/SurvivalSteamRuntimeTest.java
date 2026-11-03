@@ -13,6 +13,110 @@ import org.junit.jupiter.api.Test;
 /** Production boundaries required by legacy GeneratorSolid and BoilerTank. */
 class SurvivalSteamRuntimeTest {
     @org.junit.jupiter.params.ParameterizedTest
+    @org.junit.jupiter.params.provider.ValueSource(ints = {1102, 1199})
+    void legacySolidSchemasPreservePreviouslyVisibleAshInsteadOfGuessingFromCurrentFuel(int id) {
+        for (int schema : new int[]{1, 2}) {
+            var runtime = machine(id).survivalSteam();
+            var old = runtime.save(); old.putInt("schema", schema);
+            old.remove("ash_form"); old.remove("pending_form");
+            old.putString("fuel", schema == 1 ? "coal" : "gt6modern:prismane");
+            old.putString("fuel_form", "dust"); old.putInt("fuel_count", 1);
+            old.putString("ash", schema == 1 ? "coal" : "gt6modern:dark_ashes"); old.putInt("ash_count", 2);
+            old.putString("pending_type", schema == 1 ? "charcoal" : "gt6modern:dark_ashes"); old.putInt("pending_ash", 1);
+            runtime.load(old);
+            assertEquals("dust_small", runtime.box.snapshot().ashForm());
+            assertEquals("dust_small", runtime.box.snapshot().pendingForm());
+            assertEquals(2, runtime.box.snapshot().ashCount());
+            assertEquals(1, runtime.box.snapshot().pendingAsh());
+            var current = runtime.save(); assertEquals(3, current.getInt("schema"));
+            var restored = machine(id).survivalSteam(); restored.load(current);
+            assertEquals(runtime.box.snapshot(), restored.box.snapshot());
+            assertTrue(net.minecraft.world.item.ItemStack.matches(runtime.pendingAsh(), restored.pendingAsh()));
+            assertTrue(net.minecraft.world.item.ItemStack.matches(runtime.playerExtract(), restored.playerExtract()));
+        }
+        assertEquals(2, machine(1202).survivalSteam().save().getInt("schema"));
+    }
+
+    @org.junit.jupiter.params.ParameterizedTest
+    @org.junit.jupiter.params.provider.ValueSource(ints = {1102, 1199})
+    void malformedAshFormsCannotPartiallyReplaceExistingState(int id) {
+        var runtime = machine(id).survivalSteam();
+        runtime.box.insert("gt6modern:coal_coke", "dust", 1, false); runtime.ignite(); runtime.box.tick(true);
+        var before = runtime.box.snapshot(); var saved = runtime.save();
+        for (String field : new String[]{"ash_form", "pending_form"}) {
+            var missing = saved.copy(); missing.remove(field);
+            assertThrows(IllegalArgumentException.class, () -> runtime.load(missing));
+            assertEquals(before, runtime.box.snapshot());
+        }
+        var invalid = saved.copy(); invalid.putString("pending_form", "ingot");
+        assertThrows(IllegalArgumentException.class, () -> runtime.load(invalid));
+        assertEquals(before, runtime.box.snapshot());
+        var oldUnknown = saved.copy(); oldUnknown.putInt("schema", 2); oldUnknown.putString("pending_type", "gt6modern:unknown");
+        assertThrows(IllegalArgumentException.class, () -> runtime.load(oldUnknown));
+        assertEquals(before, runtime.box.snapshot());
+    }
+
+    @org.junit.jupiter.params.ParameterizedTest
+    @org.junit.jupiter.params.provider.CsvSource({"1102, coal_coke, tiny_dust", "1199, coal_coke, tiny_dust", "1102, prismane, dust", "1199, prismane, dust"})
+    void ashFormReproPendingSaveInventoryExtractionAndRemovalPayload(int id, String fuel, String form) {
+        var box = machine(id);
+        var input = org.gt6modern.neoforge.item.MaterialFormStacks.create(
+            org.gt6modern.core.material.MaterialId.parse("gt6modern:" + fuel), "dust", 1);
+        assertTrue(box.itemHandler(Direction.UP).insertItem(0, input, false).isEmpty());
+        var runtime = box.survivalSteam();
+        runtime.ignite(); runtime.box.tick(true);
+        var expected = org.gt6modern.neoforge.item.MaterialFormStacks.create(
+            org.gt6modern.core.material.MaterialId.parse("gt6modern:dark_ashes"), form, 1);
+        var pending = runtime.pendingAsh(); // MachineBlock.onRemove uses this exact payload.
+        var saved = new net.minecraft.nbt.CompoundTag(); box.saveAdditional(saved, registries());
+        var restored = machine(id); restored.loadAdditional(saved, registries());
+        var restoredPending = restored.survivalSteam().pendingAsh();
+        for (int i = 0; i < 30000; i++) restored.survivalSteam().box.tick(true);
+        var stored = restored.itemHandler(Direction.UP).getStackInSlot(1).copy();
+        var storedSave = new net.minecraft.nbt.CompoundTag(); restored.saveAdditional(storedSave, registries());
+        var finalOwner = machine(id); finalOwner.loadAdditional(storedSave, registries());
+        var recovered = finalOwner.itemHandler(Direction.UP).extractItem(1, 64, false);
+        assertAll(
+            () -> assertTrue(net.minecraft.world.item.ItemStack.matches(expected, pending), "pending destruction payload: " + pending + " expected " + expected),
+            () -> assertTrue(net.minecraft.world.item.ItemStack.matches(expected, restoredPending), "pending save reload"),
+            () -> assertTrue(net.minecraft.world.item.ItemStack.matches(expected, stored), "output inventory and destruction payload"),
+            () -> assertTrue(net.minecraft.world.item.ItemStack.matches(expected, recovered), "saved output extraction")
+        );
+    }
+
+    @org.junit.jupiter.params.ParameterizedTest
+    @org.junit.jupiter.params.provider.ValueSource(ints = {1102, 1199})
+    void ashFormReproDifferentFormsMustKeepPendingBackpressure(int id) {
+        var host = machine(id);
+        var box = host.survivalSteam().box;
+        box.insert("gt6modern:coal_coke", "dust", 1, false); box.ignite();
+        for (int i = 0; i < 30000; i++) box.tick(true);
+        assertEquals(1, box.snapshot().ashCount());
+        box.insert("gt6modern:prismane", "dust", 1, false); box.ignite(); box.tick(true);
+        box.insert("gt6modern:coal", "dust", 1, false);
+        for (int i = 0; i < 30000; i++) box.tick(true);
+        var state = box.snapshot();
+        assertAll(
+            () -> assertEquals(1, state.ashCount(), "different ash forms must not stack"),
+            () -> assertEquals(1, state.pendingAsh(), "incompatible pending ash must remain"),
+            () -> assertEquals(1, state.fuelCount(), "pending mismatch must block next fuel")
+        );
+        assertEquals("tiny_dust", state.ashForm());
+        assertEquals("dust", state.pendingForm());
+        var saved = new net.minecraft.nbt.CompoundTag(); host.saveAdditional(saved, registries());
+        var restored = machine(id); restored.loadAdditional(saved, registries());
+        assertEquals(state, restored.survivalSteam().box.snapshot());
+        var taken = restored.survivalSteam().playerExtract();
+        var expected = org.gt6modern.neoforge.item.MaterialFormStacks.create(
+            org.gt6modern.core.material.MaterialId.parse("gt6modern:dark_ashes"), "tiny_dust", 1);
+        assertTrue(net.minecraft.world.item.ItemStack.matches(expected, taken));
+        restored.survivalSteam().ignite(); restored.survivalSteam().box.tick(true);
+        assertEquals("dust", restored.survivalSteam().box.snapshot().ashForm());
+        assertEquals("dust_small", restored.survivalSteam().box.snapshot().pendingForm());
+        assertEquals(0, restored.survivalSteam().box.snapshot().fuelCount());
+    }
+
+    @org.junit.jupiter.params.ParameterizedTest
     @org.junit.jupiter.params.provider.CsvSource({"1102, 1", "1102, 64", "1199, 1", "1199, 64"})
     void rejectedDifferentFuelFormSurvivesSaveAndPlayerExtraction(int id, int count) {
         var dust = org.gt6modern.neoforge.item.MaterialFormStacks.create(
