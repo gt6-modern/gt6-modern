@@ -10134,3 +10134,9 @@ GPTdot；基于 main `9d510b0cef7adfc0461447ffec627ac64b835def`，
 [1199 范围报告](../reports/B03-BRICK-BURNING-BOX-1199-SCOPE-2026-11-03.md)。
 范围普通审核合入并同步 main 后才能写产品；超出列出的路径或共享
 具名 hunk 必须先登记并协调。B03 整包仍未完成。
+
+### Historical B03 board row before 1199 registration
+
+The following is retained as history; the current row and merged #572 supersede its pending-state wording.
+
+| B03 完整动力与储能 | ACTIVE | GPTdot（八种 HOT 制造获取，范围待审） | `agent/dot/b03-hot-fluid-generator-acquisition-scope`，依赖 #564 `422ccc0593cc882e0ea107fa520da58b05994142`；产品待范围合入 | **2026-10-30 当前窗口：文末 HOT 制造获取15路径；#563 已合 main `427b2e22e32ed5e7945a63f7d5cb6513390ed278`。仅登记，未授权产品写入；保留 B04/#520/Lead 边界。以下原窗口保留为历史：** **2026-10-30 文档补充：#563 产品 e99fccb4e 冻结；仅追加 docs/DECISIONS.md 的独立 HOT/motor 覆板预校验决策，并更新已登记阶段报告引用，见文末补充窗口。父线程已协调 #562 DECISIONS 交接；无生产/测试/生成资源改动。以下原登记保留为历史：** 仅文末 30 路径及共享入口窄窗口：八身份、现有 11 行 HOT、岩浆双向适配、真实 HU 锅炉消费者与保存；派生资源朝向合同见文末。普通审核合入前不写产品；保留 B04 过温支线、#520 providers 与延期 Lead 色彩窗口。 | #557 液体马达获取已普通审核合入 684cb364，合并树等于已验证 6c7d816 产品树；5368 tests / 1083 XML、三项 native 见文末。制造、材质表现、上游化工仍属后续；不宣称整个 B03 完成。 | 2026-10-29 |
