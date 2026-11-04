@@ -13,3 +13,15 @@ Scope must receive ordinary independent review, merge and synchronization before
 ## Validation required
 
 Compile and run required full Java test/build checks against the final code tree; run the exact renamed/unchanged native method ID plus suitable targeted TPS and sensor-control regressions with real server tick sampling. Record source head/tree, commands, actual bound IDs and terminal outcomes. Report unrun full GameTest and multiplayer honestly; do not treat a full build as native test evidence or a stage as B04 completion.
+
+## Validation — 2026-11-04
+
+Code commit `6d2fd8d0a1a0b07556b7f329b49f8254a6bd027f`, tree `829a75a117091295b0135e601edc0789b02d69df`. Only the named GameTest method changed. Real paid assembly, natural Post sampling, the fixed reporting maximum, sampled panel values and actual all-side/lamp output remain; the expected `SMALLER` signal follows the current sampled panel value rather than assuming the sample is capped.
+
+- Java 21 `./gradlew :neoforge:compileJava --no-daemon --max-workers=1`: passed (1 task executed, 2 up-to-date).
+- Java 21 `./gradlew build --no-daemon --max-workers=1`: passed in 21m 6s (7 tasks executed, 49 up-to-date). Core and NeoForge XML contain 2,394 and 2,690 tests respectively, with zero failures, errors or skips; counts include reused tasks.
+- Java 21 `./gradlew test --no-daemon --max-workers=1`: passed (24 tasks up-to-date).
+- In an isolated real dedicated server, the following IDs were individually launched and each bound to its own structure and passed: `paidtpsmeterreadsnaturalservertickboundary`, `tpsmetercommitsonrealposttick`, `tpsmeterreplacementatpostprunesstaleoriginal`, `tpsmetersurfacesreadingontickboundary`, `paidchronometerreadsactualdaytimeandrestoresworld`. These receipts do not establish that the observed TPS reading exceeded 2,000; the existing deterministic core test `fasterPositiveWindowIsNotCappedAt2000` covers the uncapped formula.
+- Full GameTest and multiplayer were not run in this stage. The parent-reported 1,667-test run and 14 failures above remain historical context; this stage does not claim they all passed.
+
+This report-only update changes no code or test inputs; the named code-tree evidence applies to it. Independent ordinary Codex review is required on the updated PR head.
