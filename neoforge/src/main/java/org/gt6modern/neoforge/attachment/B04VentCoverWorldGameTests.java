@@ -213,7 +213,7 @@ public final class B04VentCoverWorldGameTests {
         }).thenWaitUntil(() -> p[0].await()).thenSucceed();
     }
 
-    @GameTest(template = TEMPLATE, timeoutTicks = 1000, batch = "b04_vent_dimensions")
+    @GameTest(template = TEMPLATE, timeoutTicks = 1000, batch = "b04_vent_catalog_pipe_contract")
     public static void b04vent_catalog_gas_admission_leak_overheat_and_separate_bronze_lane(GameTestHelper h) {
         var overworld = h.getLevel().getServer().getLevel(Level.OVERWORLD);
         var nether = h.getLevel().getServer().getLevel(Level.NETHER);
@@ -241,7 +241,7 @@ public final class B04VentCoverWorldGameTests {
         var ready = new Readiness(List.of(wood, rubber, bronze)); Probe[] p = new Probe[1];
         h.startSequence().thenWaitUntil(ready::visible).thenExecute(ready::drainEntityIo).thenWaitUntil(ready::ticked).thenExecute(() -> {
             boolean[] opened = {false}; int[] expected = {0};
-            p[0] = new Probe(h, 361, tick -> {
+            p[0] = new Probe(h, 360, tick -> {
                 if (!opened[0]) { signal(overworld, wood, Direction.UP, true); signal(nether, rubber, Direction.UP, true); signal(nether, bronze, Direction.UP, true); opened[0] = true; }
                 if (tick % 360 == 330) expected[0] = 900;
             }, tick -> {
