@@ -436,7 +436,11 @@ public final class B04FluidPipeThermalGameTests {
         for (Direction side : Direction.values()) {
             helper.setBlock(rel.relative(side), Blocks.AIR.defaultBlockState());
         }
-        // controlled independent runtime not natural block tick
+        FluidStack fixtureSteam = steamStack(300);
+        fixtureSteam.set(DataComponents.CUSTOM_NAME, Component.literal("duplicate tick " + UUID.randomUUID()));
+        var pool = org.gt6modern.neoforge.machine.EnderGarbageFluidPool.get(level);
+        int poolBefore = pool.drain(fixtureSteam.copyWithAmount(Integer.MAX_VALUE),
+                IFluidHandler.FluidAction.SIMULATE).getAmount();
         CatalogTransportBlockEntity owner = placeFluidPipe(helper, abs, definition);
         try {
             require(owner != null, "26123 entity was not placed");
@@ -448,7 +452,7 @@ public final class B04FluidPipeThermalGameTests {
                     new SideAttachmentComponent(Gt6Attachments.REGISTRY, () -> foreignChanged[0]++),
                     () -> foreignChanged[0]++, () -> false);
             IFluidHandler foreignHandler = foreign.fluidHandler(null);
-            require(foreignHandler.fill(steamStack(300), IFluidHandler.FluidAction.EXECUTE) == 300,
+            require(foreignHandler.fill(fixtureSteam, IFluidHandler.FluidAction.EXECUTE) == 300,
                     "foreign fixture fill failed");
             CompoundTag foreignBefore = foreign.save(registries);
             int foreignChangesBefore = foreignChanged[0];
@@ -458,7 +462,7 @@ public final class B04FluidPipeThermalGameTests {
 
             CatalogFluidPipeRuntime runtime = owner.fluidPipeRuntime();
             IFluidHandler handler = runtime.fluidHandler(null);
-            require(handler.fill(steamStack(300), IFluidHandler.FluidAction.EXECUTE) == 300,
+            require(handler.fill(fixtureSteam, IFluidHandler.FluidAction.EXECUTE) == 300,
                     "owner runtime steam fill failed");
             require(runtime.temperatureReading().value() == INITIAL_TEMPERATURE_KELVIN,
                     "owner runtime did not start cold");
@@ -481,8 +485,21 @@ public final class B04FluidPipeThermalGameTests {
             require(runtime.temperatureReading().equals(readingAfterFirst),
                     "duplicate tick changed temperature reading");
             require(!chunk.isUnsaved(), "duplicate tick dirtied owner chunk");
+            FluidStack cleaned = handler.drain(fixtureSteam.copyWithAmount(300), IFluidHandler.FluidAction.EXECUTE);
+            require(cleaned.getAmount() == 300 && FluidStack.isSameFluidSameComponents(cleaned, fixtureSteam),
+                    "fixture cleanup did not drain its exact steam");
         } finally {
+            // Drain only this fixture before removal, so removal cannot flush it into the save-global pool.
+            if (owner != null && level.getBlockEntity(abs) == owner) {
+                owner.fluidPipeRuntime().fluidHandler(null).drain(
+                        fixtureSteam.copyWithAmount(Integer.MAX_VALUE), IFluidHandler.FluidAction.EXECUTE);
+            }
             level.setBlock(abs, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+            // The dirty-bit probe temporarily cleared this chunk; preserve the need to save its changes.
+            level.getChunkAt(abs).setUnsaved(true);
+            require(pool.drain(fixtureSteam.copyWithAmount(Integer.MAX_VALUE),
+                    IFluidHandler.FluidAction.SIMULATE).getAmount() == poolBefore,
+                    "fixture cleanup polluted the shared pool");
         }
         helper.succeed();
     }
