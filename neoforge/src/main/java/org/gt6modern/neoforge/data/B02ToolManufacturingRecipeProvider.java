@@ -162,7 +162,7 @@ public final class B02ToolManufacturingRecipeProvider implements DataProvider {
         tachometerKeys.add("C", binding(redstone));
         tachometer.add("key", tachometerKeys);
         tachometer.add("result", result("gt6modern:standalone_multi_item_random_tools_10004"));
-        return CompletableFuture.allOf(hotFluidGeneratorRecipes(cache), liquidMotorRecipes(cache), leadTableRecipes(cache), electricalRecipes(cache), thermometerRecipe(cache), mortarRecipes(cache), save(cache, "handheld_tachometer", tachometer), save(cache, "stone_hardhammer", stone),
+        return CompletableFuture.allOf(brickBurningBoxRecipe(cache), hotFluidGeneratorRecipes(cache), liquidMotorRecipes(cache), leadTableRecipes(cache), electricalRecipes(cache), thermometerRecipe(cache), mortarRecipes(cache), save(cache, "handheld_tachometer", tachometer), save(cache, "stone_hardhammer", stone),
             save(cache, "iron_hammer_head", head), save(cache, "iron_hardhammer", iron),
             save(cache, "stone_anvil", anvil), save(cache, "flint_knife", knife),
             save(cache, "iron_file_head", fileHead), save(cache, "iron_file", file),
@@ -170,6 +170,21 @@ public final class B02ToolManufacturingRecipeProvider implements DataProvider {
             save(cache, "iron_screwdriver_head", screwdriverHead), save(cache, "iron_screwdriver", screwdriver),
             save(cache, "iron_saw_head", sawHead), save(cache, "iron_saw", saw),
             save(cache, "iron_bolt", bolt), save(cache, "iron_screw", screw), save(cache, "iron_wirecutter", wirecutter));
+    }
+
+    private CompletableFuture<?> brickBurningBoxRecipe(CachedOutput cache) {
+        var recipe = shaped("src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java", 519,
+            "MultiTileEntityGeneratorBrick", List.of("BBB", "BBB", "BFB"), false);
+        var keys = new JsonObject();
+        keys.add("B", item("minecraft:brick"));
+        var firestarters = new JsonArray();
+        firestarters.add(item("minecraft:flint_and_steel").get("ingredient"));
+        firestarters.add(item("minecraft:fire_charge").get("ingredient"));
+        keys.add("F", binding(firestarters));
+        recipe.add("key", keys);
+        recipe.add("result", result("gt6modern:machine/burning_box_generator/1199"));
+        return DataProvider.saveStable(cache, recipe, output.getOutputFolder(PackOutput.Target.DATA_PACK)
+            .resolve("gt6modern/recipe/b03/brick_burning_box_1199.json"));
     }
 
     private CompletableFuture<?> hotFluidGeneratorRecipes(CachedOutput cache) {
