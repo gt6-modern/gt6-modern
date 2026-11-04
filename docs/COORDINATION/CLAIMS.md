@@ -10188,3 +10188,19 @@ MachineBlockEntity强转，也不改曲柄/马达生产行为、共享注册或�
 原问题缺少原始head/完整栈，因此新复现不冒称原现场根因已经确认。
 草稿PR创建被自动批准审核拒绝，需父任务处理本次发布授权；普通独立审核
 尚未请求。不合并代码，不宣称 B03 结项；CLAIMS外共享文档均保持不变。
+
+## B03 native regression fixture window — 2026-11-04
+
+Owner GPTdot；main 基线 `5decd0c5f9ef196a45566d679d891228f6cf5e21`。
+父任务确认 B04 当前仅占 `B04PumpCoverWorldGameTests` 与
+`B04VentCoverWorldGameTests`，本次两条 B03 测试源码由本任务独占：
+
+- `neoforge/src/main/java/org/gt6modern/neoforge/gametest/B03LiquidMotorGameTests.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/gametest/B03AxleLifecycleGameTests.java`
+
+仅调查并修复八档液体马达自然燃烧链和轴重启准备的既有 GameTest 夹具，
+保留真实燃料、付费放置、自然 tick、全部行为断言及原 packet；不改生产逻辑、
+共享模板、其他 owner 文件或 DECISIONS。马达超出 7×7×7 模板以及远端轴区块
+未自然 ticking 均为待复现假设，不预先当作失败根因。登记与实现须依仓库流程
+独立审核、范围合入并同步；当前无新增测试通过声明，不代表 B03 包完成。
+#537 是 B02 Lead 的独立 CLAIMS 提案，保留其内容，集成时由父任务协调。
