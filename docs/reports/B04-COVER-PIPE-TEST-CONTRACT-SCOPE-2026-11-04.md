@@ -39,3 +39,29 @@ world/ports; capture exact source head/tree, commands, each ID and real outcome.
 Use Java 21 complete `test` and `build` as applicable; disclose all failures,
 untested full GameTest and multiplayer coverage. A successful scope registration
 is not implementation, native evidence or package completion.
+
+## Isolated current-main baseline — 2026-11-04
+
+Scope head `6149e4cac588aa20cd53d4e37147efa330066bb4`, tree
+`f1f1804a3148743c13f9e8a246cd4a26f51740ca`, differs from main
+`5decd0c5f9ef196a45566d679d891228f6cf5e21` only in this report and CLAIMS.
+A separately located acceptance server/world used Java 21 and ports 25675/25685;
+all cases below were individually launched, bound to their matching structure
+metadata, and reached a red terminal marker. These are actual baseline failures,
+not expected failures of a deliberately disabled branch:
+
+| Native method ID | Baseline result |
+| --- | --- |
+| `b04pump_wood_pipe_rejects_overtemperature_lava` | FAIL: `original material proof admission 26002` |
+| `b04pump_wood_pipe_rejects_gas_below_temperature_limit` | FAIL: `original material proof admission 26002` |
+| `b04pump_bronze_pipe_rejects_acid` | FAIL: `original material proof admission 26122` |
+| `b04vent_existing_catalog_gas_temperature_guards_and_separate_bronze_lane` | FAIL: `existing public/ANY handlers retain independent material contracts` |
+
+Raw server, driver, exact commands, binding metadata and result receipts are under
+`/workspace/b04-cover-evidence/` (`baseline-server.log`, `baseline-results.jsonl`,
+`baseline-results-rebound.jsonl`, `baseline-driver.log`, and
+`baseline-rebound-driver.log`). The first driver correctly captured the lava red
+but failed to bind its next case because terrain raised the structure to Y=118;
+that separate driver error is retained. Remaining cases were individually rebound
+above terrain at Y=230 and their metadata and red markers recorded. The server
+was then stopped. This baseline does not validate a repair or a full GameTest run.
