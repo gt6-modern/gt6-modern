@@ -522,6 +522,8 @@ public final class StarterTranslations {
         // Legacy DamageSourceBumble L33 ("bumble") reports "<player> was allergic to
         // Bumblebees" (pinned 3703e403 L39); BumbleDamage#getLocalizedDeathMessage passes
         // the victim name as %1$s.
+        translations.put("death.attack.gt6modern.chemical_pipe", chinese
+            ? "%1$s 遭遇了化学事故" : "%1$s had a chemical accident");
         translations.put("death.attack.gt6modern.bumble", chinese
             ? "%1$s 对熊蜂过敏" : "%1$s was allergic to Bumblebees");
     }

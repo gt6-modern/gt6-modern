@@ -1489,3 +1489,17 @@ See `reports/B04-FLUID-PIPE-OVERTEMPERATURE-STAGE-2026-10-29.md`.
   modern rejection case is distinct from a successful zero remainder.
   Candidate evidence/status: [stage report](reports/B04-FLUID-PIPE-PLASMA-LEAK-STAGE-2026-10-30.md).
   This candidate does not close B04, acid/magic effects, foam or MP01.
+
+## B04 catalog fluid-pipe acid candidate (2026-11-03)
+
+- `MultiTileEntityPipeFluid.java:279–337` at pinned `3703e403`: KEEP_LOGIC /
+  TRANSLATE_MODEL. Acid admission is independent of ACID_PROOF; original channel
+  sample drives up to 16 mB acid disposal after gas/plasma and before overheat.
+  Acid corrosion recovers every remaining full-component channel before air
+  replacement; rejected modern pool ownership restores its debit.
+- `gregapi/util/UT.java:2989–2996` and `gregapi/damage/DamageSourceChem.java`:
+  REWRITE_PLATFORM. ChemicalPipeDamage applies 2 armor-sensitive damage and
+  extends poison by 200 ticks at amplifier 1, with creative, exact Skeleton and
+  complete matching biochem/universal equipment protection. Fluid source supply
+  does not establish survival acid acquisition. Stage evidence is in
+  `reports/B04-FLUID-PIPE-ACID-LEAK-STAGE-2026-11-03.md`; B04 remains incomplete.
