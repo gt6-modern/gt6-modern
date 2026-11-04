@@ -15,8 +15,8 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.fml.loading.FMLLoader;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.neoforged.neoforge.gametest.GameTestHooks;
 import net.neoforged.neoforge.registries.RegisterEvent;
 import org.gt6modern.core.energy.CompleteEnergyCatalog;
 import org.gt6modern.core.energy.PacketEnergyBuffer;
@@ -38,8 +38,7 @@ public final class HandCrankRuReceiver {
     private HandCrankRuReceiver() { }
 
     private static boolean enabled() {
-        return !FMLLoader.isProduction() && (Boolean.getBoolean("neoforge.gameTestServer")
-            || Boolean.getBoolean("neoforge.enableGameTest"));
+        return GameTestHooks.isGametestEnabled();
     }
 
     @SubscribeEvent
