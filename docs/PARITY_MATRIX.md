@@ -1192,3 +1192,13 @@ its plasma effect. Full/native validation and independent review status are
 tracked in the [stage report](reports/B04-FLUID-PIPE-PLASMA-LEAK-STAGE-2026-10-30.md).
 Not COMPLETE_ON_MAIN; no all-native/B04 completion or survival plasma acquisition
 claim, and no change to pending acid, magic, foam, B12 or MP01 boundaries.
+
+### B04 catalog-pipe acid leakage candidate — 2026-11-03
+
+Acid admitted to catalog pipes follows prior gas/plasma branches with a 16 mB
+committed debit, chemical range effect and independent corrosion roll; all
+remaining channels recover before air replacement. Chemical immunity and poison
+follow pinned source with locally registered biochem/universal equipment. This
+candidate retains magic admission guards and leaves magic effects, foam, actual
+acid acquisition and whole-B04 completion open. See the stage report for actual
+validation and independent review status.

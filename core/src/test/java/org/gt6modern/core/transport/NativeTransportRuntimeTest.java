@@ -84,7 +84,7 @@ class NativeTransportRuntimeTest {
                 nonProof++;
                 assertTrue(runtime.accepts(new TransportMediumProperties(329, true, false, false, false)));
                 assertTrue(runtime.accepts(new TransportMediumProperties(341, true, false, false, false)));
-                assertFalse(runtime.accepts(new TransportMediumProperties(329, true, true, false, false)));
+                assertTrue(runtime.accepts(new TransportMediumProperties(329, true, true, false, false)));
                 assertTrue(runtime.accepts(new TransportMediumProperties(329, true, false, true, false)));
                 assertFalse(runtime.accepts(new TransportMediumProperties(329, true, false, false, true)));
             }
@@ -100,7 +100,7 @@ class NativeTransportRuntimeTest {
             var runtime = new NativeTransportRuntime(entry);
             boolean pipe = entry.kind() == TransportKind.FLUID_PIPE;
             assertEquals(pipe, runtime.accepts(new TransportMediumProperties(10000, true, false, true, false)), entry.id().toString());
-            assertEquals(pipe && entry.hasFlag("ACID_PROOF"), runtime.accepts(new TransportMediumProperties(10000, true, true, true, false)));
+            assertEquals(pipe, runtime.accepts(new TransportMediumProperties(10000, true, true, true, false)));
             assertEquals(pipe && entry.hasFlag("MAGIC_PROOF"), runtime.accepts(new TransportMediumProperties(10000, true, false, true, true)));
             if (pipe) { pipes++; if (entry.hasFlag("PLASMA_PROOF")) proof++; }
         }

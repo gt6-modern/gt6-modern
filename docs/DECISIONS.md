@@ -1728,3 +1728,17 @@ copy of HOT/motor's private cover validators. See the 1199 stage report for
 source bindings, exact validation and supply limitations. Parent coordinated
 this independent DECISIONS append after B04 froze its separate #577 append;
 if both branches append at the same location, preserve both during integration.
+
+### B04 acid leakage transaction adaptation (2026-11-03)
+
+Catalog pipes sample each occupied channel once and apply gas, plasma and acid
+hazards in source order before the existing overtemperature check. Acid proof
+suppresses the acid branch independently; magic and other admission policies
+remain unchanged. A rejected nonempty acid debit restores exact fluid components
+and amount without throughput, damage, poison or corrosion. If the preceding gas
+branch successfully empties the channel, the original acid sample still causes
+chemical effects and a corrosion roll with zero further debit. Corrosion recovers
+all remaining channel contents through the existing pool before removing the
+pipe; a rejected recovery leaves it intact, and disposal is not throughput.
+Chemical protection and damage use the bounded source counterparts documented
+in the stage report. This stage does not complete B04.
