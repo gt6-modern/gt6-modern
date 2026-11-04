@@ -214,7 +214,7 @@ public final class B04VentCoverWorldGameTests {
     }
 
     @GameTest(template = TEMPLATE, timeoutTicks = 1000, batch = "b04_vent_dimensions")
-    public static void b04vent_existing_catalog_gas_temperature_guards_and_separate_bronze_lane(GameTestHelper h) {
+    public static void b04vent_catalog_gas_admission_leak_overheat_and_separate_bronze_lane(GameTestHelper h) {
         var overworld = h.getLevel().getServer().getLevel(Level.OVERWORLD);
         var nether = h.getLevel().getServer().getLevel(Level.NETHER);
         require(overworld != null && nether != null, "native material-policy dimensions");
@@ -227,13 +227,17 @@ public final class B04VentCoverWorldGameTests {
         for (var owner : List.of(rubber, bronze)) { installVent(b.actor, owner, Direction.EAST, cover(1022)); installStop(b.actor, owner, Direction.UP); }
         a.keepDimensionActive(); b.keepDimensionActive();
         require(!wood.definition().hasFlag("GAS_PROOF") && wood.definition().maximumTemperature() >= 300,
-            "real wood rejects air for existing gas policy, not excess temperature");
+            "real wood is gas-permeable but within air temperature limit");
         require(rubber.definition().hasFlag("GAS_PROOF") && rubber.definition().maximumTemperature() == 350,
             "real rubber is gas-proof but below native370K Nether air");
-        require(tank(wood).fill(gas("air", OFFER), IFluidHandler.FluidAction.SIMULATE) == 0
-            && tank(rubber).fill(gas("netherair", OFFER), IFluidHandler.FluidAction.SIMULATE) == 0
+        require(tank(wood).fill(gas("air", OFFER), IFluidHandler.FluidAction.SIMULATE) == 300
+            && tank(rubber).fill(gas("netherair", OFFER), IFluidHandler.FluidAction.SIMULATE) == 600
             && tank(bronze).fill(gas("netherair", OFFER), IFluidHandler.FluidAction.SIMULATE) == 900,
-            "existing public/ANY handlers retain independent material contracts");
+            "catalog admission and separate original Bronze capacity");
+        var pool = org.gt6modern.neoforge.machine.EnderGarbageFluidPool.get(overworld);
+        var air = gas("air", 1); var netherAir = gas("netherair", 1);
+        long airBefore = B04PumpCoverWorldGameTests.poolQuantity(pool, air);
+        long netherBefore = B04PumpCoverWorldGameTests.poolQuantity(pool, netherAir);
         var ready = new Readiness(List.of(wood, rubber, bronze)); Probe[] p = new Probe[1];
         h.startSequence().thenWaitUntil(ready::visible).thenExecute(ready::drainEntityIo).thenWaitUntil(ready::ticked).thenExecute(() -> {
             boolean[] opened = {false}; int[] expected = {0};
@@ -241,11 +245,23 @@ public final class B04VentCoverWorldGameTests {
                 if (!opened[0]) { signal(overworld, wood, Direction.UP, true); signal(nether, rubber, Direction.UP, true); signal(nether, bronze, Direction.UP, true); opened[0] = true; }
                 if (tick % 360 == 330) expected[0] = 900;
             }, tick -> {
-                require(amount(tank(wood)) == 0 && amount(tank(rubber)) == 0, "Vent ANY fallback never bypasses catalog gas or temperature limits");
+                boolean woodCurrent = overworld.getBlockEntity(wood.getBlockPos()) == wood && !wood.isRemoved();
+                boolean rubberCurrent = nether.getBlockEntity(rubber.getBlockPos()) == rubber && !rubber.isRemoved();
+                require(woodCurrent, "300 K air cannot overheat wood");
+                long airRecovered = B04PumpCoverWorldGameTests.poolQuantity(pool, air) - airBefore;
+                long netherRecovered = B04PumpCoverWorldGameTests.poolQuantity(pool, netherAir) - netherBefore;
+                int woodStored = amount(tank(wood)); int rubberStored = rubberCurrent ? amount(tank(rubber)) : 0;
+                require(woodStored + airRecovered == (expected[0] == 0 ? 0 : 300), "Vent air admission and leakage conserve actual components");
+                require(rubberStored + netherRecovered == (expected[0] == 0 ? 0 : 600), "hot Vent gas remains stored or is recovered on melting");
+                if (woodStored > 0) assertGas(tank(wood), "air");
+                if (rubberStored > 0) assertGas(tank(rubber), "netherair");
                 require(amount(tank(bronze)) == expected[0], "separate original Bronze lane gains no catalog thermal restriction");
                 if (expected[0] > 0) assertGas(tank(bronze), "netherair");
             });
-        }).thenWaitUntil(() -> p[0].await()).thenExecute(() -> require(amount(tank(bronze)) > 0, "actual Nether environment consumed by original Bronze lane")).thenSucceed();
+        }).thenWaitUntil(() -> p[0].await()).thenExecute(() -> {
+            require(B04PumpCoverWorldGameTests.poolQuantity(pool, air) > airBefore, "actual Vent air leaked from wood into the pool");
+            require(amount(tank(bronze)) > 0, "actual Nether environment consumed by original Bronze lane");
+        }).thenSucceed();
     }
 
     static Direction controller(Direction vent) { return vent == Direction.UP ? Direction.NORTH : Direction.UP; }
