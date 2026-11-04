@@ -162,6 +162,15 @@ public final class B04EnderGarbageFluidGameTests {
 
     @GameTest(template = TEMPLATE, batch = "b04_ender_fluid_attachments")
     public void realFunnelTapAndNozzleConsumeAndProduceHeldContainers(GameTestHelper helper) {
+        exerciseAttachments(helper, false);
+    }
+
+    @GameTest(template = TEMPLATE, batch = "b04_ender_fluid_attachments_polluted")
+    public void realFunnelTapAndNozzlePreserveForeignPoolEntries(GameTestHelper helper) {
+        exerciseAttachments(helper, true);
+    }
+
+    private void exerciseAttachments(GameTestHelper helper, boolean prepopulate) {
         helper.setBlock(BIN, block(BIN_ID));
         helper.setBlock(BIN.above(), block("machine/placeable/32723").defaultBlockState()
             .setValue(FluidFunnelBlock.FACING, Direction.DOWN));
@@ -172,6 +181,25 @@ public final class B04EnderGarbageFluidGameTests {
             .setValue(FluidTapBlock.FACING, Direction.WEST));
         var player = helper.makeMockPlayer(GameType.SURVIVAL);
         EnderGarbageFluidPool pool = EnderGarbageFluidPool.get(helper.getLevel());
+        FluidStack foreignLiquid = uniqueWater(37);
+        FluidStack foreignGas = new FluidStack(Gt6Fluids.source(FluidId.parse("gt6modern:nitrogen")).get(), 43);
+        foreignGas.set(DataComponents.CUSTOM_NAME, Component.literal("B04 foreign gas " + UUID.randomUUID()));
+        if (prepopulate) {
+            require(pool.fill(foreignLiquid, EXECUTE) == 37, "foreign liquid setup failed");
+            require(pool.fill(foreignGas, EXECUTE) == 43, "foreign gas setup failed");
+            AtomicBoolean cleaned = new AtomicBoolean();
+            Runnable cleanup = () -> {
+                if (!cleaned.compareAndSet(false, true)) return;
+                pool.drain(foreignLiquid, EXECUTE);
+                pool.drain(foreignGas, EXECUTE);
+            };
+            helper.testInfo.addListener(new GameTestListener() {
+                @Override public void testStructureLoaded(GameTestInfo info) { }
+                @Override public void testPassed(GameTestInfo info, GameTestRunner runner) { cleanup.run(); }
+                @Override public void testFailed(GameTestInfo info, GameTestRunner runner) { cleanup.run(); }
+                @Override public void testAddedForRerun(GameTestInfo oldInfo, GameTestInfo newInfo, GameTestRunner runner) { cleanup.run(); }
+            });
+        }
         FluidStack plainWater = new FluidStack(Fluids.WATER, 1000);
         long before = amount(pool, plainWater);
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.WATER_BUCKET));
@@ -240,6 +268,12 @@ public final class B04EnderGarbageFluidGameTests {
         helper.useBlock(attachment, player);
         require(player.getMainHandItem().is(Items.WATER_BUCKET), "independent tap did not fill water bucket");
         require(drum.drain(plainWater, SIMULATE).isEmpty(), "independent tap did not debit water");
+        if (prepopulate) {
+            require(amount(pool, foreignLiquid) == 37 && amount(pool, foreignGas) == 43,
+                "attachment interaction changed preexisting component-bearing pool rows");
+            require(pool.drain(foreignLiquid, EXECUTE).getAmount() == 37, "foreign liquid fixture cleanup failed");
+            require(pool.drain(foreignGas, EXECUTE).getAmount() == 43, "foreign gas fixture cleanup failed");
+        }
         helper.succeed();
     }
 
