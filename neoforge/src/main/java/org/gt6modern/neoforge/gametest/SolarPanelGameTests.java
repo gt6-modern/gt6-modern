@@ -81,7 +81,34 @@ public final class SolarPanelGameTests {
             if (solar.lastEmittedUnits() != 0) throw new GameTestAssertException("roofed panel recorded an emit");
             helper.setBlock(solarPos.above(), Blocks.AIR);
         }).thenIdle(2).thenExecute(() -> {
-            if (frontSink.energyStored() != 32) throw new GameTestAssertException("removing roof did not immediately restore sky generation: stored " + frontSink.energyStored());
+            if (frontSink.energyStored() != 32) {
+                var level = helper.getLevel();
+                var pos = helper.absolutePos(solarPos);
+                var frontPos = helper.absolutePos(front);
+                var state = solar.solarState();
+                boolean liveSky = level.canSeeSky(pos.above());
+                boolean wetBiome = level.getBiome(pos).value().getModifiedClimateSettings().downfall() > 0;
+                var environment = new org.gt6modern.core.machine.SolarPanelEnvironment(
+                    liveSky, level.isThundering(), level.dimension().location().getNamespace().equals("twilightforest"),
+                    level.isDay(), level.isRaining(), wetBiome);
+                long computedNow = org.gt6modern.core.machine.SolarPanelState.generated(
+                    environment, state.skyVisible(), state.outputPerTick());
+                throw new GameTestAssertException("removing roof did not immediately restore sky generation: stored "
+                    + frontSink.energyStored() + " receivedSinceRoof=" + (frontSink.energyStored() - 16)
+                    + " rearStored=" + rearSink.energyStored() + " ticks=" + solar.observedServerTicks()
+                    + " daytime=" + level.getDayTime() + " isDay=" + level.isDay()
+                    + " raining=" + level.isRaining() + " rainLevel=" + level.getRainLevel(1.0F)
+                    + " thundering=" + level.isThundering() + " thunderLevel=" + level.getThunderLevel(1.0F)
+                    + " wetBiome=" + wetBiome + " liveSky=" + liveSky
+                    + " skyKnown=" + state.skyKnown() + " cachedSky=" + state.skyVisible()
+                    + " computedGenerationNow=" + computedNow + " lastEmit=" + solar.lastEmittedUnits()
+                    + " bufferedOffer=" + state.storedEnergy() + " active=" + state.active()
+                    + " frontInput=" + frontSink.inputPerPacket() + " frontMax=" + frontSink.bufferMax()
+                    + " solarBlock=" + level.getBlockState(pos) + " roofBlock=" + level.getBlockState(pos.above())
+                    + " frontBlock=" + level.getBlockState(frontPos) + " solarCurrent=" + (level.getBlockEntity(pos) == solar)
+                    + " frontCurrent=" + (level.getBlockEntity(frontPos) == frontSink)
+                    + " ticking=" + level.isPositionEntityTicking(pos));
+            }
             if (rearSink.energyStored() != 0) throw new GameTestAssertException("unroofed panel leaked to rear neighbour");
             if (solar.lastEmittedUnits() != 8) throw new GameTestAssertException("unroofed panel did not record an emit");
         }).thenSucceed();
