@@ -10240,3 +10240,18 @@ Owner GPTdot；main 基线 `81335769f19f94429b50c52dea7c3cd5a3f0ebb2`；
 ## B04 TPSmeter acquisition GameTest window — 2026-11-04
 
 Owner GPTdot; scope branch `agent/dot/b04-tps-acquisition-scope-20261104`, base main `b4d8939949298476f9b9610e3dfd9091416a0d61`. Scope is limited to `paidTpsmeterReadsNaturalServerTickBoundary` and strictly necessary local test support in `neoforge/src/main/java/org/gt6modern/neoforge/machine/B04SensorAcquisitionGameTests.java`, plus `docs/reports/B04-TPS-ACQUISITION-GAMETEST-SCOPE-2026-11-04.md` for scope and source-bound evidence. No production, other tests, DECISIONS or shared registration changes are claimed. The registration PR must receive ordinary independent review, merge and be synchronized before implementation. Preserve all other owners, B03 and deferred #537. Native JVM use is coordinated with the parent; this is not B04 completion.
+
+## B03 solar roof GameTest failure diagnostics — 2026-11-04
+
+Owner GPTdot；main 基线 `5bbc35304ea284a445b7ed30ff5c0303e0882b71`。
+父任务确认 B04 #585/#586 已合并、当前无已知 B04 CLAIMS 写入，开放本次
+独占追加窗口；保留 B04、其他 owner、历史与 #537 独立 B02 Lead 提案。
+
+仅登记 `neoforge/src/main/java/org/gt6modern/neoforge/gametest/SolarPanelGameTests.java`
+中 `frontReceiverConsumesAndRoofNeighbourImmediatelyBlocksThenRestores` 的最小
+失败诊断：仅失败时记录日夜/天气、实时和缓存天空、生成/发射、接收器与方块
+状态；保留原断言、时序、自然 tick、required 属性与生产行为。不改生产代码、
+共享模板或其他测试。最新 main b4d893994 全量出现 roof 移除后 stored 16；
+2026-10-09 已有相同失败，本任务隔离运行通过，原因未确认，不称新回归。
+范围独立普通审核合入并同步前不写测试实现；本登记不宣称诊断已证明根因，
+不代表全量 GameTest 或 B03 完成。游戏 JVM 与共享登记窗口由父任务串行协调。
