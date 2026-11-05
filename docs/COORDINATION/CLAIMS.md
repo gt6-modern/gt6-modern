@@ -10291,3 +10291,11 @@ WAIVED，不改 PASS、不重跑；B03/B04各自范围与进展不变，MP01仍�
 `git diff --check`；历史运行保持原候选归属，不冒称当前main重跑通过。
 本登记提交任务分支和草稿PR，请求普通 Codex 审核；不另请security
 review、不转Ready、不合并，正文等待范围合入后再写。
+
+## B03 six vanilla plank solid-fuel window — 2026-11-05
+
+Owner GPTdot; scope branch `agent/dot/b03-vanilla-plank-fuel-scope-20261105`, base main `49287eebcb4cd695d51ba03e3b2e8d15e4d9e579`; proposed product branch `agent/dot/b03-vanilla-plank-fuel-20261105`. The coordinator has confirmed the exclusive CLAIMS and listed shared-file windows and that the B02 owner has no overlapping unpublished work. This registers a bounded stage inside the resumed B03 package, not a new package or completion claim. Scope PR requires independent ordinary review, merge and synchronization before any product write. Parent coordinates Ready and merge.
+
+Only the six legacy-equivalent vanilla plank identities and actual solid-burning hosts 1102/1199 are proposed. Exact product paths, source constraints, material/ash mapping checks, preserved existing-fuel behavior and necessary unit/native/persistence gates are in [the scope report](../reports/B03-VANILLA-PLANK-FUEL-SCOPE-2026-11-05.md). A verified legacy material/ash mapping and modern form availability are prerequisites; no completed verification is implied. Do not add later wood, arbitrary vanilla or third-party fuel admission, Lead presentation, B04 behavior, or other owners' files. Preserve all prior entries and #520/#561/#537. Any necessary path or decision outside the report requires coordinator handoff and an independently reviewed scope amendment before writing.
+
+This scope registration changes only this appended CLAIMS section and the named scope report; it implements no product and claims no test pass. Release the CLAIMS window after submitting the scope branch; product/shared windows remain subject to the coordinator's ordering.
