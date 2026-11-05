@@ -573,3 +573,104 @@ verified. `git diff --check` and one-file scope checks apply to the report.
 No Gradle, datagen, native, Actions or security run is performed, and no existing
 waiver is broadened. Parent owns PR review and integration. Next action is review
 of this evidence report; no product stage is implemented by this lane.
+
+
+## Bounded evidence reconciliation — 2026-11-05
+
+Scope [#588](https://github.com/gt6-modern/gt6-modern/pull/588) is merged and
+synchronized at main `58d69e6640049c964ef83f22123d44ab757729d2`. This appendix reuses the
+bounded source inspection at `e46513741c0c3d55f64a14234d775a585b4d2b75`;
+only CLAIMS changed between those main snapshots. Links below pin the synchronized
+main. No JVM, Gradle, datagen or native tests were run for this appendix.
+**B02 remains ACTIVE; #537 remains DEFERRED / NOT COMPLETE; #519's remaining
+72000-tick native gate remains WAIVED, not PASS and not rerun.**
+
+### Confirmed method evidence and remaining boundaries
+
+- Provider construction/`run` retain
+  [B02ToolManufacturingRecipeProviderTest.generatesExactSourceBackedChainAndStableSecondRun](https://github.com/gt6-modern/gt6-modern/blob/58d69e6640049c964ef83f22123d44ab757729d2/neoforge/src/test/java/org/gt6modern/neoforge/data/B02ToolManufacturingRecipeProviderTest.java#L16).
+  The same class's [handheldTachometerKeepsSourcePatternBrassAndAllNativeRedstoneMembers](https://github.com/gt6-modern/gt6-modern/blob/58d69e6640049c964ef83f22123d44ab757729d2/neoforge/src/test/java/org/gt6modern/neoforge/data/B02ToolManufacturingRecipeProviderTest.java#L169),
+  [mortarChainKeepsGoldClayFurnaceFlagsAndIronFamily](https://github.com/gt6-modern/gt6-modern/blob/58d69e6640049c964ef83f22123d44ab757729d2/neoforge/src/test/java/org/gt6modern/neoforge/data/B02ToolManufacturingRecipeProviderTest.java#L199),
+  [thermometerKeepsLiteralPatternAndExactAvailableIngredients](https://github.com/gt6-modern/gt6-modern/blob/58d69e6640049c964ef83f22123d44ab757729d2/neoforge/src/test/java/org/gt6modern/neoforge/data/B02ToolManufacturingRecipeProviderTest.java#L237),
+  [electricalInstrumentsKeepDistinctWiresAlloysAndCircuitTier](https://github.com/gt6-modern/gt6-modern/blob/58d69e6640049c964ef83f22123d44ab757729d2/neoforge/src/test/java/org/gt6modern/neoforge/data/B02ToolManufacturingRecipeProviderTest.java#L258) and
+  [leadTableChainKeepsExactIdentityPatternsAndMaterial](https://github.com/gt6-modern/gt6-modern/blob/58d69e6640049c964ef83f22123d44ab757729d2/neoforge/src/test/java/org/gt6modern/neoforge/data/B02ToolManufacturingRecipeProviderTest.java#L283)
+  each actually join provider generation and assert the six stages' shapes,
+  identities, material alternatives and paid-tool bindings. Later B03 provider
+  additions do not turn the historical B02 output counts into current totals.
+- [B02RollingPinCraftingTest.nativeRollingPinRetainsStateAndPaysFiftyWithoutMachineAction](https://github.com/gt6-modern/gt6-modern/blob/58d69e6640049c964ef83f22123d44ab757729d2/neoforge/src/test/java/org/gt6modern/neoforge/machine/tool/B02RollingPinCraftingTest.java#L16)
+  calls `matchesCraftingTool`/`prepareCraftingRemainder`, asserts exact50 wear and
+  unchanged input; `twoUnitsBreakIntoExactSeededOneToNineGoldScraps` (L27) checks
+  seeded scrap identity/count and `unusableElectricOrForgedModesDoNotMatch` (L37)
+  rejects invalid tools. [Gt6ItemsTest.mercuryBottleReturnsOneGlassBottleAndKeepsSourceStackLimit](https://github.com/gt6-modern/gt6-modern/blob/58d69e6640049c964ef83f22123d44ab757729d2/neoforge/src/test/java/org/gt6modern/neoforge/registration/Gt6ItemsTest.java#L15)
+  checks the actual32765 registration, stack64, one-bottle remainder and unchanged
+  input. These cover the changed adapters/registration branch, not unrelated APIs.
+- [BasicProcessingMenuTest.nativeMenuSynchronizerCarriesFluidComponentsAndUpdatesToClientView](https://github.com/gt6-modern/gt6-modern/blob/58d69e6640049c964ef83f22123d44ab757729d2/neoforge/src/test/java/org/gt6modern/neoforge/machine/BasicProcessingMenuTest.java#L75)
+  installs a real menu synchronizer, broadcasts and asserts client fluid amount,
+  components, selector9 and EU. The anonymous `ContainerData.getCount` participates
+  indirectly through data-slot registration/synchronization; this is not a dedicated
+  exact-count assertion. `everyCatalogRuntimeSharesItsOwnStorageAndRejectsOutputInsertion`
+  (L20) also calls `setData(13,123)` and asserts the runtime selector stays0.
+  [catalogMachineExposesItsExistingRuntimeThroughMenuProvider](https://github.com/gt6-modern/gt6-modern/blob/58d69e6640049c964ef83f22123d44ab757729d2/neoforge/src/test/java/org/gt6modern/neoforge/machine/BasicProcessingMenuTest.java#L12)
+  invokes the provider; [menuTitleUsesExistingCatalogItemTranslation](https://github.com/gt6-modern/gt6-modern/blob/58d69e6640049c964ef83f22123d44ab757729d2/neoforge/src/test/java/org/gt6modern/neoforge/machine/BasicProcessingMenuTest.java#L98)
+  checks247 actual provider titles and translation keys. These are concrete calls,
+  not import/type-only matches.
+- `quickMoveStack` has default-source ghost-rejection assertions in
+  [BasicProcessingMenuTest.componentBearingFluidDisplayIsReadOnlyAndNeverPartOfPersistentInventory](https://github.com/gt6-modern/gt6-modern/blob/58d69e6640049c964ef83f22123d44ab757729d2/neoforge/src/test/java/org/gt6modern/neoforge/machine/BasicProcessingMenuTest.java#L53);
+  `stillValid` has the client-view assertion in the synchronizer test above.
+  Real item transfers and server distance/spectator/removal rejection are native
+  evidence in [B02BasicProcessingMenuGameTests.playerMenuPaysCannerRecipeAndConservesPartialAndFullTransfers](https://github.com/gt6-modern/gt6-modern/blob/58d69e6640049c964ef83f22123d44ab757729d2/neoforge/src/main/java/org/gt6modern/neoforge/gametest/B02BasicProcessingMenuGameTests.java#L37)
+  through `Job.transferChecks` (L171–188) and output extraction (L218–225).
+  Its `Job.open` (L144–148) uses actual `gameMode.useItemOn` and asserts the opened
+  menu, covering the changed `MachineBlock.useWithoutItem` B02 branch.
+  Default-source behavioral assertions for those server/transfer branches were
+  not established here; this does not mean the methods have no tests.
+- The new item Slot `setChanged` path has native evidence in
+  [B02BasicProcessingMenuGameTests.partialOutputTransferSurvivesPhysicalChunkReload](https://github.com/gt6-modern/gt6-modern/blob/58d69e6640049c964ef83f22123d44ab757729d2/neoforge/src/main/java/org/gt6modern/neoforge/gametest/B02BasicProcessingMenuGameTests.java#L49)
+  and `existingInputMergeSurvivesPhysicalChunkReload` (L53): their shared
+  `persistedTransfer` (L92–107) clears the saved chunk's dirty flag, performs the
+  transfer, asserts dirty/count conservation, then verifies actual eviction and
+  a different reloaded host's persisted counts. No default-source assertion for
+  this path was identified. Native evidence stays separate; no process restart
+  or new required test gate is inferred.
+- [BasicProcessingScreenTest.genericScreenContainsEverySlotWithoutOverlappingStorageRoles](https://github.com/gt6-modern/gt6-modern/blob/58d69e6640049c964ef83f22123d44ab757729d2/neoforge/src/test/java/org/gt6modern/neoforge/client/BasicProcessingScreenTest.java#L9)
+  asserts constructed layout; `clientRegistrationCreatesTheGenericScreenForTheRegisteredMenu`
+  (L25) invokes `Gt6Client.registerScreens`, the registered menu factory and
+  checks the same menu instance. Render assertions remain unidentified; this
+  42-line/two-public-method class does not trigger the strengthened threshold.
+  The earlier single Chinese canner observation remains bounded to that scene.
+  [GeneratedStarterResourcesTest.semanticNoDeepLayersReuseGranitePresentationKeys](https://github.com/gt6-modern/gt6-modern/blob/58d69e6640049c964ef83f22123d44ab757729d2/neoforge/src/test/java/org/gt6modern/neoforge/data/GeneratedStarterResourcesTest.java#L45)
+  actually calls/asserts `StarterTranslations.catalog` in both locales, resolving
+  that method's invocation uncertainty, but does not assert the eleven new menu
+  labels individually. Their earlier generation/observation evidence is unchanged.
+
+Uninspected methods remain U. The six stages did not change the other-package
+transport/sensor/multiblock/lifecycle APIs listed in the shared-class ledger;
+those U rows are not a new B02 implementation queue. Method reachability,
+branch limitations and independently observed execution are distinct claims.
+
+### Earlier delivered receipts to retain in package evidence
+
+- [#511 final receipt](https://github.com/gt6-modern/gt6-modern/pull/511#issuecomment-6447213852)
+  supersedes the advanced-manufacturing report's timestamped restart pending:
+  head `2c5e36bd4e9836f6da1d229a47e4543d7b81a321`, CI40532539453,
+  5153 tests with zero failures/errors/skips. Actual manufacturing, natural-bedrock
+  and independent-restart assertions have attributed evidence; the raw verify
+  observer remains **FAILED observation timeout**, with separately recovered
+  saved-world proof, not an overwritten observer PASS.
+- [#515 final receipt](https://github.com/gt6-modern/gt6-modern/pull/515#issuecomment-6449045507)
+  supersedes the hand-tool report's pending status: head
+  `d80011d51f84a061285e315440b92e457d0517d6`, CI40547916501,
+  5161 tests with zero failures/errors/skips. Actual furnace/tool supply and
+  distinct-JVM recovery are documented; the raw verify observer remains
+  **INTERRUPTED**, separate from saved metadata/lime/checkpoint/output proof.
+
+Both receipts were read directly. At the inspected main, #511's three native
+manufacturing/drill/lifecycle fixture files and #515's ToolCraftingTransaction
+plus two hand-tool supply/lifecycle fixtures match their respective final heads.
+This is selected-file applicability evidence, not a new current-main full run.
+Earlier tool/result-selection/hand-forming evidence remains in the existing
+[tool](B02-TOOL-MANUFACTURING-2026-10-18.md),
+[selection](B02-CRAFTING-RESULT-SELECTION-2026-10-18.md) and
+[hand-forming](B02-HAND-FORMING-SURVIVAL-STAGE-2026-10-19.md) reports with their
+original candidate attribution. No wider coverage census or package completion
+is claimed; supplied B05/B07/B11 interfaces and independent MP01 remain bounded.
