@@ -1202,3 +1202,21 @@ follow pinned source with locally registered biochem/universal equipment. This
 candidate retains magic admission guards and leaves magic effects, foam, actual
 acid acquisition and whole-B04 completion open. See the stage report for actual
 validation and independent review status.
+
+
+## B02 instrument manufacturing handoff — 2026-11-05
+
+Current source snapshot: main `58d69e6640049c964ef83f22123d44ab757729d2`; documentation
+scope [#588](https://github.com/gt6-modern/gt6-modern/pull/588). This supplements,
+without rewriting, the dated 2026-10-23 B04 nineteen-sensor dependency record.
+[#527 merged receipt](https://github.com/gt6-modern/gt6-modern/blob/58d69e6640049c964ef83f22123d44ab757729d2/docs/COORDINATION/CLAIMS.md#L8534) and
+[#529 merged receipt](https://github.com/gt6-modern/gt6-modern/blob/58d69e6640049c964ef83f22123d44ab757729d2/docs/COORDINATION/CLAIMS.md#L8660) establish the
+subsequently delivered manufacture of handheld10000/10003 and compact12141.
+[B02ThermometerAcquisitionGameTests.paidThermometerReadsMoldThenPaysForPlacedB04Sensor](https://github.com/gt6-modern/gt6-modern/blob/58d69e6640049c964ef83f22123d44ab757729d2/neoforge/src/main/java/org/gt6modern/neoforge/gametest/B02ThermometerAcquisitionGameTests.java#L50)
+uses paid10000 to read1360K, consumes it in B04 assembly and observes the placed
+sensor reading fire. [B02ElectricalInstrumentAcquisitionGameTests.paidElectrometerAndT6FeedRealB04ElectricSensor](https://github.com/gt6-modern/gt6-modern/blob/58d69e6640049c964ef83f22123d44ab757729d2/neoforge/src/main/java/org/gt6modern/neoforge/gametest/B02ElectricalInstrumentAcquisitionGameTests.java#L54)
+and `paidCompactLvWithTinAndT6FeedsRealB04LaserSensor` (L65) feed paid10003/12141
+into actual B04 sensors, asserting wire/battery/lamp behavior and7 EU/16 LU.
+Refined inputs, T6 and chemistry remain supplied interfaces, not complete
+natural-resource, low-tier-circuit or chemical self-supply. No tests rerun;
+B02 remains ACTIVE, #537 DEFERRED, #519 native WAIVED and MP01 separate.

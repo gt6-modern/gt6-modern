@@ -1503,3 +1503,26 @@ See `reports/B04-FLUID-PIPE-OVERTEMPERATURE-STAGE-2026-10-29.md`.
   complete matching biochem/universal equipment protection. Fluid source supply
   does not establish survival acid acquisition. Stage evidence is in
   `reports/B04-FLUID-PIPE-ACID-LEAK-STAGE-2026-11-03.md`; B04 remains incomplete.
+
+
+## B02 instrument source handoff — 2026-11-05
+
+Current source snapshot: main `58d69e6640049c964ef83f22123d44ab757729d2`; scope
+[#588](https://github.com/gt6-modern/gt6-modern/pull/588). Preserve the historical
+2026-10-23 B04 entry; this adds its later B02 manufacturing delivery evidence.
+At pinned legacy `3703e40308c8c030763fd6297dea8b210d2a77b1`,
+[MultiItemRandomTools L534/L536](https://github.com/GregTech6/gregtech6/blob/3703e40308c8c030763fd6297dea8b210d2a77b1/src/main/java/gregtech/items/MultiItemRandomTools.java#L534)
+and [MultiItemTechnological L448](https://github.com/GregTech6/gregtech6/blob/3703e40308c8c030763fd6297dea8b210d2a77b1/src/main/java/gregtech/items/MultiItemTechnological.java#L448)
+map10000/10003/12141 manufacturing as **TRANSLATE_MODEL** to the existing
+B02ToolManufacturingRecipeProvider/source-recipe adapters. **KEEP_LOGIC**:
+literal patterns, representable mercury/copper alternatives, distinct fine
+copper electrometer wire versus compact LV tin wire, galvanized-steel parts
+and legal circuit-tier matching. Provider test
+[thermometerKeepsLiteralPatternAndExactAvailableIngredients](https://github.com/gt6-modern/gt6-modern/blob/58d69e6640049c964ef83f22123d44ab757729d2/neoforge/src/test/java/org/gt6modern/neoforge/data/B02ToolManufacturingRecipeProviderTest.java#L237)
+and [electricalInstrumentsKeepDistinctWiresAlloysAndCircuitTier](https://github.com/gt6-modern/gt6-modern/blob/58d69e6640049c964ef83f22123d44ab757729d2/neoforge/src/test/java/org/gt6modern/neoforge/data/B02ToolManufacturingRecipeProviderTest.java#L258)
+assert these generated contracts; actual paid B04 consumers and final #527/#529
+receipts are linked in the [bounded B02 appendix](reports/B02-CLOSURE-EVIDENCE-2026-10-29.md#bounded-evidence-reconciliation--2026-11-05)
+and the [current parity handoff](PARITY_MATRIX.md#b02-instrument-manufacturing-handoff--2026-11-05).
+Supplied refined inputs/T6/chemistry do not prove full survival acquisition.
+No new runtime change/test run or package closure; #537 remains deferred and
+#519's long native gate remains WAIVED, never PASS.
