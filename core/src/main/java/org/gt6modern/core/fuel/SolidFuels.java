@@ -45,6 +45,7 @@ public final class SolidFuels {
     private static final long M1_COAL_HEAT = 30_000;
 
     private static final List<Row> ROWS = List.of(
+        new Row(new NamespacedId("gt6modern", "wood"), 300, new NamespacedId("gt6modern", "ashes"), "tiny_dust", 1),
         row("charcoal", 8, "ashes", "dust_small", 1),
         row("coal", 8, "dark_ashes", "dust_small", 1),
         row("coal_coke", 16, "dark_ashes", "tiny_dust", 1),

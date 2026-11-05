@@ -26,7 +26,7 @@ public final class SolidBurningBox {
             if (schema != 3) throw new IllegalArgumentException("invalid solid box schema");
             if (fuelCount < 0 || fuelCount > 64 || ashCount < 0 || ashCount > 64
                 || pendingAsh < 0 || pendingAsh > 64 || heat < 0 || heat > 1_000_000
-                || (fuelCount > 0 && (fuelMaterial == null || fuelForm == null))
+                || (fuelCount > 0 && (fuelMaterial == null || fuelForm == null || !validWoodForm(fuelMaterial, fuelForm)))
                 || (ashCount > 0 && !validAsh(ashMaterial, ashForm))
                 || (pendingAsh > 0 && !validAsh(pendingMaterial, pendingForm))
                 || (fuelCount == 0 && (fuelMaterial != null || fuelForm != null))
@@ -35,6 +35,14 @@ public final class SolidBurningBox {
                 throw new IllegalArgumentException("invalid solid box state");
             }
         }
+    }
+    private static boolean validWoodForm(String material, String form) {
+        boolean plank = switch (form) {
+            case "vanilla_oak_planks", "vanilla_spruce_planks", "vanilla_birch_planks",
+                 "vanilla_jungle_planks", "vanilla_acacia_planks", "vanilla_dark_oak_planks" -> true;
+            default -> false;
+        };
+        return "gt6modern:wood".equals(material) ? plank : !plank;
     }
     private static boolean validAsh(String material, String form) {
         for (SolidFuels.Row row : SolidFuels.rows()) {
@@ -67,7 +75,7 @@ public final class SolidBurningBox {
     public int insert(String fuelMaterial, String fuelForm, int amount, boolean simulate) {
         Objects.requireNonNull(fuelMaterial, "fuelMaterial");
         Objects.requireNonNull(fuelForm, "fuelForm");
-        if (SolidFuels.byMaterial(org.gt6modern.core.registry.NamespacedId.parse(fuelMaterial)) == null) {
+        if (SolidFuels.byMaterial(org.gt6modern.core.registry.NamespacedId.parse(fuelMaterial)) == null || !validWoodForm(fuelMaterial, fuelForm)) {
             throw new IllegalArgumentException("not a burning material: " + fuelMaterial);
         }
         if (amount <= 0 || (state.fuelCount > 0
