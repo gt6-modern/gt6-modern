@@ -144,3 +144,33 @@ requires a coordinated scope amendment, not silent expansion.
 No product write is authorized by this draft before independent scope review,
 merge, synchronization and shared-file coordination. No tests were run for
 this documentation-only proposal; no behavioral completion is claimed.
+
+## Exact presentation/acquisition output amendment — 2026-11-05
+
+The first implementation uses existing CustomData envelopes and the generic
+recipe adapter, so Gt6DataComponents and ConstructionFoamSprayRecipeAdapter
+are not needed. No new global component or duplicate recipe bridge is planned.
+
+The exact additional retained outputs needed for the already-approved playable
+stage are listed here. This amendment changes only this B04 report, avoiding
+B03's current shared-document window. Source implementation within #593's
+existing paths may continue; these added output paths wait for this amendment's
+independent review and merge before retention.
+
+- `neoforge/src/generated/resources/data/gt6modern/recipe/b04/empty_spray_can.json`
+- `neoforge/src/generated/resources/assets/gt6modern/lang/en_us.json`
+- `neoforge/src/generated/resources/assets/gt6modern/lang/zh_cn.json`
+- `neoforge/src/generated/resources/assets/gt6modern/lang/coverage/zh_cn.json`
+- `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/standalone/iconsets/cfoam_fresh_owned.png`
+- `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/standalone/iconsets/cfoam_hardened_owned.png`
+
+The two textures are unmodified non-logo CC0 copies of pinned
+`assets/gregtech/textures/blocks/iconsets/CFOAM_FRESH_OWNED.png` and
+`CFOAM_HARDENED_OWNED.png`. SHA-256 respectively:
+`b2602133c08f6bfb8525f2aa637016bd990d3cafd530b639b2d2c13d304444ea` and
+`f03a8e92f3ccb7e42af1a391dc2ded009fb3ac6003bb4dc1f7af6bb9329d84db`.
+Ordinary fresh/hardened textures are already packaged and match pinned source;
+reuse them without rewriting. Source/destination and license evidence goes in
+the already-scoped ASSET_PROVENANCE report. Language output is regenerated on
+the latest main after any B03 language changes. No #568 transport blockstate,
+model, provider or visual-manifest output is included in this amendment.
