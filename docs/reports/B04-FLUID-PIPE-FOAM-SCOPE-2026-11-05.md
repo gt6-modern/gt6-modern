@@ -174,3 +174,11 @@ reuse them without rewriting. Source/destination and license evidence goes in
 the already-scoped ASSET_PROVENANCE report. Language output is regenerated on
 the latest main after any B03 language changes. No #568 transport blockstate,
 model, provider or visual-manifest output is included in this amendment.
+
+Inspection of the language provider resolves the actual shared source hook to
+`neoforge/src/main/java/org/gt6modern/neoforge/data/StarterTranslations.java`
+(foam name/color/uses keys only), with its corresponding
+`neoforge/src/test/java/org/gt6modern/neoforge/data/StarterTranslationsTest.java`
+for any necessary catalog expectation. StarterLanguageProvider delegates to
+this catalog, so modifying only the provider would bypass coverage accounting;
+that provider itself need not change. B03 has declared no language-hook write.
