@@ -10299,3 +10299,21 @@ Owner GPTdot; scope branch `agent/dot/b03-vanilla-plank-fuel-scope-20261105`, ba
 Only the six legacy-equivalent vanilla plank identities and actual solid-burning hosts 1102/1199 are proposed. Exact product paths, source constraints, material/ash mapping checks, preserved existing-fuel behavior and necessary unit/native/persistence gates are in [the scope report](../reports/B03-VANILLA-PLANK-FUEL-SCOPE-2026-11-05.md). A verified legacy material/ash mapping and modern form availability are prerequisites; no completed verification is implied. Do not add later wood, arbitrary vanilla or third-party fuel admission, Lead presentation, B04 behavior, or other owners' files. Preserve all prior entries and #520/#561/#537. Any necessary path or decision outside the report requires coordinator handoff and an independently reviewed scope amendment before writing.
 
 This scope registration changes only this appended CLAIMS section and the named scope report; it implements no product and claims no test pass. Release the CLAIMS window after submitting the scope branch; product/shared windows remain subject to the coordinator's ordering.
+
+
+## B03 boiler-family proposed functional stage — 2026-11-05
+
+GPTdot; scope branch `agent/dot/b03-boiler-family-scope-20261105`, baseline main
+`c66ee4c068c23fcfe80c7ab5a5535784f8612503`; proposed product branch
+`agent/dot/b03-boiler-family-20261105`. This is the next bounded stage inside
+existing B03, not another task or package completion. Retain the current board
+and all historical entries, deferred #537, #520/#561/#568 and B04 foam work.
+
+Exact product paths, source-derived rates, old 1202 compatibility, generic-save
+migration, paid recipe validation and acceptance are in
+[the scope report](../reports/B03-BOILER-FAMILY-SCOPE-2026-11-05.md).
+Scope independent review, merge and main synchronization precede product writes.
+Shared documentation and translation hunks require coordinator serialization
+with B04; this proposal does not claim other owners' files or whole-file locks.
+Only this appended registration and the scope report change now; no product or
+new test result is implied. B03 remains ACTIVE/incomplete.
