@@ -10299,3 +10299,22 @@ Owner GPTdot; scope branch `agent/dot/b03-vanilla-plank-fuel-scope-20261105`, ba
 Only the six legacy-equivalent vanilla plank identities and actual solid-burning hosts 1102/1199 are proposed. Exact product paths, source constraints, material/ash mapping checks, preserved existing-fuel behavior and necessary unit/native/persistence gates are in [the scope report](../reports/B03-VANILLA-PLANK-FUEL-SCOPE-2026-11-05.md). A verified legacy material/ash mapping and modern form availability are prerequisites; no completed verification is implied. Do not add later wood, arbitrary vanilla or third-party fuel admission, Lead presentation, B04 behavior, or other owners' files. Preserve all prior entries and #520/#561/#537. Any necessary path or decision outside the report requires coordinator handoff and an independently reviewed scope amendment before writing.
 
 This scope registration changes only this appended CLAIMS section and the named scope report; it implements no product and claims no test pass. Release the CLAIMS window after submitting the scope branch; product/shared windows remain subject to the coordinator's ordering.
+
+
+## B04 catalog fluid-pipe foam proposed window — 2026-11-05
+
+Same package owner GPTdot; delegated foam contributor. Scope branch
+`agent/dot/b04-fluid-pipe-foam-scope-20261105`, base main `c66ee4c06` (#592);
+proposed product `agent/dot/b04-fluid-pipe-foam-20261105`. This is a pending
+functional-stage proposal, not product ownership before review. The current
+B04 ACTIVE row and all previous owner/history entries remain intact.
+
+The [scope report](../reports/B04-FLUID-PIPE-FOAM-SCOPE-2026-11-05.md) defines
+exact proposed source hooks, legacy restrictions, acquisition/consumption,
+permissions, persistence, presentation and acceptance. Shared registration,
+client and recipe/datagen hooks require coordinator handoff with concurrent
+B03 boiler work before implementation. Preserve #568 bare-pipe generated
+geometry and other owners' work. Scope must be independently reviewed, merged
+and synchronized before product edits; generated-path amendments precede
+retaining generated changes. This commit changes only this appended section
+and that report, and claims no implemented behavior or passing product test.
