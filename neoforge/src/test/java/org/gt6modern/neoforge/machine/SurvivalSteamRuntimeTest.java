@@ -21,6 +21,11 @@ class SurvivalSteamRuntimeTest {
             net.minecraft.world.item.Items.DARK_OAK_PLANKS};
         for (var plank : planks) {
             var host = machine(id); var handler = host.itemHandler(Direction.UP);
+            var modified = new net.minecraft.world.item.ItemStack(plank);
+            modified.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME,
+                net.minecraft.network.chat.Component.literal("paid plank"));
+            assertTrue(net.minecraft.world.item.ItemStack.matches(modified, handler.insertItem(0, modified, false)));
+            assertTrue(handler.getStackInSlot(0).isEmpty());
             assertTrue(handler.insertItem(0, new net.minecraft.world.item.ItemStack(plank, 2), false).isEmpty());
             var saved = new net.minecraft.nbt.CompoundTag(); host.saveAdditional(saved, registries());
             var restored = machine(id); restored.loadAdditional(saved, registries());
