@@ -160,6 +160,10 @@ final class SurvivalSteamRuntime {
     private record FuelRef(String material, String form) {}
     private static final String VANILLA_COAL_FORM = "vanilla_coal";
     private static final String VANILLA_CHARCOAL_FORM = "vanilla_charcoal";
+    private static final java.util.Map<String, net.minecraft.world.item.Item> VANILLA_PLANKS = java.util.Map.of(
+        "vanilla_oak_planks", Items.OAK_PLANKS, "vanilla_spruce_planks", Items.SPRUCE_PLANKS,
+        "vanilla_birch_planks", Items.BIRCH_PLANKS, "vanilla_jungle_planks", Items.JUNGLE_PLANKS,
+        "vanilla_acacia_planks", Items.ACACIA_PLANKS, "vanilla_dark_oak_planks", Items.DARK_OAK_PLANKS);
     private static FuelRef fuel(ItemStack stack) {
         if (stack.isEmpty()) return null;
         if (stack.is(Items.COAL) && ItemStack.isSameItemSameComponents(stack, new ItemStack(Items.COAL))) {
@@ -168,13 +172,22 @@ final class SurvivalSteamRuntime {
         if (stack.is(Items.CHARCOAL) && ItemStack.isSameItemSameComponents(stack, new ItemStack(Items.CHARCOAL))) {
             return new FuelRef("gt6modern:charcoal", VANILLA_CHARCOAL_FORM);
         }
+        for (var entry : VANILLA_PLANKS.entrySet()) {
+            if (stack.is(entry.getValue()) && ItemStack.isSameItemSameComponents(stack, new ItemStack(entry.getValue())))
+                return new FuelRef("gt6modern:wood", entry.getKey());
+        }
         String material = stack.get(Gt6DataComponents.MATERIAL_ID.get());
-        if (material == null || !(stack.getItem() instanceof MaterialFormItem formItem)) return null;
+        if (material == null || material.equals("gt6modern:wood") || !(stack.getItem() instanceof MaterialFormItem formItem)) return null;
         FuelRef ref = new FuelRef(material, formItem.form().path());
         return SolidFuels.byMaterial(NamespacedId.parse(ref.material())) == null ? null : ref;
     }
     private static ItemStack fuelStack(String material, String form, int amount) {
         if (material == null || form == null || amount <= 0) return ItemStack.EMPTY;
+        if ("gt6modern:wood".equals(material)) {
+            var item = VANILLA_PLANKS.get(form);
+            if (item == null) throw new IllegalArgumentException("unknown vanilla plank form");
+            return new ItemStack(item, amount);
+        }
         if (VANILLA_COAL_FORM.equals(form)) return new ItemStack(Items.COAL, amount);
         if (VANILLA_CHARCOAL_FORM.equals(form)) return new ItemStack(Items.CHARCOAL, amount);
         return MaterialFormStacks.create(MaterialId.parse(material), form, amount);

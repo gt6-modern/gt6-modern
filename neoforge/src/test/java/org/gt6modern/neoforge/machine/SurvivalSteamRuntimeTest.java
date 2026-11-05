@@ -13,6 +13,37 @@ import org.junit.jupiter.api.Test;
 /** Production boundaries required by legacy GeneratorSolid and BoilerTank. */
 class SurvivalSteamRuntimeTest {
     @org.junit.jupiter.params.ParameterizedTest
+    @org.junit.jupiter.params.provider.ValueSource(ints = {1102, 1199})
+    void sixPlanksRetainIdentityAcrossSaveAndRejectMismatchedFuel(int id) {
+        var planks = new net.minecraft.world.item.Item[]{net.minecraft.world.item.Items.OAK_PLANKS,
+            net.minecraft.world.item.Items.SPRUCE_PLANKS, net.minecraft.world.item.Items.BIRCH_PLANKS,
+            net.minecraft.world.item.Items.JUNGLE_PLANKS, net.minecraft.world.item.Items.ACACIA_PLANKS,
+            net.minecraft.world.item.Items.DARK_OAK_PLANKS};
+        for (var plank : planks) {
+            var host = machine(id); var handler = host.itemHandler(Direction.UP);
+            var modified = new net.minecraft.world.item.ItemStack(plank);
+            modified.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME,
+                net.minecraft.network.chat.Component.literal("paid plank"));
+            assertTrue(net.minecraft.world.item.ItemStack.matches(modified, handler.insertItem(0, modified, false)));
+            assertTrue(handler.getStackInSlot(0).isEmpty());
+            assertTrue(handler.insertItem(0, new net.minecraft.world.item.ItemStack(plank, 2), false).isEmpty());
+            var saved = new net.minecraft.nbt.CompoundTag(); host.saveAdditional(saved, registries());
+            var restored = machine(id); restored.loadAdditional(saved, registries());
+            assertFalse(restored.hasUnreadableSurvivalSteamState());
+            assertTrue(restored.itemHandler(Direction.UP).getStackInSlot(0).is(plank));
+            assertEquals(2, restored.itemHandler(Direction.UP).getStackInSlot(0).getCount());
+            assertEquals(1, restored.itemHandler(Direction.UP).insertItem(0,
+                new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.COAL), false).getCount());
+            assertTrue(restored.survivalSteam().playerExtract().is(plank));
+            var bad = saved.copy(); bad.getCompound("gt6modern_machine").getCompound("survival_steam")
+                .putString("fuel_form", "vanilla_unknown_planks");
+            var cold = machine(id); cold.loadAdditional(bad, registries());
+            assertTrue(cold.hasUnreadableSurvivalSteamState());
+            var retained = new net.minecraft.nbt.CompoundTag(); cold.saveAdditional(retained, registries());
+            assertEquals(bad.get("gt6modern_machine"), retained.get("gt6modern_machine"));
+        }
+    }
+    @org.junit.jupiter.params.ParameterizedTest
     @org.junit.jupiter.params.provider.CsvSource({"1102, unknown", "1199, unknown", "1102, missing", "1199, missing", "1202, missing", "1102, type", "1199, type", "1202, type", "1102, future", "1199, future", "1202, future", "1102, count", "1199, count", "1102, boolean", "1199, boolean", "1202, boolean", "1102, form", "1199, form", "1102, identity", "1199, identity", "1202, identity", "1102, covers", "1199, covers", "1202, covers", "1102, cover_sides", "1199, cover_sides", "1202, cover_sides", "1102, cover_host", "1199, cover_host", "1202, cover_host"})
     void unreadableColdAndLiveStateRoundTripsWithoutExposingItemsOrOverwritingRawData(int id, String damage) {
         for (boolean alreadyLoaded : new boolean[]{false, true}) {

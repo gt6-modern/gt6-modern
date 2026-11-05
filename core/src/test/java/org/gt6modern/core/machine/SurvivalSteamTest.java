@@ -6,6 +6,39 @@ import org.junit.jupiter.api.Test;
 
 class SurvivalSteamTest {
     @org.junit.jupiter.params.ParameterizedTest
+    @org.junit.jupiter.params.provider.CsvSource({"1102,5625", "1199,1875"})
+    void vanillaPlankPaysExactHeatAndTinyAsh(int id, long expectedHeat) {
+        var box = new SolidBurningBox(id);
+        assertEquals(1, box.insert("gt6modern:wood", "vanilla_oak_planks", 1, false));
+        box.ignite();
+        assertEquals(0, box.tick(true).heat());
+        assertEquals(expectedHeat, box.snapshot().heat());
+        assertEquals(0, box.snapshot().fuelCount());
+        assertEquals("gt6modern:ashes", box.snapshot().pendingMaterial());
+        assertEquals("tiny_dust", box.snapshot().pendingForm());
+        assertEquals(1, box.snapshot().pendingAsh());
+    }
+    @org.junit.jupiter.params.ParameterizedTest
+    @org.junit.jupiter.params.provider.ValueSource(ints = {1102, 1199})
+    void pendingPlankAshBlocksFurtherConsumptionUntilRoomExists(int id) {
+        var box = new SolidBurningBox(id);
+        box.restore(new SolidBurningBox.Snapshot(3, "gt6modern:wood", "vanilla_oak_planks", 1,
+            "gt6modern:ashes", "tiny_dust", 64, "gt6modern:ashes", "tiny_dust", 1, 0, true));
+        box.tick(true);
+        assertEquals(1, box.snapshot().fuelCount());
+        assertEquals(1, box.snapshot().pendingAsh());
+        assertEquals(64, box.snapshot().ashCount());
+        assertEquals(1, box.extractAsh(1, false));
+        box.ignite(); box.tick(true);
+        assertEquals(0, box.snapshot().fuelCount());
+        assertEquals(64, box.snapshot().ashCount());
+        assertEquals(1, box.snapshot().pendingAsh());
+        assertThrows(IllegalArgumentException.class, () -> box.insert("gt6modern:wood", "vanilla_crimson_planks", 1, false));
+        assertThrows(IllegalArgumentException.class, () -> new SolidBurningBox.Snapshot(3,
+            "gt6modern:coal", "vanilla_oak_planks", 1, null, null, 0, null, null, 0, 0, false));
+    }
+
+    @org.junit.jupiter.params.ParameterizedTest
     @org.junit.jupiter.params.provider.ValueSource(ints = {1102, 1199})
     void matchingAshFormsRespectWholeStackCapacityAndClearIdentityAfterExtraction(int id) {
         for (String form : new String[]{"tiny_dust", "dust_small", "dust"}) {
