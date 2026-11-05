@@ -10255,3 +10255,39 @@ Owner GPTdot；main 基线 `5bbc35304ea284a445b7ed30ff5c0303e0882b71`。
 2026-10-09 已有相同失败，本任务隔离运行通过，原因未确认，不称新回归。
 范围独立普通审核合入并同步前不写测试实现；本登记不宣称诊断已证明根因，
 不代表全量 GameTest 或 B03 完成。游戏 JVM 与共享登记窗口由父任务串行协调。
+
+
+## B02 bounded evidence reconciliation window — 2026-11-05
+
+Owner GPTdot；范围分支 `agent/dot/b02-bounded-evidence-scope-20261105`，
+核查基线 main `e46513741c0c3d55f64a14234d775a585b4d2b75`。
+父任务已串行交接本次 CLAIMS 窄追加窗口；B03 solar 本轮只写已登记测试，
+不写 CLAIMS。写前核对本地工作树及全部12个开放PR的完整文件清单：
+下列四路径仅与延期 #537 的 CLAIMS 有文件级交集，其余11个无交集。
+保留 #537、所有 owner、当前看板与历史原文；不恢复 Lead 呈现。
+
+本登记仅追加 `docs/COORDINATION/CLAIMS.md`，不实施正文。普通独立审核、
+范围合入并同步 main 后，未来证据正文范围严格为三份既有文件：
+
+1. `docs/reports/B02-CLOSURE-EVIDENCE-2026-10-29.md`：窄追加已核实的
+   #523/#525/#527/#529/#531/#535 方法调用与行为断言、当前SHA及证据边界；
+   纳入 #511/#515 最终回执对旧 pending 的补充，保留原观察器失败/中断。
+   其他旧阶段仅引用既有最终报告，不扩大覆盖盘点或复制阶段报告。
+2. `docs/PARITY_MATRIX.md`：仅 EOF 追加10000/10003/12141已交付的制造及
+   实际B04消费对照，引用 #527/#529 最终回执；保留2026-10-23历史原文，
+   明确 supplied inputs/T6/chemistry 边界，不称完整生存供应闭环。
+3. `docs/LEGACY_MAPPING.md`：仅 EOF 追加上述三身份的同范围来源对照，
+   保留旧日期、分类与历史；不重生成聚合账本或扩大到其他家族。
+
+U 仅补记本次确已核实的方法、具体测试方法和断言行号；保留默认源集、
+native、图形观察及间接调用的区别。不把 native 已覆盖写成无测试，
+不把未核实的共享 MachineBlockEntity 其他包API变成B02补测任务；
+不增加硬门，不实施代码/测试修复，不据此声明 B02 COMPLETE_ON_MAIN。
+#537 保持 DEFERRED / NOT COMPLETE；#519 剩余72000-tick native 保持
+WAIVED，不改 PASS、不重跑；B03/B04各自范围与进展不变，MP01仍独立。
+
+不新增第四份产品文档，不改源码、测试、配置、生成物或其他共享入口，
+不启动JVM。正文验证限于准确来源/方法/行号、历史保留、精确路径与
+`git diff --check`；历史运行保持原候选归属，不冒称当前main重跑通过。
+本登记提交任务分支和草稿PR，请求普通 Codex 审核；不另请security
+review、不转Ready、不合并，正文等待范围合入后再写。
