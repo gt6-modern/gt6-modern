@@ -7,8 +7,8 @@ import org.gt6modern.core.fuel.SolidFuels;
 /**
  * Bronze 1102 and brick 1199 semantics from MultiTileEntityGeneratorSolid. P12-F06 S3 makes
  * the box fuel-map driven: the M1 {@code Fuel} enum collapses into the
- * reviewed solid-fuel rows ({@link SolidFuels}, the eleven legacy burning
- * materials of MT.java L1521-1531), and the per-item heat anchors to the
+ * reviewed solid-fuel rows ({@link SolidFuels}, including the eleven legacy burning
+ * materials and the bounded vanilla plank family), and the per-item heat anchors to the
  * accepted M1 coal row (30,000 heat for 1,600 furnace ticks) scaled linearly
  * with the legacy {@code mFurnaceBurnTime}.
  */

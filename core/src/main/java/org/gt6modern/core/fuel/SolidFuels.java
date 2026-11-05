@@ -9,7 +9,7 @@ import java.util.stream.Collectors;
 import org.gt6modern.core.registry.NamespacedId;
 
 /**
- * Solid fuel rows for the Bronze 1102 burning box (P12-F06 S3): the eleven
+ * Solid fuel rows for the 1102 and 1199 burning boxes: eleven
  * legacy burning materials with their vanilla furnace burn times and ash
  * by-products (pinned 3703e403, MT.java L1521-1531 — the trailing numeric
  * constructor argument sets {@code mFurnaceBurnTime = TICKS_PER_SMELT * N}
@@ -44,6 +44,7 @@ public final class SolidFuels {
     private static final long M1_COAL_BURN_TICKS = 1600;
     private static final long M1_COAL_HEAT = 30_000;
 
+    // The original vanilla plank family is resolved to this row only by the host.
     private static final List<Row> ROWS = List.of(
         new Row(new NamespacedId("gt6modern", "wood"), 300, new NamespacedId("gt6modern", "ashes"), "tiny_dust", 1),
         row("charcoal", 8, "ashes", "dust_small", 1),
