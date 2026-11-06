@@ -7,6 +7,33 @@ revision and license.
 
 ## Current inventory
 
+### Mod-list logo (2026-11-01)
+
+The mod-list logo is the GT6 Modern project's own brand emblem (the gear-and-paw
+mark also used as the `gt6-modern` GitHub organisation avatar,
+`https://github.com/gt6-modern`). The project owner drew it with DeepSeek's MCP
+pixel-drawing tool, so it is project-original artwork and not an imported asset:
+it is not a GT6-L asset and not derived from any file under `legacy-reference/`.
+D003 ("No GregTech logo asset in initial implementation") therefore stays
+satisfied — no GregTech logo and no `LICENSE.logos` (CC BY-NC 4.0) derivative
+enters the tree.
+
+- `neoforge/src/main/resources/logo.png` — the owner-drawn artwork with one
+  deterministic modification: the border-connected pure-white background
+  (122,012 of the 122,104 white pixels) is cleared to alpha 0 so the icon has a
+  transparent background. No pixel colour changes, no resize, no resampling; the
+  92 white pixels enclosed by the artwork are left opaque. 512×512 RGBA,
+  6,956 bytes, SHA-256
+  `209C3E4F1940659A6CB61336512B644CA7C23ED710A78FD11E9D8A46E65DBF02`.
+  The pre-transparency export was 12,766 bytes, SHA-256
+  `D701CF2AD78CAD09386403B835DA1CAD70BC0C163EBEFF4F3500AD8EE8CA8E2A`.
+- Referenced from the generated mod metadata as `[[mods]] logoFile="logo.png"`
+  in `neoforge/src/main/templates/META-INF/neoforge.mods.toml`, so NeoForge
+  resolves the image from the packaged jar root.
+- License: project branding shipped with this repository; no third-party terms
+  attach, and no row is needed in the import table below because nothing is
+  derived from an external project.
+
 ### P12-G06 tree and plant textures (2026-09-08)
 
 Pinned source: GregTech6 `3703e40308c8c030763fd6297dea8b210d2a77b1`,
