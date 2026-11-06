@@ -132,3 +132,10 @@ merge. Do not claim full-suite native, MP01 or whole B03 completion.
 
 Scope changes only this report and CLAIMS; it reports no new test pass. Any
 additional necessary file requires scope amendment and shared-window agreement.
+
+
+## Narrow recipe-count test amendment — 2026-11-06
+
+The existing `B02ToolManufacturingRecipeProviderTest.generatesExactSourceBackedChainAndStableSecondRun` asserts 48 total provider outputs. Adding this stage's 26 boiler recipes necessarily changes that aggregate to 74 while the existing B02 subdirectory count remains 31. The implementation must verify the actual provider output count when executable validation is available; these are static expectations, not a new test pass.
+
+Add exactly `neoforge/src/test/java/org/gt6modern/neoforge/data/B02ToolManufacturingRecipeProviderTest.java` to this stage's write window, limited to that total-output assertion. Preserve all existing source, ingredient, result, B02 count and byte-stability assertions. Do not edit the test until this amendment has independent ordinary review, is merged, and is synchronized locally. No additional production or generated path is granted. Existing #594 implementation continues only within its already merged window; this amendment reports no product/test execution.
