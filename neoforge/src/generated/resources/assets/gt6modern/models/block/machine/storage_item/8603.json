@@ -634,11 +634,11 @@
   ],
   "render_type": "minecraft:cutout_mipped",
   "textures": {
-    "base": "gt6modern:block/material_family/shiny/casingmachine",
+    "base": "gt6modern:block/material_family/casingmachine",
     "bottle_cap": "gt6modern:block/machine/bottle_crate/bottle_cap",
     "bottle_sides": "gt6modern:block/machine/bottle_crate/bottle_sides",
     "bottle_top": "gt6modern:block/machine/bottle_crate/bottle_top",
-    "overlay": "gt6modern:block/material_family/shiny/casingmachine_overlay",
+    "overlay": "gt6modern:block/material_family/casingmachine_overlay",
     "particle": "#base"
   }
 }

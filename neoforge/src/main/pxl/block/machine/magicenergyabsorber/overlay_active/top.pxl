@@ -1,0 +1,77 @@
+{
+  "format": "PXL",
+  "version": 1,
+  "encoding": "char",
+  "width": 16,
+  "height": 16,
+  "palette": [
+    "3D374CFF",
+    "3A3548FF",
+    "413A50FF",
+    "3F394EFF",
+    "443D54FF",
+    "413B50FF",
+    "393346FF",
+    "332E3FFF",
+    "B98C00FF",
+    "2D2937FF",
+    "2E2938FF",
+    "342F40FF",
+    "2C2736FF",
+    "221F2AFF",
+    "363042FF",
+    "322E3EFF",
+    "272330FF",
+    "282431FF",
+    "322D3DFF",
+    "2C2837FF",
+    "2F2B3BFF",
+    "211E28FF",
+    "302B3BFF",
+    "2F2A3AFF",
+    "312C3CFF",
+    "2E2A39FF",
+    "2B2735FF",
+    "353041FF",
+    "24212DFF",
+    "1E1B25FF",
+    "433C53FF",
+    "292533FF",
+    "231F2BFF",
+    "201D28FF",
+    "24202CFF",
+    "23202BFF",
+    "201C27FF"
+  ],
+  "layers": [
+    {
+      "name": "mask",
+      "blend": "normal",
+      "ops": [
+        {
+          "op": "grid",
+          "x": 0,
+          "y": 0,
+          "grid": [
+            "0012342305635037",
+            "38889888AB8C888D",
+            "3EF8GH8II889JKGL",
+            "18C88M8A8N8A888L",
+            "0N9CO7P9NQN77CCD",
+            "4888AHA9PCJP8C8H",
+            "0GP8PKOMRFNJJ9CL",
+            "38A8I9PJN9NC8H8S",
+            "28RP9AHANOBNO8ND",
+            "3888CNJ9P9A98MIT",
+            "2FH8C9I7HH9G888L",
+            "UIPAVPAJ9CJNRIJL",
+            "0888N8888F8C98EW",
+            "2988MMC98N8NI8CT",
+            "38C8A8H8FO8N888D",
+            "MSWWDXDWLTYZaDLa"
+          ]
+        }
+      ]
+    }
+  ]
+}

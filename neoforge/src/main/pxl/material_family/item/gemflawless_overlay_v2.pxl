@@ -1,0 +1,71 @@
+{
+  "format": "PXL",
+  "version": 1,
+  "encoding": "char",
+  "width": 16,
+  "height": 16,
+  "palette": [
+    "FFDFA1FF",
+    "FFE3ABFF",
+    "FFDF9FFF",
+    "FED88BFF",
+    "FFDD99FF",
+    "FFF5E1FF",
+    "FEEFCFFF",
+    "FFD583FF",
+    "FFFEFDFF",
+    "FFFBF4FF",
+    "FFF9EDFF",
+    "FEEDCBFF",
+    "FFF8EBFF",
+    "FED98DFF",
+    "FFFDFBFF",
+    "FFDE9DFF",
+    "FFFBF3FF",
+    "FFF5E3FF",
+    "FED789FF",
+    "FEEECDFF",
+    "FFD072FF",
+    "FFF7E9FF",
+    "FFFDF9FF",
+    "FFE6B6FF",
+    "FFD37DFF",
+    "FFCD6BFF",
+    "FEEDC9FF",
+    "FFCD69FF",
+    "FFD686FF",
+    "FEDB95FF",
+    "FFCF71FF"
+  ],
+  "layers": [
+    {
+      "name": "mask",
+      "blend": "normal",
+      "ops": [
+        {
+          "op": "grid",
+          "x": 0,
+          "y": 0,
+          "grid": [
+            "................",
+            "................",
+            "......0123......",
+            "....45....67....",
+            "...4........7...",
+            "...5..889A..B...",
+            "..0..8....C..D..",
+            "..1..8....E..4..",
+            "..F..G....H..I..",
+            "..I..C....J..K..",
+            "...B..LMHJ..N...",
+            "...O........P...",
+            "....OQ....NR....",
+            "......STSU......",
+            "................",
+            "................"
+          ]
+        }
+      ]
+    }
+  ]
+}

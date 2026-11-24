@@ -13,6 +13,7 @@ import org.gt6modern.core.machine.tool.MoldState;
 import org.gt6modern.core.material.MaterialCatalog;
 import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.recipe.rule.RuleMaterialProfiles;
+import org.gt6modern.neoforge.data.MaterialFamilyTextures;
 import org.gt6modern.neoforge.data.CompleteMaterialAppearance;
 
 /** Read-only baked vessel faces from the existing shape and thermal snapshot. */
@@ -29,9 +30,11 @@ public final class ToolMoldMesh {
                     surface.overlay() == null ? null : sprites.apply(surface.overlay()), surface.emissive());
             }
             var appearance = CompleteMaterialAppearance.display(material);
-            String base = "gt6modern:block/material_family/"
-                + appearance.textureSet().toLowerCase(java.util.Locale.ROOT) + "/blocksolid";
-            return new Sprites(sprites.apply(base), sprites.apply(base + "_overlay"),
+            String base = MaterialFamilyTextures.blockLocation(
+                appearance.textureSet(), "blocksolid");
+            String overlay = MaterialFamilyTextures.blockLocation(
+                appearance.textureSet(), "blocksolid_overlay");
+            return new Sprites(sprites.apply(base), sprites.apply(overlay),
                 RuleMaterialProfiles.require(material).hasProperty("GLOWING"));
         });
     }
@@ -197,9 +200,11 @@ public final class ToolMoldMesh {
 
     private static Surface familySurface(CompleteMaterialAppearance.Appearance appearance,
             boolean molten, boolean emissive) {
-        String texture = "gt6modern:block/material_family/"
-            + appearance.textureSet().toLowerCase(java.util.Locale.ROOT) + (molten ? "/molten" : "/blocksolid");
-        return new Surface(texture, texture + "_overlay", appearance.argb(), emissive || molten);
+        String shape = molten ? "molten" : "blocksolid";
+        String texture = MaterialFamilyTextures.blockLocation(appearance.textureSet(), shape);
+        String overlay = MaterialFamilyTextures.blockLocation(
+            appearance.textureSet(), shape + "_overlay");
+        return new Surface(texture, overlay, appearance.argb(), emissive || molten);
     }
 
     private static Surface copied(String texture, int color, boolean emissive) {

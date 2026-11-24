@@ -151,6 +151,23 @@ P12-E07 Cell textures: the eight `neoforge/src/main/resources/assets/gt6modern/t
 7. Prefer a verified non-logo CC0 legacy asset when it directly represents the
    migrated GT6 content. Use a project-original placeholder only when no exact
    reviewed match is available yet.
+8. **Multi-source to one target (N:1).** When one destination is a pixel-exact
+   copy of several legacy sources, one record may cover them all, but it must:
+   list every source path with its SHA-256; state that pixel equivalence between
+   those sources was measured (name the tool and the date); keep each source's
+   CC0 attribution and the no-logo conclusion; and lock the destination by
+   **alpha-weighted pixel hash** instead of PNG byte hash, saying in the change
+   note that the guarantee is pixel- not byte-equality. The hash compares RGBA
+   where alpha is non-zero and alpha alone where it is zero (D192: a PXL
+   round-trip normalises the RGB under alpha 0 to `00000000`).
+9. **Derived artifacts.** Anything produced from a project mask plus a material
+   colour must be recorded as `derived`, never as `exact unmodified copy`. The
+   record names the mask source (PXL path and the legacy origin of the PNG it
+   came from), the tint rule (which `core` field supplies the colour), and
+   whether the result is pixel-identical to any legacy original.
+10. **Boundary.** Records for `textures/**/legacy/**` stay exactly as they are:
+    that directory is a frozen external reference set and takes part in no
+    conversion flow (D191).
 
 ## Reviewed external localization input (not bundled)
 
@@ -3677,3 +3694,93 @@ pane from blocks that this repository already ships or that are vanilla:
   recorded in the `legacy/stone_hosts` row above (P12-H02, B1 screen closed 2026-09-11).
 
 No texture byte changed, so no new SHA-256 entry is due. See D181.
+
+## S3a material_family content addressing — 41 sets collapse to 745 artifacts (2026-11-19)
+
+The 41 texture-set directories under `textures/{item,block}/material_family` held
+**11,644 files with only 745 distinct images**: every shape is drawn once per
+material family even where the pixels are identical. S3a keeps one artifact per
+distinct image and resolves the (side, family, shape) triple through a map, so the
+images themselves did not change — only how they are addressed.
+
+**Sources and licence.** Unchanged from the two existing directory records for
+`textures/item/material_family/<set>/` and `textures/block/material_family/<set>/`
+(P12-H02 directory aggregation, 41 sets, `<SET>` → lowercase, per-file verified at
+B1 closure). This section adds no new source: every one of the 11,644 originals was
+an unmodified copy of the pinned legacy `assets/gregtech/textures/{items,blocks}/materialicons/<SET>/`
+tree at `3703e40308c8c030763fd6297dea8b210d2a77b1`, CC0 1.0, no logo. The per-file
+SHA-256 pairs therefore stay where they already are, and are **not** re-listed here;
+the machine-readable enumeration of every old path onto its artifact is
+`neoforge/src/main/resources/gt6modern/material_family_map.tsv` (11,644 rows).
+
+**Measured equivalence.** `MapVerify` decoded every old file and the artifact its
+triple now resolves to and compared them per pixel on 2026-11-19:
+`alpha_equal=11644 mismatch=0 missing_artifact=0 missing_source=0`. The predicate is
+alpha-weighted (D192): RGBA must match wherever alpha is non-zero, and only alpha is
+compared where it is zero, because a PXL round-trip normalises the RGB under alpha 0
+to `00000000`. 10,190 of these files carry a colour under alpha 0, so a literal RGBA
+comparison would have reported a false failure on 87.5% of the corpus.
+
+**Locking.** These destinations are locked by **alpha-weighted pixel hash**, not by
+PNG byte hash (D191/D192). A byte lock here would fail on every texel upgrade even
+when the image is unchanged.
+
+**Provenance classification.** The artifacts are `derived` records in the D191 sense
+— identical pixels, new addressing — not `exact unmodified copy` claims at their new
+paths. `textures/**/legacy/**` is untouched by this stage.
+
+**Variant numbering is per shape, not per family.** `<shape>_v<n>` indexes are
+assigned by grouping that shape's own 41 family files, so `blocksolid_v1` and
+`blocksolid_overlay_v1` are unrelated numbers: a family can be `v1` for one shape and
+the unsuffixed artifact for another. Nothing may derive one layer's name from the
+other by string concatenation — every layer goes through
+`MaterialFamilyTextures`. `MachineBlockAssetsProviderTest.crossingRowsUseTheElevenBoxTintedTableShape`
+asserts the surviving invariant instead: each layer names its own shape and both
+artifacts are packaged.
+
+**Animated artifacts keep their `.mcmeta`.** Deleting the 41 family directories also
+removed **49 `.mcmeta`** sidecars; 13 of the 745 artifacts are animated strips
+(`molten_v1/v2/v4`, `ore_v8/v10`, `orebedrock_*`, `oredense_*`, `oredust_*`,
+`oresmall_*`). A pure pixel comparison cannot notice a missing `.mcmeta`, so the
+sidecar was migrated by the same old-path → map → artifact rule, each artifact's
+metadata being unique among its group (no conflict), and every frame index was
+checked against the texture height (13/13 within range). `molten_v2` is 16×512 but
+its metadata cycles frames 0–19 only; that is the legacy behaviour of the source
+file and is preserved verbatim.
+
+## S3b every remaining texture carries a 1:1 PXL source (2026-11-19)
+
+After S3a collapsed `material_family`, the remaining project-owned textures are
+covered by one PXL source each, at the **same** path under `neoforge/src/main/pxl/`
+(`item/material`, `block/material`, `armor`, `gui`, `block/machine`, plus the
+`block/fluid`, `block/tree`, `block/world`, `block/bedrock_indicator`, `block/glowtus`
+and `block/bumble_hive` directories that a directory-level coverage check found were
+still unconverted). 4,109 new sources bring the tree to **4,855** PXL targets
+(1 ring + 745 material_family + 123 small directories + 3,584 block/machine + 403
+block environment directories + 19 form_shape + 4 root-level clay PNGs, minus the
+24 `armor/legacy` sources that review found had been pulled into the pipeline in
+error — that directory is a frozen legacy import and is excluded again).
+
+**Importing a new PNG is a development aid, and it is not in the build or CI.**
+`tools/pxl/pxl_import.py` (standard library only, same footing as the other `tools/` and `qa/`
+scripts) turns a PNG into a canonical PXL source and can re-import for a byte comparison against
+what is committed; `python tools/pxl/pxl_import.py --check --dirs item block armor gui` passes
+for 4,090 sources. No Gradle task, `check`, `build` or `qa/run-acceptance.sh` invokes it — the
+authoritative gate remains `compilePxl` + `verifyPxl` on the committed sources and artifacts.
+See D193's amendment.
+
+**No PNG was rewritten and none was deleted.** S3b only adds sources and `targets.tsv`
+rows, so the committed artifacts keep their bytes and their existing provenance
+records; the sources are held to them by `:neoforge:verifyPxl`, which compares
+alpha-weighted pixels (D192). Measured: `git status` reports **0 modified** PNGs in
+those directories, and a 15-file sample spread across all four directories compiled
+and compared `ALPHA_EQUAL` with no failures.
+
+**`textures/**/legacy/**` remains frozen** — the converter skips that directory, as
+it skips `material_family` (owned by S3a) and `form_shape` (owned by S1). Three PNGs
+and one palette PNG that PNG-encode as grey or indexed (`block/machine/plantpot`)
+are normalised to RGBA on read; the source PNGs themselves stay as they are.
+
+**Out of PXL scope.** PXL v1 has no animation metadata, so `.mcmeta` stays
+hand-maintained next to the artifact. A migration that moves or renames an animated
+texture must carry its sidecar explicitly; `verifyPxl` proves pixels only.

@@ -10336,3 +10336,58 @@ Shared documentation and translation hunks require coordinator serialization
 with B04; this proposal does not claim other owners' files or whole-file locks.
 Only this appended registration and the scope report change now; no product or
 new test result is implied. B03 remains ACTIVE/incomplete.
+
+## 资产格式 PXL 管线 S1 试点窄窗 — 2026-11-19
+
+Owner 已批准 [`docs/PLANS/TEXEL-PXL-ASSET-PIPELINE-2026-11-18.md`](../PLANS/TEXEL-PXL-ASSET-PIPELINE-2026-11-18.md)（v3）。本段只登记 **S1 最小试点**，不新增交付包，不改变 B00–B13 任何一行的状态；S2 规格测试、S3a 去重、S3b 全量转换均未开工。
+
+精确写入范围（另本段本身）：
+
+- `gradle.properties`（新增 `texel_version`，可升级工具参数，非 T000 基线）
+- `neoforge/build.gradle`（新增 `texelCli` 配置与 `testImplementation`、`compilePxl`、`verifyPxl`，`check` 依赖 `verifyPxl`）
+- `neoforge/src/main/pxl/targets.tsv`、`neoforge/src/main/pxl/item/form_shape/ring.pxl`（新增像素源）
+- `neoforge/src/main/resources/assets/gt6modern/textures/item/form_shape/ring.png`（改由 PXL 编译产出，像素不变）
+- `neoforge/src/main/java/org/gt6modern/neoforge/data/FormIconAssetsProvider.java`（`PXL_OWNED_SHAPES`；datagen 不再改写 PXL 所有物）
+- `neoforge/src/test/java/org/gt6modern/neoforge/data/FormIconAssetsTest.java`（该形状断言 byte→pixel，方法名改为 `shapeTexturesExistAndAreDeterministic`）
+- `neoforge/src/test/java/org/gt6modern/neoforge/data/PxlShapeArtTest.java`（新增）
+- `docs/DECISIONS.md`（D191）、`AGENTS.md`（Asset rules 新增「像素源格式（PXL）」）、`docs/topics/ASSET_PROVENANCE.md`（Import policy 8–10）、`docs/topics/BUILD_VERSIONS.md`
+
+边界：不触碰 `textures/**/legacy/**`；不占用 `MachineBlockAssetsProvider` 或 B10 其他已登记窗口；不新增美术、不改变任何行的外观；不宣称 B10 整包完成。
+
+## 资产格式 PXL 管线 S3a：material_family 内容寻址去重 — 2026-11-19
+
+接续上一条同一计划的 **S3a**。仍不新增交付包，不改变 B00–B13 任何一行状态。
+
+实测基线：`textures/{item,block}/material_family` 共 **11,644 文件 / 284 形状 / 745 唯一内容**（item 8,610→602、block 3,034→143）；A 类 98 个形状 41 族内容完全相同，C 类 186 个形状仅 2–18 种差异。
+
+精确写入范围（另本段本身）：
+
+- `neoforge/src/main/pxl/material_family/{item,block}/*.pxl`（新增 745 份像素源）、`neoforge/src/main/pxl/targets.tsv`（746 目标）
+- `neoforge/src/main/resources/gt6modern/material_family_map.tsv`（新增，11,644 行 N:1 映射表）
+- `neoforge/src/main/resources/assets/gt6modern/textures/{item,block}/material_family/*.png`（新增 745 个 artifact）并**删除**其下 41 个族目录（11,644 个旧文件）
+- `neoforge/src/main/java/org/gt6modern/neoforge/data/MaterialFamilyTextures.java`（新增解析类）
+- 路径构造点改接：`client/ToolMoldMesh.java`、`data/MachineBlockAssetsProvider.java`（`casingmachine` 与 `s9CrossingJson` 的 `blocksolid`）、`data/StarterItemModelProvider.java`（B01 tint 源）
+- 跟随更新（期望值改走同一映射，未放宽断言）：`client/ToolMoldTextureMeshTest.java`、`data/B01VisualResourcesTest.java`、`data/MaterialStorageAssetsTest.java`
+- `neoforge/src/generated/**` 中 162 个生成物（模型改为引用 artifact）
+- `docs/topics/ASSET_PROVENANCE.md`（S3a 段）、`docs/DECISIONS.md`（D192）
+
+已取证据：`MapVerify` 对 11,644 个 `(side,族,形状)` 逐对 alpha 加权比对 **11644/11644 全等、0 mismatch**；`compilePxl` 746 目标、`verifyPxl` 746 全等；删目录后 `runData` 第二轮 `written: 0`、族目录未复活。
+
+边界：不触碰 `textures/**/legacy/**`；不改染色路径（`item_layers`/`tintindex` 原样）；不新增美术；不宣称 B10 或 S3b 完成。
+
+## 资产格式 PXL 管线 S3b：其余非 legacy 贴图的 1:1 源 — 2026-11-19
+
+接续同一计划的 **S3b**（D193）。仍不新增交付包，不改变 B00–B13 任何一行状态。
+
+规模：`item/material` 68、`block/material` 25、`armor` 24（**`armor/legacy` 24 张属冻结区，已于 2026-11-21 评审后移出**）、`gui` 6、`block/machine` 3,584、`block/fluid` 257、`block/tree` 83、`block/world` 27、`block/bedrock_indicator` 17、`block/glowtus` 16、`block/bumble_hive` 3，另补 `item/form_shape` 19 与根级 `block/*_clay` 4，合计 **4,109** 份新增 PXL，使总数达 **4,855** 目标。后六个 block 目录、19 张 form_shape 与 4 张 clay 都是在目录级覆盖核查中发现的遗漏（原估「407 个未枚举 block 贴图」的实际构成 + 20 张 form_shape + 根级文件），已一并补齐并由 `PxlTargetCoverageTest` 固化。
+
+精确写入范围（另本段本身）：
+
+- `neoforge/src/main/pxl/{item/material,block/material,armor,gui,block/machine,block/fluid,block/tree,block/world,block/bedrock_indicator,block/glowtus,block/bumble_hive,item/form_shape,block}/**/*.pxl`（新增 4,109 份源）
+- `neoforge/src/main/pxl/targets.tsv`（由五份清单一次性重建为 4,855 行，0 重复、0 legacy 路径）
+- `tools/pxl/pxl_import.py`（仓库内开发辅助导入器，Python stdlib；不进构建/CI，见 D193 修订）
+- `neoforge/src/test/java/org/gt6modern/neoforge/data/PxlTargetCoverageTest.java`（新增覆盖护栏）
+- `docs/DECISIONS.md`（D193）、`docs/topics/ASSET_PROVENANCE.md`（S3a 动画 artifact 段 + S3b 段）
+- **不触碰任何 PNG**：本阶段不重写、不删除、不改名任何贴图产物
+
+边界与已知限制：`.mcmeta` 不在 PXL 范围内（D193 第 2 条），本阶段不迁移任何 sidecar；`legacy/**` 冻结；`material_family` 与 `form_shape` 已由 S1/S3a 覆盖，转换器显式跳过。

@@ -1,17 +1,32 @@
 import groovy.io.FileType
 import groovy.json.JsonSlurper
+import java.awt.image.BufferedImage
+import java.awt.image.IndexColorModel
+import java.awt.image.Raster
+import java.io.ByteArrayInputStream
 import java.nio.ByteBuffer
 import java.nio.charset.CodingErrorAction
 import java.nio.charset.StandardCharsets
 import java.nio.file.Files
+import java.nio.file.StandardCopyOption
+import java.util.Iterator
+import javax.imageio.ImageIO
+import javax.imageio.ImageReader
+import javax.imageio.stream.ImageInputStream
 import org.gradle.api.DefaultTask
 import org.gradle.api.GradleException
 import org.gradle.api.file.ConfigurableFileCollection
 import org.gradle.api.file.DirectoryProperty
+import org.gradle.api.file.RegularFileProperty
 import org.gradle.api.provider.ListProperty
+import org.gradle.api.provider.Property
+import org.gradle.api.tasks.Classpath
 import org.gradle.api.tasks.Input
 import org.gradle.api.tasks.InputDirectory
+import org.gradle.api.tasks.InputFile
 import org.gradle.api.tasks.InputFiles
+import org.gradle.api.tasks.Internal
+import org.gradle.api.tasks.OutputDirectory
 import org.gradle.api.tasks.PathSensitive
 import org.gradle.api.tasks.PathSensitivity
 import org.gradle.api.tasks.TaskAction
@@ -264,6 +279,331 @@ dependencies {
     testImplementation platform("org.junit:junit-bom:${junit_version}")
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    // PXL sources are the committed pixel sources (D191); tests compile them in
+    // process so the .pxl and the committed .png are held to the same pixels.
+    testImplementation "io.github.gt6-modern:texel-core:${texel_version}"
+}
+
+// --- PXL pixel sources → committed PNG artifacts (D191) --------------------
+//
+// Sources live in src/main/pxl; the .png artifacts stay committed under
+// src/main/resources. The contract is *pixel* equivalence, never byte equality:
+// a texel upgrade or another platform may re-encode identical pixels to a
+// different PNG. compilePxl is incremental on the .pxl inputs, and verifyPxl
+// only writes an artifact when its pixels actually changed, so a re-run leaves
+// the working tree clean.
+
+configurations {
+    texelCli {
+        canBeConsumed = false
+        canBeResolved = true
+    }
+}
+
+dependencies {
+    texelCli "io.github.gt6-modern:texel-cli:${texel_version}"
+}
+
+abstract class CompilePxlTask extends DefaultTask {
+    private static final String STAMP_NAME = '.pxl-compiler'
+
+    @InputDirectory
+    @PathSensitive(PathSensitivity.RELATIVE)
+    abstract DirectoryProperty getPxlRoot()
+
+    @InputFile
+    @PathSensitive(PathSensitivity.RELATIVE)
+    abstract RegularFileProperty getTargetsFile()
+
+    @Input
+    abstract ListProperty<String> getTargetLines()
+
+    @Classpath
+    abstract ConfigurableFileCollection getTexelClasspath()
+
+    @Input
+    abstract Property<String> getJavaExecutable()
+
+    /**
+     * 编译器身份（当前为 {@code texel_version}）。逐目标增量的有效性判断必须包含它：
+     * 升级 texel 时产物可能比源与清单都新，只看 mtime 会把旧编译器产物全部跳过，
+     * 于是升级后既不会重编译、{@code verifyPxl} 也验证不到新编译器的输出（D191 第 3 条）。
+     */
+    @Input
+    abstract Property<String> getCompilerFingerprint()
+
+    @OutputDirectory
+    abstract DirectoryProperty getOutputDirectory()
+
+    @TaskAction
+    void compileTargets() {
+        File pxlRootDir = pxlRoot.get().asFile
+        File outputRootDir = outputDirectory.get().asFile
+        outputRootDir.mkdirs()
+        long manifestStamp = targetsFile.get().asFile.lastModified()
+        String fingerprint = compilerFingerprint.get()
+        File compilerStamp = new File(outputRootDir, STAMP_NAME)
+        boolean compilerChanged = !compilerStamp.isFile() \
+            || compilerStamp.getText('UTF-8').trim() != fingerprint
+
+        List<Map> rows = new ArrayList<>()
+        targetLines.get().each { String line ->
+            List<String> fields = line.split('\t', -1) as List<String>
+            if (fields.size() < 3) {
+                throw new GradleException("Malformed PXL target line: ${line}")
+            }
+            String bindings = fields.size() > 3 ? fields[3].trim() : '-'
+            // Bindings are S2 scope; refuse instead of silently compiling an
+            // unparameterised artifact that pretends to be parameterised.
+            if (!'-'.equals(bindings)) {
+                throw new GradleException(
+                    "PXL bindings are not wired yet, refusing target: ${line}"
+                )
+            }
+            rows.add([entry: fields[1].trim(), out: fields[2].trim()])
+        }
+
+        // 逐目标增量（D191）：只有源比产物新、或清单比产物新时才重新翻译，
+        // 其余跳过；不再是目标的产物在此删除。上一版一刀切删除整个输出目录，
+        // 会让一次 targets 编辑触发 4,856 次重新编译。
+        Set<String> declared = new HashSet<>()
+        rows.each { declared.add((String) it.out) }
+        int removedCount = 0
+        outputRootDir.eachFileRecurse { File file ->
+            if (!file.isFile() || file.getName() == STAMP_NAME) {
+                return
+            }
+            String relative = outputRootDir.toPath().relativize(file.toPath())
+                .toString().replace(File.separator, '/')
+            if (!declared.contains(relative) && file.delete()) {
+                removedCount++
+            }
+        }
+
+        String java = javaExecutable.get()
+        String classpath = texelClasspath.files.join(File.pathSeparator)
+        int compiledCount = 0
+        int skippedCount = 0
+        rows.each { Map row ->
+            File source = new File(pxlRootDir, (String) row.entry)
+            if (!source.isFile()) {
+                throw new GradleException("Missing PXL source: ${source}")
+            }
+            File target = new File(outputRootDir, (String) row.out)
+            boolean upToDate = !compilerChanged && target.isFile() \
+                && target.lastModified() >= source.lastModified() \
+                && target.lastModified() >= manifestStamp
+            if (upToDate) {
+                skippedCount++
+                return
+            }
+            target.parentFile.mkdirs()
+            Process process = new ProcessBuilder(
+                java, '-cp', classpath, 'io.github.texel.cli.Main',
+                source.getAbsolutePath(), '-o', target.getAbsolutePath()
+            ).redirectErrorStream(true).start()
+            String console = process.getInputStream().getText('UTF-8')
+            int exit = process.waitFor()
+            if (exit != 0 || !target.isFile()) {
+                throw new GradleException(
+                    "texel compile failed for ${row.entry} (exit ${exit}):\n${console}"
+                )
+            }
+            compiledCount++
+        }
+        // 记录本次使用的编译器身份，供下一次增量判断；即便整轮都跳过也要写。
+        compilerStamp.setText(fingerprint + System.lineSeparator(), 'UTF-8')
+        logger.lifecycle(
+            "compilePxl: compiled ${compiledCount}, skipped ${skippedCount} up-to-date, " +
+                "removed ${removedCount} stale target(s)" +
+                (compilerChanged ? ' [compiler changed: full rebuild]' : '') + '.'
+        )
+    }
+}
+
+abstract class VerifyPxlTask extends DefaultTask {
+    @InputDirectory
+    @PathSensitive(PathSensitivity.RELATIVE)
+    abstract DirectoryProperty getCompiledRoot()
+
+    @Input
+    abstract ListProperty<String> getTargetLines()
+
+    // Path only: the resource tree is large, and verifyPxl re-runs on every
+    // check anyway, so hashing every committed PNG would only slow the build.
+    @Internal
+    abstract DirectoryProperty getResourcesRoot()
+
+    @TaskAction
+    void verifyPixels() {
+        File compiledRootDir = compiledRoot.get().asFile
+        File resourcesRootDir = resourcesRoot.get().asFile
+        List<String> drifted = []
+        int checked = 0
+        targetLines.get().each { String line ->
+            List<String> fields = line.split('\t', -1) as List<String>
+            String out = fields[2].trim()
+            File compiled = new File(compiledRootDir, out)
+            if (!compiled.isFile()) {
+                throw new GradleException("compilePxl did not produce ${out}")
+            }
+            File committed = new File(resourcesRootDir, out)
+            checked++
+            if (committed.isFile() && VerifyPxlTask.samePixels(compiled, committed)) {
+                return
+            }
+            // Real pixel drift: publish it for review, then fail the gate. The
+            // committed artifact is the review surface, so it must be written.
+            committed.parentFile.mkdirs()
+            Files.copy(compiled.toPath(), committed.toPath(), StandardCopyOption.REPLACE_EXISTING)
+            drifted.add(out)
+        }
+        if (!drifted.isEmpty()) {
+            throw new GradleException(
+                "PXL pixel drift in ${drifted.size()} artifact(s); they were rewritten " +
+                    "from their .pxl sources for review: ${drifted}"
+            )
+        }
+        logger.lifecycle(
+            "verifyPxl: ${checked} committed artifact(s) are pixel-identical to their .pxl sources."
+        )
+    }
+
+    // Alpha-weighted pixel equality (D192): RGBA must match wherever alpha is non-zero,
+    // and only alpha is compared where it is zero, because PXL slot 0 is fixed to
+    // 00000000 and therefore normalises the RGB under alpha 0.
+    static boolean samePixels(File left, File right) {
+        Map a = rawImage(left)
+        Map b = rawImage(right)
+        // 宽高必须单独比较：同一段线性像素序列既可以是 16x16 也可以是 8x32，
+        // 扁平数组长度相同但 Minecraft 看到的 sprite 尺寸不同（26.x 之前审查意见 P1）。
+        if (a.width != b.width || a.height != b.height) {
+            return false
+        }
+        int[] pa = (int[]) a.pixels
+        int[] pb = (int[]) b.pixels
+        for (int index = 0; index < pa.length; index++) {
+            int p = pa[index]
+            int q = pb[index]
+            int alpha = (p >>> 24) & 0xFF
+            if (alpha != ((q >>> 24) & 0xFF)) {
+                return false
+            }
+            if (alpha != 0 && p != q) {
+                return false
+            }
+        }
+        return true
+    }
+
+    /**
+     * Raw ARGB samples, never colour-managed.
+     *
+     * <p>Java decodes a colour-type-0 (greyscale) PNG as <em>linear</em> grey and
+     * converts it to sRGB inside {@code getRGB}, while the game's stb_image reads the
+     * stored samples unchanged. Comparing {@code getRGB} of a grey source against
+     * {@code getRGB} of a compiled RGBA artifact therefore compares two colour spaces
+     * (a stored 0xE1 reads back as 0xF1). Reading the raster yields the stored samples,
+     * which is what both the game and the PXL source see.</p>
+     */
+    static Map rawImage(File file) {
+        ImageInputStream stream = ImageIO.createImageInputStream(file)
+        if (stream == null) {
+            throw new GradleException("Unreadable PNG: ${file}")
+        }
+        try {
+            Iterator<ImageReader> readers = ImageIO.getImageReaders(stream)
+            if (!readers.hasNext()) {
+                throw new GradleException("No PNG reader for ${file}")
+            }
+            ImageReader reader = readers.next()
+            try {
+                reader.setInput(stream, true, true)
+                // read(0) + getRaster() 给的是**原始采样**：绕开 getRGB 的 sRGB 色彩管理
+                // （Java 会把灰度按线性灰→sRGB 转换，游戏读的是原始值，两者差 16 级）。
+                // 注意不能用 ImageReader.readRaster：JDK 的 PNG reader 不实现它。
+                BufferedImage image = reader.read(0)
+                Raster raster = image.getRaster()
+                int width = raster.getWidth()
+                int[] out = new int[width * raster.getHeight()]
+                if (image.getColorModel() instanceof IndexColorModel) {
+                    IndexColorModel palette = (IndexColorModel) image.getColorModel()
+                    for (int y = 0; y < raster.getHeight(); y++) {
+                        for (int x = 0; x < width; x++) {
+                            out[y * width + x] = palette.getRGB(raster.getSample(x, y, 0))
+                        }
+                    }
+                    return [width: width, height: raster.getHeight(), pixels: out]
+                }
+                int bands = raster.getNumBands()
+                for (int y = 0; y < raster.getHeight(); y++) {
+                    for (int x = 0; x < width; x++) {
+                        int argb
+                        switch (bands) {
+                            case 1 -> {
+                                int grey = raster.getSample(x, y, 0)
+                                argb = (0xFF << 24) | (grey << 16) | (grey << 8) | grey
+                            }
+                            case 2 -> {
+                                int grey = raster.getSample(x, y, 0)
+                                int alpha = raster.getSample(x, y, 1)
+                                argb = (alpha << 24) | (grey << 16) | (grey << 8) | grey
+                            }
+                            case 3 -> argb = (0xFF << 24) \
+                                | (raster.getSample(x, y, 0) << 16) \
+                                | (raster.getSample(x, y, 1) << 8) \
+                                | raster.getSample(x, y, 2)
+                            default -> argb = (raster.getSample(x, y, 3) << 24) \
+                                | (raster.getSample(x, y, 0) << 16) \
+                                | (raster.getSample(x, y, 1) << 8) \
+                                | raster.getSample(x, y, 2)
+                        }
+                        out[y * width + x] = argb
+                    }
+                }
+                return [width: width, height: raster.getHeight(), pixels: out]
+            } finally {
+                reader.dispose()
+            }
+        } finally {
+            stream.close()
+        }
+    }
+}
+
+def pxlRootDirectory = layout.projectDirectory.dir('src/main/pxl')
+// Comment and blank lines are allowed; only real target rows reach the tasks.
+def pxlTargetLines = providers.fileContents(
+    layout.projectDirectory.file('src/main/pxl/targets.tsv')
+).asText.map { String text ->
+    text.readLines().findAll { String line ->
+        !line.trim().isEmpty() && !line.trim().startsWith('#')
+    }
+}
+
+def compilePxl = tasks.register('compilePxl', CompilePxlTask) {
+    group = 'build'
+    description = 'Compiles committed .pxl pixel sources into PNG artifacts.'
+    pxlRoot.set(pxlRootDirectory)
+    targetsFile.set(layout.projectDirectory.file('src/main/pxl/targets.tsv'))
+    targetLines.set(pxlTargetLines)
+    texelClasspath.from(configurations.texelCli)
+    javaExecutable.set(
+        javaToolchains.launcherFor { it.languageVersion = JavaLanguageVersion.of(21) }
+            .map { it.executablePath.asFile.absolutePath }
+    )
+    // 编译器身份参与逐目标有效性判断：改 texel_version 必须触发全量重编（D191 第 3 条）。
+    compilerFingerprint.set("texel ${texel_version}")
+    outputDirectory.set(layout.buildDirectory.dir('pxl-out'))
+}
+
+def verifyPxl = tasks.register('verifyPxl', VerifyPxlTask) {
+    group = 'verification'
+    description = 'Fails when a committed PNG no longer matches its .pxl pixels.'
+    dependsOn compilePxl
+    compiledRoot.set(compilePxl.flatMap { it.outputDirectory })
+    targetLines.set(pxlTargetLines)
+    resourcesRoot.set(layout.projectDirectory.dir('src/main/resources'))
 }
 
 def generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
@@ -381,7 +721,7 @@ tasks.named('test', Test) {
 }
 
 tasks.named('check') {
-    dependsOn validateLocales, verifyMachineUiExtractionGate
+    dependsOn validateLocales, verifyMachineUiExtractionGate, verifyPxl
 }
 
 tasks.withType(JavaCompile).configureEach {

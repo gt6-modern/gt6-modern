@@ -478,11 +478,12 @@ public final class MachineBlockAssetsProvider implements DataProvider {
     static JsonObject materialStorageModel(org.gt6modern.core.machine.MaterialStorageVariant variant) {
         JsonObject model = variant.bookshelf() ? bookshelfModelJson("oak") : bottleCrateModel("oak");
         String set = CompleteMaterialAppearance.require(variant.materialId()).textureSet().toLowerCase(java.util.Locale.ROOT);
-        String texture = "gt6modern:block/material_family/" + set + "/casingmachine";
+        String texture = MaterialFamilyTextures.blockLocation(set, "casingmachine");
         JsonObject textures = model.getAsJsonObject("textures");
         textures.remove("wood");
         textures.addProperty("base", texture);
-        textures.addProperty("overlay", texture + "_overlay");
+        textures.addProperty("overlay",
+            MaterialFamilyTextures.blockLocation(set, "casingmachine_overlay"));
         textures.addProperty("particle", "#base");
         model.addProperty("render_type", "minecraft:cutout_mipped");
         JsonArray layers = new JsonArray();
@@ -1751,13 +1752,14 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         return array;
     }
     private static JsonObject s9CrossingJson(String set) {
-        String base = "gt6modern:block/material_family/" + set + "/blocksolid";
+        String base = MaterialFamilyTextures.blockLocation(set, "blocksolid");
         JsonObject root = new JsonObject();
         root.addProperty("render_type", "minecraft:cutout_mipped");
         JsonObject textures = new JsonObject();
         textures.addProperty("particle", base);
         textures.addProperty("base", base);
-        textures.addProperty("overlay", base + "_overlay");
+        textures.addProperty("overlay",
+            MaterialFamilyTextures.blockLocation(set, "blocksolid_overlay"));
         root.add("textures", textures);
 
         int[][] boxes = {

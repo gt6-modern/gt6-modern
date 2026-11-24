@@ -24,19 +24,21 @@ class B01VisualResourcesTest {
     private static final String HANDLE_LAYER =
             "gt6modern:item/b01/prospector_handle";
     private static final String STICK_OVERLAY_LAYER =
-            "gt6modern:item/material_family/wood/stick_overlay";
+            MaterialFamilyTextures.itemLocation("wood", "stick_overlay");
     private static final String HEAD_LAYER =
             "gt6modern:item/b01/prospector_head";
     private static final String HAMMER_OVERLAY_LAYER =
-            "gt6modern:item/material_family/metallic/toolheadhammer_overlay";
+            MaterialFamilyTextures.itemLocation("metallic", "toolheadhammer_overlay");
 
     private static final int HANDLE_TINT = 0xFF643200;
     private static final int HEAD_TINT = 0xFFC8C8C8;
 
+    // S3a: the B01 tint sources resolve through the content-addressed map.
     private static final String HANDLE_SOURCE =
-            "assets/gt6modern/textures/item/material_family/wood/stick.png";
+            "assets/gt6modern/textures/" + MaterialFamilyTextures.itemPath("wood", "stick") + ".png";
     private static final String HEAD_SOURCE =
-            "assets/gt6modern/textures/item/material_family/metallic/toolheadhammer.png";
+            "assets/gt6modern/textures/"
+                + MaterialFamilyTextures.itemPath("metallic", "toolheadhammer") + ".png";
     private static final String HANDLE_GENERATED =
             "assets/gt6modern/textures/item/b01/prospector_handle.png";
     private static final String HEAD_GENERATED =
@@ -108,9 +110,12 @@ class B01VisualResourcesTest {
     @Test
     void overlayResourcesResolveFromClasspath() {
         assertNotNull(B01VisualResourcesTest.class.getClassLoader().getResource(
-                "assets/gt6modern/textures/item/material_family/wood/stick_overlay.png"));
+                "assets/gt6modern/textures/"
+                    + MaterialFamilyTextures.itemPath("wood", "stick_overlay") + ".png"));
         assertNotNull(B01VisualResourcesTest.class.getClassLoader().getResource(
-                "assets/gt6modern/textures/item/material_family/metallic/toolheadhammer_overlay.png"));
+                "assets/gt6modern/textures/"
+                    + MaterialFamilyTextures.itemPath("metallic", "toolheadhammer_overlay")
+                    + ".png"));
         assertNotNull(B01VisualResourcesTest.class.getClassLoader().getResource(
                 "assets/gt6modern/textures/block/machine/placeablesets/fluid_spring.png"));
     }

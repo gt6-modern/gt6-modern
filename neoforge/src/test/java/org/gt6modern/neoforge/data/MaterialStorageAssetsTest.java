@@ -22,9 +22,12 @@ class MaterialStorageAssetsTest {
         for (var variant : MaterialStorageVariant.all()) {
             var model = MachineBlockAssetsProvider.materialStorageModel(variant);
             var appearance = CompleteMaterialAppearance.require(variant.materialId());
-            String texture = "gt6modern:block/material_family/" + appearance.textureSet().toLowerCase(java.util.Locale.ROOT) + "/casingmachine";
+            String texture = MaterialFamilyTextures.blockLocation(
+                appearance.textureSet(), "casingmachine");
             assertEquals(texture, model.getAsJsonObject("textures").get("base").getAsString());
-            assertEquals(texture + "_overlay", model.getAsJsonObject("textures").get("overlay").getAsString());
+            assertEquals(
+                MaterialFamilyTextures.blockLocation(appearance.textureSet(), "casingmachine_overlay"),
+                model.getAsJsonObject("textures").get("overlay").getAsString());
             assertFalse(model.toString().contains("oak_planks"));
             var original = variant.bookshelf() ? MachineBlockAssetsProvider.bookshelfModelJson("oak") : MachineBlockAssetsProvider.bottleCrateModel("oak");
             var elements = model.getAsJsonArray("elements"); assertEquals(variant.bookshelf() ? 12 : 18, elements.size());

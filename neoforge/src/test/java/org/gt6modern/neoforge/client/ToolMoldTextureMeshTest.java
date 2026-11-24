@@ -14,14 +14,28 @@ import org.gt6modern.core.machine.tool.MoltenMaterialState;
 import org.gt6modern.core.material.MaterialAmount;
 import org.gt6modern.core.material.MaterialCatalog;
 import org.gt6modern.core.material.MaterialId;
+import org.gt6modern.neoforge.data.MaterialFamilyTextures;
 import org.junit.jupiter.api.Test;
 
 class ToolMoldTextureMeshTest {
+    // S3a: family sprites resolve through the content-addressed map, so the expected
+    // names are the artifact names rather than the old per-set paths.
+    private static final String ROUGH_BASE =
+        MaterialFamilyTextures.blockLocation("rough", "blocksolid");
+    private static final String ROUGH_OVERLAY =
+        MaterialFamilyTextures.blockLocation("rough", "blocksolid_overlay");
+    private static final String METALLIC_BASE =
+        MaterialFamilyTextures.blockLocation("metallic", "blocksolid");
+    private static final String METALLIC_OVERLAY =
+        MaterialFamilyTextures.blockLocation("metallic", "blocksolid_overlay");
+    private static final String METALLIC_MOLTEN =
+        MaterialFamilyTextures.blockLocation("metallic", "molten");
+    private static final String METALLIC_MOLTEN_OVERLAY =
+        MaterialFamilyTextures.blockLocation("metallic", "molten_overlay");
+
     // Missing the uncolored overlay removes half the actual source shell surface layers.
     @Test void parameterizedCeramicVesselUsesRoughBasePlusUntintedOverlay() {
-        var quads = mesh(false, "ceramic", empty(), Set.of(
-            "gt6modern:block/material_family/rough/blocksolid",
-            "gt6modern:block/material_family/rough/blocksolid_overlay"));
+        var quads = mesh(false, "ceramic", empty(), Set.of(ROUGH_BASE, ROUGH_OVERLAY));
         assertEquals(190, quads.size());
         assertEquals(95, quads.stream().filter(q -> color(q) == 0xff4682dc).count());
         assertEquals(95, quads.stream().filter(q -> color(q) == -1).count());
@@ -29,8 +43,7 @@ class ToolMoldTextureMeshTest {
     // The very same ceramic identity uses generic outer walls but copied terracotta contents.
     @Test void solidCeramicContentsUseTheirCopiedSurfaceNotTheVesselTexture() {
         var quads = mesh(true, "ceramic", state("ceramic", false), Set.of(
-            "gt6modern:block/material_family/rough/blocksolid",
-            "gt6modern:block/material_family/rough/blocksolid_overlay", "minecraft:block/terracotta"));
+            ROUGH_BASE, ROUGH_OVERLAY, "minecraft:block/terracotta"));
         assertEquals(29, quads.size());
         var contents = quads.stream().filter(ToolMoldTextureMeshTest::contents).toList();
         assertEquals(1, contents.size());
@@ -39,10 +52,7 @@ class ToolMoldTextureMeshTest {
     // Molten content needs its own animated family pair, liquid color and luminous overlay.
     @Test void moltenSteelSurfaceKeepsBothAnimatedLayersAndLiquidColor() {
         var quads = mesh(true, "steel", state("steel", true), Set.of(
-            "gt6modern:block/material_family/metallic/blocksolid",
-            "gt6modern:block/material_family/metallic/blocksolid_overlay",
-            "gt6modern:block/material_family/metallic/molten",
-            "gt6modern:block/material_family/metallic/molten_overlay"));
+            METALLIC_BASE, METALLIC_OVERLAY, METALLIC_MOLTEN, METALLIC_MOLTEN_OVERLAY));
         assertEquals(30, quads.size());
         var contents = quads.stream().filter(ToolMoldTextureMeshTest::contents).toList();
         assertEquals(2, contents.size());
