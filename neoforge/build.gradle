@@ -447,7 +447,9 @@ abstract class CompilePxlTask extends DefaultTask {
     }
 
     /** 源文件字节的 SHA-256，小写十六进制；增量判据只认内容，不认时间戳。 */
-    private static String sha256(File file) {
+    // Deliberately not private: a private static called from a closure is resolved through the
+    // task's dynamic object and fails (that is how the first version of this gate broke on CI).
+    static String sha256(File file) {
         MessageDigest digest = MessageDigest.getInstance('SHA-256')
         InputStream stream = file.newInputStream()
         try {

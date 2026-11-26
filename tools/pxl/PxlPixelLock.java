@@ -218,7 +218,7 @@ public final class PxlPixelLock {
                 "# pixel, with R/G/B forced to 0 wherever A is 0 (the D192 alpha-weighted contract). Width",
                 "# and height are separate columns: one pixel run can be 16x16 or 8x32."));
         for (Map.Entry<String, String> row : rows.entrySet()) {
-            lines.add(row.getValue() == null ? "# REFUSED " + row.getKey() : row.getValue());
+            lines.add(row.getValue());
         }
         write("PXL-PIXEL-LOCK.tsv", lines);
         System.out.println("lock: " + rows.size() + " artifact(s)");

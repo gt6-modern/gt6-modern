@@ -3777,7 +3777,7 @@ and `block/bumble_hive` directories that a directory-level coverage check found 
 still unconverted). 4,109 new sources bring the tree to **4,855** PXL targets
 (1 ring + 745 material_family + 99 small directories — 68 `item/material`, 25
 `block/material`, 6 `gui` — + 3,584 block/machine + 403 block environment
-directories + 19 form_shape + 4 root-level clay PNGs; those components sum to 4,855).
+directories + 19 form_shape + 4 `block/*_clay.pxl` sources; those components sum to 4,855).
 The 24 `armor/legacy` sources that an earlier window pulled in by mistake sit in
 no component at all: that directory is a frozen legacy import and is excluded. There is no
 `armor` directory under `neoforge/src/main/pxl/` at all: this paragraph used to
