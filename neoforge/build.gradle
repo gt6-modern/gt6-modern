@@ -9,6 +9,7 @@ import java.nio.charset.CodingErrorAction
 import java.nio.charset.StandardCharsets
 import java.nio.file.Files
 import java.nio.file.StandardCopyOption
+import java.security.MessageDigest
 import java.util.Iterator
 import javax.imageio.ImageIO
 import javax.imageio.ImageReader
@@ -289,9 +290,10 @@ dependencies {
 // Sources live in src/main/pxl; the .png artifacts stay committed under
 // src/main/resources. The contract is *pixel* equivalence, never byte equality:
 // a texel upgrade or another platform may re-encode identical pixels to a
-// different PNG. compilePxl is incremental on the .pxl inputs, and verifyPxl
-// only writes an artifact when its pixels actually changed, so a re-run leaves
-// the working tree clean.
+// different PNG. compilePxl is incremental on source *content* hashes (mtime is
+// not a criterion), and verifyPxl only ever reads src/main/resources: pixel drift
+// stages the compiled artifacts under build/pxl-drift and fails the build, so a
+// check never rewrites the working tree.
 
 configurations {
     texelCli {
@@ -305,7 +307,12 @@ dependencies {
 }
 
 abstract class CompilePxlTask extends DefaultTask {
-    private static final String STAMP_NAME = '.pxl-compiler'
+    /**
+     * 增量清单（M2）：每行 {@code <out>\t<sha256(源字节)>\t<compilerFingerprint>}。
+     * 它取代了「比 mtime」与单独的编译器戳文件：内容哈希 + 编译器身份 + 产物存在才是
+     * 跳过某个目标的依据（见 compileTargets）。
+     */
+    private static final String MANIFEST_NAME = '.pxl-manifest'
 
     @InputDirectory
     @PathSensitive(PathSensitivity.RELATIVE)
@@ -325,9 +332,9 @@ abstract class CompilePxlTask extends DefaultTask {
     abstract Property<String> getJavaExecutable()
 
     /**
-     * 编译器身份（当前为 {@code texel_version}）。逐目标增量的有效性判断必须包含它：
-     * 升级 texel 时产物可能比源与清单都新，只看 mtime 会把旧编译器产物全部跳过，
-     * 于是升级后既不会重编译、{@code verifyPxl} 也验证不到新编译器的输出（D191 第 3 条）。
+     * 编译器身份（当前为 {@code texel_version}），写进增量清单的每一行，跳过判据要求
+     * 与之完全相等。升级 texel 因此必然重编全部目标：否则旧编译器的产物会被当作新编译器
+     * 的输出，{@code verifyPxl} 也就验证不到真正的升级结果（D191 第 3 条）。
      */
     @Input
     abstract Property<String> getCompilerFingerprint()
@@ -337,14 +344,21 @@ abstract class CompilePxlTask extends DefaultTask {
 
     @TaskAction
     void compileTargets() {
+        long startedAt = System.nanoTime()
         File pxlRootDir = pxlRoot.get().asFile
         File outputRootDir = outputDirectory.get().asFile
         outputRootDir.mkdirs()
-        long manifestStamp = targetsFile.get().asFile.lastModified()
         String fingerprint = compilerFingerprint.get()
-        File compilerStamp = new File(outputRootDir, STAMP_NAME)
-        boolean compilerChanged = !compilerStamp.isFile() \
-            || compilerStamp.getText('UTF-8').trim() != fingerprint
+        File manifestFile = new File(outputRootDir, MANIFEST_NAME)
+        Map manifest = readManifest(manifestFile)
+        Map<String, Map> previous = (Map<String, Map>) manifest['entries']
+        String manifestProblem = (String) manifest['reason']
+        if (manifestProblem != null) {
+            logger.lifecycle(
+                "compilePxl: incremental manifest unusable (${manifestProblem}); " +
+                    'recompiling every declared target.'
+            )
+        }
 
         List<Map> rows = new ArrayList<>()
         targetLines.get().each { String line ->
@@ -363,14 +377,15 @@ abstract class CompilePxlTask extends DefaultTask {
             rows.add([entry: fields[1].trim(), out: fields[2].trim()])
         }
 
-        // 逐目标增量（D191）：只有源比产物新、或清单比产物新时才重新翻译，
-        // 其余跳过；不再是目标的产物在此删除。上一版一刀切删除整个输出目录，
-        // 会让一次 targets 编辑触发 4,856 次重新编译。
+        // 逐目标增量（D191 + M2）：跳过某个目标当且仅当增量清单里有它的记录、记录里的
+        // 源内容哈希等于当前源文件哈希、编译器指纹相同、且产物文件仍然存在。全程不看
+        // mtime：改 targets.tsv 一行注释不再触发 4,855 次重编，而任一 .pxl 内容变化必然重编。
+        // 不再是目标的产物在此删除。
         Set<String> declared = new HashSet<>()
         rows.each { declared.add((String) it.out) }
         int removedCount = 0
         outputRootDir.eachFileRecurse { File file ->
-            if (!file.isFile() || file.getName() == STAMP_NAME) {
+            if (!file.isFile() || file.getName() == MANIFEST_NAME) {
                 return
             }
             String relative = outputRootDir.toPath().relativize(file.toPath())
@@ -384,18 +399,25 @@ abstract class CompilePxlTask extends DefaultTask {
         String classpath = texelClasspath.files.join(File.pathSeparator)
         int compiledCount = 0
         int skippedCount = 0
+        int fingerprintMisses = 0
+        List<String> manifestLines = new ArrayList<>(rows.size())
         rows.each { Map row ->
             File source = new File(pxlRootDir, (String) row.entry)
             if (!source.isFile()) {
                 throw new GradleException("Missing PXL source: ${source}")
             }
-            File target = new File(outputRootDir, (String) row.out)
-            boolean upToDate = !compilerChanged && target.isFile() \
-                && target.lastModified() >= source.lastModified() \
-                && target.lastModified() >= manifestStamp
-            if (upToDate) {
+            String out = (String) row.out
+            String sourceHash = sha256(source)
+            manifestLines.add("${out}\t${sourceHash}\t${fingerprint}")
+            File target = new File(outputRootDir, out)
+            Map prior = previous.get(out)
+            if (prior != null && prior['fingerprint'] == fingerprint && prior['hash'] == sourceHash \
+                && target.isFile()) {
                 skippedCount++
                 return
+            }
+            if (prior != null && prior['fingerprint'] != fingerprint) {
+                fingerprintMisses++
             }
             target.parentFile.mkdirs()
             Process process = new ProcessBuilder(
@@ -411,13 +433,76 @@ abstract class CompilePxlTask extends DefaultTask {
             }
             compiledCount++
         }
-        // 记录本次使用的编译器身份，供下一次增量判断；即便整轮都跳过也要写。
-        compilerStamp.setText(fingerprint + System.lineSeparator(), 'UTF-8')
+        // 重写增量清单：只写本次声明过的目标（已消失的目标随之剔除）；即便整轮都跳过
+        // 也要写，因为它是下一次判断的唯一依据。
+        manifestFile.setText(manifestLines.isEmpty() ? '' : manifestLines.join('\n') + '\n', 'UTF-8')
+        long elapsedMillis = (System.nanoTime() - startedAt) / 1000000L
         logger.lifecycle(
-            "compilePxl: compiled ${compiledCount}, skipped ${skippedCount} up-to-date, " +
-                "removed ${removedCount} stale target(s)" +
-                (compilerChanged ? ' [compiler changed: full rebuild]' : '') + '.'
+            "compilePxl: ${compiledCount} compiled, ${skippedCount} skipped (source hash + " +
+                "compiler fingerprint unchanged), ${removedCount} stale target(s) removed, " +
+                "${elapsedMillis} ms" +
+                (fingerprintMisses > 0 ? "; compiler fingerprint changed for ${fingerprintMisses} target(s)" : '') +
+                (manifestProblem == null ? '.' : "; full rebuild (${manifestProblem}).")
         )
+    }
+
+    /** 源文件字节的 SHA-256，小写十六进制；增量判据只认内容，不认时间戳。 */
+    private static String sha256(File file) {
+        MessageDigest digest = MessageDigest.getInstance('SHA-256')
+        InputStream stream = file.newInputStream()
+        try {
+            byte[] buffer = new byte[65536]
+            int read = stream.read(buffer)
+            while (read > 0) {
+                digest.update(buffer, 0, read)
+                read = stream.read(buffer)
+            }
+        } finally {
+            stream.close()
+        }
+        byte[] raw = digest.digest()
+        StringBuilder hex = new StringBuilder(64)
+        for (int index = 0; index < raw.length; index++) {
+            int unsigned = raw[index] & 0xFF
+            if (unsigned < 16) {
+                hex.append('0')
+            }
+            hex.append(Integer.toHexString(unsigned))
+        }
+        return hex.toString()
+    }
+
+    /**
+     * 读增量清单，返回 entries（out → [hash, fingerprint]）与 reason。清单缺失、不可读
+     * 或任一行不合法时 entries 为空且 reason 非空 —— 调用方据此全量重编，而不是猜「大概没变」。
+     */
+    private static Map readManifest(File manifestFile) {
+        if (!manifestFile.isFile()) {
+            return [entries: new HashMap<String, Map>(), reason: "${manifestFile.name} is missing"]
+        }
+        List<String> lines
+        try {
+            lines = manifestFile.getText('UTF-8').readLines()
+        } catch (Exception unreadable) {
+            return [entries: new HashMap<String, Map>(), reason: "${manifestFile.name} is unreadable: ${unreadable.message}"]
+        }
+        Map<String, Map> entries = new LinkedHashMap<>()
+        for (int index = 0; index < lines.size(); index++) {
+            String line = lines.get(index)
+            if (line.trim().isEmpty()) {
+                continue
+            }
+            List<String> fields = line.split('\t', -1) as List<String>
+            if (fields.size() != 3 || fields.any { it.trim().isEmpty() }) {
+                return [entries: new HashMap<String, Map>(), reason: "${manifestFile.name} line ${index + 1} is malformed"]
+            }
+            entries.put(fields[0].trim(), [hash: fields[1].trim(), fingerprint: fields[2].trim()])
+        }
+        if (entries.isEmpty()) {
+            // 0 字节或全空行：不是「清单说全部最新」，与其它 fail-closed 路径一样给出原因。
+            return [entries: entries, reason: "${manifestFile.name} is empty"]
+        }
+        return [entries: entries, reason: null]
     }
 }
 
@@ -429,16 +514,22 @@ abstract class VerifyPxlTask extends DefaultTask {
     @Input
     abstract ListProperty<String> getTargetLines()
 
-    // Path only: the resource tree is large, and verifyPxl re-runs on every
-    // check anyway, so hashing every committed PNG would only slow the build.
+    // 只读比对面：本任务绝不写 src/**（M1）。它是 @Internal 而非 @InputDirectory ——
+    // verifyPxl 没有 @Output，每次 check 必然执行并自行比对像素，把 4,855 个入库 PNG
+    // 塞进 input 快照只会平白增大 fingerprint，判据并不会因此更严。
     @Internal
     abstract DirectoryProperty getResourcesRoot()
+
+    // 漂移产物暂存区（build/pxl-drift）：失败时供 review，绝不落回 src/**。
+    @Internal
+    abstract DirectoryProperty getDriftDirectory()
 
     @TaskAction
     void verifyPixels() {
         File compiledRootDir = compiledRoot.get().asFile
         File resourcesRootDir = resourcesRoot.get().asFile
-        List<String> drifted = []
+        File driftRootDir = driftDirectory.get().asFile
+        List<Map> drifted = []
         int checked = 0
         targetLines.get().each { String line ->
             List<String> fields = line.split('\t', -1) as List<String>
@@ -452,20 +543,36 @@ abstract class VerifyPxlTask extends DefaultTask {
             if (committed.isFile() && VerifyPxlTask.samePixels(compiled, committed)) {
                 return
             }
-            // Real pixel drift: publish it for review, then fail the gate. The
-            // committed artifact is the review surface, so it must be written.
-            committed.parentFile.mkdirs()
-            Files.copy(compiled.toPath(), committed.toPath(), StandardCopyOption.REPLACE_EXISTING)
-            drifted.add(out)
+            // 像素漂移（M1）：编译产物只暂存到 build/pxl-drift 供 review，绝不写 src/**。
+            // 旧实现在这里直接 Files.copy 覆盖入库 PNG 再抛错：第二次运行必然通过，
+            // 漂移被 check 悄悄吞掉，工作树还被改写。
+            if (drifted.isEmpty()) {
+                // 本轮第一次发现漂移才清空暂存区：上一次失败的残留不会混进本次证据，
+                // 而无漂移的成功运行不产生任何写入。
+                driftRootDir.deleteDir()
+            }
+            File staged = new File(driftRootDir, out)
+            staged.parentFile.mkdirs()
+            Files.copy(compiled.toPath(), staged.toPath(), StandardCopyOption.REPLACE_EXISTING)
+            drifted.add([out: out, staged: staged.absolutePath, committed: committed.absolutePath])
         }
         if (!drifted.isEmpty()) {
-            throw new GradleException(
-                "PXL pixel drift in ${drifted.size()} artifact(s); they were rewritten " +
-                    "from their .pxl sources for review: ${drifted}"
-            )
+            StringBuilder report = new StringBuilder()
+            report.append("PXL pixel drift in ${drifted.size()} artifact(s); nothing under src/ was written.\n")
+            report.append("Staged compiled artifacts: ${driftRootDir.absolutePath}\n")
+            report.append("Accept the new pixels by copying each staged file over its committed path:\n")
+            drifted.each { Map drift ->
+                String stagedPath = (String) drift['staged']
+                String committedPath = (String) drift['committed']
+                report.append('  ' + drift['out'] + '\n')
+                report.append("    PowerShell: Copy-Item -LiteralPath '" + stagedPath + "' -Destination '" + committedPath + "' -Force\n")
+                report.append("    POSIX:      cp '" + stagedPath + "' '" + committedPath + "'\n")
+            }
+            report.append("If the committed pixels are the intended ones, fix the .pxl source instead.")
+            throw new GradleException(report.toString())
         }
         logger.lifecycle(
-            "verifyPxl: ${checked} committed artifact(s) are pixel-identical to their .pxl sources."
+            "verifyPxl: ${checked} committed artifact(s) are pixel-identical to a fresh compile of their .pxl sources."
         )
     }
 
@@ -604,6 +711,8 @@ def verifyPxl = tasks.register('verifyPxl', VerifyPxlTask) {
     compiledRoot.set(compilePxl.flatMap { it.outputDirectory })
     targetLines.set(pxlTargetLines)
     resourcesRoot.set(layout.projectDirectory.dir('src/main/resources'))
+    // 漂移产物暂存区（M1）：verifyPxl 失败时把编译产物放在这里，绝不写 src/**。
+    driftDirectory.set(layout.buildDirectory.dir('pxl-drift'))
 }
 
 def generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {

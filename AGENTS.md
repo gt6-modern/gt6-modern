@@ -332,9 +332,15 @@ only actionable when that row is actually a delivery target.
   与既有字节锁。需要改动其像素的诉求一律另立资产，不得就地改写。
 - 「物质 × 形态」美术不得 per-material 复制文件：一形态一掩膜，物质颜色由
   `Material` 主色在**渲染期**施加（`item_layers` / `tintindex`）；族间确有差异者
-  以显式 `<shape>@<variant>` 记录。编译期烘色的产物数按全物质笛卡尔积不可控，
-  默认不做。
-- 锁：`legacy/**` 保持字节锁；PXL 承载产物按**像素哈希**锁定。
+  以显式 `<shape>_v<n>` 记录，分隔符用下划线——`@` 不是合法 `ResourceLocation`
+  字符（见本文件 Resource paths 小节）。编译期烘色的产物数
+  按全物质笛卡尔积不可控，默认不做。
+- 锁：`legacy/**` 保持字节锁。PXL 承载产物的真实机制是：每轮 `check` 先做**增量**
+  编译（未变化的 `.pxl` 不会被重新翻译），再由 `:neoforge:verifyPxl` 对**全部
+  4,855 个**入库产物逐个比对——每个产物与它自身源的新鲜编译结果按 D192 逐像素
+  比较，而不是把全部源码重译一遍。期望值另存于锁表
+  `docs/reports/data/PXL-PIXEL-LOCK.tsv`（每产物一行 `out` / 宽 / 高 / 像素
+  SHA-256，由 `tools/pxl/PxlPixelLock.java` 生成，见 D194）。
 
 ### Resource paths and form names (hard constraint)
 
