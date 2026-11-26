@@ -3775,10 +3775,11 @@ covered by one PXL source each, at the **same** path under `neoforge/src/main/px
 `block/fluid`, `block/tree`, `block/world`, `block/bedrock_indicator`, `block/glowtus`
 and `block/bumble_hive` directories that a directory-level coverage check found were
 still unconverted). 4,109 new sources bring the tree to **4,855** PXL targets
-(1 ring + 745 material_family + 123 small directories + 3,584 block/machine + 403
-block environment directories + 19 form_shape + 4 root-level clay PNGs, minus the
-24 `armor/legacy` sources that review found had been pulled into the pipeline in
-error — that directory is a frozen legacy import and is excluded again). There is no
+(1 ring + 745 material_family + 99 small directories — 68 `item/material`, 25
+`block/material`, 6 `gui` — + 3,584 block/machine + 403 block environment
+directories + 19 form_shape + 4 root-level clay PNGs; those components sum to 4,855).
+The 24 `armor/legacy` sources that an earlier window pulled in by mistake sit in
+no component at all: that directory is a frozen legacy import and is excluded. There is no
 `armor` directory under `neoforge/src/main/pxl/` at all: this paragraph used to
 list one as covered, which was wrong. The only armour art in the tree is the
 frozen `textures/armor/legacy/**` and `textures/item/legacy/armor/**` import,

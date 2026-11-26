@@ -129,10 +129,12 @@ class ToolMoldTextureMeshTest {
             .resolve("assets/gt6modern/textures/" + relative + ".png");
         assertTrue(Files.isRegularFile(png), "missing committed texture " + png);
         int[] size = spriteSizes.computeIfAbsent(relative, ignored -> pngSize(png));
-        if (size[1] <= 16) {
+        // A frame strip is 16 px wide and taller than one frame. A 32x32 still sprite is
+        // also taller than 16 px but is not a strip and owes no sidecar, so both conditions
+        // are required (measured: blockgem_v5, ore_v7, oredense_v7, oresmall_v7, orebedrock_v7).
+        if (size[0] != 16 || size[1] <= 16) {
             return;
         }
-        assertEquals(16, size[0], "frame strip is not 16 px wide: " + png);
         Path meta = png.resolveSibling(png.getFileName() + ".mcmeta");
         assertTrue(Files.isRegularFile(meta),
             "animated frame strip without sidecar: " + meta + " (" + size[0] + "x" + size[1] + ")");

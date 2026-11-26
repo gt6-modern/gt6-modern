@@ -407,7 +407,7 @@ abstract class CompilePxlTask extends DefaultTask {
                 throw new GradleException("Missing PXL source: ${source}")
             }
             String out = (String) row.out
-            String sourceHash = sha256(source)
+            String sourceHash = CompilePxlTask.sha256(source)
             manifestLines.add("${out}\t${sourceHash}\t${fingerprint}")
             File target = new File(outputRootDir, out)
             Map prior = previous.get(out)
