@@ -296,14 +296,17 @@ dependencies {
 // check never rewrites the working tree.
 
 configurations {
-    texelCli {
+    texelCore {
         canBeConsumed = false
         canBeResolved = true
     }
 }
 
 dependencies {
-    texelCli "io.github.gt6-modern:texel-cli:${texel_version}"
+    // texel-core is the compiler, driven in process: one published-CLI JVM per target measured
+    // 260 ms of pure start-up, i.e. ~21 min for 4,855 artefacts, which does not fit the CI job
+    // budget. The task below calls exactly the library the CLI wraps.
+    texelCore "io.github.gt6-modern:texel-core:${texel_version}"
 }
 
 abstract class CompilePxlTask extends DefaultTask {
@@ -327,9 +330,6 @@ abstract class CompilePxlTask extends DefaultTask {
 
     @Classpath
     abstract ConfigurableFileCollection getTexelClasspath()
-
-    @Input
-    abstract Property<String> getJavaExecutable()
 
     /**
      * 编译器身份（当前为 {@code texel_version}），写进增量清单的每一行，跳过判据要求
@@ -395,8 +395,22 @@ abstract class CompilePxlTask extends DefaultTask {
             }
         }
 
-        String java = javaExecutable.get()
-        String classpath = texelClasspath.files.join(File.pathSeparator)
+        // In-process compilations: one loader per run; reflection because these task classes are
+        // compiled before the texelCore configuration is resolved.
+        URLClassLoader texelLoader = new URLClassLoader(
+            texelClasspath.files.collect { File file -> file.toURI().toURL() } as URL[],
+            (ClassLoader) null)
+        Class compilerType = texelLoader.loadClass('io.github.texel.core.PxlCompiler')
+        Class compiledType = texelLoader.loadClass('io.github.texel.core.PxlCompiler$Compiled')
+        Class resolverType = texelLoader.loadClass('io.github.texel.core.FileAssetResolver')
+        Class assetResolverType = texelLoader.loadClass('io.github.texel.core.AssetResolver')
+        Class encoderType = texelLoader.loadClass('io.github.texel.core.PngEncoder')
+        Object resolver = resolverType.getMethod('rootedAt', java.nio.file.Path).invoke(null, pxlRootDir.toPath())
+        java.lang.reflect.Method compile = compilerType.getMethod('compile', String, assetResolverType)
+        java.lang.reflect.Method widthOf = compiledType.getMethod('width')
+        java.lang.reflect.Method heightOf = compiledType.getMethod('height')
+        java.lang.reflect.Method render = compiledType.getMethod('renderRgba')
+        java.lang.reflect.Method encode = encoderType.getMethod('encode', int.class, int.class, byte[].class)
         int compiledCount = 0
         int skippedCount = 0
         int fingerprintMisses = 0
@@ -419,18 +433,18 @@ abstract class CompilePxlTask extends DefaultTask {
             if (prior != null && prior['fingerprint'] != fingerprint) {
                 fingerprintMisses++
             }
-            target.parentFile.mkdirs()
-            Process process = new ProcessBuilder(
-                java, '-cp', classpath, 'io.github.texel.cli.Main',
-                source.getAbsolutePath(), '-o', target.getAbsolutePath()
-            ).redirectErrorStream(true).start()
-            String console = process.getInputStream().getText('UTF-8')
-            int exit = process.waitFor()
-            if (exit != 0 || !target.isFile()) {
+            Object compiled
+            try {
+                compiled = compile.invoke(null, (String) row.entry, resolver)
+            } catch (java.lang.reflect.InvocationTargetException failure) {
                 throw new GradleException(
-                    "texel compile failed for ${row.entry} (exit ${exit}):\n${console}"
-                )
+                    "texel compile failed for ${row.entry}: ${failure.cause}", failure.cause)
             }
+            int width = (int) widthOf.invoke(compiled)
+            int height = (int) heightOf.invoke(compiled)
+            byte[] rgba = (byte[]) render.invoke(compiled)
+            target.parentFile.mkdirs()
+            target.bytes = (byte[]) encode.invoke(null, width, height, rgba)
             compiledCount++
         }
         // 重写增量清单：只写本次声明过的目标（已消失的目标随之剔除）；即便整轮都跳过
@@ -696,11 +710,7 @@ def compilePxl = tasks.register('compilePxl', CompilePxlTask) {
     pxlRoot.set(pxlRootDirectory)
     targetsFile.set(layout.projectDirectory.file('src/main/pxl/targets.tsv'))
     targetLines.set(pxlTargetLines)
-    texelClasspath.from(configurations.texelCli)
-    javaExecutable.set(
-        javaToolchains.launcherFor { it.languageVersion = JavaLanguageVersion.of(21) }
-            .map { it.executablePath.asFile.absolutePath }
-    )
+    texelClasspath.from(configurations.texelCore)
     // 编译器身份参与逐目标有效性判断：改 texel_version 必须触发全量重编（D191 第 3 条）。
     compilerFingerprint.set("texel ${texel_version}")
     outputDirectory.set(layout.buildDirectory.dir('pxl-out'))

@@ -12,7 +12,7 @@ during unrelated tasks.
 | Minecraft | 1.21.1 |
 | NeoForge minimum compatibility baseline | 21.1.230 |
 | JUnit | 5.12.2 |
-| texel (`texel-core` / `texel-cli`, PXL compiler) | 0.1.0 — **upgradeable, not a baseline pin** |
+| texel-core (PXL compiler; `compilePxl` drives it in process) | 0.1.0 — **upgradeable, not a baseline pin** |
 
 `texel_version` in `gradle.properties` is a tool parameter, not part of the T000
 baseline (D191). Upgrading it may change PNG bytes and must never change pixels:
