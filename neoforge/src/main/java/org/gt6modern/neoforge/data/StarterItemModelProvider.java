@@ -81,9 +81,8 @@ public final class StarterItemModelProvider extends ItemModelProvider {
             .forEach(entry -> withExistingParent(
                 entry.registryPath(), mcLoc("item/generated")
             ).texture("layer0", standaloneTexture(entry.family(), entry.legacyIdentity())));
-        Gt6Blocks.catalogTransportBlocks().keySet().forEach(id -> withExistingParent(
-            "item/" + id.getPath(), modLoc("block/" + id.getPath())
-        ));
+        // #566: transport item models are emitted by TransportShellAssetsProvider, pointing at the
+        // shared centre shell for their diameter instead of a per-id full cube.
         withExistingParent(
             Gt6Items.REDSTONE_EMITTER_COVER_ID.getPath(),
             mcLoc("item/generated")

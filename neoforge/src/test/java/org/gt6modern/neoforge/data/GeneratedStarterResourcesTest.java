@@ -401,25 +401,28 @@ class GeneratedStarterResourcesTest {
     }
 
     @Test
-    void everyT127dTransportHasBlockItemModelAndSelfDropResources() throws IOException {
+    void everyT127dTransportHasMultipartBlockstateItemModelAndSelfDropResources() throws IOException {
         CompleteTransportCatalog catalog = CompleteTransportCatalog.loadDefault();
         assertEquals(1_096, catalog.entries().size());
         for (var entry : catalog.entries()) {
             String path = entry.id().path();
-            String blockModelId = "gt6modern:block/" + path;
             JsonObject blockstate = loadJson("/assets/gt6modern/blockstates/" + path + ".json");
-            JsonObject blockModel = loadJson("/assets/gt6modern/models/block/" + path + ".json");
             JsonObject itemModel = loadJson(
                 "/assets/gt6modern/models/item/" + path + ".json"
             );
             JsonObject loot = loadJson("/data/gt6modern/loot_table/blocks/" + path + ".json");
-            assertEquals(
-                blockModelId,
-                blockstate.getAsJsonObject("variants").getAsJsonObject("")
-                    .get("model").getAsString()
-            );
-            assertEquals("minecraft:block/cube_all", blockModel.get("parent").getAsString());
-            assertEquals(blockModelId, itemModel.get("parent").getAsString());
+            // #566: the blockstate is a multipart driven by the six connection properties, and it
+            // names a shared shell model per diameter. A single cube_all variant here was the
+            // defect: it drew a solid block over a shape the collision box keeps thin.
+            var multipart = blockstate.getAsJsonArray("multipart");
+            assertNotNull(multipart, "transport blockstate must be multipart: " + path);
+            assertEquals(7, multipart.size(), "centre plus six arms: " + path);
+            String shellModel = multipart.get(0).getAsJsonObject()
+                .getAsJsonObject("apply").get("model").getAsString();
+            assertTrue(shellModel.contains(":block/transport/_shell/"),
+                "expected a shared shell model, got " + shellModel);
+            assertEquals(shellModel, itemModel.get("parent").getAsString(),
+                "the item form shows the same centre shell: " + path);
             assertEquals(
                 entry.id().toString(),
                 loot.getAsJsonArray("pools").get(0).getAsJsonObject()

@@ -1,7 +1,57 @@
 {
-  "variants": {
-    "": {
-      "model": "gt6modern:block/transport/electric_wire/29361"
+  "multipart": [
+    {
+      "apply": {
+        "model": "gt6modern:block/transport/_shell/12_center"
+      }
+    },
+    {
+      "apply": {
+        "model": "gt6modern:block/transport/_shell/12_arm_down"
+      },
+      "when": {
+        "down": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "gt6modern:block/transport/_shell/12_arm_up"
+      },
+      "when": {
+        "up": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "gt6modern:block/transport/_shell/12_arm_north"
+      },
+      "when": {
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "gt6modern:block/transport/_shell/12_arm_south"
+      },
+      "when": {
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "gt6modern:block/transport/_shell/12_arm_west"
+      },
+      "when": {
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "gt6modern:block/transport/_shell/12_arm_east"
+      },
+      "when": {
+        "east": "true"
+      }
     }
-  }
+  ]
 }
