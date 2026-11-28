@@ -85,16 +85,16 @@
   ],
   "render_type": "minecraft:cutout_mipped",
   "textures": {
-    "back": "gt6modern:block/machine/multiblockmains/largedynamo/colored/side",
-    "bottom": "gt6modern:block/machine/multiblockmains/largedynamo/colored/bottom",
-    "front": "gt6modern:block/machine/multiblockmains/largedynamo/colored_front/side",
-    "overlay_back": "gt6modern:block/machine/multiblockmains/largedynamo/overlay/side",
-    "overlay_bottom": "gt6modern:block/machine/multiblockmains/largedynamo/overlay/bottom",
-    "overlay_front": "gt6modern:block/machine/multiblockmains/largedynamo/overlay_front/side",
-    "overlay_side": "gt6modern:block/machine/multiblockmains/largedynamo/overlay/side",
-    "overlay_top": "gt6modern:block/machine/multiblockmains/largedynamo/overlay/top",
-    "particle": "gt6modern:block/machine/multiblockmains/largedynamo/colored/side",
-    "side": "gt6modern:block/machine/multiblockmains/largedynamo/colored/side",
-    "top": "gt6modern:block/machine/multiblockmains/largedynamo/colored/top"
+    "back": "gt6modern:block/machine/multiblockmains/large_dynamo/colored/side",
+    "bottom": "gt6modern:block/machine/multiblockmains/large_dynamo/colored/bottom",
+    "front": "gt6modern:block/machine/multiblockmains/large_dynamo/colored_front/side",
+    "overlay_back": "gt6modern:block/machine/multiblockmains/large_dynamo/overlay/side",
+    "overlay_bottom": "gt6modern:block/machine/multiblockmains/large_dynamo/overlay/bottom",
+    "overlay_front": "gt6modern:block/machine/multiblockmains/large_dynamo/overlay_front/side",
+    "overlay_side": "gt6modern:block/machine/multiblockmains/large_dynamo/overlay/side",
+    "overlay_top": "gt6modern:block/machine/multiblockmains/large_dynamo/overlay/top",
+    "particle": "gt6modern:block/machine/multiblockmains/large_dynamo/colored/side",
+    "side": "gt6modern:block/machine/multiblockmains/large_dynamo/colored/side",
+    "top": "gt6modern:block/machine/multiblockmains/large_dynamo/colored/top"
   }
 }

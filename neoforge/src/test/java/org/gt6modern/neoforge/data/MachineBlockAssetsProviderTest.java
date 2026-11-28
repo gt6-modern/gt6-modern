@@ -485,7 +485,7 @@ class MachineBlockAssetsProviderTest {
     @Test
     void remainingMultiblockEnergyMainsResolveTheirNbtTextureDirectories() throws IOException {
         int[][] groups = {{17197, 17197}, {17211, 17214}, {17221, 17224}, {17231, 17234}};
-        String[] dirs = {"largeheatexchanger", "largeturbine", "largedynamo", "gasturbine"};
+        String[] dirs = {"large_heat_exchanger", "large_turbine", "large_dynamo", "gas_turbine"};
         int checked = 0;
         for (int g = 0; g < groups.length; g++) {
             for (int tail = groups[g][0]; tail <= groups[g][1]; tail++) {
@@ -629,7 +629,7 @@ class MachineBlockAssetsProviderTest {
             JsonObject json = model.json();
             JsonObject textures = json.getAsJsonObject("textures");
             assertTrue(!textures.has("all"), loc + " must not fall through to the placeholder");
-            assertEquals("gt6modern:block/machine/multiblockmains/largeboiler/colored/side",
+            assertEquals("gt6modern:block/machine/multiblockmains/large_boiler/colored/side",
                 textures.get("side").getAsString(), "side of " + id);
             JsonArray elements = json.getAsJsonArray("elements");
             assertEquals(2, elements.size(), "base plus overlay: " + id);

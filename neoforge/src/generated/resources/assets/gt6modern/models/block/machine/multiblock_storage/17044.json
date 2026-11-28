@@ -79,16 +79,16 @@
   ],
   "render_type": "minecraft:cutout_mipped",
   "textures": {
-    "back": "gt6modern:block/machine/multiblockmains/tankmetal/colored/side",
-    "bottom": "gt6modern:block/machine/multiblockmains/tankmetal/colored/bottom",
-    "front": "gt6modern:block/machine/multiblockmains/tankmetal/colored_front/side",
-    "overlay_back": "gt6modern:block/machine/multiblockmains/tankmetal/overlay/side",
-    "overlay_bottom": "gt6modern:block/machine/multiblockmains/tankmetal/overlay/bottom",
-    "overlay_front": "gt6modern:block/machine/multiblockmains/tankmetal/overlay_front/side",
-    "overlay_side": "gt6modern:block/machine/multiblockmains/tankmetal/overlay/side",
-    "overlay_top": "gt6modern:block/machine/multiblockmains/tankmetal/overlay/top",
-    "particle": "gt6modern:block/machine/multiblockmains/tankmetal/colored/side",
-    "side": "gt6modern:block/machine/multiblockmains/tankmetal/colored/side",
-    "top": "gt6modern:block/machine/multiblockmains/tankmetal/colored/top"
+    "back": "gt6modern:block/machine/multiblockmains/tank_metal/colored/side",
+    "bottom": "gt6modern:block/machine/multiblockmains/tank_metal/colored/bottom",
+    "front": "gt6modern:block/machine/multiblockmains/tank_metal/colored_front/side",
+    "overlay_back": "gt6modern:block/machine/multiblockmains/tank_metal/overlay/side",
+    "overlay_bottom": "gt6modern:block/machine/multiblockmains/tank_metal/overlay/bottom",
+    "overlay_front": "gt6modern:block/machine/multiblockmains/tank_metal/overlay_front/side",
+    "overlay_side": "gt6modern:block/machine/multiblockmains/tank_metal/overlay/side",
+    "overlay_top": "gt6modern:block/machine/multiblockmains/tank_metal/overlay/top",
+    "particle": "gt6modern:block/machine/multiblockmains/tank_metal/colored/side",
+    "side": "gt6modern:block/machine/multiblockmains/tank_metal/colored/side",
+    "top": "gt6modern:block/machine/multiblockmains/tank_metal/colored/top"
   }
 }

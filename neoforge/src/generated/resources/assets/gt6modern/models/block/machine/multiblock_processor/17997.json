@@ -79,16 +79,16 @@
   ],
   "render_type": "minecraft:cutout_mipped",
   "textures": {
-    "back": "gt6modern:block/machine/multiblockmains/logisticscore/colored/side",
-    "bottom": "gt6modern:block/machine/multiblockmains/logisticscore/colored/bottom",
-    "front": "gt6modern:block/machine/multiblockmains/logisticscore/colored_front/side",
-    "overlay_back": "gt6modern:block/machine/multiblockmains/logisticscore/overlay/side",
-    "overlay_bottom": "gt6modern:block/machine/multiblockmains/logisticscore/overlay/bottom",
-    "overlay_front": "gt6modern:block/machine/multiblockmains/logisticscore/overlay_front/side",
-    "overlay_side": "gt6modern:block/machine/multiblockmains/logisticscore/overlay/side",
-    "overlay_top": "gt6modern:block/machine/multiblockmains/logisticscore/overlay/top",
-    "particle": "gt6modern:block/machine/multiblockmains/logisticscore/colored/side",
-    "side": "gt6modern:block/machine/multiblockmains/logisticscore/colored/side",
-    "top": "gt6modern:block/machine/multiblockmains/logisticscore/colored/top"
+    "back": "gt6modern:block/machine/multiblockmains/logistics_core/colored/side",
+    "bottom": "gt6modern:block/machine/multiblockmains/logistics_core/colored/bottom",
+    "front": "gt6modern:block/machine/multiblockmains/logistics_core/colored_front/side",
+    "overlay_back": "gt6modern:block/machine/multiblockmains/logistics_core/overlay/side",
+    "overlay_bottom": "gt6modern:block/machine/multiblockmains/logistics_core/overlay/bottom",
+    "overlay_front": "gt6modern:block/machine/multiblockmains/logistics_core/overlay_front/side",
+    "overlay_side": "gt6modern:block/machine/multiblockmains/logistics_core/overlay/side",
+    "overlay_top": "gt6modern:block/machine/multiblockmains/logistics_core/overlay/top",
+    "particle": "gt6modern:block/machine/multiblockmains/logistics_core/colored/side",
+    "side": "gt6modern:block/machine/multiblockmains/logistics_core/colored/side",
+    "top": "gt6modern:block/machine/multiblockmains/logistics_core/colored/top"
   }
 }
