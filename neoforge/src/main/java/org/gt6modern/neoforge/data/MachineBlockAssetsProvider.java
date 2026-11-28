@@ -1534,26 +1534,26 @@ public final class MachineBlockAssetsProvider implements DataProvider {
 
     private static Map<Integer, String> buildS9Parts() {
         Map<Integer, String> map = new java.util.HashMap<>();
-        map.put(18000, "multiblockparts/firebricks/0");
-        map.put(18001, "multiblockparts/woodwall/0");
-        for (int i = 18002; i <= 18012; i++) map.put(i, "multiblockparts/metalwall/0");
-        for (int i = 18022; i <= 18032; i++) map.put(i, "multiblockparts/metalwalldense/0");
+        map.put(18000, "multiblockparts/fire_bricks/0");
+        map.put(18001, "multiblockparts/wood_wall/0");
+        for (int i = 18002; i <= 18012; i++) map.put(i, "multiblockparts/metal_wall/0");
+        for (int i = 18022; i <= 18032; i++) map.put(i, "multiblockparts/metal_wall_dense/0");
         for (int i = 18040; i <= 18045; i++) map.put(i, "multiblockparts/coil/0");
-        map.put(18100, "multiblockparts/centrifugeparts/0");
-        map.put(18101, "multiblockparts/heatacceptor/0");
-        map.put(18102, "multiblockparts/distillationtowerparts/0");
-        map.put(18103, "multiblockparts/bedrockdrill/0");
-        map.put(18104, "multiblockparts/lightningrod/0");
-        map.put(18105, "multiblockparts/electrolyzerparts/0");
-        map.put(18106, "multiblockparts/sluiceparts/0");
-        map.put(18107, "multiblockparts/crusherwheels/0");
-        map.put(18108, "multiblockparts/shredderblades/0");
-        map.put(18200, "multiblockparts/processorversatile/0");
-        map.put(18201, "multiblockparts/processorlogic/0");
-        map.put(18202, "multiblockparts/processorcontrol/0");
-        map.put(18203, "multiblockparts/processorstorage/0");
-        map.put(18204, "multiblockparts/processorconversion/0");
-        map.put(18299, "multiblockparts/ventilationunit/0");
+        map.put(18100, "multiblockparts/centrifuge_parts/0");
+        map.put(18101, "multiblockparts/heat_acceptor/0");
+        map.put(18102, "multiblockparts/distillation_tower_parts/0");
+        map.put(18103, "multiblockparts/bedrock_drill/0");
+        map.put(18104, "multiblockparts/lightning_rod/0");
+        map.put(18105, "multiblockparts/electrolyzer_parts/0");
+        map.put(18106, "multiblockparts/sluice_parts/0");
+        map.put(18107, "multiblockparts/crusher_wheels/0");
+        map.put(18108, "multiblockparts/shredder_blades/0");
+        map.put(18200, "multiblockparts/processor_versatile/0");
+        map.put(18201, "multiblockparts/processor_logic/0");
+        map.put(18202, "multiblockparts/processor_control/0");
+        map.put(18203, "multiblockparts/processor_storage/0");
+        map.put(18204, "multiblockparts/processor_conversion/0");
+        map.put(18299, "multiblockparts/ventilation_unit/0");
         return Map.copyOf(map);
     }
 
