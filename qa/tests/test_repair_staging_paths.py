@@ -115,21 +115,42 @@ class RepairStagingPathsTest(unittest.TestCase):
 
         self.assertEqual(1, code, "a staging path that cannot be rewritten must fail --check")
         self.assertIn("check failed", output)
-        self.assertIn("1 staging path(s) remaining", output)
+        self.assertIn("1 staging path(s) unresolvable", output)
         self.assertIn("1 unresolved row(s)", output)
         self.assertIn(STAGING, self.staged(), "--check never writes")
 
-    def test_check_passes_only_when_nothing_is_left_to_rewrite(self) -> None:
+    def test_check_fails_when_a_resolvable_row_still_needs_rewriting(self) -> None:
+        # `--check` does not write, so a row it *could* rewrite is still a row the file carries:
+        # the only passing state is a document that already is its own rewrite.
         payload = b"same pixels"
         self._hash = digest(payload)
         self.write_legacy(f"{FAMILY}/overlay/front.png", payload)
         self.write_modern(f"{FAMILY}/overlay/front.png", payload)
         self.write_doc([f"{STAGING}overlay/front.png"])
+        before = self.staged()
 
         code, output = self.run_repair_rc(check_only=True)
 
-        self.assertEqual(0, code, "nothing is left to rewrite, so the check passes")
-        self.assertIn("nothing left to rewrite", output)
+        self.assertEqual(1, code, "a rewrite is pending, so the document is not clean")
+        self.assertIn("1 row(s) would be rewritten", output)
+        self.assertIn(STAGING, self.staged(), "--check never writes")
+        self.assertEqual(before, self.staged())
+
+    def test_check_passes_only_when_the_document_is_already_final(self) -> None:
+        self._hash = digest(b"already rewritten")
+        self.doc.write_text(
+            f"- **{FAMILY}**\n"
+            f"  - `{LEGACY_TEXTURES}/blocks/machines/{FAMILY}/overlay/front.png` -> "
+            f"`{MODERN_PREFIX}/{FAMILY}/overlay/front.png` SHA-256 `{self._hash}`\n",
+            encoding="utf-8",
+        )
+        before = self.staged()
+
+        code, output = self.run_repair_rc(check_only=True)
+
+        self.assertEqual(0, code, "nothing to rewrite anywhere: this is the passing state")
+        self.assertIn("the document is already final", output)
+        self.assertEqual(before, self.staged())
 
     def test_a_modern_file_with_other_content_leaves_the_row_untouched(self) -> None:
         recorded = b"what the ledger saw"
@@ -217,9 +238,9 @@ class RepairStagingPathsTest(unittest.TestCase):
 
         code, output = self.run_repair_rc(check_only=True)
 
-        self.assertEqual(0, code)
-        self.assertIn("nothing left to rewrite", output)
-        self.assertEqual(before, self.staged())
+        self.assertEqual(1, code, "check mode writes nothing, so the row is still pending")
+        self.assertIn("1 row(s) would be rewritten", output)
+        self.assertEqual(before, self.staged(), "--check must not write")
 
 
 if __name__ == "__main__":
