@@ -170,10 +170,21 @@ public final class B03AxleLifecycleGameTests {
         CompoundTag marker = new CompoundTag(); marker.putString("phase", "prepared");
         marker.putString("prepare", PROCESS); marker.putString("run", UUID.randomUUID().toString());
         writeMarker(level, marker);
-        helper.startSequence().thenIdle(5).thenExecute(() -> {
+        helper.startSequence().thenWaitUntil(() -> {
+            require(level.areEntitiesLoaded(ChunkPos.asLong(RESTART)) && level.isPositionEntityTicking(RESTART),
+                "waiting for restart chunk entity tracking");
+            require(level.getBlockEntity(RESTART) instanceof CatalogTransportBlockEntity owner && owner.observedServerTicks() > 0,
+                "waiting for a natural axle tick");
+        }).thenExecute(() -> {
             var owner = (CatalogTransportBlockEntity) level.getBlockEntity(RESTART);
-            require(owner.nativeEnergyHandler(Direction.WEST).receive(PACKET, false).acceptedPackets() == 1,
-                "restart setup spin-up not consumed");
+            var receipt = owner.nativeEnergyHandler(Direction.WEST).receive(PACKET, false);
+            require(receipt.acceptedPackets() == 1,
+                "restart setup spin-up not consumed: ticks=" + owner.observedServerTicks()
+                    + " owner=" + (level.getBlockEntity(RESTART) == owner) + " removed=" + owner.isRemoved()
+                    + " connected=" + owner.axleRuntime().connected(Direction.WEST)
+                    + " allowed=" + owner.axleRuntime().allows(Direction.WEST)
+                    + " loaded=" + level.areEntitiesLoaded(ChunkPos.asLong(RESTART))
+                    + " ticking=" + level.isPositionEntityTicking(RESTART));
         }).thenIdle(1).thenExecute(() -> {
             var owner = (CatalogTransportBlockEntity) level.getBlockEntity(RESTART);
             require(owner.axleRotationReading().orElseThrow().value() == 16, "actual prepare transfer missing");

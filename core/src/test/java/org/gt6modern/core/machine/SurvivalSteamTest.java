@@ -5,6 +5,119 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 
 class SurvivalSteamTest {
+    @org.junit.jupiter.params.ParameterizedTest
+    @org.junit.jupiter.params.provider.CsvSource({"1102,5625", "1199,1875"})
+    void vanillaPlankPaysExactHeatAndTinyAsh(int id, long expectedHeat) {
+        var box = new SolidBurningBox(id);
+        assertEquals(1, box.insert("gt6modern:wood", "vanilla_oak_planks", 1, false));
+        box.ignite();
+        assertEquals(0, box.tick(true).heat());
+        assertEquals(expectedHeat, box.snapshot().heat());
+        assertEquals(0, box.snapshot().fuelCount());
+        assertEquals("gt6modern:ashes", box.snapshot().pendingMaterial());
+        assertEquals("tiny_dust", box.snapshot().pendingForm());
+        assertEquals(1, box.snapshot().pendingAsh());
+    }
+    @org.junit.jupiter.params.ParameterizedTest
+    @org.junit.jupiter.params.provider.ValueSource(ints = {1102, 1199})
+    void pendingPlankAshBlocksFurtherConsumptionUntilRoomExists(int id) {
+        var box = new SolidBurningBox(id);
+        box.restore(new SolidBurningBox.Snapshot(3, "gt6modern:wood", "vanilla_oak_planks", 1,
+            "gt6modern:ashes", "tiny_dust", 64, "gt6modern:ashes", "tiny_dust", 1, 0, true));
+        box.tick(true);
+        assertEquals(1, box.snapshot().fuelCount());
+        assertEquals(1, box.snapshot().pendingAsh());
+        assertEquals(64, box.snapshot().ashCount());
+        assertEquals(1, box.extractAsh(1, false));
+        box.ignite(); box.tick(true);
+        assertEquals(0, box.snapshot().fuelCount());
+        assertEquals(64, box.snapshot().ashCount());
+        assertEquals(1, box.snapshot().pendingAsh());
+        assertThrows(IllegalArgumentException.class, () -> box.insert("gt6modern:wood", "vanilla_crimson_planks", 1, false));
+        assertThrows(IllegalArgumentException.class, () -> new SolidBurningBox.Snapshot(3,
+            "gt6modern:coal", "vanilla_oak_planks", 1, null, null, 0, null, null, 0, 0, false));
+    }
+
+    @org.junit.jupiter.params.ParameterizedTest
+    @org.junit.jupiter.params.provider.ValueSource(ints = {1102, 1199})
+    void matchingAshFormsRespectWholeStackCapacityAndClearIdentityAfterExtraction(int id) {
+        for (String form : new String[]{"tiny_dust", "dust_small", "dust"}) {
+            var box = new SolidBurningBox(id);
+            box.restore(new SolidBurningBox.Snapshot(3, "gt6modern:coal", "dust", 1,
+                "gt6modern:dark_ashes", form, 63, "gt6modern:dark_ashes", form, 2, 24, true));
+            box.tick(true);
+            assertEquals(63, box.snapshot().ashCount()); assertEquals(2, box.snapshot().pendingAsh());
+            var before = box.snapshot(); assertEquals(1, box.extractAsh(1, true)); assertEquals(before, box.snapshot());
+            assertEquals(1, box.extractAsh(1, false)); box.ignite(); box.tick(true);
+            assertEquals(64, box.snapshot().ashCount()); assertEquals(form, box.snapshot().ashForm());
+            assertEquals(64, box.extractAsh(64, false));
+            assertNull(box.snapshot().ashMaterial()); assertNull(box.snapshot().ashForm());
+        }
+    }
+
+    @org.junit.jupiter.params.ParameterizedTest
+    @org.junit.jupiter.params.provider.CsvSource({"1102, 1", "1102, 64", "1199, 1", "1199, 64"})
+    void differentFuelFormsCannotMergeOrRetagRejectedInventory(int id, int count) {
+        for (String storedForm : new String[]{"dust_tiny", "vanilla_coal"}) {
+            String offeredForm = storedForm.equals("dust_tiny") ? "vanilla_coal" : "dust_tiny";
+            var box = new SolidBurningBox(id);
+            assertEquals(count, box.insert("gt6modern:coal", storedForm, count, false));
+            var before = box.snapshot();
+            assertEquals(0, box.insert("gt6modern:coal", offeredForm, 1, true));
+            assertEquals(before, box.snapshot());
+            assertEquals(0, box.insert("gt6modern:coal", offeredForm, 1, false));
+            assertEquals(before, box.snapshot(), "rejected insertion must preserve exact form");
+            var restored = new SolidBurningBox(id);
+            restored.restore(box.snapshot());
+            assertEquals(storedForm, restored.snapshot().fuelForm());
+            assertEquals(count, restored.extractFuel(64, true));
+            assertEquals(before, restored.snapshot());
+            assertEquals(count, restored.extractFuel(64, false));
+            assertEquals(0, restored.snapshot().fuelCount());
+            assertEquals(1, restored.insert("gt6modern:coal", offeredForm, 1, false));
+            assertEquals(offeredForm, restored.snapshot().fuelForm());
+        }
+    }
+
+    @org.junit.jupiter.params.ParameterizedTest
+    @org.junit.jupiter.params.provider.ValueSource(ints = {1102, 1199})
+    void identicalFuelFormsStillStackToCapacityWithoutChangingRejectedState(int id) {
+        var box = new SolidBurningBox(id);
+        assertEquals(63, box.insert("gt6modern:coal", "dust_tiny", 63, false));
+        var before = box.snapshot();
+        assertEquals(1, box.insert("gt6modern:coal", "dust_tiny", 2, true));
+        assertEquals(before, box.snapshot());
+        assertEquals(1, box.insert("gt6modern:coal", "dust_tiny", 2, false));
+        var full = box.snapshot();
+        assertEquals(0, box.insert("gt6modern:coal", "dust_tiny", 1, false));
+        assertEquals(full, box.snapshot());
+        assertEquals(64, box.extractFuel(64, false));
+    }
+
+    @Test void brick1199UsesQuarterFurnaceFuelAndSixteenHuWithPaidAsh() {
+        var box = new SolidBurningBox(1199);
+        box.insert("gt6modern:coal", "dust", 1, false);
+        box.ignite();
+        assertEquals(0, box.tick(true).heat());
+        assertEquals(10000, box.snapshot().heat());
+        assertEquals(1, box.snapshot().pendingAsh());
+        assertEquals(16, box.tick(true).heat());
+        assertEquals(9984, box.snapshot().heat());
+        var restored = new SolidBurningBox(1199); restored.restore(box.snapshot());
+        assertEquals(box.tick(true), restored.tick(true));
+        assertEquals(box.snapshot(), restored.snapshot());
+    }
+
+    @Test void brick1199LeavesPendingAshWhenWholeStackCannotFit() {
+        var box = new SolidBurningBox(1199);
+        box.restore(new SolidBurningBox.Snapshot(3, "gt6modern:coal", "dust", 1,
+            "gt6modern:dark_ashes", "dust_small", 63, "gt6modern:dark_ashes", "dust_small", 2, 16, true));
+        assertEquals(16, box.tick(true).heat());
+        assertEquals(63, box.snapshot().ashCount());
+        assertEquals(2, box.snapshot().pendingAsh());
+        assertEquals(1, box.snapshot().fuelCount());
+    }
+
     @Test void restoredOverpressureIsAHazardInsteadOfAnOverflowingConversion() {
         SteamBoiler boiler = new SteamBoiler();
         boiler.restore(new SteamBoiler.Snapshot(1, 80, 1, false, 509920, 10000, 128));
@@ -72,8 +185,8 @@ class SurvivalSteamTest {
 
     @Test void fullOrDifferentAshStackStopsNextFuelButDoesNotRecoverSpentHeat() {
         SolidBurningBox box = new SolidBurningBox();
-        box.restore(new SolidBurningBox.Snapshot(2, "gt6modern:coal", "dust", 1,
-            "gt6modern:dark_ashes", 64, "gt6modern:dark_ashes", 1, 24, true));
+        box.restore(new SolidBurningBox.Snapshot(3, "gt6modern:coal", "dust", 1,
+            "gt6modern:dark_ashes", "dust_small", 64, "gt6modern:dark_ashes", "dust_small", 1, 24, true));
         assertEquals(24, box.tick(true).heat());
         assertEquals(1, box.snapshot().fuelCount());
         assertEquals(1, box.snapshot().pendingAsh());
@@ -117,13 +230,13 @@ class SurvivalSteamTest {
         assertEquals(0, box.insert("gt6modern:charcoal", "dust", 1, true)); // no mixed fuel stacks.
         assertThrows(IllegalArgumentException.class,
             () -> box.restore(new SolidBurningBox.Snapshot(1, "gt6modern:coal", "dust", 1,
-                null, 0, null, 0, 0, false))); // schema 1 is gone.
+                null, null, 0, null, null, 0, 0, false))); // schema 1 is gone.
         assertThrows(IllegalArgumentException.class,
-            () -> box.restore(new SolidBurningBox.Snapshot(2, null, null, 0, "gt6modern:ashes", 0,
-                null, 0, 0, false))); // zero-count material.
+            () -> box.restore(new SolidBurningBox.Snapshot(3, null, null, 0, "gt6modern:ashes", "dust_small", 0,
+                null, null, 0, 0, false))); // zero-count material.
         assertThrows(IllegalArgumentException.class,
-            () -> box.restore(new SolidBurningBox.Snapshot(2, "gt6modern:coal", null, 1,
-                null, 0, null, 0, 0, false))); // form must ride with the material.
+            () -> box.restore(new SolidBurningBox.Snapshot(3, "gt6modern:coal", null, 1,
+                null, null, 0, null, null, 0, 0, false))); // form must ride with the material.
         SolidBurningBox blocks = new SolidBurningBox();
         blocks.insert("gt6modern:coal", "block_dust", 2, false);
         assertEquals(2, blocks.extractFuel(64, false));

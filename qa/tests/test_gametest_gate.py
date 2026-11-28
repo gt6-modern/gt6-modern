@@ -21,6 +21,32 @@ if QA_DIR not in sys.path:
 
 import gametest_gate as gate  # noqa: E402
 
+# tempfile.mkdtemp creates its directory with mode 0o700, and the sandbox this suite is developed
+# in refuses both to create files inside such a directory and to chmod it wider - every fixture
+# became a PermissionError and the suite could not run at all. Fixtures are therefore created with
+# a plain makedirs inside the checkout (`.tmp-test/` is gitignored). Nothing the tests assert
+# depends on where or how the directory was made.
+FIXTURE_ROOT = os.path.join(os.path.dirname(QA_DIR), ".tmp-test")
+os.makedirs(FIXTURE_ROOT, exist_ok=True)
+tempfile.tempdir = FIXTURE_ROOT
+
+_ORIGINAL_MKDTEMP = tempfile.mkdtemp
+
+
+def _plain_mkdtemp(suffix=None, prefix=None, dir=None):
+    """mkdtemp, but created with a plain (writable) mode instead of 0o700."""
+    name = os.path.join(
+        dir or tempfile.gettempdir(),
+        (prefix or "tmp") + next(tempfile._get_candidate_names()) + (suffix or ""),
+    )
+    os.makedirs(name)
+    return name
+
+
+# TemporaryDirectory resolves mkdtemp from the tempfile module globals, so patching the function
+# reaches both it and any direct caller.
+tempfile.mkdtemp = _plain_mkdtemp
+
 CAPTURED_AT = "2026-09-29T00:00:00Z"
 
 

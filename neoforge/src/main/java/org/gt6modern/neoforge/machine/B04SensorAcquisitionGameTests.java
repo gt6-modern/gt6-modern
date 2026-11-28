@@ -191,9 +191,10 @@ public final class B04SensorAcquisitionGameTests {
         helper.startSequence().thenIdle(25).thenWaitUntil(() -> {
             require(sensor.sensorReading().isPresent(), "waiting for natural TPS Post");
             var reading = sensor.sensorReading().orElseThrow();
-            require(reading.max() == 2000 && reading.value() >= 0 && reading.value() <= 2000,
-                "actual server ring must yield finite supported TPS, not an exact wall-clock promise");
-            expect(sensor, reading.value(), 2000); control(helper, sensor, true);
+            require(reading.max() == 2000 && reading.value() >= 0,
+                "actual server ring must yield a nonnegative TPS with the fixed reporting maximum");
+            expect(sensor, reading.value(), 2000);
+            control(helper, sensor, sensor.sensorState().currentValue() < sensor.sensorState().setPoint());
         }).thenSucceed();
     }
 

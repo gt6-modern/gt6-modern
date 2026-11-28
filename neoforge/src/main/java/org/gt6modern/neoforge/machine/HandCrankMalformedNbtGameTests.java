@@ -12,6 +12,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import org.gt6modern.core.machine.HandCrankState;
 import org.gt6modern.neoforge.registration.Gt6Blocks;
+import org.gt6modern.neoforge.gametest.HandCrankRuReceiver;
 
 /** Each malformed persistence case must revoke transient player authority without changing the live latch. */
 @GameTestHolder("gt6modern")
@@ -20,7 +21,6 @@ public final class HandCrankMalformedNbtGameTests {
     private static final String TEMPLATE =
         "transportconnectiongametests.itempipeconnectstoexistingneighbouronplace";
     private static final ResourceLocation CRANK = ResourceLocation.parse("gt6modern:machine/placeable/32111");
-    private static final ResourceLocation RECEIVER = ResourceLocation.parse("gt6modern:machine/energy_converter/9145");
 
     @GameTest(template = TEMPLATE, timeoutTicks = 30)
     public void everyMalformedPayloadClearsPendingAuthorityWithoutCreatingAPacket(GameTestHelper helper) {
@@ -35,7 +35,7 @@ public final class HandCrankMalformedNbtGameTests {
             BlockPos receiverPos = crankPos.north();
             helper.setBlock(crankPos, Gt6Blocks.machineBlocks().get(CRANK).get().defaultBlockState()
                 .setValue(HandCrankBlock.FACING, Direction.NORTH));
-            helper.setBlock(receiverPos, Gt6Blocks.machineBlocks().get(RECEIVER).get().defaultBlockState());
+            HandCrankRuReceiver.place(helper, receiverPos);
             HandCrankBlockEntity crank = (HandCrankBlockEntity) helper.getBlockEntity(crankPos);
             crank.activate(new HandCrankState.PlayerEffort(2, 1, 1));
             if (!crank.active() || !crank.playerPulsePending()) {
@@ -53,9 +53,7 @@ public final class HandCrankMalformedNbtGameTests {
                 BlockPos crankPos = new BlockPos(2 + index * 3, 1, 3);
                 BlockPos receiverPos = crankPos.north();
                 HandCrankBlockEntity crank = (HandCrankBlockEntity) helper.getBlockEntity(crankPos);
-                MachineBlockEntity receiver = (MachineBlockEntity) helper.getBlockEntity(receiverPos);
-                long stored = receiver.saveWithoutMetadata(helper.getLevel().registryAccess())
-                    .getCompound("gt6modern_machine").getCompound("energy").getLong("stored_units");
+                long stored = HandCrankRuReceiver.snapshot(helper, receiverPos).storedUnits();
                 if (crank.active() || stored != 0) {
                     throw new GameTestAssertException("malformed payload fabricated packet " + index + ": " + stored);
                 }

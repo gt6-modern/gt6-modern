@@ -1,0 +1,12 @@
+# B03 original vanilla plank fuel stage
+
+Scope #591 is merged at `0aba1eae4eee2f8649b4350f01bbcfd4d2fa7f7c`. This is a bounded stage within B03, not package completion. Only original oak, spruce, birch, jungle, acacia and dark oak planks are admitted. No later wood, third-party fuels, general furnace-fuel API, lava buckets or non-plank wood is claimed.
+
+Pinned legacy `3703e40308c8c030763fd6297dea8b210d2a77b1`: `LoaderWoodDictionary` associates the six original planks with corresponding normal wood; `PlankEntry` refines generic wood data to one material unit when permitted. Normal wood targets Ash U/9. `RecipeMapFurnaceFuel` first checks existing recipes, excludes lava-containing and explosive inputs, returns a container in preference to material ash, and uses `ST.fuel` for furnace ticks. The wooden-block fallback is 300 ticks. With source 25 GU per furnace tick and the existing 1102/1199 efficiency, one plank pays 5,625/1,875 HU and one tiny ash. This stage does not implement arbitrary container fuels or assert all old furnace registrations are covered.
+
+The existing schema 3 stores fuel and ash material/form identities. The host maps six plain vanilla item identities to six explicit wood form tags, rejecting other stacks and preserving each identity on extraction and save/load. Core rejects a mismatched plank form/material pair; unknown wood forms remain quarantined rather than guessed. Existing old schema ash migration and unrelated fuel forms remain unchanged. Paid pending ash and heat survive normal owner save/reconstruction; this test alone is not a claim of a real process restart.
+
+## Verification
+
+- The initial targeted core red run failed both 1102 and 1199 on unrecognized `gt6modern:wood` before implementation (`/workspace/b03-1199-evidence/plank-core-red.log`). Focused `SurvivalSteamTest` and `SurvivalSteamRuntimeTest` passed after implementation (`plank-focused.log`).
+- At product head `e19a0a9629668ce54471113c7035153b4e2d64ad`, isolated acceptance server `:neoforge:runAcceptanceServer` ran `bronzeconsumesrealplankandrestorespaidash` and `brickconsumesrealplankandrestorespaidash` separately. Each returned a fresh single lime beacon with no red. They exercised actual inserted oak planks, natural ticks, exact paid heat, pending ash owner reconstruction and single ash extraction. Logs and per-command timestamps: `/workspace/b03-1199-evidence/plank-native.log` and `plank-native-receipt.txt`. The server saved and stopped normally. This is two targeted native cases, not full GameTest or physical-chunk/restart coverage.

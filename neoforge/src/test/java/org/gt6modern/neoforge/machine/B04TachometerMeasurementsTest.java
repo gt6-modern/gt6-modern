@@ -55,11 +55,16 @@ class B04TachometerMeasurementsTest {
             assertEquals(SensorReading.ZERO, SensorTransportMeasurements.measureSource(KIND,
                 new CatalogTransportBlockEntity(BlockPos.ZERO, state)));
         }
-        var gearboxes = MachineCatalog.loadDefault().entries().stream()
-            .filter(entry -> entry.family() == org.gt6modern.core.machine.MachineFamily.GEAR_BOX
-                && !entry.legacyClass().equals("MultiTileEntityGearBox")).toList();
-        assertFalse(gearboxes.isEmpty(), "unsupported generic axle shells must be exercised");
-        for (var entry : gearboxes) {
+        // #485 / #456: the generic axle shells this used to exercise are no longer registered -
+        // a dedicated transport block owns those identities now. The property under test is that
+        // an ordinary catalogue machine cannot invent a mechanical rating, so any remaining
+        // generic shell serves the same purpose.
+        var genericShells = MachineCatalog.loadDefault().entries().stream()
+            .filter(org.gt6modern.neoforge.registration.Gt6Blocks::ownsItsCatalogShell)
+            .filter(entry -> entry.family() == org.gt6modern.core.machine.MachineFamily.BASIC_PROCESSING)
+            .limit(3).toList();
+        assertFalse(genericShells.isEmpty(), "generic catalogue shells must be exercised");
+        for (var entry : genericShells) {
             var block = Gt6Blocks.machineBlocks().get(ResourceLocation.parse(entry.id().toString())).get();
             var host = ((EntityBlock) block).newBlockEntity(BlockPos.ZERO, block.defaultBlockState());
             assertEquals(SensorReading.ZERO, SensorTransportMeasurements.measureSource(KIND, host));
