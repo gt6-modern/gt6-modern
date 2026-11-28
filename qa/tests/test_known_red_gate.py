@@ -33,7 +33,7 @@ FIXTURE_ROOT = os.path.join(os.path.dirname(QA_DIR), ".tmp-test")
 os.makedirs(FIXTURE_ROOT, exist_ok=True)
 
 
-def summary(statuses: dict[str, str]) -> dict:
+def summary(statuses: dict[str, str], messages: dict[str, str] | None = None) -> dict:
     """A complete summary carrying the provenance fields the gate validates."""
     total = len(statuses)
     failed = sum(1 for status in statuses.values() if status == "failed")
@@ -58,7 +58,7 @@ def summary(statuses: dict[str, str]) -> dict:
                 "id": test_id,
                 "status": status,
                 "required": True,
-                "message": "" if status == "passed" else "boom",
+                "message": "" if status == "passed" else (messages or {}).get(test_id, "boom"),
             }
             for test_id, status in statuses.items()
         ],
@@ -69,8 +69,10 @@ def ledger(entries: list[dict]) -> dict:
     return {"schemaVersion": 1, "entries": entries}
 
 
-def entry(test_id: str, attribution: str = "product-bug", note: str = "why") -> dict:
-    return {"testId": test_id, "attribution": attribution, "note": note}
+def entry(
+    test_id: str, attribution: str = "product-bug", note: str = "why", message: str = "boom"
+) -> dict:
+    return {"testId": test_id, "attribution": attribution, "note": note, "message": message}
 
 
 class KnownRedCheckTest(unittest.TestCase):
@@ -106,6 +108,25 @@ class KnownRedCheckTest(unittest.TestCase):
         result = gate.check_known_red(summary({"b": "passed"}), ledger([entry("gone")]))
         self.assertEqual(["gone"], result["stale_entries"])
 
+    def test_a_known_red_that_now_fails_differently_is_not_attributed(self) -> None:
+        result = gate.check_known_red(
+            summary({"a": "failed"}, {"a": "the machine exploded"}),
+            ledger([entry("a", message="missing sapling fixture")]),
+        )
+        self.assertFalse(result["ok"], "a changed failure is a new defect, not the old one")
+        self.assertEqual([], result["attributed"])
+        self.assertEqual([], result["new_red"], "the id is known; the message is not")
+        self.assertEqual(1, len(result["drifted"]))
+        self.assertEqual("missing sapling fixture", result["drifted"][0]["expected_message"])
+        self.assertEqual("the machine exploded", result["drifted"][0]["actual_message"])
+
+    def test_the_native_position_prefix_does_not_count_as_drift(self) -> None:
+        result = gate.check_known_red(
+            summary({"a": "failed"}, {"a": "(1, 2, 3) expected <x> but was <y>"}),
+            ledger([entry("a", message="expected <x> but was <y>")]),
+        )
+        self.assertTrue(result["ok"], "only the leading native position is ignored")
+
     def test_an_empty_ledger_passes_a_clean_run(self) -> None:
         result = gate.check_known_red(summary({"a": "passed"}), ledger([]))
         self.assertTrue(result["ok"])
@@ -139,6 +160,12 @@ class KnownRedLedgerValidationTest(unittest.TestCase):
         with self.assertRaises(ValueError) as raised:
             gate.load_known_red(path)
         self.assertIn("note", str(raised.exception))
+
+    def test_rejects_a_missing_message(self) -> None:
+        path = self.write(ledger([{"testId": "a", "attribution": "product-bug", "note": "why"}]))
+        with self.assertRaises(ValueError) as raised:
+            gate.load_known_red(path)
+        self.assertIn("message", str(raised.exception))
 
     def test_rejects_a_blank_test_id(self) -> None:
         path = self.write(ledger([entry("   ")]))

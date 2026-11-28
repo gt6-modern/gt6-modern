@@ -723,6 +723,13 @@ def load_known_red(path: str) -> dict:
         note = entry.get("note")
         if not isinstance(note, str) or not note.strip():
             raise ValueError(f"{where} ({test_id}) needs a non-empty 'note'")
+        message = entry.get("message")
+        if not isinstance(message, str) or not message.strip():
+            raise ValueError(
+                f"{where} ({test_id}) needs a non-empty 'message': the failure text this"
+                " entry stands for. Without it a different failure under the same test id"
+                " would be attributed to the old note"
+            )
     return data
 
 
@@ -734,22 +741,45 @@ def check_known_red(actual: dict, known: dict) -> dict:
     * a failure that is not in the ledger is a **new** red and fails the gate - this is what
       stops the ledger from being a rubber stamp;
     * a ledger entry that is no longer red is **stale** and also fails, because a baseline that
-      nobody prunes stops describing the project and starts hiding fixes.
+      nobody prunes stops describing the project and starts hiding fixes;
+    * a ledger entry whose test still fails but with a different message is **drifted** and also
+      fails: the entry was accepted for one specific failure, and a new failure wearing the same
+      test id is a new defect.
     """
-    failed = sorted(t["id"] for t in actual["tests"] if t["status"] == "failed")
-    attributed_ids = {entry["testId"] for entry in known["entries"]}
-    attributed = [tid for tid in failed if tid in attributed_ids]
-    new_red = [tid for tid in failed if tid not in attributed_ids]
-    stale = sorted(attributed_ids - set(failed))
     by_id = {entry["testId"]: entry for entry in known["entries"]}
+    failed = {t["id"]: t for t in actual["tests"] if t["status"] == "failed"}
+    attributed: list[dict] = []
+    drifted: list[dict] = []
+    for tid in sorted(failed):
+        entry = by_id.get(tid)
+        if entry is None:
+            continue
+        # An entry stands for one specific failure, so the text is compared as well as the id:
+        # a known red that starts failing for a new reason is a NEW red, not the old one.
+        observed = normalize_message(failed[tid].get("message", "") or "")
+        expected = normalize_message(entry["message"])
+        if observed == expected:
+            attributed.append(
+                {"id": tid, "attribution": entry["attribution"], "note": entry["note"]}
+            )
+        else:
+            drifted.append(
+                {
+                    "id": tid,
+                    "attribution": entry["attribution"],
+                    "note": entry["note"],
+                    "expected_message": expected,
+                    "actual_message": observed,
+                }
+            )
+    new_red = sorted(tid for tid in failed if tid not in by_id)
+    stale = sorted(set(by_id) - set(failed))
     return {
-        "attributed": [
-            {"id": tid, "attribution": by_id[tid]["attribution"], "note": by_id[tid]["note"]}
-            for tid in attributed
-        ],
+        "attributed": attributed,
+        "drifted": drifted,
         "new_red": new_red,
         "stale_entries": stale,
-        "ok": not new_red and not stale,
+        "ok": not new_red and not stale and not drifted,
     }
 
 

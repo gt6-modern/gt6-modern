@@ -60,9 +60,9 @@ Full failure stack traces are emitted as log errors (`GameTest failed: <id>` wit
 
 ## Gate tooling
 
-`qa/gametest_gate.py` (Python 3, stdlib only) has two commands. There is deliberately no
-`run --baseline`: capture and compare are separate steps so the prior evidence stays
-immutable.
+`qa/gametest_gate.py` (Python 3, stdlib only) has three commands: `run`, `compare` and
+`known-red`. There is deliberately no `run --baseline`: capture and compare are separate
+steps so the prior evidence stays immutable.
 
 ### run - capture a candidate
 
@@ -133,10 +133,28 @@ python3 qa/gametest_gate.py compare \
 - `compare` re-validates both summaries and their status/exit invariants itself;
   failed/crashed/truncated/optional-skewed data cannot be compared as green.
 
+### known-red - the attributed-red ledger
+
+```
+python3 qa/gametest_gate.py known-red --actual /abs/fresh/candidate-A/summary.json
+```
+
+- Compares one captured run against `qa/gametest-known-red.json`, which lists the failures
+  the project has decided to live with.
+- Each entry pins `testId`, the `message` that failure produces, an `attribution`
+  (`product-bug` / `stale-expectation` / `environment`) and a `note` saying why.
+- Three things fail the command: a failure no entry covers (**NEW**), an entry whose test no
+  longer fails (**STALE**), and an entry whose test still fails but with a different message
+  (**DRIFTED**) - a known red that changes reason is a new defect wearing an old name.
+- Only the leading native `(x, y, z) ` position prefix is normalised away; everything else in
+  the message is compared verbatim, so re-attributing a failure means editing the ledger in a
+  reviewable commit.
+
 ## Python tests
 
 ```
 python3 -m unittest discover -s qa/tests -p test_gametest_gate.py
+python3 -m unittest discover -s qa/tests -p test_known_red_gate.py
 ```
 
 These cover identity collisions, same-count replacement, missing vs fixed, changed
