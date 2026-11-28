@@ -25,7 +25,6 @@ import org.gt6modern.core.energy.EnergyPacket;
 import org.gt6modern.core.energy.StarterEnergyTypes;
 import org.gt6modern.neoforge.machine.HandCrankBlock;
 import org.gt6modern.neoforge.machine.HandCrankBlockEntity;
-import org.gt6modern.neoforge.machine.MachineBlockEntity;
 import org.gt6modern.neoforge.registration.Gt6Blocks;
 
 /** Real block/ticker/redstone/runtime path for hand-crank 32111. */
@@ -35,7 +34,6 @@ public final class HandCrankGameTests {
     private static final String TEMPLATE =
         "transportconnectiongametests.itempipeconnectstoexistingneighbouronplace";
     private static final ResourceLocation CRANK = ResourceLocation.parse("gt6modern:machine/placeable/32111");
-    private static final ResourceLocation RU_RECEIVER = ResourceLocation.parse("gt6modern:machine/energy_converter/9145");
 
     @GameTest(template = TEMPLATE, timeoutTicks = 40)
     public void emptyAndHeldClicksPulseNativeRuForwardAndOnlyRedstoneBack(GameTestHelper helper) {
@@ -43,7 +41,7 @@ public final class HandCrankGameTests {
         BlockPos receiverPos = crankPos.north();
         helper.setBlock(crankPos, Gt6Blocks.machineBlocks().get(CRANK).get().defaultBlockState()
             .setValue(HandCrankBlock.FACING, Direction.NORTH));
-        helper.setBlock(receiverPos, Gt6Blocks.machineBlocks().get(RU_RECEIVER).get().defaultBlockState());
+        HandCrankRuReceiver.place(helper, receiverPos);
         var level = helper.getLevel();
         BlockPos absolute = helper.absolutePos(crankPos);
         if (level.getCapability(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
@@ -64,12 +62,10 @@ public final class HandCrankGameTests {
             }
         }
         helper.startSequence().thenIdle(1).thenExecute(() -> {
-            MachineBlockEntity receiver = (MachineBlockEntity) helper.getBlockEntity(receiverPos);
-            CompoundTag packet = receiver.saveWithoutMetadata(level.registryAccess())
-                .getCompound("gt6modern_machine").getCompound("energy");
+            var packet = HandCrankRuReceiver.snapshot(helper, receiverPos);
             if (crank.active() || level.getSignal(absolute, Direction.SOUTH) != 0
-                || !"gt6modern:kinetic_rotation".equals(packet.getString("energy_type"))
-                || packet.getLong("stored_units") != 16 || packet.getInt("last_sign") != -1) {
+                || !"gt6modern:kinetic_rotation".equals(packet.energyType().toString())
+                || packet.storedUnits() != 16 || packet.lastSign() != -1) {
                 throw new GameTestAssertException("real forward receiver did not capture the exact -16x1 RU pulse");
             }
             assertAllDirectSignalsOff(helper, crankPos, absolute);
@@ -78,9 +74,7 @@ public final class HandCrankGameTests {
             helper.useBlock(crankPos, held);
             if (!crank.active()) throw new GameTestAssertException("legacy held-item click did not activate crank");
         }).thenIdle(1).thenExecute(() -> {
-            MachineBlockEntity receiver = (MachineBlockEntity) helper.getBlockEntity(receiverPos);
-            long stored = receiver.saveWithoutMetadata(level.registryAccess()).getCompound("gt6modern_machine")
-                .getCompound("energy").getLong("stored_units");
+            long stored = HandCrankRuReceiver.snapshot(helper, receiverPos).storedUnits();
             if (crank.active() || stored != 32) {
                 throw new GameTestAssertException("held click did not expire after its one player pulse");
             }
@@ -95,7 +89,7 @@ public final class HandCrankGameTests {
             .setValue(HandCrankBlock.FACING, Direction.UP);
         helper.setBlock(crankPos, state);
         BlockPos receiverPos = crankPos.above();
-        helper.setBlock(receiverPos, Gt6Blocks.machineBlocks().get(RU_RECEIVER).get().defaultBlockState());
+        HandCrankRuReceiver.place(helper, receiverPos);
         helper.useBlock(crankPos, helper.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL));
         var level = helper.getLevel();
         HandCrankBlockEntity original = (HandCrankBlockEntity) helper.getBlockEntity(crankPos);
@@ -106,9 +100,7 @@ public final class HandCrankGameTests {
         restored.loadWithComponents(saved, level.registryAccess());
         if (!restored.active()) throw new GameTestAssertException("persisted active latch was not restored");
         helper.startSequence().thenIdle(1).thenExecute(() -> {
-            MachineBlockEntity receiver = (MachineBlockEntity) helper.getBlockEntity(receiverPos);
-            long stored = receiver.saveWithoutMetadata(level.registryAccess()).getCompound("gt6modern_machine")
-                .getCompound("energy").getLong("stored_units");
+            long stored = HandCrankRuReceiver.snapshot(helper, receiverPos).storedUnits();
             if (restored.active() || stored != 0) {
                 throw new GameTestAssertException("restored latch fabricated an RU packet without a live player");
             }
@@ -121,7 +113,7 @@ public final class HandCrankGameTests {
         BlockPos receiverPos = crankPos.north();
         helper.setBlock(crankPos, Gt6Blocks.machineBlocks().get(CRANK).get().defaultBlockState()
             .setValue(HandCrankBlock.FACING, Direction.NORTH));
-        helper.setBlock(receiverPos, Gt6Blocks.machineBlocks().get(RU_RECEIVER).get().defaultBlockState());
+        HandCrankRuReceiver.place(helper, receiverPos);
         var level = helper.getLevel();
         var receiver = level.getCapability(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
             helper.absolutePos(receiverPos), Direction.SOUTH);
@@ -129,9 +121,7 @@ public final class HandCrankGameTests {
             .acceptedPackets() != 511) throw new GameTestAssertException("failed to prefill real receiver to 4088 RU");
         helper.useBlock(crankPos, helper.makeMockPlayer(GameType.SURVIVAL));
         helper.startSequence().thenIdle(1).thenExecute(() -> {
-            MachineBlockEntity target = (MachineBlockEntity) helper.getBlockEntity(receiverPos);
-            long stored = target.saveWithoutMetadata(level.registryAccess()).getCompound("gt6modern_machine")
-                .getCompound("energy").getLong("stored_units");
+            long stored = HandCrankRuReceiver.snapshot(helper, receiverPos).storedUnits();
             if (stored != 4_088) throw new GameTestAssertException(
                 "whole -16x1 packet was not rejected at an 8-RU remainder: " + stored
             );

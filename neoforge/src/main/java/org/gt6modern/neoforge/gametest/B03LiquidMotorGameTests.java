@@ -35,7 +35,7 @@ public final class B03LiquidMotorGameTests {
         var owners=new java.util.ArrayList<LiquidMotorBlockEntity>();var pumps=new java.util.ArrayList<RotationalPumpBlockEntity>();
         int index=0;
         for(var definition:LiquidMotorDefinition.all()) {
-            BlockPos pos=helper.absolutePos(new BlockPos(2,3,2+index++*4));player.setPos(pos.getCenter().add(0,0,2));
+            BlockPos pos=helper.absolutePos(new BlockPos(2,2+(index/4)*2,1+index%4));index++;player.setPos(pos.getCenter().add(0,0,2));
             level.setBlockAndUpdate(pos,Blocks.AIR.defaultBlockState());level.setBlockAndUpdate(pos.east(),Blocks.STONE.defaultBlockState());
             var stack=new ItemStack(motor(definition.legacyId(),Direction.EAST).getBlock());player.setItemInHand(InteractionHand.MAIN_HAND,stack);
             require(((BlockItem)stack.getItem()).place(new BlockPlaceContext(player,InteractionHand.MAIN_HAND,stack,hit(pos.east(),Direction.WEST))).consumesAction()&&stack.isEmpty(),"motor placement must pay");

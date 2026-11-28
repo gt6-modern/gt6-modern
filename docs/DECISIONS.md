@@ -1687,3 +1687,58 @@ This decision authorizes no current shared-loader refactor and changes
 no fuel, energy, cover behavior or review gate. Evidence: [PR563](https://github.com/gt6-modern/gt6-modern/pull/563)
 and [HOT runtime report](reports/B03-HOT-FLUID-GENERATOR-RUNTIME-STAGE.md).
 The independent appended window is recorded in the [B03 supplement](COORDINATION/CLAIMS.md#b03-hotmotor-cover-prevalidation-decision-supplement--2026-10-30).
+
+### B04 plasma leakage transaction adaptation (2026-11-03)
+
+Catalog pipe gas and plasma hazards use the initial occupied sample, in that
+order, before existing overtemperature handling. The independent gas and plasma
+proofs suppress their respective debits; neither changes maximum temperature.
+Modern pool ownership can reject a nonempty debit: the existing transaction
+restores its exact component identity and amount, with no throughput or branch
+effect. A gas debit that successfully empties the channel is different: the
+initial plasma sample still drives the plasma effect with zero further debit.
+The existing fizz presentation and D171 ephemeral thermal state remain in use.
+This candidate does not implement acid/magic effects or complete B04.
+
+### B03 solid steam schema 3 and opaque recovery (2026-11-03)
+
+Brick burning box 1199 shares the existing solid-steam owner with bronze 1102.
+For both solid boxes, schema 3 stores the exact material **and form** of
+stored and pending ash, so coal-coke tiny dust and prismane dust survive
+reloading and destruction without being silently converted to small dust.
+Schemas 1 and 2 omitted these forms; migrate them to their previously visible
+small-dust representation, never infer a past form from the current fuel.
+Boiler 1202 retains its existing schema 2; its cold-load safety uses the same
+owner boundary but does not acquire solid ash fields.
+
+For 1102, 1199 and 1202, an unreadable, malformed, future or foreign steam
+snapshot is retained as an opaque envelope instead of being replaced by an
+empty live owner. While quarantined, paid state and covers cannot operate,
+be extracted or be discarded via ordinary removal; valid complete recovery
+restores the intended owner and cover state. Recovery with omitted covers
+clears the quarantined layout rather than resurrecting pre-quarantine covers;
+a normal, non-recovery load with covers omitted retains its prior behavior.
+These protections also apply to the existing 1102/1202 machines: they are an
+explicit compatibility change, not a claim that only the new brick box changed.
+No legacy 1.7.10 save-format compatibility is promised.
+
+This decision is bounded to the current solid-steam hosts and their paid data;
+it does not authorize a general cover/persistence framework or third-host
+copy of HOT/motor's private cover validators. See the 1199 stage report for
+source bindings, exact validation and supply limitations. Parent coordinated
+this independent DECISIONS append after B04 froze its separate #577 append;
+if both branches append at the same location, preserve both during integration.
+
+### B04 acid leakage transaction adaptation (2026-11-03)
+
+Catalog pipes sample each occupied channel once and apply gas, plasma and acid
+hazards in source order before the existing overtemperature check. Acid proof
+suppresses the acid branch independently; magic and other admission policies
+remain unchanged. A rejected nonempty acid debit restores exact fluid components
+and amount without throughput, damage, poison or corrosion. If the preceding gas
+branch successfully empties the channel, the original acid sample still causes
+chemical effects and a corrosion roll with zero further debit. Corrosion recovers
+all remaining channel contents through the existing pool before removing the
+pipe; a rejected recovery leaves it intact, and disposal is not throughput.
+Chemical protection and damage use the bounded source counterparts documented
+in the stage report. This stage does not complete B04.

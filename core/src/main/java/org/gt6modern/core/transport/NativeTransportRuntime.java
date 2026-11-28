@@ -47,8 +47,6 @@ public final class NativeTransportRuntime {
     public boolean accepts(TransportMediumProperties medium) {
         Objects.requireNonNull(medium, "medium");
         if (definition.kind() != TransportKind.FLUID_PIPE) return false;
-        if (medium.acid() && !definition.hasFlag("ACID_PROOF")) return false;
-        if (medium.plasma() && !definition.hasFlag("PLASMA_PROOF")) return false;
         return !medium.magic() || definition.hasFlag("MAGIC_PROOF");
     }
 
