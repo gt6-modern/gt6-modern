@@ -148,6 +148,41 @@ class Gt6GameTestReportSubscriberTest {
         };
     }
 
+    @Test
+    void discoveredManifestIsWrittenOnceWithTheRenderedText() throws IOException {
+        File dir = temporaryDirectory.toFile();
+        List<TestFunction> functions = java.util.List.of(
+            function("beta_test", true), function("alpha_test", false));
+
+        Gt6GameTestReportSubscriber.writeDiscoveredManifest(dir, functions);
+
+        File written = new File(dir, "discovered.tsv");
+        assertTrue(written.isFile(), "manifest should exist after the write");
+        assertEquals(
+            Gt6GameTestReportSubscriber.renderDiscoveredManifest(functions),
+            Files.readString(written.toPath(), StandardCharsets.UTF_8),
+            "the file must be exactly the rendered manifest, in sorted order");
+    }
+
+    @Test
+    void discoveredManifestRefusesToOverwriteExistingEvidence() throws IOException {
+        File dir = temporaryDirectory.toFile();
+        File existing = new File(dir, "discovered.tsv");
+        Files.writeString(existing.toPath(), "prior evidence\n", StandardCharsets.UTF_8);
+
+        IllegalStateException raised = assertThrows(
+            IllegalStateException.class,
+            () -> Gt6GameTestReportSubscriber.writeDiscoveredManifest(
+                dir, java.util.List.of(function("alpha_test", true))));
+
+        assertTrue(raised.getMessage().contains("Refusing to overwrite"),
+            "the refusal must name the reason: " + raised.getMessage());
+        assertEquals(
+            "prior evidence\n",
+            Files.readString(existing.toPath(), StandardCharsets.UTF_8),
+            "existing evidence must survive the refusal");
+    }
+
     private static TestFunction function(String testName, boolean required) {
         return new TestFunction(
             "gt6modern_manifest_test",

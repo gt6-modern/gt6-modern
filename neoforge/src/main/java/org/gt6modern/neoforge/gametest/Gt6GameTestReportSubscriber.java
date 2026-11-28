@@ -93,7 +93,17 @@ public final class Gt6GameTestReportSubscriber {
     private static void writeDiscovered(File dir) {
         List<TestFunction> functions = new ArrayList<>();
         GameTestRegistry.getAllTestFunctions().forEach(functions::add);
+        writeDiscoveredManifest(dir, functions);
+    }
 
+    /**
+     * Write the discovered manifest for an explicit set of functions.
+     *
+     * <p>Split out of {@link #writeDiscovered(File)} so the two properties that protect every
+     * later verdict - refuse to overwrite existing evidence, and write the rendered manifest
+     * exactly once - can be asserted without a GameTest server (#442).</p>
+     */
+    static void writeDiscoveredManifest(File dir, List<TestFunction> functions) {
         File file = new File(dir, DISCOVERED_FILE);
         if (file.exists()) {
             throw new IllegalStateException("Refusing to overwrite existing GameTest evidence: " + file);
