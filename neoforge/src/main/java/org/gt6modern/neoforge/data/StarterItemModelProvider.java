@@ -31,13 +31,15 @@ public final class StarterItemModelProvider extends ItemModelProvider {
         try {
             B01VisualTextures.tint(
                 packOutput, cache,
-                "/assets/gt6modern/textures/item/material_family/wood/stick.png",
+                "/assets/gt6modern/textures/"
+                    + MaterialFamilyTextures.itemPath("wood", "stick") + ".png",
                 "item/b01/prospector_handle",
                 0x643200
             );
             B01VisualTextures.tint(
                 packOutput, cache,
-                "/assets/gt6modern/textures/item/material_family/metallic/toolheadhammer.png",
+                "/assets/gt6modern/textures/"
+                    + MaterialFamilyTextures.itemPath("metallic", "toolheadhammer") + ".png",
                 "item/b01/prospector_head",
                 0xC8C8C8
             );
@@ -98,9 +100,10 @@ public final class StarterItemModelProvider extends ItemModelProvider {
             mcLoc("item/handheld")
         )
             .texture("layer0", modLoc("item/b01/prospector_handle"))
-            .texture("layer1", modLoc("item/material_family/wood/stick_overlay"))
+            .texture("layer1", modLoc(MaterialFamilyTextures.itemPath("wood", "stick_overlay")))
             .texture("layer2", modLoc("item/b01/prospector_head"))
-            .texture("layer3", modLoc("item/material_family/metallic/toolheadhammer_overlay"));
+            .texture("layer3", modLoc(
+                MaterialFamilyTextures.itemPath("metallic", "toolheadhammer_overlay")));
         // P12-G08 S2: bumblebee caste placeholder icons (legacy per-variant art is
         // an asset provenance follow-up; vanilla honeycomb placeholder for now).
         // G08 review: the dead-bee caste and the 20 comb products need item

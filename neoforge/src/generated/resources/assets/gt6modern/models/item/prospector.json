@@ -2,8 +2,8 @@
   "parent": "minecraft:item/handheld",
   "textures": {
     "layer0": "gt6modern:item/b01/prospector_handle",
-    "layer1": "gt6modern:item/material_family/wood/stick_overlay",
+    "layer1": "gt6modern:item/material_family/stick_overlay_v1",
     "layer2": "gt6modern:item/b01/prospector_head",
-    "layer3": "gt6modern:item/material_family/metallic/toolheadhammer_overlay"
+    "layer3": "gt6modern:item/material_family/toolheadhammer_overlay_v1"
   }
 }

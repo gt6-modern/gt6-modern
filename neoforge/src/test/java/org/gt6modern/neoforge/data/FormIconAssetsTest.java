@@ -5,11 +5,15 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import javax.imageio.ImageIO;
 import org.gt6modern.core.content.CompleteContentCatalog;
 import org.gt6modern.core.content.ContentKind;
 import org.gt6modern.core.content.FormCatalogEntry;
@@ -79,8 +83,13 @@ class FormIconAssetsTest {
         }
     }
 
+    /**
+     * D191: a PXL-owned shape is judged by its pixels, because its committed PNG
+     * is produced by texel and its encoder legitimately differs from ImageIO.
+     * Every other shape keeps the historical byte-for-byte assertion.
+     */
     @Test
-    void shapeTexturesExistAndAreByteDeterministic() throws Exception {
+    void shapeTexturesExistAndAreDeterministic() throws Exception {
         Set<String> shapes = new HashSet<>(FormIconAssetsProvider.usedShapes());
         assertFalse(shapes.isEmpty(), "no generated shape required by the catalog");
         for (String shape : shapes) {
@@ -88,9 +97,30 @@ class FormIconAssetsTest {
             assertTrue(Files.exists(png), "missing shape texture " + shape);
             byte[] onDisk = Files.readAllBytes(png);
             byte[] redrawn = FormIconAssetsProvider.FormIconShapeArt.draw(shape);
-            assertEquals(onDisk.length, redrawn.length, "size drift for " + shape);
-            assertTrue(java.util.Arrays.equals(onDisk, redrawn),
-                "byte drift for shape " + shape);
+            if (FormIconAssetsProvider.PXL_OWNED_SHAPES.contains(shape)) {
+                assertTrue(samePixels(onDisk, redrawn), "pixel drift for shape " + shape);
+            } else {
+                assertEquals(onDisk.length, redrawn.length, "size drift for " + shape);
+                assertTrue(java.util.Arrays.equals(onDisk, redrawn),
+                    "byte drift for shape " + shape);
+            }
         }
+    }
+
+    private static boolean samePixels(byte[] left, byte[] right) throws IOException {
+        BufferedImage a = ImageIO.read(new ByteArrayInputStream(left));
+        BufferedImage b = ImageIO.read(new ByteArrayInputStream(right));
+        if (a == null || b == null
+            || a.getWidth() != b.getWidth() || a.getHeight() != b.getHeight()) {
+            return false;
+        }
+        for (int y = 0; y < a.getHeight(); y++) {
+            for (int x = 0; x < a.getWidth(); x++) {
+                if (a.getRGB(x, y) != b.getRGB(x, y)) {
+                    return false;
+                }
+            }
+        }
+        return true;
     }
 }

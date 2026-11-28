@@ -10336,3 +10336,89 @@ Shared documentation and translation hunks require coordinator serialization
 with B04; this proposal does not claim other owners' files or whole-file locks.
 Only this appended registration and the scope report change now; no product or
 new test result is implied. B03 remains ACTIVE/incomplete.
+
+## 资产格式 PXL 管线 S1 试点窄窗 — 2026-11-19
+
+Owner 已批准 [`docs/PLANS/TEXEL-PXL-ASSET-PIPELINE-2026-11-18.md`](../PLANS/TEXEL-PXL-ASSET-PIPELINE-2026-11-18.md)（v3）。本段只登记 **S1 最小试点**，不新增交付包，不改变 B00–B13 任何一行的状态；S2 规格测试、S3a 去重、S3b 全量转换均未开工。
+
+精确写入范围（另本段本身）：
+
+- `gradle.properties`（新增 `texel_version`，可升级工具参数，非 T000 基线）
+- `neoforge/build.gradle`（新增 `texelCli` 配置与 `testImplementation`、`compilePxl`、`verifyPxl`，`check` 依赖 `verifyPxl`）
+- `neoforge/src/main/pxl/targets.tsv`、`neoforge/src/main/pxl/item/form_shape/ring.pxl`（新增像素源）
+- `neoforge/src/main/resources/assets/gt6modern/textures/item/form_shape/ring.png`（改由 PXL 编译产出，像素不变）
+- `neoforge/src/main/java/org/gt6modern/neoforge/data/FormIconAssetsProvider.java`（`PXL_OWNED_SHAPES`；datagen 不再改写 PXL 所有物）
+- `neoforge/src/test/java/org/gt6modern/neoforge/data/FormIconAssetsTest.java`（该形状断言 byte→pixel，方法名改为 `shapeTexturesExistAndAreDeterministic`）
+- `neoforge/src/test/java/org/gt6modern/neoforge/data/PxlShapeArtTest.java`（新增）
+- `docs/DECISIONS.md`（D191）、`AGENTS.md`（Asset rules 新增「像素源格式（PXL）」）、`docs/topics/ASSET_PROVENANCE.md`（Import policy 8–10）、`docs/topics/BUILD_VERSIONS.md`
+
+边界：不触碰 `textures/**/legacy/**`；不占用 `MachineBlockAssetsProvider` 或 B10 其他已登记窗口；不新增美术、不改变任何行的外观；不宣称 B10 整包完成。
+
+## 资产格式 PXL 管线 S3a：material_family 内容寻址去重 — 2026-11-19
+
+接续上一条同一计划的 **S3a**。仍不新增交付包，不改变 B00–B13 任何一行状态。
+
+实测基线：`textures/{item,block}/material_family` 共 **11,644 文件 / 284 形状 / 745 唯一内容**（item 8,610→602、block 3,034→143）；A 类 98 个形状 41 族内容完全相同，C 类 186 个形状仅 2–18 种差异。
+
+精确写入范围（另本段本身）：
+
+- `neoforge/src/main/pxl/material_family/{item,block}/*.pxl`（新增 745 份像素源）、`neoforge/src/main/pxl/targets.tsv`（746 目标）
+- `neoforge/src/main/resources/gt6modern/material_family_map.tsv`（新增，11,644 行 N:1 映射表）
+- `neoforge/src/main/resources/assets/gt6modern/textures/{item,block}/material_family/*.png`（新增 745 个 artifact）并**删除**其下 41 个族目录（11,644 个旧文件）
+- `neoforge/src/main/java/org/gt6modern/neoforge/data/MaterialFamilyTextures.java`（新增解析类）
+- 路径构造点改接：`client/ToolMoldMesh.java`、`data/MachineBlockAssetsProvider.java`（`casingmachine` 与 `s9CrossingJson` 的 `blocksolid`）、`data/StarterItemModelProvider.java`（B01 tint 源）
+- 跟随更新（期望值改走同一映射，未放宽断言）：`client/ToolMoldTextureMeshTest.java`、`data/B01VisualResourcesTest.java`、`data/MaterialStorageAssetsTest.java`
+- `neoforge/src/generated/**` 中 162 个生成物（模型改为引用 artifact）
+- `docs/topics/ASSET_PROVENANCE.md`（S3a 段）、`docs/DECISIONS.md`（D192）
+
+已取证据：`MapVerify` 对 11,644 个 `(side,族,形状)` 逐对 alpha 加权比对 **11644/11644 全等、0 mismatch**；`compilePxl` 746 目标、`verifyPxl` 746 全等；删目录后 `runData` 第二轮 `written: 0`、族目录未复活。
+
+边界：不触碰 `textures/**/legacy/**`；不改染色路径（`item_layers`/`tintindex` 原样）；不新增美术；不宣称 B10 或 S3b 完成。
+
+## 资产格式 PXL 管线 S3b：其余非 legacy 贴图的 1:1 源 — 2026-11-19
+
+接续同一计划的 **S3b**（D193）。仍不新增交付包，不改变 B00–B13 任何一行状态。
+
+规模：`item/material` 68、`block/material` 25、`armor` 24（**`armor/legacy` 24 张属冻结区，已于 2026-11-21 评审后移出**）、`gui` 6、`block/machine` 3,584、`block/fluid` 257、`block/tree` 83、`block/world` 27、`block/bedrock_indicator` 17、`block/glowtus` 16、`block/bumble_hive` 3，另补 `item/form_shape` 19 与根级 `block/*_clay` 4，合计 **4,109** 份新增 PXL，使总数达 **4,855** 目标。后六个 block 目录、19 张 form_shape 与 4 张 clay 都是在目录级覆盖核查中发现的遗漏（原估「407 个未枚举 block 贴图」的实际构成 + 20 张 form_shape + 根级文件），已一并补齐并由 `PxlTargetCoverageTest` 固化。
+
+精确写入范围（另本段本身）：
+
+- `neoforge/src/main/pxl/{item/material,block/material,armor,gui,block/machine,block/fluid,block/tree,block/world,block/bedrock_indicator,block/glowtus,block/bumble_hive,item/form_shape,block}/**/*.pxl`（新增 4,109 份源）
+- `neoforge/src/main/pxl/targets.tsv`（由五份清单一次性重建为 4,855 行，0 重复、0 legacy 路径）
+- `tools/pxl/pxl_import.py`（仓库内开发辅助导入器，Python stdlib；不进构建/CI，见 D193 修订）
+- `neoforge/src/test/java/org/gt6modern/neoforge/data/PxlTargetCoverageTest.java`（新增覆盖护栏）
+- `docs/DECISIONS.md`（D193）、`docs/topics/ASSET_PROVENANCE.md`（S3a 动画 artifact 段 + S3b 段）
+- **不触碰任何 PNG**：本阶段不重写、不删除、不改名任何贴图产物
+
+边界与已知限制：`.mcmeta` 不在 PXL 范围内（D193 第 2 条），本阶段不迁移任何 sidecar；`legacy/**` 冻结；`material_family` 与 `form_shape` 已由 S1/S3a 覆盖，转换器显式跳过。
+
+## PXL 文档真值与像素锁载体整改窗口 — 2026-11-24（PR #596 评审整改：M4 + M5 + M6 + M7 两张表）
+
+本窗口接续 S1/S2/S3a/S3b（D191–D193），只修**文档真值**与**锁的载体**：不新增交付包，不改 B00–B13 与 MP01 任何一行状态，不碰任何 PNG、`.pxl` 或 `targets.tsv`。
+
+**问题（PR #596 评审发现）。** D191 声称 PXL 产物「按像素哈希锁定」，但仓库里没有任何文件保存该哈希；`AGENTS.md` 与 D191 仍以 `@` 作为变体分隔符（`@` 不是合法 `ResourceLocation` 字符）；D193 的目标数仍写 4,453（实际 4,855）；`DECISIONS.md` D182 第 1 条仍描述 S3a 已删除的 `material_family/<set>/<shape>` 路径；`ASSET_PROVENANCE.md` 的覆盖目录清单列了 `neoforge/src/main/pxl/` 下并不存在的 `armor`；`PARITY_MATRIX`「Complete material/form presentation」行声称 13,853 项逐文件哈希锁定，其中 11,490 行指向已删除路径（实测 0 条存活）。
+
+**精确写入范围（另本段本身）：**
+
+- `AGENTS.md`（「像素源格式（PXL）」小节）
+- `docs/DECISIONS.md`（D191 第 2/4/6 条措辞、D182 第 1 条路径、D193 目标数、新增 **D194**）
+- `docs/topics/ASSET_PROVENANCE.md`（S3a/S3b 段）
+- `docs/PARITY_MATRIX.md`（**仅**「Complete material/form presentation」行的描述单元格；不改任何行的 status/resolution 值）
+- `docs/COORDINATION/CLAIMS.md`（本段）
+- `tools/pxl/PxlPixelLock.java`（新增单文件 Java 21 开发工具，无第三方依赖）
+- `docs/reports/data/PXL-PIXEL-LOCK.tsv`、`docs/reports/data/tint-targets.tsv`、`docs/reports/data/material-family-primary-colours.tsv`（生成物）
+
+`.gitignore` 的 `**/bin/` 取反由 **Lead** 单独修改，不在本窗口写入面内。D194 第 2 条所指的 `VerifyPxlTask`（漂移改暂存到 `build/pxl-drift`）同属并行窗口的写入面，本窗口只在决策里引用它，不修改 `neoforge/build.gradle`。
+
+**生成口径。** `& "$env:JAVA_HOME\bin\java.exe" tools/pxl/PxlPixelLock.java all` 一次产出三张表；两跑逐字节相同。当前入库：`PXL-PIXEL-LOCK.tsv` 4,855 数据行 SHA-256 `92FD7E610F56B7691D4F4EEC78DA31A1A56C5BD4443934170182437B800D8791`；`tint-targets.tsv` 1,579 行 `ED588353D1EEB5A4799F41F68DA0E546980EDEF0E8DEB4CE10DE33D7BB89BE73`；`material-family-primary-colours.tsv` 11,644 行 `0BE4A1AB03627E5A00055244F9CD9EA23FFE1FF35FB9207CEDCD239AF16EF5AB`。（tint-targets 的规模论证为 1,497 物质 × **179** 形态 = 267,963 行，形态数取已批准计划 §6.2「item 105 + block 74」；`form-item-block-catalog.tsv` 的 3,333 是数据行总数，不是形态数。50,000 行上限是**本窗口自设**的取舍，不是仓库规则。）
+
+**未完成项（本窗口不声称完成，须另立任务）：**
+
+1. **MapVerify 去重工具入库**：11,644 行 ↔ 745 artifact 的 alpha 加权等价性目前只有 `.tmp/pxl-dedup` 的一次性脚本产物，仓库内没有可复跑的实现。`PXL-PIXEL-LOCK.tsv` 与 `material_family_map.tsv` 只锁定现状，重放不了 S3a 的等价性论证。
+2. **`qa/run-acceptance.sh` 端到端跑**：本窗口只做文档与生成物，没有执行端到端验收脚本，因此不声称该脚本在新锁表与新表存在的前提下仍然全绿。
+
+**计划 S3a 第 4/5 步的口径缺口（已裁定偏差，不是待补工单）。** 已批准计划 `docs/PLANS/TEXEL-PXL-ASSET-PIPELINE-2026-11-18.md` §5 第 4 步要求 `tint-targets.tsv` 能「确认去重不动未交付行、反查每个形态被哪些已交付物质引用」，第 5 步要求「形状 → variant 数、被引用族、每族主色实算结果」清单入库。本窗口只交付了「每族主色实算结果」和第 4 步的一部分，差额按下列口径裁定，后续引用这些表时不得当成计划第 4/5 步已全数交付：
+
+1. **tint-targets.tsv 只覆盖「实际被染色且 MIGRATED」的模型**（1,579 行 / 35 个 artifact）。行集由 `neoforge/src/generated/resources/assets/gt6modern/models/item/**/*.json` 中带 `neoforge_data.layers` 颜色层的模型决定，而非从 `PARITY_MATRIX` / 交付账本导出，因此**执行不了**第 4 步「确认去重不动未交付行」这一用途：`PHASE_13_COMPAT` 行按 AGENTS.md #497 / D188 不进该表。要恢复该用途需另导一张不筛 MIGRATED 的表，属新任务。该限制已写进 `tint-targets.tsv` 与其生成器的表头。
+2. **「形状 → variant 数 / 被引用族」没有对应表。** `material_family_map.tsv` 第 5 列是 **artifact 级**重数（解析到同一 artifact 的行数，取值 1–41；逐行求和 410,500，按 artifact 去重求和 11,644），既不是每形状的 variant 数，也反查不出每个形状被哪些族引用。第 5 步本窗口只交付「每族主色实算结果」，即 `docs/reports/data/material-family-primary-colours.tsv`（规则见其表头）。
+

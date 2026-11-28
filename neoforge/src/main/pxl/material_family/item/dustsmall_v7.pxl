@@ -1,0 +1,67 @@
+{
+  "format": "PXL",
+  "version": 1,
+  "encoding": "char",
+  "width": 16,
+  "height": 16,
+  "palette": [
+    "A1A1A1FF",
+    "FDFDFDFF",
+    "F7F7F7FF",
+    "D5D5D5FF",
+    "C7C7C7FF",
+    "FAFAFAFF",
+    "ADADADFF",
+    "EBEBEBFF",
+    "E3E3E3FF",
+    "E1E1E1FF",
+    "C3C3C3FF",
+    "D4D4D4FF",
+    "B7B7B7FF",
+    "EDEDEDFF",
+    "BFBFBFFF",
+    "B4B4B4FF",
+    "EAEAEAFF",
+    "B0B0B0FF",
+    "C2C2C2FF",
+    "B6B6B6FF",
+    "CCCCCCFF",
+    "B9B9B9FF",
+    "F1F1F1FF",
+    "C9C9C9FF",
+    "BABABAFF",
+    "B8B8B8FF",
+    "C4C4C4FF"
+  ],
+  "layers": [
+    {
+      "name": "mask",
+      "blend": "normal",
+      "ops": [
+        {
+          "op": "grid",
+          "x": 0,
+          "y": 0,
+          "grid": [
+            "................",
+            "......0.........",
+            ".....010........",
+            "...0..0....0....",
+            "..020.....030...",
+            "...0..0130.0.0..",
+            "..0.0.040500.0..",
+            ".04060174805090.",
+            ".010A32314174B0.",
+            ".079CD3E8F7G810.",
+            ".03B47141323AH0.",
+            "..018G7F8E3DIJ0.",
+            ".0.0K0F8LMNOP0..",
+            "010.0.0QJPOJ0...",
+            ".0.....00000....",
+            "................"
+          ]
+        }
+      ]
+    }
+  ]
+}

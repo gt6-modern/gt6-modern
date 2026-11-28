@@ -9,6 +9,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 import java.util.TreeSet;
 import java.util.concurrent.CompletableFuture;
 import javax.imageio.ImageIO;
@@ -27,8 +28,28 @@ import org.gt6modern.core.content.FormCatalogEntry;
  * class, so identical inputs produce byte-identical outputs on the same JVM.
  * Aesthetics stay owned by P12-H06; this batch only removes the vanilla
  * placeholder dependency and applies the reviewed tint discipline.</p>
+ *
+ * <p>Shapes listed in {@link #PXL_OWNED_SHAPES} are no longer produced here:
+ * their pixels are owned by a committed PXL source under
+ * {@code neoforge/src/main/pxl} (D191). Datagen only asserts that the committed
+ * artifact exists, and {@code :neoforge:verifyPxl} holds the artifact to the
+ * source pixels.</p>
  */
 public final class FormIconAssetsProvider implements DataProvider {
+    /**
+     * Shapes whose pixels come from a committed PXL source. Datagen must never
+     * overwrite these artifacts; {@link FormIconShapeArt#draw(String)} stays for
+     * shapes added later and as the pixel oracle for the migrated ones.
+     *
+     * <p>S1 migrated {@code ring} as the pilot; S3b migrated the remaining 19 so
+     * every committed {@code form_shape} PNG has a text source (D191/D193).</p>
+     */
+    static final Set<String> PXL_OWNED_SHAPES = Set.of(
+        "battery", "bolt", "bottle", "bottle_fill", "bucket", "bucket_fill",
+        "cable", "capsule", "chunk", "gear", "gem", "generic_block", "lens",
+        "paper", "pipe", "plant", "plate", "ring", "rod", "wire"
+    );
+
     private final PackOutput output;
     private final Path mainResourcesRoot;
 
@@ -76,8 +97,17 @@ public final class FormIconAssetsProvider implements DataProvider {
         List<CompletableFuture<?>> writes = new ArrayList<>();
         try {
             for (String shape : usedShapes()) {
-                byte[] png = FormIconShapeArt.draw(shape);
                 Path texturePath = texturePath(shape);
+                if (PXL_OWNED_SHAPES.contains(shape)) {
+                    // PXL-owned pixels: never rewrite the committed artifact here.
+                    if (!Files.isRegularFile(texturePath)) {
+                        throw new IllegalStateException(
+                            "PXL-owned shape texture is missing: " + texturePath
+                        );
+                    }
+                    continue;
+                }
+                byte[] png = FormIconShapeArt.draw(shape);
                 Files.createDirectories(texturePath.getParent());
                 Files.write(texturePath, png);
             }
@@ -177,7 +207,12 @@ public final class FormIconAssetsProvider implements DataProvider {
             .resolve(registryPath + ".json");
     }
 
-    /** Deterministic project-original 16x16 shape silhouettes. */
+    /**
+     * Deterministic project-original 16x16 shape silhouettes.
+     *
+     * <p>For PXL-owned shapes (see {@link #PXL_OWNED_SHAPES}) this drawer is the
+     * pixel oracle used by tests, not the artifact producer.</p>
+     */
     static final class FormIconShapeArt {
         private static final int FILL = 0xFF9E9E9E;
         private static final int EDGE = 0xFF6E6E6E;

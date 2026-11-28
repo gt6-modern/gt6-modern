@@ -662,11 +662,27 @@ class MachineBlockAssetsProviderTest {
             JsonObject textures = json.getAsJsonObject("textures");
             assertTrue(!textures.has("all"), "id " + id + " must not fall through to the placeholder");
             String base = textures.get("base").getAsString();
-            assertTrue(base.startsWith("gt6modern:block/material_family/"),
+            String prefix = "gt6modern:block/material_family/";
+            assertTrue(base.startsWith(prefix),
                 "crossing base must come from the material family: " + base);
-            assertTrue(base.endsWith("/blocksolid"), "crossing base must be blocksolid: " + base);
-            assertEquals(base + "_overlay", textures.get("overlay").getAsString(),
-                "overlay of " + id);
+            String overlay = textures.get("overlay").getAsString();
+            assertTrue(overlay.startsWith(prefix),
+                "crossing overlay must come from the material family: " + overlay);
+            // S3a: both layers are content-addressed artifacts, so the overlay is looked up
+            // rather than derived by string concatenation. Variant indexes are assigned per
+            // shape, so base and overlay need not carry the same index; what must hold is
+            // that each layer names its own family shape and that both artifacts are
+            // packaged (a stale map would otherwise render the missing-texture checkerboard).
+            assertTrue(base.substring(prefix.length()).matches("blocksolid(_v\\d+)?"),
+                "crossing base must be blocksolid: " + base);
+            assertTrue(overlay.substring(prefix.length()).matches("blocksolid_overlay(_v\\d+)?"),
+                "crossing overlay must be blocksolid_overlay: " + overlay);
+            for (String layer : new String[] {base, overlay}) {
+                String packaged = "assets/gt6modern/textures/"
+                    + layer.substring("gt6modern:".length()) + ".png";
+                assertTrue(getClass().getClassLoader().getResource(packaged) != null,
+                    "crossing layer must be packaged: " + layer);
+            }
 
             // Eleven boxes, twice: the tinted base pass and the untinted overlay pass.
             JsonArray elements = json.getAsJsonArray("elements");

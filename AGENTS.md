@@ -320,6 +320,30 @@ answer in its `resolution` column; consult it first.
 The same question applies in review: a finding about a row's *appearance* is
 only actionable when that row is actually a delivery target.
 
+### 像素源格式（PXL）
+
+- 自有与已导入的像素美术以 PXL 为**源格式**入库（`neoforge/src/main/pxl/`），
+  `.png` 是**入库的编译产物**。源、产物与 targets 清单都必须提交。
+- 等价判据是**逐像素**相等：`alpha != 0` 处 RGBA 四通道全等；`alpha == 0` 处只比 alpha，
+  RGB 视作 don't-care（PXL 的透明 slot 0 恒为 `00000000`，见 D192）。PNG 字节由编译器与平台
+  决定，不构成契约；texel 升级或跨平台重编译导致字节变化允许，像素变化不允许。
+- 增量：`.pxl` 未变化时不得重新翻译；必须重编译时先比对像素，等价则不落盘。
+- `textures/**/legacy/**` 是外部项目参考集：**不转换、不修改**，保持逐字节原样
+  与既有字节锁。需要改动其像素的诉求一律另立资产，不得就地改写。
+- 「物质 × 形态」美术不得 per-material 复制文件：一形态一掩膜，物质颜色由
+  `Material` 主色在**渲染期**施加（`item_layers` / `tintindex`）；族间确有差异者
+  以显式 `<shape>_v<n>` 记录，分隔符用下划线——`@` 不是合法 `ResourceLocation`
+  字符（见本文件 Resource paths 小节）。编译期烘色的产物数
+  按全物质笛卡尔积不可控，默认不做。
+- 锁：`legacy/**` 保持字节锁。PXL 承载产物的真实机制是：每轮 `check` 先做**增量**
+  编译（未变化的 `.pxl` 不会被重新翻译），再由 `:neoforge:verifyPxl` 对**全部
+  4,855 个**入库产物逐个比对——每个产物与它自身源的新鲜编译结果按 D192 逐像素
+  比较，而不是把全部源码重译一遍。期望值另存于锁表
+  `docs/reports/data/PXL-PIXEL-LOCK.tsv`（每产物一行 `out` / 宽 / 高 / 像素
+  SHA-256，由 `tools/pxl/PxlPixelLock.java` 生成，见 D194）。该表当前**没有自动
+  消费者**（无 Gradle 任务、测试或 `qa/` 脚本读取它），过期是静默的，只能靠重跑
+  生成器维持。
+
 ### Resource paths and form names (hard constraint)
 
 A `ResourceLocation` (namespace and path) may contain **only lowercase letters,

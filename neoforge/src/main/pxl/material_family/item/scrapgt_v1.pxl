@@ -1,0 +1,77 @@
+{
+  "format": "PXL",
+  "version": 1,
+  "encoding": "char",
+  "width": 16,
+  "height": 16,
+  "palette": [
+    "FFFFFFFF",
+    "F7F7F7FF",
+    "F4F4F4FF",
+    "F9F9F9FF",
+    "EAEAEAFF",
+    "DBDBDBFF",
+    "F3F4F3FF",
+    "E0E1E1FF",
+    "CECECEFF",
+    "EFEEEEFF",
+    "DADADAFF",
+    "ECECECFF",
+    "DDDDDDFF",
+    "CECDCDFF",
+    "BEBEBEFF",
+    "E8E8E8FF",
+    "CDCECEFF",
+    "BBBABAFF",
+    "F5F5F5FF",
+    "E0E0DFFF",
+    "CBCBCBFF",
+    "B5B5B5FF",
+    "C0C0C0FF",
+    "B0B0B0FF",
+    "FCFCFCFF",
+    "D8D8D8FF",
+    "BABBBAFF",
+    "EAEBEBFF",
+    "CFCFCFFF",
+    "D1D1D1FF",
+    "BCBCBCFF",
+    "A7A7A7FF",
+    "ECEDECFF",
+    "C9C8C9FF",
+    "DEDEDEFF",
+    "C2C3C3FF",
+    "CCCCCCFF"
+  ],
+  "layers": [
+    {
+      "name": "mask",
+      "blend": "normal",
+      "ops": [
+        {
+          "op": "grid",
+          "x": 0,
+          "y": 0,
+          "grid": [
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            "......01.02.....",
+            "....03450678....",
+            "..9ABCDE3FGH14..",
+            ".IJKLMNO4PQ3RCS.",
+            "..TUV.0W5X..YTZ.",
+            ".......Ca.......",
+            "................"
+          ]
+        }
+      ]
+    }
+  ]
+}

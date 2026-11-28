@@ -1,0 +1,73 @@
+{
+  "format": "PXL",
+  "version": 1,
+  "encoding": "char",
+  "width": 16,
+  "height": 16,
+  "palette": [
+    "F9F4ECFF",
+    "F6F0E4FF",
+    "F3EBDCFF",
+    "F0E6D2FF",
+    "EDE1CAFF",
+    "EBDDC3FF",
+    "E8D8BAFF",
+    "E5D4B2FF",
+    "E2CEA8FF",
+    "DFCAA0FF",
+    "DDC698FF",
+    "DAC190FF",
+    "D7BC87FF",
+    "D3B77EFF",
+    "F0E6D3FF",
+    "000040FF",
+    "D1B376FF",
+    "CEAE6DFF",
+    "DCC597FF",
+    "CCAA65FF",
+    "D9C08EFF",
+    "C8A45BFF",
+    "C6A054FF",
+    "C39B4CFF",
+    "C09541FF",
+    "BB913EFF",
+    "B28A3BFF",
+    "A98338FF",
+    "A88238FF",
+    "9F7B35FF",
+    "977532FF",
+    "B1893BFF",
+    "907030FF"
+  ],
+  "layers": [
+    {
+      "name": "mask",
+      "blend": "normal",
+      "ops": [
+        {
+          "op": "grid",
+          "x": 0,
+          "y": 0,
+          "grid": [
+            "................",
+            ".0123456789ABCD.",
+            ".12E4FFFFFFBCDG.",
+            ".23FFFFFFFFFFGH.",
+            ".3FFF789IBCFFFJ.",
+            ".4FF789AKCDGHFL.",
+            ".5FFF9IBCDGHJLM.",
+            ".67FFFFFFFFJLMN.",
+            ".789IFFFFFFFFNO.",
+            ".89IKCDGHJLFFFP.",
+            ".9FBCDGHJLMNFFQ.",
+            ".AFFFGHJLMNFFFR.",
+            ".BCFFFFFFFFFFST.",
+            ".CDGHFFFFFFQRTU.",
+            ".DGHJLMNOPVSTUW.",
+            "................"
+          ]
+        }
+      ]
+    }
+  ]
+}

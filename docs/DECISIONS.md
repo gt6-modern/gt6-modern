@@ -1572,7 +1572,7 @@ Complete corrected #462 head `7afc0242` and main `2786350f` are integrated, pres
 - **Status:** Implemented on the branch in this window; runtime client observation NOT_OBSERVED.
 - **Date / package:** 2026-10-20 / B10, repair of the merged-but-pending tool-crossing batch reported in #454.
 - **Source:** Pinned `GregTech6/gregtech6@3703e40308c8c030763fd6297dea8b210d2a77b1`, `src/main/java/gregtech/tileentity/tools/MultiTileEntityCrossing.java`. `getRenderPasses2` builds one texture from `BlockTextureDefault.get(mMaterial, OP.blockSolid, mRGBa, glowing)`; `setBlockBounds2` returns eleven boxes (`PX_P[n] = n`, `PX_N[n] = 16 - n`); `getLightOpacity()` is `LIGHT_OPACITY_NONE`, and `isSurfaceOpaque2`/`isSideSolid2`/`isObstructingBlockAt` all return false.
-- **Decision 1 — shell:** The 39 catalog rows draw the material's own `material_family/<set>/blocksolid` texture plus its overlay, resolved at datagen time through `CompleteMaterialAppearance.display(matId).textureSet()`, the same authority the material storage family uses. No per-row asset and no per-row CustomIcon is imported. Row 1868 (`ANY.Quartz`) carries no material id and falls back to the neutral `none` set.
+- **Decision 1 — shell:** The 39 catalog rows draw the material's own solid-block family texture plus its overlay, resolved at datagen time through `CompleteMaterialAppearance.display(matId).textureSet()`, the same authority the material storage family uses, and then through the content-addressed artifact that the (side, set, shape) triple maps to in `neoforge/src/main/resources/gt6modern/material_family_map.tsv`. There is no per-set `material_family/<set>/<shape>` PNG any more: S3a collapsed the 11,644 files into 745 artifacts and the map is the only resolver (D194, `docs/topics/ASSET_PROVENANCE.md`). No per-row asset and no per-row CustomIcon is imported. Row 1868 (`ANY.Quartz`) carries no material id and falls back to the neutral `none` set.
 - **Decision 2 — tint:** Legacy tints that texture with the material colour, so the generated model carries `tintindex: 0` on the eleven base-pass elements only, and `Gt6Client` registers a block and an item colour source for the `MultiTileEntityCrossing` rows only. A row without a namespaced material id answers neutral white instead of querying the catalog with a non-id. The two tint sources are additions after the existing mass-storage, multiblock-main, pipeline and F04 registrations; none of those registrations changed.
 - **Decision 3 — glowing:** Rows whose material declares `GLOWING` in the pinned rule data (1878 Fiery Steel, 1892 Octine) get the same reload-owned fullbright wrapper the GLOWING furniture families already use: only the tintindex-0 base pass is lit, the untinted overlay pass keeps ambient light. This reuses the existing quad rewriter rather than adding a second one.
 - **Decision 4 — occlusion:** The host block stays the generic `MachineBlock`, but for the `MultiTileEntityCrossing` rows it returns an empty occlusion shape and zero light block, matching the source's non-opaque, non-solid, zero-opacity declarations. Without this the full-cube shape culled whole faces of the neighbours and the sparse table showed holes.
@@ -1743,10 +1743,94 @@ pipe; a rejected recovery leaves it intact, and disposal is not throughput.
 Chemical protection and damage use the bounded source counterparts documented
 in the stage report. This stage does not complete B04.
 
-**Numbering.** `main`'s highest decision id was 189 when this entry was written, so it was first
-numbered D191. PR #596 claims D191-D194 for the PXL pipeline, so this entry takes **D195** instead
-and needs no further renumbering whichever of the two lands first (the CLAIMS collision rule only
-asks the second one to move).
+---
+
+### D191 — PXL is the committed pixel source format; PNG artifacts are pixel-locked and texel stays upgradeable
+
+- **Status:** Accepted — S1 pilot (`ring`) implemented; S2/S3 are staged in `docs/PLANS/TEXEL-PXL-ASSET-PIPELINE-2026-11-18.md`
+- **Date:** 2026-11-19
+- **Task:** Asset-format infrastructure (S1 pilot; not a B00–B13 package row — narrow window registered in `docs/COORDINATION/CLAIMS.md`)
+- **Context:** Every project-owned PNG was, until now, either a machine-written artifact of a datagen provider or a byte-exact legacy copy. Neither can be reviewed as pixels in a pull request, and both hide the "one shape × N materials" duplication behind thousands of files. `gt6-modern/texel` (Apache-2.0, `texel-core`/`texel-cli`) provides PXL as a lossless text mirror of an RGBA8 bitmap plus a deterministic PNG compiler, which makes a pixel edit a one-token diff.
+- **Decision:**
+  1. PXL is the **source** format for project-owned pixel art (`neoforge/src/main/pxl/`); the compiled `.png` is a **committed artifact** (`neoforge/src/main/resources/`). Sources, artifacts and `targets.tsv` are all committed.
+  2. The contract is **pixel equivalence**. PNG bytes are an artifact of the compiler and platform version and are explicitly *not* a guarantee: a texel upgrade or a different platform may re-encode identical pixels to different bytes, and that is not a regression. Tests compare pixels; `:neoforge:verifyPxl` is the gate and it compares **all 4,855** committed artifacts with the freshly compiled result of their own source, while the compile step itself is incremental (point 4), so an unchanged `.pxl` is not re-translated. The locked values live in the committed table `docs/reports/data/PXL-PIXEL-LOCK.tsv` (`out`, width, height and pixel SHA-256 per artifact, generated by `tools/pxl/PxlPixelLock.java` — D194).
+  3. `texel_version` is an **upgradeable tool parameter**, not part of the T000 baseline, and upgrading it is not a "silent upgrade". The upgrade procedure is: bump `gradle.properties` → `compilePxl` → `verifyPxl` (pixel gate) → re-run S2 → if pixels are unchanged the change merges as-is; if pixels changed, the artifact diff is reviewed on its own and this decision is appended.
+  4. Incrementality: an unchanged `.pxl` must not be re-translated, and a task that does run must compare before writing, so an equivalent recompile leaves the working tree untouched. "Unchanged" is decided by a content-hash manifest of the inputs, never by mtime (D194 point 3): a touched file with identical content is still up to date, and a content edit that preserves the timestamp is still recompiled.
+  5. `textures/**/legacy/**` is a **frozen external reference set**: not converted, not modified, byte locks and existing provenance records unchanged. Any request to change those pixels creates a new asset instead.
+  6. "One shape × N materials" is expressed as one mask plus a runtime material colour (`item_layers` / `tintindex`); family variants are recorded explicitly as `<shape>_v<n>`, underscore separated, because `@` is not a legal `ResourceLocation` character (AGENTS.md, Resource paths). Compile-time baking is rejected: the full material × form product would be roughly 268k PNGs (1,497 materials × 179 forms).
+- **Legacy behavior:** `gregapi/render/TextureSet.java` and `gregapi/data/MT.java` hold the legacy per-material texture-set colour algorithm. It is **not** ported here: measured reproduction of the existing 41 material families from one mask plus one base colour fails for every item (0/165) and block (0/21) shape, so content-addressed deduplication is used instead. Material-level generation stays a separate, unopened task that must first reverse-engineer that algorithm.
+- **Tests or evidence:** `PxlShapeArtTest.everyPxlOwnedFormShapeArtifactMatchesItsPxlSource` (every committed form-shape artifact and its `.pxl` compile to identical pixels) and `PxlShapeArtTest.everyCommittedFormShapeSourceIsRegisteredAsPxlOwned` (the `.pxl` sources and `FormIconAssetsProvider.PXL_OWNED_SHAPES` agree); `FormIconAssetsTest.shapeTexturesExistAndAreDeterministic` proves the PXL-owned shape still matches the historical drawer pixel-for-pixel while every other shape keeps its byte assertion; `:neoforge:verifyPxl` is the pixel gate wired into `check`, and `FormIconAssetsProvider` refuses to write a PXL-owned artifact.
+
+---
+
+### D192 — PXL equivalence is alpha-weighted: RGB under alpha 0 is not part of the contract
+
+- **Status:** Accepted
+- **Date:** 2026-11-19
+- **Task:** Asset-format infrastructure (S2 finding; refines the equivalence predicate of D191)
+- **Context:** PXL defines slot 0 (transparent) as the fixed texel `00000000` (spec Core §2 and §4.1), so a PXL round-trip rewrites every `alpha == 0` pixel to `(0,0,0,0)`. Many Minecraft sprites carry a colour under alpha 0. Measured on the S3a targets: **10,190 of 11,644** files under `textures/{item,block}/material_family` contain at least one pixel with `alpha == 0` and non-zero RGB (only 1,454 are already clean). A literal "RGBA tuple equality" acceptance therefore fails on 87.5% of the corpus while the rendered result is unchanged.
+- **Decision:** The equivalence predicate is **alpha-weighted pixel equality**:
+  1. `alpha != 0`: R, G, B and A must all match exactly.
+  2. `alpha == 0`: only alpha is compared; RGB is *don't care*, because PXL slot 0 is fixed to `00000000`.
+  This applies to every PXL-carried artifact comparison (S1/S2 tests, `verifyPxl`, S3a/S3b migration acceptance, and pixel locks). PNG byte equality remains out of scope (D191).
+- **Consequences:** Alpha must never be dropped, halved or premultiplied by an optimization; a change that alters alpha at any pixel is still a real regression. Colour information hidden under alpha 0 is **not** retained by the PXL pipeline: if some future feature needs it (nothing does today — the renderer never samples RGB at alpha 0), that requirement must reopen this decision instead of silently switching back to RGBA equality.
+- **Tests or evidence:** S2 sample validation — `block/material_family/hex/blockgem.png` (32×32, 208 colours, `index` tier) round-trips `PIXELS_EQUAL`; `item/material_family/brick/arrowgtplastic.png` (16×16, 4 colours, `char` tier) differs only in the 242 pixels whose source is `(255,255,255,0)` versus compiled `(0,0,0,0)`, i.e. exactly the alpha-0 set.
+
+---
+
+### D193 — PXL sources are added next to the artifacts they describe; `.mcmeta` stays outside PXL
+
+- **Status:** Accepted
+- **Date:** 2026-11-19
+- **Task:** Asset-format infrastructure (S3b)
+- **Context:** After S3a collapsed `material_family`, every remaining project-owned texture needed a PXL source. Rewriting 3,700 PNGs through the compiler in the same change would have mixed two unrelated risks: a pixel contract violation and a byte-level rewrite of files whose provenance records say "exact unmodified copy". PXL wire version 1 also has no place to express sprite-sheet animation.
+- **Decision:**
+  1. S3b **adds** one PXL source per texture at the mirrored path and changes no PNG byte and deletes no PNG. Correctness is established by compiling each source and comparing pixels, not by replacing the artifact.
+  2. Animation metadata (`.mcmeta`) is **out of PXL scope** and stays hand-maintained beside the artifact. Any stage that moves, renames or deletes an animated texture must migrate its sidecar explicitly; a pixel comparison cannot detect a lost `.mcmeta`.
+  3. PNGs that PNG-encode as grey, indexed or with reduced bit depth are normalised to RGBA when read; the committed files are not re-encoded.
+- **Consequences:** The repository keeps two representations of the same image (text PXL + binary PNG) with a gate that holds them equal, instead of one derived from the other at build time. Moving a texture therefore requires three edits — source, artifact, `targets.tsv` — which is exactly what `verifyPxl` checks.
+- **Tests or evidence:** `:neoforge:verifyPxl` over 4,855 targets; 15-file cross-directory sample compiled and compared `ALPHA_EQUAL`; `git status` shows 0 modified PNGs in the S3b directories; S3a's `.mcmeta` restoration (13 animated artifacts, 49 sidecars, frame indices 13/13 in range) is the concrete case that motivated point 2.
+
+**Amendment — the importer is a repository dev-aid script, never a build or CI input (2026-11-21).**
+
+texel compiles in Java but *imports* only in Python, so "PNG → canonical PXL" cannot be a
+`texel-core` call. The importer therefore lives in the repository as a **development aid**, on
+the same footing as the existing `tools/` and `qa/` Python scripts:
+
+4. `tools/pxl/pxl_import.py` (standard library only) imports a PNG into a canonical PXL source
+   (`--dirs … --write`) and re-imports for a byte comparison against what is committed
+   (`--check`). It skips any path segment named `legacy` and the directories owned by the dedup
+   and pilot stages.
+5. It is **not** wired into the build or CI: `compilePxl`/`verifyPxl` drive `texel-core` in process (the same library `texel-cli` wraps),
+   and no Gradle task, `check`, `build` or `qa/run-acceptance.sh` invokes Python. The
+   pipeline boundary "不引入 Python 工具链" therefore still holds in the sense that matters —
+   Python is never a build or gate dependency.
+6. Reproducibility is checkable but not gated: `python tools/pxl/pxl_import.py --check --dirs
+   item block armor gui` reproduces **4,090** sources byte-for-byte. The remainder are the 745
+   content-addressed `material_family` artifacts and the 20 `item/form_shape` sources owned by
+   the dedup and pilot stages, which the importer skips by design.
+7. Consequence for review: a PXL source is reviewed as text, a PNG artifact is reviewed by the
+   `verifyPxl` pixel gate, and the importer is reviewed as a dev tool. If a future stage needs
+   automated bulk re-import inside the gate, that is a new decision, not a hidden dependency of
+   this one.
+
+---
+
+### D194 — the pixel lock is a committed table; drift products leave the working tree; incrementality is content hashed
+
+- **Status:** Accepted — review remediation of PR #596 (M4 + M6 window)
+- **Date:** 2026-11-24
+- **Task:** Asset-format infrastructure (documentation truth + locking carrier for the PXL pipeline; not a B00–B13 package row — narrow window registered in `docs/COORDINATION/CLAIMS.md`)
+- **Context:** D191 promised that PXL-carried PNGs are locked by pixels but named no carrier: no committed file held the expected pixel hashes, so "locked by pixel hash" was an unverifiable claim and a pixel-only edit of a committed PNG was invisible to review. D182, D193 and `AGENTS.md` still described mechanisms the tree no longer had — a per-set `material_family/<set>/<shape>` layout that S3a deleted, a `4,453` target count, and an `@`-separated variant name that is not a legal `ResourceLocation` — and `verifyPxl` published drifted artifacts by overwriting the committed PNG, which mutates the very review surface the gate is judging.
+- **Decision:**
+  1. The lock carrier is `docs/reports/data/PXL-PIXEL-LOCK.tsv`: one row per `targets.tsv` target holding `out`, width, height and a pixel SHA-256 over the decoded RGBA bytes with R/G/B forced to 0 wherever A is 0 (the D192 alpha-weighted predicate), generated by `tools/pxl/PxlPixelLock.java` and sorted by `out`. It is a committed, regenerable table rather than a build product: a pixel edit then shows up as a reviewable diff in both the PNG and the lock row. **It has no automated consumer** — no Gradle task, test or `qa/` script reads it, and `verifyPxl` does not consult it (it compares the committed PNG against the compiled result, not against this file). The lock is therefore a documentation-level invariant that holds only as long as its author re-runs the generator after an intentional pixel change; a stale lock is silent, and wiring a reader is a new decision. A refused input (a PNG whose samples are not 8-bit) aborts the generator before anything is written, so a stale table is never produced with placeholder rows.
+  2. Pixel drift is written to `build/pxl-drift/` and the gate fails; `verifyPxl` must not rewrite the committed artifact in the working tree. This **narrows** `docs/PLANS/TEXEL-PXL-ASSET-PIPELINE-2026-11-18.md` §3's "write back to resources", which let a drift be inspected in place at the cost of the gate editing the tree it judges — that makes any "no PNG byte changed" claim unfalsifiable. It is recorded as a review remediation, so the Owner may revert it by appending an amendment here instead of editing this point.
+     **Status of this point:** implemented in the same window by the paired `VerifyPxlTask` change — `neoforge/build.gradle` stages a drifted artifact under `build/pxl-drift`, prints the exact copy command for it, and writes nothing under `src/**`.
+  3. Incrementality is judged by a content-hash manifest of the inputs, not by mtime. A touched `.pxl` whose content is unchanged stays up to date, and a content change that preserves the timestamp is still compiled: mtime cannot tell a checkout, a rebase or a clock skew from a real edit. The compiler itself runs in process (`texel-core`, the library `texel-cli` wraps): spawning the published CLI once per target measured **260 ms** of process start-up, i.e. ~21 minutes for the 4,855 targets against a 30-minute CI job, while in process the same 4,855 compile in **42 s** and `verifyPxl` completes in **27 s** (measured on this tree).
+  4. The variant form is `<shape>_v<n>`; an `@` separator is not a legal `ResourceLocation` character (`AGENTS.md`, Resource paths).
+- **Consequences:** Three committed statements that described mechanisms the tree no longer has were corrected in the same window (`AGENTS.md` PXL section, D182 decision 1, D193's target count), and `docs/PARITY_MATRIX.md`'s "Complete material/form presentation" row now separates the historical import ledger from the current locks. A future change to the hash predicate or to the column set is a change to this decision, not a silent tool edit.
+- **Tests or evidence:** `& "$env:JAVA_HOME\bin\java.exe" tools/pxl/PxlPixelLock.java all` yields 4,855 lock rows, 1,579 tint-target rows and 11,644 primary-colour rows; two consecutive runs into separate output roots are byte-identical (PXL-PIXEL-LOCK.tsv SHA-256 `92FD7E610F56B7691D4F4EEC78DA31A1A56C5BD4443934170182437B800D8791`). The S3a corpus is alpha-weighted: 10,190 of 11,644 files differ from their PXL round-trip only in RGB under alpha 0.
+- **Links.** `docs/topics/ASSET_PROVENANCE.md` (S3a/S3b sections), `docs/PARITY_MATRIX.md` (Complete material/form presentation), `docs/COORDINATION/CLAIMS.md` (this window).
 
 ### D195 — One legacy id maps to one block: 63 catalogue shells are withheld (2026-11-28)
 

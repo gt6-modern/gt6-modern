@@ -1,0 +1,75 @@
+{
+  "format": "PXL",
+  "version": 1,
+  "encoding": "char",
+  "width": 16,
+  "height": 16,
+  "palette": [
+    "FFF5E3BF",
+    "FFF3DDBF",
+    "FFF1D9BF",
+    "FEF0D5BF",
+    "FEEED1BF",
+    "FEECC9BF",
+    "FFEBC6BF",
+    "FFE9C3BF",
+    "FFE8BFBF",
+    "FFE6B9BF",
+    "FFE5B6BF",
+    "FEEECFBF",
+    "FFE9C1BF",
+    "FFE4B3BF",
+    "FFE2AFBF",
+    "FFE7BDBF",
+    "FFE3B1BF",
+    "FFE2ADBF",
+    "FEEFD3BF",
+    "FEEDCDBF",
+    "FEECCBBF",
+    "FFE0A6BF",
+    "FFEAC4BF",
+    "FFE0A9BF",
+    "FFDFA4BF",
+    "FFDEA3BF",
+    "FFE7BBBF",
+    "FFE4B4BF",
+    "FFDD9FBF",
+    "FFE1ABBF",
+    "FFDC9DBF",
+    "FFDB9BBF",
+    "FFDB99BF",
+    "FED995BF",
+    "FEDA97BF"
+  ],
+  "layers": [
+    {
+      "name": "mask",
+      "blend": "normal",
+      "ops": [
+        {
+          "op": "grid",
+          "x": 0,
+          "y": 0,
+          "grid": [
+            "................",
+            "...01234567899A.",
+            "...123B56C899DE.",
+            "...23456CF99GEH.",
+            "...IJK6CF9ADHHL.",
+            "...J6MCF9AGHNL..",
+            "..K67CF9AEHLOP..",
+            "..678Q9RGHLOSS..",
+            "..7C99DETLPSUV..",
+            "..899GEHLPSUWX..",
+            "..99GHNLPSWYX...",
+            ".99DEHLPSVXXX...",
+            ".9DEHLOSUYXXX...",
+            ".DEHLOSUWXXXX...",
+            ".DHNLPSVYXXXX...",
+            "................"
+          ]
+        }
+      ]
+    }
+  ]
+}
