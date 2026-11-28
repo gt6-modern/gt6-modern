@@ -35,8 +35,14 @@ class CustomGearboxSourceParityTest {
             assertEquals("gt6modern:" + row.material(), entry.materialId());
             assertEquals(row.speed(), entry.input());
             assertEquals(row.boxLine(), entry.sourceLine());
-            String axle = "gt6modern:machine/" + (row.id() == 24809 ? "transport/" : "gear_box/") + (row.id() - 8);
-            var axleEntry = catalog.stream().filter(e -> e.id().toString().equals(axle)).findFirst().orElseThrow();
+            // #485 / #456: the recipes now produce and consume the transport lane's axle, so the
+            // catalogue row is found by legacy id. It still carries the legacy class, material and
+            // source line the parity check is about; it is simply no longer registered as a block.
+            var axleEntry = catalog.stream()
+                .filter(e -> e.legacyId() == row.id() - 8)
+                .filter(e -> "MultiTileEntityAxle".equals(e.legacyClass()))
+                .findFirst().orElseThrow();
+            String axleId = "gt6modern:transport/rotational_axle/" + (row.id() - 8);
             assertEquals("MultiTileEntityAxle", axleEntry.legacyClass());
             assertEquals(row.axleLine(), axleEntry.sourceLine());
             assertEquals("gt6modern:" + row.material(), axleEntry.materialId());
@@ -54,7 +60,7 @@ class CustomGearboxSourceParityTest {
                     + "#aRegistry.add@3703e40308c8c030763fd6297dea8b210d2a77b1", source.get("sourceEntryKey").getAsString());
                 assertFalse(recipe.get("mirrored").getAsBoolean());
                 assertEquals(1, recipe.getAsJsonObject("result").get("count").getAsInt());
-                assertEquals(box ? entry.id().toString() : axle, recipe.getAsJsonObject("result").get("id").getAsString());
+                assertEquals(box ? entry.id().toString() : axleId, recipe.getAsJsonObject("result").get("id").getAsString());
                 assertEquals(box ? (row.id() == 24809 ? List.of("PsP", "ALA", "PAP") : List.of("wAL", "AMA"))
                     : List.of("  S", row.id() == 24809 ? " r " : " h ", "S f"),
                     recipe.getAsJsonArray("pattern").asList().stream().map(JsonElement::getAsString).toList());

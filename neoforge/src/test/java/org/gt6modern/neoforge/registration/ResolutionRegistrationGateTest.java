@@ -27,7 +27,7 @@ class ResolutionRegistrationGateTest {
     void catalogueWithheldRowsEqualRegistrationOmissions() {
         MachineCatalog catalog = MachineCatalog.loadDefault();
         long withheldByCatalogue = catalog.entries().stream()
-            .filter(entry -> entry.typedResolution() != MachineResolution.MIGRATED)
+            .filter(entry -> !Gt6Blocks.ownsItsCatalogShell(entry))
             .count();
         long omittedFromRegistration = catalog.entries().stream()
             .filter(entry -> !Gt6Blocks.machineBlocks().containsKey(
@@ -35,20 +35,28 @@ class ResolutionRegistrationGateTest {
                     entry.id().namespace(), entry.id().path())))
             .count();
         assertEquals(withheldByCatalogue, omittedFromRegistration,
-            "every row the catalogue marks non-MIGRATED must be absent from registration,"
+            "every row withheld from catalogue-shell registration must be absent from it,"
                 + " and nothing else may be");
-        // A second binding: published rows are exactly the MIGRATED ones.
-        long migrated = catalog.entries().stream()
-            .filter(entry -> entry.typedResolution() == MachineResolution.MIGRATED)
+        // A second binding: published rows are exactly the rows that own their shell.
+        long eligible = catalog.entries().stream()
+            .filter(Gt6Blocks::ownsItsCatalogShell)
             .count();
-        assertEquals(migrated, Gt6Blocks.machineBlocks().size(),
-            "the published block count must equal the MIGRATED row count");
+        assertEquals(eligible, Gt6Blocks.machineBlocks().size(),
+            "the published block count must equal the rows that own their catalogue shell");
     }
 
+    /**
+     * A MIGRATED row is registered as its own catalogue shell <em>unless</em> a dedicated
+     * registration already owns that legacy identity (#485 / #456). The two outcomes are
+     * mutually exclusive: a row must not be both, because that is the duplicate block this
+     * change removed, and must not be neither, because then the identity silently has no block
+     * at all.
+     */
     @Test
-    void everyPublishedMachineBlockIsMigrated() {
+    void everyMigratedRowIsEitherShellRegisteredOrOwnedByADedicatedBlock() {
         MachineCatalog catalog = MachineCatalog.loadDefault();
         int published = 0;
+        int dedicated = 0;
         for (MachineCatalogEntry entry : catalog.entries()) {
             var id = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
                 entry.id().namespace(), entry.id().path());
@@ -56,14 +64,23 @@ class ResolutionRegistrationGateTest {
             if (entry.typedResolution() != MachineResolution.MIGRATED) {
                 assertFalse(registered,
                     "a row marked " + entry.resolution() + " must not be registered: " + id);
+                continue;
+            }
+            if (Gt6Blocks.isOwnedByDedicatedRegistration(entry)) {
+                assertFalse(registered,
+                    "a dedicated registration owns this identity, so the catalogue shell must"
+                        + " not also be registered: " + id);
+                dedicated++;
             } else {
-                if (registered) {
-                    published++;
-                }
+                assertTrue(registered,
+                    "a MIGRATED row with no dedicated owner must have its own block: " + id);
+                published++;
             }
         }
-        assertEquals(2_042, published,
-            "every MIGRATED row must have a block; the count guards against a silent skip");
+        assertEquals(1_979, published,
+            "the catalogue-shell block count; 63 of the 2,042 MIGRATED rows are owned elsewhere");
+        assertEquals(63, dedicated,
+            "12 transport rows + 48 gear_box axles + 3 bee blocks");
     }
 
     @Test

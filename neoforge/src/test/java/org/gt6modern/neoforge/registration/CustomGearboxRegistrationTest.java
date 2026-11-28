@@ -60,34 +60,39 @@ class CustomGearboxRegistrationTest {
         }
     }
 
-    @Test void allFiftyTwoAxlesRetainBothDistinctIdentitiesOwnersAndAllHistoricalShellAssets() {
+    @Test void allFiftyTwoAxlesHaveExactlyOneRegisteredBlockAndNoCatalogueShellAssets() {
         var transportRows = CompleteTransportCatalog.loadDefault().entries(TransportKind.ROTATIONAL_AXLE);
         assertEquals(52, transportRows.size());
-        int assets = 0;
+        int absentAssets = 0;
         for (var axle : transportRows) {
-            var oldRows = MachineCatalog.loadDefault().getByLegacyId(axle.legacyId()).stream()
+            var catalogueRows = MachineCatalog.loadDefault().getByLegacyId(axle.legacyId()).stream()
                 .filter(entry -> entry.legacyClass().equals("MultiTileEntityAxle")).toList();
-            assertEquals(1, oldRows.size());
-            var old = oldRows.getFirst();
-            var oldId = ResourceLocation.parse(old.id().toString());
-            var newId = ResourceLocation.parse("gt6modern:transport/rotational_axle/" + axle.legacyId());
-            assertNotEquals(oldId, newId);
-            var oldBlock = Gt6Blocks.machineBlocks().get(oldId).get();
-            var realBlock = Gt6Blocks.catalogTransportBlocks().get(newId).get();
-            assertNotSame(oldBlock, realBlock);
-            assertNotSame(oldBlock.asItem(), realBlock.asItem());
-            assertInstanceOf(MachineBlockEntity.class,
-                ((EntityBlock) oldBlock).newBlockEntity(BlockPos.ZERO, oldBlock.defaultBlockState()));
+            assertEquals(1, catalogueRows.size(), "one catalogue row per axle legacy id");
+            var catalogue = catalogueRows.getFirst();
+            var shellId = ResourceLocation.parse(catalogue.id().toString());
+            var realId = ResourceLocation.parse("gt6modern:transport/rotational_axle/" + axle.legacyId());
+
+            // #485 / #456: the catalogue row is evidence, not a second block. Only the transport
+            // registration may own the identity, so exactly one block and one item exist.
+            assertNotEquals(shellId, realId);
+            assertFalse(Gt6Blocks.machineBlocks().containsKey(shellId),
+                "the catalogue shell must not be registered: " + shellId);
+            assertFalse(Gt6Items.catalogMachineBlockItems().containsKey(shellId),
+                "the catalogue shell must not have an item: " + shellId);
+            var realBlock = Gt6Blocks.catalogTransportBlocks().get(realId).get();
             assertInstanceOf(CatalogTransportBlockEntity.class,
                 ((EntityBlock) realBlock).newBlockEntity(BlockPos.ZERO, realBlock.defaultBlockState()));
-            assertFalse(Gt6BlockEntities.CUSTOM_GEARBOX.get().isValid(oldBlock.defaultBlockState()));
             assertFalse(Gt6BlockEntities.CUSTOM_GEARBOX.get().isValid(realBlock.defaultBlockState()));
+
+            // The shell's resources are gone too, or the client keeps loading models for a block
+            // that no longer exists.
             for (String kind : new String[]{"blockstates/", "models/block/", "models/item/"}) {
-                String resource = "/assets/gt6modern/" + kind + oldId.getPath() + ".json";
-                assertNotNull(CustomGearboxRegistrationTest.class.getResource(resource), resource);
-                assets++;
+                String resource = "/assets/gt6modern/" + kind + shellId.getPath() + ".json";
+                assertNull(CustomGearboxRegistrationTest.class.getResource(resource),
+                    "stale shell asset still packaged: " + resource);
+                absentAssets++;
             }
         }
-        assertEquals(156, assets);
+        assertEquals(156, absentAssets);
     }
 }

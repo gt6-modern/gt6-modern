@@ -49,8 +49,8 @@ class CompatibilityMachineOmissionTest {
             assertFalse(Gt6Items.catalogMachineBlockItems().containsKey(id),
                 "D188 BlockItem must not be registered: " + id);
         }
-        assertEquals(2_082 - 40, Gt6Blocks.machineBlocks().size());
-        assertEquals(2_082 - 40, Gt6Items.catalogMachineBlockItems().size());
+        assertEquals(2_082 - 40 - 63, Gt6Blocks.machineBlocks().size());
+        assertEquals(2_082 - 40 - 63, Gt6Items.catalogMachineBlockItems().size());
         assertEquals(Gt6Blocks.machineBlocks().keySet(),
             Gt6Items.catalogMachineBlockItems().keySet());
     }

@@ -108,7 +108,7 @@ class DedicatedEnergyBlockAssetsTest {
         int converterCount = 0;
         for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
             if (Gt6Blocks.isTreeHole(entry) || Gt6Blocks.isSapBag(entry)) continue;
-            if (!entry.isModernRegistrationEligible()) continue; // D188 / #496
+            if (!Gt6Blocks.ownsItsCatalogShell(entry)) continue; // D188 / #496, #485
             Block host = registeredBlock(entry);
             if (host instanceof BatteryBoxBlock) {
                 batteryBoxCount++;
@@ -133,7 +133,7 @@ class DedicatedEnergyBlockAssetsTest {
         int passiveCount = 0;
         for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
             if (Gt6Blocks.isTreeHole(entry) || Gt6Blocks.isSapBag(entry)) continue;
-            if (!entry.isModernRegistrationEligible()) continue; // D188 / #496
+            if (!Gt6Blocks.ownsItsCatalogShell(entry)) continue; // D188 / #496, #485
             Block host = registeredBlock(entry);
             if (!(host instanceof PassiveBatteryBlock)) continue;
             passiveCount++;
@@ -173,7 +173,7 @@ class DedicatedEnergyBlockAssetsTest {
         int genericCount = 0;
         for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
             if (Gt6Blocks.isTreeHole(entry) || Gt6Blocks.isSapBag(entry)) continue;
-            if (!entry.isModernRegistrationEligible()) continue; // D188 / #496
+            if (!Gt6Blocks.ownsItsCatalogShell(entry)) continue; // D188 / #496, #485
             if (!GENERIC_CLASSES.contains(entry.legacyClass())) continue;
             genericCount++;
             String path = entry.id().path();

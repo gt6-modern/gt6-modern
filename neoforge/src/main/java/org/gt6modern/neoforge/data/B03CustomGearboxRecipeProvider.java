@@ -44,8 +44,11 @@ public final class B03CustomGearboxRecipeProvider implements DataProvider {
         Map<String, JsonObject> result = new LinkedHashMap<>();
         for (Assembly row : ROWS) {
             boolean wood = row.id() == 24809;
-            // Keep the original machine-catalog identities; this does not migrate the parallel transport IDs.
-            String axle = "gt6modern:machine/" + (wood ? "transport/" : "gear_box/") + (row.id() - 8);
+            // #485 / #456: the catalogue shell for these ids is no longer registered, so the
+            // axle these recipes produce and consume is the transport lane's block - the one
+            // that carries the six connection properties and the axle runtime. Before this the
+            // recipe yielded an inert shell while a second, functional axle existed beside it.
+            String axle = "gt6modern:transport/rotational_axle/" + (row.id() - 8);
             JsonObject keys = new JsonObject();
             keys.add("A", binding(item(axle)));
             JsonArray oils = new JsonArray();
