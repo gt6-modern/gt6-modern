@@ -9,6 +9,34 @@ This document specifies a textual mirror of the shipped pixel art so that a huma
 agent can read, diff and describe a texture change without opening a binary blob. PNG stays the
 shipped source of truth; the mirror is derived evidence.
 
+## 0. Relationship to the PXL pipeline (PR #596, D191–D194)
+
+**This proposal is largely already implemented elsewhere and should not be merged as a second
+pixel-text format.**
+
+PR #596 makes PXL the committed pixel *source* for every non-legacy texture: `neoforge/src/main/pxl/`
+holds 4,855 `.pxl` text sources, `targets.tsv` maps each to the `.png` artifact it compiles to, and
+`docs/reports/data/PXL-PIXEL-LOCK.tsv` locks every artifact's width, height and D192 alpha-weighted
+pixel digest. The decisions are D191 (PXL is the source, PNG is the artifact), D192 (alpha-weighted
+equivalence), D193 (sources beside artifacts, `.mcmeta` outside PXL) and D194 (the lock table's
+carrier and the drift policy), with the plan in
+`docs/PLANS/TEXEL-PXL-ASSET-PIPELINE-2026-11-18.md`.
+
+Consequences for this document:
+
+- the "readable text form of a texture" it proposes exists as `.pxl` for every texture PXL owns,
+  and a change to those pixels is reviewed as a text diff in the `.pxl` plus a one-row diff in the
+  lock table — which is the review property this document is after;
+- the only textures without a PXL source are the frozen `textures/**/legacy/**` import, which is a
+  byte-locked external reference set and out of scope for either format;
+- every number in §1 and §4 is a snapshot at `0d8c76109` and changes after #596 lands (the
+  `material_family` dedup alone takes 11,644 files down to 745 artifacts, and 4,855 `.pxl` sources
+  are added).
+
+If the PXL pipeline lands first, this document should be recorded as **superseded** rather than
+kept as a competing spec; if it is kept, it must be re-scoped to the legacy set and to describing
+how to read a `.pxl` diff, not to defining a second mirror format.
+
 ---
 
 ## 1. Why: measured baseline
