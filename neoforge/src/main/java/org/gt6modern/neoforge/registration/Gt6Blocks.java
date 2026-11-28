@@ -522,7 +522,7 @@ public final class Gt6Blocks {
     public static Map<MachineFamily, java.util.List<ResourceLocation>> machineBlockIdsByFamily() {
         Map<MachineFamily, java.util.List<ResourceLocation>> result = new LinkedHashMap<>();
         for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
-            if (!entry.isModernRegistrationEligible()) continue; // D188 / #496
+            if (!ownsItsCatalogShell(entry)) continue; // D188 / #496, #485 / #456
             if (entry.legacyId() == 10060 || entry.legacyId() == 10061 || isCatalogFluidStorage(entry) || isMeasuringPot(entry) || isBarometerGasCylinder(entry) || isPorcelainCup(entry)
                 || isCeramicJug(entry) || isThermos(entry)
                 || isBronzeDrum(entry)
@@ -542,13 +542,71 @@ public final class Gt6Blocks {
         return Collections.unmodifiableMap(immutable);
     }
 
+    /**
+     * Whether a catalogue row still gets its own generic machine block.
+     *
+     * <p>Two independent questions, both of which must say yes:</p>
+     * <ul>
+     *   <li>the generated resolution and the family both say the row is delivered (#496);</li>
+     *   <li>no dedicated registration already implements that legacy identity (#485 / #456).</li>
+     * </ul>
+     *
+     * <p>The second exists because a catalogue row and a dedicated block can name the same
+     * legacy machine. When they do, registering both put two placeable blocks — one inert, one
+     * functional — in the creative tab under the same name, and every asset batch then had to
+     * argue about which one the player actually places.</p>
+     */
+    public static boolean ownsItsCatalogShell(MachineCatalogEntry entry) {
+        return entry.isModernRegistrationEligible() && !isOwnedByDedicatedRegistration(entry);
+    }
+
+    /**
+     * The legacy identities a dedicated registration already implements.
+     *
+     * <p>Sixty-three rows in total, all of them entries in the machine catalogue:</p>
+     * <ul>
+     *   <li><b>transport family, 12 rows</b> — the transport catalogue registers
+     *       {@code gt6modern:transport/<kind>/<id>} as a {@code CatalogTransportBlock} with the
+     *       six connection properties, the connection-derived shape and the axle runtime;</li>
+     *   <li><b>gear_box axles, 48 rows</b> — the same transport registration owns these ids as
+     *       {@code ROTATIONAL_AXLE}; the 13 Custom Gearboxes are <em>not</em> in this set,
+     *       because {@code CustomGearboxDefinition} replaces the block for their own row rather
+     *       than adding a second one;</li>
+     *   <li><b>bee blocks, 3 rows</b> — {@link org.gt6modern.neoforge.registration.Gt6Blocks}
+     *       registers Bumbliary, Advanced Bumbliary and Bumble Hive directly, with their
+     *       BlockEntity, menu and recipes.</li>
+     * </ul>
+     *
+     * <p>Keyed on the catalogue's own columns rather than on id ranges, so a row that changes
+     * family or class cannot silently escape the check.</p>
+     */
+    public static boolean isOwnedByDedicatedRegistration(MachineCatalogEntry entry) {
+        if (entry.family() == MachineFamily.TRANSPORT) {
+            return true;
+        }
+        if (entry.family() == MachineFamily.GEAR_BOX) {
+            return "MultiTileEntityAxle".equals(entry.legacyClass());
+        }
+        if (entry.family() == MachineFamily.PLACEABLE) {
+            return switch (entry.legacyClass() == null ? "" : entry.legacyClass()) {
+                case "MultiTileEntityBumbleHive",
+                     "MultiTileEntityBumbliary",
+                     "MultiTileEntityBumbliaryAdvanced" -> true;
+                default -> false;
+            };
+        }
+        return false;
+    }
+
     private static Map<ResourceLocation, Supplier<Block>> registerMachineBlocks() {
         MachineCatalog catalog = MachineCatalog.loadDefault();
         Map<ResourceLocation, Supplier<Block>> blocks = new LinkedHashMap<>();
         for (MachineCatalogEntry entry : catalog.entries()) {
             // D188 / #496: the terminal resolution and the family must both say "deliver".
             // A row marked DROP_PENDING / PHASE_13_COMPAT stays catalogue evidence only.
-            if (!entry.isModernRegistrationEligible()) continue;
+            // #485 / #456: a row whose identity is implemented by a dedicated registration
+            // also stays catalogue evidence only, so one legacy id cannot become two blocks.
+            if (!ownsItsCatalogShell(entry)) continue;
             ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
                 entry.id().namespace(), entry.id().path()
             );

@@ -72,7 +72,8 @@ class Gt6ItemStateAuditTest {
         // Preserve the existing classification: +118 Drawer/Standard and +118 Hopper/Queue identities.
         // Registration/declaration set equality above remains authoritative.
         // D188: 40 external-mod compatibility rows are not registered machine BlockItems.
-        assertEquals(1_356 + 36 + 2 + 5 + 5 + 5 - 6 + 59 + 59 + 118 - 60 + 118 + 16 + 59 + 118 + 118 - 40, counts.get(ItemStateOwnership.STATELESS_MACHINE_BLOCK));
+        // #485 / #456: 63 rows whose identity a dedicated registration owns (12 transport, 48 gear_box axles, 3 bee).
+        assertEquals(1_356 + 36 + 2 + 5 + 5 + 5 - 6 + 59 + 59 + 118 - 60 + 118 + 16 + 59 + 118 + 118 - 40 - 63, counts.get(ItemStateOwnership.STATELESS_MACHINE_BLOCK));
         assertEquals(681, counts.get(ItemStateOwnership.VANILLA_FLUID_CONTAINER));
         assertEquals(1_102, counts.get(ItemStateOwnership.STATELESS_TRANSPORT_BLOCK));
         // G08 S3: +1 bumble hive BlockItem.

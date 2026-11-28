@@ -1831,3 +1831,39 @@ the same footing as the existing `tools/` and `qa/` Python scripts:
 - **Consequences:** Three committed statements that described mechanisms the tree no longer has were corrected in the same window (`AGENTS.md` PXL section, D182 decision 1, D193's target count), and `docs/PARITY_MATRIX.md`'s "Complete material/form presentation" row now separates the historical import ledger from the current locks. A future change to the hash predicate or to the column set is a change to this decision, not a silent tool edit.
 - **Tests or evidence:** `& "$env:JAVA_HOME\bin\java.exe" tools/pxl/PxlPixelLock.java all` yields 4,855 lock rows, 1,579 tint-target rows and 11,644 primary-colour rows; two consecutive runs into separate output roots are byte-identical (PXL-PIXEL-LOCK.tsv SHA-256 `92FD7E610F56B7691D4F4EEC78DA31A1A56C5BD4443934170182437B800D8791`). The S3a corpus is alpha-weighted: 10,190 of 11,644 files differ from their PXL round-trip only in RGB under alpha 0.
 - **Links.** `docs/topics/ASSET_PROVENANCE.md` (S3a/S3b sections), `docs/PARITY_MATRIX.md` (Complete material/form presentation), `docs/COORDINATION/CLAIMS.md` (this window).
+
+### D195 — One legacy id maps to one block: 63 catalogue shells are withheld (2026-11-28)
+
+**Context.** `machine-catalog.json` lists ids that were registered twice: once as a dedicated
+`gt6modern:machine/<family>/<id>` shell and once as a block that actually owns the behaviour
+(`gt6modern:transport/<kind>/<id>`, `gt6modern:bumble_hive*`, …). The shell had no recipe, no
+behaviour and no art of its own; it only made `one legacy id, one block` false and gave the
+creative tab a second, inert entry per id.
+
+**Decision.** Withhold the shell for every id that a dedicated registration already owns. The
+predicate lives in `Gt6Blocks.ownsItsCatalogShell` and covers exactly three groups: the whole
+TRANSPORT family, `GEAR_BOX` rows whose class is `MultiTileEntityAxle`, and the three
+PLACEABLE rows backed by the bumble-hive blocks. That is 63 ids, so 63 × 4 generated files
+(blockstate, block model, item model, loot table) are deleted: 2,082 - 40 - 63 = 1,979
+catalogue blocks stay registered.
+
+**Consequence.** This is player-visible and intentional:
+
+- a shell block in an existing save has no registration any more and loads as an unknown block;
+- its creative-tab entries disappear (the dedicated block remains);
+- the B03 recipe rows that used to output a shell now output the transport axle;
+- the 126 `machine.gt6modern.variant.machine.<family>.<id>` language keys stay generated. They
+  are keyed from the catalogue, not from the registry, so the text remains resolvable but points
+  at ids that no longer exist as blocks - the same shape as the 40 D188 omissions;
+- `migration/generated/machine-catalog.json` and `migration/resolutions/*.json` keep the legacy
+  ids as historical evidence; nothing at runtime reads them.
+
+**Guard.** `ResolutionRegistrationGateTest` asserts both directions - every withheld id is owned
+by a dedicated block and every shell is withheld - so a future catalogue row cannot silently
+lose its block. The one gap it does not cover is a *new* TRANSPORT row: the family predicate is
+unconditional, so such a row must ship its dedicated block in the same change.
+
+**Numbering.** `main`'s highest decision id was 190 when this entry was written, so it was first
+numbered D191. PR #596 claims D191-D194 for the PXL pipeline, so this entry takes **D195**
+instead and needs no further renumbering whichever of the two lands first (the CLAIMS collision
+rule only asks the second one to move).

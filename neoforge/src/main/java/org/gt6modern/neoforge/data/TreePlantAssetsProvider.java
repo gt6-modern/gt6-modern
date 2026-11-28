@@ -90,7 +90,8 @@ public final class TreePlantAssetsProvider implements DataProvider {
             }
             JsonObject bagState = new JsonObject(); bagState.add("variants", bagVariants);
             save(writes, cache, "blockstates/machine/placeable/32736", bagState);
-            save(writes, cache, "models/block/machine/placeable/32736", parent("gt6modern:block/tree/sapbag_empty"));
+            // No block model here: every variant above points straight at gt6modern:block/tree/…,
+            // so a models/block/machine/placeable/32736.json would be written and never read.
             save(writes, cache, "models/item/machine/placeable/32736", parent("gt6modern:block/tree/sapbag_empty"));
             for (var type : TreeProductRules.Type.values()) {
                 String species = type.species().name().toLowerCase(java.util.Locale.ROOT);
@@ -120,7 +121,8 @@ public final class TreePlantAssetsProvider implements DataProvider {
                 }
                 JsonObject state = new JsonObject(); state.add("variants", variants);
                 save(writes, cache, "blockstates/" + path, state);
-                save(writes, cache, "models/block/" + path, parent("gt6modern:block/tree/hole_" + species + "_empty"));
+                // Same as the sap bag above: the variants name the tree model directly, so a
+                // block model under machine/placeable/ would be dead output.
                 save(writes, cache, "models/item/" + path, parent("gt6modern:block/tree/hole_" + species + "_empty"));
             }
         } catch (IOException e) { return CompletableFuture.failedFuture(e); }

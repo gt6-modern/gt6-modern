@@ -233,18 +233,25 @@ class Gt6BlocksTest {
     }
 
     @Test
-    void catalogTransportSentinelHasSeparateBlockAndItemModels() throws Exception {
+    void catalogTransportSentinelHasMultipartShellAndItemModel() throws Exception {
+        // #566: the sentinel's blockstate is a multipart over the shared shell models for its
+        // diameter, so what is drawn matches the collision box. The per-id full cube that used to
+        // live at models/block/transport/electric_cable/28066.json is gone.
         assertResourceContains(
             "assets/gt6modern/blockstates/transport/electric_cable/28066.json",
-            "\"model\": \"gt6modern:block/transport/electric_cable/28066\""
+            "\"multipart\""
         );
         assertResourceContains(
-            "assets/gt6modern/models/block/transport/electric_cable/28066.json",
+            "assets/gt6modern/blockstates/transport/electric_cable/28066.json",
+            "\"model\": \"gt6modern:block/transport/_shell/4_center\""
+        );
+        assertResourceContains(
+            "assets/gt6modern/models/block/transport/_shell/4_center.json",
             "\"all\": \"minecraft:block/iron_block\""
         );
         assertResourceContains(
             "assets/gt6modern/models/item/transport/electric_cable/28066.json",
-            "\"parent\": \"gt6modern:block/transport/electric_cable/28066\""
+            "\"parent\": \"gt6modern:block/transport/_shell/4_center\""
         );
         assertResourceContains(
             "data/gt6modern/loot_table/blocks/transport/electric_cable/28066.json",
