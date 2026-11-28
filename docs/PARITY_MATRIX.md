@@ -1180,3 +1180,43 @@ physical unload/D171 reset. Other hazard guards remain. This supersedes the
 overtemperature admission/melting gap in prior stage notes, not whole-B04 status.
 Foam, other hazardous-fluid effects, B12 and MP01 remain separate. Evidence:
 `reports/B04-FLUID-PIPE-OVERTEMPERATURE-STAGE-2026-10-29.md`.
+
+### B04 catalog-pipe plasma leakage candidate — 2026-11-03
+
+`MultiTileEntityPipeFluid.onServerTickPre` plasma admission and gas/plasma ordered
+leakage are implemented in the bounded #564 product candidate. Both real catalog
+plasmas use original-sample classification, independent proofs, 8 then 64 mB
+component-preserving disposal and existing range effects before overtemperature.
+Modern ownership rejection remains exact rollback; zero remainder still runs
+its plasma effect. Full/native validation and independent review status are
+tracked in the [stage report](reports/B04-FLUID-PIPE-PLASMA-LEAK-STAGE-2026-10-30.md).
+Not COMPLETE_ON_MAIN; no all-native/B04 completion or survival plasma acquisition
+claim, and no change to pending acid, magic, foam, B12 or MP01 boundaries.
+
+### B04 catalog-pipe acid leakage candidate — 2026-11-03
+
+Acid admitted to catalog pipes follows prior gas/plasma branches with a 16 mB
+committed debit, chemical range effect and independent corrosion roll; all
+remaining channels recover before air replacement. Chemical immunity and poison
+follow pinned source with locally registered biochem/universal equipment. This
+candidate retains magic admission guards and leaves magic effects, foam, actual
+acid acquisition and whole-B04 completion open. See the stage report for actual
+validation and independent review status.
+
+
+## B02 instrument manufacturing handoff — 2026-11-05
+
+Current source snapshot: main `58d69e6640049c964ef83f22123d44ab757729d2`; documentation
+scope [#588](https://github.com/gt6-modern/gt6-modern/pull/588). This supplements,
+without rewriting, the dated 2026-10-23 B04 nineteen-sensor dependency record.
+[#527 merged receipt](https://github.com/gt6-modern/gt6-modern/blob/58d69e6640049c964ef83f22123d44ab757729d2/docs/COORDINATION/CLAIMS.md#L8534) and
+[#529 merged receipt](https://github.com/gt6-modern/gt6-modern/blob/58d69e6640049c964ef83f22123d44ab757729d2/docs/COORDINATION/CLAIMS.md#L8660) establish the
+subsequently delivered manufacture of handheld10000/10003 and compact12141.
+[B02ThermometerAcquisitionGameTests.paidThermometerReadsMoldThenPaysForPlacedB04Sensor](https://github.com/gt6-modern/gt6-modern/blob/58d69e6640049c964ef83f22123d44ab757729d2/neoforge/src/main/java/org/gt6modern/neoforge/gametest/B02ThermometerAcquisitionGameTests.java#L50)
+uses paid10000 to read1360K, consumes it in B04 assembly and observes the placed
+sensor reading fire. [B02ElectricalInstrumentAcquisitionGameTests.paidElectrometerAndT6FeedRealB04ElectricSensor](https://github.com/gt6-modern/gt6-modern/blob/58d69e6640049c964ef83f22123d44ab757729d2/neoforge/src/main/java/org/gt6modern/neoforge/gametest/B02ElectricalInstrumentAcquisitionGameTests.java#L54)
+and `paidCompactLvWithTinAndT6FeedsRealB04LaserSensor` (L65) feed paid10003/12141
+into actual B04 sensors, asserting wire/battery/lamp behavior and7 EU/16 LU.
+Refined inputs, T6 and chemistry remain supplied interfaces, not complete
+natural-resource, low-tier-circuit or chemical self-supply. No tests rerun;
+B02 remains ACTIVE, #537 DEFERRED, #519 native WAIVED and MP01 separate.

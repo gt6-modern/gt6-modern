@@ -162,6 +162,15 @@ public final class B04EnderGarbageFluidGameTests {
 
     @GameTest(template = TEMPLATE, batch = "b04_ender_fluid_attachments")
     public void realFunnelTapAndNozzleConsumeAndProduceHeldContainers(GameTestHelper helper) {
+        exerciseAttachments(helper, false);
+    }
+
+    @GameTest(template = TEMPLATE, batch = "b04_ender_fluid_attachments_polluted")
+    public void realFunnelTapAndNozzlePreserveForeignPoolEntries(GameTestHelper helper) {
+        exerciseAttachments(helper, true);
+    }
+
+    private void exerciseAttachments(GameTestHelper helper, boolean prepopulate) {
         helper.setBlock(BIN, block(BIN_ID));
         helper.setBlock(BIN.above(), block("machine/placeable/32723").defaultBlockState()
             .setValue(FluidFunnelBlock.FACING, Direction.DOWN));
@@ -172,32 +181,99 @@ public final class B04EnderGarbageFluidGameTests {
             .setValue(FluidTapBlock.FACING, Direction.WEST));
         var player = helper.makeMockPlayer(GameType.SURVIVAL);
         EnderGarbageFluidPool pool = EnderGarbageFluidPool.get(helper.getLevel());
+        FluidStack foreignLiquid = uniqueWater(37);
+        FluidStack foreignGas = new FluidStack(Gt6Fluids.source(FluidId.parse("gt6modern:nitrogen")).get(), 43);
+        foreignGas.set(DataComponents.CUSTOM_NAME, Component.literal("B04 foreign gas " + UUID.randomUUID()));
+        if (prepopulate) {
+            require(pool.fill(foreignLiquid, EXECUTE) == 37, "foreign liquid setup failed");
+            require(pool.fill(foreignGas, EXECUTE) == 43, "foreign gas setup failed");
+            AtomicBoolean cleaned = new AtomicBoolean();
+            Runnable cleanup = () -> {
+                if (!cleaned.compareAndSet(false, true)) return;
+                pool.drain(foreignLiquid, EXECUTE);
+                pool.drain(foreignGas, EXECUTE);
+            };
+            helper.testInfo.addListener(new GameTestListener() {
+                @Override public void testStructureLoaded(GameTestInfo info) { }
+                @Override public void testPassed(GameTestInfo info, GameTestRunner runner) { cleanup.run(); }
+                @Override public void testFailed(GameTestInfo info, GameTestRunner runner) { cleanup.run(); }
+                @Override public void testAddedForRerun(GameTestInfo oldInfo, GameTestInfo newInfo, GameTestRunner runner) { cleanup.run(); }
+            });
+        }
         FluidStack plainWater = new FluidStack(Fluids.WATER, 1000);
         long before = amount(pool, plainWater);
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.WATER_BUCKET));
         helper.useBlock(BIN.above(), player);
         require(player.getMainHandItem().is(Items.BUCKET), "actual funnel did not consume water bucket");
         require(amount(pool, plainWater) == before + 1000, "funnel did not fill shared pool once");
+        FluidStack selectedLiquid;
         try (var source = ((FluidTapHost) helper.getBlockEntity(DUMP)).openFluidTapSource(Direction.EAST)) {
-            require(source != null && source.drain(1, SIMULATE).is(Fluids.WATER), "tap did not choose fixture water");
+            require(source != null, "Dump tap session missing");
+            selectedLiquid = source.drain(Integer.MAX_VALUE, SIMULATE);
         }
+        require(!selectedLiquid.isEmpty(), "Dump tap did not select a pool entry");
+        long liquidBefore = amount(pool, selectedLiquid);
+        boolean ownLiquid = FluidStack.isSameFluidSameComponents(selectedLiquid, plainWater);
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ownLiquid ? Items.BUCKET : Items.STICK));
         helper.useBlock(attachment, player);
-        require(player.getMainHandItem().is(Items.WATER_BUCKET), "actual tap did not produce water bucket");
-        require(amount(pool, plainWater) == before, "tap did not debit exactly one bucket");
+        if (ownLiquid) {
+            require(player.getMainHandItem().is(Items.WATER_BUCKET), "actual Dump tap did not fill water bucket");
+            require(amount(pool, plainWater) == before, "Dump tap did not debit the inserted bucket");
+        } else {
+            require(player.getMainHandItem().is(Items.STICK), "foreign liquid changed held item");
+            require(amount(pool, selectedLiquid) == liquidBefore, "foreign liquid was debited");
+            require(pool.drain(plainWater, EXECUTE).getAmount() == 1000, "fixture water cleanup failed");
+            require(amount(pool, plainWater) == before, "fixture water cleanup changed prior balance");
+        }
+
         FluidStack nitrogen = new FluidStack(Gt6Fluids.source(FluidId.parse("gt6modern:nitrogen")).get(), 1000);
         long gasBefore = amount(pool, nitrogen);
         require(handler(helper, BIN, Direction.NORTH).fill(nitrogen, EXECUTE) == 1000, "Bin gas fill failed");
         helper.setBlock(attachment, block("machine/placeable/32747").defaultBlockState()
             .setValue(FluidNozzleBlock.FACING, Direction.WEST));
+        FluidStack selectedGas;
         try (var source = ((FluidNozzleHost) helper.getBlockEntity(DUMP)).openFluidNozzleSource(Direction.EAST)) {
-            require(source != null && FluidStack.isSameFluidSameComponents(nitrogen, source.drain(1, SIMULATE)),
-                "nozzle did not prefer nitrogen gas");
+            require(source != null, "Dump nozzle session missing");
+            selectedGas = source.drain(Integer.MAX_VALUE, SIMULATE);
         }
+        require(!selectedGas.isEmpty(), "Dump nozzle did not select a pool entry");
+        long selectedGasBefore = amount(pool, selectedGas);
+        boolean ownGas = FluidStack.isSameFluidSameComponents(selectedGas, nitrogen);
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ownGas ? Items.BUCKET : Items.STICK));
+        helper.useBlock(attachment, player);
+        if (ownGas) {
+            require(BuiltInRegistries.ITEM.getKey(player.getMainHandItem().getItem()).equals(
+                ResourceLocation.parse("gt6modern:nitrogen_bucket")), "actual Dump nozzle did not produce nitrogen bucket");
+            require(amount(pool, nitrogen) == gasBefore, "Dump nozzle did not debit inserted gas bucket");
+        } else {
+            require(player.getMainHandItem().is(Items.STICK), "foreign gas changed held item");
+            require(amount(pool, selectedGas) == selectedGasBefore, "foreign gas was debited");
+            require(pool.drain(nitrogen, EXECUTE).getAmount() == 1000, "fixture nitrogen cleanup failed");
+            require(amount(pool, nitrogen) == gasBefore, "fixture nitrogen cleanup changed prior balance");
+        }
+
+        // Independent real host keeps positive bucket coverage even if another pool row is selected.
+        helper.setBlock(DUMP, block(DRUM_ID));
+        IFluidHandler drum = handler(helper, DUMP, Direction.UP);
+        require(drum.fill(nitrogen, EXECUTE) == 1000, "independent drum rejected nitrogen");
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BUCKET));
         helper.useBlock(attachment, player);
         require(BuiltInRegistries.ITEM.getKey(player.getMainHandItem().getItem()).equals(
-            ResourceLocation.parse("gt6modern:nitrogen_bucket")), "actual nozzle did not produce nitrogen bucket");
-        require(amount(pool, nitrogen) == gasBefore, "nozzle did not debit exactly one bucket");
+            ResourceLocation.parse("gt6modern:nitrogen_bucket")), "independent nozzle did not fill nitrogen bucket");
+        require(drum.drain(nitrogen, SIMULATE).isEmpty(), "independent nozzle did not debit gas");
+        helper.setBlock(attachment, block("machine/placeable/32728").defaultBlockState()
+            .setValue(FluidTapBlock.FACING, Direction.WEST));
+        require(drum.fill(plainWater, EXECUTE) == 1000, "independent drum rejected water");
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BUCKET));
+        helper.useBlock(attachment, player);
+        require(player.getMainHandItem().is(Items.WATER_BUCKET), "independent tap did not fill water bucket");
+        require(drum.drain(plainWater, SIMULATE).isEmpty(), "independent tap did not debit water");
+        if (prepopulate) {
+            require(amount(pool, foreignLiquid) == 37 && amount(pool, foreignGas) == 43,
+                "attachment interaction changed preexisting component-bearing pool rows");
+            require(pool.drain(foreignLiquid, EXECUTE).getAmount() == 37, "foreign liquid fixture cleanup failed");
+            require(pool.drain(foreignGas, EXECUTE).getAmount() == 43, "foreign gas fixture cleanup failed");
+        }
         helper.succeed();
     }
 
