@@ -33,10 +33,21 @@ FIXTURE_ROOT = os.path.join(os.path.dirname(QA_DIR), ".tmp-test")
 os.makedirs(FIXTURE_ROOT, exist_ok=True)
 
 
-def summary(statuses: dict[str, str], messages: dict[str, str] | None = None) -> dict:
+def summary(
+    statuses: dict[str, str],
+    messages: dict[str, str] | None = None,
+    optional: set[str] | None = None,
+) -> dict:
     """A complete summary carrying the provenance fields the gate validates."""
     total = len(statuses)
-    failed = sum(1 for status in statuses.values() if status == "failed")
+    optional_ids = optional or set()
+    # The console line says "required tests failed", and the gate cross-checks it against the
+    # derived required-only count, so an optional failure must not inflate it.
+    failed = sum(
+        1
+        for tid, status in statuses.items()
+        if status == "failed" and tid not in optional_ids
+    )
     console = f"{total} GAME TESTS COMPLETE IN 1s\n" + (
         f"{failed} required tests failed :(\n" if failed else f"All {total} required tests passed :)\n"
     )
@@ -48,7 +59,7 @@ def summary(statuses: dict[str, str], messages: dict[str, str] | None = None) ->
         "report_dir": "fixture",
         "command": ["fixture"],
         "timed_out": False,
-        "exit_code": 1,
+        "exit_code": 1 if failed else 0,  # required failures decide the exit code
         "duration_seconds": 1.0,
         "status": "complete",
         "errors": [],
@@ -57,7 +68,7 @@ def summary(statuses: dict[str, str], messages: dict[str, str] | None = None) ->
             {
                 "id": test_id,
                 "status": status,
-                "required": True,
+                "required": test_id not in (optional or set()),
                 "message": "" if status == "passed" else (messages or {}).get(test_id, "boom"),
             }
             for test_id, status in statuses.items()
@@ -131,9 +142,27 @@ class KnownRedCheckTest(unittest.TestCase):
         result = gate.check_known_red(summary({"a": "passed"}), ledger([]))
         self.assertTrue(result["ok"])
 
-    def test_skipped_is_not_counted_as_red(self) -> None:
-        result = gate.check_known_red(summary({"a": "skipped"}), ledger([]))
-        self.assertTrue(result["ok"], "only an observed failure is a red")
+    def test_an_optional_skip_is_not_counted_as_red(self) -> None:
+        # "skipped" is not a status a summary may carry (VALID_STATUSES); the parser records a
+        # native skipped OPTIONAL test as status="failed", required=false. That shape must not
+        # demand a ledger entry - the gate's own exit code ignores optional failures too.
+        result = gate.check_known_red(
+            summary({"a": "failed"}, optional={"a"}), ledger([])
+        )
+        self.assertTrue(result["ok"], "an optional failure is not a red the ledger must cover")
+        self.assertEqual([], result["new_red"])
+
+    def test_a_required_failure_is_still_a_red(self) -> None:
+        result = gate.check_known_red(summary({"a": "failed"}), ledger([]))
+        self.assertFalse(result["ok"])
+        self.assertEqual(["a"], result["new_red"])
+
+    def test_an_entry_whose_test_now_only_skips_is_stale(self) -> None:
+        result = gate.check_known_red(
+            summary({"a": "failed"}, optional={"a"}), ledger([entry("a")])
+        )
+        self.assertEqual(["a"], result["stale_entries"])
+        self.assertFalse(result["ok"], "the ledger still claims a red that no longer gates")
 
 
 class KnownRedLedgerValidationTest(unittest.TestCase):
@@ -197,6 +226,12 @@ class KnownRedCommandTest(unittest.TestCase):
             return code, buffer.getvalue()
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
+
+    def test_exit_zero_when_the_only_failure_is_optional(self) -> None:
+        # End to end through main(): load_summary -> validate_summary -> check_known_red, with
+        # the shape the parser really produces for a native skipped optional test.
+        code, output = self.run_cli(summary({"a": "failed"}, optional={"a"}), [])
+        self.assertEqual(0, code, output)
 
     def test_exit_zero_when_every_red_is_attributed(self) -> None:
         code, output = self.run_cli(summary({"a": "failed"}), [entry("a")])

@@ -745,9 +745,19 @@ def check_known_red(actual: dict, known: dict) -> dict:
     * a ledger entry whose test still fails but with a different message is **drifted** and also
       fails: the entry was accepted for one specific failure, and a new failure wearing the same
       test id is a new defect.
+
+    Only **required** failures count. The parser records a native `skipped` result as
+    `status="failed", required=false` (an optional test is skipped for its own reasons), and the
+    gate's own exit code already ignores optional failures - so the ledger must too, or every
+    optional skip would demand an attribution entry and a test that starts skipping would keep
+    its stale entry forever.
     """
     by_id = {entry["testId"]: entry for entry in known["entries"]}
-    failed = {t["id"]: t for t in actual["tests"] if t["status"] == "failed"}
+    failed = {
+        t["id"]: t
+        for t in actual["tests"]
+        if t["status"] == "failed" and t.get("required", True)
+    }
     attributed: list[dict] = []
     drifted: list[dict] = []
     for tid in sorted(failed):

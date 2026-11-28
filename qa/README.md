@@ -146,6 +146,9 @@ python3 qa/gametest_gate.py known-red --actual /abs/fresh/candidate-A/summary.js
 - Three things fail the command: a failure no entry covers (**NEW**), an entry whose test no
   longer fails (**STALE**), and an entry whose test still fails but with a different message
   (**DRIFTED**) - a known red that changes reason is a new defect wearing an old name.
+- Only **required** failures count. The parser records a native `skipped` result as
+  `status="failed", required=false`, and the gate's own exit code ignores optional failures,
+  so an optional skip neither demands an entry nor keeps a stale one alive.
 - Only the leading native `(x, y, z) ` position prefix is normalised away; everything else in
   the message is compared verbatim, so re-attributing a failure means editing the ledger in a
   reviewable commit.
