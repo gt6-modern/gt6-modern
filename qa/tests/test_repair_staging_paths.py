@@ -75,10 +75,14 @@ class RepairStagingPathsTest(unittest.TestCase):
         self.doc.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
     def run_repair(self, check_only: bool = False) -> str:
+        return self.run_repair_rc(check_only)[1]
+
+    def run_repair_rc(self, check_only: bool = False) -> tuple[int, str]:
+        """Run the tool and keep its exit code: `--check` has to be gateable."""
         buffer = StringIO()
         with redirect_stdout(buffer):
-            repair.main(["--check"] if check_only else [])
-        return buffer.getvalue()
+            code = repair.main(["--check"] if check_only else [])
+        return code, buffer.getvalue()
 
     def staged(self) -> str:
         return self.doc.read_text(encoding="utf-8")
@@ -99,6 +103,33 @@ class RepairStagingPathsTest(unittest.TestCase):
         self.assertIn(f"{LEGACY_TEXTURES}/blocks/machines/{FAMILY}/overlay/front.png", text)
         self.assertIn(f"{MODERN_PREFIX}/{FAMILY}/overlay/front.png", text)
         self.assertNotIn(STAGING, text)
+
+    def test_check_fails_when_a_row_still_holds_a_staging_path(self) -> None:
+        recorded = b"what the ledger saw"
+        self._hash = digest(recorded)
+        self.write_legacy(f"{FAMILY}/overlay/front.png", recorded)
+        self.write_modern(f"{FAMILY}/overlay/front.png", b"re-exported since")
+        self.write_doc([f"{STAGING}overlay/front.png"])
+
+        code, output = self.run_repair_rc(check_only=True)
+
+        self.assertEqual(1, code, "a staging path that cannot be rewritten must fail --check")
+        self.assertIn("check failed", output)
+        self.assertIn("1 staging path(s) remaining", output)
+        self.assertIn("1 unresolved row(s)", output)
+        self.assertIn(STAGING, self.staged(), "--check never writes")
+
+    def test_check_passes_only_when_nothing_is_left_to_rewrite(self) -> None:
+        payload = b"same pixels"
+        self._hash = digest(payload)
+        self.write_legacy(f"{FAMILY}/overlay/front.png", payload)
+        self.write_modern(f"{FAMILY}/overlay/front.png", payload)
+        self.write_doc([f"{STAGING}overlay/front.png"])
+
+        code, output = self.run_repair_rc(check_only=True)
+
+        self.assertEqual(0, code, "nothing is left to rewrite, so the check passes")
+        self.assertIn("nothing left to rewrite", output)
 
     def test_a_modern_file_with_other_content_leaves_the_row_untouched(self) -> None:
         recorded = b"what the ledger saw"
@@ -184,9 +215,10 @@ class RepairStagingPathsTest(unittest.TestCase):
         self.write_doc([f"{STAGING}overlay/front.png"])
         before = self.staged()
 
-        output = self.run_repair(check_only=True)
+        code, output = self.run_repair_rc(check_only=True)
 
-        self.assertIn("check only: no file written", output)
+        self.assertEqual(0, code)
+        self.assertIn("nothing left to rewrite", output)
         self.assertEqual(before, self.staged())
 
 

@@ -227,7 +227,16 @@ def main(argv: list[str]) -> int:
     print(f"staging paths remaining: {remaining}")
 
     if check_only:
-        print("check only: no file written")
+        # A check that always succeeds is not a check: report the same failures the write
+        # path would leave behind, and fail on them so CI or a reviewer can gate on the exit
+        # code instead of parsing stdout.
+        if remaining or exceptions:
+            print(
+                f"check failed: {remaining} staging path(s) remaining, "
+                f"{len(exceptions)} unresolved row(s)"
+            )
+            return 1
+        print("check only: nothing left to rewrite")
         return 0
 
     if rewritten == text:
