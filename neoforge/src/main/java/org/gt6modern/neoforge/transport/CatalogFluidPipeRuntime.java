@@ -21,6 +21,7 @@ import org.gt6modern.core.transport.TransportCatalogEntry;
 import org.gt6modern.core.transport.TransportKind;
 import org.gt6modern.core.transport.TransportMediumProperties;
 import org.gt6modern.neoforge.attachment.AttachmentDirections;
+import org.gt6modern.neoforge.attachment.PumpCoverHosts;
 import org.gt6modern.neoforge.attachment.SideAttachmentComponent;
 import org.gt6modern.neoforge.fluid.Gt6Fluids;
 import org.gt6modern.neoforge.machine.CeramicJugFluidPolicy;
@@ -254,6 +255,24 @@ final class CatalogFluidPipeRuntime {
         return new SensorReading(thermalState.temperatureKelvin(), definition.maximumTemperature());
     }
 
+    /** Contact uses the last admitted thermal observation, never a new flow/temperature tick. */
+    void entityInside(CatalogTransportBlockEntity owner, net.minecraft.world.entity.Entity entity) {
+        if (!isAvailable() || owner.isRemoved() || owner.fluidPipeRuntime() != this
+                || !definition.hasFlag("CONTACT_DAMAGE")
+                || !(entity instanceof net.minecraft.world.entity.LivingEntity living)
+                || !living.isAlive()
+                || !(owner.getLevel() instanceof net.minecraft.server.level.ServerLevel level)
+                || entity.level() != level) return;
+        var pos = owner.getBlockPos();
+        var chunk = level.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4);
+        if (chunk == null || chunk.getBlockEntities().get(pos) != owner) return;
+        float damage = thermalState.contactDamage();
+        long kelvin = thermalState.temperatureKelvin();
+        if (damage > 0 && !org.gt6modern.neoforge.machine.ToolThermalProtection.protects(living, kelvin)) {
+            living.hurt(kelvin > 320 ? level.damageSources().hotFloor() : level.damageSources().freeze(), damage);
+        }
+    }
+
     // ------------------------------------------------------------------
     // Fluid acceptance
     // ------------------------------------------------------------------
@@ -460,9 +479,93 @@ private static final int DIRECTION_COUNT = 6;
         return original.getFluidType().getTemperature(stack);
     }
 
+    private boolean leaksGas(FluidStack stack) {
+        if (definition.hasFlag("GAS_PROOF") || stack.isEmpty()) return false;
+        Fluid original = stack.getFluid();
+        Fluid candidate = original instanceof FlowingFluid flowing ? flowing.getSource() : original;
+        ResourceLocation key = BuiltInRegistries.FLUID.getKey(candidate);
+        var entry = Gt6Fluids.catalog().get(new FluidId(key.getNamespace(), key.getPath()));
+        return entry.isPresent() && candidate.isSame(original)
+            ? (entry.get().phase() == org.gt6modern.core.fluid.FluidPhase.GAS
+                || entry.get().phase() == org.gt6modern.core.fluid.FluidPhase.PLASMA)
+            : original.getFluidType().isLighterThanAir();
+    }
+
+    private boolean leaksPlasma(FluidStack stack) {
+        if (definition.hasFlag("PLASMA_PROOF") || stack.isEmpty()) return false;
+        return CeramicJugFluidPolicy.classify(stack).map(CeramicJugFluid::plasma).orElse(false);
+    }
+
+    private boolean leaksAcid(FluidStack stack) {
+        if (definition.hasFlag("ACID_PROOF") || stack.isEmpty()) return false;
+        return CeramicJugFluidPolicy.classify(stack).map(CeramicJugFluid::acid).orElse(false);
+    }
+
+    int leakAcidChannel(int channel, FluidStack observed,
+                        org.gt6modern.neoforge.machine.EnderGarbageFluidPool pool, BooleanSupplier current) {
+        if (!leaksAcid(observed)) return -1;
+        return leakChannel(channel, 16, pool, current);
+    }
+
+    int leakGasChannel(int channel, org.gt6modern.neoforge.machine.EnderGarbageFluidPool pool,
+                       BooleanSupplier current) {
+        if (!leaksGas(tanks[channel].getFluidInTank(0))) return 0;
+        return Math.max(0, leakChannel(channel, 8, pool, current));
+    }
+
+    /** The initial sample survives gas drainage. Zero is a valid empty remainder; -1 rejects effects. */
+    int leakPlasmaChannel(int channel, FluidStack observed,
+                          org.gt6modern.neoforge.machine.EnderGarbageFluidPool pool, BooleanSupplier current) {
+        if (!leaksPlasma(observed)) return -1;
+        return leakChannel(channel, 64, pool, current);
+    }
+
+    /** Full-component pool transaction shared by both caps. Failed ownership restores the exact debit. */
+    private int leakChannel(int channel, int amount,
+                            org.gt6modern.neoforge.machine.EnderGarbageFluidPool pool, BooleanSupplier current) {
+        ComponentFluidPipeTank tank = tanks[channel];
+        if (!isAvailable() || !current.getAsBoolean()) return -1;
+        try (var session = tank.openTransfer(() -> isAvailable() && current.getAsBoolean() && tanks[channel] == tank)) {
+            FluidStack debit = session.drain(amount, IFluidHandler.FluidAction.EXECUTE);
+            if (debit.isEmpty()) return tank.storedAmount() == 0 ? 0 : -1;
+            boolean committed = false;
+            try {
+                if (!isAvailable() || !current.getAsBoolean() || tanks[channel] != tank) return -1;
+                committed = pool.deposit(debit, debit.getAmount()) == debit.getAmount();
+                if (!committed) return -1;
+                transferredAmount += debit.getAmount();
+                changed.run();
+                return debit.getAmount();
+            } finally {
+                if (!committed) session.restoreExactly(debit);
+            }
+        }
+    }
+
+    private void gasLeakEffects(net.minecraft.server.level.ServerLevel level, net.minecraft.core.BlockPos pos) {
+        level.playSound(null, pos, net.minecraft.sounds.SoundEvents.LAVA_EXTINGUISH,
+            net.minecraft.sounds.SoundSource.BLOCKS, .5F, 2F);
+        float damage = thermalState.gasLeakDamage();
+        long kelvin = thermalState.temperatureKelvin();
+        if (damage <= 0) return;
+        var box = new net.minecraft.world.phys.AABB(pos.getX() - 2, pos.getY() - 2, pos.getZ() - 2,
+            pos.getX() + 3, pos.getY() + 3, pos.getZ() + 3);
+        for (var living : level.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, box)) {
+            if (living.isAlive() && !org.gt6modern.neoforge.machine.ToolThermalProtection.protects(living, kelvin)) {
+                living.hurt(kelvin > 320 ? level.damageSources().hotFloor() : level.damageSources().freeze(), damage);
+            }
+        }
+    }
+
 private record LoadedTarget(IFluidHandler handler, boolean pipe, long stored, long capacity, Direction side) {}
 
 long tickServer(net.minecraft.server.level.ServerLevel level, CatalogTransportBlockEntity owner) {
+    return tickServer(level, owner, bound -> level.random.nextInt(bound));
+}
+
+/** Narrow bounded-RNG seam; production always uses the server level's random source. */
+long tickServer(net.minecraft.server.level.ServerLevel level, CatalogTransportBlockEntity owner,
+                java.util.function.IntUnaryOperator random) {
     if (level == null || owner == null) {
         return 0L;
     }
@@ -472,6 +575,7 @@ long tickServer(net.minecraft.server.level.ServerLevel level, CatalogTransportBl
     if (level.isClientSide()) {
         return 0L;
     }
+    if (owner.fluidPipeRuntime() != this || !PumpCoverHosts.current(level, owner)) return 0L;
     long now = level.getGameTime();
     if (this.lastFlowGameTime == now) {
         return 0L;
@@ -485,9 +589,71 @@ long tickServer(net.minecraft.server.level.ServerLevel level, CatalogTransportBl
         ComponentFluidPipeTank tank = tanks[channel];
         long amount = tank.storedAmount();
         if (amount > 0L) {
-            FluidStack observed = tank.getFluidInTank(0);
+            FluidStack observed = tank.getFluidInTank(0).copy();
             if (!observed.isEmpty()) {
                 this.thermalState.observeChannel(amount, fluidTemperatureKelvin(observed));
+                if (leaksGas(observed) && PumpCoverHosts.current(level, owner)) {
+                    int leaked = leakGasChannel(channel, org.gt6modern.neoforge.machine.EnderGarbageFluidPool.get(level),
+                        () -> !owner.isRemoved() && owner.fluidPipeRuntime() == this
+                            && PumpCoverHosts.current(level, owner));
+                    if (leaked > 0) {
+                        totalMoved += leaked;
+                        gasLeakEffects(level, owner.getBlockPos());
+                    }
+                }
+                // Source captures tFluid before either debit, including gas-emptied channels.
+                if (leaksPlasma(observed) && PumpCoverHosts.current(level, owner)) {
+                    int leaked = leakPlasmaChannel(channel, observed,
+                        org.gt6modern.neoforge.machine.EnderGarbageFluidPool.get(level),
+                        () -> !owner.isRemoved() && owner.fluidPipeRuntime() == this
+                            && PumpCoverHosts.current(level, owner));
+                    if (leaked >= 0) {
+                        totalMoved += leaked;
+                        gasLeakEffects(level, owner.getBlockPos());
+                    }
+                }
+                if (leaksAcid(observed) && PumpCoverHosts.current(level, owner)) {
+                    int leaked = leakAcidChannel(channel, observed,
+                        org.gt6modern.neoforge.machine.EnderGarbageFluidPool.get(level),
+                        () -> !owner.isRemoved() && owner.fluidPipeRuntime() == this
+                            && PumpCoverHosts.current(level, owner));
+                    if (leaked >= 0) {
+                        totalMoved += leaked;
+                        ChemicalPipeDamage.apply(level, owner.getBlockPos());
+                        if (!PumpCoverHosts.current(level, owner)) return totalMoved;
+                        if (random.applyAsInt(100) == 0) {
+                            for (int remaining = 0; remaining < tanks.length; remaining++) {
+                                if (tanks[remaining].storedAmount() > 0) {
+                                    recoverRemovalRemainder(remaining,
+                                        org.gt6modern.neoforge.machine.EnderGarbageFluidPool.get(level),
+                                        () -> PumpCoverHosts.current(level, owner));
+                                    if (tanks[remaining].storedAmount() > 0) return totalMoved;
+                                }
+                            }
+                            if (PumpCoverHosts.current(level, owner)) level.removeBlock(owner.getBlockPos(), false);
+                            return totalMoved;
+                        }
+                    }
+                }
+            }
+        }
+        // Source checks outside the occupied guard: empty channels retain the current prefix heat.
+        if (thermalState.overheated(definition.maximumTemperature())) {
+            for (Direction side : Direction.values()) igniteNeighbor(level, owner.getBlockPos().relative(side));
+            if (!PumpCoverHosts.current(level, owner)) return totalMoved;
+            if (random.applyAsInt(100) == 0) {
+                for (int remaining = 0; remaining < tanks.length; remaining++) {
+                    if (tanks[remaining].storedAmount() > 0) {
+                        recoverRemovalRemainder(remaining,
+                            org.gt6modern.neoforge.machine.EnderGarbageFluidPool.get(level),
+                            () -> PumpCoverHosts.current(level, owner));
+                        if (tanks[remaining].storedAmount() > 0) return totalMoved;
+                    }
+                }
+                if (PumpCoverHosts.current(level, owner)) {
+                    level.setBlock(owner.getBlockPos(), net.minecraft.world.level.block.Blocks.FIRE.defaultBlockState(), 3);
+                }
+                return totalMoved;
             }
         }
         totalMoved += fillCauldrons(level, owner, channel);
@@ -502,6 +668,35 @@ long tickServer(net.minecraft.server.level.ServerLevel level, CatalogTransportBl
     }
     this.thermalState.endObservation(ToolThermalEnvironment.ambientKelvin(level, owner.getBlockPos()));
     return totalMoved;
+}
+
+/** Source IItemGT counterparts which can pass the neutral collision gate. */
+static boolean ignitionProtected(net.minecraft.world.level.block.Block block) {
+    if (block instanceof org.gt6modern.neoforge.block.SurfaceRockBlock
+        || block instanceof org.gt6modern.neoforge.block.StoneLayerIndicatorRockBlock
+        || block instanceof org.gt6modern.neoforge.block.NetherRackBlock
+        || block instanceof org.gt6modern.neoforge.block.SurfaceStickBlock
+        || block instanceof org.gt6modern.neoforge.block.SapBagBlock
+        || block instanceof org.gt6modern.neoforge.machine.AdvancedButtonBlock
+        || block instanceof org.gt6modern.neoforge.block.Gt6SaplingBlock
+        || block instanceof org.gt6modern.neoforge.block.BedrockIndicatorFlowerBlock) return true;
+    var registered = org.gt6modern.neoforge.registration.Gt6Blocks.surfaceWaterBlocks()
+        .get(BuiltInRegistries.BLOCK.getKey(block));
+    return registered != null && registered.get() == block;
+}
+
+/** WD.fire(..., false): flammable candidates precede source-owned protection. */
+static boolean igniteNeighbor(net.minecraft.server.level.ServerLevel level, net.minecraft.core.BlockPos pos) {
+    var chunk = PumpCoverHosts.loadedChunk(level, pos);
+    if (chunk == null || !level.getWorldBorder().isWithinBounds(pos)) return false;
+    var state = chunk.getBlockState(pos);
+    if (state.is(net.minecraft.world.level.block.Blocks.FIRE)
+        || state.is(net.minecraft.world.level.block.Blocks.SOUL_FIRE)
+        || state.getFluidState().is(net.minecraft.tags.FluidTags.LAVA)) return false;
+    if (!(state.getBlock() instanceof net.minecraft.world.level.block.CarpetBlock)
+        && !state.getCollisionShape(CatalogTransportBlockEntity.loadedSignalView(level), pos).isEmpty()) return false;
+    if (!state.isFlammable(level, pos, Direction.UP) && ignitionProtected(state.getBlock())) return false;
+    return level.setBlock(pos, net.minecraft.world.level.block.Blocks.FIRE.defaultBlockState(), 3);
 }
 
 private long transferSlices(net.minecraft.server.level.ServerLevel level, CatalogTransportBlockEntity owner, int channel, Direction side, long amountLong, boolean removing) {
@@ -625,10 +820,11 @@ private static long acceptedAgainst(IFluidHandler handler, FluidStack sourceStac
 }
 
 long flushOnRemoval(net.minecraft.server.level.ServerLevel level, CatalogTransportBlockEntity owner) {
-    if (level == null || owner == null) {
+    if (level == null || owner == null || !isAvailable() || owner.fluidPipeRuntime() != this
+            || !PumpCoverHosts.current(level, owner)) {
         return 0L;
     }
-    long discardedTotal = 0L;
+    long recoveredTotal = 0L;
     for (int channel = 0; channel < tanks.length; channel++) {
         long sourceLong = tanks[channel].storedAmount();
         if (sourceLong > 0L) {
@@ -649,7 +845,9 @@ long flushOnRemoval(net.minecraft.server.level.ServerLevel level, CatalogTranspo
             }
             long remainder = tanks[channel].storedAmount();
             if (remainder > 0L) {
-                discardedTotal += drainDiscard(tanks[channel], remainder);
+                recoveredTotal += recoverRemovalRemainder(channel,
+                    org.gt6modern.neoforge.machine.EnderGarbageFluidPool.get(level),
+                    () -> PumpCoverHosts.current(level, owner));
             }
         }
         if (receivedFrom[channel] != 0) {
@@ -657,29 +855,31 @@ long flushOnRemoval(net.minecraft.server.level.ServerLevel level, CatalogTranspo
         }
     }
     changed.run();
-    return discardedTotal;
+    return recoveredTotal;
 }
 
-private long drainDiscard(ComponentFluidPipeTank tank, long amountLong) {
-    if (amountLong <= 0L) {
-        return 0L;
-    }
-    long removed = 0L;
-    long remaining = amountLong;
-    while (remaining > 0L) {
-        int slice = (int) Math.min(Integer.MAX_VALUE, remaining);
-        FluidStack drained = tank.drain(slice, IFluidHandler.FluidAction.EXECUTE);
-        int drainedAmount = drained == null ? 0 : drained.getAmount();
-        if (drainedAmount <= 0) {
-            break;
+/** Recover only the remaining channel contents; rejection restores this helper's debit. */
+long recoverRemovalRemainder(int channel, org.gt6modern.neoforge.machine.EnderGarbageFluidPool pool,
+                             BooleanSupplier current) {
+    ComponentFluidPipeTank tank = tanks[channel];
+    if (!isAvailable() || !current.getAsBoolean() || tank.storedAmount() <= 0) return 0;
+    long recovered = 0;
+    try (var session = tank.openTransfer(() -> isAvailable() && current.getAsBoolean() && tanks[channel] == tank)) {
+        while (tank.storedAmount() > 0) {
+            FluidStack debit = session.drain(Integer.MAX_VALUE, IFluidHandler.FluidAction.EXECUTE);
+            if (debit.isEmpty()) break;
+            boolean committed = false;
+            try {
+                if (!isAvailable() || !current.getAsBoolean() || tanks[channel] != tank) break;
+                committed = pool.deposit(debit, debit.getAmount()) == debit.getAmount();
+                if (!committed) break;
+                recovered += debit.getAmount();
+            } finally {
+                if (!committed) session.restoreExactly(debit);
+            }
         }
-        removed += drainedAmount;
-        remaining -= drainedAmount;
-        if (drainedAmount < slice) {
-            break;
-        }
     }
-    return removed;
+    return recovered;
 }
 
 private long flowChannel(net.minecraft.server.level.ServerLevel level, CatalogTransportBlockEntity owner, int channel, long sourceLong) {

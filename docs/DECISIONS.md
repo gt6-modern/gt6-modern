@@ -1582,36 +1582,168 @@ Complete corrected #462 head `7afc0242` and main `2786350f` are integrated, pres
 - **Consequence:** Closing either intentional difference later needs the state channel and the collision shape only, not a re-import of art or a second tint path.
 - **Links.** docs/topics/ASSET_PROVENANCE.md (S9 material_family blocksolid for the tool crossings), docs/COORDINATION/CLAIMS.md (B10 #454 window), `.tmp/reports/E-454-fix.md`.
 
-### D191 - One legacy id maps to one block: 63 catalogue shells are withheld (2026-11-28)
+### B04 contact-stage clarification of D171 (2026-10-29)
 
-**Context.** `machine-catalog.json` lists ids that were registered twice: once as a dedicated
-`gt6modern:machine/<family>/<id>` shell and once as a block that actually owns the behaviour
-(`gt6modern:transport/<kind>/<id>`, `gt6modern:bumble_hive*`, …). The shell had no recipe, no
-behaviour and no art of its own; it only made `one legacy id, one block` false and gave the
-creative tab a second, inert entry per id.
+Contact consumes the existing ephemeral fluid-pipe wall temperature; it does not
+introduce a new sample, scheduler, schema, flow debit or temperature persistence.
+The pinned contact formula uses multiplier 1 and cap 5, unlike pressure-valve
+exhaust's multiplier 2 and cap 10. Existing nonnegative medium validation remains;
+the pure observation state's signed-long domain is bounded before cold subtraction
+so extreme negative samples cannot wrap the frost magnitude. Such samples are not
+claimed as obtainable fluids.
 
-**Decision.** Withhold the shell for every id that a dedicated registration already owns. The
-predicate lives in `Gt6Blocks.ownsItsCatalogShell` and covers exactly three groups: the whole
-TRANSPORT family, `GEAR_BOX` rows whose class is `MultiTileEntityAxle`, and the three
-PLACEABLE rows backed by the bumble-hive blocks. That is 63 ids, so 63 × 4 generated files
-(blockstate, block model, item model, loot table) are deleted: 2,082 - 40 - 63 = 1,979
-catalogue blocks stay registered.
+Reuse the existing NeoForge hotFloor/freeze damage-source adaptation and
+ToolThermalProtection membership rather than creating a new damage registry.
+These standard sources have modern engine armor/entity effects and death text;
+this is not bit-for-bit parity with legacy DamageSourceHeat/DamageSourceFrost.
+Current catalog hosts expose no dried-foam state, so this stage covers only their
+reachable unfoamed state and makes no foam claim. Preserve D171's 293 K new-runtime
+reset and next-observation resampling. Full stage evidence belongs to
+`reports/B04-PIPE-CONTACT-SCOPE-2026-10-29.md`.
 
-**Consequence.** This is player-visible and intentional:
+### B04 gas-leak stage: catalog admission and transactional disposal (2026-10-29)
 
-- a shell block in an existing save has no registration any more and loads as an unknown block;
-- its creative-tab entries disappear (the dedicated block remains);
-- the B03 recipe rows that used to output a shell now output the transport axle;
-- the 126 `machine.gt6modern.variant.machine.<family>.<id>` language keys stay generated. They
-  are keyed from the catalogue, not from the registry, so the text remains resolvable but points
-  at ids that no longer exist as blocks - the same shape as the 40 D188 omissions;
-- `migration/generated/machine-catalog.json` and `migration/resolutions/*.json` keep the legacy
-  ids as historical evidence; nothing at runtime reads them.
+Catalog pipes now admit gas regardless of GAS_PROOF, matching pinned pipe fill;
+non-proof pipes instead leak up to 8 mB per occupied gas channel per server tick
+before distribution. NativeTransportRuntime remains restricted to FLUID_PIPE and
+retains maximum-temperature/acid/plasma/magic guards. Bronze Drum and other
+machine acceptance policies are unchanged; D119 is not a permanent pipe waiver.
 
-**Guard.** `ResolutionRegistrationGateTest` asserts both directions - every withheld id is owned
-by a dedicated block and every shell is withheld - so a future catalogue row cannot silently
-lose its block. The one gap it does not cover is a *new* TRANSPORT row: the family predicate is
-unconditional, so such a row must ship its dedicated block in the same change.
+Leakage deposits the complete fluid identity in the existing EnderGarbageFluidPool.
+If the pool rejects its debit or the current host becomes unavailable, restore
+that debit exactly and do not count it or emit effects. This transactional
+adaptation preserves conservation in the modern shared-pool ownership model.
+Committed amounts count toward transfer readings. The retained running channel
+maximum supplies range damage (multiplier 2, cap 10), using the existing modern
+hotFloor/freeze and ToolThermalProtection adaptation described above. No new
+persistent schema or pool exists. Gas classification resolves registry identity
+and catalog lookup directly in the tick path, without scanning the fluid catalog.
 
-**Numbering.** Free id on `main` at the time of writing is 191. PR #596 claims D191-D194 for the
-PXL pipeline; whichever lands second renumbers at merge time per the CLAIMS collision rule.
+Ordinary removal disposal, foam, melting/fire and the remaining hazard guards
+are still open. Real cold GAS remains B12's prerequisite. Registered 329 K gas
+fixtures establish this stage's behavior without claiming a nuclear acquisition
+chain, process restart or MP01. Evidence: `reports/B04-FLUID-PIPE-GAS-LEAK-STAGE-2026-10-29.md`.
+
+Gas-leak sound uses the existing modern lava-extinguish event at volume 0.5 and
+pitch 2. This preserves the fizz cue, not UT.Sounds' legacy volume-1 client pitch
+sequence / two-tick client sound deduplication (UT.java:2720–2732 and
+PacketSound.process). That old client sound scheduler is not introduced here;
+range, debit and damage semantics are independent of sound presentation.
+
+### B04 ordinary fluid-pipe removal recovery (2026-10-29)
+
+Preserve the existing neighbor-transfer phase, then recover the remaining channel
+contents into EnderGarbageFluidPool instead of deleting them. Source
+MultiTileEntityPipeFluid.breakBlock:431–444 and CS.GarbageGT:1419–1445 establish
+this distinction: neighbor movement increments transfer accounting; final trash
+recovery does not. Preserve full modern components, long quantities and the
+existing pool's saturation/intentional void-excess policy.
+
+Each bounded debit uses the existing tank session. Pool rejection or lost current
+ownership restores that debit exactly and returns only successfully recovered
+amounts. Never bypass the pool session guard, which protects another operation's
+rollback. This is a helper guarantee, not cancellation of block destruction or
+unconditional recovery under arbitrary external reentrancy. Inspected ordinary
+server calls release funnel/tap/nozzle sessions synchronously; normal neighbor
+capability fill opens none. Full callgraph and evidence:
+`reports/B04-FLUID-PIPE-REMOVAL-RECOVERY-STAGE-2026-10-29.md`.
+
+No new ownership framework, queue, schema, foam or meltdown behavior is introduced.
+
+### B04 fluid-pipe overtemperature adaptation (2026-10-30)
+
+Use the source strict retained-heat threshold after gas leakage for every channel,
+including empty channels; one independent rng(100) roll per overheated channel.
+Melting recovers all remaining full-component contents through the existing pool
+before ordinary FIRE replaces the center. Rejected recovery leaves the host
+intact, without bypassing another pool session or adding a queue. Disposal is not
+transfer throughput. D171 ephemeral 293 K reconstruction remains unchanged.
+
+Map WD.fire collision/material/IItemGT rules to actual modern collision shapes,
+CarpetBlock, lava/fire exclusions and the exact concrete counterparts documented
+in the stage report. Flammability wins before source-owned protection. Vanilla
+water remains eligible; only the three registered GT surface waters are protected.
+World support and subsequent fire lifecycle use the current vanilla engine;
+loaded-only neighbor checks do not load chunks to ignite them. Optional Thaumcraft
+INode remains outside B12 scope, with no substitute. No shared fire framework.
+See `reports/B04-FLUID-PIPE-OVERTEMPERATURE-STAGE-2026-10-29.md`.
+
+### B03 HOT/motor bounded cover prevalidation (2026-10-30)
+
+Retain the bounded duplication between HotFluidGeneratorBlockEntity's
+validateCoverPayloads/validatedCovers and LiquidMotorBlockEntity's
+validateCovers/checkedCoverComponent for this stage. The existing motor
+helpers are private, while CoveredEnergyBlockEntity's loader catches and
+skips malformed cover payloads. HOT must reject such payloads before
+commit so paid cover records remain recoverable. Attachment decoding
+continues to use SideAttachmentComponent; no second cover state owner,
+codec framework or save schema is introduced.
+
+Before a third host copies this validation, or a correction requires
+synchronized changes to both copies, register a joint exact window to
+evaluate a shared staged-validation result and regress both hosts.
+Until then, applicable fixes must be checked against both copies.
+This decision authorizes no current shared-loader refactor and changes
+no fuel, energy, cover behavior or review gate. Evidence: [PR563](https://github.com/gt6-modern/gt6-modern/pull/563)
+and [HOT runtime report](reports/B03-HOT-FLUID-GENERATOR-RUNTIME-STAGE.md).
+The independent appended window is recorded in the [B03 supplement](COORDINATION/CLAIMS.md#b03-hotmotor-cover-prevalidation-decision-supplement--2026-10-30).
+
+### B04 plasma leakage transaction adaptation (2026-11-03)
+
+Catalog pipe gas and plasma hazards use the initial occupied sample, in that
+order, before existing overtemperature handling. The independent gas and plasma
+proofs suppress their respective debits; neither changes maximum temperature.
+Modern pool ownership can reject a nonempty debit: the existing transaction
+restores its exact component identity and amount, with no throughput or branch
+effect. A gas debit that successfully empties the channel is different: the
+initial plasma sample still drives the plasma effect with zero further debit.
+The existing fizz presentation and D171 ephemeral thermal state remain in use.
+This candidate does not implement acid/magic effects or complete B04.
+
+### B03 solid steam schema 3 and opaque recovery (2026-11-03)
+
+Brick burning box 1199 shares the existing solid-steam owner with bronze 1102.
+For both solid boxes, schema 3 stores the exact material **and form** of
+stored and pending ash, so coal-coke tiny dust and prismane dust survive
+reloading and destruction without being silently converted to small dust.
+Schemas 1 and 2 omitted these forms; migrate them to their previously visible
+small-dust representation, never infer a past form from the current fuel.
+Boiler 1202 retains its existing schema 2; its cold-load safety uses the same
+owner boundary but does not acquire solid ash fields.
+
+For 1102, 1199 and 1202, an unreadable, malformed, future or foreign steam
+snapshot is retained as an opaque envelope instead of being replaced by an
+empty live owner. While quarantined, paid state and covers cannot operate,
+be extracted or be discarded via ordinary removal; valid complete recovery
+restores the intended owner and cover state. Recovery with omitted covers
+clears the quarantined layout rather than resurrecting pre-quarantine covers;
+a normal, non-recovery load with covers omitted retains its prior behavior.
+These protections also apply to the existing 1102/1202 machines: they are an
+explicit compatibility change, not a claim that only the new brick box changed.
+No legacy 1.7.10 save-format compatibility is promised.
+
+This decision is bounded to the current solid-steam hosts and their paid data;
+it does not authorize a general cover/persistence framework or third-host
+copy of HOT/motor's private cover validators. See the 1199 stage report for
+source bindings, exact validation and supply limitations. Parent coordinated
+this independent DECISIONS append after B04 froze its separate #577 append;
+if both branches append at the same location, preserve both during integration.
+
+### B04 acid leakage transaction adaptation (2026-11-03)
+
+Catalog pipes sample each occupied channel once and apply gas, plasma and acid
+hazards in source order before the existing overtemperature check. Acid proof
+suppresses the acid branch independently; magic and other admission policies
+remain unchanged. A rejected nonempty acid debit restores exact fluid components
+and amount without throughput, damage, poison or corrosion. If the preceding gas
+branch successfully empties the channel, the original acid sample still causes
+chemical effects and a corrosion roll with zero further debit. Corrosion recovers
+all remaining channel contents through the existing pool before removing the
+pipe; a rejected recovery leaves it intact, and disposal is not throughput.
+Chemical protection and damage use the bounded source counterparts documented
+in the stage report. This stage does not complete B04.
+
+**Numbering.** `main`'s highest decision id was 189 when this entry was written, so it was first
+numbered D191. PR #596 claims D191-D194 for the PXL pipeline, so this entry takes **D195** instead
+and needs no further renumbering whichever of the two lands first (the CLAIMS collision rule only
+asks the second one to move).

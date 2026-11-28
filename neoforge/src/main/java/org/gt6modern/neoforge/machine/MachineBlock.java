@@ -244,7 +244,7 @@ public class MachineBlock extends BaseEntityBlock {
             return java.util.List.of();
         }
         if (builder.getOptionalParameter(LootContextParams.BLOCK_ENTITY) instanceof MachineBlockEntity host
-                && (host.hasUnreadableBottleCrateSnapshot() || host.hasUnreadableChestSnapshot()
+                && (host.hasUnreadableSurvivalSteamState() || host.hasUnreadableBottleCrateSnapshot() || host.hasUnreadableChestSnapshot()
                     || host.hasUnreadableB04StorageCovers()
                         // Final UsbSwitchBlock decorates its self-loot with the complete opaque owner.
                         // Only loot preview/export is allowed; destruction and tool gates stay closed.
@@ -283,6 +283,8 @@ public class MachineBlock extends BaseEntityBlock {
     protected InteractionResult useWithoutItem(
         BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult
     ) {
+        if (level.getBlockEntity(pos) instanceof MachineBlockEntity host && host.hasUnreadableSurvivalSteamState())
+            return InteractionResult.FAIL;
         if (CatalogBookshelfRuntime.handles(entry)) {
             InteractionResult shelfResult = BookshelfInteractions.useWithoutItem(state, level, pos, player, hitResult);
             if (shelfResult != InteractionResult.PASS) return shelfResult;
@@ -362,7 +364,7 @@ public class MachineBlock extends BaseEntityBlock {
                 net.minecraft.world.item.ItemStack extracted = runtime.playerExtract();
                 if (!extracted.isEmpty()) {
                     player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, extracted);
-                    if (hotAsh) player.hurt(level.damageSources().hotFloor(), 1.2f);
+                    if (hotAsh) player.hurt(level.damageSources().hotFloor(), entry.legacyId() == 1199 ? 1.0f : 1.2f);
                 }
             }
             return InteractionResult.sidedSuccess(level.isClientSide);
@@ -381,6 +383,8 @@ public class MachineBlock extends BaseEntityBlock {
     @Override
     public int getSignal(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos,
         net.minecraft.core.Direction direction) {
+        if (level.getBlockEntity(pos) instanceof MachineBlockEntity machine
+            && machine.hasUnreadableSurvivalSteamState()) return 0;
         if (CatalogEnderGarbageBinRuntime.handles(entry) || CatalogBottleCrateRuntime.handles(entry) || isMaterialChest()) return 0;
         if (CatalogBookshelfRuntime.handles(entry)
                 && level.getBlockEntity(pos) instanceof MachineBlockEntity shelfHost
@@ -430,7 +434,7 @@ public class MachineBlock extends BaseEntityBlock {
         net.minecraft.world.level.Explosion explosion,
         java.util.function.BiConsumer<ItemStack, BlockPos> dropConsumer) {
         MachineBlockEntity machine = level.getBlockEntity(pos) instanceof MachineBlockEntity be ? be : null;
-        if (machine != null && (machine.hasUnreadableBottleCrateSnapshot() || machine.hasUnreadableChestSnapshot() || machine.hasUnreadableB04StorageCovers())
+        if (machine != null && (machine.hasUnreadableSurvivalSteamState() || machine.hasUnreadableBottleCrateSnapshot() || machine.hasUnreadableChestSnapshot() || machine.hasUnreadableB04StorageCovers())
                 && explosion.getBlockInteraction() != net.minecraft.world.level.Explosion.BlockInteraction.TRIGGER_BLOCK) return;
         if (explosion.getBlockInteraction() == net.minecraft.world.level.Explosion.BlockInteraction.TRIGGER_BLOCK
             || machine == null || machine.massStorageRemoval() == null) {
@@ -493,6 +497,8 @@ public class MachineBlock extends BaseEntityBlock {
     @Override
     protected int getDirectSignal(BlockState state, net.minecraft.world.level.BlockGetter level,
         BlockPos pos, net.minecraft.core.Direction direction) {
+        if (level.getBlockEntity(pos) instanceof MachineBlockEntity machine
+            && machine.hasUnreadableSurvivalSteamState()) return 0;
         if (CatalogEnderGarbageBinRuntime.handles(entry) || CatalogBottleCrateRuntime.handles(entry) || isMaterialChest()) return 0;
         if (level.getBlockEntity(pos) instanceof MachineBlockEntity universal
             && universal.extender() != null && universal.extender().supportsRedstone()) {
@@ -525,6 +531,8 @@ public class MachineBlock extends BaseEntityBlock {
         net.minecraft.world.item.ItemStack stack, BlockState state, Level level, BlockPos pos,
         Player player, net.minecraft.world.InteractionHand hand, BlockHitResult hit
     ) {
+        if (level.getBlockEntity(pos) instanceof MachineBlockEntity host && host.hasUnreadableSurvivalSteamState())
+            return net.minecraft.world.ItemInteractionResult.FAIL;
         if (isMaterialChest()) {
             var chestResult = ChestInteractions.useItemOn(stack, state, level, pos, player, hand, hit);
             if (chestResult != net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION) return chestResult;
@@ -625,7 +633,7 @@ public class MachineBlock extends BaseEntityBlock {
         if (isMaterialChest()) return Block.box(1, 0, 1, 15, 14, 15);
         if (CatalogBookshelfRuntime.handles(entry)) return bookshelfShape(state);
         if (CatalogBottleCrateRuntime.handles(entry)) return Block.box(0, 0, 0, 16, 10, 16);
-        if (entry != null && entry.legacyId() == 1102) return Block.box(0, 0, 0, 16, 14, 16);
+        if (entry != null && (entry.legacyId() == 1102 || entry.legacyId() == 1199)) return Block.box(0, 0, 0, 16, 14, 16);
         if (entry != null && entry.legacyId() == 1202) return Block.box(2, 2, 2, 14, 14, 14);
         return super.getCollisionShape(state, level, pos, context);
     }
@@ -669,7 +677,7 @@ public class MachineBlock extends BaseEntityBlock {
     public int getFlammability(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos,
             net.minecraft.core.Direction direction) {
         if (level.getBlockEntity(pos) instanceof MachineBlockEntity host
-                && (host.hasUnreadableBottleCrateSnapshot() || host.hasUnreadableChestSnapshot() || host.hasUnreadableB04StorageCovers())) return 0;
+                && (host.hasUnreadableSurvivalSteamState() || host.hasUnreadableBottleCrateSnapshot() || host.hasUnreadableChestSnapshot() || host.hasUnreadableB04StorageCovers())) return 0;
         var barrelBox = org.gt6modern.core.machine.ItemBarrelBoxVariant.forEntry(entry);
         if (barrelBox.isPresent()) return barrelBox.get().fire(); // Base07 consumes the declared0/100.
         // L133 declares fire NBT, but Chest extends Base05 and never reads it: wood defaults to 150.
@@ -684,7 +692,7 @@ public class MachineBlock extends BaseEntityBlock {
     public int getFireSpreadSpeed(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos,
             net.minecraft.core.Direction direction) {
         if (level.getBlockEntity(pos) instanceof MachineBlockEntity host
-                && (host.hasUnreadableBottleCrateSnapshot() || host.hasUnreadableChestSnapshot() || host.hasUnreadableB04StorageCovers())) return 0;
+                && (host.hasUnreadableSurvivalSteamState() || host.hasUnreadableBottleCrateSnapshot() || host.hasUnreadableChestSnapshot() || host.hasUnreadableB04StorageCovers())) return 0;
         var barrelBox = org.gt6modern.core.machine.ItemBarrelBoxVariant.forEntry(entry);
         if (barrelBox.isPresent()) return barrelBox.get().fire(); // Base07 consumes the declared0/100.
         // L133 declares fire NBT, but Chest extends Base05 and never reads it: wood defaults to 150.
@@ -699,7 +707,7 @@ public class MachineBlock extends BaseEntityBlock {
     public boolean canEntityDestroy(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos,
             net.minecraft.world.entity.Entity entity) {
         if (level.getBlockEntity(pos) instanceof MachineBlockEntity host
-                && (host.hasUnreadableBottleCrateSnapshot() || host.hasUnreadableChestSnapshot() || host.hasUnreadableB04StorageCovers())) return false;
+                && (host.hasUnreadableSurvivalSteamState() || host.hasUnreadableBottleCrateSnapshot() || host.hasUnreadableChestSnapshot() || host.hasUnreadableB04StorageCovers())) return false;
         return super.canEntityDestroy(state, level, pos, entity);
     }
 
@@ -717,7 +725,7 @@ public class MachineBlock extends BaseEntityBlock {
     public boolean onDestroyedByPlayer(BlockState state, Level level, BlockPos pos, Player player,
         boolean willHarvest, net.minecraft.world.level.material.FluidState fluid) {
         if (level.getBlockEntity(pos) instanceof MachineBlockEntity machine
-                && (machine.hasUnreadableBottleCrateSnapshot() || machine.hasUnreadableChestSnapshot() || machine.hasUnreadableB04StorageCovers())) return false;
+                && (machine.hasUnreadableSurvivalSteamState() || machine.hasUnreadableBottleCrateSnapshot() || machine.hasUnreadableChestSnapshot() || machine.hasUnreadableB04StorageCovers())) return false;
         if (!level.isClientSide && !player.isCreative() && level.getBlockEntity(pos) instanceof MachineBlockEntity machine
             && machine.survivalSteam() != null && machine.survivalSteam().boiler != null
             && machine.survivalSteam().boiler.pressurizedBreak()) machine.survivalSteam().explode(level, pos);
@@ -742,7 +750,7 @@ public class MachineBlock extends BaseEntityBlock {
     @Override
     public boolean canHarvestBlock(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos, Player player) {
         if (level.getBlockEntity(pos) instanceof MachineBlockEntity machine
-                && (machine.hasUnreadableBottleCrateSnapshot() || machine.hasUnreadableChestSnapshot() || machine.hasUnreadableB04StorageCovers())) return false;
+                && (machine.hasUnreadableSurvivalSteamState() || machine.hasUnreadableBottleCrateSnapshot() || machine.hasUnreadableChestSnapshot() || machine.hasUnreadableB04StorageCovers())) return false;
         if (isMaterialWrenchStorage()) return player != null && MechanicalSafeHarvest.canHarvest(
             entry, player.getMainHandItem(), state.getDestroySpeed(level, pos));
         return super.canHarvestBlock(state, level, pos, player);
@@ -783,7 +791,7 @@ public class MachineBlock extends BaseEntityBlock {
     @Override
     public void onBlockExploded(BlockState state, Level level, BlockPos pos, net.minecraft.world.level.Explosion explosion) {
         if (level.getBlockEntity(pos) instanceof MachineBlockEntity machine
-                && (machine.hasUnreadableBottleCrateSnapshot() || machine.hasUnreadableChestSnapshot() || machine.hasUnreadableB04StorageCovers())) return;
+                && (machine.hasUnreadableSurvivalSteamState() || machine.hasUnreadableBottleCrateSnapshot() || machine.hasUnreadableChestSnapshot() || machine.hasUnreadableB04StorageCovers())) return;
         if (!level.isClientSide && isMaterialChest() && level.getBlockEntity(pos) instanceof MachineBlockEntity host) {
             host.applyChestLockerExplosion(level.random);
         }
@@ -804,6 +812,11 @@ public class MachineBlock extends BaseEntityBlock {
     protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moving) {
         if (!state.is(replacement.getBlock()) && !level.isClientSide
             && level.getBlockEntity(pos) instanceof MachineBlockEntity machine) {
+            // Forced replacement must not export stale contents or covers from a rejected owner.
+            if (machine.hasUnreadableSurvivalSteamState()) {
+                super.onRemove(state, level, pos, replacement, moving);
+                return;
+            }
             // B04: consume the one-instance removal owner before any cover cleanup so cached
             // handlers are disabled before dropCovers callbacks run.
             if (machine.massStorageRemoval() != null) {
@@ -851,7 +864,7 @@ public class MachineBlock extends BaseEntityBlock {
         super.onRemove(state, level, pos, replacement, moving);
     }
 
-    private boolean isSurvivalSteam() { return entry != null && (entry.legacyId() == 1102 || entry.legacyId() == 1202); }
+    private boolean isSurvivalSteam() { return entry != null && (entry.legacyId() == 1102 || entry.legacyId() == 1199 || entry.legacyId() == 1202); }
 
     private boolean isChest() {
         return CatalogChestRuntime.handles(entry);

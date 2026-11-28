@@ -315,7 +315,9 @@ The current implementation does not promise conversion of 1.7.10 NBT.
 - machine-specific EU/RU/HU production, consumption and conversion;
 - overcharge/overspeed shock, fire, explosion and structural consequences;
 - HU temperature, boiler calcification and material limits;
-- optional FE/Flux and other external compatibility adapters.
+- optional FE/Flux and other external compatibility adapters (1.7.10 vs 1.21.1
+  API divergence is recorded in
+  [LEGACY_MODERN_API_DIVERGENCE.md](LEGACY_MODERN_API_DIVERGENCE.md)).
 
 Each item requires a selected gameplay task and exact legacy inspection before
 implementation.

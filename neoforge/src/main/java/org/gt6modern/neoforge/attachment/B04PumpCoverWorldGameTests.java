@@ -306,50 +306,86 @@ public final class B04PumpCoverWorldGameTests {
     }
 
     @GameTest(template=TEMPLATE, timeoutTicks=100, batch="b04_pump")
-    public static void b04pump_wood_pipe_rejects_overtemperature_lava(GameTestHelper helper) {
-        safetyMatrix(helper, 26002, new FluidStack(Fluids.LAVA, 500), false);
+    public static void b04pump_wood_pipe_accepts_lava_and_conserves_through_overheat(GameTestHelper helper) {
+        safetyMatrix(helper, 26002, new FluidStack(Fluids.LAVA, 500), 0, true);
     }
 
     @GameTest(template=TEMPLATE, timeoutTicks=100, batch="b04_pump")
-    public static void b04pump_wood_pipe_rejects_gas_below_temperature_limit(GameTestHelper helper) {
-        safetyMatrix(helper, 26002, registeredFluid("gt6modern:air", 500), false);
+    public static void b04pump_wood_pipe_accepts_air_and_conserves_gas_leak(GameTestHelper helper) {
+        safetyMatrix(helper, 26002, registeredFluid("gt6modern:air", 500), 8, false);
     }
 
     @GameTest(template=TEMPLATE, timeoutTicks=100, batch="b04_pump")
     public static void b04pump_bronze_gasproof_pipe_accepts_air(GameTestHelper helper) {
-        safetyMatrix(helper, 26122, registeredFluid("gt6modern:air", 500), true);
+        safetyMatrix(helper, 26122, registeredFluid("gt6modern:air", 500), 0, false);
     }
 
     @GameTest(template=TEMPLATE, timeoutTicks=100, batch="b04_pump")
-    public static void b04pump_bronze_pipe_rejects_acid(GameTestHelper helper) {
-        safetyMatrix(helper, 26122, registeredFluid("gt6modern:sulfuric_acid", 500), false);
+    public static void b04pump_bronze_pipe_accepts_acid_and_conserves_corrosion(GameTestHelper helper) {
+        safetyMatrix(helper, 26122, registeredFluid("gt6modern:sulfuric_acid", 500), 16, true);
     }
 
     @GameTest(template=TEMPLATE, timeoutTicks=100, batch="b04_pump")
     public static void b04pump_infinity_acidproof_pipe_accepts_acid(GameTestHelper helper) {
-        safetyMatrix(helper, 26604, registeredFluid("gt6modern:sulfuric_acid", 500), true);
+        safetyMatrix(helper, 26604, registeredFluid("gt6modern:sulfuric_acid", 500), 0, false);
     }
 
-    private static void safetyMatrix(GameTestHelper helper, int id, FluidStack payload, boolean accepted) {
+    private static void safetyMatrix(GameTestHelper helper, int id, FluidStack payload, int leakCap, boolean mayRemove) {
         Fixture f = new Fixture(helper); var pos = f.origin;
         f.set(pos, state("gt6modern:transport/fluid_pipe/" + id)); f.set(pos.west(), state(DRUM));
         var host = f.level.getBlockEntity(pos); installPump(f.actor, host, Direction.WEST, pump(12020), 12020);
         var source = fluid(f.level, pos.west(), Direction.EAST); var target = fluid(f.level, pos, Direction.UP);
-        Probe[] probe = new Probe[1];
+        var identity = payload.copy();
+        identity.set(DataComponents.CUSTOM_NAME, Component.literal("b04-pump-" + id + "-" + java.util.UUID.randomUUID()));
+        var component = new CompoundTag(); component.putString("case", "b04-pump-" + id);
+        identity.set(DataComponents.CUSTOM_DATA, CustomData.of(component));
+        var pool = org.gt6modern.neoforge.machine.EnderGarbageFluidPool.get(f.level);
+        long baseline = poolQuantity(pool, identity);
+        Probe[] probe = new Probe[1]; boolean[] moved = {false};
         helper.startSequence().thenIdle(3).thenExecute(() -> {
-            int[] expected = {0}; boolean[] seeded = {false};
+            int[] expectedDebit = {0}, beforeSource = {0}, beforeStored = {0}; long[] beforePool = {0};
+            boolean[] seeded = {false}, wasCurrent = {false};
             probe[0] = new Probe(helper, 41, tick -> {
                 if (!seeded[0]) {
-                    require(source.fill(payload, IFluidHandler.FluidAction.EXECUTE) == 500, "actual proof source accepts fixture");
+                    require(target.fill(identity, IFluidHandler.FluidAction.SIMULATE) > 0, "catalog pipe simulates admission " + id);
+                    require(source.fill(identity, IFluidHandler.FluidAction.EXECUTE) == 500, "actual source accepts component fixture");
                     seeded[0] = true;
                 }
-                if (accepted && Math.floorMod(tick, 20) == 5) expected[0] += Math.min(250, 500 - expected[0]);
+                wasCurrent[0] = f.level.getBlockEntity(pos) == host && !host.isRemoved();
+                beforeSource[0] = amount(source); expectedDebit[0] = 0;
+                beforeStored[0] = wasCurrent[0] ? amount(target) : 0;
+                beforePool[0] = poolQuantity(pool, identity);
+                if (wasCurrent[0] && beforeSource[0] > 0 && Math.floorMod(tick, 20) == 5) {
+                    int offered = Math.min(250, beforeSource[0]);
+                    expectedDebit[0] = target.fill(identity.copyWithAmount(offered), IFluidHandler.FluidAction.SIMULATE);
+                }
             }, tick -> {
-                require(amount(target) == expected[0] && amount(source) == 500 - expected[0], "original material proof admission " + id);
-                require(f.level.getBlockEntity(pos) == host, "rejected media must not bypass safety and destroy the pipe");
-                if (expected[0] > 0) require(FluidStack.isSameFluidSameComponents(payload, target.getFluidInTank(0)), "accepted proof medium identity");
+                int sourceAmount = amount(source);
+                require(sourceAmount == beforeSource[0] - expectedDebit[0], "natural phase-5 Pump source debit " + id);
+                if (expectedDebit[0] > 0) moved[0] = true;
+                boolean current = f.level.getBlockEntity(pos) == host && !host.isRemoved();
+                int stored = current ? amount(target) : 0;
+                long recovered = poolQuantity(pool, identity) - baseline;
+                require(sourceAmount + stored + recovered == 500, "source, pipe and pool conserve complete payload " + id);
+                if (sourceAmount > 0) require(FluidStack.isSameFluidSameComponents(identity, source.getFluidInTank(0)), "source components " + id);
+                if (stored > 0) require(FluidStack.isSameFluidSameComponents(identity, target.getFluidInTank(0)), "pipe components " + id);
+                if (!mayRemove) require(current, "non-destructive case retains host " + id);
+                if (!current) require(mayRemove && recovered == 500 - sourceAmount, "destruction recovers remaining fluid " + id);
+                if (wasCurrent[0] && current) require(poolQuantity(pool, identity) - beforePool[0]
+                    == Math.min(leakCap, beforeStored[0] + expectedDebit[0]), "exact natural per-tick leak cap " + id);
             });
-        }).thenWaitUntil(() -> probe[0].await()).thenSucceed();
+        }).thenWaitUntil(() -> probe[0].await()).thenExecute(() -> {
+            require(moved[0], "natural Pump actually admitted payload " + id);
+            if (leakCap > 0) require(poolQuantity(pool, identity) > baseline, "leak or corrosion reached pool " + id);
+            if (leakCap == 0 && !mayRemove) require(poolQuantity(pool, identity) == baseline, "proof prevents leakage " + id);
+        }).thenSucceed();
+    }
+
+    static long poolQuantity(org.gt6modern.neoforge.machine.EnderGarbageFluidPool pool, FluidStack identity) {
+        long result = 0;
+        for (int i = 0; i < pool.getTanks(); i++)
+            if (FluidStack.isSameFluidSameComponents(pool.getFluidInTank(i), identity)) result += pool.getQuantityInTank(i);
+        return result;
     }
 
     @GameTest(template=TEMPLATE, timeoutTicks=180, batch="b04_pump")

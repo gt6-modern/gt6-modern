@@ -1409,3 +1409,120 @@ molten alloy/seed, machines and energy are supplied boundaries, not acquisition.
 [The stage report](reports/B02-REDSTONE-CRYSTAL-SUPPLY-2026-10-27.md) tracks concrete methods and pending gates.
 This checkpoint is not a native/full-CI pass or complete B01 survival closure;
 B00 remains complete and broad B05/B07 cryo-tower work is outside this scope.
+
+### B04 catalog fluid-pipe contact thermal damage (2026-10-29)
+
+`KEEP_LOGIC` / `REWRITE_PLATFORM`: pinned
+`gregapi/tileentity/connectors/MultiTileEntityPipeFluid.onEntityCollidedWithBlock`
+(line 460), `gregapi/util/UT.Entities.applyTemperatureDamage` (2983–2986), and
+heat/frost hazmat membership (2868–2878) map to
+`CatalogFluidPipeThermalState.contactDamage`,
+`CatalogFluidPipeRuntime.entityInside`, and the fluid branch of
+`CatalogTransportBlock.entityInside`. The existing 168 contact-enabled and 112
+non-contact definitions are unchanged. Collision consumes D171's retained
+observation; it never ticks flow, drains contents or changes persistence.
+Only currently reachable unfoamed catalog pipes are covered. Leakage, meltdown,
+foam and complete B04 acceptance are not claimed. Evidence and platform damage
+source boundary: `reports/B04-PIPE-CONTACT-SCOPE-2026-10-29.md`.
+
+### B04 gas-leak functional stage (2026-10-29)
+
+- `MultiTileEntityPipeFluid.fill:463–486` → NativeTransportRuntime.accepts:
+  KEEP_LOGIC for gas-tightness admission; other hazard guards remain open parity.
+- `MultiTileEntityPipeFluid.onServerTickPre:296–300` →
+  CatalogFluidPipeRuntime.tickServer/leakGasChannel/gasLeakEffects and
+  CatalogFluidPipeThermalState.gasLeakDamage: KEEP_LOGIC for 8 mB per channel,
+  ordered temperature observation, transfer accounting and multiplier 2/cap 10;
+  REWRITE_PLATFORM for loaded-host authority, bounded entity box and thermal armor.
+- `CS.GarbageGT.trash:1419–1445` → existing EnderGarbageFluidPool.deposit:
+  TRANSLATE_MODEL for component-preserving transactional deposit and exact rejection
+  rollback. Ordinary removal drainDiscard is explicitly outside this stage.
+
+Candidate evidence and exact remaining boundaries:
+`reports/B04-FLUID-PIPE-GAS-LEAK-STAGE-2026-10-29.md`.
+
+### B04 ordinary catalog fluid-pipe removal recovery (2026-10-29)
+
+- `MultiTileEntityPipeFluid.breakBlock:431–444`: KEEP_LOGIC for connected-neighbor
+  transfer followed by remainder recovery; existing modern neighbor iteration
+  and side/cover behavior are unchanged by this stage.
+- `CS.GarbageGT.trash:1419–1445`: TRANSLATE_MODEL through
+  CatalogFluidPipeRuntime.recoverRemovalRemainder and existing
+  EnderGarbageFluidPool.deposit, preserving full components and long accounting.
+- `CatalogTransportBlock.onRemove` remains the unchanged REWRITE_PLATFORM entry;
+  native survival-player removal exercises it rather than directly invoking only
+  the recovery helper.
+
+Scope, rejection boundary and receipts:
+`reports/B04-FLUID-PIPE-REMOVAL-RECOVERY-STAGE-2026-10-29.md`.
+
+### B04 fluid-pipe overtemperature (2026-10-30)
+
+- KEEP_LOGIC: MultiTileEntityPipeFluid.onServerTickPre:279–337 strict retained
+  overheat check after gas leakage, independent per-channel rng(100), all-tank
+  trash before replacement and immediate return. CatalogFluidPipeThermalState
+  owns the pure comparison; CatalogFluidPipeRuntime owns world sequencing.
+- REWRITE_PLATFORM: TileEntityBase01Root.setOnFire/setToFire:852–853 and
+  WD.burn/fire:702–723 map to six loaded neighbor candidates and ordinary FIRE.
+  Concrete IItemGT counterpart classes/three water identities and flammability
+  precedence are documented and exercised in the stage report.
+- TRANSLATE_MODEL: CS.GarbageGT disposal uses the existing component-preserving
+  EnderGarbageFluidPool and rollback helper; rejected recovery prevents melting.
+
+See `reports/B04-FLUID-PIPE-OVERTEMPERATURE-STAGE-2026-10-29.md`.
+
+## B04 plasma leakage candidate (2026-11-03)
+
+- `gregapi/tileentity/connectors/MultiTileEntityPipeFluid.java:279–337`,
+  `gregapi/data/FL.java:758–771,1092–1114`, and
+  `gregtech/loaders/a/Loader_Fluids.java:40–41` at pinned `3703e403`:
+  KEEP_LOGIC / TRANSLATE_MODEL. Catalog plasma is admitted independently of
+  PLASMA_PROOF; the immutable initial sample drives gas 8 mB then plasma 64 mB,
+  including plasma effect after gas empties the channel. Proofs suppress their
+  respective leaks, never the material temperature ceiling. Existing per-channel
+  overtemperature and distribution follow both branches.
+- `UT.Entities.applyTemperatureDamage` (`gregapi/util/UT.java:2980–2986`):
+  REWRITE_PLATFORM with the existing loaded-world box, protection and capped
+  effect. Two attempted branches retain ordinary Minecraft hurt cooldown.
+- Existing full-component TransferSession/pool ownership is reused; rejected
+  debits restore exactly and suppress that branch's effect/throughput. This
+  modern rejection case is distinct from a successful zero remainder.
+  Candidate evidence/status: [stage report](reports/B04-FLUID-PIPE-PLASMA-LEAK-STAGE-2026-10-30.md).
+  This candidate does not close B04, acid/magic effects, foam or MP01.
+
+## B04 catalog fluid-pipe acid candidate (2026-11-03)
+
+- `MultiTileEntityPipeFluid.java:279–337` at pinned `3703e403`: KEEP_LOGIC /
+  TRANSLATE_MODEL. Acid admission is independent of ACID_PROOF; original channel
+  sample drives up to 16 mB acid disposal after gas/plasma and before overheat.
+  Acid corrosion recovers every remaining full-component channel before air
+  replacement; rejected modern pool ownership restores its debit.
+- `gregapi/util/UT.java:2989–2996` and `gregapi/damage/DamageSourceChem.java`:
+  REWRITE_PLATFORM. ChemicalPipeDamage applies 2 armor-sensitive damage and
+  extends poison by 200 ticks at amplifier 1, with creative, exact Skeleton and
+  complete matching biochem/universal equipment protection. Fluid source supply
+  does not establish survival acid acquisition. Stage evidence is in
+  `reports/B04-FLUID-PIPE-ACID-LEAK-STAGE-2026-11-03.md`; B04 remains incomplete.
+
+
+## B02 instrument source handoff — 2026-11-05
+
+Current source snapshot: main `58d69e6640049c964ef83f22123d44ab757729d2`; scope
+[#588](https://github.com/gt6-modern/gt6-modern/pull/588). Preserve the historical
+2026-10-23 B04 entry; this adds its later B02 manufacturing delivery evidence.
+At pinned legacy `3703e40308c8c030763fd6297dea8b210d2a77b1`,
+[MultiItemRandomTools L534/L536](https://github.com/GregTech6/gregtech6/blob/3703e40308c8c030763fd6297dea8b210d2a77b1/src/main/java/gregtech/items/MultiItemRandomTools.java#L534)
+and [MultiItemTechnological L448](https://github.com/GregTech6/gregtech6/blob/3703e40308c8c030763fd6297dea8b210d2a77b1/src/main/java/gregtech/items/MultiItemTechnological.java#L448)
+map10000/10003/12141 manufacturing as **TRANSLATE_MODEL** to the existing
+B02ToolManufacturingRecipeProvider/source-recipe adapters. **KEEP_LOGIC**:
+literal patterns, representable mercury/copper alternatives, distinct fine
+copper electrometer wire versus compact LV tin wire, galvanized-steel parts
+and legal circuit-tier matching. Provider test
+[thermometerKeepsLiteralPatternAndExactAvailableIngredients](https://github.com/gt6-modern/gt6-modern/blob/58d69e6640049c964ef83f22123d44ab757729d2/neoforge/src/test/java/org/gt6modern/neoforge/data/B02ToolManufacturingRecipeProviderTest.java#L237)
+and [electricalInstrumentsKeepDistinctWiresAlloysAndCircuitTier](https://github.com/gt6-modern/gt6-modern/blob/58d69e6640049c964ef83f22123d44ab757729d2/neoforge/src/test/java/org/gt6modern/neoforge/data/B02ToolManufacturingRecipeProviderTest.java#L258)
+assert these generated contracts; actual paid B04 consumers and final #527/#529
+receipts are linked in the [bounded B02 appendix](reports/B02-CLOSURE-EVIDENCE-2026-10-29.md#bounded-evidence-reconciliation--2026-11-05)
+and the [current parity handoff](PARITY_MATRIX.md#b02-instrument-manufacturing-handoff--2026-11-05).
+Supplied refined inputs/T6/chemistry do not prove full survival acquisition.
+No new runtime change/test run or package closure; #537 remains deferred and
+#519's long native gate remains WAIVED, never PASS.

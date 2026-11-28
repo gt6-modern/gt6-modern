@@ -188,6 +188,10 @@ public final class CatalogTransportBlock extends BaseEntityBlock {
             if (runtime != null) {
                 runtime.entityInside(entity);
             }
+            CatalogFluidPipeRuntime fluid = transport.fluidPipeRuntime();
+            if (fluid != null) {
+                fluid.entityInside(transport, entity);
+            }
         }
     }
 

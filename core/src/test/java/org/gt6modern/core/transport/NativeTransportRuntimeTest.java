@@ -56,10 +56,10 @@ class NativeTransportRuntimeTest {
         assertTrue(wood.accepts(new TransportMediumProperties(
             300, false, false, false, false
         )));
-        assertFalse(wood.accepts(new TransportMediumProperties(
+        assertTrue(wood.accepts(new TransportMediumProperties(
             341, false, false, false, false
         )));
-        assertFalse(wood.accepts(new TransportMediumProperties(
+        assertTrue(wood.accepts(new TransportMediumProperties(
             300, true, false, false, false
         )));
 
@@ -73,6 +73,41 @@ class NativeTransportRuntimeTest {
             new EnergyPacket(StarterEnergyTypes.ELECTRICITY, 32, 1), false
         ));
     }
+    @Test
+    void gasAdmissionChangesOnlyCatalogPipesAndKeepsOtherHazardGuards() {
+        int nonProof = 0;
+        for (var entry : CompleteTransportCatalog.loadDefault().entries()) {
+            var runtime = new NativeTransportRuntime(entry);
+            if (entry.kind() != TransportKind.FLUID_PIPE) {
+                assertFalse(runtime.accepts(new TransportMediumProperties(300, true, false, false, false)));
+            } else if (!entry.hasFlag("GAS_PROOF")) {
+                nonProof++;
+                assertTrue(runtime.accepts(new TransportMediumProperties(329, true, false, false, false)));
+                assertTrue(runtime.accepts(new TransportMediumProperties(341, true, false, false, false)));
+                assertTrue(runtime.accepts(new TransportMediumProperties(329, true, true, false, false)));
+                assertTrue(runtime.accepts(new TransportMediumProperties(329, true, false, true, false)));
+                assertFalse(runtime.accepts(new TransportMediumProperties(329, true, false, false, true)));
+            }
+        }
+        assertEquals(14, nonProof);
+    }
+
+    @Test
+    void plasmaAdmissionAcrossCatalogRetainsKindAcidAndMagicGuards() {
+        int pipes = 0;
+        int proof = 0;
+        for (var entry : CompleteTransportCatalog.loadDefault().entries()) {
+            var runtime = new NativeTransportRuntime(entry);
+            boolean pipe = entry.kind() == TransportKind.FLUID_PIPE;
+            assertEquals(pipe, runtime.accepts(new TransportMediumProperties(10000, true, false, true, false)), entry.id().toString());
+            assertEquals(pipe, runtime.accepts(new TransportMediumProperties(10000, true, true, true, false)));
+            assertEquals(pipe && entry.hasFlag("MAGIC_PROOF"), runtime.accepts(new TransportMediumProperties(10000, true, false, true, true)));
+            if (pipe) { pipes++; if (entry.hasFlag("PLASMA_PROOF")) proof++; }
+        }
+        assertEquals(280, pipes);
+        assertEquals(49, proof);
+    }
+
     @Test
     void laserAdapterPreservesPacketWithoutLoss() {
         CompleteTransportCatalog catalog = CompleteTransportCatalog.loadDefault();

@@ -1,5 +1,13 @@
 {
   "variants": {
+    "facing=down,machine_state=active": {
+      "model": "gt6modern:block/machine/burning_box_generator/9108_active",
+      "x": 90
+    },
+    "facing=down,machine_state=idle": {
+      "model": "gt6modern:block/machine/burning_box_generator/9108",
+      "x": 90
+    },
     "facing=east,machine_state=active": {
       "model": "gt6modern:block/machine/burning_box_generator/9108_active",
       "y": 90
@@ -21,6 +29,14 @@
     "facing=south,machine_state=idle": {
       "model": "gt6modern:block/machine/burning_box_generator/9108",
       "y": 180
+    },
+    "facing=up,machine_state=active": {
+      "model": "gt6modern:block/machine/burning_box_generator/9108_active",
+      "x": 270
+    },
+    "facing=up,machine_state=idle": {
+      "model": "gt6modern:block/machine/burning_box_generator/9108",
+      "x": 270
     },
     "facing=west,machine_state=active": {
       "model": "gt6modern:block/machine/burning_box_generator/9108_active",
