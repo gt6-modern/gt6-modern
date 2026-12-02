@@ -22,6 +22,14 @@ The legacy GT6 source tree is a read-only behavioral specification. Do **not** c
 
 Pin the exact NeoForge/Gradle dependency versions chosen during T000 and record them in the repository. Do not silently upgrade them during unrelated tasks.
 
+## Local machine overlay (`AGENTS.local.md`)
+
+`AGENTS.local.md` at the repository root holds **this machine only** instructions: local build routes, container/proxy setup, background-job handling, and the gate commands that work here.
+
+- It is **git-ignored and must never be committed**.
+- It is **subordinate** to this file: it may refine how to run the work locally, but cannot relax the mission, licenses, architecture boundary, or review/merge gates. On conflict, this file wins.
+- Content useful to another checkout belongs in `AGENTS.md` or `docs/`, not in the overlay.
+
 ## Source-of-truth hierarchy
 
 When sources disagree, use this order:

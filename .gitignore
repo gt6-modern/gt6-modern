@@ -28,3 +28,6 @@ tmp_out_energy/
 # .superpowers/ 临时会话产物不入库；仅已跟踪的历史报告保留（docs/topics/REPO-HOUSEKEEPING.md）
 .superpowers/*
 !.superpowers/*.md
+
+# 本机专用 agent 说明，永不入库
+AGENTS.local.md
