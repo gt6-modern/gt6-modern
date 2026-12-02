@@ -1,0 +1,73 @@
+{
+  "format": "PXL",
+  "version": 1,
+  "encoding": "char",
+  "width": 16,
+  "height": 16,
+  "palette": [
+    "E5E5E5FF",
+    "CFCFCFFF",
+    "B9B8B9FF",
+    "FBFBFBFF",
+    "B9B9B9FF",
+    "FCFBFBFF",
+    "FCFCFCFF",
+    "E6E6E6FF",
+    "CFCFD0FF",
+    "BAB9B9FF",
+    "B8B9B8FF",
+    "FCFCFBFF",
+    "E6E5E5FF",
+    "B8B8B8FF",
+    "E5E5E4FF",
+    "CECECEFF",
+    "E4E4E5FF",
+    "CECDCDFF",
+    "B8B8B7FF",
+    "FAFAFBFF",
+    "B8B7B8FF",
+    "FAFAFAFF",
+    "E4E4E3FF",
+    "F9FAFAFF",
+    "E4E3E4FF",
+    "CDCECEFF",
+    "E3E3E3FF",
+    "CDCDCDFF",
+    "B7B7B7FF",
+    "F9F9F9FF",
+    "F8F9F9FF",
+    "B6B7B6FF",
+    "CCCCCCFF"
+  ],
+  "layers": [
+    {
+      "name": "mask",
+      "blend": "normal",
+      "ops": [
+        {
+          "op": "grid",
+          "x": 0,
+          "y": 0,
+          "grid": [
+            "0123014501467895",
+            "1A30123014BC1430",
+            "D301A30125014301",
+            "3EFD301A3014301A",
+            "GFD3EFD30123EFD6",
+            "HIJGFD301AJGFDBC",
+            "KLMHI3EFDLMHI501",
+            "NOPKJGFDNOPK3014",
+            "QRSLMHILQRS30125",
+            "RSNOPKTQRS301A30",
+            "SLQRSUQRS3EFD301",
+            "TQRSLQRVJGFD301A",
+            "QRSNOWVLMHI3EFD3",
+            "RVLQRSNOPKJGFD30",
+            "VTQRSLQRSLMHI3EF",
+            "UQRSTQRSNOPKJGFD"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -424,8 +424,8 @@
   ],
   "render_type": "minecraft:cutout_mipped",
   "textures": {
-    "base": "gt6modern:block/material_family/dull/casingmachine",
-    "overlay": "gt6modern:block/material_family/dull/casingmachine_overlay",
+    "base": "gt6modern:block/material_family/casingmachine",
+    "overlay": "gt6modern:block/material_family/casingmachine_overlay",
     "particle": "#base"
   }
 }

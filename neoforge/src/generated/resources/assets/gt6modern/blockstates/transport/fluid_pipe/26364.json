@@ -1,7 +1,57 @@
 {
-  "variants": {
-    "": {
-      "model": "gt6modern:block/transport/fluid_pipe/26364"
+  "multipart": [
+    {
+      "apply": {
+        "model": "gt6modern:block/transport/_shell/16_center"
+      }
+    },
+    {
+      "apply": {
+        "model": "gt6modern:block/transport/_shell/16_arm_down"
+      },
+      "when": {
+        "down": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "gt6modern:block/transport/_shell/16_arm_up"
+      },
+      "when": {
+        "up": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "gt6modern:block/transport/_shell/16_arm_north"
+      },
+      "when": {
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "gt6modern:block/transport/_shell/16_arm_south"
+      },
+      "when": {
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "gt6modern:block/transport/_shell/16_arm_west"
+      },
+      "when": {
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "gt6modern:block/transport/_shell/16_arm_east"
+      },
+      "when": {
+        "east": "true"
+      }
     }
-  }
+  ]
 }

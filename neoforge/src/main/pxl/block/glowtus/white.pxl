@@ -1,0 +1,64 @@
+{
+  "format": "PXL",
+  "version": 1,
+  "encoding": "char",
+  "width": 16,
+  "height": 16,
+  "palette": [
+    "0A5B0AFF",
+    "119E11FF",
+    "0F870FFF",
+    "0C6D0CFF",
+    "EDEDEDFF",
+    "9D9E9EFF",
+    "CECDCDFF",
+    "FDFDFDFF",
+    "C3C4C3FF",
+    "CACBCBFF",
+    "ADAEADFF",
+    "A09F9FFF",
+    "C3C3C3FF",
+    "FFFF59FF",
+    "DEDEDEFF",
+    "CFCFCFFF",
+    "CBCBCBFF",
+    "C8C8C9FF",
+    "DDDDDDFF",
+    "B7B8B8FF",
+    "8D8C8DFF",
+    "ABABACFF",
+    "D1D1D1FF",
+    "8C8C8CFF"
+  ],
+  "layers": [
+    {
+      "name": "mask",
+      "blend": "normal",
+      "ops": [
+        {
+          "op": "grid",
+          "x": 0,
+          "y": 0,
+          "grid": [
+            "................",
+            "................",
+            "....000...000...",
+            "...01110.01110..",
+            "...02220.01210..",
+            "..012210.022220.",
+            "..0133245622220.",
+            "..01224789A3210.",
+            "..0122BCDEF2210.",
+            "..0132GHIJK2210.",
+            "..01222LMN23210.",
+            "...02321212210..",
+            "...01121313210..",
+            "....001133200...",
+            "......00000.....",
+            "................"
+          ]
+        }
+      ]
+    }
+  ]
+}

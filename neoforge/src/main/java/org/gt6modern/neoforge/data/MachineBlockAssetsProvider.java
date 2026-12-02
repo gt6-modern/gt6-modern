@@ -50,7 +50,7 @@ public final class MachineBlockAssetsProvider implements DataProvider {
             if (Gt6Blocks.isTreeHole(entry) || Gt6Blocks.isSapBag(entry)) continue; // Specialized CC0 tree geometry provider.
             // D188 / #496: no generated blockstate/model/item model for a row the generator
             // marked as not ported; its historical PNGs stay in the tree.
-            if (!entry.isModernRegistrationEligible()) continue;
+            if (!Gt6Blocks.ownsItsCatalogShell(entry)) continue;
             ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
                 entry.id().namespace(), entry.id().path()
             );
@@ -478,11 +478,12 @@ public final class MachineBlockAssetsProvider implements DataProvider {
     static JsonObject materialStorageModel(org.gt6modern.core.machine.MaterialStorageVariant variant) {
         JsonObject model = variant.bookshelf() ? bookshelfModelJson("oak") : bottleCrateModel("oak");
         String set = CompleteMaterialAppearance.require(variant.materialId()).textureSet().toLowerCase(java.util.Locale.ROOT);
-        String texture = "gt6modern:block/material_family/" + set + "/casingmachine";
+        String texture = MaterialFamilyTextures.blockLocation(set, "casingmachine");
         JsonObject textures = model.getAsJsonObject("textures");
         textures.remove("wood");
         textures.addProperty("base", texture);
-        textures.addProperty("overlay", texture + "_overlay");
+        textures.addProperty("overlay",
+            MaterialFamilyTextures.blockLocation(set, "casingmachine_overlay"));
         textures.addProperty("particle", "#base");
         model.addProperty("render_type", "minecraft:cutout_mipped");
         JsonArray layers = new JsonArray();
@@ -1469,9 +1470,16 @@ public final class MachineBlockAssetsProvider implements DataProvider {
      * H03 S9 batch 2: multiblock main/controller rows (TileEntityBase10MultiBlockBase,
      * NBT_TEXTURE -> machines/multiblockmains/&lt;name&gt;): tank wood 17001, tank metal
      * 17002-17007/17022-17027/17042-17047/17062-17067 (every 3x3x3 and 5x5x5 tier shares
-     * the tankmetal set), crucibles 17302-17312, von Neumann-style Graagg aggregator 17996,
+     * the tank_metal set), crucibles 17302-17312, von Neumann-style Graagg aggregator 17996,
      * logistics core 17997, lightning rod 17998, bedrock drill controller 17999.
      * The aneutronic fusion power cells 14600/14601 use the iconset cubes instead.
+     *
+     * <p>Directory names are snake_case per #403 / the AGENTS.md resource-path rule, so they
+     * no longer mirror the legacy {@code NBT_TEXTURE} spelling: {@code largeheatexchanger}
+     * lives at {@code large_heat_exchanger}, and so on. The legacy name stays traceable
+     * through {@code ASSET_PROVENANCE.md}, which records the legacy path per file. Two sets
+     * keep a single-token name because they are single words: {@code crucible} and
+     * {@code vondagraagg}.</p>
      */
     private static final Map<Integer, String> S9_MULTIBLOCK_MAINS = buildS9MultiBlockMains();
 
@@ -1491,24 +1499,26 @@ public final class MachineBlockAssetsProvider implements DataProvider {
 
     private static Map<Integer, String> buildS9MultiBlockMains() {
         Map<Integer, String> map = new java.util.HashMap<>();
-        map.put(17001, "tankwood");
-        for (int i = 17002; i <= 17007; i++) map.put(i, "tankmetal");
-        for (int i = 17022; i <= 17027; i++) map.put(i, "tankmetal");
-        for (int i = 17042; i <= 17047; i++) map.put(i, "tankmetal");
-        for (int i = 17062; i <= 17067; i++) map.put(i, "tankmetal");
+        map.put(17001, "tank_wood");
+        for (int i = 17002; i <= 17007; i++) map.put(i, "tank_metal");
+        for (int i = 17022; i <= 17027; i++) map.put(i, "tank_metal");
+        for (int i = 17042; i <= 17047; i++) map.put(i, "tank_metal");
+        for (int i = 17062; i <= 17067; i++) map.put(i, "tank_metal");
         for (int i : new int[]{17302, 17303, 17304, 17305, 17306, 17307, 17309, 17312}) map.put(i, "crucible");
         map.put(17996, "vondagraagg");
-        map.put(17997, "logisticscore");
-        map.put(17998, "lightningrod");
-        map.put(17999, "bedrockdrill");
-        // Multiblock energy mains: NBT_TEXTURE names, legacy spelling (no underscores). The
-        // large boiler 17201-17205 belongs to its own branch and is added there.
-        map.put(17197, "largeheatexchanger");
-        // The large boiler 17201-17205 (MultiTileEntityLargeBoiler, NBT_TEXTURE "largeboiler").
-        for (int i = 17201; i <= 17205; i++) map.put(i, "largeboiler");
-        for (int i = 17211; i <= 17214; i++) map.put(i, "largeturbine");
-        for (int i = 17221; i <= 17224; i++) map.put(i, "largedynamo");
-        for (int i = 17231; i <= 17234; i++) map.put(i, "gasturbine");
+        map.put(17997, "logistics_core");
+        map.put(17998, "lightning_rod");
+        map.put(17999, "bedrock_drill");
+        // Multiblock energy mains. Directory names are snake_case (#403), not the legacy
+        // NBT_TEXTURE spelling. The large boiler 17201-17205 belongs to its own branch and is
+        // added there.
+        map.put(17197, "large_heat_exchanger");
+        // The large boiler 17201-17205 (MultiTileEntityLargeBoiler, legacy NBT_TEXTURE
+        // "largeboiler").
+        for (int i = 17201; i <= 17205; i++) map.put(i, "large_boiler");
+        for (int i = 17211; i <= 17214; i++) map.put(i, "large_turbine");
+        for (int i = 17221; i <= 17224; i++) map.put(i, "large_dynamo");
+        for (int i = 17231; i <= 17234; i++) map.put(i, "gas_turbine");
         return Map.copyOf(map);
     }
 
@@ -1534,26 +1544,26 @@ public final class MachineBlockAssetsProvider implements DataProvider {
 
     private static Map<Integer, String> buildS9Parts() {
         Map<Integer, String> map = new java.util.HashMap<>();
-        map.put(18000, "multiblockparts/firebricks/0");
-        map.put(18001, "multiblockparts/woodwall/0");
-        for (int i = 18002; i <= 18012; i++) map.put(i, "multiblockparts/metalwall/0");
-        for (int i = 18022; i <= 18032; i++) map.put(i, "multiblockparts/metalwalldense/0");
+        map.put(18000, "multiblockparts/fire_bricks/0");
+        map.put(18001, "multiblockparts/wood_wall/0");
+        for (int i = 18002; i <= 18012; i++) map.put(i, "multiblockparts/metal_wall/0");
+        for (int i = 18022; i <= 18032; i++) map.put(i, "multiblockparts/metal_wall_dense/0");
         for (int i = 18040; i <= 18045; i++) map.put(i, "multiblockparts/coil/0");
-        map.put(18100, "multiblockparts/centrifugeparts/0");
-        map.put(18101, "multiblockparts/heatacceptor/0");
-        map.put(18102, "multiblockparts/distillationtowerparts/0");
-        map.put(18103, "multiblockparts/bedrockdrill/0");
-        map.put(18104, "multiblockparts/lightningrod/0");
-        map.put(18105, "multiblockparts/electrolyzerparts/0");
-        map.put(18106, "multiblockparts/sluiceparts/0");
-        map.put(18107, "multiblockparts/crusherwheels/0");
-        map.put(18108, "multiblockparts/shredderblades/0");
-        map.put(18200, "multiblockparts/processorversatile/0");
-        map.put(18201, "multiblockparts/processorlogic/0");
-        map.put(18202, "multiblockparts/processorcontrol/0");
-        map.put(18203, "multiblockparts/processorstorage/0");
-        map.put(18204, "multiblockparts/processorconversion/0");
-        map.put(18299, "multiblockparts/ventilationunit/0");
+        map.put(18100, "multiblockparts/centrifuge_parts/0");
+        map.put(18101, "multiblockparts/heat_acceptor/0");
+        map.put(18102, "multiblockparts/distillation_tower_parts/0");
+        map.put(18103, "multiblockparts/bedrock_drill/0");
+        map.put(18104, "multiblockparts/lightning_rod/0");
+        map.put(18105, "multiblockparts/electrolyzer_parts/0");
+        map.put(18106, "multiblockparts/sluice_parts/0");
+        map.put(18107, "multiblockparts/crusher_wheels/0");
+        map.put(18108, "multiblockparts/shredder_blades/0");
+        map.put(18200, "multiblockparts/processor_versatile/0");
+        map.put(18201, "multiblockparts/processor_logic/0");
+        map.put(18202, "multiblockparts/processor_control/0");
+        map.put(18203, "multiblockparts/processor_storage/0");
+        map.put(18204, "multiblockparts/processor_conversion/0");
+        map.put(18299, "multiblockparts/ventilation_unit/0");
         return Map.copyOf(map);
     }
 
@@ -1751,13 +1761,14 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         return array;
     }
     private static JsonObject s9CrossingJson(String set) {
-        String base = "gt6modern:block/material_family/" + set + "/blocksolid";
+        String base = MaterialFamilyTextures.blockLocation(set, "blocksolid");
         JsonObject root = new JsonObject();
         root.addProperty("render_type", "minecraft:cutout_mipped");
         JsonObject textures = new JsonObject();
         textures.addProperty("particle", base);
         textures.addProperty("base", base);
-        textures.addProperty("overlay", base + "_overlay");
+        textures.addProperty("overlay",
+            MaterialFamilyTextures.blockLocation(set, "blocksolid_overlay"));
         root.add("textures", textures);
 
         int[][] boxes = {

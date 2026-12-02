@@ -1,0 +1,73 @@
+{
+  "format": "PXL",
+  "version": 1,
+  "encoding": "char",
+  "width": 16,
+  "height": 16,
+  "palette": [
+    "62A61DFF",
+    "57931AFF",
+    "67AF1EFF",
+    "396011FF",
+    "65AB1EFF",
+    "538D18FF",
+    "5C9C1BFF",
+    "375D10FF",
+    "70BE21FF",
+    "64AA1EFF",
+    "365B10FF",
+    "31530EFF",
+    "75C623FF",
+    "34580FFF",
+    "73C322FF",
+    "69B21FFF",
+    "74C522FF",
+    "60A31CFF",
+    "5B9A1BFF",
+    "3A6211FF",
+    "6CB720FF",
+    "437114FF",
+    "7ACF24FF",
+    "79CD24FF",
+    "5E9F1CFF",
+    "77CA23FF",
+    "5FA11CFF",
+    "5D9E1BFF",
+    "30510EFF",
+    "6DB920FF",
+    "385F10FF",
+    "6BB520FF",
+    "58951AFF"
+  ],
+  "layers": [
+    {
+      "name": "mask",
+      "blend": "normal",
+      "ops": [
+        {
+          "op": "grid",
+          "x": 0,
+          "y": 0,
+          "grid": [
+            "01.23..45..6.7.8",
+            "1..9.A..7B.CCD.A",
+            "0.62DEF.58.GH.E8",
+            "1..9.8I.84..C.8.",
+            ".F.6.EF.D86.H.E.",
+            ".E..B8I.8...IJ8.",
+            "DF.D.KF.9.L.6DH.",
+            "FE.K.6E.8.M.MD..",
+            "NH.4.AF.9.O..M2.",
+            "FP.K..E.7.M.78Q.",
+            "NR.4.S0.T.O.UM2.",
+            "6.8C6.4.89H81.QT",
+            "I.D9.8.8.8.DR.BV",
+            "8.8C.K.9.9.81.8.",
+            "I.C9J8.W.WDHR.Q.",
+            "H..Q.K.D.EDH..8."
+          ]
+        }
+      ]
+    }
+  ]
+}

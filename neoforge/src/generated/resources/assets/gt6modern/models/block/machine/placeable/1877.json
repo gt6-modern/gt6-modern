@@ -773,8 +773,8 @@
   ],
   "render_type": "minecraft:cutout_mipped",
   "textures": {
-    "base": "gt6modern:block/material_family/metallic/blocksolid",
-    "overlay": "gt6modern:block/material_family/metallic/blocksolid_overlay",
-    "particle": "gt6modern:block/material_family/metallic/blocksolid"
+    "base": "gt6modern:block/material_family/blocksolid_v2",
+    "overlay": "gt6modern:block/material_family/blocksolid_overlay",
+    "particle": "gt6modern:block/material_family/blocksolid_v2"
   }
 }

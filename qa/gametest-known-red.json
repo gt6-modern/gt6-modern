@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "note": "Known-red ledger for the GameTest lane (#389). Every entry names one failure the project has decided to live with, and says why: `testId`, the `message` that failure produces, an `attribution` and a `note`. A failure that is not listed here is a NEW red and fails `python qa/gametest_gate.py known-red`; an entry whose test no longer fails is STALE; and an entry whose test now fails with a DIFFERENT message is reported as DRIFTED and also fails, because a known red that changes reason is a new defect wearing an old name. So the ledger cannot quietly rot. Regenerate the evidence with `python qa/gametest_gate.py run --report-dir <dir>` and inspect with `python qa/gametest_gate.py known-red --actual <dir>/summary.json`.",
+  "attributions": {
+    "product-bug": "a real defect that is not fixed yet; the note must say what it is",
+    "stale-expectation": "the test still describes legacy behaviour that was deliberately changed",
+    "environment": "the fixture cannot run in the lane that produced the report"
+  },
+  "entries": []
+}

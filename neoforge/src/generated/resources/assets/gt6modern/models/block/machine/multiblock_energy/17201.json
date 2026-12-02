@@ -85,16 +85,16 @@
   ],
   "render_type": "minecraft:cutout_mipped",
   "textures": {
-    "back": "gt6modern:block/machine/multiblockmains/largeboiler/colored/side",
-    "bottom": "gt6modern:block/machine/multiblockmains/largeboiler/colored/bottom",
-    "front": "gt6modern:block/machine/multiblockmains/largeboiler/colored_front/side",
-    "overlay_back": "gt6modern:block/machine/multiblockmains/largeboiler/overlay/side",
-    "overlay_bottom": "gt6modern:block/machine/multiblockmains/largeboiler/overlay/bottom",
-    "overlay_front": "gt6modern:block/machine/multiblockmains/largeboiler/overlay_front/side",
-    "overlay_side": "gt6modern:block/machine/multiblockmains/largeboiler/overlay/side",
-    "overlay_top": "gt6modern:block/machine/multiblockmains/largeboiler/overlay/top",
-    "particle": "gt6modern:block/machine/multiblockmains/largeboiler/colored/side",
-    "side": "gt6modern:block/machine/multiblockmains/largeboiler/colored/side",
-    "top": "gt6modern:block/machine/multiblockmains/largeboiler/colored/top"
+    "back": "gt6modern:block/machine/multiblockmains/large_boiler/colored/side",
+    "bottom": "gt6modern:block/machine/multiblockmains/large_boiler/colored/bottom",
+    "front": "gt6modern:block/machine/multiblockmains/large_boiler/colored_front/side",
+    "overlay_back": "gt6modern:block/machine/multiblockmains/large_boiler/overlay/side",
+    "overlay_bottom": "gt6modern:block/machine/multiblockmains/large_boiler/overlay/bottom",
+    "overlay_front": "gt6modern:block/machine/multiblockmains/large_boiler/overlay_front/side",
+    "overlay_side": "gt6modern:block/machine/multiblockmains/large_boiler/overlay/side",
+    "overlay_top": "gt6modern:block/machine/multiblockmains/large_boiler/overlay/top",
+    "particle": "gt6modern:block/machine/multiblockmains/large_boiler/colored/side",
+    "side": "gt6modern:block/machine/multiblockmains/large_boiler/colored/side",
+    "top": "gt6modern:block/machine/multiblockmains/large_boiler/colored/top"
   }
 }

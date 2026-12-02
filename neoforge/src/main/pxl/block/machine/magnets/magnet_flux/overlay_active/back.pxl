@@ -1,0 +1,77 @@
+{
+  "format": "PXL",
+  "version": 1,
+  "encoding": "char",
+  "width": 16,
+  "height": 16,
+  "palette": [
+    "F9F5EEFF",
+    "F6F0E4FF",
+    "F3EBDCFF",
+    "F1E7D4FF",
+    "EDE1CAFF",
+    "EBDDC3FF",
+    "E8D8BAFF",
+    "E5D4B2FF",
+    "E2CEA8FF",
+    "DFCAA0FF",
+    "DDC698FF",
+    "DAC190FF",
+    "D7BC87FF",
+    "D3B77EFF",
+    "FF0000FF",
+    "DCC597FF",
+    "D1B376FF",
+    "CEAE6DFF",
+    "CCAA65FF",
+    "EEE2CCFF",
+    "C8A45BFF",
+    "C6A054FF",
+    "C39B4CFF",
+    "C9A45CFF",
+    "C09541FF",
+    "E2CFA9FF",
+    "BB913EFF",
+    "B28A3BFF",
+    "C9A55EFF",
+    "A98338FF",
+    "DAC291FF",
+    "C09643FF",
+    "A07C35FF",
+    "D7BD88FF",
+    "977532FF",
+    "D4B87FFF",
+    "917130FF"
+  ],
+  "layers": [
+    {
+      "name": "mask",
+      "blend": "normal",
+      "ops": [
+        {
+          "op": "grid",
+          "x": 0,
+          "y": 0,
+          "grid": [
+            "................",
+            ".0123456789ABCD.",
+            ".1EE456789FBEEG.",
+            ".2EEE6789ABCEEH.",
+            ".3EEEE89ABCDEEI.",
+            ".JEEEEEABCDGEEK.",
+            ".5EE8EEECDGHEEL.",
+            ".6EE9AEEEGHIEEM.",
+            ".7EEABCEEEINEEO.",
+            ".PEEBCDGEEELEEQ.",
+            ".9EECDGHIEEEEER.",
+            ".AEEDGHISLEEEET.",
+            ".UEEGHISLMVEEEW.",
+            ".XEEHISLMOQREEY.",
+            ".ZGHISLMVQRTWYa.",
+            "................"
+          ]
+        }
+      ]
+    }
+  ]
+}

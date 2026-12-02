@@ -1,0 +1,63 @@
+{
+  "format": "PXL",
+  "version": 1,
+  "encoding": "char",
+  "width": 16,
+  "height": 16,
+  "palette": [
+    "E1E1E1FF",
+    "F0F0F0FF",
+    "EEEEEEFF",
+    "EFEFEFFF",
+    "F1F1F1FF",
+    "EDEDEDFF",
+    "ECECECFF",
+    "F2F2F2FF",
+    "F3F3F3FF",
+    "EAEAEAFF",
+    "FAFAFAFF",
+    "F4F4F4FF",
+    "F7F7F7FF",
+    "E9E9E9FF",
+    "FCFCFCFF",
+    "F5F5F5FF",
+    "E8E8E8FF",
+    "F9F9F9FF",
+    "E6E6E6FF",
+    "E5E5E5FF",
+    "F8F8F8FF",
+    "E7E7E7FF",
+    "F6F6F6FF"
+  ],
+  "layers": [
+    {
+      "name": "mask",
+      "blend": "normal",
+      "ops": [
+        {
+          "op": "grid",
+          "x": 0,
+          "y": 0,
+          "grid": [
+            "0111212341325263",
+            "1378925298A12328",
+            "7BC232111488652C",
+            "523121252234131D",
+            "7282888885283916",
+            "515E28142F195219",
+            "G7519432228H1811",
+            "1283127C12221728",
+            "17B87287FH912121",
+            "9I733182111B1798",
+            "14J86B21FB821221",
+            "58761213113K222G",
+            "B12B124D61327852",
+            "H85L222M7M814283",
+            "71254314L1G28557",
+            "2429H16B1F222126"
+          ]
+        }
+      ]
+    }
+  ]
+}
