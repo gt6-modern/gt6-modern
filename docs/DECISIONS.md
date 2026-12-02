@@ -1867,3 +1867,14 @@ unconditional, so such a row must ship its dedicated block in the same change.
 numbered D191. PR #596 claims D191-D194 for the PXL pipeline, so this entry takes **D195**
 instead and needs no further renumbering whichever of the two lands first (the CLAIMS collision
 rule only asks the second one to move).
+
+### D196 — MapVerify replays the S3a content-addressed equivalence from committed inputs
+
+- **Status:** Accepted
+- **Date:** 2026-12-03
+- **Task:** PXL pipeline follow-up — the #1 unfinished item ("MapVerify 去重工具入库") of the 2026-11-24 PXL documentation-truth window in `CLAIMS.md`.
+- **Context:** S3a (`ASSET_PROVENANCE.md`, 2026-11-19) collapsed 11,644 `material_family` per-family PNGs into 745 content-addressed artifacts and claimed every old file is alpha-weighted-equal (D192) to the artifact its `(side, set, shape)` triple now resolves to (`alpha_equal=11644 mismatch=0`). That argument was only ever shown by a one-off scratch script (`.tmp/pxl-dedup`) that is not committed, so `PXL-PIXEL-LOCK.tsv` and `material_family_map.tsv` lock the current state but cannot replay the equivalence proof.
+- **Decision:** Add `tools/pxl/MapVerify.java`, a single-file Java 21 tool with no third-party dependencies, that reproduces the S3a equivalence from committed inputs only. For every `material_family_map.tsv` row it resolves the shipped artifact (`assets/gt6modern/textures/<side>/material_family/<artifact>.png`) and the pinned original it was copied from (`legacy-reference/.../materialicons/{items,blocks}/<SET>/<legacyFile>.png`, where `set.toUpperCase()` names the legacy directory and the `shape` column is the legacy file base lowercased), then compares them per pixel under the D192 rule (RGBA equal where alpha != 0, alpha alone where alpha == 0, sizes equal). It prints an `ASSET_PROVENANCE`-shaped `alpha_equal=… mismatch=… missing_artifact=… missing_source=…` line and exits non-zero on any difference. Like `PxlPixelLock.java` it is a manual dev tool, not wired into `check`; running it is the check.
+- **Legacy behavior:** n/a — asset-addressing reproducibility, not legacy gameplay.
+- **Tests or evidence:** `& "$env:JAVA_HOME\bin\java.exe" tools/pxl/MapVerify.java` on this tree prints `alpha_equal=11644 mismatch=0 missing_artifact=0 missing_source=0`, identical to the 2026-11-19 measurement; the tool refuses (non-zero exit) on any pixel or addressing drift.
+- **Intentional differences / limits:** The replay is against the pinned `legacy-reference` copies, which `ASSET_PROVENANCE` S3a establishes were byte-identical to the deleted `material_family/<set>/` originals; it does not read the deleted files themselves, so it proves equality to the pinned legacy source that S3a imported unmodified. `.tmp/pxl-dedup` is superseded.

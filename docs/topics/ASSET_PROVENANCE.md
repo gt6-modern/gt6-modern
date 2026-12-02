@@ -4181,6 +4181,14 @@ compared where it is zero, because a PXL round-trip normalises the RGB under alp
 to `00000000`. 10,190 of these files carry a colour under alpha 0, so a literal RGBA
 comparison would have reported a false failure on 87.5% of the corpus.
 
+**Reproducible check (D196).** This is no longer a one-off measurement. `tools/pxl/MapVerify.java`
+replays it from committed inputs only — the map rows, the shipped artifacts, and the pinned
+`legacy-reference/.../materialicons/{items,blocks}/<SET>/` originals they were copied from
+(`set.toUpperCase()` names the legacy directory; the `shape` column is the legacy file base
+lowercased). `& "$env:JAVA_HOME\bin\java.exe" tools/pxl/MapVerify.java` prints the same
+`alpha_equal=11644 mismatch=0 missing_artifact=0 missing_source=0` line and exits non-zero on any
+difference, so a future addressing or pixel change cannot silently break the S3a argument.
+
 **Locking.** These destinations are locked by **alpha-weighted pixel hash**, not by
 PNG byte hash (D191/D192). A byte lock here would fail on every texel upgrade even
 when the image is unchanged.
