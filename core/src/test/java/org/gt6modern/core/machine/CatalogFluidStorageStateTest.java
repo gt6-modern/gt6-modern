@@ -8,9 +8,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.gt6modern.core.fluid.FluidId;
 import org.junit.jupiter.api.Test;
 
-/** Direct coverage for {@link CatalogFluidStorageState} (zero test references): its insert/
- * extract/restore container contract, including capacity clamping, identity locking, filter
- * retention, simulation and fail-closed restore validation. */
+/** Direct coverage for {@link CatalogFluidStorageState}: insert/extract/restore, capacity
+ * clamping, identity locking, keeps-filter retention (isolated from the contents lock),
+ * simulation and fail-closed restore validation. */
 class CatalogFluidStorageStateTest {
     private static final CatalogFluidStorageDefinition PLAIN =
         new CatalogFluidStorageDefinition(1, 1000L, 500L,
@@ -29,39 +29,27 @@ class CatalogFluidStorageStateTest {
     }
 
     @Test
-    void insertWithinCapacity() {
+    void insertWithinCapacityAndClamp() {
         CatalogFluidStorageState state = new CatalogFluidStorageState(PLAIN);
         assertEquals(300L, state.insert(fluid("water", 300), false, false));
         assertEquals(300L, state.contents().orElseThrow().amountMb());
-    }
-
-    @Test
-    void insertClampsToRemainingCapacity() {
-        CatalogFluidStorageState state = new CatalogFluidStorageState(PLAIN);
-        state.insert(fluid("water", 300), false, false);
         assertEquals(700L, state.insert(fluid("water", 900), false, false));
         assertEquals(1000L, state.contents().orElseThrow().amountMb());
     }
 
     @Test
-    void insertRejectsDifferentIdentity() {
-        CatalogFluidStorageState state = new CatalogFluidStorageState(PLAIN);
+    void insertRejectsDifferentIdentityAndUnacceptedFluid() {
+        CatalogFluidStorageState state = new CatalogFluidStorageState(PLAIN); // acidProof=false
         state.insert(fluid("water", 300), false, false);
         assertEquals(0L, state.insert(fluid("lava", 100), false, false));
         assertEquals(300L, state.contents().orElseThrow().amountMb());
+        assertEquals(0L, state.insert(fluid("acid", 100, true), false, false));
     }
 
     @Test
     void insertSimulateDoesNotMutate() {
         CatalogFluidStorageState state = new CatalogFluidStorageState(PLAIN);
         assertEquals(500L, state.insert(fluid("water", 500), false, true));
-        assertTrue(state.contents().isEmpty());
-    }
-
-    @Test
-    void insertRejectsUnacceptedFluid() {
-        CatalogFluidStorageState state = new CatalogFluidStorageState(PLAIN); // acidProof=false
-        assertEquals(0L, state.insert(fluid("acid", 100, true), false, false));
         assertTrue(state.contents().isEmpty());
     }
 
@@ -86,22 +74,48 @@ class CatalogFluidStorageStateTest {
     }
 
     @Test
-    void filteringContainerRejectsDifferentIdentity() {
+    void filteringContainerLocksIdentityAfterFullDrain() {
         CatalogFluidStorageState state = new CatalogFluidStorageState(FILTERING);
         state.insert(fluid("water", 300), false, false);
+        assertEquals(300L, state.extract(300, false));
+        assertTrue(state.contents().isEmpty());
+        // contents are empty: only the retained filter can reject the new identity here.
         assertEquals(0L, state.insert(fluid("lava", 100), false, false));
-        assertEquals(300L, state.contents().orElseThrow().amountMb());
+        assertEquals(100L, state.insert(fluid("water", 100), false, false));
     }
 
     @Test
-    void restoreValidatesContentsAndFilter() {
+    void restoreRetainsFilterOnlyWhenDefinitionKeepsIt() {
+        CatalogFluidStorageState filtering = new CatalogFluidStorageState(FILTERING);
+        filtering.restore(fluid("water", 500), false);
+        assertEquals(500L, filtering.contents().orElseThrow().amountMb());
+        filtering.extract(500, false);
+        assertEquals(0L, filtering.insert(fluid("lava", 10), false, false));
+        assertEquals(10L, filtering.insert(fluid("water", 10), false, false));
+
+        CatalogFluidStorageState explicit = new CatalogFluidStorageState(FILTERING);
+        explicit.restore(fluid("water", 500), fluid("water", 1), false);
+        explicit.extract(500, false);
+        assertEquals(0L, explicit.insert(fluid("lava", 10), false, false));
+
+        assertThrows(IllegalArgumentException.class,
+                () -> new CatalogFluidStorageState(FILTERING)
+                        .restore(fluid("water", 500), fluid("lava", 1), false));
+        assertThrows(IllegalArgumentException.class,
+                () -> new CatalogFluidStorageState(FILTERING)
+                        .restore(fluid("water", 500), fluid("water", 2), false));
+        assertThrows(IllegalArgumentException.class,
+                () -> new CatalogFluidStorageState(PLAIN)
+                        .restore(fluid("water", 500), fluid("water", 1), false));
+    }
+
+    @Test
+    void restoreValidatesContents() {
         CatalogFluidStorageState state = new CatalogFluidStorageState(PLAIN);
         assertThrows(IllegalArgumentException.class, () -> state.restore(fluid("water", 2000), false));
         assertThrows(IllegalArgumentException.class, () -> state.restore(fluid("acid", 100, true), false));
         state.restore(fluid("water", 500), false);
         assertEquals(500L, state.contents().orElseThrow().amountMb());
-        assertThrows(IllegalArgumentException.class,
-                () -> state.restore(fluid("water", 500), fluid("lava", 1), false));
     }
 
     @Test
