@@ -52,14 +52,17 @@ class PxlPixelLockTableTest {
             if (line.isBlank() || line.startsWith("#")) continue;
             String[] f = line.split("\t", -1);
             assertEquals(4, f.length, "bad lock row: " + line);
-            rows.put(f[0], new String[] { f[1].trim(), f[2].trim(), f[3].trim() });
+            assertTrue(
+                rows.put(f[0], new String[] { f[1].trim(), f[2].trim(), f[3].trim() }) == null,
+                "duplicate PXL-PIXEL-LOCK.tsv out: " + f[0]
+            );
         }
         TreeSet<String> targets = new TreeSet<>();
         for (String line : Files.readAllLines(repoRoot.resolve(TARGETS), StandardCharsets.UTF_8)) {
             if (line.isBlank() || line.startsWith("#")) continue;
             String[] f = line.split("\t", -1);
             assertTrue(f.length >= 3, "bad targets row: " + line);
-            targets.add(f[2].trim());
+            assertTrue(targets.add(f[2].trim()), "duplicate targets.tsv out: " + f[2].trim());
         }
         assertEquals(targets, rows.keySet(),
                 "PXL-PIXEL-LOCK.tsv rows must be exactly the targets.tsv outs");
