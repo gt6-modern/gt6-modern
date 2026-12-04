@@ -27,10 +27,13 @@ public final class StarterSelfDropLootProvider implements DataProvider {
         List<CompletableFuture<?>> writes = new ArrayList<>();
         for (ResourceLocation blockId : Gt6Blocks.selfDroppingBlockIds()) {
             // Issue #598: the self-drop entry's item name is gt6modern:<block path>, which
-            // only resolves when the block has a same-id BlockItem. Skip a block that has none
-            // (defensive; the set is kept BlockItem-complete and asserted by Gt6BlocksTest).
-            if (net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(blockId).asItem()
-                    == net.minecraft.world.item.Items.AIR) {
+            // resolves only when the block has a BlockItem registered under the same id. Skip a
+            // block that has none, or whose BlockItem id differs (defensive; the set is kept
+            // same-id complete and asserted by Gt6BlocksTest).
+            var block = net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(blockId);
+            var item = block.asItem();
+            if (item == net.minecraft.world.item.Items.AIR
+                    || !blockId.equals(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item))) {
                 continue;
             }
             Path target = output.getOutputFolder(PackOutput.Target.DATA_PACK)
