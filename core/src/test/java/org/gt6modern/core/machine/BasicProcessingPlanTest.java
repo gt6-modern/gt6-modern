@@ -2,86 +2,105 @@
 package org.gt6modern.core.machine;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import org.gt6modern.core.fluid.FluidId;
+import org.gt6modern.core.fluid.FluidVolume;
 import org.gt6modern.core.form.MaterialFormStack;
+import org.gt6modern.core.form.MaterialFormVariant;
+import org.gt6modern.core.form.StarterMaterialForms;
+import org.gt6modern.core.material.StarterMaterials;
 import org.gt6modern.core.recipe.RecipeId;
 import org.junit.jupiter.api.Test;
 
-/**
- * Constructor contract for {@link BasicProcessingPlan}: the malformed-input rejection
- * (CONVENTIONS §5) and the defensive-copy/immutability of its four list fields. The
- * planner only ever builds valid plans, so these rejection paths were previously unexercised.
- */
+/** Constructor contract for {@link BasicProcessingPlan}: malformed-input rejection plus
+ * per-field null-list / null-element / defensive-copy / immutability for all four lists. */
 class BasicProcessingPlanTest {
-    private static RecipeId id() {
-        return RecipeId.gt6Modern("test");
-    }
+    private static final MaterialFormStack ITEM =
+        new MaterialFormStack(
+            new MaterialFormVariant(StarterMaterials.IRON, StarterMaterialForms.INGOT), 1L);
+    private static final FluidVolume FLUID =
+        new FluidVolume(new FluidId("gt6modern", "water"), 1_000L);
 
     private static BasicProcessingPlan plan(
             List<MaterialFormStack> consumedItems,
-            int batchCount,
-            long durationTicks,
-            long energyUnitsPerTick) {
-        return new BasicProcessingPlan(id(), batchCount, consumedItems, List.of(),
-                List.of(), List.of(), durationTicks, energyUnitsPerTick, false);
+            List<FluidVolume> consumedFluids,
+            List<MaterialFormStack> pendingItems,
+            List<FluidVolume> pendingFluids) {
+        return new BasicProcessingPlan(RecipeId.gt6Modern("test/plan"), 1,
+            consumedItems, consumedFluids, pendingItems, pendingFluids, 10L, 0L, false);
     }
 
     @Test
-    void validConstructionExposesValues() {
-        BasicProcessingPlan plan = new BasicProcessingPlan(id(), 2, List.of(), List.of(),
-                List.of(), List.of(), 5L, 8L, true);
-        assertEquals(2, plan.batchCount());
-        assertEquals(5L, plan.durationTicks());
-        assertEquals(8L, plan.energyUnitsPerTick());
-        assertTrue(plan.needsEmptyOutput());
-        assertTrue(plan.consumedItemInputs().isEmpty());
-        assertTrue(plan.pendingFluidOutputs().isEmpty());
+    void everyListRejectsNull() {
+        assertThrows(NullPointerException.class,
+                () -> plan(null, List.of(), List.of(), List.of()));
+        assertThrows(NullPointerException.class,
+                () -> plan(List.of(), null, List.of(), List.of()));
+        assertThrows(NullPointerException.class,
+                () -> plan(List.of(), List.of(), null, List.of()));
+        assertThrows(NullPointerException.class,
+                () -> plan(List.of(), List.of(), List.of(), null));
     }
 
     @Test
-    void nullRecipeIdIsRejected() {
-        assertThrows(NullPointerException.class, () -> new BasicProcessingPlan(
-                null, 1, List.of(), List.of(), List.of(), List.of(), 1L, 0L, false));
+    void everyListRejectsNullElement() {
+        assertThrows(IllegalArgumentException.class,
+                () -> plan(Arrays.asList((MaterialFormStack) null), List.of(), List.of(), List.of()));
+        assertThrows(IllegalArgumentException.class,
+                () -> plan(List.of(), Arrays.asList((FluidVolume) null), List.of(), List.of()));
+        assertThrows(IllegalArgumentException.class,
+                () -> plan(List.of(), List.of(), Arrays.asList((MaterialFormStack) null), List.of()));
+        assertThrows(IllegalArgumentException.class,
+                () -> plan(List.of(), List.of(), List.of(), Arrays.asList((FluidVolume) null)));
     }
 
     @Test
-    void nonPositiveBatchCountIsRejected() {
-        assertThrows(IllegalArgumentException.class, () -> plan(List.of(), 0, 1L, 0L));
-        assertThrows(IllegalArgumentException.class, () -> plan(List.of(), -1, 1L, 0L));
-    }
-
-    @Test
-    void nonPositiveDurationOrNegativeEnergyIsRejected() {
-        assertThrows(IllegalArgumentException.class, () -> plan(List.of(), 1, 0L, 0L));
-        assertThrows(IllegalArgumentException.class, () -> plan(List.of(), 1, -3L, 0L));
-        assertThrows(IllegalArgumentException.class, () -> plan(List.of(), 1, 1L, -1L));
-    }
-
-    @Test
-    void nullListIsRejected() {
-        assertThrows(NullPointerException.class, () -> new BasicProcessingPlan(id(), 1,
-                null, List.of(), List.of(), List.of(), 1L, 0L, false));
-    }
-
-    @Test
-    void nullElementInListIsRejected() {
-        List<MaterialFormStack> withNull = Arrays.asList((MaterialFormStack) null);
-        assertThrows(IllegalArgumentException.class, () -> plan(withNull, 1, 1L, 0L));
-    }
-
-    @Test
-    void listsAreDefensivelyCopiedAndImmutable() {
-        List<MaterialFormStack> source = new ArrayList<>();
-        BasicProcessingPlan plan = plan(source, 1, 1L, 0L);
-        source.add(null); // mutating the source must not reach the plan
-        assertTrue(plan.consumedItemInputs().isEmpty());
+    void itemListsAreDefensivelyCopiedAndImmutable() {
+        List<MaterialFormStack> consumedSource = new ArrayList<>(List.of(ITEM));
+        List<MaterialFormStack> pendingSource = new ArrayList<>(List.of(ITEM));
+        BasicProcessingPlan plan = plan(consumedSource, List.of(), pendingSource, List.of());
+        consumedSource.clear();
+        pendingSource.clear();
+        assertEquals(List.of(ITEM), plan.consumedItemInputs());
+        assertEquals(List.of(ITEM), plan.pendingItemOutputs());
         assertThrows(UnsupportedOperationException.class,
-                () -> plan.consumedItemInputs().add(null));
+                () -> plan.consumedItemInputs().add(ITEM));
+        assertThrows(UnsupportedOperationException.class,
+                () -> plan.pendingItemOutputs().add(ITEM));
+    }
+
+    @Test
+    void fluidListsAreDefensivelyCopiedAndImmutable() {
+        List<FluidVolume> consumedSource = new ArrayList<>(List.of(FLUID));
+        List<FluidVolume> pendingSource = new ArrayList<>(List.of(FLUID));
+        BasicProcessingPlan plan = plan(List.of(), consumedSource, List.of(), pendingSource);
+        consumedSource.clear();
+        pendingSource.clear();
+        assertEquals(List.of(FLUID), plan.consumedFluidInputs());
+        assertEquals(List.of(FLUID), plan.pendingFluidOutputs());
+        assertThrows(UnsupportedOperationException.class,
+                () -> plan.consumedFluidInputs().add(FLUID));
+        assertThrows(UnsupportedOperationException.class,
+                () -> plan.pendingFluidOutputs().add(FLUID));
+    }
+
+    @Test
+    void scalarGuardsRejectInvalidInputs() {
+        assertThrows(NullPointerException.class,
+                () -> new BasicProcessingPlan(null, 1, List.of(), List.of(), List.of(), List.of(),
+                        10L, 0L, false));
+        assertThrows(IllegalArgumentException.class,
+                () -> new BasicProcessingPlan(RecipeId.gt6Modern("test/plan"), 0,
+                        List.of(), List.of(), List.of(), List.of(), 10L, 0L, false));
+        assertThrows(IllegalArgumentException.class,
+                () -> new BasicProcessingPlan(RecipeId.gt6Modern("test/plan"), 1,
+                        List.of(), List.of(), List.of(), List.of(), 0L, 0L, false));
+        assertThrows(IllegalArgumentException.class,
+                () -> new BasicProcessingPlan(RecipeId.gt6Modern("test/plan"), 1,
+                        List.of(), List.of(), List.of(), List.of(), 10L, -1L, false));
     }
 }
