@@ -10,7 +10,8 @@ import org.gt6modern.core.fluid.FluidId;
 import org.junit.jupiter.api.Test;
 
 /** Direct coverage for {@link BronzeDrumState}: insert/extract/extractAny/snapshot/restore with
- * capacity clamping, identity locking, fluid-property gating and fail-closed restore validation. */
+ * capacity clamping, identity locking, simulation conservation, per-definition fluid gating
+ * (Bronze/Invar/Stainless) and fail-closed restore validation. */
 class BronzeDrumStateTest {
     private static CeramicJugFluid fluid(String path, long amount) {
         return fluid(path, amount, false, false, false, false, 300L);
@@ -46,7 +47,6 @@ class BronzeDrumStateTest {
 
     @Test
     void insertRejectsDisallowedFluids() {
-        // Bronze is not acid-proof (max 1696 K), and rejects plasma/magic/power-conducting/at-limit.
         assertTrue(insertRejected(fluid("acid", 100, true, false, false, false, 300L)));
         assertTrue(insertRejected(fluid("p", 100, false, true, false, false, 300L)));
         assertTrue(insertRejected(fluid("m", 100, false, false, true, false, 300L)));
@@ -89,6 +89,33 @@ class BronzeDrumStateTest {
         assertEquals(600L, state.contents().orElseThrow().amountMb());
         assertEquals(600L, state.extractAny(10_000, false));
         assertTrue(state.contents().isEmpty());
+    }
+
+    @Test
+    void simulatedExtractionConservesContents() {
+        BronzeDrumState state = new BronzeDrumState();
+        state.insert(fluid("water", 1_000), false);
+        BronzeDrumSnapshot before = state.snapshot();
+        assertEquals(400L, state.extract(fluid("water", 400), true));
+        assertEquals(400L, state.extractAny(400, true));
+        assertEquals(before, state.snapshot(), "simulated extraction must not change stored fluid");
+        assertEquals(1_000L, state.contents().orElseThrow().amountMb());
+        assertEquals(400L, state.extract(fluid("water", 400), false));
+        assertEquals(600L, state.contents().orElseThrow().amountMb());
+    }
+
+    @Test
+    void invarAcceptsHotterFluidThatBronzeRejects() {
+        CeramicJugFluid hot = fluid("hot", 100, false, false, false, false, 2_000L);
+        assertEquals(0L, new BronzeDrumState().insert(hot, false));
+        assertEquals(100L, new BronzeDrumState(BronzeDrumDefinition.INVAR).insert(hot, false));
+    }
+
+    @Test
+    void stainlessAcceptsAcidThatBronzeRejects() {
+        CeramicJugFluid acid = fluid("acid", 100, true, false, false, false, 300L);
+        assertEquals(0L, new BronzeDrumState().insert(acid, false));
+        assertEquals(100L, new BronzeDrumState(BronzeDrumDefinition.STAINLESS_STEEL).insert(acid, false));
     }
 
     @Test
