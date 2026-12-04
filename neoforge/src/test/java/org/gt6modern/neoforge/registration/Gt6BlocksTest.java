@@ -343,9 +343,12 @@ class Gt6BlocksTest {
         // kept out of the set); assert it so a no-BlockItem id added later fails here instead
         // of shipping a loot table that the datapack loader rejects.
         for (ResourceLocation id : Gt6Blocks.selfDroppingBlockIds()) {
-            assertTrue(
-                net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(id).asItem() != Items.AIR,
-                "self-dropping block without a BlockItem: " + id
+            var item = net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(id).asItem();
+            assertTrue(item != Items.AIR, "self-dropping block without a BlockItem: " + id);
+            assertEquals(
+                id,
+                net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item),
+                "self-dropping block's BlockItem is registered under a different id: " + id
             );
         }
     }
