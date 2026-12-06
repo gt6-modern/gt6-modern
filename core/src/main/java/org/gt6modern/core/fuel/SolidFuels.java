@@ -30,8 +30,9 @@ public final class SolidFuels {
         public Row {
             Objects.requireNonNull(material, "material");
             if (burnTicks <= 0) throw new IllegalArgumentException("burnTicks must be positive");
-            boolean hasAsh = ashMaterial != null;
-            if (hasAsh != (ashForm != null && ashCountPerItem > 0)) {
+            boolean completeAsh = ashMaterial != null && ashForm != null && ashCountPerItem > 0;
+            boolean noAsh = ashMaterial == null && ashForm == null && ashCountPerItem == 0;
+            if (!completeAsh && !noAsh) {
                 throw new IllegalArgumentException("ash material/form/count must come in pairs");
             }
         }
