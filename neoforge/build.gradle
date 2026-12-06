@@ -831,6 +831,57 @@ def verifyMachineUiExtractionGate = tasks.register('verifyMachineUiExtractionGat
     }
 }
 
+// Issue #598: processResources/jar merge resources into build/resources/main without
+// deleting outputs whose source has disappeared, so a reused build/ can ship loot tables
+// for blocks that no longer exist (103 stale machine loot tables observed) and those
+// entries then fail at datapack load. This asserts the packaged loot-table tree is exactly
+// the union of the declared resource sources; a stale or missing file fails check.
+def verifyPackagedData = tasks.register('verifyPackagedData') {
+    group = 'verification'
+    description = 'Fails when build/resources/main loot tables differ from the declared sources (issue #598).'
+    dependsOn 'processResources'
+
+    def lootTableSources = [
+            layout.projectDirectory.dir('src/main/resources/data/gt6modern/loot_table/blocks').asFile,
+            layout.projectDirectory.dir('src/generated/resources/data/gt6modern/loot_table/blocks').asFile
+    ]
+    def packagedLootTables = layout.buildDirectory.dir('resources/main/data/gt6modern/loot_table/blocks').get().asFile
+
+    doLast {
+        def relativeFiles = { File root ->
+            TreeSet<String> names = new TreeSet<>()
+            root.eachFileRecurse { File f ->
+                if (f.isFile()) {
+                    names.add(root.toPath().relativize(f.toPath()).toString().replace(File.separator, '/'))
+                }
+            }
+            return names
+        }
+        Set<String> expected = new TreeSet<>()
+        lootTableSources.each { File dir ->
+            if (!dir.isDirectory()) {
+                throw new GradleException("verifyPackagedData: declared loot-table source missing at ${dir}")
+            }
+            expected.addAll(relativeFiles(dir))
+        }
+        File packagedDir = packagedLootTables
+        if (!packagedDir.isDirectory()) {
+            throw new GradleException("verifyPackagedData: packaged loot tables missing at ${packagedDir} (did processResources run?)")
+        }
+        Set<String> packaged = relativeFiles(packagedDir)
+        Set<String> stale = new TreeSet<>(packaged)
+        stale.removeAll(expected)
+        Set<String> missing = new TreeSet<>(expected)
+        missing.removeAll(packaged)
+        if (!stale.isEmpty() || !missing.isEmpty()) {
+            throw new GradleException("verifyPackagedData: packaged loot tables differ from the declared sources (issue #598). "
+                    + "stale(${stale.size()})=${stale.take(20)}; missing(${missing.size()})=${missing.take(20)}. "
+                    + "Delete neoforge/build/resources/main and rebuild; a reused build/ ships files whose source no longer exists.")
+        }
+        logger.lifecycle("verifyPackagedData: ${packaged.size()} packaged loot tables match the declared sources.")
+    }
+}
+
 tasks.named('test', Test) {
     useJUnitPlatform()
     systemProperty 'gt6modern.repoRoot', rootProject.layout.projectDirectory.asFile.absolutePath
@@ -842,7 +893,7 @@ tasks.named('test', Test) {
 }
 
 tasks.named('check') {
-    dependsOn validateLocales, verifyMachineUiExtractionGate, verifyPxl
+    dependsOn validateLocales, verifyMachineUiExtractionGate, verifyPxl, verifyPackagedData
 }
 
 tasks.withType(JavaCompile).configureEach {
