@@ -11,6 +11,7 @@ import java.util.Map;
 import java.util.Set;
 import org.gt6modern.core.fluid.FluidId;
 import org.gt6modern.core.recipe.RecipeId;
+import org.gt6modern.core.recipe.RecipeItemSelector;
 import org.gt6modern.core.recipe.StarterRecipeMaps;
 import org.gt6modern.core.recipe.UniversalProcessingRecipe;
 import org.gt6modern.core.registry.NamespacedId;
@@ -42,6 +43,9 @@ class FoodFishRuleCatalogTest {
             assertTrue(recipe.recipeMapId().equals(StarterRecipeMaps.SQUEEZER)
                     || recipe.recipeMapId().equals(StarterRecipeMaps.JUICER));
             assertEquals(1, recipe.itemInputs().size());
+            var selector = recipe.itemInputs().get(0).selector();
+            assertTrue(selector instanceof RecipeItemSelector.Item, "fish input must be an item selector");
+            seenFish.add(((RecipeItemSelector.Item) selector).itemId());
             assertTrue(recipe.itemOutputs().get(0).itemId().equals(NamespacedId.parse("gt6modern:form_dust"))
                     || recipe.itemOutputs().get(0).itemId().namespace().equals("gt6modern"),
                     recipe.itemOutputs().get(0).itemId().toString());
@@ -52,7 +56,13 @@ class FoodFishRuleCatalogTest {
             assertEquals(FluidId.gt6Modern("fish_oil"), recipe.fluidOutputs().get(0).fluidId());
         }
         assertEquals(8, ids.size());
-        assertFalse(seenFish.contains(NamespacedId.parse("minecraft:cod")));
+        assertEquals(FISH, seenFish);
+        for (NamespacedId fish : FISH) {
+            assertEquals(2, FoodFishRuleCatalog.all().stream()
+                    .filter(recipe -> recipe.itemInputs().get(0).selector() instanceof RecipeItemSelector.Item item
+                            && item.itemId().equals(fish))
+                    .count(), fish.toString());
+        }
     }
 
     @Test
