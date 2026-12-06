@@ -6,7 +6,6 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.HashSet;
-import java.util.List;
 import java.util.Set;
 import org.gt6modern.core.energy.StarterEnergyTypes;
 import org.gt6modern.core.recipe.RecipeId;
@@ -41,6 +40,8 @@ class OtherFusionProcessingRecipesTest {
             assertEquals(source.selector(), recipe.selector());
             assertEquals(source.flags(), recipe.flags());
             assertEquals(0L, recipe.energy().unitsPerTick(), "the runtime-neutral row carries no per-tick cost");
+            assertTrue(recipe.energyProfile().specialValueIsStartupEnergy(),
+                    "the projected profile keeps the startup-energy flag");
             assertEquals(recipe.itemOutputs().size(), recipe.outputChances().size());
             for (int chance : recipe.outputChances()) assertEquals(10_000, chance);
         }
