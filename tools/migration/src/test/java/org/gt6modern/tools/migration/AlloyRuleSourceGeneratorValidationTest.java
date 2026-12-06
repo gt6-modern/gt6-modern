@@ -59,5 +59,7 @@ class AlloyRuleSourceGeneratorValidationTest {
                 () -> project("for (OreDictMaterial tMat : ANY.Glowstone.mToThis) if (tMat != Glowstone) {\n"
                         + "EnergeticAlloy.addAlloyingRecipe(new OreDictConfigurationComponent(1, OM.stack(tMat, U)));\n"));
         assertTrue(failure.getMessage().contains("Unprojected alloy call"), failure.getMessage());
+        assertTrue(failure.getMessage().contains("MT.java:1"),
+                "the unterminated loop header itself is reported, not its body: " + failure.getMessage());
     }
 }
