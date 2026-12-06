@@ -746,6 +746,22 @@ def generateModMetadata = tasks.register('generateModMetadata', ProcessResources
 
 sourceSets.main.resources.srcDir generateModMetadata
 sourceSets.main.resources.srcDir 'src/generated/resources'
+
+// Issue #598: processResources (a Copy task) merges src/main/resources, src/generated/resources
+// and generateModMetadata into build/resources/main without deleting outputs whose source has
+// disappeared, so a reused build/ silently ships stale data (e.g. loot tables for blocks that
+// no longer exist). Wipe the destination before copying so the packaged resources always equal
+// the declared sources; fail closed if the wipe does not fully succeed.
+tasks.named('processResources', ProcessResources) {
+    def packagedResources = layout.buildDirectory.dir('resources/main').get().asFile
+    doFirst {
+        boolean fullyDeleted = packagedResources.deleteDir()
+        if (!fullyDeleted || packagedResources.exists()) {
+            throw new GradleException("processResources: could not fully delete " + packagedResources
+                    + "; refusing to package possibly-stale resources (issue #598)")
+        }
+    }
+}
 neoForge.ideSyncTask generateModMetadata
 
 def validateLocales = tasks.register('validateLocales', ValidateLocaleFilesTask) {
