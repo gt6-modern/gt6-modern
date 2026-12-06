@@ -17,8 +17,9 @@ import org.gt6modern.core.recipe.UniversalProcessingRecipe;
 import org.gt6modern.core.registry.NamespacedId;
 import org.junit.jupiter.api.Test;
 
-/** Direct coverage for {@link FoodSlicingRuleCatalog} (zero test references): the sixteen Food/Crops
- * slicer calls. One `cropPotato`-tagged registration is enough to drive the potato rows. */
+/** Direct coverage for {@link FoodSlicingRuleCatalog} (zero test references): the Food/Crops
+ * slicers, exercised through the potato rows. One `cropPotato`-tagged registration drives the
+ * L807/L808 pair out of the sixteen calls; the other rows need their own registrations. */
 class FoodSlicingRuleCatalogTest {
     private static RecipeItemStack potatoRegistration() {
         return new RecipeItemStack(NamespacedId.parse("gt6modern:crop_potato_item"), 1,
