@@ -17,8 +17,9 @@ import org.gt6modern.core.recipe.UniversalProcessingRecipe;
 import org.gt6modern.core.registry.NamespacedId;
 import org.junit.jupiter.api.Test;
 
-/** Direct coverage for {@link FoodCropMillingRuleCatalog} (zero test references): the eight
- * clean-install crop mortarize calls, driven through the real registration listener. */
+/** Direct coverage for {@link FoodCropMillingRuleCatalog} (zero test references): the crop
+ * mortarize listeners, exercised through the rice pair. One `cropRice`-tagged registration drives
+ * the L161 mortar/shredder pair out of the eight calls; the other rows need their own registrations. */
 class FoodCropMillingRuleCatalogTest {
     private static RecipeItemStack registration(String itemPath, Set<NamespacedId> extraTags) {
         var tags = new java.util.TreeSet<>(extraTags);
