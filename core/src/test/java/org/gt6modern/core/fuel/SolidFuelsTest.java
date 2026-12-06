@@ -72,8 +72,9 @@ class SolidFuelsTest {
         // form present but no ash material
         assertThrows(IllegalArgumentException.class,
                 () -> new SolidFuels.Row(id("x"), 1L, null, "dust", 1));
-        // a null ash form makes the count irrelevant: the row simply has no ash and does not throw
-        assertFalse(new SolidFuels.Row(id("x"), 1L, null, null, 2).hasAsh());
+        // a positive ash count without a material/form is a malformed partial tuple
+        assertThrows(IllegalArgumentException.class,
+                () -> new SolidFuels.Row(id("x"), 1L, null, null, 2));
         SolidFuels.Row noAsh = new SolidFuels.Row(id("x"), 1L, null, null, 0);
         assertFalse(noAsh.hasAsh());
     }
