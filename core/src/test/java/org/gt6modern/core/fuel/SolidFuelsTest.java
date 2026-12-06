@@ -7,79 +7,77 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.List;
 import org.gt6modern.core.registry.NamespacedId;
 import org.junit.jupiter.api.Test;
 
-/** Direct coverage for {@link SolidFuels} (zero test references): the burning-box solid-fuel
- * table, its row ash invariant, the legacy furnace burn times and the M1-coal heat scaling. */
+/** Direct coverage for {@link SolidFuels} (zero test references): the eleven legacy burning
+ * materials (+ peat_bituminous) of the 1102/1199 burning boxes, their burn ticks, ash pairing
+ * and the M1-coal-anchored heat scaling. */
 class SolidFuelsTest {
     private static NamespacedId id(String path) {
         return new NamespacedId("gt6modern", path);
     }
 
     @Test
-    void tableHoldsTheLegacyBurningRows() {
-        assertEquals(12, SolidFuels.rows().size());
-        assertEquals(300L, SolidFuels.byMaterial(id("wood")).burnTicks());
-        assertEquals(1_600L, SolidFuels.byMaterial(id("coal")).burnTicks(), "8 x 200 ticks");
-        assertEquals(2_400L, SolidFuels.byMaterial(id("peat_bituminous")).burnTicks());
-    }
-
-    @Test
-    void byMaterialResolvesRowsAndAsh() {
-        SolidFuels.Row coal = SolidFuels.byMaterial(id("coal"));
-        assertTrue(coal.hasAsh());
-        assertEquals(id("dark_ashes"), coal.ashMaterial());
-        assertEquals("dust_small", coal.ashForm());
-        assertEquals(1, coal.ashCountPerItem());
-        assertEquals(id("ashes"), SolidFuels.byMaterial(id("wood")).ashMaterial());
-        assertEquals("tiny_dust", SolidFuels.byMaterial(id("wood")).ashForm());
+    void rowsAreTheLegacyBurningMaterials() {
+        List<SolidFuels.Row> rows = SolidFuels.rows();
+        assertEquals(12, rows.size());
+        SolidFuels.Row wood = SolidFuels.byMaterial(id("wood"));
+        assertEquals(300, wood.burnTicks());
+        assertTrue(wood.hasAsh());
+        assertEquals(id("ashes"), wood.ashMaterial());
+        assertEquals("tiny_dust", wood.ashForm());
+        assertEquals(1, wood.ashCountPerItem());
     }
 
     @Test
     void peatBituminousBurnsToNothing() {
-        SolidFuels.Row row = SolidFuels.byMaterial(id("peat_bituminous"));
-        assertFalse(row.hasAsh());
-        assertNull(row.ashMaterial());
+        SolidFuels.Row peat = SolidFuels.byMaterial(id("peat_bituminous"));
+        assertEquals(2400, peat.burnTicks());
+        assertFalse(peat.hasAsh());
+        assertNull(peat.ashMaterial());
     }
 
     @Test
-    void unknownOrNullMaterialHasNoRow() {
+    void burnTicksScaleByTwoHundred() {
+        assertEquals(1600, SolidFuels.byMaterial(id("coal")).burnTicks());
+        assertEquals(1600, SolidFuels.byMaterial(id("charcoal")).burnTicks());
+        assertEquals(4800, SolidFuels.byMaterial(id("anthracite")).burnTicks());
+        assertEquals(800, SolidFuels.byMaterial(id("lignite")).burnTicks());
+    }
+
+    @Test
+    void byMaterialReturnsNullForUnknownOrNull() {
         assertNull(SolidFuels.byMaterial(null));
         assertNull(SolidFuels.byMaterial(id("not_a_fuel")));
     }
 
     @Test
-    void heatScalesFromTheM1CoalAnchor() {
-        assertEquals(30_000L, SolidFuels.heatPerItem(SolidFuels.byMaterial(id("coal"))));
-        assertEquals(30_000L, SolidFuels.heatPerItem(SolidFuels.byMaterial(id("charcoal"))));
-        assertEquals(5_625L, SolidFuels.heatPerItem(SolidFuels.byMaterial(id("wood"))));
-        assertEquals(37_500L, SolidFuels.heatPerItem(SolidFuels.byMaterial(id("peat"))));
-        assertEquals(45_000L, SolidFuels.heatPerItem(SolidFuels.byMaterial(id("peat_bituminous"))));
-    }
-
-    @Test
-    void rowEnforcesPositiveBurnTimeAndAshPairs() {
-        assertThrows(IllegalArgumentException.class,
-                () -> new SolidFuels.Row(id("x"), 0L, null, null, 0));
-        assertThrows(IllegalArgumentException.class,
-                () -> new SolidFuels.Row(id("x"), -1L, null, null, 0));
-        // ash material present but form/count missing
-        assertThrows(IllegalArgumentException.class,
-                () -> new SolidFuels.Row(id("x"), 1L, id("ashes"), null, 0));
-        assertThrows(IllegalArgumentException.class,
-                () -> new SolidFuels.Row(id("x"), 1L, id("ashes"), "dust", 0));
-        // form present but no ash material
-        assertThrows(IllegalArgumentException.class,
-                () -> new SolidFuels.Row(id("x"), 1L, null, "dust", 1));
-        // a null ash form makes the count irrelevant: the row simply has no ash and does not throw
-        assertFalse(new SolidFuels.Row(id("x"), 1L, null, null, 2).hasAsh());
-        SolidFuels.Row noAsh = new SolidFuels.Row(id("x"), 1L, null, null, 0);
-        assertFalse(noAsh.hasAsh());
-    }
-
-    @Test
-    void heatRejectsNullRow() {
+    void heatPerItemScalesFromTheCoalAnchor() {
+        assertEquals(30_000, SolidFuels.heatPerItem(SolidFuels.byMaterial(id("coal"))));
+        assertEquals(5_625, SolidFuels.heatPerItem(SolidFuels.byMaterial(id("wood"))));
+        assertEquals(15_000, SolidFuels.heatPerItem(SolidFuels.byMaterial(id("lignite"))));
+        assertEquals(90_000, SolidFuels.heatPerItem(SolidFuels.byMaterial(id("anthracite"))));
+        assertEquals(45_000, SolidFuels.heatPerItem(SolidFuels.byMaterial(id("peat_bituminous"))));
         assertThrows(NullPointerException.class, () -> SolidFuels.heatPerItem(null));
+    }
+
+    @Test
+    void rowsAreImmutable() {
+        assertThrows(UnsupportedOperationException.class,
+                () -> SolidFuels.rows().add(null));
+    }
+
+    @Test
+    void rowValidationRejectsBadTicksAndLoneAshFields() {
+        assertThrows(IllegalArgumentException.class,
+                () -> new SolidFuels.Row(id("x"), 0, null, null, 0));
+        assertThrows(IllegalArgumentException.class,
+                () -> new SolidFuels.Row(id("x"), 200, id("ashes"), null, 1));
+        assertThrows(IllegalArgumentException.class,
+                () -> new SolidFuels.Row(id("x"), 200, null, "dust", 1));
+        assertThrows(IllegalArgumentException.class,
+                () -> new SolidFuels.Row(id("x"), 200, id("ashes"), "dust", 0));
     }
 }
