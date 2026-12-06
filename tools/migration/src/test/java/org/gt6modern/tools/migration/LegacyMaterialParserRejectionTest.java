@@ -23,7 +23,17 @@ class LegacyMaterialParserRejectionTest {
 
     @Test
     void emptyAliasTargetIsRejected() {
+        // ASSIGNMENT's \s* backtracks so .+? captures the single space: the row reaches the alias
+        // path with a blank expression. The runtime message observed in the container run is
+        // "Unresolved material alias MT.A = " — pinned here, not inferred from the regex alone.
         IllegalArgumentException failure = rejected("public static final OreDictMaterial A = ;");
+        assertTrue(failure.getMessage().contains("Unresolved material alias"),
+                failure.getMessage());
+    }
+
+    @Test
+    void nonEmptyUnresolvedAliasTargetIsRejected() {
+        IllegalArgumentException failure = rejected("public static final OreDictMaterial A = Missing;");
         assertTrue(failure.getMessage().contains("Unresolved material alias"),
                 failure.getMessage());
     }
