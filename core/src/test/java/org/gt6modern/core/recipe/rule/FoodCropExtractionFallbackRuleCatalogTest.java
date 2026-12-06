@@ -71,7 +71,9 @@ class FoodCropExtractionFallbackRuleCatalogTest {
     @Test
     void unrelatedTagDoesNotTriggerTheseRoutes() {
         var recipes = run("cropRice");
-        assertTrue(recipes.keySet().stream().noneMatch(id -> id.value().path().contains("f05_crop_l318")),
-                "cropRice must not trigger the flax extraction pair");
+        for (String marker : List.of("f05_crop_l318", "f05_crop_l319", "f05_crop_l338")) {
+            assertTrue(recipes.keySet().stream().noneMatch(id -> id.value().path().contains(marker)),
+                    "cropRice must not trigger any of the flax/ivy routes: " + marker);
+        }
     }
 }
