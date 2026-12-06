@@ -49,8 +49,8 @@ class FluidTankTransactionGuardsTest {
         FluidTankSnapshot before = tank.snapshot();
         assertFalse(new FluidTankTransaction()
                 .drain(tank, StarterFluids.STEAM, 300)
-                .fill(tank, new FluidVolume(StarterFluids.DISTILLED_WATER, 900))
-                .commit(), "the fill exceeds the tank capacity");
+                .fill(tank, new FluidVolume(StarterFluids.STEAM, 900))
+                .commit(), "the fill exceeds the remaining capacity after the staged drain");
         assertEquals(before, tank.snapshot(), "the earlier drain on the same tank is rolled back too");
     }
 
