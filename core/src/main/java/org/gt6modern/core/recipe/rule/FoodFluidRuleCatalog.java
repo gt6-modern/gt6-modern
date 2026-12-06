@@ -38,13 +38,13 @@ public final class FoodFluidRuleCatalog {
                 List.of(new FluidVolume(water, 250), volume("carbon_dioxide", 250)),
                 List.of(volume("soda", 250)), 16,
                 new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)));
-            // L603 is inside the same four-water loop: retain each source callback registration.
-            recipes.add(new FluidProcessingRecipe(RecipeId.gt6Modern("injector/f05_food_l603_" + suffix),
-                StarterRecipeMaps.INJECTOR, 0,
-                List.of(volume("potion_mineralwater", 250), volume("carbon_dioxide", 250)),
-                List.of(volume("mineralsoda", 250)), 16,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)));
         }
+        // Loader_Recipes_Food L603 sits after the water loop: one mineralsoda recipe, not four.
+        recipes.add(new FluidProcessingRecipe(RecipeId.gt6Modern("injector/f05_food_l603"),
+            StarterRecipeMaps.INJECTOR, 0,
+            List.of(volume("potion_mineralwater", 250), volume("carbon_dioxide", 250)),
+            List.of(volume("mineralsoda", 250)), 16,
+            new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)));
         recipes.add(new FluidProcessingRecipe(RecipeId.gt6Modern("distillery/f05_food_l567_maplesap"),
             StarterRecipeMaps.DISTILLERY, 0, List.of(volume("maplesap", 125)),
             List.of(volume("maplesyrup", 50), volume("distilled_water", 50)), 80,
@@ -82,7 +82,7 @@ public final class FoodFluidRuleCatalog {
                 continue;
             }
             if (recipe.recipeMapId().equals(StarterRecipeMaps.INJECTOR)) {
-                boolean mineral = recipe.id().toString().contains("_l603_");
+                boolean mineral = recipe.id().toString().contains("_l603");
                 sources.put(recipe.id(), new FoodRecipeSource(mineral
                     ? "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-603-c19-addrecipe0-f99abbdefd0ad609"
                     : "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-601-c19-addrecipe0-5efc42e728df123f",
