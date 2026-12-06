@@ -11,6 +11,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import org.gt6modern.core.recipe.RecipeComponentPatch;
+import org.gt6modern.core.recipe.RecipeItemSelector;
 import org.gt6modern.core.recipe.RecipeId;
 import org.gt6modern.core.recipe.RecipeItemStack;
 import org.gt6modern.core.recipe.StarterRecipeMaps;
@@ -59,6 +60,11 @@ class FoodDoughRuleCatalogTest {
         assertEquals(StarterRecipeMaps.PRESS, press2.recipeMapId());
         assertEquals(2, press2.itemInputs().size(), "two dough plus one physical mold");
         assertEquals(32L, press2.durationTicks());
+        assertEquals(2L, press2.itemInputs().get(0).itemCount(), "two dough units");
+        assertEquals(new RecipeItemSelector.Item(NamespacedId.parse(
+                "gt6modern:standalone_multi_item_technological_10802"), Map.of()),
+                press2.itemInputs().get(1).selector(), "physical mold 10802");
+        assertEquals(0L, press2.itemInputs().get(1).itemCount(), "the mold is not consumed");
         assertEquals(NamespacedId.parse("gt6modern:standalone_multi_item_food_6000"),
                 press2.itemOutputs().get(0).itemId());
         assertEquals(16L, press2.energy().unitsPerTick());
