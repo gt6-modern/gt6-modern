@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.tools.migration;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -149,4 +150,23 @@ class LegacyMaterialParserRejectionTest {
         IllegalArgumentException failure = rejected("public static final OreDictMaterial A;\n");
         assertTrue(failure.getMessage().contains("Unresolved bare material declaration"), failure.getMessage());
     }
+
+@Test
+    void aValidMinimalDeclarationParses() {
+        var catalog = LegacyMaterialParser.parse(VALID);
+        assertEquals(1, catalog.materials().size(),
+            "the baseline must parse, otherwise the rejection cases below prove nothing");
+    }
+
+@Test
+    void unsupportedDeclarationShapeIsRejected() {
+        IllegalArgumentException failure = assertThrows(IllegalArgumentException.class,
+            () -> LegacyMaterialParser.parse(
+                "public static final OreDictMaterial 123bad, MT_TEST = create(1, \"MT_TEST\");"));
+        assertTrue(failure.getMessage().contains("Unsupported material declaration"),
+            failure.getMessage());
+    }
+
+    private static final String VALID =
+        "public static final OreDictMaterial MT_TEST = create(1, \"MT_TEST\");";
 }
