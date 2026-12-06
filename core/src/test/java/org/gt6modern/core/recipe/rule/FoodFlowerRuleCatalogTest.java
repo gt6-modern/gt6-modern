@@ -65,8 +65,10 @@ class FoodFlowerRuleCatalogTest {
     @Test
     void cerublossomDoesNotTriggerTheCinderpearlRoutes() {
         var recipes = run("flowerCerublossom");
-        assertTrue(recipes.keySet().stream()
-                        .noneMatch(id -> id.value().path().contains("f05_crops_l62")),
-                "the cinderpearl shredder route must not fire for another flower");
+        for (String marker : List.of("f05_crops_l62", "f05_crops_l63", "f05_crops_l64", "f05_crops_l65")) {
+            assertTrue(recipes.keySet().stream()
+                            .noneMatch(id -> id.value().path().contains(marker)),
+                    "no cinderpearl route may fire for another flower: " + marker);
+        }
     }
 }
