@@ -64,4 +64,26 @@ class LegacyMaterialParserRejectionTest {
         assertTrue(failure.getMessage().contains("Unterminated material helper parameters"),
                 failure.getMessage());
     }
+    @Test
+    void unterminatedHelperBodyIsRejected() {
+        IllegalArgumentException failure = rejected("static OreDictMaterial helper() {");
+        assertTrue(failure.getMessage().contains("Unterminated material helper body"),
+                failure.getMessage());
+    }
+
+    @Test
+    void unterminatedHelperReturnIsRejected() {
+        IllegalArgumentException failure = rejected(
+                "static OreDictMaterial helper() { return mt(1, \"X\") }");
+        assertTrue(failure.getMessage().contains("Unterminated material helper return"),
+                failure.getMessage());
+    }
+
+    @Test
+    void duplicateHelperIsRejected() {
+        String helper = "static OreDictMaterial helper() { return mt(1, \"X\"); }";
+        IllegalArgumentException failure = rejected(helper + " " + helper);
+        assertTrue(failure.getMessage().contains("Duplicate material helper"),
+                failure.getMessage());
+    }
 }
