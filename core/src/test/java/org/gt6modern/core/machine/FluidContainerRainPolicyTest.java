@@ -8,8 +8,6 @@ import org.junit.jupiter.api.Test;
 /** Direct coverage for {@link FluidContainerRainPolicy} (zero test references): Base08FluidContainer's
  * 600-tick warm-biome rain quantum. */
 class FluidContainerRainPolicyTest {
-    private static final long QUALIFYING_TICK = 10;
-
     private static int amount(long tick, boolean raining, boolean exposed, float temperature,
             float downfall, boolean thunder) {
         return FluidContainerRainPolicy.amount(tick, raining, exposed, temperature, downfall, thunder);
@@ -33,7 +31,6 @@ class FluidContainerRainPolicyTest {
     void onlyTheTenModuloSixHundredTickQualifies() {
         assertEquals(0, amount(0, true, true, 0.5F, 0.5F, false));
         assertEquals(0, amount(11, true, true, 0.5F, 0.5F, false));
-        assertEquals(QUALIFYING_TICK, 10);
         assertEquals(0, amount(609, true, true, 0.5F, 0.5F, false));
     }
 
