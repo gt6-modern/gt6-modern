@@ -3,7 +3,6 @@ package org.gt6modern.core.transport;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
 import java.util.Map;
@@ -83,6 +82,5 @@ class ItemPipeRoutingEdgeCaseTest {
         TransportNodeId smaller = a.compareTo(b) < 0 ? a : b;
         assertEquals(List.of(source, smaller, target), toTarget.path());
         assertEquals(3L, toTarget.cost());
-        assertTrue(toTarget.path().size() == 3);
     }
 }
