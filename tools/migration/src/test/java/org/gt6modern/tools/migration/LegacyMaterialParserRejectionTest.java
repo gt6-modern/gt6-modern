@@ -86,4 +86,34 @@ class LegacyMaterialParserRejectionTest {
         assertTrue(failure.getMessage().contains("Duplicate material helper"),
                 failure.getMessage());
     }
+
+    @Test
+    void malformedPropertyCallIsRejected() {
+        IllegalArgumentException failure = rejected(
+                "public static final OreDictMaterial A = mt(1, \"X\").;");
+        assertTrue(failure.getMessage().contains("Malformed property call"),
+                failure.getMessage());
+    }
+
+    @Test
+    void unexpectedExpressionTailIsRejected() {
+        IllegalArgumentException failure = rejected(
+                "public static final OreDictMaterial A = mt(1, \"X\") trailing;");
+        assertTrue(failure.getMessage().contains("Unexpected material expression tail"),
+                failure.getMessage());
+    }
+
+    @Test
+    void unknownZeroArgumentHelperIsRejected() {
+        IllegalArgumentException failure = rejected("public static final OreDictMaterial A = missingHelper();");
+        assertTrue(failure.getMessage().contains("Unknown zero-argument material helper"),
+                failure.getMessage());
+    }
+
+    @Test
+    void nonLiteralMaterialNameIsRejected() {
+        IllegalArgumentException failure = rejected("public static final OreDictMaterial A = foo(X);");
+        assertTrue(failure.getMessage().contains("Material name is not a string literal"),
+                failure.getMessage());
+    }
 }
