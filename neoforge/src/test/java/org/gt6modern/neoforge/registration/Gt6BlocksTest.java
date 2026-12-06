@@ -335,6 +335,24 @@ class Gt6BlocksTest {
         );
     }
 
+    @Test
+    void everySelfDroppingBlockHasABlockItem() {
+        // Issue #598 item 3: StarterSelfDropLootProvider writes a self-drop loot entry whose
+        // item name is gt6modern:<block path>, which only resolves when the block has a
+        // same-id BlockItem. That is currently a hand-kept convention (e.g. SURFACE_ROCK is
+        // kept out of the set); assert it so a no-BlockItem id added later fails here instead
+        // of shipping a loot table that the datapack loader rejects.
+        for (ResourceLocation id : Gt6Blocks.selfDroppingBlockIds()) {
+            var item = net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(id).asItem();
+            assertTrue(item != Items.AIR, "self-dropping block without a BlockItem: " + id);
+            assertEquals(
+                id,
+                net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item),
+                "self-dropping block's BlockItem is registered under a different id: " + id
+            );
+        }
+    }
+
     private void assertResourceContains(String resource, String expected) throws Exception {
         try (InputStream input = getClass().getClassLoader().getResourceAsStream(resource)) {
             if (input == null) {
