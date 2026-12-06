@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.Map;
 import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.recipe.RecipeItemSelector;
 import org.gt6modern.core.registry.NamespacedId;
@@ -48,13 +49,17 @@ class CatalogRecipeFormResolverBranchesTest {
 
     @Test
     void fluidPipeFormsMapToTheirNativeTransportTargets() {
-        for (String form : new String[] { "pipe_tiny", "pipe_small", "pipe_medium", "pipe_large",
-                "pipe_huge", "pipe_quadruple", "pipe_nonuple" }) {
-            var stack = CatalogRecipeFormResolver.resolve(COPPER, form, 1).orElseThrow();
-            assertEquals("gt6modern", stack.itemId().namespace(), form);
-            assertTrue(stack.itemId().path().startsWith("transport/fluid_pipe/"),
-                    form + " -> " + stack.itemId());
-            assertTrue(stack.components().isEmpty(), form);
+        var expectedVariants = Map.of(
+                "pipe_tiny", "tiny", "pipe_small", "small", "pipe_medium", "medium",
+                "pipe_large", "large", "pipe_huge", "huge",
+                "pipe_quadruple", "quadruple", "pipe_nonuple", "nonuple");
+        var transport = org.gt6modern.core.transport.CompleteTransportCatalog.loadDefault();
+        for (var entry : expectedVariants.entrySet()) {
+            var expected = transport.find(org.gt6modern.core.transport.TransportKind.FLUID_PIPE,
+                    COPPER, entry.getValue()).orElseThrow().id();
+            var stack = CatalogRecipeFormResolver.resolve(COPPER, entry.getKey(), 1).orElseThrow();
+            assertEquals(expected, stack.itemId(), entry.getKey() + " must map to its own variant target");
+            assertTrue(stack.components().isEmpty(), entry.getKey());
         }
     }
 
