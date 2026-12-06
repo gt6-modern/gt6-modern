@@ -15,9 +15,15 @@ public final class PacketEnergyBuffer extends AbstractWholePacketEnergyBuffer {
         long maximumPacketSize,
         long capacity
     ) {
-        super(minimumPacketSize, recommendedPacketSize, maximumPacketSize, capacity,
+        super(requireFamily(family, minimumPacketSize), recommendedPacketSize, maximumPacketSize, capacity,
             "Invalid packet receiver limits");
-        this.family = Objects.requireNonNull(family, "family");
+        this.family = family;
+    }
+
+    /** Keeps the pre-refactor validation precedence: a null family fails before the limit checks. */
+    private static long requireFamily(EnergyFamilyDefinition family, long minimumPacketSize) {
+        Objects.requireNonNull(family, "family");
+        return minimumPacketSize;
     }
 
     public EnergyReception receive(EnergyPacket packet, boolean simulate) {
