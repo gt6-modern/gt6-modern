@@ -57,6 +57,15 @@ class FoodBiomassRuleCatalogTest {
             assertEquals(FluidId.gt6Modern("ic2biomass"), recipe.fluidOutputs().get(0).fluidId());
             assertEquals(16L, recipe.energy().unitsPerTick());
         }
+        var expectedFixed = Set.of(FluidId.gt6Modern("rottendrink"), FluidId.gt6Modern("mushroomsoup"),
+                FluidId.parse("minecraft:water"), FluidId.gt6Modern("potion_mineralwater"),
+                FluidId.gt6Modern("potion_idunsapplejuice"), FluidId.gt6Modern("potion_goldenapplejuice"),
+                FluidId.gt6Modern("goldencarrotjuice"), FluidId.gt6Modern("honeydew"),
+                FluidId.gt6Modern("royaljelly"));
+        var actual = baleRows.stream().map(recipe -> recipe.fluidInputs().get(0).fluidId())
+                .collect(java.util.stream.Collectors.toSet());
+        assertTrue(actual.containsAll(expectedFixed), "missing fixed fluid cases: " + actual);
+        assertTrue(actual.size() >= expectedFixed.size(), "family cases must add to the fixed ones");
     }
 
     @Test
