@@ -43,22 +43,20 @@ class FoodFluidRuleCatalogTest {
         var l601 = FoodFluidRuleCatalog.all().stream()
                 .filter(recipe -> recipe.id().value().path().contains("_l601_")).toList();
         var l603 = FoodFluidRuleCatalog.all().stream()
-                .filter(recipe -> recipe.id().value().path().contains("_l603_")).toList();
+                .filter(recipe -> recipe.id().value().path().contains("_l603")).toList();
         assertEquals(4, l601.size(), "one soda row per source water");
-        assertEquals(4, l603.size(), "one mineral-soda row per source water");
+        assertEquals(1, l603.size(), "Loader_Recipes_Food L603 sits outside the water loop: one row");
         assertEquals(new java.util.HashSet<>(FoodFluidRuleCatalog.waters()),
                 l601.stream().map(recipe -> recipe.fluidInputs().get(0).fluidId())
                         .collect(java.util.stream.Collectors.toSet()),
                 "every source water must drive its own soda row");
-        for (var mineral : l603) {
-            assertEquals(FluidId.gt6Modern("potion_mineralwater"),
-                    mineral.fluidInputs().get(0).fluidId(), mineral.id().value().path());
-        }
+        assertEquals(FluidId.gt6Modern("potion_mineralwater"),
+                l603.get(0).fluidInputs().get(0).fluidId(), l603.get(0).id().value().path());
     }
 
     @Test
     void mineralSodaRowAlwaysUsesMineralWater() {
-        FluidProcessingRecipe mineral = at("f05_food_l603_minecraft_water");
+        FluidProcessingRecipe mineral = at("f05_food_l603");
         assertEquals(FluidId.gt6Modern("potion_mineralwater"), mineral.fluidInputs().get(0).fluidId());
         assertEquals(FluidId.gt6Modern("mineralsoda"), mineral.fluidOutputs().get(0).fluidId());
         assertEquals(16L, mineral.durationTicks());
