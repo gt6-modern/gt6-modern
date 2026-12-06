@@ -169,4 +169,22 @@ class LegacyMaterialParserRejectionTest {
 
     private static final String VALID =
         "public static final OreDictMaterial MT_TEST = create(1, \"MT_TEST\");";
+
+@Test
+    void unresolvedBareSymbolIsRejected() {
+        IllegalArgumentException failure = assertThrows(IllegalArgumentException.class,
+            () -> LegacyMaterialParser.parse(
+                VALID + "\npublic static final OreDictMaterial MT_TEST, MT_MISSING;"));
+        assertTrue(failure.getMessage().contains("Unresolved bare material declaration"),
+            failure.getMessage());
+    }
+
+@Test
+    void unresolvableAliasIsRejected() {
+        IllegalArgumentException failure = assertThrows(IllegalArgumentException.class,
+            () -> LegacyMaterialParser.parse(
+                VALID + "\npublic static final OreDictMaterial MT_ALIAS = \"not a reference\";"));
+        assertTrue(failure.getMessage().contains("Unresolved material alias"),
+            failure.getMessage());
+    }
 }
