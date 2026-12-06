@@ -68,7 +68,9 @@ class FoodCropRemainingDirectRuleCatalogTest {
     @Test
     void unrelatedTagDoesNotTriggerTheDryingRows() {
         var recipes = run("cropRice");
-        assertTrue(recipes.keySet().stream().noneMatch(id -> id.value().path().contains("f05_crop_l121")),
-                "cropRice must not trigger the baleGrass drying row");
+        for (String marker : List.of("f05_crop_l121", "f05_crop_l138")) {
+            assertTrue(recipes.keySet().stream().noneMatch(id -> id.value().path().contains(marker)),
+                    "cropRice must not trigger either direct drying row: " + marker);
+        }
     }
 }
