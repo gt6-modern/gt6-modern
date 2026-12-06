@@ -28,7 +28,7 @@
 | 首跑（全部改动就位） | 2722 | 5 | 0 |
 | 修复 #663 的计数断言后 | 2722 | 0 | 0 |
 
-首跑（容器内，2026-12-06 22:0x UTC）的 5 个失败全部是同一条断言差异：`expected: <343> but was: <340>`，分布在 4 个既有测试类中。
+首跑（容器内，2026-12-06 UTC）的 5 个失败全部是同一条断言差异：`expected: <343> but was: <340>`，分布在 4 个既有测试类中。
 
 ## 发现 1：#663 合并会打断 `main`
 
@@ -43,10 +43,24 @@
 
 ## 发现 2：同文件冲突与重复 PR
 
-按文件状态审计 70 个 PR（`added` / `modified`）后发现：
+按文件状态审计 70 个 PR（`added` / `modified`）后发现两个问题。
 
-- **#669 与 #674 修改同一个文件** `tools/migration/src/test/java/org/gt6modern/tools/migration/LegacyMaterialParserRejectionTest.java`，两者方法集不交叠但无法同时合并。本会话把 #669 独有的两个用例（正例 `aValidMinimalDeclarationParses`、`unsupportedDeclarationShapeIsRejected`）并入 #674 分支；**当前 checkout 的该文件确实包含这两个方法**（`LegacyMaterialParserRejectionTest.java:25-48`），但“它们来自 #669”这一历史只能由 PR/合并记录证明，本地无法复核。容器内 `/tmp/gt6` 复跑该测试类观测到 `tests=20 failures=0`（2026-12-06 22:45 UTC）。随后通过 GitHub API 关闭 #669。
-- **#671 是重复覆盖**：`main` 上已有 `OtherFusionProcessingRecipesTest`（`core/src/test/java/org/gt6modern/core/recipe/rule/OtherFusionProcessingRecipesTest.java:12-40`，逐行断言 18 条配方、selector、时长、specialValue、流体、物品输出、0 每刻能耗、production profile），#671 只是同一文件的高重叠改写；本会话通过 GitHub API 关闭了它（关闭动作无法从本地 checkout 复核）。
+### 2a. #674 是**陈旧分支**，直接合并会删掉 `main` 上的测试
+
+`main`（`5d0cdbcbf`）的 `LegacyMaterialParserRejectionTest.java` 已有 6 个用例：
+`aValidMinimalDeclarationParses`、`unterminatedDeclarationIsRejected`、`unsupportedDeclarationShapeIsRejected`、`duplicateCanonicalSymbolIsRejected`、`unresolvedBareSymbolIsRejected`、`unresolvableAliasIsRejected`。
+
+#674 的分支早于这 6 个用例存在，文件里只有 18 个方法，且**缺少** `main` 的 `unresolvedBareSymbolIsRejected` 与 `unresolvableAliasIsRejected` —— 直接合并会把这两个测试删掉。
+
+处理：按并集重建该分支文件（`main` 6 个 + 分支独有 16 个 = **22 个**方法，保留分支的 helper/常量并补 `assertEquals` 静态导入）。容器内 `--rerun-tasks :migration-tools:test --tests '*LegacyMaterialParserRejectionTest'` 结果为 **tests=22 failures=0 errors=0**（2026-12-06 23:18 UTC，`/tmp/gt6` 树）。
+
+### 2b. #669 与 #674 修改同一文件且大量重叠
+
+#669 分支有 10 个方法（`main` 的 6 个 + 4 个新增），与 #674 分支重叠 5 个方法名；两者无法同时合并。并集重建后 #669 的 4 个新增用例全部已在 `main` 或 #674 的并集文件中，因此 #669 作为重复载体关闭（关闭动作由本会话通过 GitHub API 完成，本地无法复核）。
+
+### 2c. #671 重复覆盖
+
+`main` 上已有 `OtherFusionProcessingRecipesTest`（`core/src/test/java/org/gt6modern/core/recipe/rule/OtherFusionProcessingRecipesTest.java:12-40`，逐行断言 18 条配方、selector、时长、specialValue、流体、物品输出、0 每刻能耗、production profile），#671 只是同一文件的高重叠改写；本会话通过 GitHub API 关闭了它（同样无法从本地复核）。
 
 ## 环境限制（未验证部分）
 
