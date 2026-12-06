@@ -57,32 +57,36 @@ class FoodBiomassRuleCatalogTest {
             assertEquals(FluidId.gt6Modern("ic2biomass"), recipe.fluidOutputs().get(0).fluidId());
             assertEquals(16L, recipe.energy().unitsPerTick());
         }
-        var expectedFixed = Set.of(FluidId.gt6Modern("rottendrink"), FluidId.gt6Modern("mushroomsoup"),
+        var expected = new java.util.TreeSet<String>();
+        expectedFixed().forEach(fluid -> expected.add(fluid.toString()));
+        var catalog = org.gt6modern.core.fluid.CompleteFluidCatalog.loadDefault();
+        var golden = new java.util.HashSet<org.gt6modern.core.fluid.FluidId>();
+        for (String legacy : List.of("potion.idunsapplejuice", "potion.goldenapplejuice", "goldencarrotjuice")) {
+            golden.add(catalog.resolveLegacyName(legacy).orElseThrow().id());
+        }
+        // RM682-704 loops milk/juice/honey over catalog families; the water family has no catalog
+        // member (vanilla water is registered as its own fixed case), so it contributes nothing here.
+        for (String family : List.of("milk", "juice", "honey")) {
+            var tag = org.gt6modern.core.fluid.FluidTag.gt6Modern("legacy/" + family);
+            for (var entry : catalog.entries()) {
+                if (entry.definition().tags().contains(tag) && !golden.contains(entry.id())) {
+                    expected.add(entry.id().toString());
+                }
+            }
+        }
+        var actual = baleRows.stream().map(recipe -> recipe.fluidInputs().get(0).fluidId().toString())
+                .collect(java.util.stream.Collectors.toCollection(java.util.TreeSet::new));
+        assertEquals(expected, actual, "every RM682-704 fluid case must appear exactly once");
+        assertEquals(baleRows.size(), actual.size(), "one recipe per distinct input fluid");
+    }
+
+    private static java.util.List<org.gt6modern.core.fluid.FluidId> expectedFixed() {
+        return List.of(FluidId.gt6Modern("rottendrink"), FluidId.gt6Modern("mushroomsoup"),
                 FluidId.parse("minecraft:water"), FluidId.gt6Modern("potion_mineralwater"),
                 FluidId.gt6Modern("potion_idunsapplejuice"), FluidId.gt6Modern("potion_goldenapplejuice"),
                 FluidId.gt6Modern("goldencarrotjuice"), FluidId.gt6Modern("honeydew"),
                 FluidId.gt6Modern("royaljelly"));
-        var actual = baleRows.stream().map(recipe -> recipe.fluidInputs().get(0).fluidId())
-                .collect(java.util.stream.Collectors.toSet());
-        assertEquals(baleRows.size(), actual.size(), "one recipe per distinct input fluid");
-        assertTrue(actual.containsAll(expectedFixed), "missing fixed fluid cases: " + actual);
-        var catalog = org.gt6modern.core.fluid.CompleteFluidCatalog.loadDefault();
-        for (String family : List.of("water", "milk", "juice", "honey")) {
-            var tag = org.gt6modern.core.fluid.FluidTag.gt6Modern("legacy/" + family);
-            boolean present = catalog.entries().stream()
-                    .filter(entry -> entry.definition().tags().contains(tag))
-                    .anyMatch(entry -> actual.contains(entry.id()));
-            assertTrue(present, "no catalog fluid from the " + family + " family reached the cases");
-        }
-        for (var fluid : actual) {
-            boolean fixed = expectedFixed.contains(fluid);
-            boolean family = catalog.entries().stream().anyMatch(entry -> entry.id().equals(fluid)
-                    && entry.definition().tags().stream()
-                            .anyMatch(tag -> tag.toString().contains("legacy/")));
-            assertTrue(fixed || family, "unexpected biomass fluid " + fluid);
-        }
     }
-
     @Test
     void waterCaseScalesByTheSourceFactor() {
         var water = withInputFluid(run("baleGrass"), FluidId.parse("minecraft:water"));
