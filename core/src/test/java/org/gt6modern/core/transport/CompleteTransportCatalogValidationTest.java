@@ -12,7 +12,7 @@ import org.gt6modern.core.registry.NamespacedId;
 import org.junit.jupiter.api.Test;
 
 /** Direct coverage for {@link CompleteTransportCatalog}'s construction contract, which the
- * load-default count test does not exercise: sorting, the three indexes, duplicate rejection and
+ * load-default count test does not exercise: sorting, the four lookup indexes, duplicate rejection and
  * defensive immutability. */
 class CompleteTransportCatalogValidationTest {
     private static TransportCatalogEntry entry(String path, TransportKind kind, String material,
@@ -23,7 +23,7 @@ class CompleteTransportCatalogValidationTest {
     }
 
     @Test
-    void entriesAreSortedByIdAndAllThreeIndexesWork() {
+    void entriesAreSortedByIdAndAllFourIndexesWork() {
         var catalog = new CompleteTransportCatalog(List.of(
                 entry("pipe_b", TransportKind.ITEM_PIPE, "brass", 2, "medium"),
                 entry("pipe_a", TransportKind.ITEM_PIPE, "copper", 1, "small")));
@@ -57,7 +57,17 @@ class CompleteTransportCatalogValidationTest {
     }
 
     @Test
-    void indexesAreImmutableAndNullArgumentsAreRejected() {
+    void constructorSnapshotsItsInput() {
+        var mutable = new java.util.ArrayList<TransportCatalogEntry>();
+        mutable.add(entry("pipe_a", TransportKind.ITEM_PIPE, "copper", 1, "small"));
+        var catalog = new CompleteTransportCatalog(mutable);
+        mutable.clear();
+        assertEquals(1, catalog.entries().size(), "the catalog keeps its own snapshot");
+        assertEquals("pipe_a", catalog.get(NamespacedId.parse("gt6modern:pipe_a")).orElseThrow().id().path());
+    }
+
+    @Test
+    void indexesAreUnmodifiableAndNullArgumentsAreRejected() {
         var catalog = new CompleteTransportCatalog(List.of(
                 entry("pipe_a", TransportKind.ITEM_PIPE, "copper", 1, "small")));
         assertThrows(UnsupportedOperationException.class, () -> catalog.entries().clear());
