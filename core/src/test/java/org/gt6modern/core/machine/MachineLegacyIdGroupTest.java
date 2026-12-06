@@ -47,11 +47,27 @@ class MachineLegacyIdGroupTest {
                 .findFirst()
                 .orElseThrow(() -> new AssertionError("catalog has no 32111"));
         assertTrue(MachineLegacyIdGroup.HAND_CRANK.matches(handCrank));
-        // The family half of matches() is not isolated here: a probe of the loaded catalog shows
-        // every 32064/32102/32716 row is FLUID_TANK, and MachineCatalogEntry has no copy helper, so
-        // fabricating a same-id/different-family entry would have to restate every record field.
+        // Isolate the family half: the same bronze-drum row with only its family changed.
+        MachineCatalogEntry differentFamily = withFamily(bronzeDrum, MachineFamily.PLACEABLE);
+        assertEquals(bronzeDrum.legacyId(), differentFamily.legacyId());
+        assertFalse(MachineLegacyIdGroup.BRONZE_DRUM.matches(differentFamily),
+                "the same legacy id under a different family must not match");
         assertFalse(
                 MachineLegacyIdGroup.BRONZE_DRUM.matches(handCrank),
-                "the hand crank's legacy id and family are both outside the bronze-drum group");
+                "an entry outside both the family and the id set must not match");
+    }
+
+    /** The same catalog row with only its family changed: isolates the family half of matches(). */
+    private static MachineCatalogEntry withFamily(MachineCatalogEntry entry, MachineFamily family) {
+        return new MachineCatalogEntry(entry.id(), family, entry.legacyClass(), entry.legacyId(),
+                entry.creativeTabId(), entry.localisedName(), entry.categoryName(), entry.materialExpression(),
+                entry.materialId(), entry.texture(), entry.recipeMap(), entry.recipeMapId(),
+                entry.energyAccepted(), entry.energyEmitted(), entry.energyAcceptedSides(), entry.input(),
+                entry.output(), entry.capacity(), entry.efficiency(), entry.invSideIn(), entry.invSideOut(),
+                entry.invSideAutoIn(), entry.invSideAutoOut(), entry.tankSideIn(), entry.tankSideOut(),
+                entry.tankSideAutoIn(), entry.tankSideAutoOut(), entry.tankCapacity(), entry.parallel(),
+                entry.parallelDuration(), entry.hidden(), entry.hardness(), entry.resistance(), entry.fuelmap(),
+                entry.designs(), entry.flammability(), entry.outputSu(), entry.resolution(), entry.sourcePath(),
+                entry.sourceLine());
     }
 }
