@@ -85,6 +85,14 @@ class PrefixRecipeRuleExpansionTest {
                 .expand(profile(1, "SMITHABLE"), PrefixRecipeRuleExpansionTest::resolve,
                         RuleMaterialProfiles::require).orElseThrow();
         assertEquals(List.of(10000, 5000), recipe.outputChances());
+
+        var missingEntry = rule(List.of(form("ingot", 1, 1)),
+                List.of(form("plate", 1, 1), form("scrap", 1, 1)), List.of(5000),
+                List.of(), false, false, 1)
+                .expand(profile(1, "SMITHABLE"), PrefixRecipeRuleExpansionTest::resolve,
+                        RuleMaterialProfiles::require).orElseThrow();
+        assertEquals(List.of(5000, 10000), missingEntry.outputChances(),
+                "an output without a declared chance entry gets the full chance");
     }
 
     @Test
