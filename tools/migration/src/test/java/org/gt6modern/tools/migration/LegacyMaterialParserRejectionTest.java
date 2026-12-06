@@ -44,4 +44,11 @@ class LegacyMaterialParserRejectionTest {
         assertTrue(failure.getMessage().contains("Unresolved bare material declaration"),
                 failure.getMessage());
     }
+    @Test
+    void unbalancedFactoryCallIsRejected() {
+        IllegalArgumentException failure = rejected("public static final OreDictMaterial A = mt(1;");
+        assertTrue(failure.getMessage().contains("Unterminated OreDictMaterial declaration"),
+                failure.getMessage());
+    }
+
 }
