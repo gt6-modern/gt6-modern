@@ -1,0 +1,69 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package org.gt6modern.core.attachment;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.util.List;
+import java.util.Optional;
+import org.gt6modern.core.registry.NamespacedId;
+import org.junit.jupiter.api.Test;
+
+/** Direct coverage for {@link CompleteAttachmentCatalog}'s construction contract, which the
+ * load-default count test does not exercise: sorting, both indexes, duplicate rejection, defensive
+ * immutability and behavior-registry creation. */
+class CompleteAttachmentCatalogValidationTest {
+    private static AttachmentCatalogEntry entry(String path, String legacyClass, String item, int line) {
+        return new AttachmentCatalogEntry(AttachmentId.gt6Modern(path), legacyClass,
+                AttachmentKind.FILTER, AttachmentHostRequirement.ITEM,
+                item == null ? Optional.empty() : Optional.of(NamespacedId.parse(item)),
+                Optional.empty(), Optional.empty(), 0L, "Loader.L1", line);
+    }
+
+    @Test
+    void entriesAreSortedAndBothIndexesWork() {
+        var catalog = new CompleteAttachmentCatalog(List.of(
+                entry("b_cover", "CoverB", "gt6modern:item_b", 2),
+                entry("a_cover", "CoverA", "gt6modern:item_a", 1),
+                entry("c_cover", "CoverC", null, 3)));
+        assertEquals(List.of("a_cover", "b_cover", "c_cover"),
+                catalog.entries().stream().map(entry -> entry.id().value().path()).toList());
+        assertEquals("CoverA", catalog.get(AttachmentId.gt6Modern("a_cover")).orElseThrow().legacyClass());
+        assertEquals("b_cover", catalog.byItem(NamespacedId.parse("gt6modern:item_b"))
+                .orElseThrow().id().value().path());
+        assertEquals(2, catalog.itemBackedEntries().size(), "only item-backed entries are indexed");
+        assertTrue(catalog.get(AttachmentId.gt6Modern("missing")).isEmpty());
+        assertTrue(catalog.byItem(NamespacedId.parse("gt6modern:item_missing")).isEmpty());
+    }
+
+    @Test
+    void duplicateIdsAndDuplicateItemsAreRejected() {
+        var first = entry("a_cover", "CoverA", "gt6modern:item_a", 1);
+        IllegalArgumentException duplicateId = assertThrows(IllegalArgumentException.class,
+                () -> new CompleteAttachmentCatalog(List.of(first, first)));
+        assertTrue(duplicateId.getMessage().contains("Duplicate attachment ID"));
+        IllegalArgumentException duplicateItem = assertThrows(IllegalArgumentException.class,
+                () -> new CompleteAttachmentCatalog(List.of(first,
+                        entry("b_cover", "CoverB", "gt6modern:item_a", 2))));
+        assertTrue(duplicateItem.getMessage().contains("Duplicate attachment item"));
+    }
+
+    @Test
+    void resultsAreImmutableAndNullArgumentsAreRejected() {
+        var catalog = new CompleteAttachmentCatalog(List.of(
+                entry("a_cover", "CoverA", "gt6modern:item_a", 1)));
+        assertThrows(UnsupportedOperationException.class, () -> catalog.entries().clear());
+        assertThrows(UnsupportedOperationException.class, () -> catalog.itemBackedEntries().clear());
+        assertThrows(NullPointerException.class, () -> catalog.get(null));
+        assertThrows(NullPointerException.class, () -> catalog.byItem(null));
+    }
+
+    @Test
+    void behaviorRegistryCoversEveryEntry() {
+        var catalog = new CompleteAttachmentCatalog(List.of(
+                entry("a_cover", "CoverA", "gt6modern:item_a", 1),
+                entry("b_cover", "CoverB", null, 2)));
+        assertEquals(catalog.entries().size(), catalog.createBehaviorRegistry().behaviors().size());
+    }
+}
