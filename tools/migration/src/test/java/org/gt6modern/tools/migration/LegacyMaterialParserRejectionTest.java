@@ -78,4 +78,44 @@ class LegacyMaterialParserRejectionTest {
         assertTrue(failure.getMessage().contains("Unresolved material alias"),
             failure.getMessage());
     }
+
+    /** A zero-argument call whose name is neither a helper nor a known factory is not guessable. */
+    @Test
+    void unknownZeroArgumentHelperIsRejected() {
+        IllegalArgumentException failure = assertThrows(IllegalArgumentException.class,
+            () -> LegacyMaterialParser.parse(
+                "public static final OreDictMaterial MT_TEST = nosuchhelper();"));
+        assertTrue(failure.getMessage().contains("Unknown zero-argument material helper"),
+            failure.getMessage());
+    }
+
+    /** A factory name in the material-name slot must still be a string literal. */
+    @Test
+    void nonLiteralMaterialNameIsRejected() {
+        IllegalArgumentException failure = assertThrows(IllegalArgumentException.class,
+            () -> LegacyMaterialParser.parse(
+                "public static final OreDictMaterial MT_TEST = custom(name);"));
+        assertTrue(failure.getMessage().contains("Material name is not a string literal"),
+            failure.getMessage());
+    }
+
+    /** A trailing identifier that is not a property call is not a chain this parser understands. */
+    @Test
+    void malformedPropertyCallIsRejected() {
+        IllegalArgumentException failure = assertThrows(IllegalArgumentException.class,
+            () -> LegacyMaterialParser.parse(
+                "public static final OreDictMaterial MT_TEST = create(1, \"MT_TEST\").broken;"));
+        assertTrue(failure.getMessage().contains("Malformed property call"),
+            failure.getMessage());
+    }
+
+    /** Junk after a balanced factory call must be rejected, not silently dropped. */
+    @Test
+    void unexpectedExpressionTailIsRejected() {
+        IllegalArgumentException failure = assertThrows(IllegalArgumentException.class,
+            () -> LegacyMaterialParser.parse(
+                "public static final OreDictMaterial MT_TEST = create(1, \"MT_TEST\") trailing;"));
+        assertTrue(failure.getMessage().contains("Unexpected material expression tail"),
+            failure.getMessage());
+    }
 }
