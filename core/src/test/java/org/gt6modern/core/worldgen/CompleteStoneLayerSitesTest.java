@@ -84,6 +84,18 @@ class CompleteStoneLayerSitesTest {
     }
 
     @Test
+    void yBandClampsALegacyZeroBottomToMinusSixty() {
+        // Line 138 (nikolite) declares legacy 0..20: remapped to -64..-44 with the bottom clamped.
+        StoneLayerOreSite site = CompleteStoneLayerSites.forSourceLine(138).get(0);
+        assertEquals(-60, site.minimumYInclusive());
+        assertEquals(-44, site.maximumYInclusive());
+        assertTrue(site.bandContains(-60));
+        assertTrue(site.bandContains(-44));
+        assertFalse(site.bandContains(-61));
+        assertFalse(site.bandContains(-43));
+    }
+
+    @Test
     void explicitBlocksArePresentOnlyWhereDeclared() {
         var sites = CompleteStoneLayerSites.forSourceLine(162);
         long present = sites.stream().filter(site -> site.explicitBlock().isPresent()).count();
