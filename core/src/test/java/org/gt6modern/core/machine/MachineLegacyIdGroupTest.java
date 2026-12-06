@@ -34,7 +34,7 @@ class MachineLegacyIdGroupTest {
     }
 
     @Test
-    void matchesRequiresBothFamilyAndLegacyId() {
+    void matchesRejectsAnEntryOutsideTheGroup() {
         var entries = MachineCatalog.loadDefault().entries();
         var bronzeDrum = entries.stream()
                 .filter(entry -> entry.legacyId() == 32102)
@@ -47,8 +47,11 @@ class MachineLegacyIdGroupTest {
                 .findFirst()
                 .orElseThrow(() -> new AssertionError("catalog has no 32111"));
         assertTrue(MachineLegacyIdGroup.HAND_CRANK.matches(handCrank));
+        // The family half of matches() is not isolated here: a probe of the loaded catalog shows
+        // every 32064/32102/32716 row is FLUID_TANK, and MachineCatalogEntry has no copy helper, so
+        // fabricating a same-id/different-family entry would have to restate every record field.
         assertFalse(
                 MachineLegacyIdGroup.BRONZE_DRUM.matches(handCrank),
-                "same id would need the same family; family differs");
+                "the hand crank's legacy id and family are both outside the bronze-drum group");
     }
 }
