@@ -14,7 +14,8 @@ import org.junit.jupiter.api.Test;
 
 /** Direct coverage for {@link MaterialBathRuleDefinitions} (zero test references): the Handlers661-728
  * Bath rows. The row set is catalog/fluid-derived (Mana rows appear only when the real fluid exists),
- * so the test pins the row contract, provenance lines and fluid-output shape. */
+ * so the test pins the row contract, provenance line ranges and the fluid-input shape (one source
+ * fluid in, no fluid outputs). */
 class MaterialBathRuleDefinitionsTest {
     private static List<MaterialTransformationRuleDefinitions.SourceRule> all() {
         return MaterialBathRuleDefinitions.all();
