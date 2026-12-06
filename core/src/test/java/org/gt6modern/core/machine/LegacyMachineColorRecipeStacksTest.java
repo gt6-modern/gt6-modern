@@ -43,5 +43,6 @@ class LegacyMachineColorRecipeStacksTest {
                     stack.components());
             carriers.add(stack.itemId());
         }
+        assertEquals(3, carriers.size(), "each base id must resolve its own carrier item");
     }
 }
