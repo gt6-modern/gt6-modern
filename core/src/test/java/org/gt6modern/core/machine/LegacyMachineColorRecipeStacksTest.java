@@ -43,6 +43,9 @@ class LegacyMachineColorRecipeStacksTest {
                     stack.components());
             carriers.add(stack.itemId());
         }
-        assertEquals(3, carriers.size(), "each base id must resolve its own carrier item");
+        assertEquals(Set.of(NamespacedId.parse("gt6modern:machine/placeable/324522090"),
+                NamespacedId.parse("gt6modern:machine/placeable/324682094"),
+                NamespacedId.parse("gt6modern:machine/placeable/324842098")), carriers,
+                "each base id must resolve its own carrier item");
     }
 }
