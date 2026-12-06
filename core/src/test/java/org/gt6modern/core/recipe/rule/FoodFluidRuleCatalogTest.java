@@ -39,6 +39,21 @@ class FoodFluidRuleCatalogTest {
         assertEquals(250L, soda.fluidOutputs().get(0).amountMb());
         assertEquals(16L, soda.durationTicks());
         assertEquals(16L, soda.requiredEnergy().unitsPerTick());
+
+        var l601 = FoodFluidRuleCatalog.all().stream()
+                .filter(recipe -> recipe.id().value().path().contains("_l601_")).toList();
+        var l603 = FoodFluidRuleCatalog.all().stream()
+                .filter(recipe -> recipe.id().value().path().contains("_l603_")).toList();
+        assertEquals(4, l601.size(), "one soda row per source water");
+        assertEquals(4, l603.size(), "one mineral-soda row per source water");
+        assertEquals(new java.util.HashSet<>(FoodFluidRuleCatalog.waters()),
+                l601.stream().map(recipe -> recipe.fluidInputs().get(0).fluidId())
+                        .collect(java.util.stream.Collectors.toSet()),
+                "every source water must drive its own soda row");
+        for (var mineral : l603) {
+            assertEquals(FluidId.gt6Modern("potion_mineralwater"),
+                    mineral.fluidInputs().get(0).fluidId(), mineral.id().value().path());
+        }
     }
 
     @Test
