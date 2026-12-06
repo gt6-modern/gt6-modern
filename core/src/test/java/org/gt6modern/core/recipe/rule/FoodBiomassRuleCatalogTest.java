@@ -64,8 +64,23 @@ class FoodBiomassRuleCatalogTest {
                 FluidId.gt6Modern("royaljelly"));
         var actual = baleRows.stream().map(recipe -> recipe.fluidInputs().get(0).fluidId())
                 .collect(java.util.stream.Collectors.toSet());
+        assertEquals(baleRows.size(), actual.size(), "one recipe per distinct input fluid");
         assertTrue(actual.containsAll(expectedFixed), "missing fixed fluid cases: " + actual);
-        assertTrue(actual.size() >= expectedFixed.size(), "family cases must add to the fixed ones");
+        var catalog = org.gt6modern.core.fluid.CompleteFluidCatalog.loadDefault();
+        for (String family : List.of("water", "milk", "juice", "honey")) {
+            var tag = org.gt6modern.core.fluid.FluidTag.gt6Modern("legacy/" + family);
+            boolean present = catalog.entries().stream()
+                    .filter(entry -> entry.definition().tags().contains(tag))
+                    .anyMatch(entry -> actual.contains(entry.id()));
+            assertTrue(present, "no catalog fluid from the " + family + " family reached the cases");
+        }
+        for (var fluid : actual) {
+            boolean fixed = expectedFixed.contains(fluid);
+            boolean family = catalog.entries().stream().anyMatch(entry -> entry.id().equals(fluid)
+                    && entry.definition().tags().stream()
+                            .anyMatch(tag -> tag.toString().contains("legacy/")));
+            assertTrue(fixed || family, "unexpected biomass fluid " + fluid);
+        }
     }
 
     @Test
