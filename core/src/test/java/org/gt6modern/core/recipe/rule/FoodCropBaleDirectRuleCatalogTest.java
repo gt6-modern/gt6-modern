@@ -10,6 +10,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import org.gt6modern.core.fluid.FluidId;
+import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.recipe.RecipeComponentPatch;
 import org.gt6modern.core.recipe.RecipeId;
 import org.gt6modern.core.recipe.RecipeItemStack;
@@ -54,6 +55,10 @@ class FoodCropBaleDirectRuleCatalogTest {
         assertEquals(1, shredder.itemInputs().size());
         assertEquals(2, shredder.itemOutputs().size(), "nine dust plus nine food_12000");
         assertEquals(List.of(10000, 10000), shredder.outputChances());
+        var expectedDust = FoodMaterialItems.resolve(MaterialId.gt6Modern("rice"), "dust", 9).orElseThrow();
+        assertEquals(expectedDust.itemId(), shredder.itemOutputs().get(0).itemId());
+        assertEquals(expectedDust.components(), shredder.itemOutputs().get(0).components());
+        assertEquals(9L, shredder.itemOutputs().get(0).itemCount(), "nine rice dust");
         assertEquals(144L, shredder.durationTicks());
         assertEquals(16L, shredder.energy().unitsPerTick());
         assertEquals(NamespacedId.parse("gt6modern:standalone_multi_item_food_12000"),
