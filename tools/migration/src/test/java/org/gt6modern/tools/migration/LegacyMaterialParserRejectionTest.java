@@ -135,4 +135,18 @@ class LegacyMaterialParserRejectionTest {
         assertTrue(LegacyMaterialParser.unknownElementName(1000).endsWith("nilium"));
         assertTrue(LegacyMaterialParser.unknownElementName(9990).endsWith("ennium"));
     }
+
+    @Test
+    void duplicateCanonicalSymbolIsRejected() {
+        IllegalArgumentException failure = rejected(
+                "public static final OreDictMaterial A = mt(1, \"X\");\n"
+                        + "public static final OreDictMaterial A = mt(2, \"Y\");\n");
+        assertTrue(failure.getMessage().contains("Duplicate canonical material symbol"), failure.getMessage());
+    }
+
+    @Test
+    void unresolvedBareDeclarationIsRejected() {
+        IllegalArgumentException failure = rejected("public static final OreDictMaterial A;\n");
+        assertTrue(failure.getMessage().contains("Unresolved bare material declaration"), failure.getMessage());
+    }
 }
