@@ -20,9 +20,11 @@ import org.junit.jupiter.api.Test;
 /** Direct coverage for {@link FoodIngredientMillingRuleCatalog} (zero test references): the
  * Food125/126 ingredient shredder+mortar pair and its full dust-based prefix guard. */
 class FoodIngredientMillingRuleCatalogTest {
-    private static RecipeItemStack registration(String itemId, String tagName) {
+    private static RecipeItemStack registration(String itemId, String tagName, NamespacedId... extraTags) {
+        var tags = new java.util.HashSet<NamespacedId>(List.of(extraTags));
+        tags.add(FoodCropRuleCatalog.tag(tagName));
         return new RecipeItemStack(NamespacedId.parse(itemId), 1,
-                Set.of(FoodCropRuleCatalog.tag(tagName)), Map.of(), RecipeComponentPatch.EMPTY, Optional.empty());
+                tags, Map.of(), RecipeComponentPatch.EMPTY, Optional.empty());
     }
 
     private static Map<RecipeId, UniversalProcessingRecipe> run(RecipeItemStack stack) {
@@ -58,5 +60,14 @@ class FoodIngredientMillingRuleCatalogTest {
     void nativeDustIsSkipped() {
         var recipes = run(registration("minecraft:gunpowder", "foodVanilla"));
         assertEquals(0, recipes.size(), "native dusts must not be milled by the ingredient handler");
+    }
+
+    @Test
+    void dustShapedInputsAreSkipped() {
+        assertEquals(0, run(registration("gt6modern:form_dust", "foodVanilla")).size(),
+                "a gt6modern:form_dust item must not be milled by the ingredient handler");
+        assertEquals(0, run(registration("gt6modern:custom_dust_tagged", "foodVanilla",
+                NamespacedId.parse("gt6modern:forms/dust"))).size(),
+                "a gt6modern:forms/dust tag must not be milled by the ingredient handler");
     }
 }
