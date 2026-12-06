@@ -116,4 +116,23 @@ class LegacyMaterialParserRejectionTest {
         assertTrue(failure.getMessage().contains("Material name is not a string literal"),
                 failure.getMessage());
     }
+
+    @Test
+    void malformedHelperPropertyCallIsRejected() {
+        IllegalArgumentException failure = rejected(
+                "static OreDictMaterial helper() { return mt(1, \"X\").bad; }");
+        assertTrue(failure.getMessage().contains("Malformed helper property call"),
+                failure.getMessage());
+    }
+
+    @Test
+    void syntheticElementNameRejectsIdsOutsideTheSupportedProtonRange() {
+        assertThrows(IllegalArgumentException.class, () -> LegacyMaterialParser.unknownElementName(50),
+                "protons below 100");
+        assertThrows(IllegalArgumentException.class, () -> LegacyMaterialParser.unknownElementName(10_000),
+                "protons above 999");
+        // protons = legacyId / 10, so the supported range is legacyId 1000..9999.
+        assertTrue(LegacyMaterialParser.unknownElementName(1000).endsWith("nilium"));
+        assertTrue(LegacyMaterialParser.unknownElementName(9990).endsWith("ennium"));
+    }
 }
