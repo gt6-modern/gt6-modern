@@ -37,12 +37,16 @@ class SchemaMigrationPlanGuardsTest {
     }
 
     @Test
-    void planExposesItsCurrentVersionAndKeepsHooksIndependentOfLaterBuilderUse() {
-        var builder = SchemaMigrationPlan.<State>builder(3, State::version);
+    void planExposesItsCurrentVersionAndIgnoresStepsAddedAfterBuild() {
+        var builder = SchemaMigrationPlan.<State>builder(4, State::version);
         builder.step(1, state -> new State(2, state.value() + "-v2"));
         var plan = builder.step(2, state -> new State(3, state.value() + "-v3")).build();
-        assertEquals(3, plan.currentVersion());
-        assertEquals(new State(3, "a-v2-v3"), plan.migrate(new State(1, "a")));
-        assertEquals(new State(3, "b-v2-v3"), plan.migrate(new State(1, "b")));
+        // A step added after build() must not leak into the already-built plan.
+        builder.step(3, state -> new State(4, state.value() + "-v4"));
+        assertEquals(4, plan.currentVersion());
+        IllegalArgumentException failure = assertThrows(IllegalArgumentException.class,
+                () -> plan.migrate(new State(1, "a")),
+                "the built plan keeps only the hooks it captured, so it has no 3->4 hook");
+        assertEquals("No migration hook from schema 3 to 4", failure.getMessage());
     }
 }
