@@ -52,7 +52,7 @@
 
 #674 分支的**最初快照**只有 3 个 `@Test` 方法（该快照把文件记为 `added`），而该文件现已存在于 `main`，因此合并会形成 **add/add 冲突**；若冲突解决时取分支版本，就会丢弃 `main` 上的多个用例（不是“直接合并静默删除”）。
 
-处理：按并集重建该分支文件。**当前分支 head = `56ddc20938ea27543130549a4f51dea58aaf7e38`**（2026-12-06 23:20:08 UTC），文件含 **22 个 `@Test` 方法**：上列 `main` 的 6 个 + 分支独有的 16 个（`emptyAliasTargetIsRejected`、`nonEmptyUnresolvedAliasTargetIsRejected`、`bareDeclarationWithoutADefinitionIsRejected`、`unbalancedFactoryCallIsRejected`、`unterminatedNestedMaterialClassIsRejected`、`unterminatedHelperParametersAreRejected`、`unterminatedHelperBodyAreRejected`、`unterminatedHelperReturnAreRejected`、`duplicateHelperIsRejected`、`malformedPropertyCallIsRejected`、`unexpectedExpressionTailIsRejected`、`unknownZeroArgumentHelperIsRejected`、`nonLiteralMaterialNameIsRejected`、`malformedHelperPropertyCallIsRejected`、`syntheticElementNameRejectsIdsOutsideTheSupportedProtonRange`、`unresolvedBareDeclarationIsRejected`）。
+处理：按并集重建该分支文件。**当前分支 head = `56ddc20938ea27543130549a4f51dea58aaf7e38`**（2026-12-06 23:20:08 UTC），文件含 **22 个 `@Test` 方法**：`main` 的上述 6 个全部保留，另加 16 个分支独有的拒绝/正例用例（完整名单见分支文件 `56ddc209…` 中的 `void` 声明）。
 
 容器内 `--rerun-tasks :migration-tools:test --tests '*LegacyMaterialParserRejectionTest'` → **tests=22 failures=0 errors=0**（XML 时间戳 2026-12-06 23:18:26 UTC，`/tmp/gt6` 树）。
 
