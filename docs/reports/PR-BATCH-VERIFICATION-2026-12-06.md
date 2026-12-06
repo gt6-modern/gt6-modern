@@ -45,18 +45,20 @@
 
 按文件状态审计 70 个 PR（`added` / `modified`）后发现两个问题。
 
-### 2a. #674 是**陈旧分支**，直接合并会删掉 `main` 上的测试
+### 2a. #674 是**陈旧分支**：合并会与 `main` 冲突，按分支版本解决会丢测试
 
-`main`（`5d0cdbcbf`）的 `LegacyMaterialParserRejectionTest.java` 已有 6 个用例：
+`main`（`5d0cdbcbf`）的 `LegacyMaterialParserRejectionTest.java` 已有 6 个 `@Test` 方法：
 `aValidMinimalDeclarationParses`、`unterminatedDeclarationIsRejected`、`unsupportedDeclarationShapeIsRejected`、`duplicateCanonicalSymbolIsRejected`、`unresolvedBareSymbolIsRejected`、`unresolvableAliasIsRejected`。
 
-#674 的分支早于这 6 个用例存在，文件里只有 18 个方法，且**缺少** `main` 的 `unresolvedBareSymbolIsRejected` 与 `unresolvableAliasIsRejected` —— 直接合并会把这两个测试删掉。
+#674 分支的**最初快照**只有 3 个 `@Test` 方法（该快照把文件记为 `added`），而该文件现已存在于 `main`，因此合并会形成 **add/add 冲突**；若冲突解决时取分支版本，就会丢弃 `main` 上的多个用例（不是“直接合并静默删除”）。
 
-处理：按并集重建该分支文件（`main` 6 个 + 分支独有 16 个 = **22 个**方法，保留分支的 helper/常量并补 `assertEquals` 静态导入）。容器内 `--rerun-tasks :migration-tools:test --tests '*LegacyMaterialParserRejectionTest'` 结果为 **tests=22 failures=0 errors=0**（2026-12-06 23:18 UTC，`/tmp/gt6` 树）。
+处理：按并集重建该分支文件。**当前分支 head = `56ddc20938ea27543130549a4f51dea58aaf7e38`**（2026-12-06 23:20:08 UTC），文件含 **22 个 `@Test` 方法**：上列 `main` 的 6 个 + 分支独有的 16 个（`emptyAliasTargetIsRejected`、`nonEmptyUnresolvedAliasTargetIsRejected`、`bareDeclarationWithoutADefinitionIsRejected`、`unbalancedFactoryCallIsRejected`、`unterminatedNestedMaterialClassIsRejected`、`unterminatedHelperParametersAreRejected`、`unterminatedHelperBodyAreRejected`、`unterminatedHelperReturnAreRejected`、`duplicateHelperIsRejected`、`malformedPropertyCallIsRejected`、`unexpectedExpressionTailIsRejected`、`unknownZeroArgumentHelperIsRejected`、`nonLiteralMaterialNameIsRejected`、`malformedHelperPropertyCallIsRejected`、`syntheticElementNameRejectsIdsOutsideTheSupportedProtonRange`、`unresolvedBareDeclarationIsRejected`）。
 
-### 2b. #669 与 #674 修改同一文件且大量重叠
+容器内 `--rerun-tasks :migration-tools:test --tests '*LegacyMaterialParserRejectionTest'` → **tests=22 failures=0 errors=0**（XML 时间戳 2026-12-06 23:18:26 UTC，`/tmp/gt6` 树）。
 
-#669 分支有 10 个方法（`main` 的 6 个 + 4 个新增），与 #674 分支重叠 5 个方法名；两者无法同时合并。并集重建后 #669 的 4 个新增用例全部已在 `main` 或 #674 的并集文件中，因此 #669 作为重复载体关闭（关闭动作由本会话通过 GitHub API 完成，本地无法复核）。
+### 2b. #669 与 #674 修改同一文件
+
+#669 分支有 10 个 `@Test` 方法（`main` 的 6 个 + 4 个新增）。它与 #674 的最初快照只共享 `unterminatedDeclarationIsRejected` 一个方法名；与并集重建后的 #674 则全部重合，因此作为重复载体关闭（关闭动作由本会话通过 GitHub API 完成，本地无法复核）。
 
 ### 2c. #671 重复覆盖
 
