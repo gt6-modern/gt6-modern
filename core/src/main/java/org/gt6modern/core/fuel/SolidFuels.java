@@ -33,7 +33,7 @@ public final class SolidFuels {
             boolean completeAsh = ashMaterial != null && ashForm != null && ashCountPerItem > 0;
             boolean noAsh = ashMaterial == null && ashForm == null && ashCountPerItem == 0;
             if (!completeAsh && !noAsh) {
-                throw new IllegalArgumentException("ash material/form/count must come in pairs");
+                throw new IllegalArgumentException("ash material, form and count must come together");
             }
         }
 
