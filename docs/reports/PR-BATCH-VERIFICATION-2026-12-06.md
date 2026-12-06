@@ -32,7 +32,7 @@
 
 ## 发现 1：#663 合并会打断 `main`
 
-#663 修正了 `FoodFluidRuleCatalog` 的 L603 语义（源实现中 L603 在四水循环之外，只注册一次），使流体配方总数从 **343** 变为 **340**。但下列既有断言仍写 343：
+#663 修正了 `FoodFluidRuleCatalog` 对 **legacy 源** `legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java:603` 的建模：该行在源实现中位于四水循环（L581-602）**之外**，只注册一次 mineralsoda，而当前 `main` 把它当作循环内第 4 条。修正后流体配方总数从 **343** 变为 **340**。（`FoodFluidRuleCatalog.java` 本身只有 103 行，这里的 603 是 legacy 行号。）但下列既有断言仍写 343：
 
 - `core/src/test/java/org/gt6modern/core/machine/BasicProcessingConfigTest.java:249`
 - `core/src/test/java/org/gt6modern/core/recipe/ChemFluidRecipeBatchTest.java:41,330`
