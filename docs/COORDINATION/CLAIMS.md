@@ -10422,3 +10422,12 @@ Owner 已批准 [`docs/PLANS/TEXEL-PXL-ASSET-PIPELINE-2026-11-18.md`](../PLANS/T
 1. **tint-targets.tsv 只覆盖「实际被染色且 MIGRATED」的模型**（1,579 行 / 35 个 artifact）。行集由 `neoforge/src/generated/resources/assets/gt6modern/models/item/**/*.json` 中带 `neoforge_data.layers` 颜色层的模型决定，而非从 `PARITY_MATRIX` / 交付账本导出，因此**执行不了**第 4 步「确认去重不动未交付行」这一用途：`PHASE_13_COMPAT` 行按 AGENTS.md #497 / D188 不进该表。要恢复该用途需另导一张不筛 MIGRATED 的表，属新任务。该限制已写进 `tint-targets.tsv` 与其生成器的表头。
 2. **「形状 → variant 数 / 被引用族」没有对应表。** `material_family_map.tsv` 第 5 列是 **artifact 级**重数（解析到同一 artifact 的行数，取值 1–41；逐行求和 410,500，按 artifact 去重求和 11,644），既不是每形状的 variant 数，也反查不出每个形状被哪些族引用。第 5 步本窗口只交付「每族主色实算结果」，即 `docs/reports/data/material-family-primary-colours.tsv`（规则见其表头）。
 
+## PXL S3a MapVerify 可复跑实现 — 2026-12-03
+
+接续 2026-11-24 PXL 文档真值窗口的「未完成项 1（MapVerify 去重工具入库）」。本窗口只把该等价性论证落成仓库内可复跑的 Java 工具并同步文档真值，不新增交付包，不改 B00–B13 与 MP01 任何状态，不碰任何 PNG、`.pxl`、`targets.tsv` 或锁表。
+
+- Owner：Lead（PXL 管线原写入者，`agent/lead/pxl-pixel-sources-20261124` 线）。
+- 精确写入范围：`tools/pxl/MapVerify.java`（新增）、`docs/DECISIONS.md`（新增 D196）、`docs/topics/ASSET_PROVENANCE.md`（S3a「Measured equivalence」段，仅追加可复跑说明）、本段。
+- 证据：`& "$env:JAVA_HOME\bin\java.exe" tools/pxl/MapVerify.java` 输出 `alpha_equal=11644 mismatch=0 missing_artifact=0 missing_source=0`，与 2026-11-19 实测一致；任一差异即非零退出。
+- 未完成项 1 因此关闭。未完成项 2（`qa/run-acceptance.sh` 端到端跑）仍未做，本窗口不声称其全绿。
+
