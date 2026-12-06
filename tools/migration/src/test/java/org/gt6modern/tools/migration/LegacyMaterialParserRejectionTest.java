@@ -51,4 +51,17 @@ class LegacyMaterialParserRejectionTest {
                 failure.getMessage());
     }
 
+    @Test
+    void unterminatedNestedMaterialClassIsRejected() {
+        IllegalArgumentException failure = rejected("public static class Inner {");
+        assertTrue(failure.getMessage().contains("Unterminated nested material class"),
+                failure.getMessage());
+    }
+
+    @Test
+    void unterminatedHelperParametersAreRejected() {
+        IllegalArgumentException failure = rejected("static OreDictMaterial helper(");
+        assertTrue(failure.getMessage().contains("Unterminated material helper parameters"),
+                failure.getMessage());
+    }
 }
