@@ -64,6 +64,20 @@ class CompleteAttachmentCatalogValidationTest {
         var catalog = new CompleteAttachmentCatalog(List.of(
                 entry("a_cover", "CoverA", "gt6modern:item_a", 1),
                 entry("b_cover", "CoverB", null, 2)));
-        assertEquals(catalog.entries().size(), catalog.createBehaviorRegistry().behaviors().size());
+        var behaviors = catalog.createBehaviorRegistry().behaviors();
+        assertEquals(catalog.entries().size(), behaviors.size());
+        assertEquals(catalog.entries().stream().map(AttachmentCatalogEntry::id)
+                        .collect(java.util.stream.Collectors.toSet()),
+                behaviors.keySet(), "the registry covers exactly the catalog ids");
+    }
+
+    @Test
+    void constructorSnapshotsItsInputList() {
+        var mutable = new java.util.ArrayList<AttachmentCatalogEntry>();
+        mutable.add(entry("a_cover", "CoverA", "gt6modern:item_a", 1));
+        var catalog = new CompleteAttachmentCatalog(mutable);
+        mutable.clear();
+        assertEquals(1, catalog.entries().size(), "the catalog must not observe later input mutation");
+        assertTrue(catalog.get(AttachmentId.gt6Modern("a_cover")).isPresent());
     }
 }
