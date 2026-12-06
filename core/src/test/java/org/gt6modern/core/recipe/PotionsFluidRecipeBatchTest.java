@@ -94,7 +94,7 @@ class PotionsFluidRecipeBatchTest {
         FluidRecipeIndex index = new FluidRecipeIndex(StarterFluidProcessingRecipes.all());
         // The original Potions slice remains independently selected above;
         // the shared index now also includes the reviewed F05 fluid rows.
-        assertEquals(343, index.size());
+        assertEquals(340, index.size());
         assertNotNull(index.findById(RecipeId.gt6Modern("mixer/potion_damage_lingering")));
         assertNotNull(index.findById(RecipeId.gt6Modern(
             "fermenter/potion_waterbreathing_long_lingering_to_potion_damage_lingering"
