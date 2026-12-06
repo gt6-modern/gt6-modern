@@ -4,8 +4,10 @@ package org.gt6modern.core.machine;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.HashSet;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import org.gt6modern.core.recipe.RecipeItemStack;
 import org.gt6modern.core.registry.NamespacedId;
 import org.junit.jupiter.api.Test;
@@ -30,6 +32,7 @@ class LegacyMachineColorRecipeStacksTest {
 
     @Test
     void eachFamilyResolvesItsColorVariant() {
+        Set<NamespacedId> carriers = new HashSet<>();
         for (int base : new int[] { 32452, 32468, 32484 }) {
             RecipeItemStack stack = LegacyMachineColorRecipeStacks.resolvePanel(base, 5)
                     .orElseThrow(() -> new AssertionError("no carrier for " + base));
@@ -38,6 +41,7 @@ class LegacyMachineColorRecipeStacksTest {
             assertTrue(stack.tags().isEmpty());
             assertEquals(Map.of(NamespacedId.parse("minecraft:block_state"), "{\"color\":\"5\"}"),
                     stack.components());
+            carriers.add(stack.itemId());
         }
     }
 }
