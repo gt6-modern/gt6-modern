@@ -2,6 +2,8 @@
 
 ## 范围
 
+**基线**：`main` = `5d0cdbcbf`；快照时间 2026-12-06（UTC），来源为本会话的 GitHub API 查询 `list_pull_requests(state=open, perPage=100)`，返回 70 项，编号 #615–#684。
+
 本仓库当时有 **70 个由同一代理提交、尚未合并的开放 PR**（#615–#684）。它们绝大多数只新增测试文件，因此单个 PR 的 CI 绿灯不能回答一个更关键的问题：**把它们一起合入 `main` 后，整包测试是否仍然通过？**
 
 本报告记录一次在真实构建环境中的整批验证，以及由此发现的两个问题。
@@ -26,7 +28,7 @@
 | 首跑（全部改动就位） | 2722 | 5 | 0 |
 | 修复 #663 的计数断言后 | 2722 | 0 | 0 |
 
-首跑的 5 个失败全部是同一条断言差异：`expected: <343> but was: <340>`，分布在 4 个既有测试类中。
+首跑（容器内，2026-12-06 22:0x UTC）的 5 个失败全部是同一条断言差异：`expected: <343> but was: <340>`，分布在 4 个既有测试类中。
 
 ## 发现 1：#663 合并会打断 `main`
 
@@ -37,19 +39,19 @@
 - `core/src/test/java/org/gt6modern/core/recipe/FluidProcessingRecipeTest.java:85`
 - `core/src/test/java/org/gt6modern/core/recipe/PotionsFluidRecipeBatchTest.java:97`
 
-若 #663 单独合并，`main` 会在这 4 个类上失败。已在 #663 分支把这 5 处断言改为 340，并在该 PR 留言说明。
+若 #663 单独合并，`main` 会在这 4 个类上失败。本会话已通过 GitHub API 在 #663 分支把这 5 处断言改为 340，并在该 PR 留言说明；该改动属于 PR 分支状态，**无法从本地 checkout 复核**。
 
 ## 发现 2：同文件冲突与重复 PR
 
 按文件状态审计 70 个 PR（`added` / `modified`）后发现：
 
-- **#669 与 #674 修改同一个文件** `tools/migration/src/test/java/org/gt6modern/tools/migration/LegacyMaterialParserRejectionTest.java`，两者方法集不交叠但无法同时合并。已把 #669 独有的两个用例（正例 `aValidMinimalDeclarationParses`、`unsupportedDeclarationShapeIsRejected`）并入 #674，容器复跑 `tests=20 failures=0`，随后关闭 #669。
-- **#671 是重复覆盖**：`main` 上已有 `OtherFusionProcessingRecipesTest`（逐行断言 18 条配方、selector、时长、specialValue、流体、物品输出、0 每刻能耗、production profile），#671 只是同一文件的高重叠改写，已关闭。
+- **#669 与 #674 修改同一个文件** `tools/migration/src/test/java/org/gt6modern/tools/migration/LegacyMaterialParserRejectionTest.java`，两者方法集不交叠但无法同时合并。本会话把 #669 独有的两个用例（正例 `aValidMinimalDeclarationParses`、`unsupportedDeclarationShapeIsRejected`）并入 #674 分支；**当前 checkout 的该文件确实包含这两个方法**（`LegacyMaterialParserRejectionTest.java:25-48`），但“它们来自 #669”这一历史只能由 PR/合并记录证明，本地无法复核。容器内 `/tmp/gt6` 复跑该测试类观测到 `tests=20 failures=0`（2026-12-06 22:45 UTC）。随后通过 GitHub API 关闭 #669。
+- **#671 是重复覆盖**：`main` 上已有 `OtherFusionProcessingRecipesTest`（`core/src/test/java/org/gt6modern/core/recipe/rule/OtherFusionProcessingRecipesTest.java:12-40`，逐行断言 18 条配方、selector、时长、specialValue、流体、物品输出、0 每刻能耗、production profile），#671 只是同一文件的高重叠改写；本会话通过 GitHub API 关闭了它（关闭动作无法从本地 checkout 复核）。
 
 ## 环境限制（未验证部分）
 
-- **neoforge 侧无法编译**：本机（宿主与容器）均无法访问 `maven.neoforged.net`（宿主 TLS 失败、容器连接超时），无可用镜像；因此 #602、#605 等 neoforge 测试改动仍未编译验证。
-- **`legacy-reference` 是 Windows junction**，容器无法穿越；`migration-tools` 的完整套件需要把该目录打成 tar 后解压为真实目录（约 24 MB）才能运行，本报告只对 #674 涉及的单个测试类做了验证。
+- **neoforge 侧无法编译**：本机（宿主与容器）均无法访问 `maven.neoforged.net`。宿主：`Invoke-WebRequest -Uri https://maven.neoforged.net/releases/net/neoforged/neoform-runtime/2.0.24/neoform-runtime-2.0.24.pom -Method Head -TimeoutSec 20` → `The SSL connection could not be established`；容器：`curl -sS -m 10 -o /dev/null -w '%{http_code}' <同一 URL>` → `curl: (28) Connection timed out after 10002 milliseconds`、`HTTP=000`。因此 #602、#605 等 neoforge 测试改动仍未编译验证。
+- **`legacy-reference` 是 Windows junction**（`LinkType=Junction`，目标 `E:\gt6-modern-out\.tmp\gregtech6-legacy`）：容器内 `ls` 该路径返回 `Operation not permitted`，直接把它挂到 `/work/legacy-reference` 也被 runc 拒绝（`openat2 … operation not permitted`）。workaround 为宿主机 `tar -C <target> -cf .legacy.tar .`（**60,055,175 字节**）后在容器内解压为真实目录；容器镜像 `gt6-builder:21-jdk-node`、`openjdk 21.0.11`。本报告只对 #674 涉及的单个测试类做了验证。
 
 ## 复现要点
 
