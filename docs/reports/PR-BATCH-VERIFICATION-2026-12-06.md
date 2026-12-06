@@ -1,0 +1,69 @@
+# PR 批次合并态验证（2026-12-06）
+
+## 范围
+
+本仓库当时有 **70 个由同一代理提交、尚未合并的开放 PR**（#615–#684）。它们绝大多数只新增测试文件，因此单个 PR 的 CI 绿灯不能回答一个更关键的问题：**把它们一起合入 `main` 后，整包测试是否仍然通过？**
+
+本报告记录一次在真实构建环境中的整批验证，以及由此发现的两个问题。
+
+## 方法
+
+1. 通过 GitHub API 取得每个开放 PR 的文件清单，只取 `core/src/test/` 下**新增**的测试文件（共 66 个），以及少数 PR 同时修改的产品文件：
+   - #615 `KineticEnergyBuffer.java`、`PacketEnergyBuffer.java`
+   - #621 `SolidFuels.java`
+   - #663 `FoodFluidRuleCatalog.java`
+2. 把这些文件写入 `wslc` 构建容器（`gt6-builder:21-jdk-node`，JDK 21）中挂载的仓库副本。
+3. 运行整包测试：
+   ```
+   GRADLE_USER_HOME=/tmp/gradle-home ./gradlew --console=plain --no-daemon --rerun-tasks :core:test
+   ```
+   `--rerun-tasks` 是必要的：9p 挂载下 Gradle 可能不感知源文件 mtime 变化而误报 `up-to-date`。
+
+## 结果
+
+| 阶段 | tests | failures | errors |
+| --- | --- | --- | --- |
+| 首跑（全部改动就位） | 2722 | 5 | 0 |
+| 修复 #663 的计数断言后 | 2722 | 0 | 0 |
+
+首跑的 5 个失败全部是同一条断言差异：`expected: <343> but was: <340>`，分布在 4 个既有测试类中。
+
+## 发现 1：#663 合并会打断 `main`
+
+#663 修正了 `FoodFluidRuleCatalog` 的 L603 语义（源实现中 L603 在四水循环之外，只注册一次），使流体配方总数从 **343** 变为 **340**。但下列既有断言仍写 343：
+
+- `core/src/test/java/org/gt6modern/core/machine/BasicProcessingConfigTest.java:249`
+- `core/src/test/java/org/gt6modern/core/recipe/ChemFluidRecipeBatchTest.java:41,330`
+- `core/src/test/java/org/gt6modern/core/recipe/FluidProcessingRecipeTest.java:85`
+- `core/src/test/java/org/gt6modern/core/recipe/PotionsFluidRecipeBatchTest.java:97`
+
+若 #663 单独合并，`main` 会在这 4 个类上失败。已在 #663 分支把这 5 处断言改为 340，并在该 PR 留言说明。
+
+## 发现 2：同文件冲突与重复 PR
+
+按文件状态审计 70 个 PR（`added` / `modified`）后发现：
+
+- **#669 与 #674 修改同一个文件** `tools/migration/src/test/java/org/gt6modern/tools/migration/LegacyMaterialParserRejectionTest.java`，两者方法集不交叠但无法同时合并。已把 #669 独有的两个用例（正例 `aValidMinimalDeclarationParses`、`unsupportedDeclarationShapeIsRejected`）并入 #674，容器复跑 `tests=20 failures=0`，随后关闭 #669。
+- **#671 是重复覆盖**：`main` 上已有 `OtherFusionProcessingRecipesTest`（逐行断言 18 条配方、selector、时长、specialValue、流体、物品输出、0 每刻能耗、production profile），#671 只是同一文件的高重叠改写，已关闭。
+
+## 环境限制（未验证部分）
+
+- **neoforge 侧无法编译**：本机（宿主与容器）均无法访问 `maven.neoforged.net`（宿主 TLS 失败、容器连接超时），无可用镜像；因此 #602、#605 等 neoforge 测试改动仍未编译验证。
+- **`legacy-reference` 是 Windows junction**，容器无法穿越；`migration-tools` 的完整套件需要把该目录打成 tar 后解压为真实目录（约 24 MB）才能运行，本报告只对 #674 涉及的单个测试类做了验证。
+
+## 复现要点
+
+```
+# 容器内
+cd /work
+GRADLE_USER_HOME=/tmp/gradle-home ./gradlew --no-daemon --rerun-tasks :core:test
+# 汇总
+cd core/build/test-results/test
+grep -h '<testsuite ' *.xml | sed -n 's/.* tests="\([0-9]*\)".*/\1/p' | awk '{s+=$1} END{print s}'
+```
+
+## 结论
+
+68 个当前开放的 PR（关闭 #669/#671 后）在整批合入的形态下，`core` 全量测试为 **2722 通过、0 失败**；其中 #663 需要随 PR 一起更新 4 个既有测试类的 5 处计数断言，否则合并即红。
+
+![](https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)
