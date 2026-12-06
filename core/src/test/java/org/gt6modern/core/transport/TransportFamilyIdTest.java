@@ -2,6 +2,7 @@
 package org.gt6modern.core.transport;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -39,6 +40,7 @@ class TransportFamilyIdTest {
         TransportFamilyId ours = TransportFamilyId.gt6Modern("pipe");
         TransportFamilyId theirs = new TransportFamilyId(NamespacedId.parse("minecraft:pipe"));
         assertTrue(ours.compareTo(theirs) < 0, "gt6modern sorts before minecraft lexically");
+        assertNotEquals(ours, theirs, "different namespaces are different families");
         assertThrows(NullPointerException.class, () -> new TransportFamilyId(null));
     }
 }
