@@ -8,8 +8,11 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
+import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.recipe.RecipeId;
+import org.gt6modern.core.recipe.RecipeItemSelector;
 import org.gt6modern.core.recipe.StarterRecipeMaps;
 import org.gt6modern.core.recipe.UniversalProcessingRecipe;
 import org.gt6modern.core.registry.NamespacedId;
@@ -46,6 +49,12 @@ class FoodMaterialDrinkRuleCatalogTest {
     void chiliChipsRowCombinesChiliWithTheChipItem() {
         UniversalProcessingRecipe chips = at("f05_food_l771");
         assertEquals(2, chips.itemInputs().size());
+        var chiliDust = FoodMaterialItems.resolve(MaterialId.gt6Modern("chili"), "dust", 1).orElseThrow();
+        assertEquals(FoodMaterialItems.selector(chiliDust), chips.itemInputs().get(0).selector(), "chili payment");
+        assertEquals(new RecipeItemSelector.Item(NamespacedId.parse(
+                "gt6modern:standalone_multi_item_food_9010"), Map.of()),
+                chips.itemInputs().get(1).selector(), "chip item");
+        assertEquals(1L, chips.itemInputs().get(1).itemCount());
         assertEquals(1, chips.itemOutputs().size());
         assertEquals(NamespacedId.parse("gt6modern:standalone_multi_item_food_9020"),
                 chips.itemOutputs().get(0).itemId());
