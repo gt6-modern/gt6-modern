@@ -7,6 +7,8 @@ import org.gt6modern.core.energy.StarterEnergyTypes;
 import org.gt6modern.core.fluid.CompleteFluidCatalog;
 import org.gt6modern.core.fluid.FluidId;
 import org.gt6modern.core.fluid.FluidTag;
+import org.gt6modern.core.fluid.FluidTags;
+import org.gt6modern.core.fluid.FluidTag;
 import org.gt6modern.core.fluid.FluidVolume;
 import org.gt6modern.core.recipe.EnergyRequirement;
 import org.gt6modern.core.recipe.RecipeFlags;
@@ -100,25 +102,37 @@ final class FoodBiomassRuleCatalog {
         result.add(new FluidCase(689, fluid("mushroomsoup"), 3240, 2));
         // Vanilla water is outside CompleteFluidCatalog; all other actual source family members are cataloged.
         result.add(new FluidCase(691, FluidId.parse("minecraft:water"), 1080, 4));
-        family(result, "water", 691, 1080, 4, false);
+        // The catalog maps legacy WATER to FluidTags.WATER, but every other legacy family to
+        // "legacy/<lowercased name>" (CompleteFluidCatalog.fluidTag). Water therefore needs the
+        // constant while milk/juice/honey keep the generated legacy tag.
+        family(result, FluidTags.WATER, 691, 1080, 4, false);
         result.add(new FluidCase(692, fluid("potion.mineralwater"), 1080, 4));
-        family(result, "milk", 694, 2160, 3, false);
-        family(result, "juice", 696, 3240, 3, true);
+        family(result, FluidTag.gt6Modern("legacy/milk"), 694, 2160, 3, false);
+        family(result, FluidTag.gt6Modern("legacy/juice"), 696, 3240, 3, true);
         result.add(new FluidCase(697, fluid("potion.idunsapplejuice"), 210600, 1));
         result.add(new FluidCase(698, fluid("potion.goldenapplejuice"), 29160, 1));
         result.add(new FluidCase(699, fluid("goldencarrotjuice"), 6480, 1));
-        family(result, "honey", 701, 3240, 3, false);
+        family(result, FluidTag.gt6Modern("legacy/honey"), 701, 3240, 3, false);
         result.add(new FluidCase(702, fluid("honeydew"), 3240, 2));
         result.add(new FluidCase(703, fluid("royaljelly"), 12560, 2));
-        return List.copyOf(result);
+        // One case per input fluid: a fluid may belong to several legacy families and the fixed
+        // cases overlap them, so keep the first occurrence deterministically.
+        var byInput = new java.util.LinkedHashMap<FluidId, FluidCase>();
+        for (FluidCase fluidCase : result) byInput.putIfAbsent(fluidCase.input(), fluidCase);
+        return List.copyOf(byInput.values());
     }
 
-    private static void family(List<FluidCase> target, String tag, int line, int numerator, int speedFactor,
+    private static void family(List<FluidCase> target, FluidTag tag, int line, int numerator, int speedFactor,
             boolean excludeGolden) {
-        var excluded = excludeGolden ? java.util.Set.of(fluid("potion.idunsapplejuice"),
-            fluid("potion.goldenapplejuice"), fluid("goldencarrotjuice")) : java.util.Set.<FluidId>of();
+        var excluded = new java.util.HashSet<FluidId>(excludeGolden ? java.util.Set.of(
+            fluid("potion.idunsapplejuice"), fluid("potion.goldenapplejuice"),
+            fluid("goldencarrotjuice")) : java.util.Set.<FluidId>of());
+        // Vanilla water is already emitted as its own fixed case above; the catalog water family
+        // also contains it, so it must not be produced twice.
+        excluded.add(FluidId.parse("minecraft:water"));
         for (var entry : FLUIDS.entries()) {
-            if (entry.definition().tags().contains(FluidTag.gt6Modern("legacy/" + tag)) && !excluded.contains(entry.id())) {
+            boolean alreadyAdded = target.stream().anyMatch(c -> c.input().equals(entry.id()));
+            if (entry.definition().tags().contains(tag) && !excluded.contains(entry.id()) && !alreadyAdded) {
                 target.add(new FluidCase(line, entry.id(), numerator, speedFactor));
             }
         }

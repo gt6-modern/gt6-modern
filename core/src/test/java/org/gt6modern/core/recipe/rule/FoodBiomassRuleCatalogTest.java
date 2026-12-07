@@ -64,10 +64,15 @@ class FoodBiomassRuleCatalogTest {
         for (String legacy : List.of("potion.idunsapplejuice", "potion.goldenapplejuice", "goldencarrotjuice")) {
             golden.add(catalog.resolveLegacyName(legacy).orElseThrow().id());
         }
-        // RM682-704 loops milk/juice/honey over catalog families; the water family has no catalog
-        // member (vanilla water is registered as its own fixed case), so it contributes nothing here.
-        for (String family : List.of("milk", "juice", "honey")) {
-            var tag = org.gt6modern.core.fluid.FluidTag.gt6Modern("legacy/" + family);
+        // The catalog maps legacy WATER to FluidTags.WATER and every other legacy family to
+        // "legacy/<name>" (CompleteFluidCatalog.fluidTag), so the water family must be expanded
+        // through the constant rather than through a legacy/water tag that no fluid carries.
+        java.util.function.Function<String, org.gt6modern.core.fluid.FluidTag> familyTag = family ->
+            family.equals("water")
+                ? org.gt6modern.core.fluid.FluidTags.WATER
+                : org.gt6modern.core.fluid.FluidTag.gt6Modern("legacy/" + family);
+        for (String family : List.of("water", "milk", "juice", "honey")) {
+            var tag = familyTag.apply(family);
             for (var entry : catalog.entries()) {
                 if (entry.definition().tags().contains(tag) && !golden.contains(entry.id())) {
                     expected.add(entry.id().toString());
@@ -102,11 +107,11 @@ class FoodBiomassRuleCatalogTest {
     }
 
     private static final Map<String, String> EXPECTED = Map.of(
-        "baleGrass", "1003|f16b7e66d629b6d71a34bf67cba0e24e6ec26bd5f3f7a5a07ff423fd837b88c0",
-        "cropRice", "1003|fe4ed58de4d789af96abb0ddc51cf32eea2b0ea7f28578db84079926eec6aa78",
-        "cropPotato", "944|bda2d93ac1f19c3493e8548aee31f69cfeff61e9d829f599167bda8144590749",
-        "itemSugar", "944|bda2d93ac1f19c3493e8548aee31f69cfeff61e9d829f599167bda8144590749",
-        "cropHoney", "944|bda2d93ac1f19c3493e8548aee31f69cfeff61e9d829f599167bda8144590749");
+        "baleGrass", "1088|6fa30899fd1814a04ef370e0df82a77fa08781601df7cf4f5a14891103e8783d",
+        "cropRice", "1088|e8259de9face63e64a1e8a37bcc4e55588264d96f20ef7f8ce4b2006b35f87b8",
+        "cropPotato", "1024|00eb92c3ffd987c369e7888328744d982be075af01890d4ad8a91428f380085d",
+        "itemSugar", "1024|00eb92c3ffd987c369e7888328744d982be075af01890d4ad8a91428f380085d",
+        "cropHoney", "1024|00eb92c3ffd987c369e7888328744d982be075af01890d4ad8a91428f380085d");
 
     /** id|map|fluidIn|fluidOut|duration|energyType:units, sorted with C collation. */
     private static String canonical(Map<RecipeId, UniversalProcessingRecipe> recipes) {
@@ -140,11 +145,12 @@ class FoodBiomassRuleCatalogTest {
         var water = run("baleGrass").values().stream()
             .flatMap(recipe -> recipe.fluidInputs().stream())
             .map(fluid -> fluid.fluidId().value().path()).distinct().sorted().toList();
-        assertEquals(59, water.size(), "the modern water family expansion size");
+        assertEquals(64, water.size(), "the modern water family expansion size");
         assertTrue(water.contains("water"), water.toString());
         assertTrue(water.contains("honey"), water.toString());
         assertTrue(water.contains("juice"), water.toString());
         // NOTE: neither `ice` nor the GT6-only waters (distilled_water, riverwater,
         // spectral_dew, watergeothermal) are members of the modern water family; see the PR thread.
     }
+
 }
