@@ -184,6 +184,11 @@ cut -f2 /tmp/pr-files.tsv | sort | uniq -d
 | #660 | 花卉规则 | `*FoodFlowerRuleCatalogTest` | **3/0** |
 | #661 | 材料饮品规则 | `*FoodMaterialDrinkRuleCatalogTest` | **3/0** |
 | #662 | 流体后处理规则 | `*FoodPostFluidMaterialRuleCatalogTest` | **3/0** |
+| #664 | 作物抽取回退规则 | `*FoodCropExtractionFallbackRuleCatalogTest` | **3/0** |
+| #665 | 生物质规则 | `*FoodBiomassRuleCatalogTest` | **3/0** |
+| #666 | 作物残余直连规则 | `*FoodCropRemainingDirectRuleCatalogTest` | **3/0** |
+| #667 | 传输族标识 | `*TransportFamilyIdTest` | **3/0** |
+| #668 | legacy 机器染色配方栈 | `*LegacyMachineColorRecipeStacksTest` | **3/0** |
 
 说明：#663 的 2445 比基线 2441 多 4 例，正是该 PR 新增的 `FoodFluidRuleCatalogTest`；#688 与基线同为 2441（只替换既有断言，未新增用例）。
 ## 环境限制与后续解除
