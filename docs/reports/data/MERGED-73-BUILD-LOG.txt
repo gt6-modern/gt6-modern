@@ -1,12 +1,12 @@
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
 Reusing configuration cache.
-> Task :migration-tools:processResources NO-SOURCE
 > Task :localization-tools:processResources NO-SOURCE
+> Task :migration-tools:processResources NO-SOURCE
 > Task :localization-tools:processTestResources
-> Task :neoforge:processTestResources
-> Task :core:processTestResources
 > Task :migration-tools:processTestResources
+> Task :core:processTestResources
+> Task :neoforge:processTestResources
 > Task :neoforge:writeNeoForgeTestClasspath
 > Task :core:processResources
 > Task :neoforge:generateModMetadata
@@ -17,22 +17,22 @@ Downloading asset index 17
 Using Minecraft asset root: /tmp/gh/caches/neoformruntime/assets
   ↓ https://piston-meta.mojang.com/v1/packages/e5cb391af96038a8af638bf7cc7f2be44bc4b843/17.json
 
-> Task :neoforge:prepareNeoForgeTestFiles
 > Task :localization-tools:compileJava
 > Task :localization-tools:classes
+> Task :neoforge:prepareNeoForgeTestFiles
 > Task :localization-tools:compileTestJava
 > Task :localization-tools:testClasses
 
 > Task :neoforge:createMinecraftArtifacts
 Loaded 131 artifacts from /tmp/gt6nf/neoforge/build/tmp/createMinecraftArtifacts/nfrt_artifact_manifest.properties
 [1m*** Started working on [4mdownloadJson[0m[0m
- [1m[92m✓[0m Completed [4mdownloadJson[0m in 0.03s
-[1m*** Started working on [4mdownloadServer[0m[0m
+ [1m[92m✓[0m Completed [4mdownloadJson[0m in 0.04s
 [1m*** Started working on [4mdownloadClientMappings[0m[0m
 [1m*** Started working on [4mdownloadClient[0m[0m
- [1m[92m✓[0m Completed [4mdownloadServer[0m in 0.05s
+[1m*** Started working on [4mdownloadServer[0m[0m
  [1m[92m✓[0m Completed [4mdownloadClient[0m in 0.05s
  [1m[92m✓[0m Completed [4mdownloadClientMappings[0m in 0.05s
+ [1m[92m✓[0m Completed [4mdownloadServer[0m in 0.05s
 [1m*** Started working on [4mmergeMappings[0m[0m
  [1m[92m♻[0m Used cache of [4mmergeMappings[0m in 0.00s
 [1m*** Started working on [4mstripClient[0m[0m
@@ -63,7 +63,7 @@ Loaded 131 artifacts from /tmp/gt6nf/neoforge/build/tmp/createMinecraftArtifacts
  [1m[92m♻[0m Used cache of [4mcompiledWithNeoForge[0m in 0.00s
 [1m*** Started working on [4msourcesAndCompiledWithNeoForge[0m[0m
  [1m[92m♻[0m Used cache of [4msourcesAndCompiledWithNeoForge[0m in 0.00s
-Total runtime: 2.24s
+Total runtime: 2.46s
 
 
 > Task :localization-tools:test
@@ -238,7 +238,7 @@ Total runtime: 2.24s
                                          ^
 /tmp/gt6nf/neoforge/src/main/java/org/gt6modern/neoforge/recipe/VanillaNativeRecipeDomain.java:35: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
 @EventBusSubscriber(modid = "gt6modern", bus = EventBusSubscriber.Bus.MOD)
-^
+                                                                 ^
 /tmp/gt6nf/neoforge/src/main/java/org/gt6modern/neoforge/recipe/VanillaSelectorNativeDomain.java:17: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
 @EventBusSubscriber(modid = "gt6modern", bus = EventBusSubscriber.Bus.MOD)
                                          ^
@@ -301,6 +301,6 @@ Note: Recompile with -Xlint:unchecked for details.
 
 [Incubating] Problems report is available at: file:///tmp/gt6nf/build/reports/problems/problems-report.html
 
-BUILD SUCCESSFUL in 7m 57s
+BUILD SUCCESSFUL in 7m 58s
 24 actionable tasks: 24 executed
 Configuration cache entry reused.

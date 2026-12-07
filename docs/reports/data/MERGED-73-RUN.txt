@@ -3,9 +3,11 @@
 ## 输入
 
 - 基底：干净 `main`@`5d0cdbcbf`（`/tmp/gt6nf`，ext4 副本，不含 `.git`）
-- 叠加：73 个开放 PR 各自**当前 head** 的改动文件，逐 PR 见 `MERGED-73-MANIFEST.tsv`（92 条唯一路径），另删除 `MERGED-73-DELETIONS.txt` 中的 3 个路径（均由 #663 删除）
+- 叠加：73 个开放 PR 各自**当前 head** 的改动文件，逐 PR 见 `MERGED-73-MANIFEST.tsv`（92 条唯一落盘路径）
+- 删除：`MERGED-73-DELETIONS.txt` 中的 **4** 条路径（= #663 的 datagen 效果：3 条 GitHub `removed` + 1 条 `renamed` 的源）
 - head 快照：`MERGED-73-HEADS.txt`（73 行）
-- 运行时间：2026-12-07T09:02Z–09:10Z
+- 被触及路径总数：92 + 4 = **96**
+- 运行时间：2026-12-07T09:2xZ（第二次，修正树）；首次 09:02Z 跑完后发现漏删 rename 源，见下
 
 ## 命令
 
@@ -14,7 +16,7 @@ GRADLE_USER_HOME=/tmp/gh ./gradlew --console=plain --no-daemon --rerun-tasks \
   :core:test :neoforge:test :migration-tools:test :localization-tools:test
 ```
 
-## 结果
+## 结果（修正树，2026-12-07 第二次运行）
 
 ```
 core=2711 (502 suites)
@@ -22,28 +24,32 @@ neoforge=2749 (570 suites)
 migration-tools=423 (119 suites)
 localization-tools=3 (2 suites)
 TOTAL tests=5886 failures=0 errors=0
-BUILD SUCCESSFUL in 7m 57s
+BUILD SUCCESSFUL in 7m 58s
 24 actionable tasks: 24 executed
 ```
 
-逐 suite 明细（module / suite_file / tests / skipped / failures / errors / time / timestamp，直接由各模块 `build/test-results/test/TEST-*.xml` 的 `<testsuite>` 属性生成）：`MERGED-73-JUNIT-SUITES.tsv`，1193 行。
+逐 suite 明细（module / suite_file / tests / skipped / failures / errors / time / timestamp，由各模块 `build/test-results/test/TEST-*.xml` 的 `<testsuite>` 属性逐条导出）：`MERGED-73-JUNIT-SUITES.tsv`，1193 行。完整 Gradle 日志：`MERGED-73-BUILD-LOG.txt`（306 行）。
 
-## Gradle 输出摘录（任务行 + 结尾；**完整**日志见 `MERGED-73-BUILD-LOG.txt`，306 行）
+## 与首次运行的关系
+
+首次运行（2026-12-07T09:02–09:10Z）把 rename 的源文件留在了树里（当时 `MERGED-73-DELETIONS.txt` 只列 3 条），因此那棵树上多一个旧 JSON。修正删除清单后重跑，四模块计数**完全相同**（5886/0/0，`7m 58s` vs `7m 57s`），说明该陈旧生成文件不影响测试计数；本节与归档文件一律以**修正树的第二次运行**为准，首次运行仅作为「计数对该文件不敏感」的对照记录。
+
+## Gradle 输出摘录（任务行 + 结尾；完整日志见 `MERGED-73-BUILD-LOG.txt`）
 
 ```
-> Task :migration-tools:processResources NO-SOURCE
 > Task :localization-tools:processResources NO-SOURCE
+> Task :migration-tools:processResources NO-SOURCE
 > Task :localization-tools:processTestResources
-> Task :neoforge:processTestResources
-> Task :core:processTestResources
 > Task :migration-tools:processTestResources
+> Task :core:processTestResources
+> Task :neoforge:processTestResources
 > Task :neoforge:writeNeoForgeTestClasspath
 > Task :core:processResources
 > Task :neoforge:generateModMetadata
 > Task :neoforge:downloadAssets
-> Task :neoforge:prepareNeoForgeTestFiles
 > Task :localization-tools:compileJava
 > Task :localization-tools:classes
+> Task :neoforge:prepareNeoForgeTestFiles
 > Task :localization-tools:compileTestJava
 > Task :localization-tools:testClasses
 > Task :neoforge:createMinecraftArtifacts
@@ -66,29 +72,14 @@ Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 Note: Some input files use unchecked or unsafe operations.
 Note: Recompile with -Xlint:unchecked for details.
-58 warnings
 > Task :neoforge:classes
 > Task :neoforge:compileTestJava
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 Note: /tmp/gt6nf/neoforge/src/test/java/org/gt6modern/neoforge/machine/PorcelainCupFluidPolicyBasisTest.java uses unchecked or unsafe operations.
 Note: Recompile with -Xlint:unchecked for details.
-8 warnings
 > Task :neoforge:testClasses
 > Task :neoforge:test
-BUILD SUCCESSFUL in 7m 57s
+BUILD SUCCESSFUL in 7m 58s
 24 actionable tasks: 24 executed
----TOTALS
-TOTAL tests=5886 failures=0 errors=0
-localization-tools=3 suites=2
-neoforge=2749 suites=570
-migration-tools=423 suites=119
-core=2711 suites=502
----LOGTAIL
-
-[Incubating] Problems report is available at: file:///tmp/gt6nf/build/reports/problems/problems-report.html
-
-BUILD SUCCESSFUL in 7m 57s
-24 actionable tasks: 24 executed
-Configuration cache entry reused.
 ```
