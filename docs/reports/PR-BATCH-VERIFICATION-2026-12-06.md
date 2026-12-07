@@ -90,6 +90,11 @@ cut -f2 /tmp/pr-files.tsv | sort | uniq -d
 | `qa/verify-attestation-withdrawal.js` | **PASS**（exit 0） |
 | `qa/test-worldgen-audit-driver-contract.sh` | **部分**：sh 侧全部通过；ps1 侧无法运行（容器无 `pwsh`），其失败均为 `env: 'pwsh': No such file or directory` |
 | `qa/run-acceptance.sh` | 未运行：需要真实 Minecraft 客户端/服务端与 RCON 会话 |
+| `qa/tests/test_gametest_gate.py` | **83 tests OK**（Windows：`skipped=8`；5 个 `RunnerTests` 依赖 shebang `gradlew`，已由 PR #690 显式跳过） |
+| `qa/tests/test_known_red_gate.py` / `test_repair_staging_paths.py` | **PASS**（随 discover 一并运行） |
+| `qa/tests/client-log-policy-test.sh` | **PASS**（容器，exit 0） |
+| `qa/tests/phase5-powered-chain-test.sh` | **PASS**（容器，exit 0；stderr 的 "unknown processing phase" 是夹具输出，非失败） |
+| `qa/tests/canonical-json-test.ps1` | **PASS**（Windows PowerShell 7.7.0） |
 
 环境备注：`/tmp` ext4 副本不含 `.git`，依赖 git 元数据的脚本必须在挂载仓库上跑；`.gitattributes` 也需随副本复制，否则该脚本以 `cp: cannot stat` 失败。
 ## 环境限制（未验证部分）
