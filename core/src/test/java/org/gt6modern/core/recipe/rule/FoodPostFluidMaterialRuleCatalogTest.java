@@ -70,4 +70,40 @@ class FoodPostFluidMaterialRuleCatalogTest {
         assertThrows(UnsupportedOperationException.class,
                 () -> FoodPostFluidMaterialRuleCatalog.all().clear());
     }
+
+    private static final String EXPECTED_DIGEST = "f5ac48cf1ddfb5bc16078d41a263a9a00ecb7375a68d462d49d464b9cdbe3894";
+    private static final int EXPECTED_ROWS = 53;
+
+    @Test
+    void everyRowMatchesTheLockedCanonicalDigest() throws Exception {
+        String canonical = FoodPostFluidMaterialRuleCatalog.all().stream()
+            .map(FoodPostFluidMaterialRuleCatalogTest::canonical).sorted()
+            .collect(java.util.stream.Collectors.joining("\n"));
+        byte[] digest = java.security.MessageDigest.getInstance("SHA-256")
+            .digest(canonical.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        StringBuilder hex = new StringBuilder();
+        for (byte value : digest) hex.append(String.format("%02x", value));
+        assertEquals(EXPECTED_ROWS, FoodPostFluidMaterialRuleCatalog.all().size(), "row count");
+        assertEquals(EXPECTED_DIGEST, hex.toString(),
+            "every map, duration, energy, input, output, amount and chance is locked by this digest");
+    }
+
+    /** id|map|duration|energyType:units|inputs|outputs|fluidIn|fluidOut|chances, sorted with C collation. */
+    private static String canonical(UniversalProcessingRecipe recipe) {
+        return recipe.id().value().path() + "|" + recipe.recipeMapId().value().path() + "|"
+            + recipe.durationTicks() + "|" + recipe.energy().energyType().value().path() + ":"
+            + recipe.energy().unitsPerTick() + "|" + parts(recipe.itemInputs().stream()
+                .map(input -> input.selector() + "x" + input.itemCount()).toList()) + "|"
+            + parts(recipe.itemOutputs().stream()
+                .map(output -> output.itemId() + "x" + output.itemCount()).toList()) + "|"
+            + parts(recipe.fluidInputs().stream()
+                .map(fluid -> fluid.fluidId().value().path() + ":" + fluid.amountMb()).toList()) + "|"
+            + parts(recipe.fluidOutputs().stream()
+                .map(fluid -> fluid.fluidId().value().path() + ":" + fluid.amountMb()).toList()) + "|"
+            + recipe.outputChances();
+    }
+
+    private static String parts(List<String> values) {
+        return values.isEmpty() ? "-" : String.join(",", values);
+    }
 }
