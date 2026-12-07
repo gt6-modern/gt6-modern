@@ -79,6 +79,19 @@ cut -f2 /tmp/pr-files.tsv | sort | uniq -d
 ```
 
 2026-12-06 实测结果：**72 个开放 PR、88 个不同路径、0 个重叠路径**；此前用同一方法发现 #669 与 #674 修改同一文件（已在 #674 内合并处理并关闭 #669）。
+## 附：可离线运行的 QA 脚本核查
+
+容器内（JDK 21，`git 2.53.0`、`libjson-perl` 安装后）：
+
+| 脚本 | 结果 |
+| --- | --- |
+| `qa/test-repository-attributes.sh` | **PASS**（需真实 `.git`，在挂载仓库 `/work` 上运行；4 项断言全通过） |
+| `qa/verify-pass-marker-order.js` | **PASS**（exit 0） |
+| `qa/verify-attestation-withdrawal.js` | **PASS**（exit 0） |
+| `qa/test-worldgen-audit-driver-contract.sh` | **部分**：sh 侧全部通过；ps1 侧无法运行（容器无 `pwsh`），其失败均为 `env: 'pwsh': No such file or directory` |
+| `qa/run-acceptance.sh` | 未运行：需要真实 Minecraft 客户端/服务端与 RCON 会话 |
+
+环境备注：`/tmp` ext4 副本不含 `.git`，依赖 git 元数据的脚本必须在挂载仓库上跑；`.gitattributes` 也需随副本复制，否则该脚本以 `cp: cannot stat` 失败。
 ## 环境限制（未验证部分）
 
 - **neoforge 侧无法编译**：本机（宿主与容器）均无法访问 `maven.neoforged.net`。宿主：`Invoke-WebRequest -Uri https://maven.neoforged.net/releases/net/neoforged/neoform-runtime/2.0.24/neoform-runtime-2.0.24.pom -Method Head -TimeoutSec 20` → `The SSL connection could not be established`；容器：`curl -sS -m 10 -o /dev/null -w '%{http_code}' <同一 URL>` → `curl: (28) Connection timed out after 10002 milliseconds`、`HTTP=000`。因此 #602、#605 等 neoforge 测试改动仍未编译验证。
