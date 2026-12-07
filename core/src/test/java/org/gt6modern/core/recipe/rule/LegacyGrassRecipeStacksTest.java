@@ -25,6 +25,11 @@ class LegacyGrassRecipeStacksTest {
             assertEquals(
                 Map.of(BLOCK_STATE, "{\"variant\":\"" + variant + "\"}"),
                 stack.components());
+            assertEquals(Map.of(BLOCK_STATE, "{\"variant\":\"" + variant + "\"}"),
+                stack.componentPatch().added(),
+                "the recipe projection must publish the variant through the component patch");
+            assertTrue(stack.componentPatch().removed().isEmpty(),
+                "the projection removes no default component");
             assertTrue(stack.tags().isEmpty());
             assertTrue(stack.materialForm().isEmpty());
         }
