@@ -166,6 +166,12 @@ cut -f2 /tmp/pr-files.tsv | sort | uniq -d
 | #642 | 其他纳米装配规则 | `*OtherNanofabRuleDefinitionsTest` | **4/0** |
 | #643 | 生食组成 | `*FoodRawItemCompositionTest` | **3/0** |
 | #644 | 容器雨水策略 | `*FluidContainerRainPolicyTest` | **4/0** |
+| #645 | 食物物品定义 | `*FoodItemDefinitionsTest` | **4/0** |
+| #646 | 虎眼石材料 | `*TigerEyeMaterialsTest` | **3/0** |
+| #647 | 浴槽规则 | `*MaterialBathRuleDefinitionsTest` | **2/0** |
+| #648 | 混合规则 | `*CompoundMixingRuleDefinitionsTest` | **3/0** |
+| #649 | 食物切片 | `*FoodSlicingRuleCatalogTest` | **3/0** |
+| #650 | 作物研磨 | `*FoodCropMillingRuleCatalogTest` | **3/0** |
 
 说明：#663 的 2445 比基线 2441 多 4 例，正是该 PR 新增的 `FoodFluidRuleCatalogTest`；#688 与基线同为 2441（只替换既有断言，未新增用例）。
 ## 环境限制与后续解除
