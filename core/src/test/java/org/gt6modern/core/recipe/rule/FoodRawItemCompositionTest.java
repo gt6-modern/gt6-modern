@@ -2,6 +2,7 @@
 package org.gt6modern.core.recipe.rule;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
@@ -17,6 +18,7 @@ class FoodRawItemCompositionTest {
     private static final MaterialId MEAT_RAW = MaterialId.gt6Modern("meat_raw");
     private static final MaterialId FISH_RAW = MaterialId.gt6Modern("fish_raw");
     private static final MaterialId BONE = MaterialId.gt6Modern("bone");
+    private static final MaterialId FISH_OIL = MaterialId.gt6Modern("fish_oil");
 
     @Test
     void vanillaMeatsResolveToTwoWholeRawMeat() {
@@ -34,14 +36,26 @@ class FoodRawItemCompositionTest {
     }
 
     @Test
-    void fishMeatSumsOnlyFishRawComponents() {
+    void fishMeatSumsFishRawAndIgnoresTheModelledNonMeatComponents() {
         List<FoodFishComposition.Component> composition = List.of(
             new FoodFishComposition.Component(FISH_RAW, MaterialAmount.ofWholeFraction(2, 1)),
             new FoodFishComposition.Component(BONE, MaterialAmount.ONE_WHOLE),
+            new FoodFishComposition.Component(FISH_OIL, MaterialAmount.ofWholeFraction(3, 1)),
             new FoodFishComposition.Component(FISH_RAW, MaterialAmount.ofWholeFraction(1, 1)));
         FoodRawItemComposition.Meat meat = FoodRawItemComposition.fishMeat(composition);
         assertEquals(FISH_RAW, meat.material());
-        assertEquals(MaterialAmount.UNITS_PER_WHOLE * 3, meat.amount().units());
-        assertTrue(meat.amount().units() > 0);
+        assertEquals(MaterialAmount.UNITS_PER_WHOLE * 3, meat.amount().units(),
+            "only the fish_raw flesh contributes; bone and fish_oil are not MEAT");
+    }
+
+    @Test
+    void unmodelledFishComponentsFailInsteadOfBeingSilentlyDropped() {
+        List<FoodFishComposition.Component> composition = List.of(
+            new FoodFishComposition.Component(FISH_RAW, MaterialAmount.ofWholeFraction(1, 1)),
+            new FoodFishComposition.Component(MaterialId.gt6Modern("fish_rotten"),
+                MaterialAmount.ONE_WHOLE));
+        IllegalArgumentException error = assertThrows(IllegalArgumentException.class,
+            () -> FoodRawItemComposition.fishMeat(composition));
+        assertTrue(error.getMessage().contains("FishRotten"), error.getMessage());
     }
 }
