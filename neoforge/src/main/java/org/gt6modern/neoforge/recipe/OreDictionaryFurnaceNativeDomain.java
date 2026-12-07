@@ -67,13 +67,13 @@ public final class OreDictionaryFurnaceNativeDomain {
         registerForms(registry, "dustGlass", "glass", "dust");
         registerForms(registry, "dustSand", "sand", "dust");
         registerForms(registry, "dustRedSand", "red_sand", "dust");
-        registerForms(registry, "dustEndSandWhite", "end_sand_white", "dust");
-        registerForms(registry, "dustEndSandBlack", "end_sand_black", "dust");
+        registerForms(registry, "dustEndSandWhite", "white_end_sand", "dust");
+        registerForms(registry, "dustEndSandBlack", "black_end_sand", "dust");
         registerForms(registry, "blockDustGlass", "glass", "block_dust");
         registerForms(registry, "blockDustSand", "sand", "block_dust");
         registerForms(registry, "blockDustRedSand", "red_sand", "block_dust");
-        registerForms(registry, "blockDustEndSandWhite", "end_sand_white", "block_dust");
-        registerForms(registry, "blockDustEndSandBlack", "end_sand_black", "block_dust");
+        registerForms(registry, "blockDustEndSandWhite", "white_end_sand", "block_dust");
+        registerForms(registry, "blockDustEndSandBlack", "black_end_sand", "block_dust");
         registerForms(registry, "dustStone", "stone", "dust");
         registerForms(registry, "blockDustStone", "stone", "block_dust");
         registerForms(registry, "blockDustConcrete", "concrete", "block_dust");
