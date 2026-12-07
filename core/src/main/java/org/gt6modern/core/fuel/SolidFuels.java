@@ -53,7 +53,7 @@ public final class SolidFuels {
         row("coal_coke", 16, "dark_ashes", "tiny_dust", 1),
         row("anthracite", 24, "dark_ashes", "dust_small", 2),
         row("prismane", 48, "dark_ashes", "dust", 1),
-        row("lonsdaleite", 96, "dark_ashes", "dust_small", 2),
+        row("lonsdaleite", 96, "dark_ashes", "dust", 2),
         row("lignite", 4, "dark_ashes", "dust_small", 1),
         row("lignite_coke", 8, "dark_ashes", "tiny_dust", 1),
         row("pet_coke", 32, "dark_ashes", "tiny_dust", 1),
