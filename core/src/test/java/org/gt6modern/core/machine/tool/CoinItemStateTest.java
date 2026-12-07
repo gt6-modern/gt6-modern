@@ -10,7 +10,7 @@ import java.util.List;
 import org.gt6modern.core.material.MaterialId;
 import org.junit.jupiter.api.Test;
 
-/** Direct coverage for {@link CoinItemState} (zero test references): the versioned two-face
+/** Direct coverage for {@link CoinItemState} (no dedicated core unit test): the versioned two-face
  * sixteen-row coin engraving that is persisted on the mold and its coin item. */
 class CoinItemStateTest {
     private static final MaterialId IRON = MaterialId.gt6Modern("iron");
