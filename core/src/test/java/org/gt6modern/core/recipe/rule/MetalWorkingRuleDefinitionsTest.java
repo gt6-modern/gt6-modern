@@ -5,7 +5,12 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import org.gt6modern.core.material.MaterialId;
+import org.gt6modern.core.material.MaterialAmount;
+import org.gt6modern.core.recipe.rule.RuleMaterialTarget;
+
 import java.util.List;
+import java.util.Set;
 import org.junit.jupiter.api.Test;
 
 /** Direct coverage for {@link MetalWorkingRuleDefinitions} (zero test references): the 62 pinned
@@ -88,5 +93,33 @@ class MetalWorkingRuleDefinitionsTest {
             assertEquals(List.of(10000), rule.template().chances());
             assertEquals("ANTIMATTER.NOT", rule.conditionSource());
         }
+    }
+
+    @Test
+    void legacyEasyWorkableAndSmithableGatingIsExecuted() {
+        var hard = ruleAt(287).template().condition();
+        var easy = ruleAt(292).template().condition();
+        assertTrue(hard.test(profile(Set.of("SMITHABLE"))),
+            "L287 accepts a smithable, not-easy material");
+        assertFalse(hard.test(profile(Set.of("SMITHABLE", "FURNACE"))),
+            "L287 must reject a FURNACE-easy material");
+        assertFalse(hard.test(profile(Set.of("SMITHABLE", "SOFT"))),
+            "L287 must reject a SOFT-easy material");
+        assertFalse(hard.test(profile(Set.of())), "L287 requires SMITHABLE");
+        assertFalse(hard.test(profile(Set.of("SMITHABLE", "COATED"))), "L287 rejects COATED");
+        assertFalse(hard.test(profile(Set.of("SMITHABLE", "ANTIMATTER"))), "L287 rejects ANTIMATTER");
+        assertTrue(easy.test(profile(Set.of("SMITHABLE", "FURNACE"))),
+            "L292 accepts a FURNACE material");
+        assertTrue(easy.test(profile(Set.of("SMITHABLE", "SOFT"))),
+            "L292 accepts a SOFT material");
+        assertFalse(easy.test(profile(Set.of("SMITHABLE"))), "L292 rejects a not-easy material");
+        assertFalse(easy.test(profile(Set.of("SMITHABLE", "FURNACE", "COATED"))),
+            "L292 rejects COATED");
+    }
+
+    private static RuleMaterialProfile profile(Set<String> properties) {
+        MaterialId id = MaterialId.gt6Modern("metalworking_probe");
+        RuleMaterialTarget target = new RuleMaterialTarget(id, MaterialAmount.ONE_WHOLE);
+        return new RuleMaterialProfile(id, 0, 0L, 0L, 1.0, properties, target, target, target, target, target);
     }
 }
