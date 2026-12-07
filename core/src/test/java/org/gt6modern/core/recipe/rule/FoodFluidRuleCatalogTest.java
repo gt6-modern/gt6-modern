@@ -91,7 +91,7 @@ class FoodFluidRuleCatalogTest {
 
     private static final int EXPECTED_ROWS = 80;
     private static final String EXPECTED_DIGEST =
-        "49de2fc62e41a6bd0f4dbc28821ebc860bb8803e7068a6944b8f8c9f0569c254";
+        "690c0cc1125e6bfd1a88f30b7045f8af774316583f5f13ace76863d809be4ad0";
 
     @Test
     void everyRowMatchesTheLockedCanonicalDigest() throws Exception {
@@ -109,12 +109,13 @@ class FoodFluidRuleCatalogTest {
 
     /** id|map|selector|fluidIn|fluidOut|itemOut|chances|duration|energyType:units, C-collation sorted. */
     private static String canonical(FluidProcessingRecipe r) {
-        return r.id().value().path() + "|" + r.recipeMapId().value().path() + "|" + r.selector() + "|"
-            + parts(r.fluidInputs().stream().map(f -> f.fluidId().value().path() + ":" + f.amountMb()).toList()) + "|"
-            + parts(r.fluidOutputs().stream().map(f -> f.fluidId().value().path() + ":" + f.amountMb()).toList()) + "|"
-            + parts(r.itemOutputs().stream().map(Object::toString).toList()) + "|"
-            + r.itemOutputChances() + "|" + r.durationTicks() + "|"
-            + r.requiredEnergy().energyType().value().path() + ":" + r.requiredEnergy().unitsPerTick();
+        // Full resource identifiers (namespace and path): a map or fluid moved to another namespace
+        // while keeping its path must still change the digest.
+        return r.id().value().toString() + "|" + r.recipeMapId().value().toString() + "|"
+            + r.selector() + "|" + r.fluidInputs() + "|" + r.fluidOutputs() + "|"
+            + r.itemOutputs() + "|" + r.itemOutputChances() + "|" + r.durationTicks() + "|"
+            + r.requiredEnergy().energyType().value().toString() + ":"
+            + r.requiredEnergy().unitsPerTick();
     }
 
     private static String parts(List<String> values) {
