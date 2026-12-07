@@ -78,7 +78,7 @@ public final class CoalFamilyMaterials {
         List.of(
             new MaterialComponent(MaterialId.gt6Modern("carbon"), 2),
             new MaterialComponent(MaterialId.gt6Modern("water"), 4),
-            new MaterialComponent(MaterialId.gt6Modern("dark_ash"), 1)
+            new MaterialComponent(MaterialId.gt6Modern("dark_ashes"), 1)
         )
     );
 
@@ -97,7 +97,7 @@ public final class CoalFamilyMaterials {
         ),
         List.of(
             new MaterialComponent(MaterialId.gt6Modern("carbon"), 2),
-            new MaterialComponent(MaterialId.gt6Modern("dark_ash"), 1)
+            new MaterialComponent(MaterialId.gt6Modern("dark_ashes"), 1)
         )
     );
 
