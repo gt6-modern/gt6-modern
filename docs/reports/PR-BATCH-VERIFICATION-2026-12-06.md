@@ -64,6 +64,21 @@
 
 `main` 上已有 `OtherFusionProcessingRecipesTest`（`core/src/test/java/org/gt6modern/core/recipe/rule/OtherFusionProcessingRecipesTest.java:12-40`，逐行断言 18 条配方、selector、时长、specialValue、流体、物品输出、0 每刻能耗、production profile），#671 只是同一文件的高重叠改写；本会话通过 GitHub API 关闭了它（同样无法从本地复核）。
 
+## 附：跨 PR 文件重叠审计（一次性方法）
+
+两个 PR 各自绿灯、但修改同一个文件时，合并才会暴露冲突（#669/#674 即此类）。检查方法不需要自研工具：
+
+```bash
+# 1) 取每个开放 PR 的变更文件（GitHub CLI）
+for n in $(gh pr list --state open --json number --jq '.[].number'); do
+  gh pr view "$n" --json files --jq ".files[] | \"$n\t\(.path)\""
+done > /tmp/pr-files.tsv
+
+# 2) 找出被两个及以上 PR 触碰的路径
+cut -f2 /tmp/pr-files.tsv | sort | uniq -d
+```
+
+2026-12-06 实测结果：**72 个开放 PR、88 个不同路径、0 个重叠路径**；此前用同一方法发现 #669 与 #674 修改同一文件（已在 #674 内合并处理并关闭 #669）。
 ## 环境限制（未验证部分）
 
 - **neoforge 侧无法编译**：本机（宿主与容器）均无法访问 `maven.neoforged.net`。宿主：`Invoke-WebRequest -Uri https://maven.neoforged.net/releases/net/neoforged/neoform-runtime/2.0.24/neoform-runtime-2.0.24.pom -Method Head -TimeoutSec 20` → `The SSL connection could not be established`；容器：`curl -sS -m 10 -o /dev/null -w '%{http_code}' <同一 URL>` → `curl: (28) Connection timed out after 10002 milliseconds`、`HTTP=000`。因此 #602、#605 等 neoforge 测试改动仍未编译验证。
