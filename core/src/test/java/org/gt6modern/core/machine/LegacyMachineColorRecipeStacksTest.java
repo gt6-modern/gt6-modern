@@ -31,21 +31,29 @@ class LegacyMachineColorRecipeStacksTest {
     }
 
     @Test
-    void eachFamilyResolvesItsColorVariant() {
-        Set<NamespacedId> carriers = new HashSet<>();
-        for (int base : new int[] { 32452, 32468, 32484 }) {
-            RecipeItemStack stack = LegacyMachineColorRecipeStacks.resolvePanel(base, 5)
-                    .orElseThrow(() -> new AssertionError("no carrier for " + base));
-            assertEquals(1L, stack.itemCount());
-            assertEquals("gt6modern", stack.itemId().namespace());
-            assertTrue(stack.tags().isEmpty());
-            assertEquals(Map.of(NamespacedId.parse("minecraft:block_state"), "{\"color\":\"5\"}"),
-                    stack.components());
-            carriers.add(stack.itemId());
+    void eachFamilyResolvesAllSixteenColorVariants() {
+        Map<Integer, String> expectedCarriers = Map.of(
+                32452, "gt6modern:machine/placeable/324522090",
+                32468, "gt6modern:machine/placeable/324682094",
+                32484, "gt6modern:machine/placeable/324842098");
+        for (var entry : expectedCarriers.entrySet()) {
+            for (int color = 0; color < 16; color++) {
+                String where = "base " + entry.getKey() + " color " + color;
+                RecipeItemStack stack = LegacyMachineColorRecipeStacks.resolvePanel(entry.getKey(), color)
+                        .orElseThrow(() -> new AssertionError("no carrier for " + where));
+                assertEquals(NamespacedId.parse(entry.getValue()), stack.itemId(),
+                        "each base id must resolve its own carrier item, not a sibling's: " + where);
+                assertEquals(1L, stack.itemCount(), where);
+                assertEquals("gt6modern", stack.itemId().namespace(), where);
+                assertTrue(stack.tags().isEmpty(), where);
+                assertEquals(Map.of(NamespacedId.parse("minecraft:block_state"),
+                        "{\"color\":\"" + color + "\"}"), stack.components(), where);
+                assertEquals(Map.of(NamespacedId.parse("minecraft:block_state"),
+                        "{\"color\":\"" + color + "\"}"),
+                        stack.componentPatch().added(),
+                        "the color must be published through the component patch: " + where);
+                assertTrue(stack.componentPatch().removed().isEmpty(), where);
+            }
         }
-        assertEquals(Set.of(NamespacedId.parse("gt6modern:machine/placeable/324522090"),
-                NamespacedId.parse("gt6modern:machine/placeable/324682094"),
-                NamespacedId.parse("gt6modern:machine/placeable/324842098")), carriers,
-                "each base id must resolve its own carrier item");
     }
 }
