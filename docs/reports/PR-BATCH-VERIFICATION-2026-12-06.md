@@ -154,6 +154,12 @@ cut -f2 /tmp/pr-files.tsv | sort | uniq -d
 | #630 | 物品目录条目契约 | `*StandaloneItemCatalogEntryTest` | **5/0** |
 | #631 | 石层内联站点 | `*CompleteStoneLayerSitesTest` | **5/0** |
 | #632 | 石层有序表 | `*CompleteStoneLayersTest` | **2/0** |
+| #633 | 切割机规则 | `*CutterRuleDefinitionsTest` | **4/0** |
+| #634 | 压缩机规则 | `*CompressorRuleDefinitionsTest` | **5/0** |
+| #635 | 铁砧规则 | `*AnvilRuleDefinitionsTest` | **5/0** |
+| #636 | 铁砧粉碎规则 | `*AnvilShreddingRuleDefinitionsTest` | **6/0** |
+| #637 | 筛选支持规则 | `*SiftingSupportRuleDefinitionsTest` | **4/0** |
+| #638 | 金属加工规则 | `*MetalWorkingRuleDefinitionsTest` | **4/0** |
 
 说明：#663 的 2445 比基线 2441 多 4 例，正是该 PR 新增的 `FoodFluidRuleCatalogTest`；#688 与基线同为 2441（只替换既有断言，未新增用例）。
 ## 环境限制与后续解除
