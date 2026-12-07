@@ -60,20 +60,6 @@ class BushBerryCatalogTest {
     }
 
     @Test
-    void selectionIsTheLegacySamplerAtHalvedCoordinatesAndBandThreeHundred() {
-        long seed = 12345L;
-        StoneLayerNoise noise = new StoneLayerNoise(seed);
-        for (int x = 0; x < 12; x++) {
-            for (int z = -12; z <= 0; z += 3) {
-                BushBerryCatalog.Berry expected =
-                        BushBerryCatalog.ENTRIES.get(noise.index(x / 2, 300, z / 2, BushBerryCatalog.ENTRIES.size()));
-                assertEquals(expected, BushBerryCatalog.at(seed, x, z),
-                        "at(" + x + ", " + z + ") must be the legacy sampler at halved coordinates");
-            }
-        }
-    }
-
-    @Test
     void selectionDependsOnTheSeedAndStaysInsideTheTable() {
         long baseSeed = 12345L;
         BushBerryCatalog.Berry reference = BushBerryCatalog.at(baseSeed, 0, 0);
@@ -92,6 +78,54 @@ class BushBerryCatalogTest {
             }
         }
         assertTrue(seen.size() > 1, "different seed/coordinate pairs must not all select one entry");
+    }
+
+    /** seed|x|z|berry id fixtures: the expectation never recomputes the sampler under test. */
+    private static final String[] FIXTURES = {
+        "12345|0|0|currants_red",
+        "12345|2|-3|currants_red",
+        "12345|10|-10|currants_red",
+        "12345|300|300|candleberry",
+        "12345|-300|-300|cranberry",
+        "12345|-2|3|currants_red",
+        "12345|2|2|currants_red",
+        "12345|3|3|currants_red",
+        "0|0|0|currants_white",
+        "0|2|-3|currants_white",
+        "0|10|-10|currants_red",
+        "0|300|300|candleberry",
+        "0|-300|-300|raspberry",
+        "0|-2|3|currants_white",
+        "0|2|2|currants_white",
+        "0|3|3|currants_white",
+        "42|0|0|currants_red",
+        "42|2|-3|currants_red",
+        "42|10|-10|currants_red",
+        "42|300|300|blackberry",
+        "42|-300|-300|raspberry",
+        "42|-2|3|currants_red",
+        "42|2|2|currants_red",
+        "42|3|3|currants_red",
+        "-7|0|0|currants_white",
+        "-7|2|-3|currants_white",
+        "-7|10|-10|currants_white",
+        "-7|300|300|currants_red",
+        "-7|-300|-300|candleberry",
+        "-7|-2|3|currants_white",
+        "-7|2|2|currants_white",
+        "-7|3|3|currants_white"
+    };
+
+    @Test
+    void selectionMatchesTheFixtureTable() {
+        for (String spec : FIXTURES) {
+            String[] cells = spec.split("\\|", -1);
+            long seed = Long.parseLong(cells[0]);
+            int x = Integer.parseInt(cells[1]);
+            int z = Integer.parseInt(cells[2]);
+            assertEquals(cells[3], BushBerryCatalog.at(seed, x, z).id(),
+                "berry for seed " + seed + " at " + x + "," + z);
+        }
     }
 
     private static String food(int item) {
