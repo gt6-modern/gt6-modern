@@ -79,8 +79,9 @@ class ItemPipeRoutingEdgeCaseTest {
                 Map.of(source, 1L, a, 1L, b, 1L, target, 1L));
         var toTarget = routes.stream().filter(route -> route.destination().equals(target))
                 .findFirst().orElseThrow();
-        TransportNodeId smaller = a.compareTo(b) < 0 ? a : b;
-        assertEquals(List.of(source, smaller, target), toTarget.path());
+        // TransportNodeId orders by dimension, then x, then y, then z, so b=(0,1) precedes a=(1,0).
+        assertEquals(List.of(source, b, target), toTarget.path(),
+                "equal-cost routes must pick the smaller predecessor id: b=(0,1) before a=(1,0)");
         assertEquals(3L, toTarget.cost());
     }
 }
