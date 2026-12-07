@@ -55,7 +55,7 @@ class CoalFamilyMaterialsTest {
             List.of(
                 new MaterialComponent(MaterialId.gt6Modern("carbon"), 2),
                 new MaterialComponent(MaterialId.gt6Modern("water"), 4),
-                new MaterialComponent(MaterialId.gt6Modern("dark_ash"), 1)
+                new MaterialComponent(MaterialId.gt6Modern("dark_ashes"), 1)
             ),
             CoalFamilyMaterials.LIGNITE.components()
         );
@@ -65,7 +65,7 @@ class CoalFamilyMaterialsTest {
         assertEquals(
             List.of(
                 new MaterialComponent(MaterialId.gt6Modern("carbon"), 2),
-                new MaterialComponent(MaterialId.gt6Modern("dark_ash"), 1)
+                new MaterialComponent(MaterialId.gt6Modern("dark_ashes"), 1)
             ),
             CoalFamilyMaterials.LIGNITE_COKE.components()
         );
