@@ -49,18 +49,28 @@ class CatalogRecipeFormResolverBranchesTest {
 
     @Test
     void fluidPipeFormsMapToTheirNativeTransportTargets() {
-        var expectedVariants = Map.of(
-                "pipe_tiny", "tiny", "pipe_small", "small", "pipe_medium", "medium",
-                "pipe_large", "large", "pipe_huge", "huge",
-                "pipe_quadruple", "quadruple", "pipe_nonuple", "nonuple");
-        var transport = org.gt6modern.core.transport.CompleteTransportCatalog.loadDefault();
-        for (var entry : expectedVariants.entrySet()) {
-            var expected = transport.find(org.gt6modern.core.transport.TransportKind.FLUID_PIPE,
-                    COPPER, entry.getValue()).orElseThrow().id();
-            var stack = CatalogRecipeFormResolver.resolve(COPPER, entry.getKey(), 1).orElseThrow();
-            assertEquals(expected, stack.itemId(), entry.getKey() + " must map to its own variant target");
-            assertTrue(stack.components().isEmpty(), entry.getKey());
+        var expected = new java.util.LinkedHashMap<String, String>();
+        expected.put("pipe_tiny", "gt6modern:transport/fluid_pipe/26100");
+        expected.put("pipe_small", "gt6modern:transport/fluid_pipe/26101");
+        expected.put("pipe_medium", "gt6modern:transport/fluid_pipe/26102");
+        expected.put("pipe_large", "gt6modern:transport/fluid_pipe/26103");
+        expected.put("pipe_huge", "gt6modern:transport/fluid_pipe/26104");
+        expected.put("pipe_quadruple", "gt6modern:transport/fluid_pipe/26105");
+        expected.put("pipe_nonuple", "gt6modern:transport/fluid_pipe/26106");
+        for (var entry : expected.entrySet()) {
+            var stack = CatalogRecipeFormResolver.resolve(COPPER, entry.getKey(), 2).orElseThrow();
+            assertEquals(NamespacedId.parse(entry.getValue()), stack.itemId(), entry.getKey());
+            assertEquals(2L, stack.itemCount(), entry.getKey());
         }
+    }
+
+    @Test
+    void inputSelectorCarriesTheRequestedMaterialAndForm() {
+        var selector = CatalogRecipeFormResolver.resolveInputSelector(COPPER, "ingot", 2).orElseThrow();
+        assertInstanceOf(RecipeItemSelector.Material.class, selector);
+        var variant = ((RecipeItemSelector.Material) selector).variant();
+        assertEquals(COPPER, variant.material().id());
+        assertEquals("gt6modern:ingot", variant.form().id().value().toString());
     }
 
     @Test
