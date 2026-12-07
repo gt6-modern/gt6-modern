@@ -331,7 +331,11 @@ cd <合并树> && find core/src tools neoforge/src -name '*.java' -print0 \
 
 - 最多的一类是「测了但没执行语义」：`assertTrue(condition.contains(...))`、`assertEquals(n, outputs().size())`、`assertFalse(list.isEmpty())` —— 判据 3 会把它们全部拦下，改成执行谓词、逐行字段表或规范化摘要（见下）。
 - 其次是「期望值取自被测实现」：例如从 `CompleteTransportCatalog.find(...)` 取期望管道 id，或 `a.compareTo(b) < 0 ? a : b` 决定期望前驱——两边一起错就发现不了。
-- **三处生产端真实错误**：`#621` lonsdaleite 灰分形态（`U*2` 应为 2 个整份 `dust`，原为 `dust_small×2`）、`#643` 鱼的 MEAT/ROTTEN 语义（legacy 累加所有 MEAT 并可选 FishRotten，现代只认 `fish_raw`，已收窄契约并让未建模组分显式抛错）、`#663` mineralsoda 重复建模（343→340 计数，早前已修）。
+- **四处生产端真实错误**：
+  - `#621` lonsdaleite 灰分形态（`U*2` 应为 2 个整份 `dust`，原为 `dust_small×2`）；
+  - `#643` 鱼的 MEAT/ROTTEN 语义（legacy 累加所有 MEAT 组分并在出现 ROTTEN 时选 `FishRotten`，现代实现只累加 `fish_raw` 且恒返回它）；
+  - `#663` mineralsoda 重复建模（343→340 计数）；
+  - `#665` biomass 的 water 族查询（`family()` 用 `legacy/<name>` 查，但 `CompleteFluidCatalog.fluidTag` 只把 legacy `WATER` 映射为 `FluidTags.WATER`、其余才生成 `legacy/<name>`，所以 water 族长期匹配为空；修复后 baleGrass/cropRice 由 1003 → **1088** 行、其余标签 944 → **1024** 行）。
 
 **大目录的覆盖手法**：当目录规模超出逐行列举（`#647` 1148 行、`#661` 135、`#662` 53、`#663` 80、`#665` 单标签 1003 行），改用**规范化摘要**：固定字段顺序与分隔符、C collation 排序、`\n` 连接后取 SHA-256，并同时断言行数与若干可读锚点；序列化格式与复算命令写在测试注释里，外部可独立重算。`#621`/`#642`/`#645` 等仍在写入上限内的目录则用逐行期望表。
 
