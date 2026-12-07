@@ -28,7 +28,11 @@ BUILD SUCCESSFUL in 7m 58s
 24 actionable tasks: 24 executed
 ```
 
-逐 suite 明细（module / suite_file / tests / skipped / failures / errors / time / timestamp，由各模块 `build/test-results/test/TEST-*.xml` 的 `<testsuite>` 属性逐条导出）：`MERGED-73-JUNIT-SUITES.tsv`，1193 行。完整 Gradle 日志：`MERGED-73-BUILD-LOG.txt`（306 行）。
+逐 suite 明细（module / suite_file / tests / skipped / failures / errors / time / timestamp，由各模块 `build/test-results/test/TEST-*.xml` 的 `<testsuite>` 属性逐条导出）：**1193 行，因单文件写入上限约 50 KB 拆成 4 卷** `MERGED-73-JUNIT-SUITES-1.tsv`（299 行）/ `-2.tsv`（300）/ `-3.tsv`（300）/ `-4.tsv`（294），索引见 `MERGED-73-JUNIT-SUITES.tsv`。分卷求和 = core 2711 / neoforge 2749 / migration-tools 423 / localization-tools 3 = 5886，failures=0 errors=0。
+
+归档更正记录：早先一次提交把这份导出写成了单文件，落在约 50 KB 截断处，只剩 core 的 473 行（2569 例）。现改为分卷，并由索引给出合并命令；仓库内任何单文件都应小于该上限，这属于工具限制而非数据缺失。
+
+完整 Gradle 日志：`MERGED-73-BUILD-LOG.txt`（306 行，含 `BUILD SUCCESSFUL in 7m 58s`）。
 
 ## 与首次运行的关系
 
