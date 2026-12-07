@@ -97,6 +97,16 @@ cut -f2 /tmp/pr-files.tsv | sort | uniq -d
 | `qa/tests/canonical-json-test.ps1` | **PASS**（Windows PowerShell 7.7.0） |
 
 环境备注：`/tmp` ext4 副本不含 `.git`，依赖 git 元数据的脚本必须在挂载仓库上跑；`.gitattributes` 也需随副本复制，否则该脚本以 `cp: cannot stat` 失败。
+## 附：工具模块全量测试（首次在容器内跑通）
+
+前置：`legacy-reference` 是 Windows junction，容器无法穿越；把其目标目录打包为 `.legacy.tar`（60,055,175 字节）后在 ext4 树内解压为真实目录。
+
+| 模块 | tests | failures | errors | 说明 |
+| --- | --- | --- | --- | --- |
+| `:migration-tools:test` | **401** | 0 | 0 | `BUILD SUCCESSFUL in 2m 37s`；需要 legacy 源 + `migration/generated` 数据 |
+| `:localization-tools:test` | **3** | 0 | 0 | `BUILD SUCCESSFUL in 8s` |
+
+此前这些测试的失败均为环境缺失（缺 `git`、缺 `legacy-reference`、缺 `migration/generated` 数据），不是代码缺陷。
 ## 环境限制（未验证部分）
 
 - **neoforge 侧无法编译**：本机（宿主与容器）均无法访问 `maven.neoforged.net`。宿主：`Invoke-WebRequest -Uri https://maven.neoforged.net/releases/net/neoforged/neoform-runtime/2.0.24/neoform-runtime-2.0.24.pom -Method Head -TimeoutSec 20` → `The SSL connection could not be established`；容器：`curl -sS -m 10 -o /dev/null -w '%{http_code}' <同一 URL>` → `curl: (28) Connection timed out after 10002 milliseconds`、`HTTP=000`。因此 #602、#605 等 neoforge 测试改动仍未编译验证。
