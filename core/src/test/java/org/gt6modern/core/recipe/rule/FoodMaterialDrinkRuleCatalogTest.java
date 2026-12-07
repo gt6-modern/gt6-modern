@@ -73,4 +73,37 @@ class FoodMaterialDrinkRuleCatalogTest {
         assertThrows(UnsupportedOperationException.class,
                 () -> FoodMaterialDrinkRuleCatalog.all().clear());
     }
+
+    private static final int EXPECTED_ROWS = 135;
+    private static final String EXPECTED_DIGEST =
+        "b02386e129da17bdb641d7b4c0c11e3ac1d4ffe333b1a43b09c6834bd447fa67";
+
+    @Test
+    void everyRowMatchesTheLockedCanonicalDigest() throws Exception {
+        var recipes = FoodMaterialDrinkRuleCatalog.all();
+        String canonical = recipes.stream().map(FoodMaterialDrinkRuleCatalogTest::canonical).sorted()
+            .collect(java.util.stream.Collectors.joining("\n"));
+        byte[] d = java.security.MessageDigest.getInstance("SHA-256")
+            .digest(canonical.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        StringBuilder hex = new StringBuilder();
+        for (byte b : d) hex.append(String.format("%02x", b));
+        assertEquals(EXPECTED_ROWS, recipes.size(), "row count");
+        assertEquals(EXPECTED_DIGEST, hex.toString(),
+            "every map, duration, energy, input, output, amount and chance is locked by this digest");
+    }
+
+    /** id|map|duration|energyType:units|inputs|outputs|fluidIn|fluidOut|chances, sorted with C collation. */
+    private static String canonical(UniversalProcessingRecipe r) {
+        return r.id().value().path() + "|" + r.recipeMapId().value().path() + "|" + r.durationTicks()
+            + "|" + r.energy().energyType().value().path() + ":" + r.energy().unitsPerTick() + "|"
+            + parts(r.itemInputs().stream().map(i -> i.selector() + "x" + i.itemCount()).toList()) + "|"
+            + parts(r.itemOutputs().stream().map(o -> o.itemId() + "x" + o.itemCount()).toList()) + "|"
+            + parts(r.fluidInputs().stream().map(f -> f.fluidId().value().path() + ":" + f.amountMb()).toList()) + "|"
+            + parts(r.fluidOutputs().stream().map(f -> f.fluidId().value().path() + ":" + f.amountMb()).toList()) + "|"
+            + r.outputChances();
+    }
+
+    private static String parts(List<String> values) {
+        return values.isEmpty() ? "-" : String.join(",", values);
+    }
 }
