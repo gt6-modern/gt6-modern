@@ -148,6 +148,12 @@ cut -f2 /tmp/pr-files.tsv | sort | uniq -d
 | #623 | 传输组件身份 | `:core:test --tests '*TransportComponentTest'` | **4/0** |
 | #624 | 鱼类组成 | `:core:test --tests '*FoodFishCompositionTest'` | **6/0** |
 | #626 | 机器 legacy id 分组 | `:core:test --tests '*MachineLegacyIdGroupTest'` | **3/0** |
+| #627 | 旋转泵快照 | `*RotationalPumpSnapshotTest` | **5/0** |
+| #628 | 硬币物品状态 | `*CoinItemStateTest` | **7/0** |
+| #629 | 方块目录条目契约 | `*StandaloneBlockCatalogEntryTest` | **4/0** |
+| #630 | 物品目录条目契约 | `*StandaloneItemCatalogEntryTest` | **5/0** |
+| #631 | 石层内联站点 | `*CompleteStoneLayerSitesTest` | **5/0** |
+| #632 | 石层有序表 | `*CompleteStoneLayersTest` | **2/0** |
 
 说明：#663 的 2445 比基线 2441 多 4 例，正是该 PR 新增的 `FoodFluidRuleCatalogTest`；#688 与基线同为 2441（只替换既有断言，未新增用例）。
 ## 环境限制与后续解除
