@@ -132,7 +132,7 @@ cut -f2 /tmp/pr-files.tsv | sort | uniq -d
 2. #663 同时需要 datagen 产物更新：新增 `f05_food_l603.json`、删除 4 个带水后缀的 L603 文件（已用 `:neoforge:runData` 生成并推送到该 PR；生成与推送均为本会话动作，本地 checkout 无法复核）。
 ## 附：关键 PR 的单 PR 独立验证
 
-合并态全绿不能排除 PR 之间的相互依赖，因此对风险最高的 PR 单独应用到干净 `main` 复验（均 `--rerun-tasks`，避免缓存假绿）。下表前 5 行为专项复验：#663 / #686 / #687 / #688 是单 PR 应用运行，#690 是 QA 脚本自身门禁（Python `unittest`），性质不同故单列；其后为其余按测试类逐个应用的 PR。
+合并态全绿不能排除 PR 之间的相互依赖，因此对风险最高的 PR 单独应用到干净 `main` 复验（均 `--rerun-tasks`，避免缓存假绿）。表首 5 行性质与其余行不同，分两类单列：**专项复验 4 个**（#663 / #686 / #687 / #688，均为把该 PR 应用到干净 `main` 后单独运行）+ **QA 门禁 1 个**（#690，跑的是 `qa/tests` 的 Python `unittest` 自身，不编译 Java）；其后为其余按测试类逐个应用的 PR。
 
 | PR | 改动性质 | 独立验证 | 结果 |
 | --- | --- | --- | --- |
@@ -234,7 +234,7 @@ grep -h '<testsuite ' *.xml | sed -n 's/.* tests="\([0-9]*\)".*/\1/p' | awk '{s+
 复核这些行需要 PR 分支，而本地工作副本只有 `main`：PR head 是 GitHub 上的分支（例如 #687 = `agent/lead/oredictionaryfurnacedomain-test`，`OreDictionaryFurnaceNativeDomainTest` 5 个 `@Test`；#670 = `agent/lead/bedrockorecatalog-test` 4 个；#673 = `agent/lead/completetransportcatalogvalidation-test` 4 个；#677 = `agent/lead/completeattachmentcatalogvalidation-test` 5 个；#674 的并集重建 head = `56ddc20938ea27543130549a4f51dea58aaf7e38`，该文件 22 个 `@Test`）。复核方式：`git fetch origin <branch>` 后 `git show FETCH_HEAD:<path>` 数 `@Test`，或直接调 GitHub contents API 取该文件。
 
 每次单 PR 运行前，验证树必须与干净 `main` 逐文件一致，否则先清残留：本轮做 #615 时发现验证树里还留着三次旧暂存（`core/.../fuel/SolidFuelsTest.java`、`core/.../rule/FoodFluidRuleCatalogTest.java` 两个 main 上不存在的测试文件，以及 `core/.../fuel/SolidFuels.java` 的 #621 分支版本），第一次运行因此报 `FoodFluidRuleCatalogTest.fourWatersDriveTheInjectionPair()` 失败——那是 main 的 343 条计数对上了 #663 分支的 340 期断言，属污染而非缺陷。清理并用 `diff -r` 确认 `core/src` 与 `tools` 源码与 `main` 一致后重跑，才得到 2441/0。
-所有测试计数均为**方法数**：上述测试类不含 `@ParameterizedTest` / `@RepeatedTest` / `@TestFactory`，故 `@Test` 方法数与 XML 的 `tests=` 属性一致。XML 与构建日志未随仓库保存，4 个模块的合计数（2711 / 2749 / 423 / 3）四个模块的计数已随仓库落盘在 `docs/reports/data/PR-BATCH-MERGED-73-RUN.tsv`，并附该合并树的源码摘要，复核方式见下。
+所有测试计数均为**方法数**：上述测试类不含 `@ParameterizedTest` / `@RepeatedTest` / `@TestFactory`，故 `@Test` 方法数与 XML 的 `tests=` 属性一致。XML 与构建日志未随仓库保存，但四个模块的合计数（2711 / 2749 / 423 / 3）已随仓库落盘在 `docs/reports/data/PR-BATCH-MERGED-73-RUN.tsv`，并附该合并树的源码摘要，复核方式见下。
 
 ### 逐行复现命令
 
