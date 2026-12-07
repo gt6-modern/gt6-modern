@@ -80,4 +80,59 @@ class FoodCropSeedRuleCatalogTest {
         var recipes = run(registration("seed_rice_dust", "seedRice", NamespacedId.parse("gt6modern:forms/dust")));
         assertEquals(0, recipes.size());
     }
+
+    /** names (comma) | squeezer line | juicer line | fluid | squeezed | juiced | remains meta
+     * (0 = none) | squeeze chance | juice chance. */
+    private static final List<String> GROUPS = List.of(
+        "seedSoybean,seedCoffee,seedCrop,seedThistle,seedFlower,seedWitherShrub,seedHellderberry,seedGhost,seedQuartzBerry,seedHellBush|258|259|seed_oil|20|20|0|0|0",
+        "seedMelon,seedStrawberry,seedTurnip,seedBeet,seedCorn,seedsAcresia,seedMisc|263|264|seed_oil|30|30|0|0|0",
+        "seedRice,seedApple,seedGrape,seedTea,seedCabbage,seedPurplePear|268|269|seed_oil|40|40|0|0|0",
+        "seedWheat,seedBarley,seedOats,seedAbyssalOats,seedRye,seedCamellia|273|274|seed_oil|50|50|0|0|0",
+        "seedPumpkin,seedDarkFruit,seedAspectrus|278|279|seed_oil|60|60|0|0|0",
+        "seedCotton,seedHemp|283|284|lubricant|5|5|0|0|0",
+        "seedFlax|288|289|lubricant|10|10|0|0|0",
+        "seedCanola|297|298|lubricant|7|6|12100|3000|4000",
+        "seedSunflower|303|304|sunflower_oil|100|75|0|0|0"
+        );
+
+    @Test
+    void everyDeclaredSeedNameProducesItsExactSqueezerAndJuicerPair() {
+        for (String spec : GROUPS) {
+            String[] cells = spec.split("\\|", -1);
+            for (String name : cells[0].split(",")) {
+                var recipes = run(registration("seed_item_" + name.toLowerCase(java.util.Locale.ROOT), name));
+                assertEquals(2, recipes.size(), "squeezer plus juicer for " + name);
+                var squeezer = onMap(recipes, StarterRecipeMaps.SQUEEZER);
+                var juicer = onMap(recipes, StarterRecipeMaps.JUICER);
+                assertTrue(squeezer.id().value().path().contains("_l" + cells[1] + "_"),
+                    "squeezer line for " + name + ": " + squeezer.id().value().path());
+                assertTrue(juicer.id().value().path().contains("_l" + cells[2] + "_"),
+                    "juicer line for " + name + ": " + juicer.id().value().path());
+                assertEquals(FluidId.gt6Modern(cells[3]),
+                    squeezer.fluidOutputs().get(0).fluidId(), "squeezer fluid for " + name);
+                assertEquals(FluidId.gt6Modern(cells[3]),
+                    juicer.fluidOutputs().get(0).fluidId(), "juicer fluid for " + name);
+                assertEquals(Long.parseLong(cells[4]), squeezer.fluidOutputs().get(0).amountMb(),
+                    "squeezed mb for " + name);
+                assertEquals(Long.parseLong(cells[5]), juicer.fluidOutputs().get(0).amountMb(),
+                    "juiced mb for " + name);
+                assertEquals(16L, squeezer.durationTicks(), "squeezer duration for " + name);
+                assertEquals(16L, juicer.durationTicks(), "juicer duration for " + name);
+                assertEquals(16L, squeezer.energy().unitsPerTick(), "squeezer energy for " + name);
+                assertEquals(16L, juicer.energy().unitsPerTick(), "juicer energy for " + name);
+                int remains = Integer.parseInt(cells[6]);
+                if (remains == 0) {
+                    assertTrue(squeezer.itemOutputs().isEmpty(), "no remains for " + name);
+                    assertTrue(squeezer.outputChances().isEmpty(), "no chances for " + name);
+                } else {
+                    assertEquals(NamespacedId.parse("gt6modern:standalone_multi_item_food_" + remains),
+                        squeezer.itemOutputs().get(0).itemId(), "remains for " + name);
+                    assertEquals(List.of(Integer.parseInt(cells[7])), squeezer.outputChances(),
+                        "squeeze chance for " + name);
+                    assertEquals(List.of(Integer.parseInt(cells[8])), juicer.outputChances(),
+                        "juice chance for " + name);
+                }
+            }
+        }
+    }
 }
