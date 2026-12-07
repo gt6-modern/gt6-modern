@@ -19,7 +19,7 @@ import org.junit.jupiter.api.Test;
 class GeneratedReviewedUniversalRecipesTest {
     private static final int EXPECTED_ROW_COUNT = 1074;
     private static final String EXPECTED_DIGEST =
-        "3cb2b22bcaa8ce6160ca54c827d91db7cea19808c4ed5cd2266c4d5771cb5257";
+        "6ef669b0f585569e41346b63f4e9a8905c948eb7e2715844e85770aa54e48344";
     @Test
     void everyGeneratedRecipeHasAUniqueId() {
         List<UniversalProcessingRecipe> recipes = GeneratedReviewedUniversalRecipes.all();
@@ -53,23 +53,31 @@ class GeneratedReviewedUniversalRecipesTest {
     @Test
     void everyGeneratedRowMatchesTheLockedDigest() throws Exception {
         var recipes = GeneratedReviewedUniversalRecipes.all();
-        String canonical = recipes.stream().map(recipe -> {
-            var items = new java.util.ArrayList<String>();
-            for (var input : recipe.itemInputs()) items.add("I:" + input.selector() + "x" + input.itemCount());
-            for (var input : recipe.fluidInputs()) items.add("F:" + input);
-            for (var output : recipe.itemOutputs()) items.add("iO:" + output.itemId() + "x" + output.itemCount());
-            for (var output : recipe.fluidOutputs()) items.add("fO:" + output);
-            return recipe.id().value().path() + "|" + recipe.recipeMapId().value().path() + "|"
-                + String.join(",", items) + "|" + recipe.durationTicks() + "|"
-                + recipe.energy().energyType() + ":" + recipe.energy().unitsPerTick() + "|"
-                + recipe.outputChances() + "|" + recipe.selector();
-        }).sorted().collect(java.util.stream.Collectors.joining("\n"));
+        // Unambiguous, documented serialisation of every behaviour-bearing field: item inputs and
+        // outputs use their full record text (selector, components, patch, material form), and the
+        // row also carries specialValue, flags and the energy profile, which the previous version
+        // omitted (so a noNBTChecks or energy-profile change could regress unnoticeably).
+        String canonical = recipes.stream().map(recipe ->
+            recipe.id().value().path()
+                + "|map=" + recipe.recipeMapId().value().path()
+                + "|in=" + recipe.itemInputs()
+                + "|fin=" + recipe.fluidInputs()
+                + "|out=" + recipe.itemOutputs()
+                + "|fout=" + recipe.fluidOutputs()
+                + "|chances=" + recipe.outputChances()
+                + "|duration=" + recipe.durationTicks()
+                + "|energy=" + recipe.energy()
+                + "|special=" + recipe.specialValue()
+                + "|flags=" + recipe.flags()
+                + "|profile=" + recipe.energyProfile()
+                + "|selector=" + recipe.selector())
+            .sorted().collect(java.util.stream.Collectors.joining("\n"));
         byte[] digest = java.security.MessageDigest.getInstance("SHA-256")
             .digest(canonical.getBytes(java.nio.charset.StandardCharsets.UTF_8));
         StringBuilder hex = new StringBuilder();
         for (byte value : digest) hex.append(String.format("%02x", value));
         assertEquals(EXPECTED_ROW_COUNT, recipes.size(), "generated row count");
         assertEquals(EXPECTED_DIGEST, hex.toString(),
-            "every map, input, output, quantity, duration, energy, chance and selector is locked");
+            "every map, input, output, chance, duration, energy, specialValue, flags, profile and selector is locked");
     }
 }
