@@ -195,8 +195,20 @@ cut -f2 /tmp/pr-files.tsv | sort | uniq -d
 | #675 | 流体目录构造契约 | `*CompleteFluidCatalogValidationTest` | **6/0** |
 | #676 | 合金规则生成器 | `*AlloyRuleSourceGeneratorValidationTest`（`:migration-tools`） | **6/0** |
 | #677 | 附着目录构造契约 | `*CompleteAttachmentCatalogValidationTest` | **5/0** |
+| #678 | 形态解析分支 | `*CatalogRecipeFormResolverBranchesTest` | **4/0** |
+| #679 | 前缀规则展开 | `*PrefixRecipeRuleExpansionTest` | **5/0** |
+| #680 | 模式迁移守卫 | `*SchemaMigrationPlanGuardsTest` | **4/0** |
+| #681 | 物品管道路由边界 | `*ItemPipeRoutingEdgeCaseTest` | **5/0** |
+| #682 | 世界生成分布累加器配置 | `*WorldgenDistributionAccumulatorConfigurationTest` | **4/0** |
+| #683 | 矿脉目录守卫 | `*OreVeinCatalogGuardsTest` | **5/0** |
+| #684 | 流体罐事务守卫 | `*FluidTankTransactionGuardsTest` | **5/0** |
+| #625 | 灌木浆果目录 | `*BushBerryCatalogTest` | **5/0** |
+| #674 | 材料解析拒绝（并集重建） | `*LegacyMaterialParserRejectionTest`（`:migration-tools`） | **22/0** |
+| #621 | 固体燃料表（测试 + `SolidFuels` 生产校验） | `*SolidFuelsTest` | **7/0** |
 
 说明：#663 的 2445 比基线 2441 多 4 例，正是该 PR 新增的 `FoodFluidRuleCatalogTest`；#688 与基线同为 2441（只替换既有断言，未新增用例）。
+覆盖完整度：上述矩阵覆盖 **71/73** 个开放 PR。未单列的 2 个是 #615（纯生产端重构，`AbstractWholePacketEnergyBuffer` 抽象下沉，无新增测试文件；其行为由 `:core:test` 全量与 #686 的 3 个定向用例覆盖）与 #685（本报告自身，无测试文件）。全部 73 个 PR 的合并态另有上面的 5886/0 全量验证。
+
 ## 环境限制与后续解除
 
 - **neoforge 无法编译（已于 2026-12-07 解除）**：当时宿主与容器都访问不到 `maven.neoforged.net`——宿主 `Invoke-WebRequest -Uri https://maven.neoforged.net/... -Method Head -TimeoutSec 20` → `The SSL connection could not be established`；容器 `curl -sS -m 10 -o /dev/null -w '%{http_code}' <同一 URL>` → `curl: (28) Connection timed out after 10002 milliseconds`、`HTTP=000`。**后续路线解除了该限制**：把宿主 `C:\Users\huang\.gradle` 挂载为 `/gh` 并复制到 `/tmp/gh`，删除损坏的 `/tmp/gh/caches/9.2.1`，再在线补齐 Linux LWJGL natives（这些来自 Maven Central，可达）。结果：`:neoforge:compileJava` **6m17s 成功**、`:neoforge:test` **2744/0**（这是**干净 `main` 基线**的数字；文末 73-PR 合并态为 **2749**，差异来自新增的 5 个测试用例）。因此 #602/#605 的「无法编译」不再是未解项（其自身测试未单独复核）。
