@@ -172,6 +172,12 @@ cut -f2 /tmp/pr-files.tsv | sort | uniq -d
 | #648 | 混合规则 | `*CompoundMixingRuleDefinitionsTest` | **3/0** |
 | #649 | 食物切片 | `*FoodSlicingRuleCatalogTest` | **3/0** |
 | #650 | 作物研磨 | `*FoodCropMillingRuleCatalogTest` | **3/0** |
+| #651 | 作物种子规则 | `*FoodCropSeedRuleCatalogTest` | **3/0** |
+| #652 | 作物打包规则 | `*FoodCropPackingRuleCatalogTest` | **3/0** |
+| #653 | 原料研磨规则 | `*FoodIngredientMillingRuleCatalogTest` | **3/0** |
+| #654 | 双名配对规则 | `*FoodPairedItemRuleCatalogTest` | **3/0** |
+| #655 | 谷物捆直连规则 | `*FoodCropBaleDirectRuleCatalogTest` | **3/0** |
+| #656 | 面团规则 | `*FoodDoughRuleCatalogTest` | **3/0** |
 
 说明：#663 的 2445 比基线 2441 多 4 例，正是该 PR 新增的 `FoodFluidRuleCatalogTest`；#688 与基线同为 2441（只替换既有断言，未新增用例）。
 ## 环境限制与后续解除
