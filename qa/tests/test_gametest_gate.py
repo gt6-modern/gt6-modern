@@ -712,8 +712,34 @@ class BaselineTsvTests(unittest.TestCase):
         rows = [line for line in lines[header_index + 1:] if line]
         parsed = [line.split("\t") for line in rows]
 
+        self.assertEqual(metadata.get("schema_version"), "2")
+        self.assertEqual(metadata.get("baseline_commit"), "ab42e45d2")
+        self.assertEqual(metadata.get("baseline_date"), "2026-09-29")
+        self.assertEqual(metadata.get("confirmation_commit"), "af7a98b705")
+        self.assertEqual(metadata.get("total_tests"), "456")
+        self.assertEqual(metadata.get("red_count"), "14")
+        self.assertEqual(metadata.get("summary_line"), "14 required tests failed :(")
         self.assertEqual(metadata.get("red_count"), str(len(rows)))
         self.assertEqual(len(rows), 14)
+
+        # The baseline is history, not a mutable list: pin every row exactly, so replacing
+        # or editing any known-red entry fails here instead of silently redefining the baseline.
+        self.assertEqual(parsed, [
+            ("everycatalogcarriercanbeminedwithoutlossorduplication", "af7a98b705", "2026-09-29", "stale-expectation", "Expected one D092/self-drop carrier for gt6modern:deepslate_small_almandine_ore, count=2", "test-stale-expectation"),
+            ("frontreceiverconsumesandroofneighbourimmediatelyblocksthenrestores", "af7a98b705", "2026-09-29", "solar-eu-delta-mismatch", "front receiver did not receive solar EU: expected delta 16, got 2", "product-defect-candidate"),
+            ("heldcontainersrespectstackinventoryfullandcreativetransactions", "af7a98b705", "2026-09-29", "fluid-fixture-0-1000", "could not prepare fluid fixture: 0/1000", "harness-environment"),
+            ("naturallayeroresurvivesrealunloadandcanbesurvivalminedexactlyonce", "af7a98b705", "2026-09-29", "requires-normal-terrain", "Natural layer lifecycle requires normal terrain, not flat fixtures", "test-design-unsatisfiable"),
+            ("naturalmaterialmarkerssurviverealchunkunloadandyieldexactlyonce", "af7a98b705", "2026-09-29", "requires-normal-terrain", "Natural ore lifecycle requires normal terrain, not flat fixtures", "test-design-unsatisfiable"),
+            ("normalterrainsuppliesrealtreeleavesandhandcollectiblesticks", "af7a98b705", "2026-09-29", "requires-normal-terrain", "natural gate requires normal terrain", "test-design-unsatisfiable"),
+            ("primaryslabmergerequiresmatchingfamilyandcolor", "af7a98b705", "2026-09-29", "wrong-block-property", "Cannot set property IntegerProperty{name=color, values=[0-15]} as it does not exist in Block{gt6modern:cfoam}", "test-code-bug"),
+            ("realplacementfaceshostfillsgasandexposesnocapability", "af7a98b705", "2026-09-29", "fluid-fixture-0-1000", "could not prepare fluid fixture: 0/1000", "harness-environment"),
+            ("realrandomtickhonorslightandoneinsevengate", "af7a98b705", "2026-09-29", "probabilistic-dark-setup", "dark random-tick setup has light 14", "flaky-probabilistic"),
+            ("registeredfiltersacceptgasandplasmaandvoidbeforefiltering", "af7a98b705", "2026-09-29", "fluid-fixture-0-1000", "could not prepare fluid fixture: 0/1000", "harness-environment"),
+            ("registeredfiltersrejectgasandacidacceptmagicandvoidbeforefiltering", "af7a98b705", "2026-09-29", "fluid-fixture-0-1000", "could not prepare fluid fixture: 0/1000", "harness-environment"),
+            ("registeredphaseandacidfiltersrunbeforehostmutation", "af7a98b705", "2026-09-29", "acid-funnel-not-consuming", "acid-proof funnel did not consume the acid container: 1 gt6modern:sulfuric_acid_bucket", "product-defect-candidate"),
+            ("saplingandlogcallbacksreachtheiractualmachineindexes", "af7a98b705", "2026-09-29", "nosuchelement-no-stack", "java.util.NoSuchElementException", "needs-stacktrace"),
+            ("verifytreeproductsafteractualserverrestart", "af7a98b705", "2026-09-29", "same-jvm-restart-refusal", "restart verification refuses same-JVM prepare/verify; stop and restart required", "test-design-unsatisfiable"),
+        ])
 
         for fields in parsed:
             self.assertEqual(len(fields), 6, fields)
