@@ -107,8 +107,11 @@ class FoodPairedItemRuleCatalogTest {
         assertTrue(recipe.fluidOutputs().isEmpty(), "the crop pair produces no fluid");
         assertEquals(1, recipe.itemOutputs().size());
         var output = recipe.itemOutputs().get(0);
-        assertEquals(FoodMaterialItems.resolve(MaterialId.gt6Modern("vinteum_purified"), "dust", 1)
-            .orElseThrow().itemId(), output.itemId());
+        // Literal identity, not FoodMaterialItems.resolve(...): production uses the same resolver,
+        // so re-resolving here could not catch a wrong output.
+        assertEquals(NamespacedId.parse("gt6modern:form_dust"), output.itemId());
+        assertEquals(Map.of(NamespacedId.parse("gt6modern:material_id"), "\"gt6modern:vinteum_purified\""),
+            output.components());
         assertEquals(1L, output.itemCount());
         assertEquals(List.of(10000), recipe.outputChances());
         assertEquals(16L, recipe.durationTicks());
