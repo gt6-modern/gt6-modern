@@ -343,6 +343,20 @@ cd <合并树> && find core/src tools neoforge/src -name '*.java' -print0 \
 
 **收尾时的两处证据边界**：`#621` 的单类结果最初采自带其他 PR 文件的树，随后已在干净树上补做**全量**复验（`main` 的 `core/src` + 仅本 PR 两个文件 → **2449 tests / 0 failures**，= 基线 2441 + 新增 8 例），此边界已解除；`#687` 的配方执行走到「发布出去的 recipe holder 的 ingredient 与 result」这一层，未走 `RecipeManager` 整链 reload，属已知边界。
 
+## 交付状态（2026-12-07 收口）
+
+| 项 | 值 |
+|---|---|
+| 开放 PR | **73**（#615–#690），无重叠路径 |
+| 独立 codex 审查结论 | **72 / 72**（#685 为报告自身），**全部 approve** |
+| 经历「发现 → 修复 → 复审」闭环 | 47 |
+| 生产端真实缺陷（本批审查发现并修复） | **4** |
+| 已合并 PR | **0** |
+
+四处生产端缺陷：`#621` lonsdaleite 灰分形态；`#643` 鱼的 MEAT/ROTTEN 未实现；`#663` mineralsoda 重复建模（343→340）；`#665` biomass water 族未展开（1003→1088 / 944→1024 行）。
+
+外部审查全部落在对应 PR 的评论里，逐 PR 状态与合并前置见 `docs/reports/EXTERNAL-REVIEW-HANDOFF-2026-12-07.md`。**合并需要 owner 授权**，本会话未执行任何合并。
+
 ## 结论
 
 截至 2026-12-07，**73 个开放 PR**（#615–#690）在整批合入的形态下：`core` **2711**、`neoforge` **2749**、`migration-tools` **423**、`localization-tools` **3**，合计 **5886 tests / 0 failures / 0 errors**（B 层：输入 `MERGED-73-HEADS/MANIFEST/DELETIONS`、逐 suite 导出 `MERGED-73-JUNIT-SUITES-1..4.tsv`（索引 `MERGED-73-JUNIT-SUITES.tsv`）、完整 Gradle 日志 `MERGED-73-BUILD-LOG.txt` 已归档，2026-12-07T09:40–09:48Z 重跑复现；原始 JUnit XML 未入库）。QA 方面：attributes / marker-order / attestation / gametest-gate(py) / client-log / phase5 / canonical-json 均 PASS；`test-worldgen-audit-driver-contract.sh` 仅 sh 侧 PASS（ps1 侧因容器无 `pwsh` 未测）；`run-acceptance.sh` 未运行（需真实客户端）。上述 QA 结论同为 B 层：输入与命令可复现，运行产物未落库。
