@@ -7,7 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import org.junit.jupiter.api.Test;
 
 /** Direct coverage for {@link RotationalPumpSnapshot} (tier-bounded RU validation) and
- * {@link RotationalPumpTier} (legacy-id mapping / RU table), both zero test references. */
+ * {@link RotationalPumpTier} (legacy-id mapping / RU table), no dedicated core unit test. */
 class RotationalPumpSnapshotTest {
     @Test
     void everyTierAcceptsItsFullStoredRange() {
