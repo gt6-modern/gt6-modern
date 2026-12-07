@@ -253,6 +253,15 @@ gh api "repos/gt6-modern/gt6-modern/contents/<PATH>?ref=<branch>" \
   --jq '.content' | base64 -d | grep -c '@Test'
 ```
 
+```
+# 3) 该行实际运行的字节是否就是表内 applied_sha256s（把 <run_head_sha>/<PATH>/<HASH> 换成该行三个字段）
+gh api "repos/gt6-modern/gt6-modern/contents/<PATH>?ref=<run_head_sha>" \
+  --jq '.content' | base64 -d | sha256sum
+# 期望：打印的哈希 == 表内 applied_sha256s 里对应那一项
+```
+
+第 3 条命令即哈希绑定本身：它不依赖本会话产物，只依赖该 commit 的仓库内容。2026-12-07 复核抽样 #616 / #621 / #666 / #674 / #683 五行，`sha256sum` 与表内哈希**全部一致**；同时把矩阵 66 行的 `tests/failures` 与 TSV 的 66 行逐一对撞，**66/66 相同**（矩阵数字被独立重跑复现，而非沿用旧值）。
+
 重跑一个普通行时，模块与过滤器直接取证据表的 `module`/`test_filter` 列（模板里的 `:core:test` 只适用于 64 个 `core` 行）：
 
 ```
