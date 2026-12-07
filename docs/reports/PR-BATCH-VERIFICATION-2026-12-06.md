@@ -210,7 +210,7 @@ cut -f2 /tmp/pr-files.tsv | sort | uniq -d
 | #615 | 能量缓冲抽象下沉（纯重构，无新增测试文件） | `:core:test` 全量（应用该分支两个生产文件后 `--rerun-tasks`） | **2441/0**，`BUILD SUCCESSFUL`，437 个 suite |
 
 说明：#663 的 2445 比基线 2441 多 4 例，正是该 PR 新增的 `FoodFluidRuleCatalogTest`；#688 与基线同为 2441（只替换既有断言，未新增用例）。
-覆盖完整度：上述矩阵覆盖 **72/73** 个开放 PR，每一行都有自己的独立运行。未单列的 1 个是 #685（本报告自身，无测试文件）。#615 是纯重构、不新增测试，故以其分支两个生产文件应用后的 `:core:test` 全量为证据（2441/0，与干净 `main` 基线同数，符合「只重构、不改测试面」的预期）。全部 73 个 PR 的合并态另有上面的 5886/0 全量验证。
+覆盖完整度：上述矩阵覆盖 **72/73** 个开放 PR，每一行都有自己的独立运行；66 个普通行的逐行属性（PR、模块、过滤器、被测 head SHA、`tests/skipped/failures/errors`、XML 自带时间戳）落在 `docs/reports/data/PR-BATCH-STANDALONE-RUNS.tsv`。不在该表的 6 行是 #615、专项 4 个（#663/#686/#687/#688）与 #690，原因见下。未单列的 1 个是 #685（本报告自身，无测试文件）。#615 是纯重构、不新增测试，故以其分支两个生产文件应用后的 `:core:test` 全量为证据（2441/0，与干净 `main` 基线同数，符合「只重构、不改测试面」的预期）。全部 73 个 PR 的合并态另有上面的 5886/0 全量验证。
 
 ## 环境限制与后续解除
 
@@ -231,14 +231,14 @@ grep -h '<testsuite ' *.xml | sed -n 's/.* tests="\([0-9]*\)".*/\1/p' | awk '{s+
 
 每一行的「结果」来自：把该 PR 分支的**最新 head** 上的新增测试文件复制到干净 `main` 工作树，`--rerun-tasks` 只跑该测试类，再读 `core/build/test-results/test/TEST-*.xml` 的 `tests=/failures=` 属性。因此每行都是一个**独立的单 PR 运行**，不是从合并态全量结果里摘出来的数字。
 
-复核这些行需要 PR 分支，而本地工作副本只有 `main`：PR head 是 GitHub 上的分支（例如 #687 = `agent/lead/oredictionaryfurnacedomain-test`，`OreDictionaryFurnaceNativeDomainTest` 5 个 `@Test`；#670 = `agent/lead/bedrockorecatalog-test` 4 个；#673 = `agent/lead/completetransportcatalogvalidation-test` 4 个；#677 = `agent/lead/completeattachmentcatalogvalidation-test` 5 个；#674 的并集重建 head = `56ddc20938ea27543130549a4f51dea58aaf7e38`，该文件 22 个 `@Test`）。复核方式：`git fetch origin <branch>` 后 `git show FETCH_HEAD:<path>` 数 `@Test`，或直接调 GitHub contents API 取该文件。
+能被外部只读复核的是两件事：**被测 head 的身份**，与**该 head 上测试类的静态 `@Test` 方法数**。运行结果（`failures=0/errors=0`）本身不可由这两个只读查询推出，只能重跑（命令见下一节）；证据表里记录的 XML 属性是本会话运行时的采样快照，不是可独立验算的产物。已逐条核对并记入表内的 head 例（2026-12-07 采集）：#687 = `5c90cf802f8474ec0f1b2a15c48f4ea7c5544fb8`（`OreDictionaryFurnaceNativeDomainTest` 5 个 `@Test`，与该次 XML `tests=5` 一致；本会话早期 `.codex-review-v4` 的本地补丁快照只有 4 个，属那次抓取时的旧版本）、#663 = `d74314560715247c50530324dea5278e33d66db0`（4 个）、#686 = `4990fafb11f52c6a75641fd0a512557500b3544f`（3 个）；另 #670 = `agent/lead/bedrockorecatalog-test` 4 个、#673 = 4 个、#677 = 5 个、#674 并集重建 head = `56ddc20938ea27543130549a4f51dea58aaf7e38` 22 个，均与各自 XML 的 `tests=` 一致。复核方式：`gh api repos/gt6-modern/gt6-modern/pulls/<N> --jq '.head.ref,.head.sha'` 后 `gh api "repos/gt6-modern/gt6-modern/contents/<PATH>?ref=<branch>" --jq .content | base64 -d | grep -c '@Test'`。#670 = `agent/lead/bedrockorecatalog-test` 4 个；#673 = `agent/lead/completetransportcatalogvalidation-test` 4 个；#677 = `agent/lead/completeattachmentcatalogvalidation-test` 5 个；#674 的并集重建 head = `56ddc20938ea27543130549a4f51dea58aaf7e38`，该文件 22 个 `@Test`）。复核方式：`git fetch origin <branch>` 后 `git show FETCH_HEAD:<path>` 数 `@Test`，或直接调 GitHub contents API 取该文件。
 
 每次单 PR 运行前，验证树必须与干净 `main` 逐文件一致，否则先清残留：本轮做 #615 时发现验证树里还留着三次旧暂存（`core/.../fuel/SolidFuelsTest.java`、`core/.../rule/FoodFluidRuleCatalogTest.java` 两个 main 上不存在的测试文件，以及 `core/.../fuel/SolidFuels.java` 的 #621 分支版本），第一次运行因此报 `FoodFluidRuleCatalogTest.fourWatersDriveTheInjectionPair()` 失败——那是 main 的 343 条计数对上了 #663 分支的 340 期断言，属污染而非缺陷。清理并用 `diff -r` 确认 `core/src` 与 `tools` 源码与 `main` 一致后重跑，才得到 2441/0。
 所有测试计数均为**方法数**：上述测试类不含 `@ParameterizedTest` / `@RepeatedTest` / `@TestFactory`，故 `@Test` 方法数与 XML 的 `tests=` 属性一致。XML 与构建日志未随仓库保存，但四个模块的合计数（2711 / 2749 / 423 / 3）已随仓库落盘在 `docs/reports/data/PR-BATCH-MERGED-73-RUN.tsv`，并附该合并树的源码摘要，复核方式见下。
 
 ### 逐行复现命令
 
-每一行都可以由外部用两条只读命令自证，不依赖本会话的任何产物：
+下面两条只读命令能自证的是 **head 身份 + 静态 `@Test` 方法数**，不能自证某次运行成功；运行结果只能靠重跑复现（下一段）或对照 `PR-BATCH-STANDALONE-RUNS.tsv` 的采样，不依赖本会话产物的只有前者：
 
 ```
 # 1) 该 PR 的当前 head 分支与 commit
@@ -249,14 +249,25 @@ gh api "repos/gt6-modern/gt6-modern/contents/<PATH>?ref=<branch>" \
   --jq '.content' | base64 -d | grep -c '@Test'
 ```
 
-若某行声明的是**运行结果**而非文件内容，则必须在干净 `main` 树上单独应用该 PR 的新增文件后重跑：
+重跑一个普通行时，模块与过滤器直接取证据表的 `module`/`test_filter` 列（模板里的 `:core:test` 只适用于 64 个 `core` 行）：
 
 ```
 git -C /work checkout -- . && git -C /work clean -fd            # 干净 main
-cp <该 PR head 的新增测试文件> <验证树>/<同路径>
-GRADLE_USER_HOME=/tmp/gh ./gradlew --no-daemon --rerun-tasks :core:test --tests '*<TestClass>'
-grep -o '<testsuite [^>]*' core/build/test-results/test/TEST-*<TestClass>.xml
+cp <该 PR head 的新增/修改文件> <验证树>/<同路径>
+GRADLE_USER_HOME=/tmp/gh ./gradlew --no-daemon --rerun-tasks <module>:test --tests '*<test_filter>'
+grep -o '<testsuite [^>]*' <module>/build/test-results/test/TEST-*<TestClass>.xml
 ```
+
+特殊行不能用上面的模板，各自如下（与矩阵表头 5 行一一对应）：
+
+| 行 | 运行方式 |
+|---|---|
+| #663 | 应用该 PR 的 90 个改动文件后 `--rerun-tasks :core:test`（2445/0）与 `:neoforge:runData` + `:neoforge:test`（28/0）；它同时改生产源码、既有断言与生成 JSON |
+| #686 | 应用后 `:core:test` 跑三个类：`EnergyConductorTest`(3)、`NativeTransportRuntimeTest`(6)、`CatalogTransportTickBudgetResetTest`(2) |
+| #687 | 模块为 `:neoforge:test`，过滤器 `*OreDictionaryFurnaceNativeDomainTest`（5/0） |
+| #688 | 只替换 `CoalFamilyMaterials`/`StoneLayerMaterials` 与两个既有测试，跑 `:core:test` 全量（2441/0，与基线同数） |
+| #690 | 不跑 Java：`cd qa && python3 -m unittest discover -s tests`（83 OK，skipped=8，即本 PR 让 8 个 `RunnerTests` 在非 POSIX 上跳过） |
+| #674 / #676 | 模块为 `:migration-tools:test` |
 
 合并态 5886 同样可复核：按 `docs/reports/data/PR-BATCH-MERGED-73-RUN.tsv` 列出的 73 个 PR 取各自 head 的改动文件铺到干净 `main`，四模块 `--rerun-tasks` 一次跑完；该 TSV 同时记录用于比对的源码摘要，复算命令为
 
@@ -265,7 +276,7 @@ cd <合并树> && find core/src tools neoforge/src -name '*.java' -print0 \
   | sort -z | xargs -0 sha256sum | sha256sum
 ```
 
-摘要一致即说明重跑的是同一棵树，计数差异就只能来自测试本身。
+该摘要**只覆盖 Java 源码**（`core/src`、`tools`、`neoforge/src` 下的 `*.java`，2965 个文件），不含 Gradle 配置、脚本、`qa/` 的 Python 测试与非 Java 资源——而 #663 的合并内容恰恰包含新增/删除的生成 JSON，这些不在摘要里。因此：合并树的身份由「73 个 PR 的 head SHA + 各 PR 的改动文件清单」界定，Java 摘要只是**附加**校验，用于排除「Java 源码被改动而计数不变」这一类偏差；引用摘要时不能把它当作整棵树的指纹。
 
 ## 结论
 
