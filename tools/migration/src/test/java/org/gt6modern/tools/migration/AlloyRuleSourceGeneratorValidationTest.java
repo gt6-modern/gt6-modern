@@ -17,12 +17,16 @@ class AlloyRuleSourceGeneratorValidationTest {
     }
 
     @Test
-    void zeroDividerIsDerivedFromTheTotalUnits() {
-        String row = project("Bronze = alloy(0).uumAloy(0, Cu, 3*U);\n").split("\n")[1];
+    void zeroDividerIsDerivedFromTheTotalAcrossEveryComponent() {
+        String row = project("Bronze = alloy(0).uumAloy(0, Cu, 3*U, Sn, 1*U);\n").split("\n")[1];
         String[] fields = row.split("\t");
         assertEquals("gt6modern:bronze", fields[0]);
-        assertEquals("3", fields[1], "divider 0 means total units / one whole");
-        assertEquals("gt6modern:copper=" + 3 * MaterialAmount.UNITS_PER_WHOLE, fields[3]);
+        // Divider 0 means "total units over all components": 3*U + 1*U = 4 whole units.
+        // An implementation that used only the first component (3) would fail here.
+        assertEquals("4", fields[1], "divider 0 means total units / one whole, summed over all components");
+        assertEquals("gt6modern:copper=" + 3 * MaterialAmount.UNITS_PER_WHOLE
+            + ";gt6modern:tin=" + MaterialAmount.UNITS_PER_WHOLE, fields[3],
+            "each component keeps its own projected quantity");
     }
 
     @Test
