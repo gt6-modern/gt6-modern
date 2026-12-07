@@ -80,7 +80,7 @@ done > /tmp/pr-files.tsv
 cut -f2 /tmp/pr-files.tsv | sort | uniq -d
 ```
 
-2026-12-07 复测（当前 73 个开放 PR）：**73 个 PR、0 个重叠路径**。路径总数的口径见下：早期快照记作 93 条（90 条落盘路径 + 3 条删除），2026-12-07 归档复现用到的当前口径是 **92 条落盘路径 + 3 条删除 = 95 条被触及路径**，两者差的 2 条正是 #685 自身新增的两个数据文件。此前用同一方法发现 #669 与 #674 修改同一文件（已在 #674 内合并处理并关闭 #669）。
+2026-12-07 复测（当前 73 个开放 PR）：**73 个 PR、0 个重叠路径**。路径总数的口径见下：早期快照记作 93 条（90 条落盘路径 + 3 条删除），2026-12-07 归档复现用到的当前口径是 **92 条落盘路径 + 4 条文件系统删除 = 96 条被触及路径**（92 比早期的 90 多出的 2 条正是 #685 自身新增的两个数据文件；4 条删除中 3 条是 GitHub 的 `removed`，第 4 条是 `renamed` 的源，见 `MERGED-73-DELETIONS.txt` 头部说明）。此前用同一方法发现 #669 与 #674 修改同一文件（已在 #674 内合并处理并关闭 #669）。
 ## 附：可离线运行的 QA 脚本核查
 
 容器内（JDK 21，`git 2.53.0`、`libjson-perl` 安装后）：
@@ -125,7 +125,7 @@ cut -f2 /tmp/pr-files.tsv | sort | uniq -d
 
 `BUILD SUCCESSFUL in 8m 7s`。
 
-**2026-12-07 复核（Round 165，早期快照；当前归档口径为 92 条落盘路径 + 3 条删除，差 2 条即 #685 自身两个数据文件）**：按同样方式从 73 个开放 PR 的当前 head 重新取回 90 个改动文件（删除 3 个 L603 旧产物）落到 `main`@`5d0cdbcbf` 的 ext4 树上，四模块 `--rerun-tasks` 再跑一次，得到**同数**：`:core` 2711/502、`:neoforge` 2749/570、`:migration-tools` 423/119、`:localization-tools` 3/2，合计 **5886 / 0 / 0**，`BUILD SUCCESSFUL in 8m 11s`。该次运行的树对 `core/src`、`tools`、`neoforge/src` 全部 2965 个 `.java` 排序后取 sha256 摘要为 `70cdf72e…`，逐模块计数与命令行一并留在 [`docs/reports/data/PR-BATCH-MERGED-73-RUN.tsv`](data/PR-BATCH-MERGED-73-RUN.tsv)，任何人在同样树上重跑可复现这两个数字。
+**2026-12-07 复核（Round 165，早期快照；当前归档口径为 92 条落盘路径 + 4 条删除，见 `MERGED-73-DELETIONS.txt`）**：按同样方式从 73 个开放 PR 的当前 head 重新取回 90 个改动文件（当时只删了 3 个 L603 旧产物，漏掉 rename 的源，故该次树上多留一个陈旧 JSON）落到 `main`@`5d0cdbcbf` 的 ext4 树上，四模块 `--rerun-tasks` 再跑一次，得到**同数**：`:core` 2711/502、`:neoforge` 2749/570、`:migration-tools` 423/119、`:localization-tools` 3/2，合计 **5886 / 0 / 0**，`BUILD SUCCESSFUL in 8m 11s`。该次运行的树对 `core/src`、`tools`、`neoforge/src` 全部 2965 个 `.java` 排序后取 sha256 摘要为 `70cdf72e…`，逐模块计数与命令行一并留在 [`docs/reports/data/PR-BATCH-MERGED-73-RUN.tsv`](data/PR-BATCH-MERGED-73-RUN.tsv)，任何人在同样树上重跑可复现这两个数字。
 
 验证过程中发现并修复的两处合并阻塞：
 1. #663 的 L603 语义修正使流体配方总数 343→340，`main` 上 4 个测试类的 5 处断言需同步（已在 #663 内更新）；
@@ -282,7 +282,9 @@ grep -o '<testsuite [^>]*' <module>/build/test-results/test/TEST-*<TestClass>.xm
 | #690 | 不跑 Java：`cd qa && python3 -m unittest discover -s tests`（83 OK，skipped=8，即本 PR 让 8 个 `RunnerTests` 在非 POSIX 上跳过） |
 | #674 / #676 | 模块为 `:migration-tools:test` |
 
-合并态 5886 的复现材料已随仓库落库：`MERGED-73-HEADS.txt`（73 个 head）、`MERGED-73-MANIFEST.tsv`（92 条「PR / head / 路径」）、`MERGED-73-DELETIONS.txt`（#663 删除的 3 个路径）、`MERGED-73-JUNIT-SUITES.tsv`（**由 XML 逐 suite 导出**的 1193 行 tests/skipped/failures/errors/time/timestamp）、`MERGED-73-BUILD-LOG.txt`（该次运行**完整** Gradle 日志 306 行，含 `BUILD SUCCESSFUL in 7m 57s`）、`MERGED-73-RUN.txt`（命令、四模块合计与日志摘录，便于速读）。复现方式：把这 92 个文件铺到干净 `main`、删掉那 3 个路径，四模块 `--rerun-tasks` 一次跑完。另有源码摘要用于排除「Java 源码被改动而计数不变」，复算命令为
+合并态 5886 的复现材料已随仓库落库：`MERGED-73-HEADS.txt`（73 个 head）、`MERGED-73-MANIFEST.tsv`（92 条「PR / head / 路径」）、`MERGED-73-DELETIONS.txt`（4 条文件系统删除：3 条 GitHub `removed` + 1 条 `renamed` 的源）、`MERGED-73-JUNIT-SUITES.tsv`（**由 XML 逐 suite 导出**的 1193 行 tests/skipped/failures/errors/time/timestamp）、`MERGED-73-BUILD-LOG.txt`（该次运行**完整** Gradle 日志 306 行，含 `BUILD SUCCESSFUL in 7m 57s`）、`MERGED-73-RUN.txt`（命令、四模块合计与日志摘录，便于速读）。复现方式：把这 92 个文件铺到干净 `main`、删掉 `MERGED-73-DELETIONS.txt` 里那 **4** 个路径（少删任何一个，树里就会留下一个旧 datagen 产物），四模块 `--rerun-tasks` 一次跑完。
+
+两次运行的关系：首次（09:02–09:10Z）漏删 rename 的源，树上多一个陈旧 JSON；补上第 4 条删除后在修正树上重跑（09:2xZ），四模块计数**完全相同**（5886/0/0，`7m 58s` vs `7m 57s`），说明该陈旧生成文件不参与测试计数。归档的 `MERGED-73-*` 一律以**修正树的第二次运行**为准。另有源码摘要用于排除「Java 源码被改动而计数不变」，复算命令为
 
 ```
 cd <合并树> && find core/src tools neoforge/src -name '*.java' -print0 \
