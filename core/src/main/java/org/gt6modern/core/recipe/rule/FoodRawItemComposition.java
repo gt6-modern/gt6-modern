@@ -17,34 +17,40 @@ public final class FoodRawItemComposition {
         NamespacedId.parse("minecraft:porkchop"), RAW,
         NamespacedId.parse("minecraft:chicken"), RAW);
 
+    private static final MaterialId FISH_RAW = MaterialId.gt6Modern("fish_raw");
+    private static final MaterialId FISH_ROTTEN = MaterialId.gt6Modern("fish_rotten");
+    private static final MaterialId BONE = MaterialId.gt6Modern("bone");
+    private static final MaterialId FISH_OIL = MaterialId.gt6Modern("fish_oil");
+
     private FoodRawItemComposition() {}
 
     public static Optional<Meat> vanillaMeat(NamespacedId item) {
         return Optional.ofNullable(VANILLA_MEAT.get(item));
     }
 
-    private static final MaterialId FISH_RAW = MaterialId.gt6Modern("fish_raw");
-    private static final MaterialId BONE = MaterialId.gt6Modern("bone");
-    private static final MaterialId FISH_OIL = MaterialId.gt6Modern("fish_oil");
-
-    /** Narrowed L384 projection for the item-data components this model actually knows.
-     * <p>Legacy Food L381-384 sums every component whose material carries
-     * {@code TD.Properties.MEAT} and switches the dust to {@code MT.FishRotten} when any component
-     * carries {@code TD.Properties.ROTTEN}. Neither property is modelled in the modern material
-     * catalogue, and {@link FoodFishComposition#vanilla()} only ever yields fish_raw / bone /
-     * fish_oil, so the reachable behaviour is the fish_raw sum. Unknown components are rejected
-     * instead of being silently dropped, so a future rotten- or meat-bearing component cannot be
-     * mis-summed without a test failure. */
+    /** Legacy Food L381-384 for the fish item data this model carries.
+     * <p>The legacy loop sums every component whose material carries
+     * {@code TD.Properties.MEAT} and selects {@code MT.FishRotten} when any component carries
+     * {@code TD.Properties.ROTTEN}. Within the modelled fish data the MEAT members are fish_raw and
+     * fish_rotten, and fish_rotten is the only ROTTEN member, so both properties are honoured here.
+     * Bone and fish_oil are neither MEAT nor ROTTEN and are skipped. Any other component is
+     * rejected instead of silently summed, so a future MEAT or ROTTEN member cannot be mis-handled
+     * without a failure. */
     public static Meat fishMeat(java.util.List<FoodFishComposition.Component> composition) {
-        long units = 0;
+        long meatUnits = 0;
+        boolean rotten = false;
         for (FoodFishComposition.Component component : composition) {
-            if (component.material().equals(FISH_RAW)) {
-                units += component.amount().units();
-            } else if (!component.material().equals(BONE) && !component.material().equals(FISH_OIL)) {
-                throw new IllegalArgumentException("Unmodelled fish component " + component.material()
+            MaterialId material = component.material();
+            if (material.equals(FISH_RAW)) {
+                meatUnits += component.amount().units();
+            } else if (material.equals(FISH_ROTTEN)) {
+                rotten = true;
+                meatUnits += component.amount().units();
+            } else if (!material.equals(BONE) && !material.equals(FISH_OIL)) {
+                throw new IllegalArgumentException("Unmodelled fish component " + material
                     + ": Food L384 sums every MEAT component and selects FishRotten on ROTTEN");
             }
         }
-        return new Meat(FISH_RAW, new MaterialAmount(units));
+        return new Meat(rotten ? FISH_ROTTEN : FISH_RAW, new MaterialAmount(meatUnits));
     }
 }

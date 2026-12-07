@@ -15,6 +15,31 @@ import org.junit.jupiter.api.Test;
 /** Direct coverage for {@link FoodRawItemComposition} (zero test references): the unprefixed
  * vanilla raw-meat data from LoaderItemData and the Food L384 fish-meat summation. */
 class FoodRawItemCompositionTest {
+    @Test
+    void aRottenComponentSelectsFishRottenAndIsSummedAsMeat() {
+        List<FoodFishComposition.Component> composition = List.of(
+            new FoodFishComposition.Component(FISH_RAW, MaterialAmount.ofWholeFraction(2, 1)),
+            new FoodFishComposition.Component(BONE, MaterialAmount.ONE_WHOLE),
+            new FoodFishComposition.Component(MaterialId.gt6Modern("fish_rotten"),
+                MaterialAmount.ofWholeFraction(1, 1)));
+        FoodRawItemComposition.Meat meat = FoodRawItemComposition.fishMeat(composition);
+        assertEquals(MaterialId.gt6Modern("fish_rotten"), meat.material(),
+            "legacy selects FishRotten when any component carries ROTTEN");
+        assertEquals(MaterialAmount.UNITS_PER_WHOLE * 3, meat.amount().units(),
+            "rotten flesh is MEAT too, so it is summed with the raw flesh; bone is not");
+    }
+
+    @Test
+    void unmodelledFishComponentsFailInsteadOfBeingSilentlyDropped() {
+        List<FoodFishComposition.Component> composition = List.of(
+            new FoodFishComposition.Component(FISH_RAW, MaterialAmount.ofWholeFraction(1, 1)),
+            new FoodFishComposition.Component(MaterialId.gt6Modern("mystery_meat"),
+                MaterialAmount.ONE_WHOLE));
+        IllegalArgumentException error = assertThrows(IllegalArgumentException.class,
+            () -> FoodRawItemComposition.fishMeat(composition));
+        assertTrue(error.getMessage().contains("MEAT"), error.getMessage());
+    }
+
     private static final MaterialId MEAT_RAW = MaterialId.gt6Modern("meat_raw");
     private static final MaterialId FISH_RAW = MaterialId.gt6Modern("fish_raw");
     private static final MaterialId BONE = MaterialId.gt6Modern("bone");
@@ -48,14 +73,4 @@ class FoodRawItemCompositionTest {
             "only the fish_raw flesh contributes; bone and fish_oil are not MEAT");
     }
 
-    @Test
-    void unmodelledFishComponentsFailInsteadOfBeingSilentlyDropped() {
-        List<FoodFishComposition.Component> composition = List.of(
-            new FoodFishComposition.Component(FISH_RAW, MaterialAmount.ofWholeFraction(1, 1)),
-            new FoodFishComposition.Component(MaterialId.gt6Modern("fish_rotten"),
-                MaterialAmount.ONE_WHOLE));
-        IllegalArgumentException error = assertThrows(IllegalArgumentException.class,
-            () -> FoodRawItemComposition.fishMeat(composition));
-        assertTrue(error.getMessage().contains("FishRotten"), error.getMessage());
-    }
 }
