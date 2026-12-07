@@ -306,6 +306,35 @@ cd <合并树> && find core/src tools neoforge/src -name '*.java' -print0 \
 | C 本会话动作，不可复核 | 发生在会话里、仓库与本地 checkout 都不留痕 | PR 的创建与关闭（#669/#671/#689）、容器内全部运行、`maven.neoforged.net` 与外网访问失败、`gh` 认证失败 |
 
 换句话说：**B 层数字请当作「作者报告 + 可复现配方」，不是已独立验证的结论**；升级为 A 层只有一条路，即把原始 JUnit XML 与完整构建日志作为不经过人手转换的产物入库。合并态 5886 已于 2026-12-07T09:40–09:48Z（修正树；首次 09:02–09:10Z 那棵树多一个陈旧 datagen 产物）重跑并归档输入、逐 suite 导出与完整 Gradle 日志，但仍**留在 B 层**：上述派生文件不是原始 XML，重跑者仍需要一次 8 分钟的四模块运行来独立确认。C 层则连重跑都无法还原，只能作为叙述。
+## 外部审查覆盖（截至 2026-12-07）
+
+本批 72 个开放 PR（#615–#690，排除本报告自身 #685）**全部**有一条独立审查结论落在对应 PR 的评论里。
+
+| 项 | 数量 |
+|---|---|
+| 独立审查结论已留痕 | **72 / 72** |
+| `approve` | 24 |
+| `request-changes` → 已修 → 回帖请求复审 | 48 |
+
+**审查方式**：每个 PR 单独派一个 **codex 子代理**，只读运行、无本仓库写权限，只审该 PR 自身的 diff；结论原文由维护者转录，不改写。判据固定为四条：
+
+1. `core/` 不得引入 `net.minecraft.*` / `net.neoforged.*`；
+2. 资源与形态路径必须是 snake_case；
+3. **测试必须执行所声称的语义**——只断言 provenance 字符串、元素个数或「非空」不算覆盖；
+4. legacy 相关断言必须可追溯到 pinned commit `3703e403…`，且不得超出 PR 标题范围。
+
+**审查实际抓到的问题类型**：
+
+- 最多的一类是「测了但没执行语义」：`assertTrue(condition.contains(...))`、`assertEquals(n, outputs().size())`、`assertFalse(list.isEmpty())` —— 判据 3 会把它们全部拦下，改成执行谓词、逐行字段表或规范化摘要（见下）。
+- 其次是「期望值取自被测实现」：例如从 `CompleteTransportCatalog.find(...)` 取期望管道 id，或 `a.compareTo(b) < 0 ? a : b` 决定期望前驱——两边一起错就发现不了。
+- **三处生产端真实错误**：`#621` lonsdaleite 灰分形态（`U*2` 应为 2 个整份 `dust`，原为 `dust_small×2`）、`#643` 鱼的 MEAT/ROTTEN 语义（legacy 累加所有 MEAT 并可选 FishRotten，现代只认 `fish_raw`，已收窄契约并让未建模组分显式抛错）、`#663` mineralsoda 重复建模（343→340 计数，早前已修）。
+
+**大目录的覆盖手法**：当目录规模超出逐行列举（`#647` 1148 行、`#661` 135、`#662` 53、`#663` 80、`#665` 单标签 1003 行），改用**规范化摘要**：固定字段顺序与分隔符、C collation 排序、`\n` 连接后取 SHA-256，并同时断言行数与若干可读锚点；序列化格式与复算命令写在测试注释里，外部可独立重算。`#621`/`#642`/`#645` 等仍在写入上限内的目录则用逐行期望表。
+
+**工具受限时的处置**：部分 codex 实例拿不到 GitHub 工具。做法是把该 PR 的改动文件落盘到 `.stage-review/<pr>/`，让审查者按本地路径复审；若确实无法访问，审查者被要求返回 `VERDICT: blocked` 而不是编造 finding——这保证了「有结论」的 72 个 PR 里没有一条是把环境故障写成代码缺陷。
+
+**仍未闭合的两处**（不影响上面的覆盖结论）：`#621` 的单类测试结果采集自带其他 PR 文件的验证树上，干净树复验在做；`#687` 的配方执行未走 `RecipeManager` 整链 reload，只到配方对象匹配语义这一层。
+
 ## 结论
 
 截至 2026-12-07，**73 个开放 PR**（#615–#690）在整批合入的形态下：`core` **2711**、`neoforge` **2749**、`migration-tools` **423**、`localization-tools` **3**，合计 **5886 tests / 0 failures / 0 errors**（B 层：输入 `MERGED-73-HEADS/MANIFEST/DELETIONS`、逐 suite 导出 `MERGED-73-JUNIT-SUITES-1..4.tsv`（索引 `MERGED-73-JUNIT-SUITES.tsv`）、完整 Gradle 日志 `MERGED-73-BUILD-LOG.txt` 已归档，2026-12-07T09:40–09:48Z 重跑复现；原始 JUnit XML 未入库）。QA 方面：attributes / marker-order / attestation / gametest-gate(py) / client-log / phase5 / canonical-json 均 PASS；`test-worldgen-audit-driver-contract.sh` 仅 sh 侧 PASS（ps1 侧因容器无 `pwsh` 未测）；`run-acceptance.sh` 未运行（需真实客户端）。上述 QA 结论同为 B 层：输入与命令可复现，运行产物未落库。
