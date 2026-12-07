@@ -120,5 +120,7 @@ class PrefixRecipeRuleExpansionTest {
         assertEquals(2, recipe.outputChances().size());
         assertEquals(NamespacedId.parse("gt6modern:form_dust_div72"),
                 recipe.itemOutputs().get(1).itemId(), "a sub-whole remainder resolves through dust_div72");
+        assertEquals(64L, recipe.itemOutputs().get(1).itemCount(),
+                "the residual is one whole minus the consumed dust amount, expressed in dust_div72 units");
     }
 }
