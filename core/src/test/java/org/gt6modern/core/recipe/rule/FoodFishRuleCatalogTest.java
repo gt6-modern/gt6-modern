@@ -79,4 +79,58 @@ class FoodFishRuleCatalogTest {
             assertTrue(sources.containsKey(recipe.id()), "missing source for " + recipe.id().value().path());
         }
     }
+
+    /** fish|map|input count|solid output(s)|fluid output(s)|energy type|units per tick|duration. */
+    private static final List<String> EXPECTED = List.of(
+        "cod|squeezer|1|gt6modern:form_dustx1|gt6modern:fish_oil@2000|gt6modern:kinetic_push|16|32",
+        "cod|juicer|1|gt6modern:form_dustx1|gt6modern:fish_oil@1000|gt6modern:kinetic_push|16|32",
+        "salmon|squeezer|1|gt6modern:form_dustx1|gt6modern:fish_oil@4000|gt6modern:kinetic_push|16|32",
+        "salmon|juicer|1|gt6modern:form_dustx1|gt6modern:fish_oil@2000|gt6modern:kinetic_push|16|32",
+        "tropical_fish|squeezer|1|gt6modern:form_dustx1|gt6modern:fish_oil@1000|gt6modern:kinetic_push|16|32",
+        "tropical_fish|juicer|1|gt6modern:form_dustx1|gt6modern:fish_oil@500|gt6modern:kinetic_push|16|32",
+        "pufferfish|squeezer|1|gt6modern:form_dust_smallx2|gt6modern:fish_oil@1000|gt6modern:kinetic_push|16|32",
+        "pufferfish|juicer|1|gt6modern:form_dust_smallx2|gt6modern:fish_oil@500|gt6modern:kinetic_push|16|32"
+        );
+
+    @Test
+    void everyFishMachinePairMatchesTheGoldenTable() {
+        String previousKey = null;
+        for (String row : EXPECTED) {
+            String[] cells = row.split("\\|", -1);
+            String key = cells[0] + "/" + cells[1];
+            var recipe = FoodFishRuleCatalog.all().stream()
+                .filter(candidate -> candidate.id().value().path().contains("f05_fish_" + cells[0]))
+                .filter(candidate -> candidate.recipeMapId().value().path().equals(cells[1]))
+                .findFirst()
+                .orElseThrow(() -> new AssertionError("missing " + key));
+            assertTrue(!key.equals(previousKey), "duplicate machine route " + key);
+            previousKey = key;
+            var selector = (RecipeItemSelector.Item) recipe.itemInputs().get(0).selector();
+            assertEquals(NamespacedId.parse("minecraft:" + cells[0]), selector.itemId(), key);
+            assertEquals(Long.parseLong(cells[2]), recipe.itemInputs().get(0).itemCount(), key);
+            assertEquals(cells[3], recipe.itemOutputs().stream()
+                .map(output -> output.itemId() + "x" + output.itemCount())
+                .collect(java.util.stream.Collectors.joining(",")), "solid at " + key);
+            assertEquals(cells[4], recipe.fluidOutputs().stream()
+                .map(fluid -> fluid.fluidId() + "@" + fluid.amountMb())
+                .collect(java.util.stream.Collectors.joining(",")), "oil at " + key);
+            assertEquals(cells[5], recipe.energy().energyType().toString(), "energy type at " + key);
+            assertEquals(Long.parseLong(cells[6]), recipe.energy().unitsPerTick(), key);
+            assertEquals(Long.parseLong(cells[7]), recipe.durationTicks(), key);
+            assertEquals(List.of(10000), recipe.outputChances(), key);
+        }
+    }
+
+    @Test
+    void eachVanillaFishRoutesToExactlyOneSqueezerAndOneJuicer() {
+        for (NamespacedId fish : FISH) {
+            Set<String> maps = FoodFishRuleCatalog.all().stream()
+                .filter(recipe -> recipe.itemInputs().get(0).selector() instanceof RecipeItemSelector.Item item
+                    && item.itemId().equals(fish))
+                .map(recipe -> recipe.recipeMapId().value().path())
+                .collect(java.util.stream.Collectors.toCollection(java.util.TreeSet::new));
+            assertEquals(new java.util.TreeSet<>(List.of("juicer", "squeezer")), maps,
+                "machine routes for " + fish);
+        }
+    }
 }
