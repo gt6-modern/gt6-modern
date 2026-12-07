@@ -37,11 +37,17 @@ class BedrockOreCatalogTest {
     }
 
     @Test
-    void definitionsAreDefensivelyImmutable() {
-        BedrockOreCatalog catalog = new BedrockOreCatalog(List.of(
-                definition("gt6modern:first", true, 5, overworldOnly()),
-                definition("gt6modern:second", true, 7, overworldOnly())));
-        assertEquals(2, catalog.definitions().size());
+    void definitionsAreDefensivelyCopiedNotJustWrapped() {
+        var mutable = new ArrayList<BedrockOreDefinition>();
+        var first = definition("gt6modern:first", true, 5, overworldOnly());
+        var second = definition("gt6modern:second", true, 7, overworldOnly());
+        mutable.add(first);
+        mutable.add(second);
+        BedrockOreCatalog catalog = new BedrockOreCatalog(mutable);
+        mutable.clear();
+        mutable.add(definition("gt6modern:late", true, 9, overworldOnly()));
+        assertEquals(List.of(first, second), catalog.definitions(),
+            "the catalog must copy the caller list, not retain a view of it");
         assertThrows(UnsupportedOperationException.class, () -> catalog.definitions().clear());
     }
 
@@ -53,13 +59,20 @@ class BedrockOreCatalogTest {
     }
 
     @Test
-    void biomeAgnosticOnlyWhenNoBiomeSelectorIsDeclared() {
-        assertTrue(new BedrockOreCatalog(List.of(
-                definition("gt6modern:first", true, 5, overworldOnly()))).isBiomeAgnostic());
+    void biomeAgnosticOnlyWhenEveryDefinitionIsAgnostic() {
+        var agnostic = definition("gt6modern:agnostic", true, 5, overworldOnly());
         var withBiome = new WorldgenPlacementScope(Set.of(OVERWORLD), Set.of(), Set.of(PLAINS),
                 Set.of(), Set.of(), Set.of());
-        assertFalse(new BedrockOreCatalog(List.of(
-                definition("gt6modern:first", true, 5, withBiome))).isBiomeAgnostic());
+        var biomeSpecific = definition("gt6modern:biome", true, 7, withBiome);
+
+        assertTrue(new BedrockOreCatalog(List.of(agnostic)).isBiomeAgnostic());
+        assertFalse(new BedrockOreCatalog(List.of(biomeSpecific)).isBiomeAgnostic());
+        assertFalse(new BedrockOreCatalog(List.of(agnostic, biomeSpecific)).isBiomeAgnostic(),
+            "one biome selector anywhere makes the catalog not agnostic");
+        assertFalse(new BedrockOreCatalog(List.of(biomeSpecific, agnostic)).isBiomeAgnostic(),
+            "the predicate must be all-match, not first-element or any-match");
+        assertTrue(new BedrockOreCatalog(List.of(agnostic,
+                definition("gt6modern:agnostic2", true, 9, overworldOnly()))).isBiomeAgnostic());
     }
 
     @Test
