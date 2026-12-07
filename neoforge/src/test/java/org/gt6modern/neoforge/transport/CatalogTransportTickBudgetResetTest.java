@@ -2,7 +2,6 @@
 package org.gt6modern.neoforge.transport;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import net.minecraft.core.BlockPos;
@@ -60,12 +59,14 @@ class CatalogTransportTickBudgetResetTest {
             "the probe packet must survive the per-segment loss to be measurable");
 
         hostTick(entity, state);
-        assertFalse(transfer(entity, packetSize, bandwidth).overloaded(),
-            "the first tick must accept a full packet budget");
+        var first = transfer(entity, packetSize, bandwidth);
+        assertTrue(first.output().isPresent(), "the first tick must accept a full packet budget");
+        assertEquals(bandwidth, first.packetsThisTick());
 
         hostTick(entity, state);
-        assertFalse(transfer(entity, packetSize, bandwidth).overloaded(),
-            "the second tick must start with the full packet budget again");
+        var second = transfer(entity, packetSize, bandwidth);
+        assertTrue(second.output().isPresent(), "the second tick must start with the full packet budget again");
+        assertEquals(bandwidth, second.packetsThisTick());
     }
 
     private static EnergyConductionResult transfer(CatalogTransportBlockEntity entity, long size,
