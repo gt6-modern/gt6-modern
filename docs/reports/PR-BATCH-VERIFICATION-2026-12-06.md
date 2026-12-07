@@ -333,7 +333,7 @@ cd <合并树> && find core/src tools neoforge/src -name '*.java' -print0 \
 
 **工具受限时的处置**：部分 codex 实例拿不到 GitHub 工具。做法是把该 PR 的改动文件落盘到 `.stage-review/<pr>/`，让审查者按本地路径复审；若确实无法访问，审查者被要求返回 `VERDICT: blocked` 而不是编造 finding——这保证了「有结论」的 72 个 PR 里没有一条是把环境故障写成代码缺陷。
 
-**仍未闭合的两处**（不影响上面的覆盖结论）：`#621` 的单类测试结果采集自带其他 PR 文件的验证树上，干净树复验在做；`#687` 的配方执行未走 `RecipeManager` 整链 reload，只到配方对象匹配语义这一层。
+**收尾时的两处证据边界**：`#621` 的单类结果最初采自带其他 PR 文件的树，随后已在干净树上补做**全量**复验（`main` 的 `core/src` + 仅本 PR 两个文件 → **2449 tests / 0 failures**，= 基线 2441 + 新增 8 例），此边界已解除；`#687` 的配方执行走到「发布出去的 recipe holder 的 ingredient 与 result」这一层，未走 `RecipeManager` 整链 reload，属已知边界。
 
 ## 结论
 
