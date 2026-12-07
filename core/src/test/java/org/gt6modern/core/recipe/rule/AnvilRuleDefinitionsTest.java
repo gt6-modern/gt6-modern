@@ -179,8 +179,11 @@ class AnvilRuleDefinitionsTest {
     @Test
     void provenanceKeysNameThePinnedCommit() {
         for (var rule : AnvilRuleDefinitions.all()) {
-            assertEquals("source/" + FormingRuleCatalog.LEGACY_SOURCE + "#L" + rule.sourceLine()
-                + "#" + rule.legacySymbol() + "@" + FormingRuleCatalog.LEGACY_COMMIT,
+            // Literal path and commit: reusing FormingRuleCatalog constants here would let a wrong
+            // source path or commit pass, which is exactly what the provenance key exists to catch.
+            assertEquals("source/src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java"
+                + "#L" + rule.sourceLine() + "#" + rule.legacySymbol()
+                + "@3703e40308c8c030763fd6297dea8b210d2a77b1",
                 rule.sourceEntryKey(), "provenance key for line " + rule.sourceLine());
         }
     }
