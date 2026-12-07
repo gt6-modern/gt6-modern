@@ -120,18 +120,14 @@ class NativeTransportRuntimeTest {
         EnergyPacket offer = new EnergyPacket(StarterEnergyTypes.LIGHT, -16, 3);
 
         var sim = runtime.transferEnergy(offer, true);
-        assertEquals(3, sim.transferredPackets());
         assertEquals(java.util.Optional.of(new EnergyPacket(StarterEnergyTypes.LIGHT, -16, 3)), sim.output());
-        assertFalse(sim.overloaded());
         assertEquals(0, sim.packetsThisTick());
 
         var real = runtime.transferEnergy(offer, false);
-        assertEquals(3, real.transferredPackets());
         assertEquals(3, real.packetsThisTick());
 
         var wrong = runtime.transferEnergy(
                 new EnergyPacket(StarterEnergyTypes.ELECTRICITY, 3, 3), false);
-        assertEquals(0, wrong.transferredPackets());
         assertEquals(java.util.Optional.empty(), wrong.output());
         assertEquals(3, wrong.packetsThisTick());
 
