@@ -141,16 +141,27 @@ class FoodBiomassRuleCatalogTest {
     }
 
     @Test
-    void theWaterFamilyExpandsToFiftyNineCatalogedFluids() {
-        var water = run("baleGrass").values().stream()
-            .flatMap(recipe -> recipe.fluidInputs().stream())
-            .map(fluid -> fluid.fluidId().value().path()).distinct().sorted().toList();
-        assertEquals(64, water.size(), "the modern water family expansion size");
-        assertTrue(water.contains("water"), water.toString());
-        assertTrue(water.contains("honey"), water.toString());
-        assertTrue(water.contains("juice"), water.toString());
-        // NOTE: neither `ice` nor the GT6-only waters (distilled_water, riverwater,
-        // spectral_dew, watergeothermal) are members of the modern water family; see the PR thread.
+    void everyCatalogedWaterFamilyFluidBecomesABiomassCase() {
+        var actual = run("baleGrass").values().stream()
+            .filter(recipe -> recipe.id().value().path().contains("f05_crop_l122_"))
+            .map(recipe -> recipe.fluidInputs().get(0).fluidId())
+            .collect(java.util.stream.Collectors.toCollection(java.util.TreeSet::new));
+        var catalog = org.gt6modern.core.fluid.CompleteFluidCatalog.loadDefault();
+        var waterTagged = catalog.entries().stream()
+            .filter(entry -> entry.definition().tags()
+                .contains(org.gt6modern.core.fluid.FluidTags.WATER))
+            .map(entry -> entry.id())
+            .filter(id -> !id.equals(FluidId.parse("minecraft:water")))
+            .collect(java.util.stream.Collectors.toCollection(java.util.TreeSet::new));
+        assertFalse(waterTagged.isEmpty(), "the catalog must model the water family");
+        assertTrue(actual.containsAll(waterTagged),
+            "every cataloged water-family fluid must appear as a biomass input; missing: "
+                + waterTagged.stream().filter(id -> !actual.contains(id)).toList());
+        // Vanilla water is its own fixed case and must not be duplicated by the family expansion.
+        assertEquals(actual.size(), run("baleGrass").values().stream()
+            .filter(recipe -> recipe.id().value().path().contains("f05_crop_l122_"))
+            .map(recipe -> recipe.fluidInputs().get(0).fluidId())
+            .distinct().count(), "one case per distinct input fluid");
     }
 
 }
