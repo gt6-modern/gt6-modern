@@ -125,6 +125,8 @@ cut -f2 /tmp/pr-files.tsv | sort | uniq -d
 
 `BUILD SUCCESSFUL in 8m 7s`。
 
+**2026-12-07 复核（Round 165）**：按同样方式从 73 个开放 PR 的当前 head 重新取回 90 个改动文件（删除 3 个 L603 旧产物）落到 `main`@`5d0cdbcbf` 的 ext4 树上，四模块 `--rerun-tasks` 再跑一次，得到**同数**：`:core` 2711/502、`:neoforge` 2749/570、`:migration-tools` 423/119、`:localization-tools` 3/2，合计 **5886 / 0 / 0**，`BUILD SUCCESSFUL in 8m 11s`。该次运行的树对 `core/src`、`tools`、`neoforge/src` 全部 2965 个 `.java` 排序后取 sha256 摘要为 `70cdf72e…`，逐模块计数与命令行一并留在 [`docs/reports/data/PR-BATCH-MERGED-73-RUN.tsv`](data/PR-BATCH-MERGED-73-RUN.tsv)，任何人在同样树上重跑可复现这两个数字。
+
 验证过程中发现并修复的两处合并阻塞：
 1. #663 的 L603 语义修正使流体配方总数 343→340，`main` 上 4 个测试类的 5 处断言需同步（已在 #663 内更新）；
 2. #663 同时需要 datagen 产物更新：新增 `f05_food_l603.json`、删除 4 个带水后缀的 L603 文件（已用 `:neoforge:runData` 生成并推送到该 PR；生成与推送均为本会话动作，本地 checkout 无法复核）。
