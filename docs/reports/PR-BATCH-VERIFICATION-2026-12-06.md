@@ -178,6 +178,12 @@ cut -f2 /tmp/pr-files.tsv | sort | uniq -d
 | #654 | 双名配对规则 | `*FoodPairedItemRuleCatalogTest` | **3/0** |
 | #655 | 谷物捆直连规则 | `*FoodCropBaleDirectRuleCatalogTest` | **3/0** |
 | #656 | 面团规则 | `*FoodDoughRuleCatalogTest` | **3/0** |
+| #657 | 生成式通用配方不变量 | `*GeneratedReviewedUniversalRecipesTest` | **3/0** |
+| #658 | 生成式燃料条目不变量 | `*GeneratedReviewedFuelEntriesTest` | **3/0** |
+| #659 | 鱼类规则 | `*FoodFishRuleCatalogTest` | **3/0** |
+| #660 | 花卉规则 | `*FoodFlowerRuleCatalogTest` | **3/0** |
+| #661 | 材料饮品规则 | `*FoodMaterialDrinkRuleCatalogTest` | **3/0** |
+| #662 | 流体后处理规则 | `*FoodPostFluidMaterialRuleCatalogTest` | **3/0** |
 
 说明：#663 的 2445 比基线 2441 多 4 例，正是该 PR 新增的 `FoodFluidRuleCatalogTest`；#688 与基线同为 2441（只替换既有断言，未新增用例）。
 ## 环境限制与后续解除
