@@ -32,7 +32,10 @@ class CompleteAttachmentCatalogValidationTest {
         assertEquals("CoverA", catalog.get(AttachmentId.gt6Modern("a_cover")).orElseThrow().legacyClass());
         assertEquals("b_cover", catalog.byItem(NamespacedId.parse("gt6modern:item_b"))
                 .orElseThrow().id().value().path());
-        assertEquals(2, catalog.itemBackedEntries().size(), "only item-backed entries are indexed");
+        assertEquals(List.of(AttachmentId.gt6Modern("a_cover"), AttachmentId.gt6Modern("b_cover")),
+                catalog.itemBackedEntries().stream().map(AttachmentCatalogEntry::id).toList(),
+                "the item index must return exactly the item-backed entries, in id order,"
+                    + " and exclude the entry without an item");
         assertTrue(catalog.get(AttachmentId.gt6Modern("missing")).isEmpty());
         assertTrue(catalog.byItem(NamespacedId.parse("gt6modern:item_missing")).isEmpty());
     }
@@ -69,6 +72,14 @@ class CompleteAttachmentCatalogValidationTest {
         assertEquals(catalog.entries().stream().map(AttachmentCatalogEntry::id)
                         .collect(java.util.stream.Collectors.toSet()),
                 behaviors.keySet(), "the registry covers exactly the catalog ids");
+        for (var entry : catalog.entries()) {
+            AttachmentBehavior behavior = behaviors.get(entry.id());
+            assertTrue(behavior instanceof CatalogAttachmentBehavior,
+                "every catalog id must be served by the catalog-backed behavior: " + entry.id());
+            assertEquals(entry.id(), behavior.defaultAttachment().id(),
+                "the default attachment must be the catalog entry itself: " + entry.id());
+            behavior.validate(behavior.defaultAttachment());
+        }
     }
 
     @Test
