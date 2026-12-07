@@ -9,7 +9,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import org.gt6modern.core.energy.StarterEnergyTypes;
 import org.gt6modern.core.recipe.RecipeComponentPatch;
+import org.gt6modern.core.recipe.RecipeItemSelector;
 import org.gt6modern.core.recipe.RecipeId;
 import org.gt6modern.core.recipe.RecipeItemStack;
 import org.gt6modern.core.recipe.StarterRecipeMaps;
@@ -47,28 +49,66 @@ class FoodFlowerRuleCatalogTest {
         assertEquals(1, mortars);
     }
 
+    /** map|legacy line|energy type|units per tick|duration, one row per cinderpearl machine route. */
+    private static final List<String> CINDERPEARL = List.of(
+        "squeezer|62|kinetic_push|16|16",
+        "juicer|63|kinetic_push|16|16",
+        "shredder|64|kinetic_rotation|16|16",
+        "mortar|65|kinetic_push|16|16");
+
     @Test
-    void eachCinderpearlRouteYieldsOneBlazePowder() {
-        for (var recipe : run("flowerCinderpearl").values()) {
-            assertEquals(1, recipe.itemInputs().size());
-            assertEquals(1, recipe.itemOutputs().size());
+    void eachCinderpearlRouteCarriesItsExactMachineContract() {
+        var recipes = run("flowerCinderpearl");
+        assertEquals(CINDERPEARL.size(), recipes.size());
+        for (String row : CINDERPEARL) {
+            String[] cells = row.split("\\|", -1);
+            String map = cells[0];
+            var recipe = recipes.values().stream()
+                .filter(candidate -> candidate.id().value().path().startsWith(map + "/"))
+                .findFirst()
+                .orElseThrow(() -> new AssertionError("missing " + map + " route"));
+            String where = "cinderpearl " + map;
+            assertTrue(recipe.id().value().path().contains("f05_crops_l" + cells[1]),
+                "legacy line at " + where);
+            assertEquals(cells[2], recipe.energy().energyType().value().path(), "energy type at " + where);
+            assertEquals(Long.parseLong(cells[3]), recipe.energy().unitsPerTick(), "units at " + where);
+            assertEquals(Long.parseLong(cells[4]), recipe.durationTicks(), "duration at " + where);
+
+            assertEquals(1, recipe.itemInputs().size(), where);
+            assertTrue(recipe.itemInputs().get(0).selector() instanceof RecipeItemSelector.Item,
+                "item selector at " + where);
+            var selector = (RecipeItemSelector.Item) recipe.itemInputs().get(0).selector();
+            assertEquals(NamespacedId.parse("gt6modern:custom_flower_item"), selector.itemId(),
+                "input identity at " + where);
+            assertEquals(1L, recipe.itemInputs().get(0).itemCount(), "input count at " + where);
+
+            assertEquals(1, recipe.itemOutputs().size(), where);
             assertEquals(NamespacedId.parse("minecraft:blaze_powder"),
-                    recipe.itemOutputs().get(0).itemId());
-            assertEquals(1L, recipe.itemOutputs().get(0).itemCount());
-            assertEquals(List.of(10000), recipe.outputChances());
-            assertEquals(16L, recipe.durationTicks());
-            assertEquals(16L, recipe.energy().unitsPerTick());
-            assertTrue(recipe.id().value().path().contains("f05_crops_l"), recipe.id().value().path());
+                recipe.itemOutputs().get(0).itemId(), "output at " + where);
+            assertEquals(1L, recipe.itemOutputs().get(0).itemCount(), "output count at " + where);
+            assertEquals(List.of(10000), recipe.outputChances(), where);
         }
     }
 
     @Test
-    void cerublossomDoesNotTriggerTheCinderpearlRoutes() {
+    void cerublossomProducesItsOwnTwoFluidRoutesOnly() {
         var recipes = run("flowerCerublossom");
-        for (String marker : List.of("f05_crops_l62", "f05_crops_l63", "f05_crops_l64", "f05_crops_l65")) {
-            assertTrue(recipes.keySet().stream()
-                            .noneMatch(id -> id.value().path().contains(marker)),
-                    "no cinderpearl route may fire for another flower: " + marker);
+        assertEquals(2, recipes.size(), "squeezer plus juicer");
+        var maps = recipes.values().stream()
+            .map(recipe -> recipe.recipeMapId().value().path())
+            .collect(java.util.stream.Collectors.toSet());
+        assertEquals(Set.of("squeezer", "juicer"), maps,
+            "cerublossom must not produce shredder or mortar routes");
+        for (var recipe : recipes.values()) {
+            String map = recipe.recipeMapId().value().path();
+            assertEquals(1, recipe.itemOutputs().size(), map);
+            assertEquals(NamespacedId.parse("gt6modern:standalone_multi_item_food_12100"),
+                recipe.itemOutputs().get(0).itemId(), map);
+            assertEquals(1, recipe.fluidOutputs().size(), map);
+            assertEquals("dye_flower_blue", recipe.fluidOutputs().get(0).fluidId().value().path(), map);
+            assertEquals(map.equals("squeezer") ? 288L : 144L,
+                recipe.fluidOutputs().get(0).amountMb(), "fluid amount for " + map);
+            assertEquals(16L, recipe.durationTicks(), map);
         }
     }
 }
