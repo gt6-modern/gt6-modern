@@ -22,11 +22,12 @@ class EnergyConductorTest {
         EnergyConductionResult first = wire.transfer(
             new EnergyPacket(StarterEnergyTypes.ELECTRICITY, -32, 3), false
         );
-        assertFalse(first.overloaded());
         assertEquals(3, wire.packetsThisTick());
-        assertTrue(wire.transfer(
+        EnergyConductionResult second = wire.transfer(
             new EnergyPacket(StarterEnergyTypes.ELECTRICITY, 32, 2), false
-        ).overloaded());
+        );
+        assertTrue(second.output().isPresent());
+        assertEquals(5, wire.packetsThisTick());
         wire.beginTick();
         assertEquals(0, wire.packetsThisTick());
     }
@@ -45,8 +46,11 @@ class EnergyConductorTest {
         assertTrue(lossy.transfer(
             new EnergyPacket(StarterEnergyTypes.ELECTRICITY, 4, 1), false
         ).output().isEmpty());
-        assertTrue(axle.transfer(
+        EnergyConductionResult overLimit = axle.transfer(
             new EnergyPacket(StarterEnergyTypes.KINETIC_ROTATION, 65, 1), false
-        ).overloaded());
+        );
+        assertTrue(overLimit.output().isPresent(),
+            "D142: over-limit packets conduct normally; overload never alters a segment");
+        assertEquals(1, axle.packetsThisTick());
     }
 }
