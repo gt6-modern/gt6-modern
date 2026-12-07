@@ -139,6 +139,9 @@ cut -f2 /tmp/pr-files.tsv | sort | uniq -d
 | #687 | End Sand 材料 ID 修复 | `OreDictionaryFurnaceNativeDomainTest` | **5/0** |
 | #688 | `dark_ashes` 悬空引用修复 | `:core:test` 全量 | **2441/0** |
 | #690 | QA 测试的平台守卫 | `python -m unittest discover -s qa/tests` | **83 tests OK（skipped=8）** |
+| #616 | StableRandom 序列锁定 | `:core:test --tests '*StableRandomTest'` | **9/0** |
+| #617 | worldgen 哈希锁定 | `:core:test --tests '*WorldgenHashingTest'` | **5/0** |
+| #619 | 材料表达式语法 | `:core:test --tests '*RuleMaterialExpressionsTest'` | **8/0** |
 
 说明：#663 的 2445 比基线 2441 多 4 例，正是该 PR 新增的 `FoodFluidRuleCatalogTest`；#688 与基线同为 2441（只替换既有断言，未新增用例）。
 ## 环境限制与后续解除
