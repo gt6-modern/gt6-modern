@@ -142,6 +142,12 @@ cut -f2 /tmp/pr-files.tsv | sort | uniq -d
 | #616 | StableRandom 序列锁定 | `:core:test --tests '*StableRandomTest'` | **9/0** |
 | #617 | worldgen 哈希锁定 | `:core:test --tests '*WorldgenHashingTest'` | **5/0** |
 | #619 | 材料表达式语法 | `:core:test --tests '*RuleMaterialExpressionsTest'` | **8/0** |
+| #618 | 物品管路由校验 | `:core:test --tests '*ItemPipeRouteTest'` | **7/0** |
+| #620 | 蒸汽机状态迁移 | `:core:test --tests '*SteamEngineStateMigrationsTest'` | **4/0** |
+| #622 | 喷嘴资格谓词 | `:core:test --tests '*FluidNozzleEligibilityTest'` | **4/0** |
+| #623 | 传输组件身份 | `:core:test --tests '*TransportComponentTest'` | **4/0** |
+| #624 | 鱼类组成 | `:core:test --tests '*FoodFishCompositionTest'` | **6/0** |
+| #626 | 机器 legacy id 分组 | `:core:test --tests '*MachineLegacyIdGroupTest'` | **3/0** |
 
 说明：#663 的 2445 比基线 2441 多 4 例，正是该 PR 新增的 `FoodFluidRuleCatalogTest`；#688 与基线同为 2441（只替换既有断言，未新增用例）。
 ## 环境限制与后续解除
