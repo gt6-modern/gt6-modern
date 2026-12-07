@@ -7,7 +7,7 @@
 - 删除：`MERGED-73-DELETIONS.txt` 中的 **4** 条路径（= #663 的 datagen 效果：3 条 GitHub `removed` + 1 条 `renamed` 的源）
 - head 快照：`MERGED-73-HEADS.txt`（73 行）
 - 被触及路径总数：92 + 4 = **96**
-- 运行时间：2026-12-07T09:2xZ（第二次，修正树）；首次 09:02Z 跑完后发现漏删 rename 源，见下
+- 运行时间：2026-12-07T09:40:52Z–09:48:42Z（第二次，修正树；suite 时间戳即此区间）；首次 09:02–09:10Z 跑完后发现漏删 rename 源，见下
 
 ## 命令
 
@@ -16,7 +16,7 @@ GRADLE_USER_HOME=/tmp/gh ./gradlew --console=plain --no-daemon --rerun-tasks \
   :core:test :neoforge:test :migration-tools:test :localization-tools:test
 ```
 
-## 结果（修正树，2026-12-07 第二次运行）
+## 结果（修正树，2026-12-07T09:40–09:48Z 第二次运行）
 
 ```
 core=2711 (502 suites)
