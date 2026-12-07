@@ -23,30 +23,31 @@ class OreDictionaryFurnaceNativeDomainTest {
         var emissions = OreDictionaryFurnaceNativeDomain.emissions();
         Map<Integer, Long> perLine = emissions.stream().collect(Collectors.groupingBy(
                 OreDictionaryFurnaceRules.Emission::sourceLine, Collectors.counting()));
-        // Legacy registers five dusts (45) and five block dusts (48); the projection only emits the
-        // rows whose material form actually resolves in the catalog (glass/sand/red_sand dust, glass
-        // block dust). The missing rows are a catalog-form dependency, not a projection bug.
-        assertEquals(Map.of(45, 3L, 48, 1L, 51, 1L, 57, 1L,
+        // Legacy registers five dusts (45) and five block dusts (48). After the projection's End Sand
+        // material ids were corrected to the canonical white_end_sand/black_end_sand, all five dusts
+        // resolve and three block dusts do (glass, white and black End Sand); stone has no block_dust.
+        assertEquals(Map.of(45, 5L, 48, 3L, 51, 1L, 57, 1L,
                 60, 1L, 63, 1L, 66, 1L, 69, 1L, 72, 1L), perLine);
-        assertEquals(11, emissions.size());
+        assertEquals(15, emissions.size());
     }
 
     @Test
-    void rowsWithoutACatalogFormAreAbsentRatherThanHalfBuilt() {
+    void stoneBlockDustIsTheOnlyRowWithoutACatalogForm() {
         var lines = OreDictionaryFurnaceNativeDomain.emissions().stream()
                 .map(OreDictionaryFurnaceRules.Emission::sourceLine)
                 .collect(Collectors.toSet());
-        // 54 is blockDustStone: the stone block-dust form does not resolve, so no row is emitted.
+        // 54 is blockDustStone: stone has no block_dust form, so no half-built row is emitted.
         assertFalse(lines.contains(54), "no half-built row for a missing catalog form");
-        // 45 carries only the three resolvable dusts (glass, sand, red sand).
-        assertEquals(3, OreDictionaryFurnaceNativeDomain.emissions().stream()
+        assertEquals(5, OreDictionaryFurnaceNativeDomain.emissions().stream()
                 .filter(emission -> emission.sourceLine() == 45).count());
     }
 
     @Test
-    void onlyTheStoneRowsReplaceAnExistingFurnaceRecipe() {
+    void onlyTheStoneRowReplacesAnExistingFurnaceRecipe() {
         for (var emission : OreDictionaryFurnaceNativeDomain.emissions()) {
-            boolean stoneRow = emission.sourceLine() == 51 || emission.sourceLine() == 54;
+            // Line 54 (blockDustStone) never emits because stone has no block_dust form; the core
+            // rules test covers that flag for the row itself.
+            boolean stoneRow = emission.sourceLine() == 51;
             assertEquals(stoneRow, emission.removeExisting(), "sourceLine " + emission.sourceLine());
         }
     }
