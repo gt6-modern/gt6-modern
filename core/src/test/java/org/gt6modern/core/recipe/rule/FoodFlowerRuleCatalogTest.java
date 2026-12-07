@@ -63,8 +63,10 @@ class FoodFlowerRuleCatalogTest {
         for (String row : CINDERPEARL) {
             String[] cells = row.split("\\|", -1);
             String map = cells[0];
+            // Select by the recipe map itself: matching on the id text would let a route carry the
+            // wrong map and still be found by its name prefix.
             var recipe = recipes.values().stream()
-                .filter(candidate -> candidate.id().value().path().startsWith(map + "/"))
+                .filter(candidate -> candidate.recipeMapId().value().path().equals(map))
                 .findFirst()
                 .orElseThrow(() -> new AssertionError("missing " + map + " route"));
             String where = "cinderpearl " + map;
@@ -78,9 +80,29 @@ class FoodFlowerRuleCatalogTest {
             assertTrue(recipe.itemInputs().get(0).selector() instanceof RecipeItemSelector.Item,
                 "item selector at " + where);
             var selector = (RecipeItemSelector.Item) recipe.itemInputs().get(0).selector();
-            assertEquals(NamespacedId.parse("gt6modern:custom_flower_item"), selector.itemId(),
-                "input identity at " + where);
+            // The complete selector record: identity, components and legacy NBT all matter.
+            assertEquals(new RecipeItemSelector.Item(
+                NamespacedId.parse("gt6modern:custom_flower_item"), Map.of()), selector,
+                "complete input selector at " + where);
             assertEquals(1L, recipe.itemInputs().get(0).itemCount(), "input count at " + where);
+
+            // Execute the matching: the registered cinderpearl stack matches, anything else does not.
+            var matching = new RecipeItemStack(NamespacedId.parse("gt6modern:custom_flower_item"), 1,
+                Set.of(FoodCropRuleCatalog.tag("flowerCinderpearl")), Map.of(),
+                RecipeComponentPatch.EMPTY, Optional.empty());
+            assertTrue(selector.matches(matching), "the route must accept its own registration at " + where);
+            var wrongItem = new RecipeItemStack(NamespacedId.parse("gt6modern:other_flower_item"), 1,
+                Set.of(FoodCropRuleCatalog.tag("flowerCinderpearl")), Map.of(),
+                RecipeComponentPatch.EMPTY, Optional.empty());
+            assertTrue(!selector.matches(wrongItem), "a different item must be rejected at " + where);
+            var wrongComponents = new RecipeItemStack(NamespacedId.parse("gt6modern:custom_flower_item"),
+                1, Set.of(FoodCropRuleCatalog.tag("flowerCinderpearl")),
+                Map.of(NamespacedId.parse("gt6modern:material_id"), "\"gt6modern:iron\""),
+                RecipeComponentPatch.EMPTY, Optional.empty());
+            // An empty component map means "any components": the selector accepts a stack that
+            // carries components. Asserted so the semantics are pinned rather than assumed.
+            assertTrue(selector.matches(wrongComponents),
+                "a component-free selector must accept a stack carrying components at " + where);
 
             assertEquals(1, recipe.itemOutputs().size(), where);
             assertEquals(NamespacedId.parse("minecraft:blaze_powder"),
