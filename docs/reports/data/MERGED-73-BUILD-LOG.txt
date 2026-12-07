@@ -1,0 +1,306 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Reusing configuration cache.
+> Task :migration-tools:processResources NO-SOURCE
+> Task :localization-tools:processResources NO-SOURCE
+> Task :localization-tools:processTestResources
+> Task :neoforge:processTestResources
+> Task :core:processTestResources
+> Task :migration-tools:processTestResources
+> Task :neoforge:writeNeoForgeTestClasspath
+> Task :core:processResources
+> Task :neoforge:generateModMetadata
+
+> Task :neoforge:downloadAssets
+Loaded 131 artifacts from /tmp/gt6nf/neoforge/build/tmp/downloadAssets/nfrt_artifact_manifest.properties
+Downloading asset index 17
+Using Minecraft asset root: /tmp/gh/caches/neoformruntime/assets
+  ↓ https://piston-meta.mojang.com/v1/packages/e5cb391af96038a8af638bf7cc7f2be44bc4b843/17.json
+
+> Task :neoforge:prepareNeoForgeTestFiles
+> Task :localization-tools:compileJava
+> Task :localization-tools:classes
+> Task :localization-tools:compileTestJava
+> Task :localization-tools:testClasses
+
+> Task :neoforge:createMinecraftArtifacts
+Loaded 131 artifacts from /tmp/gt6nf/neoforge/build/tmp/createMinecraftArtifacts/nfrt_artifact_manifest.properties
+[1m*** Started working on [4mdownloadJson[0m[0m
+ [1m[92m✓[0m Completed [4mdownloadJson[0m in 0.03s
+[1m*** Started working on [4mdownloadServer[0m[0m
+[1m*** Started working on [4mdownloadClientMappings[0m[0m
+[1m*** Started working on [4mdownloadClient[0m[0m
+ [1m[92m✓[0m Completed [4mdownloadServer[0m in 0.05s
+ [1m[92m✓[0m Completed [4mdownloadClient[0m in 0.05s
+ [1m[92m✓[0m Completed [4mdownloadClientMappings[0m in 0.05s
+[1m*** Started working on [4mmergeMappings[0m[0m
+ [1m[92m♻[0m Used cache of [4mmergeMappings[0m in 0.00s
+[1m*** Started working on [4mstripClient[0m[0m
+ [1m[92m♻[0m Used cache of [4mstripClient[0m in 0.00s
+[1m*** Started working on [4mextractServer[0m[0m
+ [1m[92m♻[0m Used cache of [4mextractServer[0m in 0.00s
+[1m*** Started working on [4mstripServer[0m[0m
+ [1m[92m♻[0m Used cache of [4mstripServer[0m in 0.00s
+[1m*** Started working on [4mmerge[0m[0m
+ [1m[92m♻[0m Used cache of [4mmerge[0m in 0.00s
+[1m*** Started working on [4mrename[0m[0m
+ [1m[92m♻[0m Used cache of [4mrename[0m in 0.00s
+[1m*** Started working on [4mdecompile[0m[0m
+ [1m[92m♻[0m Used cache of [4mdecompile[0m in 0.00s
+[1m*** Started working on [4minject[0m[0m
+ [1m[92m♻[0m Used cache of [4minject[0m in 0.00s
+[1m*** Started working on [4mpatch[0m[0m
+ [1m[92m♻[0m Used cache of [4mpatch[0m in 0.00s
+[1m*** Started working on [4mapplyNeoforgePatches[0m[0m
+ [1m[92m♻[0m Used cache of [4mapplyNeoforgePatches[0m in 0.00s
+[1m*** Started working on [4mtransformSources[0m[0m
+ [1m[92m♻[0m Used cache of [4mtransformSources[0m in 0.00s
+[1m*** Started working on [4mrecompile[0m[0m
+ [1m[92m♻[0m Used cache of [4mrecompile[0m in 0.00s
+[1m*** Started working on [4msourcesWithNeoForge[0m[0m
+ [1m[92m♻[0m Used cache of [4msourcesWithNeoForge[0m in 0.00s
+[1m*** Started working on [4mcompiledWithNeoForge[0m[0m
+ [1m[92m♻[0m Used cache of [4mcompiledWithNeoForge[0m in 0.00s
+[1m*** Started working on [4msourcesAndCompiledWithNeoForge[0m[0m
+ [1m[92m♻[0m Used cache of [4msourcesAndCompiledWithNeoForge[0m in 0.00s
+Total runtime: 2.24s
+
+
+> Task :localization-tools:test
+> Task :core:compileJava
+> Task :core:classes
+> Task :core:jar
+> Task :migration-tools:compileJava
+> Task :migration-tools:classes
+> Task :migration-tools:compileTestJava
+> Task :migration-tools:testClasses
+> Task :core:compileTestJava
+> Task :core:testClasses
+> Task :neoforge:processResources
+> Task :neoforge:compileJava
+/tmp/gt6nf/neoforge/src/main/java/org/gt6modern/neoforge/gametest/B04BottleCrateRestartGameTests.java:35: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "gt6modern", bus = EventBusSubscriber.Bus.MOD)
+                                         ^
+/tmp/gt6nf/neoforge/src/main/java/org/gt6modern/neoforge/gametest/B04BottleCrateRestartGameTests.java:35: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "gt6modern", bus = EventBusSubscriber.Bus.MOD)
+                                                                 ^
+/tmp/gt6nf/neoforge/src/main/java/org/gt6modern/neoforge/gametest/GameTestPlayers.java:15: warning: [removal] makeMockServerPlayerInLevel() in GameTestHelper has been deprecated and marked for removal
+        ServerPlayer player = helper.makeMockServerPlayerInLevel();
+                                    ^
+/tmp/gt6nf/neoforge/src/main/java/org/gt6modern/neoforge/gametest/B04EnderGarbageRestartGameTests.java:43: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "gt6modern", bus = EventBusSubscriber.Bus.MOD)
+                                         ^
+/tmp/gt6nf/neoforge/src/main/java/org/gt6modern/neoforge/gametest/B04EnderGarbageRestartGameTests.java:43: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "gt6modern", bus = EventBusSubscriber.Bus.MOD)
+                                                                 ^
+/tmp/gt6nf/neoforge/src/main/java/org/gt6modern/neoforge/entity/Gt6ArrowDispenseBootstrap.java:19: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = Gt6ModernCore.MOD_ID, bus = EventBusSubscriber.Bus.MOD)
+                                                  ^
+/tmp/gt6nf/neoforge/src/main/java/org/gt6modern/neoforge/entity/Gt6ArrowDispenseBootstrap.java:19: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = Gt6ModernCore.MOD_ID, bus = EventBusSubscriber.Bus.MOD)
+                                                                          ^
+/tmp/gt6nf/neoforge/src/main/java/org/gt6modern/neoforge/attachment/B04PumpCoverRestartGameTests.java:36: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid="gt6modern",bus=EventBusSubscriber.Bus.MOD)
+                                      ^
+/tmp/gt6nf/neoforge/src/main/java/org/gt6modern/neoforge/attachment/B04PumpCoverRestartGameTests.java:36: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid="gt6modern",bus=EventBusSubscriber.Bus.MOD)
+                                                            ^
+/tmp/gt6nf/neoforge/src/main/java/org/gt6modern/neoforge/attachment/B04RetrieverCoverRestartGameTests.java:43: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "gt6modern", bus = EventBusSubscriber.Bus.MOD)
+                                         ^
+/tmp/gt6nf/neoforge/src/main/java/org/gt6modern/neoforge/attachment/B04RetrieverCoverRestartGameTests.java:43: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "gt6modern", bus = EventBusSubscriber.Bus.MOD)
+                                                                 ^
+/tmp/gt6nf/neoforge/src/main/java/org/gt6modern/neoforge/attachment/B04CraftingCoverRestartGameTests.java:49: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "gt6modern", bus = EventBusSubscriber.Bus.MOD)
+                                         ^
+/tmp/gt6nf/neoforge/src/main/java/org/gt6modern/neoforge/attachment/B04CraftingCoverRestartGameTests.java:49: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "gt6modern", bus = EventBusSubscriber.Bus.MOD)
+                                                                 ^
+/tmp/gt6nf/neoforge/src/main/java/org/gt6modern/neoforge/attachment/B04PressureValveRestartGameTests.java:37: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid="gt6modern",bus=EventBusSubscriber.Bus.MOD)
+                                      ^
+/tmp/gt6nf/neoforge/src/main/java/org/gt6modern/neoforge/attachment/B04PressureValveRestartGameTests.java:37: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid="gt6modern",bus=EventBusSubscriber.Bus.MOD)
+                                                            ^
+/tmp/gt6nf/neoforge/src/main/java/org/gt6modern/neoforge/attachment/B04RobotArmCoverRestartGameTests.java:43: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "gt6modern", bus = EventBusSubscriber.Bus.MOD)
+                                         ^
+/tmp/gt6nf/neoforge/src/main/java/org/gt6modern/neoforge/attachment/B04RobotArmCoverRestartGameTests.java:43: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "gt6modern", bus = EventBusSubscriber.Bus.MOD)
+                                                                 ^
+/tmp/gt6nf/neoforge/src/main/java/org/gt6modern/neoforge/attachment/B04DrainCoverRestartGameTests.java:47: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "gt6modern", bus = EventBusSubscriber.Bus.MOD)
+                                         ^
+/tmp/gt6nf/neoforge/src/main/java/org/gt6modern/neoforge/attachment/B04DrainCoverRestartGameTests.java:47: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "gt6modern", bus = EventBusSubscriber.Bus.MOD)
+                                                                 ^
+/tmp/gt6nf/neoforge/src/main/java/org/gt6modern/neoforge/attachment/B04VentCoverRestartGameTests.java:44: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "gt6modern", bus = EventBusSubscriber.Bus.MOD)
+                                         ^
+/tmp/gt6nf/neoforge/src/main/java/org/gt6modern/neoforge/attachment/B04VentCoverRestartGameTests.java:44: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "gt6modern", bus = EventBusSubscriber.Bus.MOD)
+                                                                 ^
+/tmp/gt6nf/neoforge/src/main/java/org/gt6modern/neoforge/attachment/B04ConveyorCoverRestartGameTests.java:39: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "gt6modern", bus = EventBusSubscriber.Bus.MOD)
+                                         ^
+/tmp/gt6nf/neoforge/src/main/java/org/gt6modern/neoforge/attachment/B04ConveyorCoverRestartGameTests.java:39: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "gt6modern", bus = EventBusSubscriber.Bus.MOD)
+                                                                 ^
+/tmp/gt6nf/neoforge/src/main/java/org/gt6modern/neoforge/registration/BasaltBrickContent.java:17: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "gt6modern", bus = EventBusSubscriber.Bus.MOD)
+                                         ^
+/tmp/gt6nf/neoforge/src/main/java/org/gt6modern/neoforge/registration/BasaltBrickContent.java:17: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "gt6modern", bus = EventBusSubscriber.Bus.MOD)
+                                                                 ^
+/tmp/gt6nf/neoforge/src/main/java/org/gt6modern/neoforge/machine/B04ChestLockerRestartGameTests.java:41: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "gt6modern", bus = EventBusSubscriber.Bus.MOD)
+                                         ^
+/tmp/gt6nf/neoforge/src/main/java/org/gt6modern/neoforge/machine/B04ChestLockerRestartGameTests.java:41: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "gt6modern", bus = EventBusSubscriber.Bus.MOD)
+                                                                 ^
+/tmp/gt6nf/neoforge/src/main/java/org/gt6modern/neoforge/machine/B04MechanicalSafeRestartGameTests.java:31: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "gt6modern", bus = EventBusSubscriber.Bus.MOD)
+                                         ^
+/tmp/gt6nf/neoforge/src/main/java/org/gt6modern/neoforge/machine/B04MechanicalSafeRestartGameTests.java:31: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "gt6modern", bus = EventBusSubscriber.Bus.MOD)
+                                                                 ^
+/tmp/gt6nf/neoforge/src/main/java/org/gt6modern/neoforge/machine/B04DrawerMassRestartGameTests.java:50: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "gt6modern", bus = EventBusSubscriber.Bus.MOD)
+                                         ^
+/tmp/gt6nf/neoforge/src/main/java/org/gt6modern/neoforge/machine/B04DrawerMassRestartGameTests.java:50: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "gt6modern", bus = EventBusSubscriber.Bus.MOD)
+                                                                 ^
+/tmp/gt6nf/neoforge/src/main/java/org/gt6modern/neoforge/machine/B04TachometerLifecycleGameTests.java:43: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "gt6modern", bus = EventBusSubscriber.Bus.MOD)
+                                         ^
+/tmp/gt6nf/neoforge/src/main/java/org/gt6modern/neoforge/machine/B04TachometerLifecycleGameTests.java:43: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "gt6modern", bus = EventBusSubscriber.Bus.MOD)
+                                                                 ^
+
+> Task :migration-tools:test
+> Task :core:test
+
+> Task :neoforge:compileJava
+/tmp/gt6nf/neoforge/src/main/java/org/gt6modern/neoforge/machine/B04BasicProcessingProgressSensorLifecycleGameTests.java:45: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "gt6modern", bus = EventBusSubscriber.Bus.MOD)
+                                         ^
+/tmp/gt6nf/neoforge/src/main/java/org/gt6modern/neoforge/machine/B04BasicProcessingProgressSensorLifecycleGameTests.java:45: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "gt6modern", bus = EventBusSubscriber.Bus.MOD)
+                                                                 ^
+/tmp/gt6nf/neoforge/src/main/java/org/gt6modern/neoforge/machine/B04MaterialHopperQueueRestartGameTests.java:38: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid="gt6modern",bus=EventBusSubscriber.Bus.MOD)
+                                      ^
+/tmp/gt6nf/neoforge/src/main/java/org/gt6modern/neoforge/machine/B04MaterialHopperQueueRestartGameTests.java:38: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid="gt6modern",bus=EventBusSubscriber.Bus.MOD)
+                                                            ^
+/tmp/gt6nf/neoforge/src/main/java/org/gt6modern/neoforge/machine/B04ItemBarrelBoxRestartGameTests.java:44: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid="gt6modern",bus=EventBusSubscriber.Bus.MOD)
+                                      ^
+/tmp/gt6nf/neoforge/src/main/java/org/gt6modern/neoforge/machine/B04ItemBarrelBoxRestartGameTests.java:44: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid="gt6modern",bus=EventBusSubscriber.Bus.MOD)
+                                                            ^
+/tmp/gt6nf/neoforge/src/main/java/org/gt6modern/neoforge/machine/B04KeyLockedSafeRestartGameTests.java:31: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "gt6modern", bus = EventBusSubscriber.Bus.MOD)
+                                         ^
+/tmp/gt6nf/neoforge/src/main/java/org/gt6modern/neoforge/machine/B04KeyLockedSafeRestartGameTests.java:31: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "gt6modern", bus = EventBusSubscriber.Bus.MOD)
+                                                                 ^
+/tmp/gt6nf/neoforge/src/main/java/org/gt6modern/neoforge/machine/B04MaterialStorageRestartGameTests.java:34: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "gt6modern", bus = EventBusSubscriber.Bus.MOD)
+                                         ^
+/tmp/gt6nf/neoforge/src/main/java/org/gt6modern/neoforge/machine/B04MaterialStorageRestartGameTests.java:34: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "gt6modern", bus = EventBusSubscriber.Bus.MOD)
+                                                                 ^
+/tmp/gt6nf/neoforge/src/main/java/org/gt6modern/neoforge/machine/B04ReinforcedWoodChestRestartGameTests.java:40: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "gt6modern", bus = EventBusSubscriber.Bus.MOD)
+                                         ^
+/tmp/gt6nf/neoforge/src/main/java/org/gt6modern/neoforge/machine/B04ReinforcedWoodChestRestartGameTests.java:40: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "gt6modern", bus = EventBusSubscriber.Bus.MOD)
+                                                                 ^
+/tmp/gt6nf/neoforge/src/main/java/org/gt6modern/neoforge/machine/B04NativeWoodStorageRestartGameTests.java:38: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "gt6modern", bus = EventBusSubscriber.Bus.MOD)
+                                         ^
+/tmp/gt6nf/neoforge/src/main/java/org/gt6modern/neoforge/machine/B04NativeWoodStorageRestartGameTests.java:38: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "gt6modern", bus = EventBusSubscriber.Bus.MOD)
+                                                                 ^
+/tmp/gt6nf/neoforge/src/main/java/org/gt6modern/neoforge/machine/B04BookshelfRestartGameTests.java:32: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "gt6modern", bus = EventBusSubscriber.Bus.MOD)
+                                         ^
+/tmp/gt6nf/neoforge/src/main/java/org/gt6modern/neoforge/machine/B04BookshelfRestartGameTests.java:32: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "gt6modern", bus = EventBusSubscriber.Bus.MOD)
+                                                                 ^
+/tmp/gt6nf/neoforge/src/main/java/org/gt6modern/neoforge/fluid/Gt6Fluids.java:130: warning: [removal] initializeClient(Consumer<IClientFluidTypeExtensions>) in FluidType has been deprecated and marked for removal
+            public void initializeClient(Consumer<IClientFluidTypeExtensions> consumer) {
+                        ^
+/tmp/gt6nf/neoforge/src/main/java/org/gt6modern/neoforge/recipe/VanillaNativeRecipeDomain.java:35: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "gt6modern", bus = EventBusSubscriber.Bus.MOD)
+                                         ^
+/tmp/gt6nf/neoforge/src/main/java/org/gt6modern/neoforge/recipe/VanillaNativeRecipeDomain.java:35: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "gt6modern", bus = EventBusSubscriber.Bus.MOD)
+^
+/tmp/gt6nf/neoforge/src/main/java/org/gt6modern/neoforge/recipe/VanillaSelectorNativeDomain.java:17: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "gt6modern", bus = EventBusSubscriber.Bus.MOD)
+                                         ^
+/tmp/gt6nf/neoforge/src/main/java/org/gt6modern/neoforge/recipe/VanillaSelectorNativeDomain.java:17: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "gt6modern", bus = EventBusSubscriber.Bus.MOD)
+                                                                 ^
+/tmp/gt6nf/neoforge/src/main/java/org/gt6modern/neoforge/recipe/FoodProcessingRecipeBootstrap.java:9: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "gt6modern", bus = EventBusSubscriber.Bus.MOD)
+                                         ^
+/tmp/gt6nf/neoforge/src/main/java/org/gt6modern/neoforge/recipe/FoodProcessingRecipeBootstrap.java:9: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "gt6modern", bus = EventBusSubscriber.Bus.MOD)
+                                                                 ^
+/tmp/gt6nf/neoforge/src/main/java/org/gt6modern/neoforge/recipe/FormingRecipeBootstrap.java:32: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "gt6modern", bus = EventBusSubscriber.Bus.MOD)
+                                         ^
+/tmp/gt6nf/neoforge/src/main/java/org/gt6modern/neoforge/recipe/FormingRecipeBootstrap.java:32: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "gt6modern", bus = EventBusSubscriber.Bus.MOD)
+                                                                 ^
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+58 warnings
+
+> Task :neoforge:classes
+
+> Task :neoforge:compileTestJava
+/tmp/gt6nf/neoforge/src/test/java/org/gt6modern/neoforge/data/CellFluidMeshTest.java:101: warning: [removal] initializeClient(Consumer<IClientFluidTypeExtensions>) in FluidType has been deprecated and marked for removal
+            copper.initializeClient(extension -> event.registerFluidType(extension, copper));
+                  ^
+/tmp/gt6nf/neoforge/src/test/java/org/gt6modern/neoforge/data/CellLayerLightingTest.java:36: warning: [removal] initializeClient(Consumer<IClientFluidTypeExtensions>) in FluidType has been deprecated and marked for removal
+                actual.getFluidType().initializeClient(registered::add);
+                                     ^
+/tmp/gt6nf/neoforge/src/test/java/org/gt6modern/neoforge/machine/CatalogBookshelfRuntimeTest.java:38: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+            assertEquals(net.neoforged.fml.common.EventBusSubscriber.Bus.MOD, subscriber.bus());
+                                                                    ^
+/tmp/gt6nf/neoforge/src/test/java/org/gt6modern/neoforge/machine/CatalogBookshelfRuntimeTest.java:38: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+            assertEquals(net.neoforged.fml.common.EventBusSubscriber.Bus.MOD, subscriber.bus());
+                                                                                        ^
+/tmp/gt6nf/neoforge/src/test/java/org/gt6modern/neoforge/machine/B04ContainerSensorSourcesTest.java:389: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+            bus = net.neoforged.fml.common.EventBusSubscriber.Bus.MOD)
+            ^
+/tmp/gt6nf/neoforge/src/test/java/org/gt6modern/neoforge/machine/B04ContainerSensorSourcesTest.java:389: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+            bus = net.neoforged.fml.common.EventBusSubscriber.Bus.MOD)
+                                                             ^
+/tmp/gt6nf/neoforge/src/test/java/org/gt6modern/neoforge/fluid/FluidTypeClientExtensionTest.java:32: warning: [removal] initializeClient(Consumer<IClientFluidTypeExtensions>) in FluidType has been deprecated and marked for removal
+            type.initializeClient(installed::add);
+                ^
+/tmp/gt6nf/neoforge/src/test/java/org/gt6modern/neoforge/fluid/FluidTypeClientExtensionTest.java:85: warning: [removal] initializeClient(Consumer<IClientFluidTypeExtensions>) in FluidType has been deprecated and marked for removal
+            type.initializeClient(installed::add);
+                ^
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: /tmp/gt6nf/neoforge/src/test/java/org/gt6modern/neoforge/machine/PorcelainCupFluidPolicyBasisTest.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+8 warnings
+
+> Task :neoforge:testClasses
+> Task :neoforge:test
+
+[Incubating] Problems report is available at: file:///tmp/gt6nf/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 7m 57s
+24 actionable tasks: 24 executed
+Configuration cache entry reused.

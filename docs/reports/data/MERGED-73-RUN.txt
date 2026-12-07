@@ -28,7 +28,7 @@ BUILD SUCCESSFUL in 7m 57s
 
 逐 suite 明细（module / suite_file / tests / skipped / failures / errors / time / timestamp，直接由各模块 `build/test-results/test/TEST-*.xml` 的 `<testsuite>` 属性生成）：`MERGED-73-JUNIT-SUITES.tsv`，1193 行。
 
-## Gradle 输出摘录（任务行 + 结尾）
+## Gradle 输出摘录（任务行 + 结尾；**完整**日志见 `MERGED-73-BUILD-LOG.txt`，306 行）
 
 ```
 > Task :migration-tools:processResources NO-SOURCE
