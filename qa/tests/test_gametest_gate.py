@@ -724,7 +724,7 @@ class BaselineTsvTests(unittest.TestCase):
 
         # The baseline is history, not a mutable list: pin every row exactly, so replacing
         # or editing any known-red entry fails here instead of silently redefining the baseline.
-        self.assertEqual(parsed, [
+        self.assertEqual([tuple(row) for row in parsed], [
             ("everycatalogcarriercanbeminedwithoutlossorduplication", "af7a98b705", "2026-09-29", "stale-expectation", "Expected one D092/self-drop carrier for gt6modern:deepslate_small_almandine_ore, count=2", "test-stale-expectation"),
             ("frontreceiverconsumesandroofneighbourimmediatelyblocksthenrestores", "af7a98b705", "2026-09-29", "solar-eu-delta-mismatch", "front receiver did not receive solar EU: expected delta 16, got 2", "product-defect-candidate"),
             ("heldcontainersrespectstackinventoryfullandcreativetransactions", "af7a98b705", "2026-09-29", "fluid-fixture-0-1000", "could not prepare fluid fixture: 0/1000", "harness-environment"),
