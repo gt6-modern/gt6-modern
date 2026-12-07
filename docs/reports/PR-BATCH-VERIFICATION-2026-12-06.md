@@ -130,7 +130,7 @@ cut -f2 /tmp/pr-files.tsv | sort | uniq -d
 2. #663 同时需要 datagen 产物更新：新增 `f05_food_l603.json`、删除 4 个带水后缀的 L603 文件（已用 `:neoforge:runData` 生成并推送到该 PR；生成与推送均为本会话动作，本地 checkout 无法复核）。
 ## 附：关键 PR 的单 PR 独立验证
 
-合并态全绿不能排除 PR 之间的相互依赖，因此对 4 个风险最高的 PR 单独应用到干净 `main` 复验（均 `--rerun-tasks`，避免缓存假绿）：
+合并态全绿不能排除 PR 之间的相互依赖，因此对风险最高的 PR 单独应用到干净 `main` 复验（均 `--rerun-tasks`，避免缓存假绿）。下表前 5 行为专项复验：#663 / #686 / #687 / #688 是单 PR 应用运行，#690 是 QA 脚本自身门禁（Python `unittest`），性质不同故单列；其后为其余按测试类逐个应用的 PR。
 
 | PR | 改动性质 | 独立验证 | 结果 |
 | --- | --- | --- | --- |
@@ -223,6 +223,14 @@ GRADLE_USER_HOME=/tmp/gradle-home ./gradlew --no-daemon --rerun-tasks :core:test
 cd core/build/test-results/test
 grep -h '<testsuite ' *.xml | sed -n 's/.* tests="\([0-9]*\)".*/\1/p' | awk '{s+=$1} END{print s}'
 ```
+
+### 单 PR 行的证据边界
+
+每一行的「结果」来自：把该 PR 分支的**最新 head** 上的新增测试文件复制到干净 `main` 工作树，`--rerun-tasks` 只跑该测试类，再读 `core/build/test-results/test/TEST-*.xml` 的 `tests=/failures=` 属性。因此每行都是一个**独立的单 PR 运行**，不是从合并态全量结果里摘出来的数字。
+
+复核这些行需要 PR 分支，而本地工作副本只有 `main`：PR head 是 GitHub 上的分支（例如 #687 = `agent/lead/oredictionaryfurnacedomain-test`，`OreDictionaryFurnaceNativeDomainTest` 5 个 `@Test`；#670 = `agent/lead/bedrockorecatalog-test` 4 个；#673 = `agent/lead/completetransportcatalogvalidation-test` 4 个；#677 = `agent/lead/completeattachmentcatalogvalidation-test` 5 个；#674 的并集重建 head = `56ddc20938ea27543130549a4f51dea58aaf7e38`，该文件 22 个 `@Test`）。复核方式：`git fetch origin <branch>` 后 `git show FETCH_HEAD:<path>` 数 `@Test`，或直接调 GitHub contents API 取该文件。
+
+所有测试计数均为**方法数**：上述测试类不含 `@ParameterizedTest` / `@RepeatedTest` / `@TestFactory`，故 `@Test` 方法数与 XML 的 `tests=` 属性一致。XML 与构建日志未随仓库保存，4 个模块的合计数（2711 / 2749 / 423 / 3）只能由重跑同一条命令复现。
 
 ## 结论
 
