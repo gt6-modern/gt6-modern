@@ -100,4 +100,51 @@ class FoodBiomassRuleCatalogTest {
         assertEquals(3240L, rot.fluidOutputs().get(0).amountMb());
         assertEquals(128L, rot.durationTicks(), "64 ticks * factor 2 / size 1");
     }
+
+    private static final Map<String, String> EXPECTED = Map.of(
+        "baleGrass", "1003|f16b7e66d629b6d71a34bf67cba0e24e6ec26bd5f3f7a5a07ff423fd837b88c0",
+        "cropRice", "1003|fe4ed58de4d789af96abb0ddc51cf32eea2b0ea7f28578db84079926eec6aa78",
+        "cropPotato", "944|bda2d93ac1f19c3493e8548aee31f69cfeff61e9d829f599167bda8144590749",
+        "itemSugar", "944|bda2d93ac1f19c3493e8548aee31f69cfeff61e9d829f599167bda8144590749",
+        "cropHoney", "944|bda2d93ac1f19c3493e8548aee31f69cfeff61e9d829f599167bda8144590749");
+
+    /** id|map|fluidIn|fluidOut|duration|energyType:units, sorted with C collation. */
+    private static String canonical(Map<RecipeId, UniversalProcessingRecipe> recipes) {
+        return recipes.values().stream()
+            .map(r -> r.id().value().path() + "|" + r.recipeMapId().value().path() + "|"
+                + r.fluidInputs().stream().map(f -> f.fluidId().value().path() + ":" + f.amountMb())
+                    .collect(java.util.stream.Collectors.joining(",")) + "|"
+                + r.fluidOutputs().stream().map(f -> f.fluidId().value().path() + ":" + f.amountMb())
+                    .collect(java.util.stream.Collectors.joining(",")) + "|" + r.durationTicks() + "|"
+                + r.energy().energyType().value().path() + ":" + r.energy().unitsPerTick())
+            .sorted().collect(java.util.stream.Collectors.joining("\n"));
+    }
+
+    @Test
+    void everyDrivenTagMatchesItsLockedRowCountAndDigest() throws Exception {
+        for (var entry : EXPECTED.entrySet()) {
+            var recipes = run(entry.getKey());
+            String[] cells = entry.getValue().split("\\|", -1);
+            assertEquals(Integer.parseInt(cells[0]), recipes.size(), "row count for " + entry.getKey());
+            byte[] digest = java.security.MessageDigest.getInstance("SHA-256")
+                .digest(canonical(recipes).getBytes(java.nio.charset.StandardCharsets.UTF_8));
+            StringBuilder hex = new StringBuilder();
+            for (byte value : digest) hex.append(String.format("%02x", value));
+            assertEquals(cells[1], hex.toString(),
+                "every fluid identity/amount, duration and energy for " + entry.getKey());
+        }
+    }
+
+    @Test
+    void theWaterFamilyExpandsToFiftyNineCatalogedFluids() {
+        var water = run("baleGrass").values().stream()
+            .flatMap(recipe -> recipe.fluidInputs().stream())
+            .map(fluid -> fluid.fluidId().value().path()).distinct().sorted().toList();
+        assertEquals(59, water.size(), "the modern water family expansion size");
+        assertTrue(water.contains("water"), water.toString());
+        assertTrue(water.contains("honey"), water.toString());
+        assertTrue(water.contains("juice"), water.toString());
+        // NOTE: neither `ice` nor the GT6-only waters (distilled_water, riverwater,
+        // spectral_dew, watergeothermal) are members of the modern water family; see the PR thread.
+    }
 }
