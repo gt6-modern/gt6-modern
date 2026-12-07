@@ -37,6 +37,12 @@ class WorldgenDistributionAccumulatorConfigurationTest {
         assertThrows(IllegalArgumentException.class, () -> new WorldgenDistributionAccumulator(
                 WorldgenAuditMode.VANILLA_BASELINE, 1L, OVERWORLD, "short", BOUNDS, 16));
         assertThrows(IllegalArgumentException.class, () -> new WorldgenDistributionAccumulator(
+                WorldgenAuditMode.VANILLA_BASELINE, 1L, OVERWORLD, "g".repeat(64), BOUNDS, 16),
+                "64 characters of lowercase non-hex must be rejected by the hex predicate");
+        // and a valid lowercase-hex value of the same length must be accepted:
+        new WorldgenDistributionAccumulator(WorldgenAuditMode.VANILLA_BASELINE, 1L, OVERWORLD,
+                "0123456789abcdef".repeat(4), BOUNDS, 16);
+        assertThrows(IllegalArgumentException.class, () -> new WorldgenDistributionAccumulator(
                 WorldgenAuditMode.VANILLA_BASELINE, 1L, OVERWORLD, DIGEST, BOUNDS, 0));
         assertThrows(IllegalArgumentException.class, () -> new WorldgenDistributionAccumulator(
                 WorldgenAuditMode.VANILLA_BASELINE, 1L, OVERWORLD, DIGEST, BOUNDS, -4));
@@ -55,7 +61,7 @@ class WorldgenDistributionAccumulatorConfigurationTest {
     @Test
     void snapshotEchoesTheDeclaredConfiguration() {
         var snapshot = accumulator(16).snapshot();
-        assertEquals(WorldgenDistributionSnapshot.CURRENT_SCHEMA_VERSION, snapshot.schemaVersion());
+        assertEquals(1, snapshot.schemaVersion(), "the snapshot schema version is externally fixed at 1");
         assertEquals(WorldgenAuditMode.VANILLA_BASELINE, snapshot.mode());
         assertEquals(42L, snapshot.seed());
         assertEquals(OVERWORLD, snapshot.dimensionId());
@@ -73,9 +79,9 @@ class WorldgenDistributionAccumulatorConfigurationTest {
         accumulator.recordOre(0, -1, 0, COPPER, PLAINS);
         accumulator.recordOre(0, -33, 0, COPPER, PLAINS);
         var counts = accumulator.snapshot().counts();
-        assertEquals(2, counts.size());
-        assertEquals(new WorldgenYBand(-64, -32), counts.get(0).yBand(),
-                "counts are ordered by ascending Y band");
-        assertEquals(new WorldgenYBand(-32, 0), counts.get(1).yBand());
+        assertEquals(List.of(
+                new WorldgenOreCount(COPPER, new WorldgenYBand(-64, -32), PLAINS, 1),
+                new WorldgenOreCount(COPPER, new WorldgenYBand(-32, 0), PLAINS, 1)),
+                counts, "both buckets keep their block id, biome id, band and exact count, ordered by ascending Y band");
     }
 }
