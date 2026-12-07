@@ -160,6 +160,12 @@ cut -f2 /tmp/pr-files.tsv | sort | uniq -d
 | #636 | 铁砧粉碎规则 | `*AnvilShreddingRuleDefinitionsTest` | **6/0** |
 | #637 | 筛选支持规则 | `*SiftingSupportRuleDefinitionsTest` | **4/0** |
 | #638 | 金属加工规则 | `*MetalWorkingRuleDefinitionsTest` | **4/0** |
+| #639 | 通用化规则 | `*GenerifyingRuleDefinitionsTest` | **3/0** |
+| #640 | 材料转化规则 | `*MaterialTransformationRuleDefinitionsTest` | **4/0** |
+| #641 | legacy 草配方 | `*LegacyGrassRecipeStacksTest` | **3/0** |
+| #642 | 其他纳米装配规则 | `*OtherNanofabRuleDefinitionsTest` | **4/0** |
+| #643 | 生食组成 | `*FoodRawItemCompositionTest` | **3/0** |
+| #644 | 容器雨水策略 | `*FluidContainerRainPolicyTest` | **4/0** |
 
 说明：#663 的 2445 比基线 2441 多 4 例，正是该 PR 新增的 `FoodFluidRuleCatalogTest`；#688 与基线同为 2441（只替换既有断言，未新增用例）。
 ## 环境限制与后续解除
