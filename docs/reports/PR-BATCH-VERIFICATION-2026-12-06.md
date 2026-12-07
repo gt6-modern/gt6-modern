@@ -210,7 +210,7 @@ cut -f2 /tmp/pr-files.tsv | sort | uniq -d
 | #615 | 能量缓冲抽象下沉（纯重构，无新增测试文件） | `:core:test` 全量（应用该分支两个生产文件后 `--rerun-tasks`） | **2441/0**，`BUILD SUCCESSFUL`，437 个 suite |
 
 说明：#663 的 2445 比基线 2441 多 4 例，正是该 PR 新增的 `FoodFluidRuleCatalogTest`；#688 与基线同为 2441（只替换既有断言，未新增用例）。
-覆盖完整度：上述矩阵覆盖 **72/73** 个开放 PR，每一行都有自己的独立运行；66 个普通行的逐行属性（PR、模块、过滤器、被测 head SHA、`tests/skipped/failures/errors`、XML 自带时间戳）落在 `docs/reports/data/PR-BATCH-STANDALONE-RUNS.tsv`。不在该表的 6 行是 #615、专项 4 个（#663/#686/#687/#688）与 #690，原因见下。未单列的 1 个是 #685（本报告自身，无测试文件）。#615 是纯重构、不新增测试，故以其分支两个生产文件应用后的 `:core:test` 全量为证据（2441/0，与干净 `main` 基线同数，符合「只重构、不改测试面」的预期）。全部 73 个 PR 的合并态另有上面的 5886/0 全量验证。
+覆盖完整度：上述矩阵覆盖 **72/73** 个开放 PR，每一行都有自己的独立运行；66 个普通行的逐行属性（PR、模块、过滤器、`run_head_sha`、实际应用文件的 `applied_sha256s`、`tests/skipped/failures/errors`、XML 自带时间戳）落在 `docs/reports/data/PR-BATCH-STANDALONE-RUNS.tsv`。不在该表的 6 行是 #615、专项 4 个（#663/#686/#687/#688）与 #690，原因见下。未单列的 1 个是 #685（本报告自身，无测试文件）。#615 是纯重构、不新增测试，故以其分支两个生产文件应用后的 `:core:test` 全量为证据（2441/0，与干净 `main` 基线同数，符合「只重构、不改测试面」的预期）。全部 73 个 PR 的合并态另有上面的 5886/0 全量验证。
 
 ## 环境限制与后续解除
 
@@ -229,9 +229,13 @@ grep -h '<testsuite ' *.xml | sed -n 's/.* tests="\([0-9]*\)".*/\1/p' | awk '{s+
 
 ### 单 PR 行的证据边界
 
-每一行的「结果」来自：把该 PR 分支的**最新 head** 上的新增测试文件复制到干净 `main` 工作树，`--rerun-tasks` 只跑该测试类，再读 `core/build/test-results/test/TEST-*.xml` 的 `tests=/failures=` 属性。因此每行都是一个**独立的单 PR 运行**，不是从合并态全量结果里摘出来的数字。
+每一行的「结果」来自一次**独立的单 PR 运行**：把该 PR 当前 head 上的改动文件复制到干净 `main` 验证树，`--rerun-tasks` 只跑该测试类，再读 XML 的 `tests/skipped/failures/errors` 与 `timestamp`。因此每行都是一个独立的单 PR 运行，不是从合并态全量结果里摘出来的数字。
 
-能被外部只读复核的是两件事：**被测 head 的身份**，与**该 head 上测试类的静态 `@Test` 方法数**。运行结果（`failures=0/errors=0`）本身不可由这两个只读查询推出，只能重跑（命令见下一节）；证据表里记录的 XML 属性是本会话运行时的采样快照，不是可独立验算的产物。已逐条核对并记入表内的 head 例（2026-12-07 采集）：#687 = `5c90cf802f8474ec0f1b2a15c48f4ea7c5544fb8`（`OreDictionaryFurnaceNativeDomainTest` 5 个 `@Test`，与该次 XML `tests=5` 一致；本会话早期 `.codex-review-v4` 的本地补丁快照只有 4 个，属那次抓取时的旧版本）、#663 = `d74314560715247c50530324dea5278e33d66db0`（4 个）、#686 = `4990fafb11f52c6a75641fd0a512557500b3544f`（3 个）；另 #670 = `agent/lead/bedrockorecatalog-test` 4 个、#673 = 4 个、#677 = 5 个、#674 并集重建 head = `56ddc20938ea27543130549a4f51dea58aaf7e38` 22 个，均与各自 XML 的 `tests=` 一致。复核方式：`gh api repos/gt6-modern/gt6-modern/pulls/<N> --jq '.head.ref,.head.sha'` 后 `gh api "repos/gt6-modern/gt6-modern/contents/<PATH>?ref=<branch>" --jq .content | base64 -d | grep -c '@Test'`。
+**运行绑定到具体字节**：`docs/reports/data/PR-BATCH-STANDALONE-RUNS.tsv` 的 66 行除 PR / 模块 / 过滤器 / 计数 / XML 时间戳外，还逐行记录 `run_head_sha`（运行前取文件所用的 head）与 `applied_sha256s`（**实际喂给那次运行**的文件哈希，多文件按清单顺序逗号分隔）。外部取 `gh api "repos/gt6-modern/gt6-modern/contents/<path>?ref=<run_head_sha>"`、`base64 -d | sha256sum` 与表内哈希比对，即可确认这一行的结果对应的是哪一份文件字节，而不是依赖会话陈述。66 行全部 `failures=0 / errors=0`，运行窗口 2026-12-07T08:16Z–08:38Z。
+
+其中 65 行只应用单个测试文件；**#621 应用两个文件**（生产 `SolidFuels.java` + `SolidFuelsTest.java`，`applied_sha256s` 依次为生产、测试）。这一行最初只贴测试文件时 `failures=1`——`SolidFuelsTest` 校验的正是该 PR 改动的生产逻辑，缺生产文件即假失败。这是本轮发现并修正的绑定缺陷：**凡是同时改生产代码的 PR，必须应用其全部改动文件**；本批 66 个 PR 中只有 #621 属于此类（逐 PR `get_files` 分类，其余 65 个只动 `src/test/`）。
+
+能被外部只读复核的是两件事：**被测 head 的身份（含其文件字节）**，与**该 head 上测试类的静态 `@Test` 方法数**。`failures=0/errors=0` 本身不能由这两个只读查询推出，只能重跑（命令见下一节）；表内计数是那次运行的 XML 采样。已逐条核对并记入表内的 head 例（2026-12-07 采集）：#687 = `5c90cf802f8474ec0f1b2a15c48f4ea7c5544fb8`（`OreDictionaryFurnaceNativeDomainTest` 5 个 `@Test`，与该次 XML `tests=5` 一致；本会话早期 `.codex-review-v4` 的本地补丁快照只有 4 个，属那次抓取时的旧版本）、#663 = `d74314560715247c50530324dea5278e33d66db0`（4 个）、#686 = `4990fafb11f52c6a75641fd0a512557500b3544f`（3 个）；另 #670 = `agent/lead/bedrockorecatalog-test` 4 个、#673 = 4 个、#677 = 5 个、#674 并集重建 head = `56ddc20938ea27543130549a4f51dea58aaf7e38` 22 个，均与各自 XML 的 `tests=` 一致。复核方式：`gh api repos/gt6-modern/gt6-modern/pulls/<N> --jq '.head.ref,.head.sha'` 后 `gh api "repos/gt6-modern/gt6-modern/contents/<PATH>?ref=<branch>" --jq .content | base64 -d | grep -c '@Test'`。
 
 每次单 PR 运行前，验证树必须与干净 `main` 逐文件一致，否则先清残留：本轮做 #615 时发现验证树里还留着三次旧暂存（`core/.../fuel/SolidFuelsTest.java`、`core/.../rule/FoodFluidRuleCatalogTest.java` 两个 main 上不存在的测试文件，以及 `core/.../fuel/SolidFuels.java` 的 #621 分支版本），第一次运行因此报 `FoodFluidRuleCatalogTest.fourWatersDriveTheInjectionPair()` 失败——那是 main 的 343 条计数对上了 #663 分支的 340 期断言，属污染而非缺陷。清理并用 `diff -r` 确认 `core/src` 与 `tools` 源码与 `main` 一致后重跑，才得到 2441/0。
 所有测试计数均为**方法数**：上述测试类不含 `@ParameterizedTest` / `@RepeatedTest` / `@TestFactory`，故 `@Test` 方法数与 XML 的 `tests=` 属性一致。XML 与构建日志未随仓库保存，但四个模块的合计数（2711 / 2749 / 423 / 3）已随仓库落盘在 `docs/reports/data/PR-BATCH-MERGED-73-RUN.tsv`，并附该合并树的源码摘要，复核方式见下。
