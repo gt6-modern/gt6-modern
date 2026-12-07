@@ -18,6 +18,7 @@ import org.gt6modern.core.recipe.RecipeId;
 import org.gt6modern.core.recipe.RecipeItemStack;
 import org.gt6modern.core.recipe.StarterRecipeMaps;
 import org.gt6modern.core.recipe.UniversalProcessingRecipe;
+import org.gt6modern.core.recipe.RecipeItemSelector;
 import org.gt6modern.core.registry.NamespacedId;
 import org.junit.jupiter.api.Test;
 
@@ -25,6 +26,16 @@ import org.junit.jupiter.api.Test;
  * TwoNames item recipes. Both registered names are required, so each configured pair is driven with
  * both names present and with either name alone. */
 class FoodPairedItemRuleCatalogTest {
+
+    private static void assertInput(UniversalProcessingRecipe recipe, int index, String itemId,
+            long count, Map<NamespacedId, String> components, String what) {
+        var selector = recipe.itemInputs().get(index).selector();
+        assertTrue(selector instanceof RecipeItemSelector.Item, what);
+        var item = (RecipeItemSelector.Item) selector;
+        assertEquals(NamespacedId.parse(itemId), item.itemId(), what);
+        assertEquals(count, recipe.itemInputs().get(index).itemCount(), what);
+        assertEquals(components, item.components(), what);
+    }
     private static RecipeItemStack registration(int index, String legacyName) {
         return new RecipeItemStack(NamespacedId.parse("gt6modern:custom_pair_item_" + index), 1,
                 Set.of(FoodCropRuleCatalog.tag(legacyName)), Map.of(), RecipeComponentPatch.EMPTY, Optional.empty());
@@ -83,6 +94,17 @@ class FoodPairedItemRuleCatalogTest {
         var recipe = at(run("Crops", "flowerCerublossom", "flowerDesertNova"), "f05_paired_crops_l49");
         assertEquals(StarterRecipeMaps.MIXER, recipe.recipeMapId());
         assertEquals(4, recipe.itemInputs().size(), "two flowers plus arcane ash and vinteum dust");
+        // Loader_Recipes_Crops.java:48-49: both flowers, one Arcane Ash dust, one Vinteum dust.
+        assertInput(recipe, 0, "gt6modern:custom_pair_item_0", 1L, Map.of(), "first flower");
+        assertInput(recipe, 1, "gt6modern:custom_pair_item_1", 1L, Map.of(), "second flower");
+        assertInput(recipe, 2, "gt6modern:form_dust", 1L,
+            Map.of(NamespacedId.parse("gt6modern:material_id"), "\"gt6modern:arcane_ashes\""),
+            "arcane ash dust");
+        assertInput(recipe, 3, "gt6modern:form_dust", 1L,
+            Map.of(NamespacedId.parse("gt6modern:material_id"), "\"gt6modern:vinteum\""),
+            "vinteum dust");
+        assertTrue(recipe.fluidInputs().isEmpty(), "the crop pair consumes no fluid");
+        assertTrue(recipe.fluidOutputs().isEmpty(), "the crop pair produces no fluid");
         assertEquals(1, recipe.itemOutputs().size());
         var output = recipe.itemOutputs().get(0);
         assertEquals(FoodMaterialItems.resolve(MaterialId.gt6Modern("vinteum_purified"), "dust", 1)
