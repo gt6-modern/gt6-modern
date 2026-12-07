@@ -4,6 +4,7 @@ package org.gt6modern.neoforge.recipe;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -61,6 +62,25 @@ class OreDictionaryFurnaceNativeDomainTest {
             assertNotNull(emission.input());
             assertNotNull(emission.output());
             assertNotNull(emission.eventId());
+        }
+    }
+
+    @Test
+    void endSandRowsArePresentUnderTheirOwnEventIds() {
+        var emissions = OreDictionaryFurnaceNativeDomain.emissions();
+        var ids = emissions.stream().map(OreDictionaryFurnaceRules.Emission::eventId)
+                .collect(java.util.stream.Collectors.toSet());
+        // Regression for the end_sand_white/black -> white_end_sand/black_end_sand id bug: the rows
+        // must exist by their own event ids, not merely keep the total count stable.
+        assertTrue(ids.contains("catalog:white_end_sand/dust"), "white End Sand dust row");
+        assertTrue(ids.contains("catalog:black_end_sand/dust"), "black End Sand dust row");
+        assertTrue(ids.contains("catalog:white_end_sand/block_dust"), "white End Sand block dust row");
+        assertTrue(ids.contains("catalog:black_end_sand/block_dust"), "black End Sand block dust row");
+        for (var emission : emissions) {
+            if (emission.eventId().contains("end_sand/")) {
+                int expectedLine = emission.eventId().endsWith("/dust") ? 45 : 48;
+                assertEquals(expectedLine, emission.sourceLine(), emission.eventId());
+            }
         }
     }
 }
