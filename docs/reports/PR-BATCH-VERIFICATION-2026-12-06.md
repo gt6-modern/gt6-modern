@@ -282,7 +282,7 @@ grep -o '<testsuite [^>]*' <module>/build/test-results/test/TEST-*<TestClass>.xm
 | #690 | 不跑 Java：`cd qa && python3 -m unittest discover -s tests`（83 OK，skipped=8，即本 PR 让 8 个 `RunnerTests` 在非 POSIX 上跳过） |
 | #674 / #676 | 模块为 `:migration-tools:test` |
 
-**冻结快照的定义**：上述清单固定的是 2026-12-07 采集时 73 个开放 PR 的 head；其中 **#685 自身固定为 `cc223dc2347aa03e2a39fa9fa9cf446ba7a0fd0d`**，之后本报告新增的 6 个 `MERGED-73-*` 归档文件与这些文字本身不在快照内——本报告不是被测对象，自指的归档文件不会被列进自己的清单。因此「73 个当前 head」在本节一律指这个冻结快照，不代表此后分支上的新提交。
+**冻结快照的定义**：上述清单固定的是 2026-12-07 采集时 73 个开放 PR 的 head；其中 **#685 自身固定为 `cc223dc2347aa03e2a39fa9fa9cf446ba7a0fd0d`**，之后本报告新增的 10 个 `MERGED-73-*` 归档文件（HEADS / MANIFEST / DELETIONS / JUNIT 索引 / 4 个 JUNIT 分卷 / BUILD-LOG / RUN）与这些文字本身不在快照内——本报告不是被测对象，自指的归档文件不会被列进自己的清单。因此「73 个当前 head」在本节一律指这个冻结快照，不代表此后分支上的新提交。
 
 合并态 5886 的复现材料已随仓库落库：`MERGED-73-HEADS.txt`（73 个 head）、`MERGED-73-MANIFEST.tsv`（92 条「PR / head / 路径」）、`MERGED-73-DELETIONS.txt`（4 条文件系统删除：3 条 GitHub `removed` + 1 条 `renamed` 的源）、`MERGED-73-JUNIT-SUITES.tsv`（索引）+ `MERGED-73-JUNIT-SUITES-1..4.tsv`（**由 XML 逐 suite 导出**的 1193 行 tests/skipped/failures/errors/time/timestamp，按写入上限分 4 卷，合并命令见索引）、`MERGED-73-BUILD-LOG.txt`（该次运行**完整** Gradle 日志 306 行，含 `BUILD SUCCESSFUL in 7m 58s`）、`MERGED-73-RUN.txt`（命令、四模块合计与日志摘录，便于速读）。复现方式：把这 92 个文件铺到干净 `main`、删掉 `MERGED-73-DELETIONS.txt` 里那 **4** 个路径（少删任何一个，树里就会留下一个旧 datagen 产物），四模块 `--rerun-tasks` 一次跑完。
 
