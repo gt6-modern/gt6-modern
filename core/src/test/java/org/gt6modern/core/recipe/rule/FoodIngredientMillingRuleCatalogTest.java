@@ -108,10 +108,9 @@ class FoodIngredientMillingRuleCatalogTest {
         assertEquals(0, run(registration("gt6modern:form_dust", "foodVanilla")).size(),
             "gt6modern:form_dust item");
 
-        var dustForms = CompleteContentCatalog.loadDefault().forms().stream()
-            .filter(form -> form.legacyTags().contains("DUST_BASED"))
-            .map(form -> form.path()).toList();
-        assertTrue(dustForms.size() >= 5, "expected several DUST_BASED forms, got " + dustForms);
+        // The five legacy DUST_BASED forms, listed literally: deriving them from the catalog would
+        // let a wrong or missing form pass, because production filters the same catalog.
+        List<String> dustForms = List.of("block_dust", "dust", "dust_div72", "dust_small", "dust_tiny");
         for (String form : dustForms) {
             assertEquals(0, run(registration("gt6modern:custom_tagged_item", "foodVanilla",
                 NamespacedId.parse("gt6modern:forms/" + form))).size(),
