@@ -1,0 +1,94 @@
+# 73-PR 合并态四模块运行记录
+
+## 输入
+
+- 基底：干净 `main`@`5d0cdbcbf`（`/tmp/gt6nf`，ext4 副本，不含 `.git`）
+- 叠加：73 个开放 PR 各自**当前 head** 的改动文件，逐 PR 见 `MERGED-73-MANIFEST.tsv`（92 条唯一路径），另删除 `MERGED-73-DELETIONS.txt` 中的 3 个路径（均由 #663 删除）
+- head 快照：`MERGED-73-HEADS.txt`（73 行）
+- 运行时间：2026-12-07T09:02Z–09:10Z
+
+## 命令
+
+```
+GRADLE_USER_HOME=/tmp/gh ./gradlew --console=plain --no-daemon --rerun-tasks \
+  :core:test :neoforge:test :migration-tools:test :localization-tools:test
+```
+
+## 结果
+
+```
+core=2711 (502 suites)
+neoforge=2749 (570 suites)
+migration-tools=423 (119 suites)
+localization-tools=3 (2 suites)
+TOTAL tests=5886 failures=0 errors=0
+BUILD SUCCESSFUL in 7m 57s
+24 actionable tasks: 24 executed
+```
+
+逐 suite 明细（module / suite_file / tests / skipped / failures / errors / time / timestamp，直接由各模块 `build/test-results/test/TEST-*.xml` 的 `<testsuite>` 属性生成）：`MERGED-73-JUNIT-SUITES.tsv`，1193 行。
+
+## Gradle 输出摘录（任务行 + 结尾）
+
+```
+> Task :migration-tools:processResources NO-SOURCE
+> Task :localization-tools:processResources NO-SOURCE
+> Task :localization-tools:processTestResources
+> Task :neoforge:processTestResources
+> Task :core:processTestResources
+> Task :migration-tools:processTestResources
+> Task :neoforge:writeNeoForgeTestClasspath
+> Task :core:processResources
+> Task :neoforge:generateModMetadata
+> Task :neoforge:downloadAssets
+> Task :neoforge:prepareNeoForgeTestFiles
+> Task :localization-tools:compileJava
+> Task :localization-tools:classes
+> Task :localization-tools:compileTestJava
+> Task :localization-tools:testClasses
+> Task :neoforge:createMinecraftArtifacts
+> Task :localization-tools:test
+> Task :core:compileJava
+> Task :core:classes
+> Task :core:jar
+> Task :migration-tools:compileJava
+> Task :migration-tools:classes
+> Task :migration-tools:compileTestJava
+> Task :migration-tools:testClasses
+> Task :core:compileTestJava
+> Task :core:testClasses
+> Task :neoforge:processResources
+> Task :neoforge:compileJava
+> Task :migration-tools:test
+> Task :core:test
+> Task :neoforge:compileJava
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+58 warnings
+> Task :neoforge:classes
+> Task :neoforge:compileTestJava
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: /tmp/gt6nf/neoforge/src/test/java/org/gt6modern/neoforge/machine/PorcelainCupFluidPolicyBasisTest.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+8 warnings
+> Task :neoforge:testClasses
+> Task :neoforge:test
+BUILD SUCCESSFUL in 7m 57s
+24 actionable tasks: 24 executed
+---TOTALS
+TOTAL tests=5886 failures=0 errors=0
+localization-tools=3 suites=2
+neoforge=2749 suites=570
+migration-tools=423 suites=119
+core=2711 suites=502
+---LOGTAIL
+
+[Incubating] Problems report is available at: file:///tmp/gt6nf/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 7m 57s
+24 actionable tasks: 24 executed
+Configuration cache entry reused.
+```
