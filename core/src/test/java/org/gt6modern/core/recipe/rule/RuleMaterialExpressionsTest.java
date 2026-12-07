@@ -50,6 +50,17 @@ class RuleMaterialExpressionsTest {
                 RuleMaterialExpressions.calls("seq(1, f(2,3))"));
         assertEquals(List.of(new RuleMaterialExpressions.Call("a", List.of("1"))),
                 RuleMaterialExpressions.calls(".a(1);b(2)"));
+        assertEquals(List.of(
+                        new RuleMaterialExpressions.Call("a", List.of("1")),
+                        new RuleMaterialExpressions.Call("b", List.of("2"))),
+                RuleMaterialExpressions.calls("a(1).b(2)"),
+                "dot-chained calls all parse, not just the first");
+        assertEquals(List.of(
+                        new RuleMaterialExpressions.Call("stealLooks", List.of("o")),
+                        new RuleMaterialExpressions.Call("steal", List.of("m")),
+                        new RuleMaterialExpressions.Call("setLocal", List.of("\"n\""))),
+                RuleMaterialExpressions.calls(".stealLooks(o).steal(m).setLocal(\"n\")"),
+                "legacy style chain with a leading dot parses every link");
         assertEquals(List.of(), RuleMaterialExpressions.calls(""),
                 "empty text has no calls");
         assertThrows(IllegalArgumentException.class, () -> RuleMaterialExpressions.calls("noparen"));
