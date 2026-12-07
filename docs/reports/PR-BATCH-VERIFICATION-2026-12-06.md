@@ -129,7 +129,7 @@ cut -f2 /tmp/pr-files.tsv | sort | uniq -d
 
 验证过程中发现并修复的两处合并阻塞：
 1. #663 的 L603 语义修正使流体配方总数 343→340，`main` 上 4 个测试类的 5 处断言需同步（已在 #663 内更新）；
-2. #663 同时需要 datagen 产物更新：新增 `f05_food_l603.json`、删除 4 个带水后缀的 L603 文件（已用 `:neoforge:runData` 生成并推送到该 PR；生成与推送均为本会话动作，本地 checkout 无法复核）。
+2. #663 同时需要 datagen 产物更新：该 PR 的 datagen 效果是**四个带水后缀的 `f05_food_l603_*.json` 全部消失**——其中 1 个被**重命名**为 `f05_food_l603.json`（`f05_food_l603_gt6modern_distilled_water.json`），另外 3 个**删除**（`…_minecraft_water`、`…_gt6modern_potion_mineralwater`、`…_gt6modern_spectral_dew`）。所以「新增 1 / 删除 3 / 重命名 1」与「四个旧后缀文件不再存在」是同一件事的两种说法，全文以此为准（已用 `:neoforge:runData` 生成并推送到该 PR；生成与推送均为本会话动作，本地 checkout 无法复核）。
 ## 附：关键 PR 的单 PR 独立验证
 
 合并态全绿不能排除 PR 之间的相互依赖，因此对风险最高的 PR 单独应用到干净 `main` 复验（均 `--rerun-tasks`，避免缓存假绿）。表首 5 行性质与其余行不同，分两类单列：**专项复验 4 个**（#663 / #686 / #687 / #688，均为把该 PR 应用到干净 `main` 后单独运行）+ **QA 门禁 1 个**（#690，跑的是 `qa/tests` 的 Python `unittest` 自身，不编译 Java）；其后为其余按测试类逐个应用的 PR。
@@ -231,7 +231,7 @@ grep -h '<testsuite ' *.xml | sed -n 's/.* tests="\([0-9]*\)".*/\1/p' | awk '{s+
 
 每一行的「结果」来自：把该 PR 分支的**最新 head** 上的新增测试文件复制到干净 `main` 工作树，`--rerun-tasks` 只跑该测试类，再读 `core/build/test-results/test/TEST-*.xml` 的 `tests=/failures=` 属性。因此每行都是一个**独立的单 PR 运行**，不是从合并态全量结果里摘出来的数字。
 
-能被外部只读复核的是两件事：**被测 head 的身份**，与**该 head 上测试类的静态 `@Test` 方法数**。运行结果（`failures=0/errors=0`）本身不可由这两个只读查询推出，只能重跑（命令见下一节）；证据表里记录的 XML 属性是本会话运行时的采样快照，不是可独立验算的产物。已逐条核对并记入表内的 head 例（2026-12-07 采集）：#687 = `5c90cf802f8474ec0f1b2a15c48f4ea7c5544fb8`（`OreDictionaryFurnaceNativeDomainTest` 5 个 `@Test`，与该次 XML `tests=5` 一致；本会话早期 `.codex-review-v4` 的本地补丁快照只有 4 个，属那次抓取时的旧版本）、#663 = `d74314560715247c50530324dea5278e33d66db0`（4 个）、#686 = `4990fafb11f52c6a75641fd0a512557500b3544f`（3 个）；另 #670 = `agent/lead/bedrockorecatalog-test` 4 个、#673 = 4 个、#677 = 5 个、#674 并集重建 head = `56ddc20938ea27543130549a4f51dea58aaf7e38` 22 个，均与各自 XML 的 `tests=` 一致。复核方式：`gh api repos/gt6-modern/gt6-modern/pulls/<N> --jq '.head.ref,.head.sha'` 后 `gh api "repos/gt6-modern/gt6-modern/contents/<PATH>?ref=<branch>" --jq .content | base64 -d | grep -c '@Test'`。#670 = `agent/lead/bedrockorecatalog-test` 4 个；#673 = `agent/lead/completetransportcatalogvalidation-test` 4 个；#677 = `agent/lead/completeattachmentcatalogvalidation-test` 5 个；#674 的并集重建 head = `56ddc20938ea27543130549a4f51dea58aaf7e38`，该文件 22 个 `@Test`）。复核方式：`git fetch origin <branch>` 后 `git show FETCH_HEAD:<path>` 数 `@Test`，或直接调 GitHub contents API 取该文件。
+能被外部只读复核的是两件事：**被测 head 的身份**，与**该 head 上测试类的静态 `@Test` 方法数**。运行结果（`failures=0/errors=0`）本身不可由这两个只读查询推出，只能重跑（命令见下一节）；证据表里记录的 XML 属性是本会话运行时的采样快照，不是可独立验算的产物。已逐条核对并记入表内的 head 例（2026-12-07 采集）：#687 = `5c90cf802f8474ec0f1b2a15c48f4ea7c5544fb8`（`OreDictionaryFurnaceNativeDomainTest` 5 个 `@Test`，与该次 XML `tests=5` 一致；本会话早期 `.codex-review-v4` 的本地补丁快照只有 4 个，属那次抓取时的旧版本）、#663 = `d74314560715247c50530324dea5278e33d66db0`（4 个）、#686 = `4990fafb11f52c6a75641fd0a512557500b3544f`（3 个）；另 #670 = `agent/lead/bedrockorecatalog-test` 4 个、#673 = 4 个、#677 = 5 个、#674 并集重建 head = `56ddc20938ea27543130549a4f51dea58aaf7e38` 22 个，均与各自 XML 的 `tests=` 一致。复核方式：`gh api repos/gt6-modern/gt6-modern/pulls/<N> --jq '.head.ref,.head.sha'` 后 `gh api "repos/gt6-modern/gt6-modern/contents/<PATH>?ref=<branch>" --jq .content | base64 -d | grep -c '@Test'`。
 
 每次单 PR 运行前，验证树必须与干净 `main` 逐文件一致，否则先清残留：本轮做 #615 时发现验证树里还留着三次旧暂存（`core/.../fuel/SolidFuelsTest.java`、`core/.../rule/FoodFluidRuleCatalogTest.java` 两个 main 上不存在的测试文件，以及 `core/.../fuel/SolidFuels.java` 的 #621 分支版本），第一次运行因此报 `FoodFluidRuleCatalogTest.fourWatersDriveTheInjectionPair()` 失败——那是 main 的 343 条计数对上了 #663 分支的 340 期断言，属污染而非缺陷。清理并用 `diff -r` 确认 `core/src` 与 `tools` 源码与 `main` 一致后重跑，才得到 2441/0。
 所有测试计数均为**方法数**：上述测试类不含 `@ParameterizedTest` / `@RepeatedTest` / `@TestFactory`，故 `@Test` 方法数与 XML 的 `tests=` 属性一致。XML 与构建日志未随仓库保存，但四个模块的合计数（2711 / 2749 / 423 / 3）已随仓库落盘在 `docs/reports/data/PR-BATCH-MERGED-73-RUN.tsv`，并附该合并树的源码摘要，复核方式见下。
@@ -262,7 +262,7 @@ grep -o '<testsuite [^>]*' <module>/build/test-results/test/TEST-*<TestClass>.xm
 
 | 行 | 运行方式 |
 |---|---|
-| #663 | 应用该 PR 的 90 个改动文件后 `--rerun-tasks :core:test`（2445/0）与 `:neoforge:runData` + `:neoforge:test`（28/0）；它同时改生产源码、既有断言与生成 JSON |
+| #663 | 该 PR 自身只有 **10** 个改动文件（5 改 / 1 增 / 1 重命名 / 3 删，见 `pull_request_read method:get_files`），不是合并态的 90：应用这 10 个后 `--rerun-tasks :core:test`（2445/0）与 `:neoforge:runData` + `:neoforge:test`（28/0）；它同时改生产源码、既有断言与生成 JSON，故单列 |
 | #686 | 应用后 `:core:test` 跑三个类：`EnergyConductorTest`(3)、`NativeTransportRuntimeTest`(6)、`CatalogTransportTickBudgetResetTest`(2) |
 | #687 | 模块为 `:neoforge:test`，过滤器 `*OreDictionaryFurnaceNativeDomainTest`（5/0） |
 | #688 | 只替换 `CoalFamilyMaterials`/`StoneLayerMaterials` 与两个既有测试，跑 `:core:test` 全量（2441/0，与基线同数） |
@@ -282,5 +282,5 @@ cd <合并树> && find core/src tools neoforge/src -name '*.java' -print0 \
 
 截至 2026-12-07，**73 个开放 PR**（#615–#690）在整批合入的形态下：`core` **2711**、`neoforge` **2749**、`migration-tools` **423**、`localization-tools` **3**，合计 **5886 tests / 0 failures / 0 errors**。QA 方面：attributes / marker-order / attestation / gametest-gate(py) / client-log / phase5 / canonical-json 均 PASS；`test-worldgen-audit-driver-contract.sh` 仅 sh 侧 PASS（ps1 侧因容器无 `pwsh` 未测）；`run-acceptance.sh` 未运行（需真实客户端）。
 
-合并前需注意两处**在最终 73-PR 运行中发现**并已修复的阻塞，均属 #663：5 处 `343→340` 计数断言、以及 datagen 产物（新增 `f05_food_l603.json`、删除 4 个带水后缀文件）。更早一轮审计还发现 #674 的 add/add 冲突（已在 #674 内按并集重建）。
+合并前需注意两处**在最终 73-PR 运行中发现**并已修复的阻塞，均属 #663：5 处 `343→340` 计数断言、以及 datagen 产物（新增 `f05_food_l603.json`、删除 4 个带水后缀文件——准确说是 1 个重命名 + 3 个删除，四个旧路径全部消失）。更早一轮审计还发现 #674 的 add/add 冲突（已在 #674 内按并集重建）。
 ![](https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)
