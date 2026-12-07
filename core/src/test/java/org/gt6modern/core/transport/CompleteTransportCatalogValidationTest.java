@@ -31,7 +31,9 @@ class CompleteTransportCatalogValidationTest {
                 catalog.entries().stream().map(TransportCatalogEntry::id).toList());
         assertEquals(1, catalog.get(NamespacedId.parse("gt6modern:pipe_a")).orElseThrow().legacyId());
         assertEquals("pipe_b", catalog.byLegacyId(2).orElseThrow().id().path());
-        assertEquals(2, catalog.entries(TransportKind.ITEM_PIPE).size());
+        assertEquals(List.of(NamespacedId.parse("gt6modern:pipe_a"), NamespacedId.parse("gt6modern:pipe_b")),
+                catalog.entries(TransportKind.ITEM_PIPE).stream().map(TransportCatalogEntry::id).toList(),
+                "the kind index must return both entries, in id order, not merely the right count");
         assertTrue(catalog.entries(TransportKind.ELECTRIC_WIRE).isEmpty());
         assertEquals("pipe_a", catalog.find(TransportKind.ITEM_PIPE, MaterialId.gt6Modern("copper"), "small")
                 .orElseThrow().id().path());
