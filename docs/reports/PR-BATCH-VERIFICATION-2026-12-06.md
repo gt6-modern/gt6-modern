@@ -129,7 +129,7 @@ cut -f2 /tmp/pr-files.tsv | sort | uniq -d
 
 验证过程中发现并修复的两处合并阻塞：
 1. #663 的 L603 语义修正使流体配方总数 343→340，`main` 上 4 个测试类的 5 处断言需同步（已在 #663 内更新）；
-2. #663 同时需要 datagen 产物更新：该 PR 的 datagen 效果是**四个带水后缀的 `f05_food_l603_*.json` 全部消失**——其中 1 个被**重命名**为 `f05_food_l603.json`（`f05_food_l603_gt6modern_distilled_water.json`），另外 3 个**删除**（`…_minecraft_water`、`…_gt6modern_potion_mineralwater`、`…_gt6modern_spectral_dew`）。所以「新增 1 / 删除 3 / 重命名 1」与「四个旧后缀文件不再存在」是同一件事的两种说法，全文以此为准（已用 `:neoforge:runData` 生成并推送到该 PR；生成与推送均为本会话动作，本地 checkout 无法复核）。
+2. #663 同时需要 datagen 产物更新：该 PR 的 datagen 效果只有两件事：**1 个重命名 + 3 个删除**——`f05_food_l603_gt6modern_distilled_water.json` 重命名为 `f05_food_l603.json`，另三个带水后缀文件（`…_minecraft_water`、`…_gt6modern_potion_mineralwater`、`…_gt6modern_spectral_dew`）删除，四个旧路径因此全部消失。该 PR 的 1 个 `added` 文件是 **Java 测试 `FoodFluidRuleCatalogTest.java`**，不是 datagen 产物；`f05_food_l603.json` 在 GitHub 文件状态里属于 `renamed` 的目标，不计入 `added`。全文按此口径（已用 `:neoforge:runData` 生成并推送到该 PR；生成与推送均为本会话动作，本地 checkout 无法复核）。
 ## 附：关键 PR 的单 PR 独立验证
 
 合并态全绿不能排除 PR 之间的相互依赖，因此对风险最高的 PR 单独应用到干净 `main` 复验（均 `--rerun-tasks`，避免缓存假绿）。表首 5 行性质与其余行不同，分两类单列：**专项复验 4 个**（#663 / #686 / #687 / #688，均为把该 PR 应用到干净 `main` 后单独运行）+ **QA 门禁 1 个**（#690，跑的是 `qa/tests` 的 Python `unittest` 自身，不编译 Java）；其后为其余按测试类逐个应用的 PR。
@@ -275,7 +275,7 @@ grep -o '<testsuite [^>]*' <module>/build/test-results/test/TEST-*<TestClass>.xm
 
 | 行 | 运行方式 |
 |---|---|
-| #663 | 该 PR 自身只有 **10** 个改动文件（5 改 / 1 增 / 1 重命名 / 3 删，见 `pull_request_read method:get_files`），不是合并态的 90：应用这 10 个后 `--rerun-tasks :core:test`（2445/0）与 `:neoforge:runData` + `:neoforge:test`（28/0）；它同时改生产源码、既有断言与生成 JSON，故单列 |
+| #663 | 该 PR 自身只有 **10** 个改动文件（5 个 Java 修改 / 1 个 Java 测试新增 / 1 个 datagen JSON 重命名 / 3 个 datagen JSON 删除，见 `pull_request_read method:get_files`），不是合并态的 90：应用这 10 个后 `--rerun-tasks :core:test`（2445/0）与 `:neoforge:runData` + `:neoforge:test`（28/0）；它同时改生产源码、既有断言与生成 JSON，故单列 |
 | #686 | 应用后 `:core:test` 跑三个类：`EnergyConductorTest`(3)、`NativeTransportRuntimeTest`(6)、`CatalogTransportTickBudgetResetTest`(2) |
 | #687 | 模块为 `:neoforge:test`，过滤器 `*OreDictionaryFurnaceNativeDomainTest`（5/0） |
 | #688 | 只替换 `CoalFamilyMaterials`/`StoneLayerMaterials` 与两个既有测试，跑 `:core:test` 全量（2441/0，与基线同数） |
@@ -291,9 +291,20 @@ cd <合并树> && find core/src tools neoforge/src -name '*.java' -print0 \
 
 该摘要**只覆盖 Java 源码**（`core/src`、`tools`、`neoforge/src` 下的 `*.java`，2965 个文件），不含 Gradle 配置、脚本、`qa/` 的 Python 测试与非 Java 资源——而 #663 的合并内容恰恰包含新增/删除的生成 JSON，这些不在摘要里。因此：合并树的身份由「73 个 PR 的 head SHA + 各 PR 的改动文件清单」界定，Java 摘要只是**附加**校验，用于排除「Java 源码被改动而计数不变」这一类偏差；引用摘要时不能把它当作整棵树的指纹。
 
+### 证据留存与可验证性分层
+
+本报告把每条主张按「外部可复核到什么程度」分成三层，读者据此判断该信到哪一步。**没有落库 JUnit XML 与 Gradle 日志**是这份报告的已知短板：仓库里留存的是可复算的输入（head SHA、文件哈希、命令、清单），不是运行产物本身。
+
+| 层 | 含义 | 本报告中的例子 |
+|---|---|---|
+| A 仓库内可复核 | 只读查询即可判定真假，不需要重跑 | 66 行 TSV 的 `run_head_sha`/`applied_sha256s` 与 GitHub 内容比对一致（抽样 5 行已复算）；矩阵 66 行与 TSV 66 行计数相同；#663 的 10 个改动文件与其 1 重命名 + 3 删除的 datagen 效果；`PR-BATCH-MERGED-73-RUN.tsv` 的 73 个 head 与路径清单 |
+| B 只能重跑复现 | 输入齐全、步骤可执行，但「当时跑成功了」无法由仓库证明 | 66 行的 `tests/failures/errors`；#615 与 5 个专项行的结果；四模块合计 **2711 / 2749 / 423 / 3 = 5886**；QA 的 attributes / marker-order / attestation / gametest-gate / client-log / phase5 / canonical-json PASS |
+| C 本会话动作，不可复核 | 发生在会话里、仓库与本地 checkout 都不留痕 | PR 的创建与关闭（#669/#671/#689）、容器内全部运行、`maven.neoforged.net` 与外网访问失败、`gh` 认证失败 |
+
+换句话说：**B 层数字请当作「作者报告 + 可复现配方」，不是已独立验证的结论**；把它们升级为 A 层只有一条路，即在该环境重跑四模块并归档 XML/日志（本会话未做，原因见上表 C 层的容器限制记录）。C 层则连重跑都无法还原，只能作为叙述。
 ## 结论
 
-截至 2026-12-07，**73 个开放 PR**（#615–#690）在整批合入的形态下：`core` **2711**、`neoforge` **2749**、`migration-tools` **423**、`localization-tools` **3**，合计 **5886 tests / 0 failures / 0 errors**。QA 方面：attributes / marker-order / attestation / gametest-gate(py) / client-log / phase5 / canonical-json 均 PASS；`test-worldgen-audit-driver-contract.sh` 仅 sh 侧 PASS（ps1 侧因容器无 `pwsh` 未测）；`run-acceptance.sh` 未运行（需真实客户端）。
+截至 2026-12-07，**73 个开放 PR**（#615–#690）在整批合入的形态下：`core` **2711**、`neoforge` **2749**、`migration-tools` **423**、`localization-tools` **3**，合计 **5886 tests / 0 failures / 0 errors**（B 层：可复现配方齐全，但未归档 JUnit XML 与 Gradle 日志，故按「作者报告」而非「已独立验证」计）。QA 方面：attributes / marker-order / attestation / gametest-gate(py) / client-log / phase5 / canonical-json 均 PASS；`test-worldgen-audit-driver-contract.sh` 仅 sh 侧 PASS（ps1 侧因容器无 `pwsh` 未测）；`run-acceptance.sh` 未运行（需真实客户端）。上述 QA 结论同为 B 层：输入与命令可复现，运行产物未落库。
 
-合并前需注意两处**在最终 73-PR 运行中发现**并已修复的阻塞，均属 #663：5 处 `343→340` 计数断言、以及 datagen 产物（新增 `f05_food_l603.json`、删除 4 个带水后缀文件——准确说是 1 个重命名 + 3 个删除，四个旧路径全部消失）。更早一轮审计还发现 #674 的 add/add 冲突（已在 #674 内按并集重建）。
+合并前需注意两处**在最终 73-PR 运行中发现**并已修复的阻塞，均属 #663：5 处 `343→340` 计数断言、以及 datagen 产物（1 个重命名 + 3 个删除：`f05_food_l603_gt6modern_distilled_water.json` → `f05_food_l603.json`，另 3 个带水后缀文件删除，四个旧路径全部消失）。更早一轮审计还发现 #674 的 add/add 冲突（已在 #674 内按并集重建）。
 ![](https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)
