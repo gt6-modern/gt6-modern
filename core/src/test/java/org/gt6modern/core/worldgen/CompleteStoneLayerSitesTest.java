@@ -95,11 +95,51 @@ class CompleteStoneLayerSitesTest {
         assertFalse(site.bandContains(-43));
     }
 
+    /** One legacy {@code StoneLayerOres} row of L162-174, in declaration order. */
+    private record Line162(String material, int divisor, int minY, int maxY, String block) { }
+
+    private static final java.util.List<Line162> LINE_162 = java.util.List.of(
+            new Line162("emerald", 48, -48, -4, "minecraft:emerald_ore"),      // L163 U48 16..60
+            new Line162("diamond", 128, -56, -40, "minecraft:diamond_ore"),    // L164 U128 8..24
+            new Line162("lapis", 48, -48, -16, "minecraft:lapis_ore"),         // L165 U48 16..48
+            new Line162("redstone", 32, -56, -40, "minecraft:redstone_ore"),   // L166 U32 8..24
+            new Line162("cinnabar", 128, -56, -40, null),                       // L167 custom mod block
+            new Line162("gold", 64, -56, -32, "minecraft:gold_ore"),           // L168 U64 8..32
+            new Line162("gold", 32, -31, 0, "minecraft:gold_ore"),             // L169 U32 33..64 MESA
+            new Line162("copper", 16, -44, -14, null),                          // L170 custom mod block
+            new Line162("iron", 16, -24, 16, "minecraft:iron_ore"),            // L171 U16 40..80
+            new Line162("coal", 8, -4, 36, "minecraft:coal_ore"),              // L172 U8 60..100
+            new Line162("stone", 48, -60, 191, "minecraft:infested_stone"),    // L173 U48 0..255 monster_egg
+            new Line162("salt", 32, -14, 16, null)                              // L174 custom mod block
+    );
+
     @Test
-    void explicitBlocksArePresentOnlyWhereDeclared() {
+    void line162CarriesTheExactLegacyMaterialBlockBandTable() {
         var sites = CompleteStoneLayerSites.forSourceLine(162);
-        long present = sites.stream().filter(site -> site.explicitBlock().isPresent()).count();
-        assertEquals(9, (int) present);
-        assertEquals(3, sites.size() - (int) present);
+        assertEquals(LINE_162.size(), sites.size(), "L162 declaration count");
+        for (int i = 0; i < LINE_162.size(); i++) {
+            Line162 expected = LINE_162.get(i);
+            StoneLayerOreSite site = sites.get(i);
+            String where = "L" + (163 + i) + " " + expected.material();
+            assertEquals("gt6modern:" + expected.material(), site.material().toString(), where + " material");
+            assertEquals(expected.divisor(), site.chanceDivisor(), where + " chance divisor");
+            assertEquals(StoneLayerOreSite.chanceOf(expected.divisor()),
+                    StoneLayerOreSite.chanceOf(site.chanceDivisor()), where + " legacy U/n chance");
+            assertEquals(expected.minY(), site.minimumYInclusive(), where + " band bottom");
+            assertEquals(expected.maxY(), site.maximumYInclusive(), where + " band top");
+            assertEquals(expected.block(),
+                    site.explicitBlock().map(java.util.function.Function.identity())
+                            .map(Object::toString).orElse(null),
+                    where + " explicit block");
+        }
+    }
+
+    @Test
+    void line162BiomeGroupsDistinguishTheBiomeSpecificRows() {
+        var sites = CompleteStoneLayerSites.forSourceLine(162);
+        assertFalse(sites.get(0).isBiomeAgnostic(), "L163 emerald is MOUNTAINS only");
+        assertTrue(sites.get(1).isBiomeAgnostic(), "L164 diamond is biome agnostic");
+        assertFalse(sites.get(6).isBiomeAgnostic(), "L169 gold is MESA only");
+        assertEquals(3, sites.get(7).biomes().size(), "L170 copper declares MESA/DESERT/SAVANNA");
     }
 }
