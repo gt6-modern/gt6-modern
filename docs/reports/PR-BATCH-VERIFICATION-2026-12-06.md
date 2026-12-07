@@ -128,6 +128,18 @@ cut -f2 /tmp/pr-files.tsv | sort | uniq -d
 验证过程中发现并修复的两处合并阻塞：
 1. #663 的 L603 语义修正使流体配方总数 343→340，`main` 上 4 个测试类的 5 处断言需同步（已在 #663 内更新）；
 2. #663 同时需要 datagen 产物更新：新增 `f05_food_l603.json`、删除 4 个带水后缀的 L603 文件（已用 `:neoforge:runData` 生成并推送到该 PR；生成与推送均为本会话动作，本地 checkout 无法复核）。
+## 附：关键 PR 的单 PR 独立验证
+
+合并态全绿不能排除 PR 之间的相互依赖，因此对 4 个风险最高的 PR 单独应用到干净 `main` 复验（均 `--rerun-tasks`，避免缓存假绿）：
+
+| PR | 改动性质 | 独立验证 | 结果 |
+| --- | --- | --- | --- |
+| #663 | 配方计数 + datagen 产物 | `:core:test` 全量；`:neoforge:test --tests '*GeneratedStarterResourcesTest'` | **2445/0**；**28/0** |
+| #686 | D142 删除结果记录字段 | `EnergyConductorTest`、`NativeTransportRuntimeTest`、`CatalogTransportTickBudgetResetTest` | **3/0、6/0、2/0** |
+| #687 | End Sand 材料 ID 修复 | `OreDictionaryFurnaceNativeDomainTest` | **5/0** |
+| #688 | `dark_ashes` 悬空引用修复 | `:core:test` 全量 | **2441/0** |
+
+说明：#663 的 2445 比基线 2441 多 4 例，正是该 PR 新增的 `FoodFluidRuleCatalogTest`；#688 与基线同为 2441（只替换既有断言，未新增用例）。
 ## 环境限制与后续解除
 
 - **neoforge 无法编译（已于 2026-12-07 解除）**：当时宿主与容器都访问不到 `maven.neoforged.net`——宿主 `Invoke-WebRequest -Uri https://maven.neoforged.net/... -Method Head -TimeoutSec 20` → `The SSL connection could not be established`；容器 `curl -sS -m 10 -o /dev/null -w '%{http_code}' <同一 URL>` → `curl: (28) Connection timed out after 10002 milliseconds`、`HTTP=000`。**后续路线解除了该限制**：把宿主 `C:\Users\huang\.gradle` 挂载为 `/gh` 并复制到 `/tmp/gh`，删除损坏的 `/tmp/gh/caches/9.2.1`，再在线补齐 Linux LWJGL natives（这些来自 Maven Central，可达）。结果：`:neoforge:compileJava` **6m17s 成功**、`:neoforge:test` **2744/0**（这是**干净 `main` 基线**的数字；文末 73-PR 合并态为 **2749**，差异来自新增的 5 个测试用例）。因此 #602/#605 的「无法编译」不再是未解项（其自身测试未单独复核）。
