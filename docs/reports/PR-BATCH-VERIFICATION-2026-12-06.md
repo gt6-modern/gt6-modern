@@ -90,17 +90,15 @@ cut -f2 /tmp/pr-files.tsv | sort | uniq -d
 | `qa/test-repository-attributes.sh` | **PASS**（需真实 `.git`，在挂载仓库 `/work` 上运行；覆盖 **4 类检查**：三种 `core.autocrlf` 模式下的属性/字节比对、被污染 Git 环境变量下的重复契约、sentinel 不变、tracked metadata 无 CR） |
 | `qa/verify-pass-marker-order.js` | **PASS**（exit 0） |
 | `qa/verify-attestation-withdrawal.js` | **PASS**（exit 0） |
-| `qa/test-worldgen-audit-driver-contract.sh` | **部分**：sh 侧全部通过；ps1 侧无法运行（容器无 `pwsh`），其失败均为 `env: 'pwsh': No such file or directory` |
-| `qa/run-acceptance.sh` | 未运行：需要真实 Minecraft 客户端/服务端与 RCON 会话 |
-
-| `qa/tests/test_gametest_gate.py` | **53 个用例**（另两个文件 20 + 10，合计 **83**，与 `Ran 83 tests` 一致）；`RunnerTests` 共 **8** 个用例，均依赖 shebang `gradlew`：加 PR #690 守卫前其中 **5 个在 Windows 失败、3 个通过**，加守卫后 Windows 上 8 个全部跳过 |
-| `qa/tests/test_known_red_gate.py`（20）/ `qa/tests/test_repair_staging_paths.py`（10） | **PASS**（随 discover 一并运行） |
-
-> PR 数量随时间变化：本报告中的 **70**（首轮快照，2026-12-06）、**68**（当时关闭 #669/#671 后的口径）、**73**（2026-12-07 当前）分别对应不同阶段；最终结论以 **73 个 PR / 5886 tests** 为准。
-
 | `qa/tests/client-log-policy-test.sh` | **PASS**（容器，exit 0） |
 | `qa/tests/phase5-powered-chain-test.sh` | **PASS**（容器，exit 0；stderr 的 "unknown processing phase" 是夹具输出，非失败） |
 | `qa/tests/canonical-json-test.ps1` | **PASS**（Windows PowerShell 7.7.0） |
+| `qa/tests/test_gametest_gate.py` | **53 个用例**（另两个文件 20 + 10，合计 **83**，与 `Ran 83 tests` 一致）；`RunnerTests` 共 **8** 个用例，均依赖 shebang `gradlew`：加 PR #690 守卫前其中 **5 个在 Windows 失败、3 个通过**，加守卫后 Windows 上 8 个全部跳过 |
+| `qa/tests/test_known_red_gate.py`（20）/ `qa/tests/test_repair_staging_paths.py`（10） | **PASS**（随 discover 一并运行） |
+| `qa/test-worldgen-audit-driver-contract.sh` | **部分**：sh 侧全部通过；ps1 侧无法运行（容器无 `pwsh`），其失败均为 `env: 'pwsh': No such file or directory` |
+| `qa/run-acceptance.sh` | 未运行：需要真实 Minecraft 客户端/服务端与 RCON 会话 |
+
+> PR 数量随时间变化：本报告中的 **70**（首轮快照，2026-12-06）、**68**（当时关闭 #669/#671 后的口径）、**73**（2026-12-07 当前）分别对应不同阶段；最终结论以 **73 个 PR / 5886 tests** 为准。
 
 环境备注：`/tmp` ext4 副本不含 `.git`，依赖 git 元数据的脚本必须在挂载仓库上跑；`.gitattributes` 也需随副本复制，否则该脚本以 `cp: cannot stat` 失败。
 ## 附：工具模块全量测试（首次在容器内跑通）
