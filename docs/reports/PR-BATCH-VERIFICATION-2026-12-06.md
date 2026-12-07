@@ -189,6 +189,12 @@ cut -f2 /tmp/pr-files.tsv | sort | uniq -d
 | #666 | 作物残余直连规则 | `*FoodCropRemainingDirectRuleCatalogTest` | **3/0** |
 | #667 | 传输族标识 | `*TransportFamilyIdTest` | **3/0** |
 | #668 | legacy 机器染色配方栈 | `*LegacyMachineColorRecipeStacksTest` | **3/0** |
+| #670 | 基岩矿脉目录 | `*BedrockOreCatalogTest` | **4/0** |
+| #672 | 材料目录构造契约 | `*MaterialCatalogValidationTest` | **6/0** |
+| #673 | 传输目录构造契约 | `*CompleteTransportCatalogValidationTest` | **4/0** |
+| #675 | 流体目录构造契约 | `*CompleteFluidCatalogValidationTest` | **6/0** |
+| #676 | 合金规则生成器 | `*AlloyRuleSourceGeneratorValidationTest`（`:migration-tools`） | **6/0** |
+| #677 | 附着目录构造契约 | `*CompleteAttachmentCatalogValidationTest` | **5/0** |
 
 说明：#663 的 2445 比基线 2441 多 4 例，正是该 PR 新增的 `FoodFluidRuleCatalogTest`；#688 与基线同为 2441（只替换既有断言，未新增用例）。
 ## 环境限制与后续解除
