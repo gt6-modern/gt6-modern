@@ -9,7 +9,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import org.gt6modern.core.energy.StarterEnergyTypes;
 import org.gt6modern.core.fluid.FluidId;
+import org.gt6modern.core.recipe.RecipeItemSelector;
 import org.gt6modern.core.recipe.RecipeComponentPatch;
 import org.gt6modern.core.recipe.RecipeId;
 import org.gt6modern.core.recipe.RecipeItemStack;
@@ -41,6 +43,10 @@ class FoodCropRemainingDirectRuleCatalogTest {
         var bale = at(run("baleGrass"), "f05_crop_l121");
         assertEquals(StarterRecipeMaps.DRYING, bale.recipeMapId());
         assertEquals(1, bale.itemInputs().size());
+        assertTrue(bale.itemInputs().get(0).selector() instanceof RecipeItemSelector.Item);
+        assertEquals(NamespacedId.parse("gt6modern:custom_remaining_item"),
+            ((RecipeItemSelector.Item) bale.itemInputs().get(0).selector()).itemId());
+        assertEquals(1L, bale.itemInputs().get(0).itemCount(), "one bale per drying");
         assertEquals(1, bale.itemOutputs().size());
         assertEquals(NamespacedId.parse("gt6modern:bale_grass"), bale.itemOutputs().get(0).itemId());
         assertEquals(Map.of(NamespacedId.parse("minecraft:block_state"), "{\"variant\":\"1\"}"),
@@ -50,6 +56,7 @@ class FoodCropRemainingDirectRuleCatalogTest {
         assertEquals(FluidId.gt6Modern("distilled_water"), bale.fluidOutputs().get(0).fluidId());
         assertEquals(180L, bale.fluidOutputs().get(0).amountMb());
         assertEquals(360L, bale.durationTicks());
+        assertEquals(StarterEnergyTypes.HEAT, bale.energy().energyType(), "drying runs on heat");
         assertEquals(16L, bale.energy().unitsPerTick());
     }
 
@@ -63,6 +70,13 @@ class FoodCropRemainingDirectRuleCatalogTest {
         assertEquals(FluidId.gt6Modern("distilled_water"), grass.fluidOutputs().get(0).fluidId());
         assertEquals(20L, grass.fluidOutputs().get(0).amountMb());
         assertEquals(40L, grass.durationTicks());
+        assertEquals(1, grass.itemInputs().size());
+        assertEquals(1L, grass.itemInputs().get(0).itemCount(), "one item per drying");
+        assertEquals(NamespacedId.parse("gt6modern:custom_remaining_item"),
+            ((RecipeItemSelector.Item) grass.itemInputs().get(0).selector()).itemId());
+        assertEquals(StarterEnergyTypes.HEAT, grass.energy().energyType(),
+            "the 16 HU/t requirement is the heat family");
+        assertEquals(16L, grass.energy().unitsPerTick());
     }
 
     @Test
