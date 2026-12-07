@@ -88,4 +88,36 @@ class FoodFluidRuleCatalogTest {
         assertEquals(ids, FoodFluidRuleCatalog.sources().keySet());
         assertThrows(UnsupportedOperationException.class, FoodFluidRuleCatalog.all()::clear);
     }
+
+    private static final int EXPECTED_ROWS = 80;
+    private static final String EXPECTED_DIGEST =
+        "49de2fc62e41a6bd0f4dbc28821ebc860bb8803e7068a6944b8f8c9f0569c254";
+
+    @Test
+    void everyRowMatchesTheLockedCanonicalDigest() throws Exception {
+        var recipes = FoodFluidRuleCatalog.all();
+        String canonical = recipes.stream().map(FoodFluidRuleCatalogTest::canonical).sorted()
+            .collect(java.util.stream.Collectors.joining("\n"));
+        byte[] d = java.security.MessageDigest.getInstance("SHA-256")
+            .digest(canonical.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        StringBuilder hex = new StringBuilder();
+        for (byte b : d) hex.append(String.format("%02x", b));
+        assertEquals(EXPECTED_ROWS, recipes.size(), "row count");
+        assertEquals(EXPECTED_DIGEST, hex.toString(),
+            "every map, selector, fluid identity/amount, item output, chance, duration and energy is locked");
+    }
+
+    /** id|map|selector|fluidIn|fluidOut|itemOut|chances|duration|energyType:units, C-collation sorted. */
+    private static String canonical(FluidProcessingRecipe r) {
+        return r.id().value().path() + "|" + r.recipeMapId().value().path() + "|" + r.selector() + "|"
+            + parts(r.fluidInputs().stream().map(f -> f.fluidId().value().path() + ":" + f.amountMb()).toList()) + "|"
+            + parts(r.fluidOutputs().stream().map(f -> f.fluidId().value().path() + ":" + f.amountMb()).toList()) + "|"
+            + parts(r.itemOutputs().stream().map(Object::toString).toList()) + "|"
+            + r.itemOutputChances() + "|" + r.durationTicks() + "|"
+            + r.requiredEnergy().energyType().value().path() + ":" + r.requiredEnergy().unitsPerTick();
+    }
+
+    private static String parts(List<String> values) {
+        return values.isEmpty() ? "-" : String.join(",", values);
+    }
 }
