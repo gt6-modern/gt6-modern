@@ -125,7 +125,7 @@ cut -f2 /tmp/pr-files.tsv | sort | uniq -d
 
 `BUILD SUCCESSFUL in 8m 7s`。
 
-**2026-12-07 复核（Round 165）**：按同样方式从 73 个开放 PR 的当前 head 重新取回 90 个改动文件（删除 3 个 L603 旧产物）落到 `main`@`5d0cdbcbf` 的 ext4 树上，四模块 `--rerun-tasks` 再跑一次，得到**同数**：`:core` 2711/502、`:neoforge` 2749/570、`:migration-tools` 423/119、`:localization-tools` 3/2，合计 **5886 / 0 / 0**，`BUILD SUCCESSFUL in 8m 11s`。该次运行的树对 `core/src`、`tools`、`neoforge/src` 全部 2965 个 `.java` 排序后取 sha256 摘要为 `70cdf72e…`，逐模块计数与命令行一并留在 [`docs/reports/data/PR-BATCH-MERGED-73-RUN.tsv`](data/PR-BATCH-MERGED-73-RUN.tsv)，任何人在同样树上重跑可复现这两个数字。
+**2026-12-07 复核（Round 165，早期快照；当前归档口径为 92 条落盘路径 + 3 条删除，差 2 条即 #685 自身两个数据文件）**：按同样方式从 73 个开放 PR 的当前 head 重新取回 90 个改动文件（删除 3 个 L603 旧产物）落到 `main`@`5d0cdbcbf` 的 ext4 树上，四模块 `--rerun-tasks` 再跑一次，得到**同数**：`:core` 2711/502、`:neoforge` 2749/570、`:migration-tools` 423/119、`:localization-tools` 3/2，合计 **5886 / 0 / 0**，`BUILD SUCCESSFUL in 8m 11s`。该次运行的树对 `core/src`、`tools`、`neoforge/src` 全部 2965 个 `.java` 排序后取 sha256 摘要为 `70cdf72e…`，逐模块计数与命令行一并留在 [`docs/reports/data/PR-BATCH-MERGED-73-RUN.tsv`](data/PR-BATCH-MERGED-73-RUN.tsv)，任何人在同样树上重跑可复现这两个数字。
 
 验证过程中发现并修复的两处合并阻塞：
 1. #663 的 L603 语义修正使流体配方总数 343→340，`main` 上 4 个测试类的 5 处断言需同步（已在 #663 内更新）；
@@ -238,7 +238,7 @@ grep -h '<testsuite ' *.xml | sed -n 's/.* tests="\([0-9]*\)".*/\1/p' | awk '{s+
 能被外部只读复核的是两件事：**被测 head 的身份（含其文件字节）**，与**该 head 上测试类的静态 `@Test` 方法数**。`failures=0/errors=0` 本身不能由这两个只读查询推出，只能重跑（命令见下一节）；表内计数是那次运行的 XML 采样。已逐条核对并记入表内的 head 例（2026-12-07 采集）：#687 = `5c90cf802f8474ec0f1b2a15c48f4ea7c5544fb8`（`OreDictionaryFurnaceNativeDomainTest` 5 个 `@Test`，与该次 XML `tests=5` 一致；本会话早期 `.codex-review-v4` 的本地补丁快照只有 4 个，属那次抓取时的旧版本）、#663 = `d74314560715247c50530324dea5278e33d66db0`（4 个）、#686 = `4990fafb11f52c6a75641fd0a512557500b3544f`（3 个）；另 #670 = `agent/lead/bedrockorecatalog-test` 4 个、#673 = 4 个、#677 = 5 个、#674 并集重建 head = `56ddc20938ea27543130549a4f51dea58aaf7e38` 22 个，均与各自 XML 的 `tests=` 一致。复核方式：`gh api repos/gt6-modern/gt6-modern/pulls/<N> --jq '.head.ref,.head.sha'` 后 `gh api "repos/gt6-modern/gt6-modern/contents/<PATH>?ref=<branch>" --jq .content | base64 -d | grep -c '@Test'`。
 
 每次单 PR 运行前，验证树必须与干净 `main` 逐文件一致，否则先清残留：本轮做 #615 时发现验证树里还留着三次旧暂存（`core/.../fuel/SolidFuelsTest.java`、`core/.../rule/FoodFluidRuleCatalogTest.java` 两个 main 上不存在的测试文件，以及 `core/.../fuel/SolidFuels.java` 的 #621 分支版本），第一次运行因此报 `FoodFluidRuleCatalogTest.fourWatersDriveTheInjectionPair()` 失败——那是 main 的 343 条计数对上了 #663 分支的 340 期断言，属污染而非缺陷。清理并用 `diff -r` 确认 `core/src` 与 `tools` 源码与 `main` 一致后重跑，才得到 2441/0。
-所有测试计数均为**方法数**：上述测试类不含 `@ParameterizedTest` / `@RepeatedTest` / `@TestFactory`，故 `@Test` 方法数与 XML 的 `tests=` 属性一致。XML 与构建日志未随仓库保存，但四个模块的合计数（2711 / 2749 / 423 / 3）已随仓库落盘在 `docs/reports/data/PR-BATCH-MERGED-73-RUN.tsv`，并附该合并树的源码摘要，复核方式见下。
+所有测试计数均为**方法数**：上述测试类不含 `@ParameterizedTest` / `@RepeatedTest` / `@TestFactory`，故 `@Test` 方法数与 XML 的 `tests=` 属性一致。原始 JUnit XML 未随仓库保存（构建日志与逐 suite 导出现在已归档，见 `MERGED-73-BUILD-LOG.txt` / `MERGED-73-JUNIT-SUITES.tsv`），四个模块的合计数（2711 / 2749 / 423 / 3）已随仓库落盘在 `docs/reports/data/PR-BATCH-MERGED-73-RUN.tsv`，并附该合并树的源码摘要，复核方式见下。
 
 ### 逐行复现命令
 
