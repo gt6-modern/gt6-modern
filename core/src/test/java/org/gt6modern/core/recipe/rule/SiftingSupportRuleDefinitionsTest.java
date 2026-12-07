@@ -6,6 +6,10 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
+import java.util.Set;
+import java.util.function.Predicate;
+import org.gt6modern.core.material.MaterialAmount;
+import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.energy.StarterEnergyTypes;
 import org.gt6modern.core.recipe.RecipeId;
 import org.gt6modern.core.recipe.RecipeMapId;
@@ -63,5 +67,19 @@ class SiftingSupportRuleDefinitionsTest {
         assertFalse(template.flatFluidCosts());
         assertFalse(template.pulverizedRemains());
         assertEquals(PrefixRecipeRule.Transform.IDENTITY, template.transform());
+    }
+    private static RuleMaterialProfile profile(Set<String> properties) {
+        MaterialId id = MaterialId.gt6Modern("test_material");
+        RuleMaterialTarget self = new RuleMaterialTarget(id, new MaterialAmount(1));
+        return new RuleMaterialProfile(id, 0, 0L, 0L, 1.0, properties, self, self, self, self, self);
+    }
+
+    @Test
+    void antimatterExclusionIsExecutableNotJustProse() {
+        Predicate<RuleMaterialProfile> condition = rule().template().condition();
+        assertTrue(condition.test(profile(Set.of("STONE"))), "an ordinary material is sifted");
+        assertFalse(condition.test(profile(Set.of("ANTIMATTER"))), "antimatter is excluded");
+        assertFalse(condition.test(profile(Set.of("ANTIMATTER", "STONE"))),
+                "a material carrying ANTIMATTER is excluded regardless of other properties");
     }
 }
