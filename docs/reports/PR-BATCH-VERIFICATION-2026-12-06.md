@@ -107,6 +107,23 @@ cut -f2 /tmp/pr-files.tsv | sort | uniq -d
 | `:localization-tools:test` | **3** | 0 | 0 | `BUILD SUCCESSFUL in 8s` |
 
 此前这些测试的失败均为环境缺失（缺 `git`、缺 `legacy-reference`、缺 `migration/generated` 数据），不是代码缺陷。
+## 附：全部 73 个开放 PR 的合并态验证（最终）
+
+把 73 个开放 PR 的全部源码/测试/文档改动落地，并在容器内重新生成 datagen 产物后，四个模块同时 `--rerun-tasks`：
+
+| 模块 | tests | failures | errors | suites |
+| --- | --- | --- | --- | --- |
+| `:core:test` | **2711** | 0 | 0 | 502 |
+| `:neoforge:test` | **2749** | 0 | 0 | 570 |
+| `:migration-tools:test` | **423** | 0 | 0 | 119 |
+| `:localization-tools:test` | **3** | 0 | 0 | 2 |
+| **合计** | **5886** | **0** | **0** | — |
+
+`BUILD SUCCESSFUL in 8m 7s`。
+
+验证过程中发现并修复的两处合并阻塞：
+1. #663 的 L603 语义修正使流体配方总数 343→340，`main` 上 4 个测试类的 5 处断言需同步（已在 #663 内更新）；
+2. #663 同时需要 datagen 产物更新：新增 `f05_food_l603.json`、删除 4 个带水后缀的 L603 文件（已用 `:neoforge:runData` 生成并推送到该 PR）。
 ## 环境限制（未验证部分）
 
 - **neoforge 侧无法编译**：本机（宿主与容器）均无法访问 `maven.neoforged.net`。宿主：`Invoke-WebRequest -Uri https://maven.neoforged.net/releases/net/neoforged/neoform-runtime/2.0.24/neoform-runtime-2.0.24.pom -Method Head -TimeoutSec 20` → `The SSL connection could not be established`；容器：`curl -sS -m 10 -o /dev/null -w '%{http_code}' <同一 URL>` → `curl: (28) Connection timed out after 10002 milliseconds`、`HTTP=000`。因此 #602、#605 等 neoforge 测试改动仍未编译验证。
