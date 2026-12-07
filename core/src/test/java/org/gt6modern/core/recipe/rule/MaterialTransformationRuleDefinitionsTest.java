@@ -77,4 +77,42 @@ class MaterialTransformationRuleDefinitionsTest {
         }
         assertThrows(UnsupportedOperationException.class, () -> all().clear());
     }
+
+    /** sourceLine|input|output|energyType:unitsPerTick|durationPerUnit|map, one row per derived
+     * transformation; hard-coded so the expected values do not come from the implementation. */
+    private static final List<String> EXPECTED = List.of(
+        "658|gt6modern:neodymium|gt6modern:neodymium_magnetic|electricity:128|144|polarizer",
+        "713|gt6modern:cast_iron|gt6modern:frozen_iron|electricity:128|144|freezer",
+        "713|gt6modern:enori|gt6modern:frozen_iron|electricity:128|144|freezer",
+        "713|gt6modern:iron_compressed|gt6modern:frozen_iron|electricity:128|144|freezer",
+        "713|gt6modern:iron|gt6modern:frozen_iron|electricity:128|144|freezer",
+        "713|gt6modern:meteoric_iron|gt6modern:frozen_iron|electricity:128|144|freezer",
+        "713|gt6modern:meteorite|gt6modern:frozen_iron|electricity:128|144|freezer",
+        "713|gt6modern:pig_iron|gt6modern:frozen_iron|electricity:128|144|freezer",
+        "713|gt6modern:wrought_iron|gt6modern:frozen_iron|electricity:128|144|freezer",
+        "714|gt6modern:cast_iron|gt6modern:iron_magnetic|electricity:16|144|polarizer",
+        "714|gt6modern:enori|gt6modern:iron_magnetic|electricity:16|144|polarizer",
+        "714|gt6modern:iron_compressed|gt6modern:iron_magnetic|electricity:16|144|polarizer",
+        "714|gt6modern:iron|gt6modern:iron_magnetic|electricity:16|144|polarizer",
+        "714|gt6modern:meteoric_iron|gt6modern:iron_magnetic|electricity:16|144|polarizer",
+        "714|gt6modern:meteorite|gt6modern:iron_magnetic|electricity:16|144|polarizer",
+        "714|gt6modern:pig_iron|gt6modern:iron_magnetic|electricity:16|144|polarizer",
+        "714|gt6modern:wrought_iron|gt6modern:iron_magnetic|electricity:16|144|polarizer",
+        "721|gt6modern:knightmetal|gt6modern:steel_magnetic|electricity:16|144|polarizer",
+        "721|gt6modern:meteoric_steel|gt6modern:steel_magnetic|electricity:16|144|polarizer",
+        "721|gt6modern:steel|gt6modern:steel_magnetic|electricity:16|144|polarizer"
+        );
+
+    @Test
+    void everyDerivedRowMatchesTheExpectedTupleSet() {
+        var actual = MaterialTransformationRuleDefinitions.all().stream()
+            .map(rule -> rule.sourceLine() + "|" + rule.template().inputMaterial() + "|"
+                + rule.template().outputMaterial() + "|"
+                + rule.template().energy().energyType().value().path() + ":"
+                + rule.template().energy().unitsPerTick() + "|"
+                + rule.template().durationPerUnit() + "|" + rule.template().map().value().path())
+            .sorted().toList();
+        assertEquals(EXPECTED.stream().sorted().toList(), actual,
+            "every derived row keeps its source line, input, output, energy, duration and map");
+    }
 }
