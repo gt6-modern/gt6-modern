@@ -104,10 +104,13 @@ class OreDictionaryFurnaceNativeDomainTest {
             assertEquals(expectedOutput, result.getItem(), "output item for " + emission.sourceLine());
             assertEquals(1, result.getCount(), "output count for " + emission.sourceLine());
 
-            var matching = MaterialFormStacks.create(
-                MaterialId.parse(emission.input().components()
-                    .get(org.gt6modern.core.registry.NamespacedId.parse("gt6modern:material_id"))
-                    .replace("\"", "")),
+            // Independent expectation: the material comes from a table keyed by event id, not from
+            // the emission under test, so a row publishing the wrong End Sand would fail here.
+            String expectedMaterial = emission.eventId().contains("white_end_sand")
+                ? "gt6modern:white_end_sand" : "gt6modern:black_end_sand";
+            String oppositeMaterial = emission.eventId().contains("white_end_sand")
+                ? "gt6modern:black_end_sand" : "gt6modern:white_end_sand";
+            var matching = MaterialFormStacks.create(MaterialId.parse(expectedMaterial),
                 blockDust ? "block_dust" : "dust", 1);
             assertTrue(recipe.getIngredients().get(0).test(matching),
                 "the published ingredient must accept its own material at line " + emission.sourceLine());
@@ -116,6 +119,11 @@ class OreDictionaryFurnaceNativeDomainTest {
                 blockDust ? "block_dust" : "dust", 1);
             assertFalse(recipe.getIngredients().get(0).test(wrongMaterial),
                 "a stack carrying a different material component must be rejected at line "
+                    + emission.sourceLine());
+            var opposite = MaterialFormStacks.create(MaterialId.parse(oppositeMaterial),
+                blockDust ? "block_dust" : "dust", 1);
+            assertFalse(recipe.getIngredients().get(0).test(opposite),
+                "the published ingredient must reject the other End Sand material at line "
                     + emission.sourceLine());
             if (blockDust) blockDustRows++; else dustRows++;
         }
