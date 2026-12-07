@@ -507,6 +507,10 @@ class CompareTests(unittest.TestCase):
         self.assertEqual(code, 2)
 
 
+@unittest.skipUnless(
+    os.name == "posix",
+    "RunnerTests drives a shebang gradlew script, which needs a POSIX shell",
+)
 class RunnerTests(unittest.TestCase):
     """Runner verdict behavior via fake gradlew launchers (no Gradle invocation)."""
 
