@@ -8,7 +8,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.Map;
 import java.util.stream.Collectors;
+import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.recipe.rule.OreDictionaryFurnaceRules;
+import org.gt6modern.neoforge.item.MaterialFormStacks;
 import org.junit.jupiter.api.Test;
 
 /** #442: {@code OreDictionaryFurnaceNativeDomain} was only reachable through a smoke test. These
@@ -82,5 +84,42 @@ class OreDictionaryFurnaceNativeDomainTest {
                 assertEquals(expectedLine, emission.sourceLine(), emission.eventId());
             }
         }
+    }
+
+    @Test
+    void publishedEndSandRecipesSmeltOnlyTheirOwnMaterial() {
+        int dustRows = 0;
+        int blockDustRows = 0;
+        for (var emission : OreDictionaryFurnaceNativeDomain.emissions()) {
+            boolean endSand = emission.eventId().contains("white_end_sand")
+                || emission.eventId().contains("black_end_sand");
+            if (!endSand) continue;
+            var holder = OreDictionaryFurnaceNativeDomain.recipeFor(emission);
+            var recipe = holder.value();
+            var result = recipe.getResultItem(null);
+            boolean blockDust = emission.sourceLine() == 48;
+            var expectedOutput = blockDust
+                ? net.minecraft.world.item.Items.GLASS
+                : net.minecraft.world.item.Items.GLASS_PANE;
+            assertEquals(expectedOutput, result.getItem(), "output item for " + emission.sourceLine());
+            assertEquals(1, result.getCount(), "output count for " + emission.sourceLine());
+
+            var matching = MaterialFormStacks.create(
+                MaterialId.parse(emission.input().components()
+                    .get(org.gt6modern.core.registry.NamespacedId.parse("gt6modern:material_id"))
+                    .replace("\"", "")),
+                blockDust ? "block_dust" : "dust", 1);
+            assertTrue(recipe.getIngredients().get(0).test(matching),
+                "the published ingredient must accept its own material at line " + emission.sourceLine());
+
+            var wrongMaterial = MaterialFormStacks.create(MaterialId.gt6Modern("copper"),
+                blockDust ? "block_dust" : "dust", 1);
+            assertFalse(recipe.getIngredients().get(0).test(wrongMaterial),
+                "a stack carrying a different material component must be rejected at line "
+                    + emission.sourceLine());
+            if (blockDust) blockDustRows++; else dustRows++;
+        }
+        assertEquals(2, dustRows, "white and black End Sand dust forms (line 45)");
+        assertEquals(2, blockDustRows, "white and black End Sand block dust forms (line 48)");
     }
 }

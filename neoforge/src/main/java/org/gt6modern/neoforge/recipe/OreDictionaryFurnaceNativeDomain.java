@@ -45,18 +45,26 @@ public final class OreDictionaryFurnaceNativeDomain {
         var result = new ArrayList<NativeRecipeEdits.Operation>();
         for (OreDictionaryFurnaceRules.Emission emission : emissions()) {
             ItemStack input = toMinecraft(emission.input());
-            ItemStack output = toMinecraft(emission.output());
             Ingredient identity = exactIngredient(input);
-            var recipe = new SmeltingRecipe("gt6modern_oredict", CookingBookCategory.MISC,
-                identity, output, emission.experience(), 200);
-            var id = ResourceLocation.fromNamespaceAndPath("gt6modern",
-                "oredict/furnace/" + emission.sourceLine() + "/" + eventPath(emission.eventId()));
+            var holder = recipeFor(emission);
             result.add(editor -> {
                 if (emission.removeExisting()) editor.removeSmelting(input, identity);
-                editor.put(new RecipeHolder<>(id, recipe));
+                editor.put(holder);
             });
         }
         return List.copyOf(result);
+    }
+
+    /** The exact recipe this domain publishes for one emission; package-private so tests can
+     * execute the published ingredient and result instead of only counting emissions. */
+    static RecipeHolder<SmeltingRecipe> recipeFor(OreDictionaryFurnaceRules.Emission emission) {
+        ItemStack input = toMinecraft(emission.input());
+        ItemStack output = toMinecraft(emission.output());
+        var recipe = new SmeltingRecipe("gt6modern_oredict", CookingBookCategory.MISC,
+            exactIngredient(input), output, emission.experience(), 200);
+        var id = ResourceLocation.fromNamespaceAndPath("gt6modern",
+            "oredict/furnace/" + emission.sourceLine() + "/" + eventPath(emission.eventId()));
+        return new RecipeHolder<>(id, recipe);
     }
 
     static List<OreDictionaryFurnaceRules.Emission> emissions() {
