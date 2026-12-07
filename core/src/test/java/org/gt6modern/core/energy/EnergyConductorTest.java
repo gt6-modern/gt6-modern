@@ -2,7 +2,6 @@
 package org.gt6modern.core.energy;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
@@ -22,7 +21,7 @@ class EnergyConductorTest {
         EnergyConductionResult first = wire.transfer(
             new EnergyPacket(StarterEnergyTypes.ELECTRICITY, -32, 3), false
         );
-        assertEquals(3, wire.packetsThisTick());
+        assertEquals(3, first.packetsThisTick());
         EnergyConductionResult second = wire.transfer(
             new EnergyPacket(StarterEnergyTypes.ELECTRICITY, 32, 2), false
         );
@@ -46,11 +45,27 @@ class EnergyConductorTest {
         assertTrue(lossy.transfer(
             new EnergyPacket(StarterEnergyTypes.ELECTRICITY, 4, 1), false
         ).output().isEmpty());
-        EnergyConductionResult overLimit = axle.transfer(
-            new EnergyPacket(StarterEnergyTypes.KINETIC_ROTATION, 65, 1), false
+    }
+
+    @Test
+    void overLimitPacketsStillConductWithSegmentLossOnly() {
+        EnergyConductor lossy = new EnergyConductor(
+            StarterEnergyTypes.KINETIC_ROTATION, 64, 8, 3
         );
-        assertTrue(overLimit.output().isPresent(),
-            "D142: over-limit packets conduct normally; overload never alters a segment");
-        assertEquals(1, axle.packetsThisTick());
+        EnergyConductionResult overLimit = lossy.transfer(
+            new EnergyPacket(StarterEnergyTypes.KINETIC_ROTATION, 65, 2), false
+        );
+        assertEquals(java.util.Optional.of(
+                new EnergyPacket(StarterEnergyTypes.KINETIC_ROTATION, 62, 2)),
+            overLimit.output(), "D142: only the ordinary segment loss applies above the packet limit");
+        assertEquals(2, overLimit.packetsThisTick());
+
+        EnergyConductionResult overBandwidth = lossy.transfer(
+            new EnergyPacket(StarterEnergyTypes.KINETIC_ROTATION, 60, 9), false
+        );
+        assertEquals(java.util.Optional.of(
+                new EnergyPacket(StarterEnergyTypes.KINETIC_ROTATION, 57, 9)),
+            overBandwidth.output(), "D142: exceeding the packet bandwidth does not degrade the packet");
+        assertEquals(11, overBandwidth.packetsThisTick(), "both calls accumulate in the tick");
     }
 }
