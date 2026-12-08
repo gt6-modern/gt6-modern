@@ -1,5 +1,11 @@
 # PR 批次合并态验证（2026-12-06）
 
+> **当前快照（2026-12-08）**：73 个开放 PR **在采集时的当前 head** 重新铺树并重跑四模块——`core` **2763** / `neoforge` **2750** / `migration-tools` **423** / `localization-tools` **3** = **5939 tests / 0 failures / 0 errors**，`BUILD SUCCESSFUL in 9m 14s`。
+> 证据：`MERGED-73-HEADS.txt`（73 个当前 head）、`MERGED-73-MANIFEST.tsv`（**106** 条落盘路径）、`MERGED-73-DELETIONS.txt`（4 条）、`MERGED-73-JUNIT-SUITES-1..4.tsv`（1193 行逐 suite 导出）、`MERGED-73-BUILD-LOG.txt`（完整日志）、`MERGED-73-RUN.txt`（命令与结果）。
+> 此前 **2026-12-07 的 5886**（后经复审修复增至 5899）对应的 head 与现在不同：73 个 head 中 **22 同 / 51 变**，因此那些数字只作历史记录，不再作为当前 head 的验收证据。
+> **审查留痕的区分**：本报告中每个 PR 的 `approve` 都是**独立 codex 子代理的结论，以 PR 评论形式留痕**（`mcp__github-write__add_issue_comment`），**不是** GitHub Review API 的正式 Review；本会话未提交正式 Review，也未合并任何 PR。
+
+
 ## 范围
 
 **基线**：`main` = `5d0cdbcbf`；快照时间 2026-12-06（UTC），来源为本会话的 GitHub API 查询 `list_pull_requests(state=open, perPage=100)`，返回 70 项，编号 #615–#684。
@@ -98,7 +104,7 @@ cut -f2 /tmp/pr-files.tsv | sort | uniq -d
 | `qa/test-worldgen-audit-driver-contract.sh` | **部分**：sh 侧全部通过；ps1 侧无法运行（容器无 `pwsh`），其失败均为 `env: 'pwsh': No such file or directory` |
 | `qa/run-acceptance.sh` | 未运行：需要真实 Minecraft 客户端/服务端与 RCON 会话 |
 
-> PR 数量随时间变化：本报告中的 **70**（首轮快照，2026-12-06）、**68**（当时关闭 #669/#671 后的口径）、**73**（2026-12-07 当前）分别对应不同阶段；最终结论以 **73 个 PR / 5886 tests** 为准。
+> PR 数量与合计随时间变化：**70**（首轮快照，2026-12-06）、**68**（关闭 #669/#671 后的口径）、**73**（2026-12-07 冻结快照，**5886**）、**73**（2026-12-08 重新采集的当前快照，**5939**）分别对应不同阶段。**验收请用 2026-12-08 快照**（见文首「当前快照」）；2026-12-07 的数字只作历史记录。
 
 环境备注：`/tmp` ext4 副本不含 `.git`，依赖 git 元数据的脚本必须在挂载仓库上跑；`.gitattributes` 也需随副本复制，否则该脚本以 `cp: cannot stat` 失败。
 ## 附：工具模块全量测试（首次在容器内跑通）
@@ -121,7 +127,7 @@ cut -f2 /tmp/pr-files.tsv | sort | uniq -d
 | `:neoforge:test` | **2749** | 0 | 0 | 570 |
 | `:migration-tools:test` | **423** | 0 | 0 | 119 |
 | `:localization-tools:test` | **3** | 0 | 0 | 2 |
-| **合计** | **5886** | **0** | **0** | — |
+| **合计**（2026-12-07 冻结快照） | **5886** | **0** | **0** | — |
 
 `BUILD SUCCESSFUL in 8m 7s`。
 
@@ -284,7 +290,7 @@ grep -o '<testsuite [^>]*' <module>/build/test-results/test/TEST-*<TestClass>.xm
 
 **冻结快照的定义**：上述清单固定的是 2026-12-07 采集时 73 个开放 PR 的 head；其中 **#685 自身固定为 `cc223dc2347aa03e2a39fa9fa9cf446ba7a0fd0d`**，之后本报告新增的 10 个 `MERGED-73-*` 归档文件（HEADS / MANIFEST / DELETIONS / JUNIT 索引 / 4 个 JUNIT 分卷 / BUILD-LOG / RUN）与这些文字本身不在快照内——本报告不是被测对象，自指的归档文件不会被列进自己的清单。因此「73 个当前 head」在本节一律指这个冻结快照，不代表此后分支上的新提交。
 
-合并态 5886 的复现材料已随仓库落库：`MERGED-73-HEADS.txt`（73 个 head）、`MERGED-73-MANIFEST.tsv`（92 条「PR / head / 路径」）、`MERGED-73-DELETIONS.txt`（4 条文件系统删除：3 条 GitHub `removed` + 1 条 `renamed` 的源）、`MERGED-73-JUNIT-SUITES.tsv`（索引）+ `MERGED-73-JUNIT-SUITES-1..4.tsv`（**由 XML 逐 suite 导出**的 1193 行 tests/skipped/failures/errors/time/timestamp，按写入上限分 4 卷，合并命令见索引）、`MERGED-73-BUILD-LOG.txt`（该次运行**完整** Gradle 日志 306 行，含 `BUILD SUCCESSFUL in 7m 58s`）、`MERGED-73-RUN.txt`（命令、四模块合计与日志摘录，便于速读）。复现方式：把这 92 个文件铺到干净 `main`、删掉 `MERGED-73-DELETIONS.txt` 里那 **4** 个路径（少删任何一个，树里就会留下一个旧 datagen 产物），四模块 `--rerun-tasks` 一次跑完。
+合并态 5886 的复现材料已随仓库落库：`MERGED-73-HEADS.txt`（73 个 head）、`MERGED-73-MANIFEST.tsv`（**106** 条「PR / head / 路径」，2026-12-08 快照；2026-12-07 快照为 92 条）、`MERGED-73-DELETIONS.txt`（4 条文件系统删除：3 条 GitHub `removed` + 1 条 `renamed` 的源）、`MERGED-73-JUNIT-SUITES.tsv`（索引）+ `MERGED-73-JUNIT-SUITES-1..4.tsv`（**由 XML 逐 suite 导出**的 1193 行 tests/skipped/failures/errors/time/timestamp，按写入上限分 4 卷，合并命令见索引）、`MERGED-73-BUILD-LOG.txt`（该次运行**完整** Gradle 日志 306 行，含 `BUILD SUCCESSFUL in 7m 58s`）、`MERGED-73-RUN.txt`（命令、四模块合计与日志摘录，便于速读）。复现方式：把这 **106** 个文件铺到干净 `main`、删掉 `MERGED-73-DELETIONS.txt` 里那 **4** 个路径（少删任何一个，树里就会留下一个旧 datagen 产物），四模块 `--rerun-tasks` 一次跑完。
 
 两次运行的关系：首次（2026-12-07T09:02–09:10Z，`7m 57s`）漏删 rename 的源，树上多一个陈旧 JSON；补上第 4 条删除后在修正树上重跑，四模块计数**完全相同**（5886/0/0，`7m 58s`），说明该陈旧生成文件不参与测试计数。归档的 `MERGED-73-*` 一律取自**修正树那次运行**（`MERGED-73-JUNIT-SUITES-1..4.tsv` 的 suite 时间戳落在 2026-12-07T09:40:52Z–09:48:42Z），首次运行只作为对照记录。另有源码摘要用于排除「Java 源码被改动而计数不变」，复算命令为
 
@@ -302,7 +308,7 @@ cd <合并树> && find core/src tools neoforge/src -name '*.java' -print0 \
 | 层 | 含义 | 本报告中的例子 |
 |---|---|---|
 | A 仓库内可复核 | 只读查询即可判定真假（对照的是输入与身份，不是运行产物） | 66 行 TSV 的 `run_head_sha`/`applied_sha256s` 与 GitHub 内容比对一致（抽样 5 行已复算）；矩阵 66 行与 TSV 66 行计数相同；#663 的 10 个改动文件与其 1 重命名 + 3 删除的 datagen 效果；`MERGED-73-HEADS.txt` / `MERGED-73-MANIFEST.tsv` / `MERGED-73-DELETIONS.txt` 与 GitHub 上 73 个 head 的对应关系 |
-| B 只能重跑复现 | 输入齐全、步骤可执行，但「当时跑成功了」无法由仓库证明（归档的是派生汇总与日志，不是原始 JUnit XML） | 66 行的 `tests/failures/errors`；#615 与 5 个专项行的结果；**四模块合计 2711 / 2749 / 423 / 3 = 5886**（`MERGED-73-JUNIT-SUITES.tsv` 是逐 suite 导出，`MERGED-73-BUILD-LOG.txt` 是完整 Gradle 日志，两者都由那次运行产生，但仍属派生证据）；QA 的 attributes / marker-order / attestation / gametest-gate / client-log / phase5 / canonical-json PASS |
+| B 只能重跑复现 | 输入齐全、步骤可执行，但「当时跑成功了」无法由仓库证明（归档的是派生汇总与日志，不是原始 JUnit XML） | 66 行的 `tests/failures/errors`；#615 与 5 个专项行的结果；**四模块合计 2763 / 2750 / 423 / 3 = 5939**（2026-12-08 快照；`MERGED-73-JUNIT-SUITES.tsv` 是逐 suite 导出，`MERGED-73-BUILD-LOG.txt` 是完整 Gradle 日志，两者都由那次运行产生，但仍属派生证据）；QA 的 attributes / marker-order / attestation / gametest-gate / client-log / phase5 / canonical-json PASS |
 | C 本会话动作，不可复核 | 发生在会话里、仓库与本地 checkout 都不留痕 | PR 的创建与关闭（#669/#671/#689）、容器内全部运行、`maven.neoforged.net` 与外网访问失败、`gh` 认证失败 |
 
 换句话说：**B 层数字请当作「作者报告 + 可复现配方」，不是已独立验证的结论**；升级为 A 层只有一条路，即把原始 JUnit XML 与完整构建日志作为不经过人手转换的产物入库。合并态 5886 已于 2026-12-07T09:40–09:48Z（修正树；首次 09:02–09:10Z 那棵树多一个陈旧 datagen 产物）重跑并归档输入、逐 suite 导出与完整 Gradle 日志，但仍**留在 B 层**：上述派生文件不是原始 XML，重跑者仍需要一次 8 分钟的四模块运行来独立确认。C 层则连重跑都无法还原，只能作为叙述。
@@ -359,7 +365,7 @@ cd <合并树> && find core/src tools neoforge/src -name '*.java' -print0 \
 
 ## 结论
 
-截至 2026-12-07，**73 个开放 PR**（#615–#690）在整批合入的形态下：`core` **2711**、`neoforge` **2749**、`migration-tools` **423**、`localization-tools` **3**，合计 **5886 tests / 0 failures / 0 errors**（B 层：输入 `MERGED-73-HEADS/MANIFEST/DELETIONS`、逐 suite 导出 `MERGED-73-JUNIT-SUITES-1..4.tsv`（索引 `MERGED-73-JUNIT-SUITES.tsv`）、完整 Gradle 日志 `MERGED-73-BUILD-LOG.txt` 已归档，2026-12-07T09:40–09:48Z 重跑复现；原始 JUnit XML 未入库）。QA 方面：attributes / marker-order / attestation / gametest-gate(py) / client-log / phase5 / canonical-json 均 PASS；`test-worldgen-audit-driver-contract.sh` 仅 sh 侧 PASS（ps1 侧因容器无 `pwsh` 未测）；`run-acceptance.sh` 未运行（需真实客户端）。上述 QA 结论同为 B 层：输入与命令可复现，运行产物未落库。
+截至 2026-12-08（当前 head 快照），**73 个开放 PR**（#615–#690）在整批合入的形态下：`core` **2763**、`neoforge` **2750**、`migration-tools` **423**、`localization-tools` **3**，合计 **5939 tests / 0 failures / 0 errors**（B 层：输入 `MERGED-73-HEADS/MANIFEST/DELETIONS`、逐 suite 导出 `MERGED-73-JUNIT-SUITES-1..4.tsv`（索引 `MERGED-73-JUNIT-SUITES.tsv`）、完整 Gradle 日志 `MERGED-73-BUILD-LOG.txt` 已归档；`BUILD SUCCESSFUL in 9m 14s`，`24 actionable tasks: 24 executed`；原始 JUnit XML 未入库）。QA 方面：attributes / marker-order / attestation / gametest-gate(py) / client-log / phase5 / canonical-json 均 PASS；`test-worldgen-audit-driver-contract.sh` 仅 sh 侧 PASS（ps1 侧因容器无 `pwsh` 未测）；`run-acceptance.sh` 未运行（需真实客户端）。上述 QA 结论同为 B 层：输入与命令可复现，运行产物未落库。
 
 合并前需注意两处**在最终 73-PR 运行中发现**并已修复的阻塞，均属 #663：5 处 `343→340` 计数断言、以及 datagen 产物（1 个重命名 + 3 个删除：`f05_food_l603_gt6modern_distilled_water.json` → `f05_food_l603.json`，另 3 个带水后缀文件删除，四个旧路径全部消失）。更早一轮审计还发现 #674 的 add/add 冲突（已在 #674 内按并集重建）。
 ![](https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)
