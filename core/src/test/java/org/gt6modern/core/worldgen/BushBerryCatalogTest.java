@@ -51,11 +51,21 @@ class BushBerryCatalogTest {
     @Test
     void selectionSamplesCoordinatesHalvedAsInTheLegacySampler() {
         long seed = 12345L;
-        for (int i = 0; i < 8; i++) {
-            int x = i * 2;
-            int z = -i * 2;
-            assertEquals(BushBerryCatalog.at(seed, x, z), BushBerryCatalog.at(seed, x + 1, z + 1),
-                    "legacy samples x / 2 and z / 2, so the odd neighbour must land on the same entry");
+        // Java divides toward zero, so the pair that shares a quotient is (even, next) for
+        // non-negative values and (odd, next) for negative values: -3 / 2 == -2 / 2 == -1, while
+        // -2 / 2 == -1 but -1 / 2 == 0. The previous (x, -x) pair mixed both signs and therefore
+        // did not share its quotient at all.
+        int[][] pairs = { { 2, 3 }, { 0, 1 }, { -3, -2 }, { 10, 11 }, { -11, -10 },
+            { 300, 301 }, { -301, -300 } };
+        for (int[] pair : pairs) {
+            int first = pair[0];
+            int second = pair[1];
+            assertEquals(first / 2, second / 2,
+                "the pair must share its halved coordinate: " + first + "/" + second);
+            assertEquals(BushBerryCatalog.at(seed, first, first),
+                BushBerryCatalog.at(seed, second, second),
+                "legacy samples x / 2 and z / 2, so a neighbour in the same quotient must land"
+                    + " on the same entry: " + first + " vs " + second);
         }
     }
 
