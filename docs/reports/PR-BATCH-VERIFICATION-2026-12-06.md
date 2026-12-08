@@ -1,7 +1,8 @@
 # PR 批次合并态验证（2026-12-06）
 
-> **当前快照（2026-12-08）**：73 个开放 PR **在采集时的当前 head** 重新铺树并重跑四模块——`core` **2763** / `neoforge` **2750** / `migration-tools` **423** / `localization-tools` **3** = **5939 tests / 0 failures / 0 errors**，`BUILD SUCCESSFUL in 9m 14s`。
+> **当前快照（2026-12-08）**：73 个开放 PR **在采集时的 head** 重新铺树并重跑四模块——`core` **2763** / `neoforge` **2750** / `migration-tools` **423** / `localization-tools` **3** = **5939 tests / 0 failures / 0 errors**，`BUILD SUCCESSFUL in 9m 14s`。
 > 证据：`MERGED-73-HEADS.txt`（73 个当前 head）、`MERGED-73-MANIFEST.tsv`（**106** 条落盘路径）、`MERGED-73-DELETIONS.txt`（4 条）、`MERGED-73-JUNIT-SUITES-1..4.tsv`（1193 行逐 suite 导出）、`MERGED-73-BUILD-LOG.txt`（完整日志）、`MERGED-73-RUN.txt`（命令与结果）。
+> **自引用披露（重要）**：清单里 **72 个是各 PR 的真实当前 head**，但 **#685 自身固定为采集时的 head `eff2c7e15898fce6e772f5eb1e364a45d461e30f`**——它此后又前进了若干次提交（当前 `55ca30c48b18292481e7ec7d1c435d2876534a37`），内容只是归档与说明更新，不改变任何生产代码或测试。因此本次运行的准确表述是：**其余 72 个 PR 的当前 head + #685 自身的前一快照**，而不是「严格覆盖当前全部 73 个 head」。要用 #685 的最新 head 重跑，需要等它的归档不再变动（自指无法消除，只能声明）。
 > 此前 **2026-12-07 的 5886**（后经复审修复增至 5899）对应的 head 与现在不同：73 个 head 中 **22 同 / 51 变**，因此那些数字只作历史记录，不再作为当前 head 的验收证据。
 > **审查留痕的区分**：本报告中每个 PR 的 `approve` 都是**独立 codex 子代理的结论，以 PR 评论形式留痕**（`mcp__github-write__add_issue_comment`），**不是** GitHub Review API 的正式 Review；本会话未提交正式 Review，也未合并任何 PR。
 
