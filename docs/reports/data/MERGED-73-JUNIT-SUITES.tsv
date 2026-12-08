@@ -14,7 +14,7 @@
 合并与汇总：
 
 ```
-awk -F'\t' 'FNR>1{t+=$3; f+=$5; e+=$6; c[$1]+=$3} END{print "tests="t" failures="f" errors="e; for(m in c) print m"="c[m]}' MERGED-73-JUNIT-SUITES-{1,2,3,4}.tsv
+awk -F'\t' 'FILENAME ~ /-1\.tsv$/ && FNR==1 {next} {t+=$3; f+=$5; e+=$6; c[$1]+=$3} END{print "tests="t" failures="f" errors="e; for(m in c) print m"="c[m]}' MERGED-73-JUNIT-SUITES-{1,2,3,4}.tsv
 ```
 
 期望输出：`tests=5939 failures=0 errors=0`，分模块 `core=2763` / `neoforge=2750` / `migration-tools=423` / `localization-tools=3`。

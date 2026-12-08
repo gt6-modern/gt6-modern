@@ -38,5 +38,5 @@ BUILD SUCCESSFUL in 9m 14s
 
 ## 归档更正记录
 
-- 单文件写入上限约 50 KB，逐 suite 导出按行切成 4 卷，每卷自带表头；
+- 单文件写入上限约 50 KB，逐 suite 导出按行切成 4 卷；**仅第 1 卷含表头，第 2–4 卷为纯数据行**；
 - 早前归档里 `PR-BATCH-MERGED-73-RUN.tsv` 的「90 changed files / 3 files removed」是**更早一次**的口径；本次口径为 **106 落盘 + 4 删除**，两者不可混用。
