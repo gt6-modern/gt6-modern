@@ -1,13 +1,12 @@
-# 73-PR 合并态四模块运行记录
+# 73-PR 合并态四模块运行记录（当前 head 快照，2026-12-08）
 
-## 输入
+## 快照定义
 
-- 基底：干净 `main`@`5d0cdbcbf`（`/tmp/gt6nf`，ext4 副本，不含 `.git`）
-- 叠加：73 个开放 PR 各自**当前 head** 的改动文件，逐 PR 见 `MERGED-73-MANIFEST.tsv`（92 条唯一落盘路径）
+- 基底：干净 `main`@`5d0cdbcbf57bf9a0820f5eb80e12751eae2ab936`（`/tmp/gt6nf`，ext4 副本；`core/src`、`neoforge/src`、`tools`、`qa` 从 `/work` 重新铺成 main 状态）
+- 叠加：73 个开放 PR **在 2026-12-08 采集时的当前 head** 的改动文件，逐 PR 见 `MERGED-73-MANIFEST.tsv`（**106** 条唯一落盘路径）
 - 删除：`MERGED-73-DELETIONS.txt` 中的 **4** 条路径（= #663 的 datagen 效果：3 条 GitHub `removed` + 1 条 `renamed` 的源）
-- head 快照：`MERGED-73-HEADS.txt`（73 行）
-- 被触及路径总数：92 + 4 = **96**
-- 运行时间：2026-12-07T09:40:52Z–09:48:42Z（第二次，修正树；suite 时间戳即此区间）；首次 09:02–09:10Z 跑完后发现漏删 rename 源，见下
+- head 快照：`MERGED-73-HEADS.txt`（73 行，逐行 `pr sha`）
+- 被触及路径总数：106 + 4 = **110**
 
 ## 命令
 
@@ -16,74 +15,28 @@ GRADLE_USER_HOME=/tmp/gh ./gradlew --console=plain --no-daemon --rerun-tasks \
   :core:test :neoforge:test :migration-tools:test :localization-tools:test
 ```
 
-## 结果（修正树，2026-12-07T09:40–09:48Z 第二次运行）
+## 结果
 
 ```
-core=2711 (502 suites)
-neoforge=2749 (570 suites)
-migration-tools=423 (119 suites)
-localization-tools=3 (2 suites)
-TOTAL tests=5886 failures=0 errors=0
-BUILD SUCCESSFUL in 7m 58s
+core suites=502 tests=2763 failures=0 errors=0
+neoforge suites=570 tests=2750 failures=0 errors=0
+migration-tools suites=119 tests=423 failures=0 errors=0
+localization-tools suites=2 tests=3 failures=0 errors=0
+TOTAL tests=5939 failures=0 errors=0
+BUILD SUCCESSFUL in 9m 14s
 24 actionable tasks: 24 executed
 ```
 
-逐 suite 明细（module / suite_file / tests / skipped / failures / errors / time / timestamp，由各模块 `build/test-results/test/TEST-*.xml` 的 `<testsuite>` 属性逐条导出）：**1193 行，因单文件写入上限约 50 KB 拆成 4 卷** `MERGED-73-JUNIT-SUITES-1.tsv`（299 行）/ `-2.tsv`（300）/ `-3.tsv`（300）/ `-4.tsv`（294），索引见 `MERGED-73-JUNIT-SUITES.tsv`。分卷求和 = core 2711 / neoforge 2749 / migration-tools 423 / localization-tools 3 = 5886，failures=0 errors=0。
+逐 suite 明细：`MERGED-73-JUNIT-SUITES-1..4.tsv`（1193 行，按单文件写入上限分卷），索引见 `MERGED-73-JUNIT-SUITES.tsv`。完整 Gradle 日志：`MERGED-73-BUILD-LOG.txt`。
 
-归档更正记录：早先一次提交把这份导出写成了单文件，落在约 50 KB 截断处，只剩 core 的 473 行（2569 例）。现改为分卷，并由索引给出合并命令；仓库内任何单文件都应小于该上限，这属于工具限制而非数据缺失。
+## 与 2026-12-07 那次快照的关系
 
-完整 Gradle 日志：`MERGED-73-BUILD-LOG.txt`（306 行，含 `BUILD SUCCESSFUL in 7m 58s`）。
+这是一次**重新采集并重跑**的快照。2026-12-07 的记录（5886 / 后经复审修复增至 5899）对应的 head 与现在不同：73 个 head 中 **22 个相同、51 个已变**（各 PR 在复审修复中新增了提交）。因此：
 
-## 与首次运行的关系
+- 本目录下的 `MERGED-73-*` 文件一律描述**本快照**；
+- 2026-12-07 的数字只作为历史记录保留，不再作为「当前 73 个 head 的验收证据」。
 
-首次运行（2026-12-07T09:02–09:10Z）把 rename 的源文件留在了树里（当时 `MERGED-73-DELETIONS.txt` 只列 3 条），因此那棵树上多一个旧 JSON。修正删除清单后重跑，四模块计数**完全相同**（5886/0/0，`7m 58s` vs `7m 57s`），说明该陈旧生成文件不影响测试计数；本节与归档文件一律以**修正树的第二次运行**为准，首次运行仅作为「计数对该文件不敏感」的对照记录。
+## 归档更正记录
 
-## Gradle 输出摘录（任务行 + 结尾；完整日志见 `MERGED-73-BUILD-LOG.txt`）
-
-```
-> Task :localization-tools:processResources NO-SOURCE
-> Task :migration-tools:processResources NO-SOURCE
-> Task :localization-tools:processTestResources
-> Task :migration-tools:processTestResources
-> Task :core:processTestResources
-> Task :neoforge:processTestResources
-> Task :neoforge:writeNeoForgeTestClasspath
-> Task :core:processResources
-> Task :neoforge:generateModMetadata
-> Task :neoforge:downloadAssets
-> Task :localization-tools:compileJava
-> Task :localization-tools:classes
-> Task :neoforge:prepareNeoForgeTestFiles
-> Task :localization-tools:compileTestJava
-> Task :localization-tools:testClasses
-> Task :neoforge:createMinecraftArtifacts
-> Task :localization-tools:test
-> Task :core:compileJava
-> Task :core:classes
-> Task :core:jar
-> Task :migration-tools:compileJava
-> Task :migration-tools:classes
-> Task :migration-tools:compileTestJava
-> Task :migration-tools:testClasses
-> Task :core:compileTestJava
-> Task :core:testClasses
-> Task :neoforge:processResources
-> Task :neoforge:compileJava
-> Task :migration-tools:test
-> Task :core:test
-> Task :neoforge:compileJava
-Note: Some input files use or override a deprecated API.
-Note: Recompile with -Xlint:deprecation for details.
-Note: Some input files use unchecked or unsafe operations.
-Note: Recompile with -Xlint:unchecked for details.
-> Task :neoforge:classes
-> Task :neoforge:compileTestJava
-Note: Some input files use or override a deprecated API.
-Note: Recompile with -Xlint:deprecation for details.
-Note: /tmp/gt6nf/neoforge/src/test/java/org/gt6modern/neoforge/machine/PorcelainCupFluidPolicyBasisTest.java uses unchecked or unsafe operations.
-Note: Recompile with -Xlint:unchecked for details.
-> Task :neoforge:testClasses
-> Task :neoforge:test
-BUILD SUCCESSFUL in 7m 58s
-24 actionable tasks: 24 executed
-```
+- 单文件写入上限约 50 KB，逐 suite 导出按行切成 4 卷，每卷自带表头；
+- 早前归档里 `PR-BATCH-MERGED-73-RUN.tsv` 的「90 changed files / 3 files removed」是**更早一次**的口径；本次口径为 **106 落盘 + 4 删除**，两者不可混用。

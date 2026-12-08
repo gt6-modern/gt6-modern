@@ -1,7 +1,6 @@
-# MERGED-73 逐 suite 测试结果索引
+# MERGED-73 逐 suite 测试结果索引（当前 head 快照，2026-12-08）
 
-合并态那次运行（2026-12-07T09:40:52Z–09:48:42Z，修正树）的 `build/test-results/test/TEST-*.xml` 已按 `<testsuite>` 逐条导出，共 **1193 行**。
-由于单文件写入上限（约 50 KB）会把这份约 140 KB 的导出截断，内容按行序切成 4 卷，每卷自带表头：
+该快照的 `build/test-results/test/TEST-*.xml` 已按 `<testsuite>` 逐条导出，共 **1193 行**；因单文件写入上限（约 50 KB）按行序切成 4 卷，每卷自带表头：
 
 | 文件 | 数据行 |
 |---|---|
@@ -18,14 +17,4 @@
 awk -F'\t' 'FNR>1{t+=$3; f+=$5; e+=$6; c[$1]+=$3} END{print "tests="t" failures="f" errors="e; for(m in c) print m"="c[m]}' MERGED-73-JUNIT-SUITES-{1,2,3,4}.tsv
 ```
 
-不要在 `tail` 多文件模式里做汇总——`tail -n +2 a b c d` 会插入 `==> 文件 <==` 头行并污染输出；上面的 `awk FNR>1` 直接读多文件，也顺带处理各卷末行无换行的情况。
-
-期望输出（2026-12-07 实跑核对）：
-
-```
-tests=5886 failures=0 errors=0
-localization-tools=3
-neoforge=2749
-migration-tools=423
-core=2711
-```
+期望输出：`tests=5939 failures=0 errors=0`，分模块 `core=2763` / `neoforge=2750` / `migration-tools=423` / `localization-tools=3`。
