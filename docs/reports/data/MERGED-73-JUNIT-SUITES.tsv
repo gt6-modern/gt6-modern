@@ -1,6 +1,6 @@
-# MERGED-73 逐 suite 测试结果索引（当前 head 快照，2026-12-08）
+# MERGED-73 逐 suite 测试结果索引（2026-12-08；72 个当前 head + #685 自身前一快照）
 
-该快照的 `build/test-results/test/TEST-*.xml` 已按 `<testsuite>` 逐条导出，共 **1193 行**；因单文件写入上限（约 50 KB）按行序切成 4 卷，每卷自带表头：
+该快照的 `build/test-results/test/TEST-*.xml` 已按 `<testsuite>` 逐条导出，共 **1193 行**；因单文件写入上限（约 50 KB）按行序切成 4 卷；**仅第 1 卷含表头，第 2–4 卷为纯数据行**：
 
 | 文件 | 数据行 |
 |---|---|

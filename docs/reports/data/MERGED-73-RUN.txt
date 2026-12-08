@@ -1,9 +1,9 @@
-# 73-PR 合并态四模块运行记录（当前 head 快照，2026-12-08）
+# 73-PR 合并态四模块运行记录（2026-12-08；72 个当前 head + #685 自身前一快照）
 
 ## 快照定义
 
 - 基底：干净 `main`@`5d0cdbcbf57bf9a0820f5eb80e12751eae2ab936`（`/tmp/gt6nf`，ext4 副本；`core/src`、`neoforge/src`、`tools`、`qa` 从 `/work` 重新铺成 main 状态）
-- 叠加：73 个开放 PR **在 2026-12-08 采集时的当前 head** 的改动文件，逐 PR 见 `MERGED-73-MANIFEST.tsv`（**106** 条唯一落盘路径）
+- 叠加：73 个开放 PR 的改动文件，其中 **72 个取 2026-12-08 采集时的当前 head**、**#685 取它当时的前一快照 `eff2c7e…`**（其后提交仅涉及归档与说明，不含生产代码或测试）；逐 PR 见 `MERGED-73-MANIFEST.tsv`（**106** 条唯一落盘路径）
 - 删除：`MERGED-73-DELETIONS.txt` 中的 **4** 条路径（= #663 的 datagen 效果：3 条 GitHub `removed` + 1 条 `renamed` 的源）
 - head 快照：`MERGED-73-HEADS.txt`（73 行，逐行 `pr sha`）
 - 被触及路径总数：106 + 4 = **110**
