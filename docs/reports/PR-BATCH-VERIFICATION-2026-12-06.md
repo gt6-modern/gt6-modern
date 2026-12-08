@@ -132,7 +132,7 @@ cut -f2 /tmp/pr-files.tsv | sort | uniq -d
 
 `BUILD SUCCESSFUL in 8m 7s`。
 
-**2026-12-07 复核（Round 165，早期快照；当前归档口径为 92 条落盘路径 + 4 条删除，见 `MERGED-73-DELETIONS.txt`）**：按同样方式从 73 个开放 PR 的当前 head 重新取回 90 个改动文件（当时只删了 3 个 L603 旧产物，漏掉 rename 的源，故该次树上多留一个陈旧 JSON）落到 `main`@`5d0cdbcbf` 的 ext4 树上，四模块 `--rerun-tasks` 再跑一次，得到**同数**：`:core` 2711/502、`:neoforge` 2749/570、`:migration-tools` 423/119、`:localization-tools` 3/2，合计 **5886 / 0 / 0**，`BUILD SUCCESSFUL in 8m 11s`。该次运行的树对 `core/src`、`tools`、`neoforge/src` 全部 2965 个 `.java` 排序后取 sha256 摘要为 `70cdf72e…`，逐模块计数与命令行一并留在 [`docs/reports/data/PR-BATCH-MERGED-73-RUN.tsv`](data/PR-BATCH-MERGED-73-RUN.tsv)，任何人在同样树上重跑可复现这两个数字。
+**2026-12-07 复核（Round 165，早期快照；当时口径为 90 条落盘路径 + 3 条删除，现口径已变为 106 + 4，见 `MERGED-73-MANIFEST.tsv` / `MERGED-73-DELETIONS.txt`）**：按同样方式从 73 个开放 PR 的当前 head 重新取回 90 个改动文件（当时只删了 3 个 L603 旧产物，漏掉 rename 的源，故该次树上多留一个陈旧 JSON）落到 `main`@`5d0cdbcbf` 的 ext4 树上，四模块 `--rerun-tasks` 再跑一次，得到**同数**：`:core` 2711/502、`:neoforge` 2749/570、`:migration-tools` 423/119、`:localization-tools` 3/2，合计 **5886 / 0 / 0**，`BUILD SUCCESSFUL in 8m 11s`。该次运行的树对 `core/src`、`tools`、`neoforge/src` 全部 2965 个 `.java` 排序后取 sha256 摘要为 `70cdf72e…`，逐模块计数与命令行一并留在 [`docs/reports/data/PR-BATCH-MERGED-73-RUN.tsv`](data/PR-BATCH-MERGED-73-RUN.tsv)，任何人在同样树上重跑可复现这两个数字。
 
 验证过程中发现并修复的两处合并阻塞：
 1. #663 的 L603 语义修正使流体配方总数 343→340，`main` 上 4 个测试类的 5 处断言需同步（已在 #663 内更新）；
