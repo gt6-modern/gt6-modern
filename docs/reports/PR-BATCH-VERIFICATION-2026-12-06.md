@@ -289,7 +289,9 @@ grep -o '<testsuite [^>]*' <module>/build/test-results/test/TEST-*<TestClass>.xm
 | #690 | 不跑 Java：`cd qa && python3 -m unittest discover -s tests`（83 OK，skipped=8，即本 PR 让 8 个 `RunnerTests` 在非 POSIX 上跳过） |
 | #674 / #676 | 模块为 `:migration-tools:test` |
 
-**冻结快照的定义**：上述清单固定的是 2026-12-07 采集时 73 个开放 PR 的 head；其中 **#685 自身固定为 `cc223dc2347aa03e2a39fa9fa9cf446ba7a0fd0d`**，之后本报告新增的 10 个 `MERGED-73-*` 归档文件（HEADS / MANIFEST / DELETIONS / JUNIT 索引 / 4 个 JUNIT 分卷 / BUILD-LOG / RUN）与这些文字本身不在快照内——本报告不是被测对象，自指的归档文件不会被列进自己的清单。因此「73 个当前 head」在本节一律指这个冻结快照，不代表此后分支上的新提交。
+**快照的定义**：当前归档（`MERGED-73-*`，见第 3–5 行）固定的是 **2026-12-08 采集时 73 个开放 PR 的 head**，其中其余 72 个是各自当时的真实 head、**#685 自身固定为 `eff2c7e15898fce6e772f5eb1e364a45d461e30f`**；本报告此后新增的 10 个 `MERGED-73-*` 归档文件（HEADS / MANIFEST / DELETIONS / JUNIT 索引 / 4 个 JUNIT 分卷 / BUILD-LOG / RUN）与这些文字本身不在快照内——本报告不是被测对象，自指的归档文件不会被列进自己的清单，其后续提交也不改变任何生产代码或测试。
+
+作为对照，**2026-12-07 的冻结快照**（那次运行时 #685 固定为 `cc223dc2347aa03e2a39fa9fa9cf446ba7a0fd0d`）**已不保留归档产物**，只留下 `PR-BATCH-MERGED-73-RUN.tsv` 这条历史记录；它的数字（5886）与口径（92+4、`7m 58s`）只作追溯，不用于当前验收。提交。
 
 **历史快照（2026-12-07，5886）没有以 `MERGED-73-*` 文件形式保留。** 这批文件现在记录的是 **2026-12-08 的 5939 运行**（72 个当前 head + #685 自身前一快照、106 条落盘路径 + 4 条删除、`BUILD SUCCESSFUL in 9m 14s`），因此不能用来证明 5886。
 
