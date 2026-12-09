@@ -87,7 +87,7 @@ done > /tmp/pr-files.tsv
 cut -f2 /tmp/pr-files.tsv | sort | uniq -d
 ```
 
-2026-12-07 复测（当前 73 个开放 PR）：**73 个 PR、0 个重叠路径**。路径总数的口径见下：早期快照记作 93 条（90 条落盘路径 + 3 条删除），2026-12-07 归档复现用的口径是**冻结快照**（见下）下的 **92 条落盘路径 + 4 条文件系统删除 = 96 条被触及路径**（92 比早期的 90 多出的 2 条正是 #685 在当时 head 上新增的两个数据文件；4 条删除中 3 条是 GitHub 的 `removed`，第 4 条是 `renamed` 的源，见 `MERGED-73-DELETIONS.txt` 头部说明）。此前用同一方法发现 #669 与 #674 修改同一文件（已在 #674 内合并处理并关闭 #669）。
+2026-12-07 复核（**当时** 73 个开放 PR；本节口径已过时，**当前的落盘路径为 106 条**，见第 3–5 行与第 292 行）：**73 个 PR、0 个重叠路径**。路径总数口径的历史沿革：早期快照 93 条（90 条落盘路径 + 3 条删除），**2026-12-07 当时**的复现口径为 **92 条落盘路径 + 4 条文件系统删除 = 96 条被触及路径**（92 比早期的 90 多出的 2 条正是 #685 在当时 head 上新增的两个数据文件；4 条删除中 3 条是 GitHub 的 `removed`，第 4 条是 `renamed` 的源，见 `MERGED-73-DELETIONS.txt` 头部说明）。此前用同一方法发现 #669 与 #674 修改同一文件（已在 #674 内合并处理并关闭 #669）。
 ## 附：可离线运行的 QA 脚本核查
 
 容器内（JDK 21，`git 2.53.0`、`libjson-perl` 安装后）：
@@ -282,7 +282,7 @@ grep -o '<testsuite [^>]*' <module>/build/test-results/test/TEST-*<TestClass>.xm
 
 | 行 | 运行方式 |
 |---|---|
-| #663 | 该 PR 自身只有 **10** 个改动文件（5 个 Java 修改 / 1 个 Java 测试新增 / 1 个 datagen JSON 重命名 / 3 个 datagen JSON 删除，见 `pull_request_read method:get_files`），不是合并态的 92 条落盘路径：应用这 10 个后 `--rerun-tasks :core:test`（2445/0）与 `:neoforge:runData` + `:neoforge:test`（28/0）；它同时改生产源码、既有断言与生成 JSON，故单列 |
+| #663 | 该 PR 自身只有 **10** 个改动文件（5 个 Java 修改 / 1 个 Java 测试新增 / 1 个 datagen JSON 重命名 / 3 个 datagen JSON 删除，见 `pull_request_read method:get_files`），不是合并态**当时**的 92 条落盘路径（现为 106 条）：应用这 10 个后 `--rerun-tasks :core:test`（2445/0）与 `:neoforge:runData` + `:neoforge:test`（28/0）；它同时改生产源码、既有断言与生成 JSON，故单列 |
 | #686 | 应用后 `:core:test` 跑三个类：`EnergyConductorTest`(3)、`NativeTransportRuntimeTest`(6)、`CatalogTransportTickBudgetResetTest`(2) |
 | #687 | 模块为 `:neoforge:test`，过滤器 `*OreDictionaryFurnaceNativeDomainTest`（5/0） |
 | #688 | 只替换 `CoalFamilyMaterials`/`StoneLayerMaterials` 与两个既有测试，跑 `:core:test` 全量（2441/0，与基线同数） |
@@ -295,7 +295,7 @@ grep -o '<testsuite [^>]*' <module>/build/test-results/test/TEST-*<TestClass>.xm
 
 当前 `MERGED-73-*` 的复现方式：把这 **106** 个文件铺到干净 `main`、删掉 `MERGED-73-DELETIONS.txt` 里那 **4** 个路径，四模块 `--rerun-tasks` 一次跑完；导出与汇总命令见 `MERGED-73-JUNIT-SUITES.tsv` 索引。
 
-两次运行的关系：首次（2026-12-07T09:02–09:10Z，`7m 57s`）漏删 rename 的源，树上多一个陈旧 JSON；补上第 4 条删除后在修正树上重跑，四模块计数**完全相同**（5886/0/0，`7m 58s`），说明该陈旧生成文件不参与测试计数。这两个 2026-12-07 的时间点只作历史对照：**当前**归档的 `MERGED-73-JUNIT-SUITES-1..4.tsv` 的 suite 时间戳落在 **2026-12-08T00:39:36Z–00:48:38Z**（即 5939 那次），与上面的历史记录不是同一批产物。另有源码摘要用于排除「Java 源码被改动而计数不变」，复算命令为
+两次运行的关系（**均为 2026-12-07 的历史对照**，不是当前归档的产生过程）：首次（2026-12-07T09:02–09:10Z，`7m 57s`）漏删 rename 的源，树上多一个陈旧 JSON；补上第 4 条删除后在修正树上重跑，四模块计数**完全相同**（5886/0/0，`7m 58s`），说明该陈旧生成文件不参与测试计数。这两个 2026-12-07 的时间点只作历史对照：**当前**归档的 `MERGED-73-JUNIT-SUITES-1..4.tsv` 的 suite 时间戳落在 **2026-12-08T00:39:36Z–00:48:38Z**（即 5939 那次），与上面的历史记录不是同一批产物。另有源码摘要用于排除「Java 源码被改动而计数不变」，复算命令为
 
 ```
 cd <合并树> && find core/src tools neoforge/src -name '*.java' -print0 \
