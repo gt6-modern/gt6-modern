@@ -100,4 +100,4 @@ class FoodFishCompositionTest {
                 MaterialAmount.ofWholeFraction(oil, 1)));
     }
 
-}}
+}
