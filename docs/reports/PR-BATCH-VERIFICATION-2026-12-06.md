@@ -291,9 +291,7 @@ grep -o '<testsuite [^>]*' <module>/build/test-results/test/TEST-*<TestClass>.xm
 
 **快照的定义**：当前归档（`MERGED-73-*`，见第 3–5 行）固定的是 **2026-12-08 采集时 73 个开放 PR 的 head**，其中其余 72 个是各自当时的真实 head、**#685 自身固定为第 5 行所述的采集时 head（其完整 SHA 只在该处声明一次）**；本报告此后新增的 10 个 `MERGED-73-*` 归档文件（HEADS / MANIFEST / DELETIONS / JUNIT 索引 / 4 个 JUNIT 分卷 / BUILD-LOG / RUN）与这些文字本身不在快照内——本报告不是被测对象，自指的归档文件不会被列进自己的清单，其后续提交也不改变任何生产代码或测试。
 
-作为对照，**2026-12-07 的冻结快照**（那次运行时 #685 固定为 `cc223dc2347aa03e2a39fa9fa9cf446ba7a0fd0d`）**已不保留归档产物**，只留下 `PR-BATCH-MERGED-73-RUN.tsv` 这条历史记录；它的数字（5886）与口径（92+4、`7m 58s`）只作追溯，不用于当前验收。
-
-2026-12-07 那次运行（92 条落盘路径 + 4 条删除、`7m 58s`）只保留一条**历史记录**：`docs/reports/data/PR-BATCH-MERGED-73-RUN.tsv`（该文件头部已标注「已被取代的历史快照」）。两者口径不同，不可混用。
+作为对照，**2026-12-07 的冻结快照**（那次运行时 #685 固定为 `cc223dc2347aa03e2a39fa9fa9cf446ba7a0fd0d`；口径 92 条落盘路径 + 4 条删除、`7m 58s`、5886 tests）**已不保留归档产物**，只留下 `docs/reports/data/PR-BATCH-MERGED-73-RUN.tsv` 这一条历史记录（文件头部已标注「已被取代的历史快照」）。它与当前归档口径不同，只作追溯，不用于当前验收。
 
 当前 `MERGED-73-*` 的复现方式：把这 **106** 个文件铺到干净 `main`、删掉 `MERGED-73-DELETIONS.txt` 里那 **4** 个路径，四模块 `--rerun-tasks` 一次跑完；导出与汇总命令见 `MERGED-73-JUNIT-SUITES.tsv` 索引。
 
