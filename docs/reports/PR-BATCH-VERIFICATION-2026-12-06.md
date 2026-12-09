@@ -1,4 +1,4 @@
-# PR 批次合并态验证（2026-12-06）
+# PR 批次合并态验证（起稿 2026-12-06；当前快照 2026-12-08）
 
 > **当前快照（2026-12-08）**：73 个开放 PR 按采集时的 head 重新铺树并重跑四模块（其中 **#685 自身取前一快照**，见下）——`core` **2763** / `neoforge` **2750** / `migration-tools` **423** / `localization-tools` **3** = **5939 tests / 0 failures / 0 errors**，`BUILD SUCCESSFUL in 9m 14s`。
 > 证据：`MERGED-73-HEADS.txt`（**72 个当前 head + #685 自身前一快照**）、`MERGED-73-MANIFEST.tsv`（**106** 条落盘路径）、`MERGED-73-DELETIONS.txt`（4 条）、`MERGED-73-JUNIT-SUITES-1..4.tsv`（1193 行逐 suite 导出）、`MERGED-73-BUILD-LOG.txt`（完整日志）、`MERGED-73-RUN.txt`（命令与结果）。
@@ -289,7 +289,7 @@ grep -o '<testsuite [^>]*' <module>/build/test-results/test/TEST-*<TestClass>.xm
 | #690 | 不跑 Java：`cd qa && python3 -m unittest discover -s tests`（83 OK，skipped=8，即本 PR 让 8 个 `RunnerTests` 在非 POSIX 上跳过） |
 | #674 / #676 | 模块为 `:migration-tools:test` |
 
-**快照的定义**：当前归档（`MERGED-73-*`，见第 3–5 行）固定的是 **2026-12-08 采集时 73 个开放 PR 的 head**，其中其余 72 个是各自当时的真实 head、**#685 自身固定为 `eff2c7e15898fce6e772f5eb1e364a45d461e30f`**；本报告此后新增的 10 个 `MERGED-73-*` 归档文件（HEADS / MANIFEST / DELETIONS / JUNIT 索引 / 4 个 JUNIT 分卷 / BUILD-LOG / RUN）与这些文字本身不在快照内——本报告不是被测对象，自指的归档文件不会被列进自己的清单，其后续提交也不改变任何生产代码或测试。
+**快照的定义**：当前归档（`MERGED-73-*`，见第 3–5 行）固定的是 **2026-12-08 采集时 73 个开放 PR 的 head**，其中其余 72 个是各自当时的真实 head、**#685 自身固定为第 5 行所述的采集时 head（其完整 SHA 只在该处声明一次）**；本报告此后新增的 10 个 `MERGED-73-*` 归档文件（HEADS / MANIFEST / DELETIONS / JUNIT 索引 / 4 个 JUNIT 分卷 / BUILD-LOG / RUN）与这些文字本身不在快照内——本报告不是被测对象，自指的归档文件不会被列进自己的清单，其后续提交也不改变任何生产代码或测试。
 
 作为对照，**2026-12-07 的冻结快照**（那次运行时 #685 固定为 `cc223dc2347aa03e2a39fa9fa9cf446ba7a0fd0d`）**已不保留归档产物**，只留下 `PR-BATCH-MERGED-73-RUN.tsv` 这条历史记录；它的数字（5886）与口径（92+4、`7m 58s`）只作追溯，不用于当前验收。
 
