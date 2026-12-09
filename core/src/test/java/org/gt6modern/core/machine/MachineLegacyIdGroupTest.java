@@ -13,23 +13,55 @@ import org.junit.jupiter.api.Test;
  * tables that single out specialized machine families (ISSUE-180) and the family+id match used
  * by the platform binding. */
 class MachineLegacyIdGroupTest {
+    // Literal expectation per group: every family and every legacy id is spelled out, so an id
+    // removed, added or changed on the production table fails here instead of passing a
+    // non-emptiness check.
+    private static final java.util.Map<MachineLegacyIdGroup, String> EXPECTED = java.util.Map.ofEntries(
+            java.util.Map.entry(MachineLegacyIdGroup.MEASURING_POT, "FLUID_TANK 32077,32738,32743,32744"),
+            java.util.Map.entry(MachineLegacyIdGroup.BAROMETER_GAS_CYLINDER, "FLUID_TANK 32055,32056,32057,32078"),
+            java.util.Map.entry(MachineLegacyIdGroup.PORCELAIN_CUP, "FLUID_TANK 32739"),
+            java.util.Map.entry(MachineLegacyIdGroup.CERAMIC_JUG, "FLUID_TANK 32740"),
+            java.util.Map.entry(MachineLegacyIdGroup.THERMOS, "FLUID_TANK 32737"),
+            java.util.Map.entry(MachineLegacyIdGroup.BRONZE_DRUM, "FLUID_TANK 32064,32102,32716"),
+            java.util.Map.entry(MachineLegacyIdGroup.ROTATIONAL_PUMP, "FLUID_PUMP 16001,16002,16003,16004"),
+            java.util.Map.entry(MachineLegacyIdGroup.HAND_CRANK, "PLACEABLE 32111"),
+            java.util.Map.entry(MachineLegacyIdGroup.FLUID_TAP, "PLACEABLE 32080,32728,32729,32730,32731,32732"),
+            java.util.Map.entry(MachineLegacyIdGroup.FLUID_NOZZLE, "PLACEABLE 32079,32746,32747,32748,32749,32750"),
+            java.util.Map.entry(MachineLegacyIdGroup.FLUID_FUNNEL, "PLACEABLE 32081,32723,32724,32725,32726,32727"),
+            java.util.Map.entry(MachineLegacyIdGroup.FLUID_CAP_NOZZLE, "PLACEABLE 32058,32059,32060,32061,32062,32082"));
+
     @Test
-    void everyGroupHasFamilyAndImmutableIdSet() {
+    void everyGroupMatchesItsLiteralFamilyAndIdSet() {
+        assertEquals(MachineLegacyIdGroup.values().length, EXPECTED.size(),
+                "the literal table covers every group exactly once");
         for (MachineLegacyIdGroup group : MachineLegacyIdGroup.values()) {
-            assertNotNull(group.family(), group.name());
-            assertFalse(group.legacyIds().isEmpty(), group.name());
-            assertThrows(UnsupportedOperationException.class,
-                    () -> group.legacyIds().add(0), group.name());
+            String expected = EXPECTED.get(group);
+            assertNotNull(expected, "missing literal expectation for " + group.name());
+            String[] parts = expected.split(" ", 2);
+            String ids = parts[1];
+            assertEquals(MachineFamily.valueOf(parts[0]), group.family(),
+                    group.name() + " family");
+            var expectedIds = new java.util.TreeSet<Integer>();
+            for (String id : ids.split(",")) expectedIds.add(Integer.valueOf(id));
+            assertEquals(expectedIds, new java.util.TreeSet<>(group.legacyIds()),
+                    group.name() + " legacy id set");
         }
     }
 
     @Test
+    void everyGroupHasAnImmutableIdSet() {
+        for (MachineLegacyIdGroup group : MachineLegacyIdGroup.values()) {
+            assertThrows(UnsupportedOperationException.class,
+                    () -> group.legacyIds().add(0), group.name() + " ids are immutable");
+        }
+    }
+    @Test
     void knownIdsAndFamiliesAreStable() {
-        assertEquals(MachineFamily.FLUID_TANK, MachineLegacyIdGroup.BRONZE_DRUM.family());
+        assertEquals(MachineFamily.FLUID_TANK, MachineLegacyIdGroup.BRONZE_DRUM.family(), "bronze drum family");
         assertTrue(MachineLegacyIdGroup.BRONZE_DRUM.legacyIds().containsAll(java.util.Set.of(32102, 32064, 32716)));
-        assertEquals(MachineFamily.FLUID_PUMP, MachineLegacyIdGroup.ROTATIONAL_PUMP.family());
+        assertEquals(MachineFamily.FLUID_PUMP, MachineLegacyIdGroup.ROTATIONAL_PUMP.family(), "rotational pump family");
         assertTrue(MachineLegacyIdGroup.ROTATIONAL_PUMP.legacyIds().containsAll(java.util.Set.of(16001, 16002, 16003, 16004)));
-        assertEquals(MachineFamily.PLACEABLE, MachineLegacyIdGroup.HAND_CRANK.family());
+        assertEquals(MachineFamily.PLACEABLE, MachineLegacyIdGroup.HAND_CRANK.family(), "hand crank family");
         assertEquals(java.util.Set.of(32111), MachineLegacyIdGroup.HAND_CRANK.legacyIds());
     }
 
