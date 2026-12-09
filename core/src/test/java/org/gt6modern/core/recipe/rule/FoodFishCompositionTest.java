@@ -69,15 +69,35 @@ class FoodFishCompositionTest {
 
     @Test
     void vanillaTableHasTheFourMetadataFishAndIsImmutable() {
-        assertEquals(4, FoodFishComposition.vanilla().size());
-        var cod = FoodFishComposition.vanilla().get(NamespacedId.parse("minecraft:cod"));
-        assertEquals(List.of(FISH_RAW, BONE, FISH_OIL),
-                cod.stream().map(FoodFishComposition.Component::material).toList());
-        assertEquals(MaterialAmount.ofWholeFraction(2, 1), cod.get(0).amount());
-        assertEquals(MaterialAmount.ofWholeFraction(1, 9), cod.get(1).amount());
-        assertEquals(MaterialAmount.ONE_WHOLE,
-                FoodFishComposition.vanilla().get(NamespacedId.parse("minecraft:pufferfish")).get(0).amount());
+        // Every entry is pinned literally: a count plus two spot checks would let salmon and
+        // tropical fish change identity or quantity unnoticed.
+        var expected = new java.util.LinkedHashMap<NamespacedId, List<FoodFishComposition.Component>>();
+        expected.put(NamespacedId.parse("minecraft:cod"), fish(2, 1, 9, 2));
+        expected.put(NamespacedId.parse("minecraft:salmon"), fish(2, 1, 9, 4));
+        expected.put(NamespacedId.parse("minecraft:tropical_fish"), fish(2, 1, 9, 1));
+        expected.put(NamespacedId.parse("minecraft:pufferfish"), fish(1, 1, 3, 1));
+        assertEquals(List.copyOf(expected.keySet()), List.copyOf(FoodFishComposition.vanilla().keySet()),
+                "the vanilla table binds exactly these four fish, in this order");
+        for (var entry : expected.entrySet()) {
+            String where = entry.getKey().toString();
+            assertEquals(entry.getValue(), FoodFishComposition.vanilla().get(entry.getKey()),
+                "full component list for " + where + " (materials in order, then whole/frac amounts)");
+        }
         assertThrows(UnsupportedOperationException.class,
-                () -> FoodFishComposition.vanilla().put(NamespacedId.parse("minecraft:cake"), List.of()));
+                () -> FoodFishComposition.vanilla().put(NamespacedId.parse("minecraft:cake"), List.of()),
+                "the vanilla table is unmodifiable");
     }
-}
+
+    /** Literal expectation built without calling the production {@code fish(...)} helper. */
+    private static List<FoodFishComposition.Component> fish(
+            long flesh, long fleshDenominator, long boneDenominator, long oil) {
+        return List.of(
+            new FoodFishComposition.Component(FISH_RAW,
+                MaterialAmount.ofWholeFraction(flesh, fleshDenominator)),
+            new FoodFishComposition.Component(BONE,
+                MaterialAmount.ofWholeFraction(1, boneDenominator)),
+            new FoodFishComposition.Component(FISH_OIL,
+                MaterialAmount.ofWholeFraction(oil, 1)));
+    }
+
+}}
