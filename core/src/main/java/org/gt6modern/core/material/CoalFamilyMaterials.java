@@ -20,7 +20,7 @@ import java.util.Set;
  * <p>{@code MT.Coal}/{@code MT.CoalCoke} reference the legacy {@code C.mBoilingPoint}
  * argument, resolved to 4300 K from the pinned carbon definition (MT.java L392,
  * {@code carbon()}: melting 3800, boiling 4300). Composition components reference
- * not-yet-registered materials (carbon/water/dark_ash/calcium_carbonate/milky_quartz/clay)
+ * not-yet-registered materials (carbon/water/dark_ashes/calcium_carbonate/milky_quartz/clay)
  * following the D081 precedent that components are owned by their own batches.</p>
  */
 public final class CoalFamilyMaterials {
@@ -78,7 +78,7 @@ public final class CoalFamilyMaterials {
         List.of(
             new MaterialComponent(MaterialId.gt6Modern("carbon"), 2),
             new MaterialComponent(MaterialId.gt6Modern("water"), 4),
-            new MaterialComponent(MaterialId.gt6Modern("dark_ash"), 1)
+            new MaterialComponent(MaterialId.gt6Modern("dark_ashes"), 1)
         )
     );
 
@@ -97,7 +97,7 @@ public final class CoalFamilyMaterials {
         ),
         List.of(
             new MaterialComponent(MaterialId.gt6Modern("carbon"), 2),
-            new MaterialComponent(MaterialId.gt6Modern("dark_ash"), 1)
+            new MaterialComponent(MaterialId.gt6Modern("dark_ashes"), 1)
         )
     );
 

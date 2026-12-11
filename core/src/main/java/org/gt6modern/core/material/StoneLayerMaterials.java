@@ -44,7 +44,7 @@ public final class StoneLayerMaterials {
             new MaterialComponent(MaterialId.gt6Modern("peridot"), 1),
             new MaterialComponent(MaterialId.gt6Modern("calcium_carbonate"), 3),
             new MaterialComponent(MaterialId.gt6Modern("flint"), 8),
-            new MaterialComponent(MaterialId.gt6Modern("dark_ash"), 4)
+            new MaterialComponent(MaterialId.gt6Modern("dark_ashes"), 4)
         )
     );
 
