@@ -45,18 +45,26 @@ public final class OreDictionaryFurnaceNativeDomain {
         var result = new ArrayList<NativeRecipeEdits.Operation>();
         for (OreDictionaryFurnaceRules.Emission emission : emissions()) {
             ItemStack input = toMinecraft(emission.input());
-            ItemStack output = toMinecraft(emission.output());
             Ingredient identity = exactIngredient(input);
-            var recipe = new SmeltingRecipe("gt6modern_oredict", CookingBookCategory.MISC,
-                identity, output, emission.experience(), 200);
-            var id = ResourceLocation.fromNamespaceAndPath("gt6modern",
-                "oredict/furnace/" + emission.sourceLine() + "/" + eventPath(emission.eventId()));
+            var holder = recipeFor(emission);
             result.add(editor -> {
                 if (emission.removeExisting()) editor.removeSmelting(input, identity);
-                editor.put(new RecipeHolder<>(id, recipe));
+                editor.put(holder);
             });
         }
         return List.copyOf(result);
+    }
+
+    /** The exact recipe this domain publishes for one emission; package-private so tests can
+     * execute the published ingredient and result instead of only counting emissions. */
+    static RecipeHolder<SmeltingRecipe> recipeFor(OreDictionaryFurnaceRules.Emission emission) {
+        ItemStack input = toMinecraft(emission.input());
+        ItemStack output = toMinecraft(emission.output());
+        var recipe = new SmeltingRecipe("gt6modern_oredict", CookingBookCategory.MISC,
+            exactIngredient(input), output, emission.experience(), 200);
+        var id = ResourceLocation.fromNamespaceAndPath("gt6modern",
+            "oredict/furnace/" + emission.sourceLine() + "/" + eventPath(emission.eventId()));
+        return new RecipeHolder<>(id, recipe);
     }
 
     static List<OreDictionaryFurnaceRules.Emission> emissions() {
@@ -67,13 +75,13 @@ public final class OreDictionaryFurnaceNativeDomain {
         registerForms(registry, "dustGlass", "glass", "dust");
         registerForms(registry, "dustSand", "sand", "dust");
         registerForms(registry, "dustRedSand", "red_sand", "dust");
-        registerForms(registry, "dustEndSandWhite", "end_sand_white", "dust");
-        registerForms(registry, "dustEndSandBlack", "end_sand_black", "dust");
+        registerForms(registry, "dustEndSandWhite", "white_end_sand", "dust");
+        registerForms(registry, "dustEndSandBlack", "black_end_sand", "dust");
         registerForms(registry, "blockDustGlass", "glass", "block_dust");
         registerForms(registry, "blockDustSand", "sand", "block_dust");
         registerForms(registry, "blockDustRedSand", "red_sand", "block_dust");
-        registerForms(registry, "blockDustEndSandWhite", "end_sand_white", "block_dust");
-        registerForms(registry, "blockDustEndSandBlack", "end_sand_black", "block_dust");
+        registerForms(registry, "blockDustEndSandWhite", "white_end_sand", "block_dust");
+        registerForms(registry, "blockDustEndSandBlack", "black_end_sand", "block_dust");
         registerForms(registry, "dustStone", "stone", "dust");
         registerForms(registry, "blockDustStone", "stone", "block_dust");
         registerForms(registry, "blockDustConcrete", "concrete", "block_dust");
