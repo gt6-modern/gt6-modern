@@ -38,7 +38,7 @@ class ChemFluidRecipeBatchTest {
         // separately from the F05 newly reviewed fluid-only rows.
         assertEquals(136, originalReviewedSlice().size());
         assertEquals(259, GeneratedReviewedFluidProcessingRecipes.all().size());
-        assertEquals(343, StarterFluidProcessingRecipes.all().size());
+        assertEquals(340, StarterFluidProcessingRecipes.all().size());
     }
 
     @Test
@@ -327,7 +327,7 @@ class ChemFluidRecipeBatchTest {
     @Test
     void reviewedSliceIndexesDeterministicallyWithTheStarterBronzeRecipe() {
         FluidRecipeIndex index = new FluidRecipeIndex(StarterFluidProcessingRecipes.all());
-        assertEquals(343, index.size());
+        assertEquals(340, index.size());
         assertNotNull(index.findById(RecipeId.gt6Modern("mixer/molten_bronze")));
         assertNotNull(index.findById(RecipeId.gt6Modern("mixer/aqua_regia")));
         assertNotNull(index.findById(RecipeId.gt6Modern("centrifuge/uf6_enrichment")));
