@@ -5,12 +5,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 /** Whole-packet KU receiver with explicit packet window, capacity and phase. */
-public final class KineticEnergyBuffer {
-    private final long minimumPacketSize;
-    private final long recommendedPacketSize;
-    private final long maximumPacketSize;
-    private final long capacity;
-    private long storedUnits;
+public final class KineticEnergyBuffer extends AbstractWholePacketEnergyBuffer {
     private KineticPhase lastPhase;
 
     public KineticEnergyBuffer(
@@ -19,39 +14,15 @@ public final class KineticEnergyBuffer {
         long maximumPacketSize,
         long capacity
     ) {
-        if (minimumPacketSize <= 0 || recommendedPacketSize < minimumPacketSize
-            || maximumPacketSize < recommendedPacketSize || capacity <= 0) {
-            throw new IllegalArgumentException("Invalid kinetic receiver limits");
-        }
-        this.minimumPacketSize = minimumPacketSize;
-        this.recommendedPacketSize = recommendedPacketSize;
-        this.maximumPacketSize = maximumPacketSize;
-        this.capacity = capacity;
+        super(minimumPacketSize, recommendedPacketSize, maximumPacketSize, capacity,
+            "Invalid kinetic receiver limits");
     }
 
-    public long minimumPacketSize() {
-        return minimumPacketSize;
-    }
-
-    public long recommendedPacketSize() {
-        return recommendedPacketSize;
-    }
-
-    public long maximumPacketSize() {
-        return maximumPacketSize;
-    }
-
-    public long capacity() {
-        return capacity;
-    }
-
-    public long storedUnits() {
-        return storedUnits;
-    }
-
-    public Optional<KineticPhase> lastPhase() {
-        return Optional.ofNullable(lastPhase);
-    }
+    public long minimumPacketSize() { return minimumPacketSize; }
+    public long recommendedPacketSize() { return recommendedPacketSize; }
+    public long maximumPacketSize() { return maximumPacketSize; }
+    public long capacity() { return capacityUnits(); }
+    public Optional<KineticPhase> lastPhase() { return Optional.ofNullable(lastPhase); }
 
     /** Returns the number of whole packets accepted. */
     public long receive(EnergyPacket packet, boolean simulate) {
@@ -63,15 +34,8 @@ public final class KineticEnergyBuffer {
         if (packetSize < minimumPacketSize || packetSize > maximumPacketSize) {
             return 0;
         }
-        long acceptedPackets = Math.min(
-            packet.packetCount(),
-            (capacity - storedUnits) / packetSize
-        );
+        long acceptedPackets = acceptWholePackets(packetSize, packet.packetCount(), simulate);
         if (!simulate && acceptedPackets > 0) {
-            storedUnits = Math.addExact(
-                storedUnits,
-                Math.multiplyExact(packetSize, acceptedPackets)
-            );
             lastPhase = KineticPhase.fromSignedSize(packet.signedSize());
         }
         return acceptedPackets;
@@ -81,11 +45,11 @@ public final class KineticEnergyBuffer {
         if (requestedUnits <= 0) {
             throw new IllegalArgumentException("Consumed KU must be positive");
         }
-        if (storedUnits < requestedUnits) {
+        if (!hasUnits(requestedUnits)) {
             return false;
         }
         if (!simulate) {
-            storedUnits -= requestedUnits;
+            removeUnits(requestedUnits);
         }
         return true;
     }
@@ -94,7 +58,7 @@ public final class KineticEnergyBuffer {
         return new KineticEnergySnapshot(
             KineticEnergySnapshot.CURRENT_SCHEMA_VERSION,
             StarterEnergyTypes.KINETIC_PUSH,
-            storedUnits,
+            storedUnits(),
             Optional.ofNullable(lastPhase)
         );
     }
@@ -111,7 +75,7 @@ public final class KineticEnergyBuffer {
                 "Unsupported energy family for KU buffer: " + snapshot.energyType()
             );
         }
-        if (snapshot.storedUnits() > capacity) {
+        if (snapshot.storedUnits() > capacityUnits()) {
             throw new IllegalArgumentException(
                 "Saved KU exceeds receiver capacity: " + snapshot.storedUnits()
             );

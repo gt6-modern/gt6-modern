@@ -4,13 +4,8 @@ package org.gt6modern.core.energy;
 import java.util.Objects;
 
 /** Family-aware, whole-packet GT6 receiver that never converts through Forge Energy. */
-public final class PacketEnergyBuffer {
+public final class PacketEnergyBuffer extends AbstractWholePacketEnergyBuffer {
     private final EnergyFamilyDefinition family;
-    private final long minimumPacketSize;
-    private final long recommendedPacketSize;
-    private final long maximumPacketSize;
-    private final long capacity;
-    private long storedUnits;
     private int lastSign;
 
     public PacketEnergyBuffer(
@@ -20,15 +15,15 @@ public final class PacketEnergyBuffer {
         long maximumPacketSize,
         long capacity
     ) {
-        this.family = Objects.requireNonNull(family, "family");
-        if (minimumPacketSize <= 0 || recommendedPacketSize < minimumPacketSize
-                || maximumPacketSize < recommendedPacketSize || capacity <= 0) {
-            throw new IllegalArgumentException("Invalid packet receiver limits");
-        }
-        this.minimumPacketSize = minimumPacketSize;
-        this.recommendedPacketSize = recommendedPacketSize;
-        this.maximumPacketSize = maximumPacketSize;
-        this.capacity = capacity;
+        super(requireFamily(family, minimumPacketSize), recommendedPacketSize, maximumPacketSize, capacity,
+            "Invalid packet receiver limits");
+        this.family = family;
+    }
+
+    /** Keeps the pre-refactor validation precedence: a null family fails before the limit checks. */
+    private static long requireFamily(EnergyFamilyDefinition family, long minimumPacketSize) {
+        Objects.requireNonNull(family, "family");
+        return minimumPacketSize;
     }
 
     public EnergyReception receive(EnergyPacket packet, boolean simulate) {
@@ -40,9 +35,8 @@ public final class PacketEnergyBuffer {
             return current(family.exploding() ? packet.packetCount() : 0, family.exploding());
         }
         if (size < minimumPacketSize) return current(0, false);
-        long accepted = Math.min(packet.packetCount(), (capacity - storedUnits) / size);
+        long accepted = acceptWholePackets(size, packet.packetCount(), simulate);
         if (!simulate && accepted > 0) {
-            storedUnits = Math.addExact(storedUnits, Math.multiplyExact(size, accepted));
             lastSign = family.negativeSizeAllowed() ? Long.signum(packet.signedSize()) : 1;
         }
         return current(accepted, false);
@@ -50,10 +44,10 @@ public final class PacketEnergyBuffer {
 
     public boolean consumeExact(long units, boolean simulate) {
         if (units <= 0) throw new IllegalArgumentException("Consumed energy must be positive");
-        if (units > storedUnits) return false;
+        if (!hasUnits(units)) return false;
         if (!simulate) {
-            storedUnits -= units;
-            if (storedUnits == 0) lastSign = 0;
+            removeUnits(units);
+            if (storedUnits() == 0) lastSign = 0;
         }
         return true;
     }
@@ -62,20 +56,20 @@ public final class PacketEnergyBuffer {
     public long minimumPacketSize() { return minimumPacketSize; }
     public long recommendedPacketSize() { return recommendedPacketSize; }
     public long maximumPacketSize() { return maximumPacketSize; }
-    public long capacity() { return capacity; }
-    public long storedUnits() { return storedUnits; }
+    public long capacity() { return capacityUnits(); }
     public int lastSign() { return lastSign; }
 
     public PacketEnergySnapshot snapshot() {
         return new PacketEnergySnapshot(
-            PacketEnergySnapshot.CURRENT_SCHEMA_VERSION, family.id(), storedUnits, lastSign
+            PacketEnergySnapshot.CURRENT_SCHEMA_VERSION, family.id(), storedUnits(), lastSign
         );
     }
 
     public void restore(PacketEnergySnapshot snapshot) {
         Objects.requireNonNull(snapshot, "snapshot");
         if (snapshot.schemaVersion() != PacketEnergySnapshot.CURRENT_SCHEMA_VERSION
-                || !snapshot.energyType().equals(family.id()) || snapshot.storedUnits() > capacity) {
+                || !snapshot.energyType().equals(family.id())
+                || snapshot.storedUnits() > capacityUnits()) {
             throw new IllegalArgumentException("Incompatible packet energy snapshot");
         }
         storedUnits = snapshot.storedUnits();
@@ -83,6 +77,6 @@ public final class PacketEnergyBuffer {
     }
 
     private EnergyReception current(long accepted, boolean overcharged) {
-        return new EnergyReception(accepted, storedUnits, overcharged);
+        return new EnergyReception(accepted, storedUnits(), overcharged);
     }
 }
