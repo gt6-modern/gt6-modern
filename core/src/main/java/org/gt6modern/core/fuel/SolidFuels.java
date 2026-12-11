@@ -30,9 +30,10 @@ public final class SolidFuels {
         public Row {
             Objects.requireNonNull(material, "material");
             if (burnTicks <= 0) throw new IllegalArgumentException("burnTicks must be positive");
-            boolean hasAsh = ashMaterial != null;
-            if (hasAsh != (ashForm != null && ashCountPerItem > 0)) {
-                throw new IllegalArgumentException("ash material/form/count must come in pairs");
+            boolean completeAsh = ashMaterial != null && ashForm != null && ashCountPerItem > 0;
+            boolean noAsh = ashMaterial == null && ashForm == null && ashCountPerItem == 0;
+            if (!completeAsh && !noAsh) {
+                throw new IllegalArgumentException("ash material, form and count must come together");
             }
         }
 
@@ -52,7 +53,7 @@ public final class SolidFuels {
         row("coal_coke", 16, "dark_ashes", "tiny_dust", 1),
         row("anthracite", 24, "dark_ashes", "dust_small", 2),
         row("prismane", 48, "dark_ashes", "dust", 1),
-        row("lonsdaleite", 96, "dark_ashes", "dust_small", 2),
+        row("lonsdaleite", 96, "dark_ashes", "dust", 2),
         row("lignite", 4, "dark_ashes", "dust_small", 1),
         row("lignite_coke", 8, "dark_ashes", "tiny_dust", 1),
         row("pet_coke", 32, "dark_ashes", "tiny_dust", 1),
