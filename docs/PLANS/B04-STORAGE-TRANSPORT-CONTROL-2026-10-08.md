@@ -33,7 +33,7 @@
 
 ### 必须保留的源码/文档差异
 
-当前 `EnergyConductionResult`/`EnergyConductor` 仍保留并计算 `overloaded` 和 `transferredPackets`，测试也断言它们，与 D142“已删除”不一致。这是本次基线实测事实。B04应在真实电线闭环中按源行为处理，不把文档中的“已删除”当当前事实，也不机械为清理删字段。legacy WireElectric在实际下游接收后计数；burnCounter达到16起火、512tick衰减，不是遇超额立即丢弃。
+D142 已落地（PR #686）：`EnergyConductionResult`/`EnergyConductor` 不再携带 `overloaded` 或 `transferredPackets`，段级传导只按普通段损处理；legacy 的 overload 语义仅体现为 `ElectricWireState` 的 burn counter（16 上限、512 distinct-tick 衰减、phase 2），由 `ElectricWireStateTest` 覆盖（`sixteenBurnsAndStaysDue`、`decayEvery512DistinctAdvancesAtPhase2`）。B04 仍须在真实电线闭环中按源行为处理；不得把本段当作“已完成全部电线语义”。
 
 ## 3. 技术模块和文件写入边界
 
