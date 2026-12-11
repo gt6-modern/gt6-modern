@@ -1,0 +1,42 @@
+# 73-PR 合并态四模块运行记录（2026-12-08；72 个当前 head + #685 自身前一快照）
+
+## 快照定义
+
+- 基底：干净 `main`@`5d0cdbcbf57bf9a0820f5eb80e12751eae2ab936`（`/tmp/gt6nf`，ext4 副本；`core/src`、`neoforge/src`、`tools`、`qa` 从 `/work` 重新铺成 main 状态）
+- 叠加：73 个开放 PR 的改动文件，其中 **72 个取 2026-12-08 采集时的当前 head**、**#685 取它当时的前一快照 `eff2c7e…`**（其后提交仅涉及归档与说明，不含生产代码或测试）；逐 PR 见 `MERGED-73-MANIFEST.tsv`（**106** 条唯一落盘路径）
+- 删除：`MERGED-73-DELETIONS.txt` 中的 **4** 条路径（= #663 的 datagen 效果：3 条 GitHub `removed` + 1 条 `renamed` 的源）
+- head 快照：`MERGED-73-HEADS.txt`（73 行，逐行 `pr sha`）
+- 被触及路径总数：106 + 4 = **110**
+
+## 命令
+
+```
+GRADLE_USER_HOME=/tmp/gh ./gradlew --console=plain --no-daemon --rerun-tasks \
+  :core:test :neoforge:test :migration-tools:test :localization-tools:test
+```
+
+## 结果
+
+```
+core suites=502 tests=2763 failures=0 errors=0
+neoforge suites=570 tests=2750 failures=0 errors=0
+migration-tools suites=119 tests=423 failures=0 errors=0
+localization-tools suites=2 tests=3 failures=0 errors=0
+TOTAL tests=5939 failures=0 errors=0
+BUILD SUCCESSFUL in 9m 14s
+24 actionable tasks: 24 executed
+```
+
+逐 suite 明细：`MERGED-73-JUNIT-SUITES-1..4.tsv`（1193 行，按单文件写入上限分卷），索引见 `MERGED-73-JUNIT-SUITES.tsv`。完整 Gradle 日志：`MERGED-73-BUILD-LOG.txt`。
+
+## 与 2026-12-07 那次快照的关系
+
+这是一次**重新采集并重跑**的快照。2026-12-07 的记录（5886 / 后经复审修复增至 5899）对应的 head 与现在不同：73 个 head 中 **22 个相同、51 个已变**（各 PR 在复审修复中新增了提交）。因此：
+
+- 本目录下的 `MERGED-73-*` 文件一律描述**本快照**；
+- 2026-12-07 的数字只作为历史记录保留，不再作为「当前 73 个 head 的验收证据」。
+
+## 归档更正记录
+
+- 单文件写入上限约 50 KB，逐 suite 导出按行切成 4 卷；**仅第 1 卷含表头，第 2–4 卷为纯数据行**；
+- 早前归档里 `PR-BATCH-MERGED-73-RUN.tsv` 的「90 changed files / 3 files removed」是**更早一次**的口径；本次口径为 **106 落盘 + 4 删除**，两者不可混用。

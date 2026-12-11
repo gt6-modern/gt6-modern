@@ -1,0 +1,15 @@
+# 【历史快照 — 已被取代】2026-12-07 的 73-PR 合并态运行；此后的复审修复使 73 个 head 中 51 个发生变化，
+# 因此本文件的数字不再代表当前 head 集合。当前快照请看：docs/reports/data/MERGED-73-RUN.txt（2026-12-08，5939 tests / 0 failures）。
+# 保留本文件是为了让两次快照的差异可追溯，不要用它做合并验收。
+#
+# 73-PR merged-state run, four modules, --rerun-tasks, offline-free (online), 2026-12-07
+# tree: /tmp/gt6nf (ext4 copy of main 5d0cdbcbf) + the 90 changed files of the 73 open PRs, 3 files removed
+# java-source digest: sha256 over `find core/src tools neoforge/src -name '*.java' | sort | xargs sha256sum` = 70cdf72ea4e9a00c5a9ece975494931cfaa678d101a9b8b3ed7220c1e4b76b27 (2965 files)
+# command: ./gradlew --console=plain --no-daemon --rerun-tasks :core:test :neoforge:test :migration-tools:test :localization-tools:test
+module	tests	failures	errors	suites
+:core:test	2711	0	0	502
+:neoforge:test	2749	0	0	570
+:migration-tools:test	423	0	0	119
+:localization-tools:test	3	0	0	2
+TOTAL	5886	0	0	1193
+# result: BUILD SUCCESSFUL in 8m 11s (EXIT=0)

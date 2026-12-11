@@ -1,0 +1,20 @@
+# MERGED-73 逐 suite 测试结果索引（2026-12-08；72 个当前 head + #685 自身前一快照）
+
+该快照的 `build/test-results/test/TEST-*.xml` 已按 `<testsuite>` 逐条导出，共 **1193 行**；因单文件写入上限（约 50 KB）按行序切成 4 卷；**仅第 1 卷含表头，第 2–4 卷为纯数据行**：
+
+| 文件 | 数据行 |
+|---|---|
+| `MERGED-73-JUNIT-SUITES-1.tsv` | 299 |
+| `MERGED-73-JUNIT-SUITES-2.tsv` | 300 |
+| `MERGED-73-JUNIT-SUITES-3.tsv` | 300 |
+| `MERGED-73-JUNIT-SUITES-4.tsv` | 294 |
+
+列：`module` / `suite_file` / `tests` / `skipped` / `failures` / `errors` / `time` / `timestamp`。
+
+合并与汇总：
+
+```
+awk -F'\t' 'FILENAME ~ /-1\.tsv$/ && FNR==1 {next} {t+=$3; f+=$5; e+=$6; c[$1]+=$3} END{print "tests="t" failures="f" errors="e; for(m in c) print m"="c[m]}' MERGED-73-JUNIT-SUITES-{1,2,3,4}.tsv
+```
+
+期望输出：`tests=5939 failures=0 errors=0`，分模块 `core=2763` / `neoforge=2750` / `migration-tools=423` / `localization-tools=3`。

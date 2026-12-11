@@ -1,0 +1,8 @@
+# 复现合并态时需要从干净 main 上删除的路径（4 条，均为 #663 的 datagen 效果）
+# GitHub 文件状态里只有 3 条 `removed`；第 4 条是 `renamed` 的**源**（f05_food_l603_gt6modern_distilled_water.json），
+# 目标 f05_food_l603.json 已在 MERGED-73-MANIFEST.tsv 里落盘。
+#
+neoforge/src/generated/resources/data/gt6modern/gt6modern/fluid_processing_recipes/injector/f05_food_l603_gt6modern_potion_mineralwater.json
+neoforge/src/generated/resources/data/gt6modern/gt6modern/fluid_processing_recipes/injector/f05_food_l603_gt6modern_spectral_dew.json
+neoforge/src/generated/resources/data/gt6modern/gt6modern/fluid_processing_recipes/injector/f05_food_l603_minecraft_water.json
+neoforge/src/generated/resources/data/gt6modern/gt6modern/fluid_processing_recipes/injector/f05_food_l603_gt6modern_distilled_water.json
