@@ -273,15 +273,49 @@ class BedrockOreFloorBlockEntityTest {
         }
     }
 
+
+    @Test
+    void aWriteThatSilentlyDropsLeavesNoOrphanBlockEntity() {
+        // Issue #372: outside the vertical bounds Level.setBlock returns true while
+        // writing nothing, yet newBlockEntity has already run. Initializing that orphan
+        // is what makes LevelChunk report a block state mismatch on every load.
+        BedrockOreDefinition selected = OverworldBedrockOres.catalog()
+            .definitions().getFirst();
+        FloorAccess dropped = FloorAccess.silentlyDroppingWrites(
+            Blocks.BEDROCK.defaultBlockState());
+
+        assertFalse(Gt6BedrockOreFeature.placeFloorBlock(
+            dropped,
+            Gt6Blocks.BEDROCK_ORE_FLOOR.get().defaultBlockState(),
+            selected
+        ), "a dropped write must not be reported as placed");
+        assertTrue(dropped.blockState().is(Blocks.BEDROCK),
+            "the host block is untouched when the write is dropped");
+        assertNull(dropped.blockEntity(),
+            "no block entity may survive a dropped write");
+    }
     private static final class FloorAccess implements Gt6BedrockOreFeature.FloorWorldAccess {
         private BlockState state;
         private final boolean provideBlockEntity;
+        /** When true, setBlock() reports success but leaves the block unchanged. */
+        private final boolean silentlyDropsWrites;
         private BedrockOreFloorBlockEntity entity;
 
         private FloorAccess(BlockState state, boolean provideBlockEntity) {
+            this(state, provideBlockEntity, false);
+        }
+
+        private FloorAccess(
+                BlockState state, boolean provideBlockEntity, boolean silentlyDropsWrites) {
             this.state = state;
             this.provideBlockEntity = provideBlockEntity;
+            this.silentlyDropsWrites = silentlyDropsWrites;
             refreshBlockEntity();
+        }
+
+        /** Models a write outside the world's vertical bounds: true, but nothing changes. */
+        private static FloorAccess silentlyDroppingWrites(BlockState state) {
+            return new FloorAccess(state, true, true);
         }
 
         @Override
@@ -291,6 +325,9 @@ class BedrockOreFloorBlockEntityTest {
 
         @Override
         public boolean setBlock(BlockState state) {
+            if (silentlyDropsWrites) {
+                return true;
+            }
             this.state = state;
             refreshBlockEntity();
             return true;

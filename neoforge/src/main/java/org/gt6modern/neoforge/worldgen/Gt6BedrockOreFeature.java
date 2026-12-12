@@ -135,7 +135,13 @@ public final class Gt6BedrockOreFeature extends Feature<Gt6BedrockOreFeatureConf
                     block.y(),
                     chunk.getMinBlockZ() + block.localZ()
                 );
-                if (!level.ensureCanWrite(target)) {
+                // ensureCanWrite only answers "is this region writable", not "does this Y
+                // exist in this dimension": a y outside [minBuildHeight, maxBuildHeight)
+                // passes it and the write is then dropped silently. Check the bounds too,
+                // so a misplaced floor anchor can never produce an orphan block entity.
+                if (target.getY() < level.getMinBuildHeight()
+                        || target.getY() >= level.getMaxBuildHeight()
+                        || !level.ensureCanWrite(target)) {
                     return;
                 }
                 if (floor) {
@@ -265,6 +271,15 @@ public final class Gt6BedrockOreFeature extends Feature<Gt6BedrockOreFeatureConf
             : originalEntity.state().material();
         boolean changesBlockKind = !original.is(floorState.getBlock());
         if (changesBlockKind && !access.setBlock(floorState)) {
+            return false;
+        }
+        // setBlock returning true does NOT prove the block was written: outside the
+        // world's vertical bounds the level silently drops the write and still returns
+        // true, while newBlockEntity has already produced a block entity. That pair
+        // (no block, orphan BE) is what LevelChunk reports as a block state mismatch on
+        // every load. Re-read the state and refuse to initialize the BE unless the
+        // block actually changed.
+        if (!access.blockState().is(floorState.getBlock())) {
             return false;
         }
         BedrockOreFloorBlockEntity floor = access.blockEntity();
