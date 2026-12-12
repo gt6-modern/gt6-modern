@@ -50,7 +50,7 @@ class EnderGarbageBinCraftingRecipeProviderTest {
         new EnderGarbageBinCraftingRecipeProvider(new PackOutput(directory)).run(CachedOutput.NO_CACHE).join();
         try (var files = Files.walk(directory)) {
             assertEquals(List.of(DATA_PATH), files.filter(Files::isRegularFile)
-                .map(directory::relativize).map(Path::toString).toList());
+                .map(directory::relativize).map(path -> path.toString().replace('\\', '/')).toList());
         }
         JsonObject json = JsonParser.parseString(Files.readString(directory.resolve(DATA_PATH))).getAsJsonObject();
         assertEquals(EnderGarbageBinCraftingRecipeProvider.recipeJson(), json);

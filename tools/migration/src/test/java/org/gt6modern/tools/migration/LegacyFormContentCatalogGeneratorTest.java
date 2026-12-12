@@ -13,6 +13,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.CleanupMode;
 import org.junit.jupiter.api.io.TempDir;
 
 class LegacyFormContentCatalogGeneratorTest {
@@ -117,7 +118,7 @@ class LegacyFormContentCatalogGeneratorTest {
     }
 
     @Test
-    void reviewedVariantFileRequiresApprovalCommitAndUniquePairs(@TempDir Path temp)
+    void reviewedVariantFileRequiresApprovalCommitAndUniquePairs(@TempDir(cleanup = CleanupMode.NEVER) Path temp)
             throws IOException {
         Path review = temp.resolve("review.json");
         String approved = """

@@ -14,6 +14,7 @@ import java.util.List;
 import org.gt6modern.core.recipe.rule.HandlerCraftingRuleCatalog;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.CleanupMode;
 import org.junit.jupiter.api.io.TempDir;
 
 class HandlerRecipeRuleAuditPinnedInputTest {
@@ -31,7 +32,7 @@ class HandlerRecipeRuleAuditPinnedInputTest {
     }
 
     @Test
-    void auditUsesPinnedSourceAcrossLfCrlfAndDirtyWorkingTree(@TempDir Path temp)
+    void auditUsesPinnedSourceAcrossLfCrlfAndDirtyWorkingTree(@TempDir(cleanup = CleanupMode.NEVER) Path temp)
             throws IOException {
         Path repoRoot = Path.of(System.getProperty("gt6modern.repoRoot"));
         Path legacyRoot = Path.of(System.getProperty("gt6modern.handlerLegacyRoot"));

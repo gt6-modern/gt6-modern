@@ -14,6 +14,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import org.gt6modern.core.recipe.rule.HandlerCraftingRuleCatalog;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.CleanupMode;
 import org.junit.jupiter.api.io.TempDir;
 
 class HandlerRecipeRuleAuditGeneratorTest {
@@ -45,7 +46,7 @@ class HandlerRecipeRuleAuditGeneratorTest {
     }
 
     @Test
-    void missingPinnedBlobRepoFailsParity(@TempDir Path temp) throws IOException {
+    void missingPinnedBlobRepoFailsParity(@TempDir(cleanup = CleanupMode.NEVER) Path temp) throws IOException {
         // D165 blob contract: the generator fingerprints the pinned revision's
         // git blob content, so a legacy root that is not a resolvable git
         // repository must fail the audit instead of silently falling back to

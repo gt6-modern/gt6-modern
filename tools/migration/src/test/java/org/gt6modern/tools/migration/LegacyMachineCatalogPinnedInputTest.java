@@ -12,6 +12,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.List;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.CleanupMode;
 import org.junit.jupiter.api.io.TempDir;
 
 class LegacyMachineCatalogPinnedInputTest {
@@ -33,7 +34,7 @@ class LegacyMachineCatalogPinnedInputTest {
     }
 
     @Test
-    void generationUsesPinnedLoaderAcrossLfCrlfAndDirtyWorkingTree(@TempDir Path temp)
+    void generationUsesPinnedLoaderAcrossLfCrlfAndDirtyWorkingTree(@TempDir(cleanup = CleanupMode.NEVER) Path temp)
             throws IOException {
         Path repoRoot = Path.of(System.getProperty("gt6modern.repoRoot"));
         Path legacyRoot = repoRoot.resolve("legacy-reference");
