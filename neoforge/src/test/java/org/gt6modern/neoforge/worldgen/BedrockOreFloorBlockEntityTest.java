@@ -273,15 +273,74 @@ class BedrockOreFloorBlockEntityTest {
         }
     }
 
+
+    @Test
+    void aSilentlyDroppedWriteIsRejectedAndNeverInitializesTheGhostBlockEntity() {
+        // Issue #372: outside the chunk's stored height Level.setBlock returns true while
+        // writing nothing, but newBlockEntity has already produced a block entity. That
+        // ghost must never be initialized, or LevelChunk reports a state mismatch on
+        // every load and the bedrock drill keeps seeing an ore that is not there.
+        BedrockOreDefinition selected = OverworldBedrockOres.catalog()
+            .definitions().getFirst();
+        FloorAccess dropped = FloorAccess.silentlyDroppingWrites(
+            Blocks.BEDROCK.defaultBlockState());
+
+        assertFalse(Gt6BedrockOreFeature.placeFloorBlock(
+            dropped,
+            Gt6Blocks.BEDROCK_ORE_FLOOR.get().defaultBlockState(),
+            selected
+        ), "a dropped write must not be reported as placed");
+        assertTrue(dropped.blockState().is(Blocks.BEDROCK),
+            "the host block is untouched when the write is dropped");
+        // The fixture keeps a ghost BE alive on purpose: the invariant is that its
+        // payload is never written, not that the object disappears.
+        assertNotNull(dropped.blockEntity(), "fixture models the ghost BE");
+        assertNull(dropped.blockEntity().state(),
+            "the ghost block entity must stay uninitialized");
+    }
+
+    @Test
+    void aSilentlyDroppedSiblingOverwriteKeepsTheOriginalMaterial() {
+        BedrockOreDefinition first = OverworldBedrockOres.catalog().definitions().getFirst();
+        BedrockOreDefinition second = NetherBedrockOres.catalog().definitions().getLast();
+        // Host already carries a floor payload, then a write of the other floor kind is
+        // dropped: the sibling's material must survive instead of being replaced.
+        FloorAccess access = FloorAccess.silentlyDroppingWrites(
+            Gt6Blocks.BEDROCK_ORE_FLOOR.get().defaultBlockState());
+        assertTrue(Gt6BedrockOreFeature.placeFloorBlock(
+            access, Gt6Blocks.BEDROCK_ORE_FLOOR.get().defaultBlockState(), first));
+
+        assertFalse(Gt6BedrockOreFeature.placeFloorBlock(
+            access,
+            Gt6Blocks.BEDROCK_SMALL_ORE_FLOOR.get().defaultBlockState(),
+            second
+        ), "a dropped overwrite must be rejected");
+        assertEquals(first.primaryMaterial(), access.blockEntity().state().material(),
+            "the original sibling material survives a dropped overwrite");
+    }
+
     private static final class FloorAccess implements Gt6BedrockOreFeature.FloorWorldAccess {
         private BlockState state;
         private final boolean provideBlockEntity;
+        /** When true, setBlock() reports success but leaves the block unchanged. */
+        private final boolean silentlyDropsWrites;
         private BedrockOreFloorBlockEntity entity;
 
         private FloorAccess(BlockState state, boolean provideBlockEntity) {
+            this(state, provideBlockEntity, false);
+        }
+
+        private FloorAccess(
+                BlockState state, boolean provideBlockEntity, boolean silentlyDropsWrites) {
             this.state = state;
             this.provideBlockEntity = provideBlockEntity;
+            this.silentlyDropsWrites = silentlyDropsWrites;
             refreshBlockEntity();
+        }
+
+        /** Models a write outside the world's vertical bounds: true, but nothing changes. */
+        private static FloorAccess silentlyDroppingWrites(BlockState state) {
+            return new FloorAccess(state, true, true);
         }
 
         @Override
@@ -291,9 +350,28 @@ class BedrockOreFloorBlockEntityTest {
 
         @Override
         public boolean setBlock(BlockState state) {
+            if (silentlyDropsWrites) {
+                // Real WorldGenRegion behaviour outside the vertical bounds: the block is
+                // NOT written (this.state stays the host) yet setBlock reports true, and
+                // newBlockEntity has already produced a payload-less block entity for the
+                // requested floor kind. That orphan pair is what LevelChunk later reports
+                // as a block state mismatch.
+                // A rollback write targets the original host (vanilla bedrock), which cannot
+                // carry a floor block entity at all; only a floor-kind target can produce the
+                // payload-less ghost that the real newBlockEntity would have created.
+                if (Gt6Blocks.isBedrockOreFloor(state.getBlock())) {
+                    this.entity = uninitializedFloorEntity(state);
+                }
+                return true;
+            }
             this.state = state;
             refreshBlockEntity();
             return true;
+        }
+
+        /** A fresh floor BE whose payload was never written (state() == null). */
+        private static BedrockOreFloorBlockEntity uninitializedFloorEntity(BlockState floorKind) {
+            return new BedrockOreFloorBlockEntity(BlockPos.ZERO, floorKind);
         }
 
         @Override
@@ -302,8 +380,10 @@ class BedrockOreFloorBlockEntityTest {
         }
 
         private void refreshBlockEntity() {
+            // BlockEntity's constructor validates that the state's block carries this
+            // block-entity type, so a non-floor host must not produce one at all.
             entity = provideBlockEntity && Gt6Blocks.isBedrockOreFloor(state.getBlock())
-                ? new BedrockOreFloorBlockEntity(BlockPos.ZERO, state)
+                ? uninitializedFloorEntity(state)
                 : null;
         }
     }
