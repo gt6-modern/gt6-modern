@@ -299,8 +299,7 @@ class PotionsResolutionLedgerTest {
     }
 
     private static String sha256(Path file) throws IOException, NoSuchAlgorithmException {
-        return HexFormat.of().formatHex(
-            MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(file))
+        return org.gt6modern.core.persistence.Digests.sha256(Files.readAllBytes(file)
         );
     }
 

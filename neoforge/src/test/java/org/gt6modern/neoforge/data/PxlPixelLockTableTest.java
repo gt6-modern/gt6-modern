@@ -139,11 +139,7 @@ class PxlPixelLockTableTest {
         }
     }
 
-    private static String sha256(byte[] bytes) throws Exception {
-        StringBuilder hex = new StringBuilder();
-        for (byte b : MessageDigest.getInstance("SHA-256").digest(bytes)) {
-            hex.append(Character.forDigit((b >>> 4) & 0xF, 16)).append(Character.forDigit(b & 0xF, 16));
-        }
-        return hex.toString().toUpperCase(Locale.ROOT);
+    private static String sha256(byte[] bytes) {
+        return org.gt6modern.core.persistence.Digests.sha256(bytes);
     }
 }

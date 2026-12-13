@@ -239,13 +239,7 @@ class T128SteamEngineAssetResolutionTest {
     }
 
     private static String sha256(byte[] bytes) {
-        try {
-            return java.util.HexFormat.of().formatHex(
-                MessageDigest.getInstance("SHA-256").digest(bytes)
-            );
-        } catch (NoSuchAlgorithmException exception) {
-            throw new IllegalStateException(exception);
-        }
+        return org.gt6modern.core.persistence.Digests.sha256(bytes);
     }
 
     private record Asset(String relativePath, String sha256) {

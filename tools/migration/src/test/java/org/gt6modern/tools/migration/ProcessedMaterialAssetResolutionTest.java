@@ -285,13 +285,7 @@ class ProcessedMaterialAssetResolutionTest {
     }
 
     private static String sha256(byte[] bytes) {
-        try {
-            return HexFormat.of().formatHex(
-                MessageDigest.getInstance("SHA-256").digest(bytes)
-            );
-        } catch (NoSuchAlgorithmException exception) {
-            throw new AssertionError("SHA-256 is required by Java 21", exception);
-        }
+        return org.gt6modern.core.persistence.Digests.sha256(bytes);
     }
 
     private record Family(

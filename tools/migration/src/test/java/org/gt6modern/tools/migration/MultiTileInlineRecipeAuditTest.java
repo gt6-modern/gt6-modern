@@ -230,6 +230,6 @@ class MultiTileInlineRecipeAuditTest {
     private static String sha256(String relativePath) throws IOException, NoSuchAlgorithmException {
         Path root = Path.of(System.getProperty("gt6modern.repoRoot"));
         byte[] bytes = Files.readAllBytes(root.resolve(relativePath));
-        return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes));
+        return org.gt6modern.core.persistence.Digests.sha256(bytes);
     }
 }

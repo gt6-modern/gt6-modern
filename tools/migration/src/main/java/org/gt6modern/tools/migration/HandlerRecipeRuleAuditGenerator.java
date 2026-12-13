@@ -352,11 +352,7 @@ public final class HandlerRecipeRuleAuditGenerator {
     }
 
     private static String sha256(byte[] bytes) {
-        try {
-            return java.util.HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes));
-        } catch (NoSuchAlgorithmException exception) {
-            throw new IllegalStateException(exception);
-        }
+        return org.gt6modern.core.persistence.Digests.sha256(bytes);
     }
 
     private static void require(boolean condition, String message) {

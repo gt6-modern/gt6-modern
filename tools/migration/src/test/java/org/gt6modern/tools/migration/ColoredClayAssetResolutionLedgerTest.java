@@ -196,8 +196,8 @@ class ColoredClayAssetResolutionLedgerTest {
             .toList();
     }
 
-    private static String sha256(byte[] bytes) throws NoSuchAlgorithmException {
-        return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes));
+    private static String sha256(byte[] bytes) {
+        return org.gt6modern.core.persistence.Digests.sha256(bytes);
     }
 
     private record ExpectedAsset(

@@ -909,11 +909,6 @@ public final class LegacyInventoryGenerator {
     }
 
     private static String sha256(byte[] bytes) {
-        try {
-            byte[] digest = MessageDigest.getInstance("SHA-256").digest(bytes);
-            return java.util.HexFormat.of().formatHex(digest);
-        } catch (NoSuchAlgorithmException exception) {
-            throw new IllegalStateException("SHA-256 is unavailable", exception);
-        }
+        return org.gt6modern.core.persistence.Digests.sha256(bytes);
     }
 }
