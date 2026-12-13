@@ -31,7 +31,12 @@ def verifyDrinkFluidCatalog = tasks.register('verifyDrinkFluidCatalog', JavaExec
     args 'verify', '--repo-root', rootProject.layout.projectDirectory.asFile.absolutePath
     onlyIf { drinkLegacySourceDirectory.isDirectory() }
 }
-tasks.named('check') { dependsOn verifyDrinkFluidCatalog }
+// `check` keeps the full artifact gate: the fast lane runs `:migration-tools:test`
+// directly, so this costs that lane nothing while preserving verification for every
+// other consumer of `check` (and therefore of the root `build`).
+tasks.named('check') {
+    dependsOn verifyDrinkFluidCatalog, verifyGeneratedArtifacts
+}
 
 tasks.register('generateAlloyRules', JavaExec) {
     group = 'migration'
