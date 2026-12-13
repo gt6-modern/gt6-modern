@@ -232,8 +232,62 @@ public final class LegacyGitBlobDigests implements AutoCloseable {
         throw new IOException("git cat-file process closed its output unexpectedly");
     }
 
+    /** How long close() waits for git to exit before escalating to destroyForcibly. */
+    private static final java.time.Duration CLOSE_TIMEOUT = java.time.Duration.ofSeconds(5);
+
     @Override
     public void close() {
+        // Closing the pipes first is what releases the child's stdin/stdout handles;
+        // process.destroy() alone leaves them open, the child keeps a live handle on
+        // the working tree, and on Windows that is what made @TempDir cleanup fail
+        // with "Failed to delete temp directory". Wait for the exit so the handle is
+        // actually gone before close() returns, and escalate only if it hangs.
+        closeQuietly(stdin);
+        closeQuietly(stdout);
+        closeQuietly(process.getErrorStream());
         process.destroy();
+        try {
+            if (!process.waitFor(CLOSE_TIMEOUT.toMillis(), java.util.concurrent.TimeUnit.MILLISECONDS)) {
+                awaitForcedTermination();
+            }
+        } catch (InterruptedException interrupted) {
+            awaitForcedTermination();
+            Thread.currentThread().interrupt();
+        }
+    }
+
+    /**
+     * Escalates to a forced kill and then waits for it. Every path must leave the child
+     * dead before close() returns: on Windows the exited process is what releases its
+     * handle on the working tree, so returning early reintroduces the temp-directory
+     * deletion race this method exists to remove. A survivor is reported, not ignored.
+     */
+    private void awaitForcedTermination() {
+        process.destroyForcibly();
+        try {
+            if (!process.waitFor(CLOSE_TIMEOUT.toMillis(), java.util.concurrent.TimeUnit.MILLISECONDS)) {
+                throw new IllegalStateException(
+                    "git cat-file process survived destroyForcibly; its working-tree handle "
+                        + "would outlive close()"
+                );
+            }
+        } catch (InterruptedException interrupted) {
+            // The interrupt is restored by the caller; report that the handle may survive
+            // rather than pretending the release happened.
+            Thread.currentThread().interrupt();
+            throw new IllegalStateException(
+                "interrupted while awaiting git cat-file termination",
+                interrupted
+            );
+        }
+    }
+
+    private static void closeQuietly(java.io.Closeable stream) {
+        try {
+            stream.close();
+        } catch (IOException ignored) {
+            // A failed close cannot leave the handle attached any longer than the
+            // process exit below; the destroy/waitFor pair is the real release.
+        }
     }
 }

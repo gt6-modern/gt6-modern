@@ -49,8 +49,11 @@ class EnderGarbageBinCraftingRecipeProviderTest {
     void generatesOnlyBinRecipeWithExactShapeAndProvenance(@TempDir Path directory) throws Exception {
         new EnderGarbageBinCraftingRecipeProvider(new PackOutput(directory)).run(CachedOutput.NO_CACHE).join();
         try (var files = Files.walk(directory)) {
-            assertEquals(List.of(DATA_PATH), files.filter(Files::isRegularFile)
-                .map(directory::relativize).map(Path::toString).toList());
+            // Compare Path objects, not their text: Path.of("data/...") and relativize()
+            // resolve the separator for the platform, so this stays exact on Windows
+            // without rewriting '\', which is a legal filename character on POSIX.
+            assertEquals(List.of(Path.of(DATA_PATH)), files.filter(Files::isRegularFile)
+                .map(directory::relativize).toList());
         }
         JsonObject json = JsonParser.parseString(Files.readString(directory.resolve(DATA_PATH))).getAsJsonObject();
         assertEquals(EnderGarbageBinCraftingRecipeProvider.recipeJson(), json);
