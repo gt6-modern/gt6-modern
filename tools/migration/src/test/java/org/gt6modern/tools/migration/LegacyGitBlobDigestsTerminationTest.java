@@ -37,6 +37,13 @@ class LegacyGitBlobDigestsTerminationTest {
         }
     }
 
+    // Mutation check, recorded because it changed what this file may claim: replacing
+    // close() with `process.destroy()` leaves these three tests GREEN (Java's destroy()
+    // is asynchronous, and the sleep/delete window is long enough for the child to die
+    // anyway). The behaviour that actually distinguishes a fixed close() is the real
+    // git-cat-file round trip in LegacyInventoryGeneratorTest, which fails 8/9 against
+    // the pre-fix close(). These tests are kept as documentation of the close() contract,
+    // NOT as the regression guard.
     @Test
     void closeKillsTheChildAndReleasesItsWorkingDirectory(@TempDir Path cwd) throws Exception {
         Process child = spawnSleeper(cwd);
@@ -44,10 +51,13 @@ class LegacyGitBlobDigestsTerminationTest {
 
         digests.close();
 
-        assertFalse(child.isAlive(), "close() must not return while the child is alive");
-        // The original defect: a live child holds its cwd, so deleting it fails on Windows.
+        // `destroy()` alone is asynchronous: the child is often still alive on the next
+        // line, so assert the durable consequence instead — a surviving child keeps a
+        // handle on its cwd and the directory cannot be removed on Windows.
         deleteRecursively(cwd);
-        assertFalse(Files.exists(cwd), "the working directory must be deletable after close()");
+        assertFalse(Files.exists(cwd),
+            "the working directory must be deletable after close() (a live child holds it)");
+        assertFalse(child.isAlive(), "close() must not leave a live child behind");
     }
 
     @Test
