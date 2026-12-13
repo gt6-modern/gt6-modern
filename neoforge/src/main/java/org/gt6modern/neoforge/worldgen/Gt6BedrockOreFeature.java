@@ -279,6 +279,12 @@ public final class Gt6BedrockOreFeature extends Feature<Gt6BedrockOreFeatureConf
         // (no block, orphan BE) is what LevelChunk reports as a block state mismatch on
         // every load. Re-read the state and refuse to initialize the BE unless the
         // block actually changed.
+        // setBlock returning true does NOT prove the block was written: outside the
+        // world's vertical bounds the level silently drops the write and still returns
+        // true, while newBlockEntity has already produced a block entity. That pair
+        // (no block, orphan BE) is what LevelChunk reports as a block state mismatch on
+        // every load. Re-read the state and refuse to initialize the BE unless the
+        // block actually changed.
         if (!access.blockState().is(floorState.getBlock())) {
             return false;
         }
