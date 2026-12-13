@@ -265,7 +265,7 @@ class GlowtusAssetResolutionLedgerTest {
     }
 
     private static String sha256(byte[] bytes) {
-        return org.gt6modern.core.persistence.Digests.sha256Upper(bytes);
+        return org.gt6modern.core.persistence.Digests.sha256(bytes);
     }
 
     private static Path repoRoot() {
