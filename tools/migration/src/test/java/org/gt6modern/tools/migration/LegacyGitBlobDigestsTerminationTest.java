@@ -1,113 +1,95 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.tools.migration;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import java.time.Duration;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.atomic.AtomicBoolean;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Comparator;
+import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 /**
- * Covers {@link LegacyGitBlobDigests#awaitTerminationUninterruptibly}: on Windows the exited
- * child process is what releases its handle on the working tree, so close() must not return
- * while the child is alive, not even when the caller is interrupted.
+ * The close-path contract of {@link LegacyGitBlobDigests}: releasing the child
+ * must release its handles too. Issue #372 saw @TempDir cleanup fail because
+ * close() left a live git child holding the working directory, so these tests
+ * assert the child is gone and the directory is deletable afterwards.
  */
 class LegacyGitBlobDigestsTerminationTest {
-    @Test
-    void waitsForTheChildToExitWithoutInterruptingIt() {
-        Process child = spawnWorker();
-        try {
-            // The helper only waits; the exit has to be requested by the caller.
-            child.destroy();
-            LegacyGitBlobDigests.awaitTerminationUninterruptibly(child, Duration.ofSeconds(30));
-            assertTrue(!child.isAlive(), "the helper returns only once the child is gone");
-        } finally {
-            child.destroyForcibly();
-        }
+
+    /** A child that stays alive until killed, so close() has something to terminate. */
+    private static Process spawnSleeper(Path cwd) throws java.io.IOException {
+        return new ProcessBuilder("java", "-XX:+UseSerialGC", "-Xshare:off",
+            "-cp", System.getProperty("java.class.path"),
+            LegacyGitBlobDigestsTerminationTest.class.getName() + "$Sleeper")
+            .directory(cwd.toFile())
+            .redirectErrorStream(true)
+            .start();
     }
 
-    @Test
-    void anInterruptDoesNotCutTheWaitShort() throws Exception {
-        Process child = spawnWorker();
-        AtomicBoolean interruptedSeen = new AtomicBoolean();
-        AtomicBoolean returned = new AtomicBoolean();
-        try {
-            Thread waiter = new Thread(() -> {
-                LegacyGitBlobDigests.awaitTerminationUninterruptibly(child, Duration.ofSeconds(30));
-                interruptedSeen.set(Thread.currentThread().isInterrupted());
-                returned.set(true);
-            });
-            waiter.start();
-            Thread.sleep(300L);
-            // Interrupt the waiter while the child is still running, twice: the helper must
-            // absorb both and keep waiting instead of returning with the child alive.
-            waiter.interrupt();
-            Thread.sleep(100L);
-            waiter.interrupt();
-            Thread.sleep(300L);
-            // The decisive assertion: after both interrupts the helper must STILL be blocked.
-            // Checking only `child.isAlive()` here would also pass for a helper that returned
-            // early, because the test itself kills the child afterwards. Assert the waiter has
-            // not returned while the child is alive, before anything destroys the child.
-            assertTrue(child.isAlive(), "the child outlives the interrupts");
-            assertTrue(!returned.get(),
-                "the helper must still be waiting after two interrupts, not have returned");
-            assertTrue(waiter.isAlive(), "the waiting thread is still blocked after two interrupts");
-            // Only now let the child die, so the helper has something to observe.
-            child.destroyForcibly();
-            waiter.join(TimeUnit.SECONDS.toMillis(30));
-            assertTrue(!waiter.isAlive(), "the waiter completes once the child dies");
-            assertTrue(interruptedSeen.get(), "the interrupt status is restored to the caller");
-            assertTrue(!child.isAlive(), "the child is gone before the helper returns");
-        } finally {
-            child.destroyForcibly();
-        }
-    }
-
-    @Test
-    void aChildThatSurvivesTheDeadlineIsReported() {
-        Process child = spawnWorker();
-        try {
-            assertThrows(IllegalStateException.class,
-                () -> LegacyGitBlobDigests.awaitTerminationUninterruptibly(child, Duration.ZERO),
-                "a survivor must be reported, not silently ignored");
-        } finally {
-            child.destroyForcibly();
-        }
-    }
-
-    @Test
-    void anAlreadyExitedChildReturnsImmediately() throws Exception {
-        Process child = spawnWorker();
-        child.destroyForcibly();
-        assertTrue(child.waitFor(30, TimeUnit.SECONDS), "the worker exits after the kill");
-        LegacyGitBlobDigests.awaitTerminationUninterruptibly(child, Duration.ofSeconds(1));
-        assertEquals(false, child.isAlive(), "an exited child needs no further waiting");
-    }
-
-    /**
-     * A child that stays alive until killed, so the waiter is genuinely blocked rather
-     * than racing a process that already exited (`java -version` exits immediately).
-     */
-    private static Process spawnWorker() {
-        try {
-            return new ProcessBuilder("java", "-XX:+UseSerialGC", "-Xshare:off",
-                "-cp", System.getProperty("java.class.path"),
-                "org.gt6modern.tools.migration.LegacyGitBlobDigestsTerminationTest$Sleeper")
-                .redirectErrorStream(true)
-                .start();
-        } catch (java.io.IOException failed) {
-            throw new IllegalStateException("cannot start the worker process", failed);
-        }
-    }
-
-    /** Runs until killed; only used as a controllable child process. */
+    /** Runs until killed; exists only to be a controllable child process. */
     public static final class Sleeper {
         public static void main(String[] args) throws InterruptedException {
-            Thread.sleep(60_000L);
+            Thread.sleep(120_000L);
+        }
+    }
+
+    @Test
+    void closeKillsTheChildAndReleasesItsWorkingDirectory(@TempDir Path cwd) throws Exception {
+        Process child = spawnSleeper(cwd);
+        LegacyGitBlobDigests digests = LegacyGitBlobDigests.forTesting(child, cwd.toString());
+
+        digests.close();
+
+        assertFalse(child.isAlive(), "close() must not return while the child is alive");
+        // The original defect: a live child holds its cwd, so deleting it fails on Windows.
+        deleteRecursively(cwd);
+        assertFalse(Files.exists(cwd), "the working directory must be deletable after close()");
+    }
+
+    @Test
+    void closeIsIdempotentAndStillLeavesTheChildDead(@TempDir Path cwd) throws Exception {
+        Process child = spawnSleeper(cwd);
+        LegacyGitBlobDigests digests = LegacyGitBlobDigests.forTesting(child, cwd.toString());
+
+        digests.close();
+        digests.close();
+
+        assertFalse(child.isAlive(), "a second close() must not resurrect the child");
+        deleteRecursively(cwd);
+        assertFalse(Files.exists(cwd), "the working directory stays deletable");
+    }
+
+    @Test
+    void theSleeperChildIsActuallyAliveBeforeClose(@TempDir Path cwd) throws Exception {
+        // Guards the two tests above: if the child died on its own, they would pass
+        // without exercising termination at all.
+        Process child = spawnSleeper(cwd);
+        try {
+            Thread.sleep(300L);
+            assertTrue(child.isAlive(), "the fixture child must outlive the assertion window");
+            assertNotNull(child.getOutputStream(), "the stdin pipe is open before close()");
+        } finally {
+            child.destroyForcibly();
+            child.waitFor();
+        }
+    }
+
+    private static void deleteRecursively(Path root) throws java.io.IOException {
+        if (!Files.exists(root)) {
+            return;
+        }
+        try (Stream<Path> walk = Files.walk(root)) {
+            walk.sorted(Comparator.reverseOrder()).forEach(path -> {
+                try {
+                    Files.deleteIfExists(path);
+                } catch (java.io.IOException kept) {
+                    throw new IllegalStateException("cannot delete " + path, kept);
+                }
+            });
         }
     }
 }

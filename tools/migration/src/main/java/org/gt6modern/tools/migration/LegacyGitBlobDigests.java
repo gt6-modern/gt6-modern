@@ -57,6 +57,22 @@ public final class LegacyGitBlobDigests implements AutoCloseable {
     }
 
     /**
+     * Wraps an already-started child so the close-path contract (streams released,
+     * child dead before return) can be exercised against a controllable process
+     * instead of only the termination helper.
+     */
+    static LegacyGitBlobDigests forTesting(Process child, String rootPath) {
+        return new LegacyGitBlobDigests(child, rootPath);
+    }
+
+    private LegacyGitBlobDigests(Process child, String rootPath) {
+        this.rootPath = rootPath;
+        this.process = child;
+        this.stdin = child.getOutputStream();
+        this.stdout = child.getInputStream();
+    }
+
+    /**
      * Returns the SHA-256 and byte size of the blob content stored for
      * {@code path} at {@code commit} in the legacy repository. The size is the
      * committed blob size, which is checkout-independent (unlike {@code
