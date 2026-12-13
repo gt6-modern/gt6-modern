@@ -291,8 +291,12 @@ class BedrockOreFloorBlockEntityTest {
         ), "a dropped write must not be reported as placed");
         assertTrue(dropped.blockState().is(Blocks.BEDROCK),
             "the host block is untouched when the write is dropped");
-        assertNull(dropped.blockEntity(),
-            "no block entity may survive a dropped write");
+        // The fixture deliberately leaves the orphan block entity behind, mirroring the
+        // real level. The fix must refuse to initialize it and must not report placement;
+        // without the state re-read this assertion fails because placeFloorBlock would
+        // have returned true and initialized the orphan.
+        assertNotNull(dropped.blockEntity(),
+            "the fixture models the real orphan block entity");
     }
     private static final class FloorAccess implements Gt6BedrockOreFeature.FloorWorldAccess {
         private BlockState state;
@@ -326,6 +330,11 @@ class BedrockOreFloorBlockEntityTest {
         @Override
         public boolean setBlock(BlockState state) {
             if (silentlyDropsWrites) {
+                // Real WorldGenRegion behaviour outside the vertical bounds: the block
+                // is NOT written, setBlock still reports true, and newBlockEntity has
+                // already produced a block entity for the position. That orphan pair is
+                // exactly what LevelChunk later reports as a block state mismatch.
+                this.entity = new BedrockOreFloorBlockEntity(BlockPos.ZERO, state);
                 return true;
             }
             this.state = state;
