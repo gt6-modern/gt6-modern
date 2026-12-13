@@ -232,8 +232,81 @@ public final class LegacyGitBlobDigests implements AutoCloseable {
         throw new IOException("git cat-file process closed its output unexpectedly");
     }
 
+    /** How long close() waits for git to exit before escalating to destroyForcibly. */
+    private static final java.time.Duration CLOSE_TIMEOUT = java.time.Duration.ofSeconds(5);
+
     @Override
     public void close() {
+        // Closing the pipes first is what releases the child's stdin/stdout handles;
+        // process.destroy() alone leaves them open, the child keeps a live handle on
+        // the working tree, and on Windows that is what made @TempDir cleanup fail
+        // with "Failed to delete temp directory". Wait for the exit so the handle is
+        // actually gone before close() returns, and escalate only if it hangs.
+        closeQuietly(stdin);
+        closeQuietly(stdout);
+        closeQuietly(process.getErrorStream());
         process.destroy();
+        try {
+            awaitTerminationUninterruptibly(process, CLOSE_TIMEOUT);
+        } catch (IllegalStateException survivedGracefully) {
+            awaitForcedTermination();
+        }
+    }
+
+    /**
+     * Escalates to a forced kill and then waits for it. Every path must leave the child
+     * dead before close() returns: on Windows the exited process is what releases its
+     * handle on the working tree, so returning early reintroduces the temp-directory
+     * deletion race this method exists to remove. A survivor is reported, not ignored.
+     */
+    private void awaitForcedTermination() {
+        process.destroyForcibly();
+        awaitTerminationUninterruptibly(process, CLOSE_TIMEOUT);
+    }
+
+    /**
+     * Waits until the child is gone, absorbing every interrupt. An interrupt must not cut
+     * the wait short: on Windows the exited process is what releases its handle on the
+     * working tree, so returning while the child lives reintroduces the deletion race.
+     * The interrupt status is restored once termination is confirmed or the deadline
+     * passes, which is the earliest point where honouring it cannot leak the handle.
+     */
+    static void awaitTerminationUninterruptibly(Process process, java.time.Duration timeout) {
+        long deadline = System.nanoTime() + timeout.toNanos();
+        boolean interrupted = false;
+        try {
+            while (true) {
+                long remaining = deadline - System.nanoTime();
+                if (remaining <= 0L) {
+                    if (process.isAlive()) {
+                        throw new IllegalStateException(
+                            "git cat-file process survived destroyForcibly; its working-tree "
+                                + "handle would outlive close()"
+                        );
+                    }
+                    return;
+                }
+                try {
+                    if (process.waitFor(remaining, java.util.concurrent.TimeUnit.NANOSECONDS)) {
+                        return;
+                    }
+                } catch (InterruptedException absorbed) {
+                    interrupted = true;
+                }
+            }
+        } finally {
+            if (interrupted) {
+                Thread.currentThread().interrupt();
+            }
+        }
+    }
+
+    private static void closeQuietly(java.io.Closeable stream) {
+        try {
+            stream.close();
+        } catch (IOException ignored) {
+            // A failed close cannot leave the handle attached any longer than the
+            // process exit below; the destroy/waitFor pair is the real release.
+        }
     }
 }
