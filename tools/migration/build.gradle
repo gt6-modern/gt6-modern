@@ -31,7 +31,63 @@ def verifyDrinkFluidCatalog = tasks.register('verifyDrinkFluidCatalog', JavaExec
     args 'verify', '--repo-root', rootProject.layout.projectDirectory.asFile.absolutePath
     onlyIf { drinkLegacySourceDirectory.isDirectory() }
 }
-tasks.named('check') { dependsOn verifyDrinkFluidCatalog }
+// Issue #598: build/resources/main merges src/main/resources with src/generated/resources, so a
+// stale loot table left behind by an older datagen run is packaged into the jar and only shows
+// up as a crash at runtime (gt6modern:machine/transport/27506). Nothing compared the staged tree
+// against generated data, and the generator itself assumes every self-dropping block has a
+// same-named BlockItem without ever asserting it.
+//
+// Directories are resolved at configuration time: the configuration cache rejects a script
+// object such as rootDir inside a doLast closure.
+def generatedResources = file("${rootDir}/neoforge/src/generated/resources")
+def handwrittenResources = file("${rootDir}/neoforge/src/main/resources")
+def stagedResources = file("${rootDir}/neoforge/build/resources/main")
+
+tasks.register('verifyGeneratedResourceParity') {
+    group = 'verification'
+    description = 'Fails when build/resources/main carries loot tables absent from generated data.'
+    def generated = generatedResources
+    def handwritten = handwrittenResources
+    def staged = stagedResources
+    doLast {
+        def collect = { File root ->
+            def found = new TreeSet<String>()
+            if (root.isDirectory()) {
+                root.eachFileRecurse { f ->
+                    if (f.isFile()) found.add(root.toPath().relativize(f.toPath()).toString())
+                }
+            }
+            found
+        }
+        // Scoped to the loot table subtree: that tree is produced only by generated data, and
+        // it is where the reported drift appeared. Comparing the whole staged tree is impossible
+        // because the two source roots overlap and become indistinguishable after staging.
+        def scope = "data${File.separator}gt6modern${File.separator}loot_table"
+        def generatedFiles = collect(generated).findAll { it.startsWith(scope) }
+        def handwrittenFiles = collect(handwritten).findAll { it.startsWith(scope) }
+        def stagedFiles = collect(staged).findAll { it.startsWith(scope) }
+        // Hand-written loot tables live in the same subtree (dungeon_chest.json), so they are
+        // legitimate members of the staged tree and must not be reported as drift.
+        def allowed = new TreeSet<String>(generatedFiles)
+        allowed.addAll(handwrittenFiles)
+
+        def extra = new TreeSet<String>(stagedFiles); extra.removeAll(allowed)
+        def missing = new TreeSet<String>(allowed); missing.removeAll(stagedFiles)
+        if (!extra.isEmpty() || !missing.isEmpty()) {
+            def detail = new StringBuilder()
+            extra.take(20).each { detail.append("\n    stale in build/resources/main: " + it) }
+            missing.take(20).each { detail.append("\n    missing from build/resources/main: " + it) }
+            throw new GradleException(
+                "verifyGeneratedResourceParity: staged resources drifted from generated data "
+                    + "(extra=" + extra.size() + ", missing=" + missing.size() + ")" + detail
+                    + "\n  If the extra paths are stale output, remove neoforge/build and rebuild.")
+        }
+        logger.lifecycle("verifyGeneratedResourceParity: " + stagedFiles.size()
+            + " staged loot tables match generated data")
+    }
+}
+
+tasks.named('check') { dependsOn verifyDrinkFluidCatalog, 'verifyGeneratedResourceParity' }
 
 tasks.register('generateAlloyRules', JavaExec) {
     group = 'migration'
