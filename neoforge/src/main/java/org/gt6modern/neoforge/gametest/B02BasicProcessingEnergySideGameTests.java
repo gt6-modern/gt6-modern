@@ -58,7 +58,7 @@ public final class B02BasicProcessingEnergySideGameTests {
         BlockPos absolute = helper.absolutePos(pos);
         helper.setBlock(pos, Gt6Blocks.machineBlocks().get(ResourceLocation.parse(
             "gt6modern:machine/basic_processing/20332")).get().defaultBlockState());
-        var machine = (MachineBlockEntity) helper.getBlockEntity(pos);
+        var machine = MachineBlockEntities.machine(helper, pos);
         var packet = new EnergyPacket(StarterEnergyTypes.LIGHT, 64, 1);
         var top = helper.getLevel().getCapability(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY, absolute, Direction.UP);
         require(top != null && top.receive(packet, false).acceptedPackets() == 1, "Welder top did not accept LU");

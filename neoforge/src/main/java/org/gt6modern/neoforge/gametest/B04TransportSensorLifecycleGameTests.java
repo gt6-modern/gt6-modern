@@ -41,7 +41,7 @@ public class B04TransportSensorLifecycleGameTests {
 
     private static void placeSensor(GameTestHelper helper, BlockPos pos, int id) {
         helper.setBlock(pos, sensorState(id));
-        MachineBlockEntity be = (MachineBlockEntity) helper.getBlockEntity(pos);
+        MachineBlockEntity be = MachineBlockEntities.machine(helper, pos);
         if (be == null) {
             throw new GameTestAssertException("Expected MachineBlockEntity at " + pos);
         }
@@ -49,7 +49,7 @@ public class B04TransportSensorLifecycleGameTests {
     }
 
     private static SensorReading read(GameTestHelper helper, BlockPos pos) {
-        MachineBlockEntity be = (MachineBlockEntity) helper.getBlockEntity(pos);
+        MachineBlockEntity be = MachineBlockEntities.machine(helper, pos);
         if (be == null) {
             throw new GameTestAssertException("Expected MachineBlockEntity at " + pos);
         }
@@ -84,13 +84,13 @@ public class B04TransportSensorLifecycleGameTests {
         helper.setBlock(euCablePos, transportState("electric_cable/28066"));
 
         helper.runAfterDelay(3, () -> {
-            MachineBlockEntity euSensor = (MachineBlockEntity) helper.getBlockEntity(euSensorPos);
+            MachineBlockEntity euSensor = MachineBlockEntities.machine(helper, euSensorPos);
             if (euSensor == null || !euSensor.sensorMeasurementSupported()) {
                 throw new GameTestAssertException("EU sensor should be supported");
             }
             assertZero(helper, euSensorPos);
 
-            MachineBlockEntity luSensor = (MachineBlockEntity) helper.getBlockEntity(luSensorPos);
+            MachineBlockEntity luSensor = MachineBlockEntities.machine(helper, luSensorPos);
             if (luSensor == null || !luSensor.sensorMeasurementSupported()) {
                 throw new GameTestAssertException("LU sensor should be supported");
             }
@@ -171,8 +171,8 @@ public class B04TransportSensorLifecycleGameTests {
         placeSensor(helper, euSensorPos, 31015);
         placeSensor(helper, luSensorPos, 31021);
 
-        MachineBlockEntity euSensor = (MachineBlockEntity) helper.getBlockEntity(euSensorPos);
-        MachineBlockEntity luSensor = (MachineBlockEntity) helper.getBlockEntity(luSensorPos);
+        MachineBlockEntity euSensor = MachineBlockEntities.machine(helper, euSensorPos);
+        MachineBlockEntity luSensor = MachineBlockEntities.machine(helper, luSensorPos);
         if (euSensor == null || luSensor == null) {
             throw new GameTestAssertException("Expected live EU/LU sensor block entities");
         }
@@ -241,7 +241,7 @@ public class B04TransportSensorLifecycleGameTests {
 
                     helper.runAfterDelay(2, () -> {
                         assertValueAndMax(helper, sensorPos, 0, 65535);
-                        MachineBlockEntity sensor = (MachineBlockEntity) helper.getBlockEntity(sensorPos);
+                        MachineBlockEntity sensor = MachineBlockEntities.machine(helper, sensorPos);
                         if (sensor == null || !sensor.sensorMeasurementSupported()) {
                             throw new GameTestAssertException("Sensor should remain supported");
                         }
@@ -292,7 +292,7 @@ public class B04TransportSensorLifecycleGameTests {
                 : wire.energyRuntime().state().maximumPacketSize()
                 * wire.energyRuntime().state().packetBandwidth();
 
-        MachineBlockEntity live = (MachineBlockEntity) helper.getBlockEntity(sensorPos);
+        MachineBlockEntity live = MachineBlockEntities.machine(helper, sensorPos);
         if (live == null) {
             throw new GameTestAssertException("Expected live sensor block entity");
         }
@@ -331,7 +331,7 @@ public class B04TransportSensorLifecycleGameTests {
                     }
                 })
                 .thenWaitUntil(() -> {
-                    MachineBlockEntity be = (MachineBlockEntity) helper.getBlockEntity(sensorPos);
+                    MachineBlockEntity be = MachineBlockEntities.machine(helper, sensorPos);
                     if (be == null) {
                         throw new GameTestAssertException("Expected live sensor block entity");
                     }
