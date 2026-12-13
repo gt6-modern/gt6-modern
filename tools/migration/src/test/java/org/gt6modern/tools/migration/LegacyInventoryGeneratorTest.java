@@ -15,11 +15,10 @@ import java.security.NoSuchAlgorithmException;
 import java.util.HexFormat;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.io.CleanupMode;
 import org.junit.jupiter.api.io.TempDir;
 
 class LegacyInventoryGeneratorTest {
-    @TempDir(cleanup = CleanupMode.NEVER)
+    @TempDir
     Path temporaryDirectory;
 
     /** D165 blob contract: fingerprints come from git blobs, so the fixture is committed. */
