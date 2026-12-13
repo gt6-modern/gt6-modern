@@ -245,6 +245,12 @@ public final class Gt6BedrockOreFeature extends Feature<Gt6BedrockOreFeatureConf
                     ? floor
                     : null;
             }
+
+            @Override
+            public void removeBlockEntity() {
+                // WorldGenLevel has no removal; the BlockEntity map lives on the chunk.
+                level.getChunk(pos.getX() >> 4, pos.getZ() >> 4).removeBlockEntity(pos);
+            }
         }, floorState, definition);
     }
 
@@ -265,6 +271,20 @@ public final class Gt6BedrockOreFeature extends Feature<Gt6BedrockOreFeatureConf
             : originalEntity.state().material();
         boolean changesBlockKind = !original.is(floorState.getBlock());
         if (changesBlockKind && !access.setBlock(floorState)) {
+            // A refused write can still have produced a block entity (newBlockEntity runs
+            // before the level decides the position is unwritable). restoreHost is the single
+            // place that drops the orphan and restores the host, so every rejection routes
+            // through it instead of cleaning up here as well: two call sites made the
+            // regression test unable to tell which one was doing the work.
+            restoreHost(access, changesBlockKind, original, originalMaterial);
+            return false;
+        }
+        // setBlock returning true does NOT prove the block was written: outside the world's
+        // vertical bounds the level silently drops the write and still reports success, while
+        // newBlockEntity has already produced a block entity (issue #372). Re-read the state;
+        // unless it really became the requested floor kind, reject and drop the ghost.
+        if (!access.blockState().is(floorState.getBlock())) {
+            restoreHost(access, changesBlockKind, original, originalMaterial);
             return false;
         }
         BedrockOreFloorBlockEntity floor = access.blockEntity();
@@ -280,6 +300,21 @@ public final class Gt6BedrockOreFeature extends Feature<Gt6BedrockOreFeatureConf
             floor.initialize(definition);
             return true;
         }
+        restoreHost(access, changesBlockKind, original, originalMaterial);
+        return false;
+    }
+
+
+    /**
+     * Puts the host back the way it was after a rejected write: first drop any block entity
+     * that the refused write created, then restore the original block and its payload.
+     */
+    private static void restoreHost(
+            FloorWorldAccess access,
+            boolean changesBlockKind,
+            BlockState original,
+            MaterialId originalMaterial) {
+        access.removeBlockEntity();
         if (changesBlockKind && access.setBlock(original) && originalMaterial != null) {
             BedrockOreFloorBlockEntity restored = access.blockEntity();
             if (restored != null) {
@@ -289,13 +324,14 @@ public final class Gt6BedrockOreFeature extends Feature<Gt6BedrockOreFeatureConf
                 restored.initialize(originalMaterial);
             }
         }
-        return false;
     }
-
     interface FloorWorldAccess {
         BlockState blockState();
 
         boolean setBlock(BlockState state);
+
+        /** Drops any block entity at the position without touching the block. */
+        void removeBlockEntity();
 
         BedrockOreFloorBlockEntity blockEntity();
     }

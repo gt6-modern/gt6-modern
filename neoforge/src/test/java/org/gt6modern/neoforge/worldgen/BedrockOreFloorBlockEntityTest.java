@@ -262,6 +262,11 @@ class BedrockOreFloorBlockEntityTest {
             return entity;
         }
 
+        @Override
+        public void removeBlockEntity() {
+            entity = null;
+        }
+
         private void refresh() {
             if (!Gt6Blocks.isBedrockOreFloor(state.getBlock())) {
                 entity = null;
@@ -270,6 +275,71 @@ class BedrockOreFloorBlockEntityTest {
             if (entity == null) {
                 entity = new BedrockOreFloorBlockEntity(BlockPos.ZERO, state);
             }
+        }
+    }
+
+    @Test
+    void aRejectedWriteDropsTheGhostEvenWhenRestoreCannotTouchIt() {
+        // The already-placed kind makes changesBlockKind false, so restoreHost never calls
+        // setBlock(original) and therefore never refreshes the entity. Only the explicit
+        // removal can clear the ghost; without it this test sees a non-null entity.
+        BedrockOreDefinition selected = OverworldBedrockOres.catalog()
+            .definitions().getFirst();
+        // Host is a sibling floor kind so `changesBlockKind` is true and the request is a
+        // real kind change; setBlock reports success but leaves the state alone, which is the
+        // silently-dropped write. The re-read after it therefore sees the OLD kind and must
+        // reject, and the ghost may only be cleared by removeBlockEntity().
+        StaleGhostAccess access = StaleGhostAccess.withGhost(
+            Gt6Blocks.BEDROCK_SMALL_ORE_FLOOR.get().defaultBlockState(),
+            Gt6Blocks.BEDROCK_SMALL_ORE_FLOOR.get().defaultBlockState());
+
+        assertFalse(Gt6BedrockOreFeature.placeFloorBlock(
+            access,
+            Gt6Blocks.BEDROCK_ORE_FLOOR.get().defaultBlockState(),
+            selected), "a write that did not land must be rejected");
+        assertNull(access.blockEntity(),
+            "the ghost block entity must be dropped even though the host state was never rewritten");
+    }
+
+    /**
+     * Models a level that reports success but neither writes the block nor refreshes the
+     * block entity (issue #372: newBlockEntity already ran, the write was dropped). Only an
+     * explicit removeBlockEntity() can clear the ghost, so a test built on this fixture
+     * fails if the production cleanup is removed.
+     */
+    private static final class StaleGhostAccess
+            implements Gt6BedrockOreFeature.FloorWorldAccess {
+        private BlockState state;
+        private BedrockOreFloorBlockEntity entity;
+
+        private StaleGhostAccess(BlockState host) {
+            this.state = host;
+        }
+
+        static StaleGhostAccess withGhost(BlockState host, BlockState ghostState) {
+            StaleGhostAccess access = new StaleGhostAccess(host);
+            access.entity = new BedrockOreFloorBlockEntity(BlockPos.ZERO, ghostState);
+            return access;
+        }
+
+        @Override
+        public BlockState blockState() {
+            return state;
+        }
+
+        @Override
+        public boolean setBlock(BlockState ignored) {
+            return true;
+        }
+
+        @Override
+        public BedrockOreFloorBlockEntity blockEntity() {
+            return entity;
+        }
+
+        @Override
+        public void removeBlockEntity() {
+            entity = null;
         }
     }
 
@@ -299,6 +369,11 @@ class BedrockOreFloorBlockEntityTest {
         @Override
         public BedrockOreFloorBlockEntity blockEntity() {
             return entity;
+        }
+
+        @Override
+        public void removeBlockEntity() {
+            entity = null;
         }
 
         private void refreshBlockEntity() {
