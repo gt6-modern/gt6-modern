@@ -33,10 +33,12 @@ class LegacyGitBlobDigestsTerminationTest {
     void anInterruptDoesNotCutTheWaitShort() throws Exception {
         Process child = spawnWorker();
         AtomicBoolean interruptedSeen = new AtomicBoolean();
+        AtomicBoolean returned = new AtomicBoolean();
         try {
             Thread waiter = new Thread(() -> {
                 LegacyGitBlobDigests.awaitTerminationUninterruptibly(child, Duration.ofSeconds(30));
                 interruptedSeen.set(Thread.currentThread().isInterrupted());
+                returned.set(true);
             });
             waiter.start();
             Thread.sleep(300L);
@@ -45,7 +47,16 @@ class LegacyGitBlobDigestsTerminationTest {
             waiter.interrupt();
             Thread.sleep(100L);
             waiter.interrupt();
+            Thread.sleep(300L);
+            // The decisive assertion: after both interrupts the helper must STILL be blocked.
+            // Checking only `child.isAlive()` here would also pass for a helper that returned
+            // early, because the test itself kills the child afterwards. Assert the waiter has
+            // not returned while the child is alive, before anything destroys the child.
             assertTrue(child.isAlive(), "the child outlives the interrupts");
+            assertTrue(!returned.get(),
+                "the helper must still be waiting after two interrupts, not have returned");
+            assertTrue(waiter.isAlive(), "the waiting thread is still blocked after two interrupts");
+            // Only now let the child die, so the helper has something to observe.
             child.destroyForcibly();
             waiter.join(TimeUnit.SECONDS.toMillis(30));
             assertTrue(!waiter.isAlive(), "the waiter completes once the child dies");
