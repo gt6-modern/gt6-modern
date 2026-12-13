@@ -6,8 +6,18 @@ on:
   # `build` job stays workflow_dispatch so it only runs when someone asks for it.
   pull_request:
     paths:
+      # Every tracked input the selected tasks actually read. The core and migration
+      # suites read generated resources and the pinned legacy sources, so those paths
+      # must trigger too - omitting them silently skipped verification for PRs that only
+      # changed inputs.
       - 'core/**'
       - 'tools/**'
+      - 'migration/**'
+      - 'localization/**'
+      - 'qa/**'
+      - 'neoforge/src/main/resources/**'
+      - 'neoforge/src/main/java/**'
+      - 'legacy-reference'
       - 'gradle/**'
       - 'gradlew'
       - 'gradlew.bat'
@@ -15,6 +25,13 @@ on:
       - 'build.gradle*'
       - 'gradle.properties'
       - '.github/workflows/ci.yml'
+      # Documentation and pure asset churn cannot change a Java test outcome; excluding
+      # them keeps docs-only PRs from consuming runner minutes. These are evaluated after
+      # the include list, so an ignored path never triggers the lane on its own.
+      - '!**/*.md'
+      - '!**/*.png'
+      - '!**/*.pxl'
+      - '!docs/**'
   # Manual on-demand: full gate. Run via "Run workflow" in the Actions tab or
   # `gh workflow run CI --ref <branch>`.
   workflow_dispatch:
@@ -65,6 +82,11 @@ jobs:
 
   build:
     name: Java 21 / Gradle
+    # The full gate stays manual. Without this condition it would also run on every
+    # path-matched pull_request, so each qualifying PR would pay the 45-minute build on
+    # top of the fast lane - slower than before this workflow had any pull_request
+    # trigger at all, and twice the runner quota.
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     # 45, not 30: one `build` invocation covers configuration + NeoForge artefacts + the
     # core/neoforge suites (~2,700 tests) + verifyPxl over 4,855 artefacts + the jar, and
