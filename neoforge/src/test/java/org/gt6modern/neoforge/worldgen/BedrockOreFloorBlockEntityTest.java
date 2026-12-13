@@ -262,6 +262,11 @@ class BedrockOreFloorBlockEntityTest {
             return entity;
         }
 
+        @Override
+        public void removeBlockEntity() {
+            this.entity = null;
+        }
+
         private void refresh() {
             if (!Gt6Blocks.isBedrockOreFloor(state.getBlock())) {
                 entity = null;
@@ -294,9 +299,8 @@ class BedrockOreFloorBlockEntityTest {
             "the host block is untouched when the write is dropped");
         // The fixture keeps a ghost BE alive on purpose: the invariant is that its
         // payload is never written, not that the object disappears.
-        assertNotNull(dropped.blockEntity(), "fixture models the ghost BE");
-        assertNull(dropped.blockEntity().state(),
-            "the ghost block entity must stay uninitialized");
+        assertNull(dropped.blockEntity(),
+            "the ghost block entity must be removed, not just left uninitialized");
     }
 
     @Test
@@ -385,6 +389,11 @@ class BedrockOreFloorBlockEntityTest {
             entity = provideBlockEntity && Gt6Blocks.isBedrockOreFloor(state.getBlock())
                 ? uninitializedFloorEntity(state)
                 : null;
+        }
+
+        @Override
+        public void removeBlockEntity() {
+            this.entity = null;
         }
     }
 }

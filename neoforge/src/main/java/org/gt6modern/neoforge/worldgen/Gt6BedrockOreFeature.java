@@ -271,6 +271,12 @@ public final class Gt6BedrockOreFeature extends Feature<Gt6BedrockOreFeatureConf
                     ? floor
                     : null;
             }
+
+            @Override
+            public void removeBlockEntity() {
+                // WorldGenLevel has no removal API; the BlockEntity map lives on the chunk.
+                level.getChunk(pos.getX() >> 4, pos.getZ() >> 4).removeBlockEntity(pos);
+            }
         }, floorState, definition);
     }
 
@@ -336,14 +342,25 @@ public final class Gt6BedrockOreFeature extends Feature<Gt6BedrockOreFeatureConf
         MaterialId originalMaterial,
         boolean changesBlockKind
     ) {
-        if (changesBlockKind && access.setBlock(original) && originalMaterial != null) {
-            BedrockOreFloorBlockEntity restored = access.blockEntity();
-            if (restored != null) {
-                if (restored.getBlockState() != access.blockState()) {
-                    restored.setBlockState(access.blockState());
-                }
-                restored.initialize(originalMaterial);
+        if (!changesBlockKind) {
+            return;
+        }
+        // Destroy the ghost before restoring: setBlock already produced a block entity,
+        // and for a plain bedrock host there is nothing to re-initialize it with, so
+        // leaving it in place is exactly the orphan issue #372 reports.
+        access.removeBlockEntity();
+        if (!access.setBlock(original)) {
+            return;
+        }
+        if (originalMaterial == null) {
+            return;
+        }
+        BedrockOreFloorBlockEntity restored = access.blockEntity();
+        if (restored != null) {
+            if (restored.getBlockState() != access.blockState()) {
+                restored.setBlockState(access.blockState());
             }
+            restored.initialize(originalMaterial);
         }
     }
 
@@ -353,6 +370,9 @@ public final class Gt6BedrockOreFeature extends Feature<Gt6BedrockOreFeatureConf
         boolean setBlock(BlockState state);
 
         BedrockOreFloorBlockEntity blockEntity();
+
+        /** Drops the block entity at this position; the block-level API has no equivalent. */
+        void removeBlockEntity();
     }
 
     private static long chunkSeed(
