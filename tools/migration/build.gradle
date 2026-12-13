@@ -396,11 +396,12 @@ def verifyRuleMaterialSource = tasks.register('verifyRuleMaterialSource', JavaEx
 }
 
 // Re-deriving every tracked artifact from the pinned legacy sources costs ~6.5 minutes
-// on a cold checkout. It stays OUT of `check` (which every PR pays) but remains part of
-// `build`, so `./gradlew build` - the gate the repository mandates - still detects stale
+// on a cold checkout. It is part of `check` (declared above), so `./gradlew check` and
+// the root `./gradlew build` - the gate the repository mandates - both detect stale
 // generated artifacts instead of relying on someone remembering a manual command.
-// The CI fast lane runs explicit `test` tasks only and therefore skips it by design
-// (see .github/workflows/ci.yml).
+// The CI fast lane invokes explicit `test` tasks rather than `check`, which is the only
+// reason it does not pay this cost (see .github/workflows/ci.yml). Do not move this
+// task out of `check` to speed the gate up: the fast lane already bypasses it.
 tasks.register('verifyGeneratedArtifacts') {
     group = 'verification'
     description = 'Re-derives every tracked generated artifact from the pinned legacy sources.'
