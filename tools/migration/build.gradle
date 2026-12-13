@@ -388,11 +388,12 @@ def verifyRuleMaterialSource = tasks.register('verifyRuleMaterialSource', JavaEx
     args legacyRootPath.get(), rootProject.layout.projectDirectory.asFile.absolutePath, 'verify'
 }
 
-// Re-deriving tracked artifacts from the pinned legacy sources costs ~6.5 minutes
-// on a cold checkout and is paid by every `build`, including change-one-test-file
-// PRs. It is an artifact-drift check, not a unit-test gate, so it lives in its own
-// aggregation instead of `check`; CI's full job runs it explicitly and the fast
-// lane deliberately does not (see .github/workflows/ci.yml).
+// Re-deriving every tracked artifact from the pinned legacy sources costs ~6.5 minutes
+// on a cold checkout. It stays OUT of `check` (which every PR pays) but remains part of
+// `build`, so `./gradlew build` - the gate the repository mandates - still detects stale
+// generated artifacts instead of relying on someone remembering a manual command.
+// The CI fast lane runs explicit `test` tasks only and therefore skips it by design
+// (see .github/workflows/ci.yml).
 tasks.register('verifyGeneratedArtifacts') {
     group = 'verification'
     description = 'Re-derives every tracked generated artifact from the pinned legacy sources.'
@@ -404,6 +405,12 @@ tasks.register('verifyGeneratedArtifacts') {
         verifyHandlerRecipeRuleAudit,
         verifySemanticCoverage,
         verifyT128Triage, verifyRuleMaterialSource
+}
+
+// `build` depends on `check`; attaching the aggregation here restores the coverage
+// that moving it off `check` would otherwise have removed.
+tasks.named('build') {
+    dependsOn tasks.named('verifyGeneratedArtifacts')
 }
 
 tasks.withType(JavaCompile).configureEach {
