@@ -324,6 +324,14 @@ class BedrockOreFloorBlockEntityTest {
             "the original sibling material survives a dropped overwrite");
     }
 
+    // NOTE (issue #372): the placement path's ACCESSOR CHOICE is not covered end to end.
+    // The tests above drive isWithinChunkHeight with accessors this test builds itself, so
+    // they stay green if production regresses to `height = level` (verified by mutation).
+    // Driving place() needs a FeaturePlaceContext and a WorldGenLevel double; this module has
+    // no mocking framework and Mockito is not in the offline dependency cache, so the single
+    // call site is covered by code review only. Do not add an accessor-identity assertion: it
+    // would compare fixtures the test itself built and prove nothing.
+
     @Test
     void placementRejectsAYOutsideTheTargetChunkEvenWhenTheLevelAllowsIt() {
         // The reported failure: the level reports a floor anchor that the backing chunk
