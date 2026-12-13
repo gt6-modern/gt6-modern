@@ -90,10 +90,14 @@ public final class Gt6BedrockOreFeature extends Feature<Gt6BedrockOreFeatureConf
         // backing ChunkAccess only stores y >= 0 (issue #372). Validate against the chunk
         // we are about to write into, and do it before the floor-center probe so an
         // out-of-range anchor can neither be read nor written.
-        // `level` is a WorldGenRegion; its own bounds are the ones the write path
-        // enforces, which is exactly what issue #372 saw diverge from the dimension.
-        net.minecraft.world.level.LevelHeightAccessor height = level;
-        int floorY = floorAnchorY(level.getMinBuildHeight());
+        // The writing object is the chunk's BlockEntity/state storage, so its generation
+        // height accessor is the only authority here; WorldGenRegion delegates to the
+        // ServerLevel and would accept the very Y the backing chunk rejects.
+        net.minecraft.world.level.chunk.ChunkAccess targetChunk =
+            level.getChunk(chunk.x, chunk.z);
+        net.minecraft.world.level.LevelHeightAccessor height =
+            targetChunk.getHeightAccessorForGeneration();
+        int floorY = floorAnchorY(height.getMinBuildHeight());
         if (!isWithinChunkHeight(height, floorY)) {
             return false;
         }
