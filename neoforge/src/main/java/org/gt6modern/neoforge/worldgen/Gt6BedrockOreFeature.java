@@ -85,9 +85,20 @@ public final class Gt6BedrockOreFeature extends Feature<Gt6BedrockOreFeatureConf
         );
         WorldgenLocation location = WorldgenLocationAdapter.from(level, biomeSample);
 
+        // The dimension's own height accessor is NOT authoritative for a chunk that is
+        // still being generated: a WorldGenLevel can report minBuildHeight -64 while the
+        // backing ChunkAccess only stores y >= 0 (issue #372). Validate against the chunk
+        // we are about to write into, and do it before the floor-center probe so an
+        // out-of-range anchor can neither be read nor written.
+        // `level` is a WorldGenRegion; its own bounds are the ones the write path
+        // enforces, which is exactly what issue #372 saw diverge from the dimension.
+        net.minecraft.world.level.LevelHeightAccessor height = level;
+        int floorY = floorAnchorY(level.getMinBuildHeight());
+        if (!isWithinChunkHeight(height, floorY)) {
+            return false;
+        }
         // Legacy gate (WorldgenOresBedrock.java L183-185): the deposit requires
         // an existing bedrock block at the chunk center of the floor layer.
-        int floorY = floorAnchorY(level.getMinBuildHeight());
         BlockPos floorCenter = new BlockPos(
             chunk.getMinBlockX() + 8, floorY, chunk.getMinBlockZ() + 8
         );
@@ -135,7 +146,12 @@ public final class Gt6BedrockOreFeature extends Feature<Gt6BedrockOreFeatureConf
                     block.y(),
                     chunk.getMinBlockZ() + block.localZ()
                 );
-                if (!level.ensureCanWrite(target)) {
+                // ensureCanWrite only answers "is this region writable", not "does this Y
+                // exist in this dimension": a y outside [minBuildHeight, maxBuildHeight)
+                // passes it and the write is then dropped silently. Check the bounds too,
+                // so a misplaced floor anchor can never produce an orphan block entity.
+                if (!isWithinChunkHeight(height, target.getY())
+                        || !level.ensureCanWrite(target)) {
                     return;
                 }
                 if (floor) {
@@ -212,6 +228,16 @@ public final class Gt6BedrockOreFeature extends Feature<Gt6BedrockOreFeatureConf
         );
     }
 
+
+    /**
+     * Whether {@code y} is actually storable by the chunk being generated. Never assume
+     * the WorldGenLevel bounds match it; see the note at the floor-anchor check.
+     */
+    private static boolean isWithinChunkHeight(
+        net.minecraft.world.level.LevelHeightAccessor height, int y
+    ) {
+        return y >= height.getMinBuildHeight() && y < height.getMaxBuildHeight();
+    }
     /** Legacy L185 accepts vanilla bedrock and either already-placed floor kind. */
     static boolean isFloorHost(BlockState state) {
         return state.is(Blocks.BEDROCK)
@@ -267,6 +293,20 @@ public final class Gt6BedrockOreFeature extends Feature<Gt6BedrockOreFeatureConf
         if (changesBlockKind && !access.setBlock(floorState)) {
             return false;
         }
+        // setBlock returning true does NOT prove the block was written: outside the
+        // world's vertical bounds the level silently drops the write and still returns
+        // true, while newBlockEntity has already produced a block entity. That pair
+        // (no block, orphan BE) is what LevelChunk reports as a block state mismatch on
+        // every load.
+        if (!access.blockState().is(floorState.getBlock())) {
+            // The write was dropped, yet setBlock has already created or replaced the
+            // block entity. Returning alone would leave that orphan behind, and for a
+            // sibling floor it would also skip the rollback below, stranding an
+            // uninitialized BE of the wrong kind over an unchanged host. Restore the
+            // host explicitly on every path.
+            restoreHost(access, original, originalMaterial, changesBlockKind);
+            return false;
+        }
         BedrockOreFloorBlockEntity floor = access.blockEntity();
         if (floor != null) {
             // WorldGenRegion / ProtoChunk may still hold a cached BlockEntity
@@ -280,6 +320,22 @@ public final class Gt6BedrockOreFeature extends Feature<Gt6BedrockOreFeatureConf
             floor.initialize(definition);
             return true;
         }
+        restoreHost(access, original, originalMaterial, changesBlockKind);
+        return false;
+    }
+
+    /**
+     * Undo a failed floor placement: put the previous host block back and, when the
+     * host carried a floor payload, reinitialize a block entity with the original
+     * material. Called on every rejection path so a half-applied write never leaves an
+     * uninitialized or wrong-kind block entity behind.
+     */
+    private static void restoreHost(
+        FloorWorldAccess access,
+        BlockState original,
+        MaterialId originalMaterial,
+        boolean changesBlockKind
+    ) {
         if (changesBlockKind && access.setBlock(original) && originalMaterial != null) {
             BedrockOreFloorBlockEntity restored = access.blockEntity();
             if (restored != null) {
@@ -289,7 +345,6 @@ public final class Gt6BedrockOreFeature extends Feature<Gt6BedrockOreFeatureConf
                 restored.initialize(originalMaterial);
             }
         }
-        return false;
     }
 
     interface FloorWorldAccess {
