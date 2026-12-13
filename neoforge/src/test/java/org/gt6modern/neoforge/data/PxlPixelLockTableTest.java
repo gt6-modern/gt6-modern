@@ -140,6 +140,6 @@ class PxlPixelLockTableTest {
     }
 
     private static String sha256(byte[] bytes) {
-        return org.gt6modern.core.persistence.Digests.sha256(bytes);
+        return org.gt6modern.core.persistence.Digests.sha256Upper(bytes);
     }
 }

@@ -33,6 +33,23 @@ public final class Digests {
         }
     }
 
+    /**
+     * SHA-256 of {@code bytes} as <b>uppercase</b> hex.
+     *
+     * <p>Some committed ledgers (for example {@code PXL-PIXEL-LOCK.tsv}) store uppercase
+     * digests. Mixing cases between a ledger and its verifier makes every row look stale, so
+     * the case is an explicit part of the contract rather than a formatting detail: a caller
+     * that compares against an existing ledger must use this overload.</p>
+     */
+    public static String sha256Upper(byte[] bytes) {
+        try {
+            return HEX.formatHex(MessageDigest.getInstance("SHA-256").digest(bytes))
+                .toUpperCase(java.util.Locale.ROOT);
+        } catch (NoSuchAlgorithmException impossible) {
+            throw new IllegalStateException("SHA-256 is required by Java 21", impossible);
+        }
+    }
+
     /** SHA-256 of the UTF-8 bytes of {@code text} as lowercase hex. */
     public static String sha256Utf8(String text) {
         return sha256(text.getBytes(java.nio.charset.StandardCharsets.UTF_8));
