@@ -35,7 +35,9 @@ def verifyDrinkFluidCatalog = tasks.register('verifyDrinkFluidCatalog', JavaExec
 // directly, so this costs that lane nothing while preserving verification for every
 // other consumer of `check` (and therefore of the root `build`).
 tasks.named('check') {
-    dependsOn verifyDrinkFluidCatalog, verifyGeneratedArtifacts
+    // Task-name string, not the bare property: the task is registered further down,
+    // and a string dependency resolves lazily, so declaration order cannot matter.
+    dependsOn verifyDrinkFluidCatalog, 'verifyGeneratedArtifacts'
 }
 
 tasks.register('generateAlloyRules', JavaExec) {
