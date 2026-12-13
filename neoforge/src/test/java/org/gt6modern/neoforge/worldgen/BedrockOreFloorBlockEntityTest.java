@@ -13,6 +13,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import org.gt6modern.core.worldgen.BedrockOreDefinition;
@@ -323,6 +324,47 @@ class BedrockOreFloorBlockEntityTest {
             "the original sibling material survives a dropped overwrite");
     }
 
+    @Test
+    void placementRejectsAYOutsideTheTargetChunkEvenWhenTheLevelAllowsIt() {
+        // The reported failure: the level reports a floor anchor that the backing chunk
+        // cannot store. A guard derived from the level alone is tautological there, so the
+        // check must consult the target chunk's generation bounds. 10/0 and 5/0 are the
+        // narrow chunk bounds used here; the level claims a much wider range.
+        LevelHeightAccessor levelBounds = bounds(-64, 384);
+        LevelHeightAccessor chunkBounds = bounds(0, 10);
+
+        assertTrue(Gt6BedrockOreFeature.isWithinChunkHeight(levelBounds, -64),
+            "the level itself accepts y=-64");
+        assertFalse(Gt6BedrockOreFeature.isWithinChunkHeight(chunkBounds, -64),
+            "the target chunk must reject y=-64 even though the level accepts it");
+        assertTrue(Gt6BedrockOreFeature.isWithinChunkHeight(chunkBounds, 0),
+            "the chunk's own floor anchor is inside its bounds");
+
+        LevelHeightAccessor narrower = bounds(5, 5);
+        assertFalse(Gt6BedrockOreFeature.isWithinChunkHeight(narrower, 4),
+            "one below the chunk minimum is rejected");
+        assertTrue(Gt6BedrockOreFeature.isWithinChunkHeight(narrower, 5),
+            "the chunk minimum is accepted");
+        assertFalse(Gt6BedrockOreFeature.isWithinChunkHeight(narrower, 10),
+            "one above the chunk maximum is rejected");
+        assertTrue(Gt6BedrockOreFeature.isWithinChunkHeight(narrower, 9),
+            "the chunk maximum is accepted");
+    }
+
+    /** Minimal height accessor, so two different bounds can be compared in one test. */
+    private static LevelHeightAccessor bounds(int minBuildHeight, int height) {
+        return new LevelHeightAccessor() {
+            @Override
+            public int getHeight() {
+                return height;
+            }
+
+            @Override
+            public int getMinBuildHeight() {
+                return minBuildHeight;
+            }
+        };
+    }
     private static final class FloorAccess implements Gt6BedrockOreFeature.FloorWorldAccess {
         private BlockState state;
         private final boolean provideBlockEntity;

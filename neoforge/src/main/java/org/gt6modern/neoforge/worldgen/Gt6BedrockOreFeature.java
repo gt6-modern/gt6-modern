@@ -237,7 +237,7 @@ public final class Gt6BedrockOreFeature extends Feature<Gt6BedrockOreFeatureConf
      * Whether {@code y} is actually storable by the chunk being generated. Never assume
      * the WorldGenLevel bounds match it; see the note at the floor-anchor check.
      */
-    private static boolean isWithinChunkHeight(
+    static boolean isWithinChunkHeight(
         net.minecraft.world.level.LevelHeightAccessor height, int y
     ) {
         return y >= height.getMinBuildHeight() && y < height.getMaxBuildHeight();
