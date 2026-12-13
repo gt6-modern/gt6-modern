@@ -136,8 +136,11 @@ jobs:
 
       # Single Gradle invocation: `build` depends on `check`, which runs `test`
       # for every module — one JVM/config pass instead of two sequential calls.
+      # `check` no longer re-derives the tracked artifacts (that costs ~6.5 min and
+      # belongs to artifact drift, not to a unit-test gate); the full job runs the
+      # aggregation explicitly so no coverage is lost here.
       - name: Build (includes tests)
-        run: ./gradlew build --stacktrace
+        run: ./gradlew build :migration-tools:verifyGeneratedArtifacts --stacktrace
 
       - name: Retain raw JUnit XML
         if: ${{ always() }}

@@ -388,7 +388,14 @@ def verifyRuleMaterialSource = tasks.register('verifyRuleMaterialSource', JavaEx
     args legacyRootPath.get(), rootProject.layout.projectDirectory.asFile.absolutePath, 'verify'
 }
 
-tasks.named('check') {
+// Re-deriving tracked artifacts from the pinned legacy sources costs ~6.5 minutes
+// on a cold checkout and is paid by every `build`, including change-one-test-file
+// PRs. It is an artifact-drift check, not a unit-test gate, so it lives in its own
+// aggregation instead of `check`; CI's full job runs it explicitly and the fast
+// lane deliberately does not (see .github/workflows/ci.yml).
+tasks.register('verifyGeneratedArtifacts') {
+    group = 'verification'
+    description = 'Re-derives every tracked generated artifact from the pinned legacy sources.'
     dependsOn verifyAlloyRules, verifyLegacyInventory, verifyReviewedContent, verifyMaterialCatalog,
         verifyFormContentCatalog, verifyFluidCatalog, verifyEnergyTransportCoverCatalog,
         verifyMachineCatalog, verifyRecipeCatalog, verifyVanillaRecipeChanges,
