@@ -44,7 +44,15 @@ public final class B03LiquidMotorAcquisitionGameTests {
         helper.succeed();
     }
 
-    @GameTest(template=TEMPLATE,timeoutTicks=200)
+    /**
+     * The eight chains reach z = 30, well past the shared 7x7x7 template. The framework lays
+     * tests out 12 blocks apart and never clears them (StructureGridSpawner, 8 per row), so with
+     * the shared template this test's chains landed inside other tests' structures of the same
+     * batch and the result depended on tick order (#726).
+     */
+    private static final String CHAIN_TEMPLATE = "transportconnectiongametests.liquidmotoracquisition";
+
+    @GameTest(template=CHAIN_TEMPLATE,timeoutTicks=200)
     public static void acquiredMotorsBurnFuelThroughAxlesIntoActualPumps(GameTestHelper helper) {
         var b=bench(helper);var level=helper.getLevel();
         var owners=new ArrayList<LiquidMotorBlockEntity>();var pumps=new ArrayList<RotationalPumpBlockEntity>();
