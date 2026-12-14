@@ -37,11 +37,6 @@ public final class NetherRackBlock extends Block {
     public static final EnumProperty<NetherRackVariant> VARIANT =
         EnumProperty.create("variant", NetherRackVariant.class);
 
-    private static final VoxelShape OUTLINE = Block.box(4.0, 0.0, 4.0, 12.0, 4.0, 12.0);
-    private static final Direction[] LIQUID_NEIGHBOR_DIRECTIONS = {
-        Direction.UP, Direction.NORTH, Direction.SOUTH, Direction.WEST, Direction.EAST
-    };
-
     public NetherRackBlock(BlockBehaviour.Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(VARIANT, NetherRackVariant.EMPTY));
@@ -71,7 +66,7 @@ public final class NetherRackBlock extends Block {
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return OUTLINE;
+        return GroundIndicatorSupport.OUTLINE;
     }
 
     @Override
@@ -89,7 +84,7 @@ public final class NetherRackBlock extends Block {
         BlockPos supportPos = pos.below();
         return canSurviveOn(
             level.getBlockState(supportPos),
-            hasLiquidNeighbor(level, pos)
+            GroundIndicatorSupport.hasLiquidNeighbor(level, pos)
         );
     }
 
@@ -106,7 +101,7 @@ public final class NetherRackBlock extends Block {
         BlockState lifecycleState = updateShape(
             state,
             level.getBlockState(pos.below()),
-            hasLiquidNeighbor(level, pos),
+            GroundIndicatorSupport.hasLiquidNeighbor(level, pos),
             new AutomaticRemovalAccess() {
                 @Override
                 public boolean serverSide() {
@@ -223,15 +218,6 @@ public final class NetherRackBlock extends Block {
     /** Client updates never spawn items; the server emits one payload once. */
     static ItemStack automaticRemovalPayload(BlockState state, boolean clientSide) {
         return clientSide ? ItemStack.EMPTY : pickupPayload(state);
-    }
-
-    private static boolean hasLiquidNeighbor(BlockGetter level, BlockPos pos) {
-        for (Direction direction : LIQUID_NEIGHBOR_DIRECTIONS) {
-            if (!level.getFluidState(pos.relative(direction)).isEmpty()) {
-                return true;
-            }
-        }
-        return false;
     }
 
     interface AutomaticRemovalAccess {
