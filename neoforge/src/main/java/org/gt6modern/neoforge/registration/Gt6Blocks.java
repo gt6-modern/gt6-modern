@@ -865,9 +865,7 @@ public final class Gt6Blocks {
                         entry
                     )
             );
-            if (blocks.putIfAbsent(id, block) != null) {
-                throw new IllegalStateException("Duplicate machine Block: " + id);
-            }
+            putUniqueBlock(blocks, id, block, "machine Block");
         }
         return Collections.unmodifiableMap(blocks);
     }
@@ -1070,6 +1068,17 @@ public final class Gt6Blocks {
         }
     }
 
+    static void putUniqueBlock(
+        Map<ResourceLocation, Supplier<Block>> blocks,
+        ResourceLocation id,
+        Supplier<Block> block,
+        String description
+    ) {
+        if (blocks.putIfAbsent(id, block) != null) {
+            throw new IllegalStateException("Duplicate " + description + ": " + id);
+        }
+    }
+
     private static Map<ResourceLocation, Supplier<Block>> registerCatalogFormBlocks() {
         Map<ResourceLocation, Supplier<Block>> blocks = new LinkedHashMap<>();
         COMPLETE_CATALOG.activeForms().stream()
@@ -1086,9 +1095,7 @@ public final class Gt6Blocks {
                             .sound(SoundType.METAL)
                     )
                 );
-                if (blocks.putIfAbsent(id, block) != null) {
-                    throw new IllegalStateException("Duplicate catalog form Block: " + id);
-                }
+                putUniqueBlock(blocks, id, block, "catalog form Block");
             });
         return Collections.unmodifiableMap(blocks);
     }
@@ -1139,9 +1146,7 @@ public final class Gt6Blocks {
                         .noOcclusion()
                 )
             );
-            if (blocks.putIfAbsent(id, block) != null) {
-                throw new IllegalStateException("Duplicate catalog transport Block: " + id);
-            }
+            putUniqueBlock(blocks, id, block, "catalog transport Block");
         });
         return Collections.unmodifiableMap(blocks);
     }
@@ -1171,9 +1176,7 @@ public final class Gt6Blocks {
                     id.getPath(),
                     BlockBehaviour.Properties.of().strength(2.0F, 6.0F).sound(SoundType.STONE)
                 );
-            if (blocks.putIfAbsent(id, block) != null) {
-                throw new IllegalStateException("Duplicate catalog standalone Block: " + id);
-            }
+            putUniqueBlock(blocks, id, block, "catalog standalone Block");
         });
         return Collections.unmodifiableMap(blocks);
     }
@@ -1191,9 +1194,7 @@ public final class Gt6Blocks {
                     .strength(0.5F, 0.5F)
                     .sound(SoundType.GRAVEL)
             );
-            if (blocks.putIfAbsent(id, block) != null) {
-                throw new IllegalStateException("Duplicate colored clay-pit Block: " + id);
-            }
+            putUniqueBlock(blocks, id, block, "colored clay-pit Block");
         });
         return Collections.unmodifiableMap(blocks);
     }
@@ -1210,7 +1211,7 @@ public final class Gt6Blocks {
                         .requiresCorrectToolForDrops().noLootTable(), material
                 )
             );
-            if (blocks.putIfAbsent(id, block) != null) throw new IllegalStateException("Duplicate crystal Block: " + id);
+            putUniqueBlock(blocks, id, block, "crystal Block");
         }
         return Collections.unmodifiableMap(blocks);
     }
@@ -1308,12 +1309,7 @@ public final class Gt6Blocks {
                         .noLootTable()
                 )
             );
-            Supplier<Block> duplicate = blocks.putIfAbsent(id, block);
-            if (duplicate != null) {
-                throw new IllegalStateException(
-                    "Duplicate fluid body Block registration: " + id
-                );
-            }
+            putUniqueBlock(blocks, id, block, "fluid body Block registration");
         }
         return Collections.unmodifiableMap(blocks);
     }
@@ -1579,12 +1575,7 @@ public final class Gt6Blocks {
                 .strength(destroyTime, explosionResistance)
                 .sound(SoundType.STONE)
         );
-        Supplier<Block> duplicate = blocks.putIfAbsent(id, block);
-        if (duplicate != null) {
-            throw new IllegalStateException(
-                "Duplicate starter small-ore Block registration: " + id
-            );
-        }
+        putUniqueBlock(blocks, id, block, "starter small-ore Block registration");
     }
 
     private static void registerFallingSmallOreBlock(
@@ -1604,12 +1595,7 @@ public final class Gt6Blocks {
                     .sound(sound)
             )
         );
-        Supplier<Block> duplicate = blocks.putIfAbsent(id, block);
-        if (duplicate != null) {
-            throw new IllegalStateException(
-                "Duplicate falling small-ore Block registration: " + id
-            );
-        }
+        putUniqueBlock(blocks, id, block, "falling small-ore Block registration");
     }
 
     private static void registerOreBlock(
@@ -1624,10 +1610,7 @@ public final class Gt6Blocks {
                 .strength(destroyTime, explosionResistance)
                 .sound(SoundType.STONE)
         );
-        Supplier<Block> duplicate = blocks.putIfAbsent(id, block);
-        if (duplicate != null) {
-            throw new IllegalStateException("Duplicate starter ore Block registration: " + id);
-        }
+        putUniqueBlock(blocks, id, block, "starter ore Block registration");
     }
 
     private static void onCommonSetup(FMLCommonSetupEvent event) {
