@@ -4,6 +4,7 @@ package org.gt6modern.neoforge.loot;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.google.gson.JsonObject;
@@ -126,6 +127,19 @@ class Gt6ChestInjectionTest {
             assertTrue(roll.count() >= injection.minCount()
                 && roll.count() <= injection.maxCount(), roll.toString());
         }
+    }
+
+    @Test
+    void aPoolWhoseEntriesAreAllGuardedYieldsNoRoll() {
+        // D-6: guarded entries are skipped at roll time. When that leaves nothing to
+        // pick, the roll must yield nothing instead of indexing an empty candidate list.
+        var guarded = java.util.List.of(
+            new Gt6VanillaChestLoot.Injection("dungeonChest", 40, 16, 64,
+                new org.gt6modern.core.loot.Gt6LootTables.UnavailableRef(
+                    "coin_cu MTE coin wired in S8", "not yet ported; guarded by D-6"), 434)
+        );
+        assertNull(Gt6ChestInjectionModifier.pick("dungeonChest", guarded, RandomSource.create(42L)),
+            "an all-guarded pool has no roll to make");
     }
 
     @Test
