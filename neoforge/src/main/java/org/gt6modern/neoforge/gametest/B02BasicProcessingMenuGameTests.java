@@ -54,7 +54,7 @@ public final class B02BasicProcessingMenuGameTests {
         persistenceTransfer(helper,false,new BlockPos(48736,200,48736));
     }
 
-    private static final BlockPos RESTART_CANNER = new BlockPos(163, 85, 3);
+    private static final BlockPos RESTART_CANNER = new BlockPos(163, -57, 3);
     private static final ResourceLocation RESTART_CHECKPOINT =
         ResourceLocation.fromNamespaceAndPath("gt6modern", "b02_canner_restart_test");
     private static final String RESTART_PROCESS = java.util.UUID.randomUUID().toString();
@@ -68,8 +68,10 @@ public final class B02BasicProcessingMenuGameTests {
         level.setChunkForced(chunk.x, chunk.z, true);
         check(level.isEmptyBlock(RESTART_CANNER), "canner restart fixture position is occupied");
         var job = restartCanner(helper, false);
-        helper.startSequence().thenIdle(2).thenExecute(() -> {
-            job.open();
+        helper.startSequence().thenIdle(2).thenExecute(job::open).thenWaitUntil(() -> {
+            // A just-forced chunk may load its block entity before the machine gets a server tick.
+            check(job.menu.getSlot(0).mayPlace(job.inputs.getFirst()), "waiting for canner input admission");
+        }).thenExecute(() -> {
             job.supply();
             long rate = job.match.recipe().energy().unitsPerTick();
             check(rate > 0 && job.match.recipe().durationTicks() > 1, "requires a multi-tick paid recipe");
