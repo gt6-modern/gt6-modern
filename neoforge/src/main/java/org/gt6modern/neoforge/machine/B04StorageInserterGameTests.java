@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.neoforge.machine;
 
+import org.gt6modern.neoforge.gametest.GameTestAssertions;
 import com.mojang.authlib.GameProfile;
 import io.netty.channel.embedded.EmbeddedChannel;
 import java.util.ArrayList;
@@ -752,9 +753,9 @@ public final class B04StorageInserterGameTests {
             ItemStack hammer = tool("hardhammer");
             ItemStack wrench = tool("wrench");
             ItemStack expectedHammer = hammer.copy();
-            ToolItemStateAdapter.write(expectedHammer, ToolItemStateAdapter.read(hammer).orElseThrow().use(400, true).orElseThrow());
+            ToolItemStateAdapter.write(expectedHammer, GameTestAssertions.present(GameTestAssertions.present(ToolItemStateAdapter.read(hammer), "read hammer tool state").use(400, true), "use hammer tool state"));
             ItemStack expectedWrench = wrench.copy();
-            ToolItemStateAdapter.write(expectedWrench, ToolItemStateAdapter.read(wrench).orElseThrow().use(800, true).orElseThrow());
+            ToolItemStateAdapter.write(expectedWrench, GameTestAssertions.present(GameTestAssertions.present(ToolItemStateAdapter.read(wrench), "read wrench tool state").use(800, true), "use wrench tool state"));
             ItemStack[] grid = {quadruples.get(0), hammer, quadruples.get(1), form("sapphire", "gem", 1),
                     new ItemStack(Items.DIAMOND), new ItemStack(Items.EMERALD), quadruples.get(2), wrench, quadruples.get(3)};
             for (int slot = 0; slot < grid.length; slot++) menu.getSlot(slot + 1).set(grid[slot]);

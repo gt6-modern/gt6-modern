@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.neoforge.machine;
 
+import org.gt6modern.neoforge.gametest.GameTestAssertions;
 import java.util.Optional;
 
 import net.minecraft.core.BlockPos;
@@ -756,7 +757,7 @@ private static net.minecraft.nbt.CompoundTag progressLifecyclePanel(MachineBlock
                 })
                 .thenExecute(() -> {
                     panelAtUnload[0] = progressLifecyclePanel(oldSensor);
-                    rawAtUnload[0] = oldSensor.sensorReading().orElseThrow();
+                    rawAtUnload[0] = GameTestAssertions.present(oldSensor.sensorReading(), "B04ProgressSensorGameTests.java:759: oldSensor.sensorReading()");
                     oldDirtyAtUnload[0] = oldDirty[0];
                 })
                 .thenIdle(5)
@@ -831,7 +832,7 @@ private static net.minecraft.nbt.CompoundTag progressLifecyclePanel(MachineBlock
                     }
                     removedFresh[0] = be;
                     removedSensorPanel[0] = progressLifecyclePanel(be);
-                    removedSensorRaw[0] = be.sensorReading().orElseThrow();
+                    removedSensorRaw[0] = GameTestAssertions.present(be.sensorReading(), "B04ProgressSensorGameTests.java:834: be.sensorReading()");
                     removedSensorDirty[0] = freshDirty[0];
 
                     MachineBlockEntity liveMass =
