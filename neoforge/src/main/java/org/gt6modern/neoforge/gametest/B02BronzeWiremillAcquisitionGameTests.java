@@ -18,6 +18,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -83,9 +84,13 @@ public final class B02BronzeWiremillAcquisitionGameTests {
             menu.clicked(0, 0, ClickType.PICKUP, player);
             require(menu.getCarried().isEmpty() && ItemStack.matches(ingot, menu.getSlot(0).getItem()),
                 "wiremill rejected the GT6 copper ingot");
-            var energy = level.getCapability(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY, pos, Direction.DOWN);
+            // Legacy SBIT_B is the back face, not the bottom (SBIT_D).
+            var back = level.getBlockState(pos).getValue(HorizontalDirectionalBlock.FACING).getOpposite();
+            var energy = level.getCapability(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY, pos, back);
             require(energy != null && energy.energyType().equals(StarterEnergyTypes.KINETIC_ROTATION),
-                "source bottom side must expose RU");
+                "source back face must expose RU");
+            require(level.getCapability(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY, pos, Direction.DOWN) == null,
+                "bottom is not a source energy input");
             var output = item("transport/electric_wire/28350");
             require(!output.isEmpty(), "source copper wire is not registered");
             output.setCount(2);
