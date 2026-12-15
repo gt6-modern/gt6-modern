@@ -69,6 +69,9 @@ public final class B02BasicProcessingMenuGameTests {
         var menu = (net.minecraft.world.inventory.CraftingMenu) player.containerMenu;
         var wrench = toolFixture(helper, "iron_wrench");
         var hammer = toolFixture(helper, "iron_hardhammer");
+        // Vanilla may shrink the original ItemStack instances on the paid take.
+        long beforeWrench = toolWear(wrench, "initial wrench");
+        long beforeHammer = toolWear(hammer, "initial hardhammer");
         var pipe = item("transport/fluid_pipe/26160");
         var pump = item("standalone_multi_item_technological_12021");
         var grid = List.of(wrench, pipe, hammer, pump,
@@ -84,8 +87,10 @@ public final class B02BasicProcessingMenuGameTests {
         var paid = menu.getCarried();
         check(ItemStack.matches(paid, machine), "paid menu take did not produce one LV canner");
         menu.setCarried(ItemStack.EMPTY);
-        check(toolWear(menu.getSlot(1).getItem()) > toolWear(wrench)
-            && toolWear(menu.getSlot(3).getItem()) > toolWear(hammer), "wrench or hardhammer did not pay wear");
+        check(toolWear(menu.getSlot(1).getItem(), "wrench remainder") > beforeWrench,
+            "wrench did not pay wear");
+        check(toolWear(menu.getSlot(3).getItem(), "hardhammer remainder") > beforeHammer,
+            "hardhammer did not pay wear");
         for (int i : new int[] {2, 4, 5, 6, 7, 8, 9}) {
             check(menu.getSlot(i).getItem().isEmpty(), "assembly did not consume input slot " + i);
         }
@@ -110,9 +115,9 @@ public final class B02BasicProcessingMenuGameTests {
             .value().getResultItem(level.registryAccess()).copy();
     }
 
-    private static long toolWear(ItemStack tool) {
+    private static long toolWear(ItemStack tool, String role) {
         return org.gt6modern.neoforge.machine.tool.ToolItemStateAdapter.read(tool)
-            .orElseThrow(() -> new GameTestAssertException("missing paid tool remainder")).damage();
+            .orElseThrow(() -> new GameTestAssertException("missing tool state: " + role)).damage();
     }
     private static final BlockPos RESTART_CANNER = new BlockPos(163, -57, 3);
     private static final ResourceLocation RESTART_CHECKPOINT =
