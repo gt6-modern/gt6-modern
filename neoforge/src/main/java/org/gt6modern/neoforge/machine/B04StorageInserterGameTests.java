@@ -744,7 +744,7 @@ public final class B04StorageInserterGameTests {
                 menu.setCarried(ItemStack.EMPTY);
                 for (int slot = 1; slot <= 9; slot++) require(menu.getSlot(slot).getItem().isEmpty(), "packing did not consume exactly four mediums");
             }
-            var holder = f.level.getRecipeManager().byKey(ResourceLocation.parse("gt6modern:b04/storage_inserter")).orElseThrow();
+            var holder = GameTestAssertions.present(f.level.getRecipeManager().byKey(ResourceLocation.parse("gt6modern:b04/storage_inserter")), "storage inserter recipe");
             require(holder.value() instanceof SourceCraftingRecipe, "generated inserter recipe has wrong serializer");
             SourceCraftingRecipe recipe = (SourceCraftingRecipe) holder.value();
             require(recipe.pattern().equals(List.of("PhP", "SDE", "PwP")) && !recipe.mirrored(), "source153 pattern/mirror mismatch");
