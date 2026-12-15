@@ -1,0 +1,56 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "C": {
+      "ingredient": {
+        "tag": "gt6modern:circuit1"
+      }
+    },
+    "M": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:steel_galvanized"
+        },
+        "items": "gt6modern:form_casing_machine"
+      }
+    },
+    "P": {
+      "ingredient": {
+        "item": "gt6modern:transport/fluid_pipe/26160"
+      }
+    },
+    "W": {
+      "ingredient": {
+        "item": "gt6modern:transport/electric_cable/28066"
+      }
+    },
+    "X": {
+      "ingredient": {
+        "item": "gt6modern:standalone_multi_item_technological_12021"
+      }
+    },
+    "h": {
+      "tool": "craftingToolHardHammer"
+    },
+    "w": {
+      "tool": "craftingToolWrench"
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "wPh",
+    "XMX",
+    "CPW"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:machine/basic_processing/20161"
+  },
+  "source": {
+    "legacyLines": "1379",
+    "legacyPath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
+    "legacySymbol": "MultiTileEntityBasicMachineElectric",
+    "sourceEntryKey": "source/src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java#L1379#MultiTileEntityBasicMachineElectric@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}

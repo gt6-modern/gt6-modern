@@ -13,14 +13,35 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 class B02ToolManufacturingRecipeProviderTest {
+
+    @Test void lvCannerPreservesSourceBindings(@TempDir Path root) throws Exception {
+        new B02ToolManufacturingRecipeProvider(new PackOutput(root)).run(CachedOutput.NO_CACHE).join();
+        var recipe = read(root.resolve("data/gt6modern/recipe/b02"), "lv_canner_20161");
+        assertEquals(List.of("wPh", "XMX", "CPW"), rows(recipe));
+        assertFalse(recipe.get("mirrored").getAsBoolean());
+        var keys = recipe.getAsJsonObject("key");
+        assertEquals(7, keys.size());
+        assertEquals("gt6modern:transport/electric_cable/28066", keys.getAsJsonObject("W").getAsJsonObject("ingredient").get("item").getAsString());
+        assertEquals("gt6modern:transport/fluid_pipe/26160", keys.getAsJsonObject("P").getAsJsonObject("ingredient").get("item").getAsString());
+        assertEquals("gt6modern:standalone_multi_item_technological_12021", keys.getAsJsonObject("X").getAsJsonObject("ingredient").get("item").getAsString());
+        assertEquals("gt6modern:circuit1", keys.getAsJsonObject("C").getAsJsonObject("ingredient").get("tag").getAsString());
+        assertEquals("craftingToolWrench", keys.getAsJsonObject("w").get("tool").getAsString());
+        assertEquals("craftingToolHardHammer", keys.getAsJsonObject("h").get("tool").getAsString());
+        var casing = keys.getAsJsonObject("M").getAsJsonObject("ingredient");
+        assertEquals("gt6modern:form_casing_machine", casing.get("items").getAsString());
+        assertEquals("gt6modern:steel_galvanized", casing.getAsJsonObject("components").get("gt6modern:material_id").getAsString());
+        assertEquals("gt6modern:machine/basic_processing/20161", recipe.getAsJsonObject("result").get("id").getAsString());
+        assertEquals(1, recipe.getAsJsonObject("result").get("count").getAsInt());
+        assertEquals("1379", recipe.getAsJsonObject("source").get("legacyLines").getAsString());
+    }
     @Test void generatesExactSourceBackedChainAndStableSecondRun(@TempDir Path root) throws Exception {
         var provider = new B02ToolManufacturingRecipeProvider(new PackOutput(root));
         provider.run(CachedOutput.NO_CACHE).join();
         var folder = root.resolve("data/gt6modern/recipe/b02");
         List<Path> paths;
         try (var files = Files.walk(root)) { paths = files.filter(Files::isRegularFile).sorted().toList(); }
-        assertEquals(48, paths.size());
-        assertEquals(31, paths.stream().filter(p -> p.startsWith(folder)).count());
+        assertEquals(49, paths.size());
+        assertEquals(32, paths.stream().filter(p -> p.startsWith(folder)).count());
         var before = new java.util.ArrayList<String>();
         for (var path : paths) before.add(Files.readString(path));
         var stone = read(folder, "stone_hardhammer");

@@ -54,6 +54,66 @@ public final class B02BasicProcessingMenuGameTests {
         persistenceTransfer(helper,false,new BlockPos(48736,200,48736));
     }
 
+
+    @GameTest(template=B02ToolManufacturingGameTests.TEMPLATE, timeoutTicks=1500)
+    public void craftPlaceAndRunLvCanner(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var player = B02CraftingResultSelectionGameTests.realPlayer(helper);
+        var table = helper.absolutePos(new BlockPos(1, 1, 1));
+        level.setBlockAndUpdate(table, Blocks.CRAFTING_TABLE.defaultBlockState());
+        player.setPos(table.getCenter().add(1, 0, 0));
+        player.gameMode.useItemOn(player, level, ItemStack.EMPTY, InteractionHand.MAIN_HAND,
+            new BlockHitResult(table.getCenter(), Direction.UP, table, false));
+        check(player.containerMenu instanceof net.minecraft.world.inventory.CraftingMenu,
+            "could not open the actual crafting table");
+        var menu = (net.minecraft.world.inventory.CraftingMenu) player.containerMenu;
+        var wrench = toolFixture(helper, "iron_wrench");
+        var hammer = toolFixture(helper, "iron_hardhammer");
+        var pipe = item("transport/fluid_pipe/26160");
+        var pump = item("standalone_multi_item_technological_12021");
+        var grid = List.of(wrench, pipe, hammer, pump,
+            material(helper, "steel_galvanized", "casing_machine", 1), pump.copy(),
+            item("standalone_multi_item_technological_30306"), pipe.copy(), item("transport/electric_wire/28050"));
+        for (int i = 0; i < grid.size(); i++) menu.getSlot(i + 1).set(grid.get(i));
+        check(menu.getSlot(0).getItem().isEmpty(), "bare tin wire was accepted as insulated cable");
+        menu.getSlot(9).set(item("transport/electric_cable/28066"));
+        var machine = item("machine/basic_processing/20161");
+        check(!machine.isEmpty() && ItemStack.matches(menu.getSlot(0).getItem(), machine),
+            "source inputs did not preview the exact LV canner");
+        menu.clicked(0, 0, ClickType.PICKUP, player);
+        var paid = menu.getCarried();
+        check(ItemStack.matches(paid, machine), "paid menu take did not produce one LV canner");
+        menu.setCarried(ItemStack.EMPTY);
+        check(toolWear(menu.getSlot(1).getItem()) > toolWear(wrench)
+            && toolWear(menu.getSlot(3).getItem()) > toolWear(hammer), "wrench or hardhammer did not pay wear");
+        for (int i : new int[] {2, 4, 5, 6, 7, 8, 9}) {
+            check(menu.getSlot(i).getItem().isEmpty(), "assembly did not consume input slot " + i);
+        }
+        player.closeContainer();
+        var pos = helper.absolutePos(new BlockPos(3, 1, 3));
+        level.setBlockAndUpdate(pos.below(), Blocks.STONE.defaultBlockState());
+        player.setPos(pos.getCenter().add(2, 0, 0));
+        player.setItemInHand(InteractionHand.MAIN_HAND, paid);
+        var hit = new BlockHitResult(pos.below().getCenter().add(0, .5, 0), Direction.UP, pos.below(), false);
+        check(paid.getItem() instanceof net.minecraft.world.item.BlockItem block
+            && block.place(new net.minecraft.world.item.context.BlockPlaceContext(
+                player, InteractionHand.MAIN_HAND, paid, hit)).consumesAction()
+            && player.getMainHandItem().isEmpty(), "could not place and spend the crafted machine");
+        new Job(helper, "canner", 0, List.of(item("standalone_multi_item_technological_11000")),
+            List.of(B02AdvancedManufacturingGameTests.fluid("heliumneon", 1000)), false, false, pos, true, player).start();
+    }
+
+    private static ItemStack toolFixture(GameTestHelper helper, String recipe) {
+        var level = helper.getLevel();
+        return level.getRecipeManager().byKey(ResourceLocation.parse("gt6modern:b02/" + recipe))
+            .orElseThrow(() -> new GameTestAssertException("missing source tool recipe " + recipe))
+            .value().getResultItem(level.registryAccess()).copy();
+    }
+
+    private static long toolWear(ItemStack tool) {
+        return org.gt6modern.neoforge.machine.tool.ToolItemStateAdapter.read(tool)
+            .orElseThrow(() -> new GameTestAssertException("missing paid tool remainder")).damage();
+    }
     private static final BlockPos RESTART_CANNER = new BlockPos(163, -57, 3);
     private static final ResourceLocation RESTART_CHECKPOINT =
         ResourceLocation.fromNamespaceAndPath("gt6modern", "b02_canner_restart_test");
@@ -236,6 +296,9 @@ public final class B02BasicProcessingMenuGameTests {
             this(helper,map,selector,inputs,fluids,roundtrip,transfers,helper.absolutePos(new BlockPos(3,1,3)),false);
         }
         private Job(GameTestHelper helper,String map,int selector,List<ItemStack> inputs,List<FluidVolume> fluids,boolean roundtrip,boolean transfers,BlockPos pos,boolean restore){
+            this(helper,map,selector,inputs,fluids,roundtrip,transfers,pos,restore,B02CraftingResultSelectionGameTests.realPlayer(helper));
+        }
+        private Job(GameTestHelper helper,String map,int selector,List<ItemStack> inputs,List<FluidVolume> fluids,boolean roundtrip,boolean transfers,BlockPos pos,boolean restore,ServerPlayer player){
             this.helper=helper;this.inputs=inputs;this.fluids=fluids;this.roundtrip=roundtrip;this.transfers=transfers;
             var adapter=new ItemStackRecipeAdapter();
             var nativeInputs=inputs.stream().map(s->adapter.toRecipeInput(s,helper.getLevel().registryAccess()).orElseThrow()).toList();
@@ -251,7 +314,7 @@ public final class B02BasicProcessingMenuGameTests {
             check(helper.getLevel().getBlockState(pos).is(block)
                 && helper.getLevel().getBlockEntity(pos) instanceof MachineBlockEntity,"expected catalog machine at fixture position");
             host=(MachineBlockEntity)helper.getLevel().getBlockEntity(pos);
-            player=B02CraftingResultSelectionGameTests.realPlayer(helper);player.setGameMode(GameType.SURVIVAL);player.setPos(pos.getX()+2,pos.getY(),pos.getZ());
+            this.player=player;player.setGameMode(GameType.SURVIVAL);player.setPos(pos.getX()+2,pos.getY(),pos.getZ());
         }
         void open(){
             player.setItemInHand(InteractionHand.MAIN_HAND,ItemStack.EMPTY);
