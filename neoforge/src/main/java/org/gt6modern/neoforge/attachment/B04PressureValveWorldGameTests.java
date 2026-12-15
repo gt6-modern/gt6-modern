@@ -133,7 +133,7 @@ public final class B04PressureValveWorldGameTests {
         }
     }
 
-    @GameTest(template=TEMPLATE,timeoutTicks=100,batch="b04_pressure_valve")
+    @GameTest(template="transportconnectiongametests.pressurevalve",timeoutTicks=100,batch="b04_pressure_valve")
     public static void b04valve_exact_single_channel_paid_placement_and_adjacent_pipe_rejection(GameTestHelper h) {
         try (Fixture f = new Fixture(h)) {
             for (String id : List.of(BRONZE, CATALOG)) {
@@ -161,7 +161,7 @@ public final class B04PressureValveWorldGameTests {
         h.succeed();
     }
 
-    @GameTest(template=TEMPLATE,timeoutTicks=500,batch="b04_pressure_valve")
+    @GameTest(template="transportconnectiongametests.pressurevalve",timeoutTicks=500,batch="b04_pressure_valve")
     public static void b04valve_natural_local_age_two_three_disconnect_before_fullness(GameTestHelper h) {
         Fixture f = new Fixture(h); var owners = new ArrayList<BlockEntity>();
         for (String id : List.of(BRONZE, CATALOG)) {
@@ -192,7 +192,7 @@ public final class B04PressureValveWorldGameTests {
           }).thenWaitUntil(() -> probe[0].await()).thenSucceed();
     }
 
-    @GameTest(template=TEMPLATE,timeoutTicks=500,batch="b04_pressure_valve")
+    @GameTest(template="transportconnectiongametests.pressurevalve",timeoutTicks=500,batch="b04_pressure_valve")
     public static void b04valve_partial_gas_waits_then_exact_full_exhausts_both_real_hosts(GameTestHelper h) {
         Fixture f = new Fixture(h); var owners = new ArrayList<BlockEntity>();
         for (String id : List.of(BRONZE,CATALOG)) {
@@ -211,7 +211,7 @@ public final class B04PressureValveWorldGameTests {
         }).thenWaitUntil(()->probe[0].await()).thenSucceed();
     }
 
-    @GameTest(template=TEMPLATE,timeoutTicks=500,batch="b04_pressure_valve")
+    @GameTest(template="transportconnectiongametests.pressurevalve",timeoutTicks=500,batch="b04_pressure_valve")
     public static void b04valve_refusing_real_tank_and_unknown_owner_never_fall_back_to_air(GameTestHelper h) {
         Fixture f=new Fixture(h);var owner=place(f,f.origin,CATALOG); installValve(f.actor,owner,Direction.WEST,cover(2000));stop(f,owner);
         var readiness=ready(List.of(owner));Probe[] probe=new Probe[1];
@@ -233,7 +233,7 @@ public final class B04PressureValveWorldGameTests {
         }).thenWaitUntil(()->probe[0].await()).thenSucceed();
     }
 
-    @GameTest(template=TEMPLATE,timeoutTicks=600,batch="b04_pressure_valve")
+    @GameTest(template="transportconnectiongametests.pressurevalve",timeoutTicks=600,batch="b04_pressure_valve")
     public static void b04valve_noncolliding_sign_state_missing_entity_is_not_air(GameTestHelper h) {
         Fixture f=new Fixture(h);var owners=new ArrayList<BlockEntity>();
         for(String id:List.of(BRONZE,CATALOG)) {
@@ -267,7 +267,7 @@ public final class B04PressureValveWorldGameTests {
         }).thenWaitUntil(()->probe[0].await()).thenSucceed();
     }
 
-    @GameTest(template=TEMPLATE,timeoutTicks=600,batch="b04_pressure_valve")
+    @GameTest(template="transportconnectiongametests.pressurevalve",timeoutTicks=600,batch="b04_pressure_valve")
     public static void b04valve_neighbor_reverse_flow_stays_closed_until_last_cover_removed_and_paid_wrench(GameTestHelper h) {
         Fixture f=new Fixture(h);var owners=new ArrayList<BlockEntity>();var neighbors=new ArrayList<BlockEntity>();
         for(String id:List.of(BRONZE,CATALOG)) {
@@ -302,7 +302,7 @@ public final class B04PressureValveWorldGameTests {
         }).thenWaitUntil(()->probe[0].await()).thenSucceed();
     }
 
-    @GameTest(template=TEMPLATE,timeoutTicks=500,batch="b04_pressure_valve")
+    @GameTest(template="transportconnectiongametests.pressurevalve",timeoutTicks=500,batch="b04_pressure_valve")
     public static void b04valve_liquid_requires_tank_gas_requires_no_collision(GameTestHelper h) {
         Fixture f=new Fixture(h);var liquid=place(f,f.origin,CATALOG);var gaseous=place(f,f.origin.east(4),BRONZE);
         for(var owner:List.of(liquid,gaseous)){installValve(f.actor,owner,Direction.WEST,cover(2000));stop(f,owner);}
@@ -331,7 +331,7 @@ public final class B04PressureValveWorldGameTests {
         }).thenWaitUntil(()->probe[0].await()).thenSucceed();
     }
 
-    @GameTest(template=TEMPLATE,timeoutTicks=500,batch="b04_pressure_valve")
+    @GameTest(template="transportconnectiongametests.pressurevalve",timeoutTicks=500,batch="b04_pressure_valve")
     public static void b04valve_disconnected_owned_source_exact_components_and_session_rollback(GameTestHelper h) {
         Fixture f=new Fixture(h);var owner=place(f,f.origin,CATALOG);installValve(f.actor,owner,Direction.WEST,cover(2000));stop(f,owner);
         var readiness=valveReady(List.of(owner));Probe[] probe=new Probe[1];
@@ -354,7 +354,7 @@ public final class B04PressureValveWorldGameTests {
         }).thenSucceed();
     }
 
-    @GameTest(template=TEMPLATE,timeoutTicks=600,batch="b04_pressure_valve")
+    @GameTest(template="transportconnectiongametests.pressurevalve",timeoutTicks=600,batch="b04_pressure_valve")
     public static void b04valve_actual_gas_temperature_damage_and_real_protection(GameTestHelper h) {
         Fixture f=new Fixture(h);var owner=place(f,f.origin,BRONZE);installValve(f.actor,owner,Direction.WEST,cover(2000));stop(f,owner);
         var readiness=valveReady(List.of(owner));Probe[] probe=new Probe[1];
