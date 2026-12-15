@@ -15,7 +15,6 @@ import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.CraftingMenu;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
@@ -27,6 +26,7 @@ import org.gt6modern.core.energy.StarterEnergyTypes;
 import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.recipe.rule.CatalogRecipeFormResolver;
 import org.gt6modern.neoforge.energy.Gt6EnergyCapabilities;
+import org.gt6modern.neoforge.item.MaterialFormStacks;
 import org.gt6modern.neoforge.machine.BasicProcessingMenu;
 import org.gt6modern.neoforge.machine.tool.ToolItemStateAdapter;
 import org.gt6modern.neoforge.recipe.ItemStackRecipeAdapter;
@@ -78,10 +78,11 @@ public final class B02BronzeWiremillAcquisitionGameTests {
             use(player, pos);
             require(player.containerMenu instanceof BasicProcessingMenu, "wiremill menu did not open");
             var menu = (BasicProcessingMenu) player.containerMenu;
-            menu.setCarried(new ItemStack(Items.COPPER_INGOT));
+            var ingot = MaterialFormStacks.create(MaterialId.gt6Modern("copper"), "ingot", 1);
+            menu.setCarried(ingot.copy());
             menu.clicked(0, 0, ClickType.PICKUP, player);
-            require(menu.getCarried().isEmpty() && menu.getSlot(0).getItem().is(Items.COPPER_INGOT),
-                "wiremill rejected the native copper ingot");
+            require(menu.getCarried().isEmpty() && ItemStack.matches(ingot, menu.getSlot(0).getItem()),
+                "wiremill rejected the GT6 copper ingot");
             var energy = level.getCapability(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY, pos, Direction.DOWN);
             require(energy != null && energy.energyType().equals(StarterEnergyTypes.KINETIC_ROTATION),
                 "source bottom side must expose RU");
