@@ -103,6 +103,9 @@ public final class B02BasicProcessingMenuGameTests {
         check("prepared".equals(marker.getString("phase")) && !marker.getString("run").isEmpty()
             && !marker.getString("process").isEmpty() && !RESTART_PROCESS.equals(marker.getString("process")),
             "requires a prepared checkpoint from an independent server");
+        // The vanilla GameTest runner unforces every chunk at the end of the prepare batch.
+        var chunk = new net.minecraft.world.level.ChunkPos(RESTART_CANNER);
+        level.setChunkForced(chunk.x, chunk.z, true);
         var job = restartCanner(helper, true);
         var runtime = job.host.basicProcessing();
         var state = runtime.state();
@@ -147,7 +150,6 @@ public final class B02BasicProcessingMenuGameTests {
             com.mojang.logging.LogUtils.getLogger().info("B02_CANNER_RESTART_VERIFIED run={} prepare={} verify={}",
                 marker.getString("run"), marker.getString("process"), RESTART_PROCESS);
             level.removeBlock(RESTART_CANNER, false);
-            var chunk = new net.minecraft.world.level.ChunkPos(RESTART_CANNER);
             level.setChunkForced(chunk.x, chunk.z, false);
         }).thenSucceed();
     }
