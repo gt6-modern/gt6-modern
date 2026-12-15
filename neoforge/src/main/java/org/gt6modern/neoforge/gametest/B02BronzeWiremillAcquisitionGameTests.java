@@ -94,7 +94,8 @@ public final class B02BronzeWiremillAcquisitionGameTests {
             var output = item("transport/electric_wire/28350");
             require(!output.isEmpty(), "source copper wire is not registered");
             output.setCount(2);
-            helper.startSequence().thenExecuteFor(16, () -> {
+            // Allow one tick for the host to start work before the 16 paid recipe ticks.
+            helper.startSequence().thenExecuteFor(17, () -> {
                 var received = energy.receive(new EnergyPacket(energy.energyType(), 16, 1), false);
                 require(!received.overcharged() && received.acceptedPackets() == 1, "source RU packet rejected");
             }).thenWaitUntil(() -> require(ItemStack.matches(output, menu.getSlot(12).getItem()),
