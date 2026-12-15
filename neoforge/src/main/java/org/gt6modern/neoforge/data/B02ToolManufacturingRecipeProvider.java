@@ -162,7 +162,7 @@ public final class B02ToolManufacturingRecipeProvider implements DataProvider {
         tachometerKeys.add("C", binding(redstone));
         tachometer.add("key", tachometerKeys);
         tachometer.add("result", result("gt6modern:standalone_multi_item_random_tools_10004"));
-        return CompletableFuture.allOf(brickBurningBoxRecipe(cache), hotFluidGeneratorRecipes(cache), liquidMotorRecipes(cache), leadTableRecipes(cache), electricalRecipes(cache), thermometerRecipe(cache), mortarRecipes(cache), save(cache, "handheld_tachometer", tachometer), save(cache, "stone_hardhammer", stone),
+        return CompletableFuture.allOf(lvCannerRecipe(cache), brickBurningBoxRecipe(cache), hotFluidGeneratorRecipes(cache), liquidMotorRecipes(cache), leadTableRecipes(cache), electricalRecipes(cache), thermometerRecipe(cache), mortarRecipes(cache), save(cache, "handheld_tachometer", tachometer), save(cache, "stone_hardhammer", stone),
             save(cache, "iron_hammer_head", head), save(cache, "iron_hardhammer", iron),
             save(cache, "stone_anvil", anvil), save(cache, "flint_knife", knife),
             save(cache, "iron_file_head", fileHead), save(cache, "iron_file", file),
@@ -282,6 +282,24 @@ public final class B02ToolManufacturingRecipeProvider implements DataProvider {
             save(cache, "lead_screw", screw), save(cache, "lead_advanced_crafting_table", table));
     }
 
+
+    private CompletableFuture<?> lvCannerRecipe(CachedOutput cache) {
+        var recipe = shaped("src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java", 1379,
+            "MultiTileEntityBasicMachineElectric", List.of("wPh", "XMX", "CPW"), false);
+        var keys = new JsonObject();
+        keys.add("w", tool("craftingToolWrench"));
+        keys.add("h", tool("craftingToolHardHammer"));
+        keys.add("X", item("gt6modern:standalone_multi_item_technological_12021"));
+        keys.add("P", item("gt6modern:transport/fluid_pipe/26160"));
+        keys.add("M", material("steel_galvanized", "casing_machine"));
+        var circuits = new JsonObject();
+        circuits.addProperty("tag", "gt6modern:circuit1");
+        keys.add("C", binding(circuits));
+        keys.add("W", item("gt6modern:transport/electric_cable/28066"));
+        recipe.add("key", keys);
+        recipe.add("result", result("gt6modern:machine/basic_processing/20161"));
+        return save(cache, "lv_canner_20161", recipe);
+    }
     private CompletableFuture<?> electricalRecipes(CachedOutput cache) {
         var meter = shaped("src/main/java/gregtech/items/MultiItemRandomTools.java", 536,
             "IL.Electro_Meter", List.of("TXT", "PCP", "TdT"), false);
