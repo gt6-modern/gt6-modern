@@ -118,7 +118,7 @@ class UniversalBasicProcessingRuntimeTest {
             RecipeId.gt6Modern("b02/test/physical_welder_selector"), config.recipeMapId(),
             List.of(ingredient(Items.APPLE,false)),List.of(ADAPTER.toRecipeInput(new ItemStack(Items.PAPER),REGISTRIES).orElseThrow()),
             List.of(10000), List.of(), List.of(), 1, new EnergyRequirement(config.acceptedEnergyType(),0),
-            10, new RecipeFlags(false,true,true))));
+            0, new RecipeFlags(false,true,true), 10)));
         var runtime = new BasicProcessingMachineRuntime(entry,()->{});
         runtime.tick(index,REGISTRIES);
         var tag = selectorTag(10);
