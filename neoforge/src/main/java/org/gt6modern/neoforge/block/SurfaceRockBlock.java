@@ -119,9 +119,9 @@ public final class SurfaceRockBlock extends Block {
     @Override
     protected List<ItemStack> getDrops(BlockState state, LootParams.Builder builder) {
         ItemStack tool = builder.getOptionalParameter(LootContextParams.TOOL);
-        int fortuneLevel = tool == null
-            ? 0
-            : SurfaceRockDrops.fortuneLevel(tool, builder.getLevel().registryAccess());
+        int fortuneLevel = GroundIndicatorDrops.fortuneOrZero(
+            tool, builder.getLevel().registryAccess()
+        );
         return List.of(SurfaceRockDrops.breakStack(
             variant(state),
             fortuneLevel,

@@ -103,7 +103,7 @@ public final class StoneLayerIndicatorRockBlock extends BaseEntityBlock {
         }
         return indicator.material().map(material -> {
             ItemStack tool = builder.getOptionalParameter(LootContextParams.TOOL);
-            int fortune = tool == null ? 0 : StoneLayerIndicatorRockDrops.fortuneLevel(
+            int fortune = GroundIndicatorDrops.fortuneOrZero(
                 tool, builder.getLevel().registryAccess()
             );
             return List.of(StoneLayerIndicatorRockDrops.breakStack(

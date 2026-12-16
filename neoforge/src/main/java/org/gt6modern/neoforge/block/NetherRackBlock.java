@@ -148,8 +148,9 @@ public final class NetherRackBlock extends Block {
     @Override
     protected List<ItemStack> getDrops(BlockState state, LootParams.Builder builder) {
         ItemStack tool = builder.getOptionalParameter(LootContextParams.TOOL);
-        int fortuneLevel = tool == null
-            ? 0 : NetherRackDrops.fortuneLevel(tool, builder.getLevel().registryAccess());
+        int fortuneLevel = GroundIndicatorDrops.fortuneOrZero(
+            tool, builder.getLevel().registryAccess()
+        );
         return getDrops(state, fortuneLevel, builder.getLevel().getRandom());
     }
 
