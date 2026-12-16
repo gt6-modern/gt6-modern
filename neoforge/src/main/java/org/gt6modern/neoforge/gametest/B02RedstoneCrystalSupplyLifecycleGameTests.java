@@ -78,7 +78,7 @@ public final class B02RedstoneCrystalSupplyLifecycleGameTests {
         }).thenWaitUntil(() -> {
             var state = machine.basicProcessing().state();
             check(state.phase() == ProcessingPhase.PROCESSING, "waiting registered crystal recipe admission");
-            check(state.selectedRecipeId().orElseThrow().toString().contains("source_0685/helium"), "wrong published crystal recipe");
+            check(GameTestAssertions.present(state.selectedRecipeId(), "B02RedstoneCrystalSupplyLifecycleGameTests.java:81: state.selectedRecipeId()").toString().contains("source_0685/helium"), "wrong published crystal recipe");
             check(state.progressTicks() == 0 && state.durationTicks() == 72000 && state.energyUnitsPerTick() == 16, "source duration/physical HU contract changed");
         }).thenExecute(() -> {
             check(offer(level, BASE, Direction.DOWN, 1600, 1) == 1600, "partial HU budget rejected");
@@ -89,7 +89,7 @@ public final class B02RedstoneCrystalSupplyLifecycleGameTests {
             inputsEmpty(machine);
             marker.putString("phase", "prepared"); marker.putLong("paid_hu", 1600);
             marker.putLong("progress", 100); marker.putLong("duration", 72000);
-            marker.putString("recipe", machine.basicProcessing().state().selectedRecipeId().orElseThrow().toString());
+            marker.putString("recipe", GameTestAssertions.present(machine.basicProcessing().state().selectedRecipeId(), "B02RedstoneCrystalSupplyLifecycleGameTests.java:92: machine.basicProcessing().state().selectedRecipeId()").toString());
             write(level, marker);
             level.getChunkSource().save(true);
             released[0] = level.getGameTime();

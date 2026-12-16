@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.neoforge.transport;
 
+import org.gt6modern.neoforge.gametest.GameTestAssertions;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -50,7 +51,7 @@ public class B04SelectorTagInteractionGameTests {
                     SideAttachmentInteractions.useItemOn(stack, helper.getLevel(), abs, player, hit);
                     helper.assertTrue(stack.getCount() == 0, "stack not consumed for config " + cfg);
                     helper.assertTrue(wire.attachmentMode() == cfg, "mode mismatch after install config " + cfg);
-                    SideAttachment installed = wire.attachments().attachment(AttachmentSide.NORTH).orElseThrow();
+                    SideAttachment installed = GameTestAssertions.present(wire.attachments().attachment(AttachmentSide.NORTH), "B04SelectorTagInteractionGameTests.java:53: wire.attachments().attachment(AttachmentSide.NORTH)");
                     helper.assertTrue(Integer.parseInt(installed.state().require("mode")) == cfg, "installed mode mismatch config " + cfg);
                 } finally {
                     player.discard();
