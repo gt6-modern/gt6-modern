@@ -31,7 +31,7 @@ public final class FluidFilterCoverBehavior extends ResourceFilterCoverBehavior 
         NamespacedId fluidId,
         AttachmentHostState hostState
     ) {
-        return !hostState.stopped() && allowsResource(attachment, fluidId);
+        return allowsResource(attachment, fluidId, hostState);
     }
 
     @Override
@@ -50,6 +50,6 @@ public final class FluidFilterCoverBehavior extends ResourceFilterCoverBehavior 
         NamespacedId fluidId,
         AttachmentHostState hostState
     ) {
-        return !hostState.stopped() && allowsResource(attachment, fluidId);
+        return allowsResource(attachment, fluidId, hostState);
     }
 }

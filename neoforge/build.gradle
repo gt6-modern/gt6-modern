@@ -847,6 +847,98 @@ def verifyMachineUiExtractionGate = tasks.register('verifyMachineUiExtractionGat
     }
 }
 
+// Issue #390: the layering rule is guarded in one direction only
+// (:core:verifyCoreArchitecture stops core from importing Minecraft). This report
+// finds the opposite case: neoforge main classes that mention no Minecraft/NeoForge/
+// Mojang type at all (imports and inline fully-qualified names both count), i.e.
+// candidates whose logic could live in core. Report-only (warning) - the list is not
+// a violation, because platform contracts and DTOs are legitimately Minecraft-free.
+def platformPureJavaAllowlist = [
+    // platform boundary contracts / DTOs
+    'src/main/java/org/gt6modern/neoforge/attachment/Gt6Attachments.java',
+    'src/main/java/org/gt6modern/neoforge/attachment/PressureValveOwnedSource.java',
+    'src/main/java/org/gt6modern/neoforge/attachment/SideAttachmentHost.java',
+    'src/main/java/org/gt6modern/neoforge/energy/Gt6EnergyHandler.java',
+    'src/main/java/org/gt6modern/neoforge/energy/KineticEnergyCapabilityAdapter.java',
+    'src/main/java/org/gt6modern/neoforge/energy/KineticEnergyHandler.java',
+    'src/main/java/org/gt6modern/neoforge/energy/KineticPacketEnergyAdapter.java',
+    'src/main/java/org/gt6modern/neoforge/energy/PacketEnergyCapabilityAdapter.java',
+    'src/main/java/org/gt6modern/neoforge/machine/UniversalControlCoverHooks.java',
+    'src/main/java/org/gt6modern/neoforge/network/SteamEngineControlValidation.java',
+    'src/main/java/org/gt6modern/neoforge/transport/Gt6TransportHandler.java',
+    'src/main/java/org/gt6modern/neoforge/worldgen/CrystalPlacementAccess.java',
+    // client-side texture tables and display formatting (not usable from core)
+    'src/main/java/org/gt6modern/neoforge/client/ConveyorCoverTexture.java',
+    'src/main/java/org/gt6modern/neoforge/client/CraftingCoverTexture.java',
+    'src/main/java/org/gt6modern/neoforge/client/DrainCoverTexture.java',
+    'src/main/java/org/gt6modern/neoforge/client/MassStorageDisplayFormat.java',
+    'src/main/java/org/gt6modern/neoforge/client/PressureValveCoverTexture.java',
+    'src/main/java/org/gt6modern/neoforge/client/PumpCoverTexture.java',
+    'src/main/java/org/gt6modern/neoforge/client/RetrieverCoverTexture.java',
+    'src/main/java/org/gt6modern/neoforge/client/RobotArmCoverTexture.java',
+    'src/main/java/org/gt6modern/neoforge/client/SelectorCoverTexture.java',
+    'src/main/java/org/gt6modern/neoforge/client/VentCoverTexture.java',
+    // datagen / translation catalogs (neoforge-only by design)
+    'src/main/java/org/gt6modern/neoforge/data/BeeCubeModel.java',
+    'src/main/java/org/gt6modern/neoforge/data/CompleteMaterialAppearance.java',
+    'src/main/java/org/gt6modern/neoforge/data/FoodCannedNameTranslations.java',
+    'src/main/java/org/gt6modern/neoforge/data/FormIconRules.java',
+    'src/main/java/org/gt6modern/neoforge/data/FormOreHostCatalog.java',
+    'src/main/java/org/gt6modern/neoforge/data/MaterialFamilyTextures.java',
+    'src/main/java/org/gt6modern/neoforge/data/MortarBlockAssets.java',
+    'src/main/java/org/gt6modern/neoforge/data/StarterTranslations.java',
+    'src/main/java/org/gt6modern/neoforge/data/StaticMaterialTextureSet.java',
+    'src/main/java/org/gt6modern/neoforge/data/WorldBlockTextureCatalog.java',
+    'src/main/java/org/gt6modern/neoforge/data/generated/GeneratedBulkMaterialPresentation.java',
+    'src/main/java/org/gt6modern/neoforge/machine/AdvancedButtonTranslations.java',
+    'src/main/java/org/gt6modern/neoforge/machine/UsbSwitchTranslations.java',
+    // server-lifecycle registries and data reload publication
+    'src/main/java/org/gt6modern/neoforge/item/ItemStateOwnership.java',
+    'src/main/java/org/gt6modern/neoforge/machine/LegacyVoltages.java',
+    'src/main/java/org/gt6modern/neoforge/machine/PortalChannels.java',
+    'src/main/java/org/gt6modern/neoforge/machine/PortalRedstoneChannels.java',
+    'src/main/java/org/gt6modern/neoforge/recipe/BookshelfSourceItems.java',
+    'src/main/java/org/gt6modern/neoforge/recipe/FluidProcessingRecipeManager.java',
+    'src/main/java/org/gt6modern/neoforge/recipe/ProcessingRecipeManager.java',
+    'src/main/java/org/gt6modern/neoforge/recipe/ProcessingRecipePublication.java',
+    // worldgen audit writers
+    'src/main/java/org/gt6modern/neoforge/worldgen/audit/SurfaceRockAuditReportWriter.java',
+    'src/main/java/org/gt6modern/neoforge/worldgen/audit/WorldgenAuditReportWriter.java',
+    'src/main/java/org/gt6modern/neoforge/worldgen/audit/WorldgenChunkTiming.java',
+] as Set
+
+def reportPlatformPureJava = tasks.register('reportPlatformPureJava') {
+    group = 'verification'
+    description = 'Reports neoforge main classes that reference no Minecraft/NeoForge API (issue #390).'
+    def moduleRoot = layout.projectDirectory.asFile
+    def javaSources = fileTree('src/main/java') { include '**/*.java' }
+    def allowlist = platformPureJavaAllowlist
+    inputs.files(javaSources)
+
+    doLast {
+        def platformReference = java.util.regex.Pattern.compile(
+            'net\\.minecraft|net\\.neoforged|com\\.mojang'
+        )
+        List<String> pure = []
+        javaSources.files.each { File source ->
+            if (!platformReference.matcher(source.getText('UTF-8')).find()) {
+                pure << moduleRoot.toPath().relativize(source.toPath()).toString().replace('\\', '/')
+            }
+        }
+        pure.sort()
+        List<String> candidates = pure.findAll { !allowlist.contains(it) }
+        List<String> stale = allowlist.findAll { !pure.contains(it) }.sort()
+        logger.lifecycle(
+            "reportPlatformPureJava: ${pure.size()} Minecraft-free classes in neoforge main; " +
+            "${pure.size() - candidates.size()} allowlisted, ${candidates.size()} candidate(s) to move to core."
+        )
+        candidates.each { logger.lifecycle("  candidate: ${it}") }
+        if (!stale.isEmpty()) {
+            logger.lifecycle("  allowlist entry no longer Minecraft-free (drop it): ${stale}")
+        }
+    }
+}
+
 // Issue #598: processResources/jar merge resources into build/resources/main without
 // deleting outputs whose source has disappeared, so a reused build/ can ship loot tables
 // for blocks that no longer exist (103 stale machine loot tables observed) and those
@@ -909,7 +1001,7 @@ tasks.named('test', Test) {
 }
 
 tasks.named('check') {
-    dependsOn validateLocales, verifyMachineUiExtractionGate, verifyPxl, verifyPackagedData
+    dependsOn validateLocales, verifyMachineUiExtractionGate, verifyPxl, verifyPackagedData, reportPlatformPureJava
 }
 
 tasks.withType(JavaCompile).configureEach {

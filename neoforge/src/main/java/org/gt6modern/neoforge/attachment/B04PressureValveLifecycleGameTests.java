@@ -51,7 +51,7 @@ public final class B04PressureValveLifecycleGameTests {
         f.actor.setPos(Vec3.atCenterOf(owner.getBlockPos()).add(0,0,1.5));f.actor.setItemInHand(InteractionHand.MAIN_HAND,tool);valveUse(f.actor,owner.getBlockPos(),side);
     }
 
-    @GameTest(template=TEMPLATE,timeoutTicks=100,batch="b04_pressure_valve")
+    @GameTest(template="transportconnectiongametests.pressurevalve",timeoutTicks=100,batch="b04_pressure_valve")
     public static void b04valve_six_real_shape_hits_first_install_last_removal_and_historical_wrench(GameTestHelper h) {
         String catalog=org.gt6modern.core.transport.CompleteTransportCatalog.loadDefault()
             .entries(org.gt6modern.core.transport.TransportKind.FLUID_PIPE).stream()
@@ -80,7 +80,7 @@ public final class B04PressureValveLifecycleGameTests {
         h.succeed();
     }
 
-    @GameTest(template=TEMPLATE,timeoutTicks=500,batch="b04_pressure_valve")
+    @GameTest(template="transportconnectiongametests.pressurevalve",timeoutTicks=500,batch="b04_pressure_valve")
     public static void b04valve_crowbar_returns_one_but_only_paid_host_wrench_reconnects(GameTestHelper h) {
         Fixture f=new Fixture(h);var owners=pair(f);
         for(var owner:owners)installValve(f.actor,owner,Direction.EAST,cover(2000));
@@ -104,7 +104,7 @@ public final class B04PressureValveLifecycleGameTests {
           }).thenSucceed();
     }
 
-    @GameTest(template=TEMPLATE,timeoutTicks=500,batch="b04_pressure_valve")
+    @GameTest(template="transportconnectiongametests.pressurevalve",timeoutTicks=500,batch="b04_pressure_valve")
     public static void b04valve_denied_distance_spectator_hit_and_tools_do_not_mutate_paid_state(GameTestHelper h) {
         Fixture f=new Fixture(h);var owners=pair(f);var readiness=valveReady(owners);Probe[] probe=new Probe[1];
         h.startSequence().thenWaitUntil(readiness::visible).thenExecute(readiness::drainEntityIo).thenWaitUntil(readiness::ticked)
@@ -125,7 +125,7 @@ public final class B04PressureValveLifecycleGameTests {
           }).thenSucceed();
     }
 
-    @GameTest(template=TEMPLATE,timeoutTicks=500,batch="b04_pressure_valve")
+    @GameTest(template="transportconnectiongametests.pressurevalve",timeoutTicks=500,batch="b04_pressure_valve")
     public static void b04valve_save_roundtrip_partial_update_and_old_complete_mask_semantics(GameTestHelper h) {
         Fixture f=new Fixture(h);var owners=pair(f);var readiness=valveReady(owners);Probe[] probe=new Probe[1];
         h.startSequence().thenWaitUntil(readiness::visible).thenExecute(readiness::drainEntityIo).thenWaitUntil(readiness::ticked)
@@ -144,7 +144,7 @@ public final class B04PressureValveLifecycleGameTests {
           }).thenSucceed();
     }
 
-    @GameTest(template=TEMPLATE,timeoutTicks=500,batch="b04_pressure_valve")
+    @GameTest(template="transportconnectiongametests.pressurevalve",timeoutTicks=500,batch="b04_pressure_valve")
     public static void b04valve_future_bad_mask_lossless_cached_io_tools_and_atomic_full_recovery(GameTestHelper h) {
         Fixture f=new Fixture(h);var owners=pair(f);var readiness=ready(owners);
         h.startSequence().thenWaitUntil(readiness::visible).thenExecute(readiness::drainEntityIo).thenWaitUntil(readiness::ticked).thenExecute(()->{
@@ -211,7 +211,7 @@ public final class B04PressureValveLifecycleGameTests {
           }).thenSucceed();
     }
 
-    @GameTest(template=TEMPLATE,timeoutTicks=500,batch="b04_pressure_valve")
+    @GameTest(template="transportconnectiongametests.pressurevalve",timeoutTicks=500,batch="b04_pressure_valve")
     public static void b04valve_first_partial_future_mask_retains_prior_complete_owner_and_unknown_fields(GameTestHelper h) {
         Fixture f=new Fixture(h);var owners=pair(f);var readiness=ready(owners);
         h.startSequence().thenWaitUntil(readiness::visible).thenExecute(readiness::drainEntityIo).thenWaitUntil(readiness::ticked).thenExecute(()->{
@@ -245,7 +245,7 @@ public final class B04PressureValveLifecycleGameTests {
         }).thenSucceed();
     }
 
-    @GameTest(template=TEMPLATE,timeoutTicks=500,batch="b04_pressure_valve")
+    @GameTest(template="transportconnectiongametests.pressurevalve",timeoutTicks=500,batch="b04_pressure_valve")
     public static void b04valve_open_owned_session_blocks_full_recovery_before_live_engine_mutation(GameTestHelper h) {
         Fixture f=new Fixture(h);var owners=pair(f);var readiness=ready(owners);
         h.startSequence().thenWaitUntil(readiness::visible).thenExecute(readiness::drainEntityIo).thenWaitUntil(readiness::ticked).thenExecute(()->{
@@ -285,7 +285,7 @@ public final class B04PressureValveLifecycleGameTests {
         }).thenSucceed();
     }
 
-    @GameTest(template=TEMPLATE,timeoutTicks=500,batch="b04_pressure_valve")
+    @GameTest(template="transportconnectiongametests.pressurevalve",timeoutTicks=500,batch="b04_pressure_valve")
     public static void b04valve_cached_owner_replacement_cannot_debit_new_pipe(GameTestHelper h) {
         Fixture f=new Fixture(h);var owners=pair(f);var readiness=ready(owners);
         h.startSequence().thenWaitUntil(readiness::visible).thenExecute(readiness::drainEntityIo).thenWaitUntil(readiness::ticked).thenExecute(()->{
@@ -303,7 +303,7 @@ public final class B04PressureValveLifecycleGameTests {
           }).thenSucceed();
     }
 
-    @GameTest(template=TEMPLATE,timeoutTicks=1800,batch="b04_pressure_valve_unload")
+    @GameTest(template="transportconnectiongametests.pressurevalve",timeoutTicks=1800,batch="b04_pressure_valve_unload")
     public static void b04valve_physical_unload_retains_mask_no_catchup_and_stale_cache_closes(GameTestHelper h) {
         var f=new B04VentCoverWorldGameTests.NativeFixture(h,h.getLevel(),new BlockPos(993008,240,993008));
         var owner=f.place(f.base,CATALOG);installValve(f.actor,owner,Direction.WEST,cover(2000));B04VentCoverWorldGameTests.installStop(f.actor,owner,Direction.UP);

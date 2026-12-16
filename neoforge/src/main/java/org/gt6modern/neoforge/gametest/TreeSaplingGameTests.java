@@ -21,12 +21,12 @@ import org.gt6modern.neoforge.registration.Gt6Blocks;
 @GameTestHolder("gt6modern")
 @PrefixGameTestTemplate(false)
 public final class TreeSaplingGameTests {
-    private static final String EMPTY_TEMPLATE =
-        "transportconnectiongametests.itempipeconnectstoexistingneighbouronplace";
+    private static final String GROWTH_TEMPLATE =
+        "transportconnectiongametests.treegrowth";
     private static final BlockPos SAPLING = new BlockPos(3, 2, 3);
     private static final Method RANDOM_TICK = randomTickMethod();
 
-    @GameTest(template = EMPTY_TEMPLATE)
+    @GameTest(template = GROWTH_TEMPLATE)
     public void everyOwnedSpeciesStillGrowsItsOwnLogsLeavesAndOnlyRubberInjectsAHole(GameTestHelper helper) {
         BlockPos base = new BlockPos(7, 2, 7);
         for (var species : OverworldTrees.SPECIES) {
@@ -54,7 +54,7 @@ public final class TreeSaplingGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = EMPTY_TEMPLATE)
+    @GameTest(template = GROWTH_TEMPLATE)
     public void acceptedTriggersStageThenConsumeSaplingIntoRegisteredHazelOutputs(
         GameTestHelper helper
     ) {
@@ -90,7 +90,7 @@ public final class TreeSaplingGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = EMPTY_TEMPLATE)
+    @GameTest(template = GROWTH_TEMPLATE)
     public void canopyObstructionPreservesMatureSaplingAndPlacesNoTreeOutput(
         GameTestHelper helper
     ) {
@@ -137,7 +137,7 @@ public final class TreeSaplingGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = EMPTY_TEMPLATE)
+    @GameTest(template = GROWTH_TEMPLATE)
     public void legacyReplaceableSaplingAndLeavesAreConsumedByAtomicGrowth(
         GameTestHelper helper
     ) {
@@ -178,7 +178,7 @@ public final class TreeSaplingGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = EMPTY_TEMPLATE)
+    @GameTest(template = GROWTH_TEMPLATE)
     public void staleMatureStateCannotGrowAStageZeroSapling(GameTestHelper helper) {
         Gt6SaplingBlock sapling = sapling(OverworldTrees.Species.HAZEL);
         helper.setBlock(SAPLING.below(), Blocks.DIRT);
@@ -206,7 +206,7 @@ public final class TreeSaplingGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = EMPTY_TEMPLATE)
+    @GameTest(template = GROWTH_TEMPLATE)
     public void staleSaplingStateCannotOverwriteAnArbitraryLiveBlock(GameTestHelper helper) {
         Gt6SaplingBlock sapling = sapling(OverworldTrees.Species.HAZEL);
         helper.setBlock(SAPLING.below(), Blocks.DIRT);
@@ -224,7 +224,7 @@ public final class TreeSaplingGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = EMPTY_TEMPLATE, timeoutTicks = 120)
+    @GameTest(template = GROWTH_TEMPLATE, timeoutTicks = 120)
     public void realRandomTickHonorsLightAndOneInSevenGate(GameTestHelper helper) {
         Gt6SaplingBlock sapling = sapling(OverworldTrees.Species.HAZEL);
         helper.setBlock(SAPLING.below(), Blocks.DIRT);
@@ -265,7 +265,7 @@ public final class TreeSaplingGameTests {
         }).thenSucceed();
     }
 
-    @GameTest(template = EMPTY_TEMPLATE)
+    @GameTest(template = GROWTH_TEMPLATE)
     public void realBonemealSuccessAndPerformChainStagesThenGrows(GameTestHelper helper) {
         Gt6SaplingBlock sapling = sapling(OverworldTrees.Species.HAZEL);
         helper.setBlock(SAPLING.below(), Blocks.DIRT);

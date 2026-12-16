@@ -865,9 +865,7 @@ public final class Gt6Blocks {
                         entry
                     )
             );
-            if (blocks.putIfAbsent(id, block) != null) {
-                throw new IllegalStateException("Duplicate machine Block: " + id);
-            }
+            putUniqueBlock(blocks, id, block, "machine Block");
         }
         return Collections.unmodifiableMap(blocks);
     }
@@ -879,12 +877,7 @@ public final class Gt6Blocks {
     }
 
     public static Set<Block> catalogFluidStorageBlocks() {
-        Set<Block> result = new java.util.LinkedHashSet<>();
-        for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
-            if (isCatalogFluidStorage(entry)) result.add(MACHINE_BLOCKS.get(ResourceLocation.fromNamespaceAndPath(
-                entry.id().namespace(), entry.id().path())).get());
-        }
-        return Set.copyOf(result);
+        return machineBlocksMatching(Gt6Blocks::isCatalogFluidStorage);
     }
 
     public static boolean isMeasuringPot(MachineCatalogEntry entry) {
@@ -972,91 +965,43 @@ public final class Gt6Blocks {
     }
 
     public static Set<Block> rotationalPumpBlocks() {
-        Set<Block> result = new java.util.LinkedHashSet<>();
-        for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
-            if (!isRotationalPump(entry)) continue;
-            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
-                entry.id().namespace(), entry.id().path()
-            );
-            result.add(MACHINE_BLOCKS.get(id).get());
-        }
-        return Set.copyOf(result);
+        return machineBlocksMatching(Gt6Blocks::isRotationalPump);
     }
 
     public static Set<Block> handCrankBlocks() {
-        Set<Block> result = new java.util.LinkedHashSet<>();
-        for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
-            if (!isHandCrank(entry)) continue;
-            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
-                entry.id().namespace(), entry.id().path()
-            );
-            result.add(MACHINE_BLOCKS.get(id).get());
-        }
-        return Set.copyOf(result);
+        return machineBlocksMatching(Gt6Blocks::isHandCrank);
     }
 
     public static Set<Block> measuringPotBlocks() {
-        Set<Block> result = new java.util.LinkedHashSet<>();
-        for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
-            if (isMeasuringPot(entry)) {
-                ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
-                    entry.id().namespace(), entry.id().path()
-                );
-                result.add(MACHINE_BLOCKS.get(id).get());
-            }
-        }
-        return Set.copyOf(result);
+        return machineBlocksMatching(Gt6Blocks::isMeasuringPot);
     }
 
     public static Set<Block> barometerGasCylinderBlocks() {
-        Set<Block> result = new java.util.LinkedHashSet<>();
-        for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
-            if (!isBarometerGasCylinder(entry)) continue;
-            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
-                entry.id().namespace(), entry.id().path()
-            );
-            result.add(MACHINE_BLOCKS.get(id).get());
-        }
-        return Set.copyOf(result);
+        return machineBlocksMatching(Gt6Blocks::isBarometerGasCylinder);
     }
 
     public static Set<Block> porcelainCupBlocks() {
-        Set<Block> result = new java.util.LinkedHashSet<>();
-        for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
-            if (!isPorcelainCup(entry)) continue;
-            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
-                entry.id().namespace(), entry.id().path()
-            );
-            result.add(MACHINE_BLOCKS.get(id).get());
-        }
-        return Set.copyOf(result);
+        return machineBlocksMatching(Gt6Blocks::isPorcelainCup);
     }
 
     public static Set<Block> ceramicJugBlocks() {
+        return machineBlocksMatching(Gt6Blocks::isCeramicJug);
+    }
+    public static Set<Block> thermosBlocks() {
+        return machineBlocksMatching(Gt6Blocks::isThermos);
+    }
+    public static Set<Block> bronzeDrumBlocks() {
+        return machineBlocksMatching(Gt6Blocks::isBronzeDrum);
+    }
+
+    private static Set<Block> machineBlocksMatching(java.util.function.Predicate<MachineCatalogEntry> filter) {
         Set<Block> result = new java.util.LinkedHashSet<>();
         for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
-            if (!isCeramicJug(entry)) continue;
+            if (!filter.test(entry)) continue;
             ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
                 entry.id().namespace(), entry.id().path()
             );
             result.add(MACHINE_BLOCKS.get(id).get());
-        }
-        return Set.copyOf(result);
-    }
-    public static Set<Block> thermosBlocks() {
-        Set<Block> result = new java.util.LinkedHashSet<>();
-        for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
-            if (!isThermos(entry)) continue;
-            result.add(MACHINE_BLOCKS.get(ResourceLocation.fromNamespaceAndPath(
-                entry.id().namespace(), entry.id().path()
-            )).get());
-        }
-        return Set.copyOf(result);
-    }
-    public static Set<Block> bronzeDrumBlocks() {
-        Set<Block> result = new java.util.LinkedHashSet<>();
-        for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
-            if (isBronzeDrum(entry)) result.add(MACHINE_BLOCKS.get(ResourceLocation.fromNamespaceAndPath(entry.id().namespace(), entry.id().path())).get());
         }
         return Set.copyOf(result);
     }
@@ -1067,6 +1012,17 @@ public final class Gt6Blocks {
             return Float.parseFloat(value);
         } catch (NumberFormatException ignored) {
             return fallback;
+        }
+    }
+
+    static void putUniqueBlock(
+        Map<ResourceLocation, Supplier<Block>> blocks,
+        ResourceLocation id,
+        Supplier<Block> block,
+        String description
+    ) {
+        if (blocks.putIfAbsent(id, block) != null) {
+            throw new IllegalStateException("Duplicate " + description + ": " + id);
         }
     }
 
@@ -1086,9 +1042,7 @@ public final class Gt6Blocks {
                             .sound(SoundType.METAL)
                     )
                 );
-                if (blocks.putIfAbsent(id, block) != null) {
-                    throw new IllegalStateException("Duplicate catalog form Block: " + id);
-                }
+                putUniqueBlock(blocks, id, block, "catalog form Block");
             });
         return Collections.unmodifiableMap(blocks);
     }
@@ -1139,9 +1093,7 @@ public final class Gt6Blocks {
                         .noOcclusion()
                 )
             );
-            if (blocks.putIfAbsent(id, block) != null) {
-                throw new IllegalStateException("Duplicate catalog transport Block: " + id);
-            }
+            putUniqueBlock(blocks, id, block, "catalog transport Block");
         });
         return Collections.unmodifiableMap(blocks);
     }
@@ -1171,9 +1123,7 @@ public final class Gt6Blocks {
                     id.getPath(),
                     BlockBehaviour.Properties.of().strength(2.0F, 6.0F).sound(SoundType.STONE)
                 );
-            if (blocks.putIfAbsent(id, block) != null) {
-                throw new IllegalStateException("Duplicate catalog standalone Block: " + id);
-            }
+            putUniqueBlock(blocks, id, block, "catalog standalone Block");
         });
         return Collections.unmodifiableMap(blocks);
     }
@@ -1191,9 +1141,7 @@ public final class Gt6Blocks {
                     .strength(0.5F, 0.5F)
                     .sound(SoundType.GRAVEL)
             );
-            if (blocks.putIfAbsent(id, block) != null) {
-                throw new IllegalStateException("Duplicate colored clay-pit Block: " + id);
-            }
+            putUniqueBlock(blocks, id, block, "colored clay-pit Block");
         });
         return Collections.unmodifiableMap(blocks);
     }
@@ -1210,7 +1158,7 @@ public final class Gt6Blocks {
                         .requiresCorrectToolForDrops().noLootTable(), material
                 )
             );
-            if (blocks.putIfAbsent(id, block) != null) throw new IllegalStateException("Duplicate crystal Block: " + id);
+            putUniqueBlock(blocks, id, block, "crystal Block");
         }
         return Collections.unmodifiableMap(blocks);
     }
@@ -1308,12 +1256,7 @@ public final class Gt6Blocks {
                         .noLootTable()
                 )
             );
-            Supplier<Block> duplicate = blocks.putIfAbsent(id, block);
-            if (duplicate != null) {
-                throw new IllegalStateException(
-                    "Duplicate fluid body Block registration: " + id
-                );
-            }
+            putUniqueBlock(blocks, id, block, "fluid body Block registration");
         }
         return Collections.unmodifiableMap(blocks);
     }
@@ -1579,12 +1522,7 @@ public final class Gt6Blocks {
                 .strength(destroyTime, explosionResistance)
                 .sound(SoundType.STONE)
         );
-        Supplier<Block> duplicate = blocks.putIfAbsent(id, block);
-        if (duplicate != null) {
-            throw new IllegalStateException(
-                "Duplicate starter small-ore Block registration: " + id
-            );
-        }
+        putUniqueBlock(blocks, id, block, "starter small-ore Block registration");
     }
 
     private static void registerFallingSmallOreBlock(
@@ -1604,12 +1542,7 @@ public final class Gt6Blocks {
                     .sound(sound)
             )
         );
-        Supplier<Block> duplicate = blocks.putIfAbsent(id, block);
-        if (duplicate != null) {
-            throw new IllegalStateException(
-                "Duplicate falling small-ore Block registration: " + id
-            );
-        }
+        putUniqueBlock(blocks, id, block, "falling small-ore Block registration");
     }
 
     private static void registerOreBlock(
@@ -1624,10 +1557,7 @@ public final class Gt6Blocks {
                 .strength(destroyTime, explosionResistance)
                 .sound(SoundType.STONE)
         );
-        Supplier<Block> duplicate = blocks.putIfAbsent(id, block);
-        if (duplicate != null) {
-            throw new IllegalStateException("Duplicate starter ore Block registration: " + id);
-        }
+        putUniqueBlock(blocks, id, block, "starter ore Block registration");
     }
 
     private static void onCommonSetup(FMLCommonSetupEvent event) {

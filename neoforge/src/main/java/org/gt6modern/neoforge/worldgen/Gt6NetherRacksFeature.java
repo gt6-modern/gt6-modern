@@ -3,7 +3,6 @@ package org.gt6modern.neoforge.worldgen;
 
 import java.util.Random;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
@@ -15,6 +14,7 @@ import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 import org.gt6modern.core.registry.NamespacedId;
+import org.gt6modern.neoforge.block.GroundIndicatorSupport;
 import org.gt6modern.core.worldgen.WorldgenHashing;
 import org.gt6modern.core.worldgen.NetherRackPayload;
 import org.gt6modern.core.worldgen.NetherRacks;
@@ -86,13 +86,7 @@ public final class Gt6NetherRacksFeature extends Feature<NoneFeatureConfiguratio
 
             @Override
             public boolean hasLiquidNeighbor(int x, int y, int z) {
-                BlockPos position = new BlockPos(x, y, z);
-                for (Direction direction : LIQUID_NEIGHBOR_DIRECTIONS) {
-                    if (!level.getFluidState(position.relative(direction)).isEmpty()) {
-                        return true;
-                    }
-                }
-                return false;
+                return GroundIndicatorSupport.hasLiquidNeighbor(level, new BlockPos(x, y, z));
             }
 
             @Override
@@ -171,10 +165,6 @@ public final class Gt6NetherRacksFeature extends Feature<NoneFeatureConfiguratio
         }
         return placedAny;
     }
-
-    private static final Direction[] LIQUID_NEIGHBOR_DIRECTIONS = {
-        Direction.UP, Direction.NORTH, Direction.SOUTH, Direction.WEST, Direction.EAST
-    };
 
     static int logicalCeilingY(int minBuildHeight, int logicalHeight) {
         if (logicalHeight <= 0) {

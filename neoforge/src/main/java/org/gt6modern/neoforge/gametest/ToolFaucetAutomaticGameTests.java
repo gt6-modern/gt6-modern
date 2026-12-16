@@ -56,7 +56,7 @@ public final class ToolFaucetAutomaticGameTests {
             .getBoolean("auto_pull"), "automatic world-tick prerequisite lost valid restored mode");
         helper.startSequence().thenIdle(22).thenExecute(() -> {
             require(basin.thermalSnapshot().content().isPresent()
-                && basin.thermalSnapshot().content().orElseThrow().amount().units() == 5_837_832_000L,
+                && GameTestAssertions.present(basin.thermalSnapshot().content(), "ToolFaucetAutomaticGameTests.java:59: basin.thermalSnapshot().content()").amount().units() == 5_837_832_000L,
                 "actual automatic faucet did not move one basin batch during source20tick interval");
             var remaining = source.saveWithoutMetadata(level.registryAccess()).getCompound("gt6modern_smeltery")
                 .getCompound("thermal").getList("contents", 10);

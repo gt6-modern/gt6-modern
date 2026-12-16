@@ -19,7 +19,8 @@ import org.gt6modern.neoforge.worldgen.Gt6TreeFeature;
 @GameTestHolder("gt6modern")
 @PrefixGameTestTemplate(false)
 public final class NaturalTreeAcquisitionGameTests {
-    @GameTest(template = "transportconnectiongametests.itempipeconnectstoexistingneighbouronplace")
+    static final String GROWTH_TEMPLATE = "transportconnectiongametests.treegrowth";
+    @GameTest(template = NaturalTreeAcquisitionGameTests.GROWTH_TEMPLATE)
     public void allNineNaturalTreeWritersCreateSpeciesLeavesAndExpectedHoleIdentity(GameTestHelper helper) throws Exception {
         BlockPos base = new BlockPos(7, 2, 7);
         var grow = Gt6TreeFeature.class.getDeclaredMethod("tryGrow", WorldGenLevel.class,
@@ -45,7 +46,7 @@ public final class NaturalTreeAcquisitionGameTests {
         helper.succeed();
     }
     /** Tests the real natural tree writer after its independent biome/column selection. */
-    @GameTest(template = "transportconnectiongametests.itempipeconnectstoexistingneighbouronplace")
+    @GameTest(template = NaturalTreeAcquisitionGameTests.GROWTH_TEMPLATE)
     public void naturalRubberReplacesLeavesLikeSaplingAndCreatesProductEndpoint(GameTestHelper helper) throws Exception {
         BlockPos base = new BlockPos(3, 2, 3);
         for (int x = -2; x <= 2; x++) for (int y = 0; y <= 11; y++) for (int z = -2; z <= 2; z++) helper.setBlock(base.offset(x, y, z), Blocks.AIR);

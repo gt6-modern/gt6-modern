@@ -5,6 +5,7 @@ import java.util.Optional;
 import org.gt6modern.core.attachment.AttachmentBehavior;
 import org.gt6modern.core.attachment.AttachmentFields;
 import org.gt6modern.core.attachment.AttachmentId;
+import org.gt6modern.core.attachment.AttachmentHostState;
 import org.gt6modern.core.attachment.AttachmentInteraction;
 import org.gt6modern.core.attachment.AttachmentInteractionAction;
 import org.gt6modern.core.attachment.AttachmentInteractionResult;
@@ -126,6 +127,19 @@ public abstract class ResourceFilterCoverBehavior implements AttachmentBehavior 
         validate(attachment);
         boolean matches = filterId(attachment).map(resourceId::equals).orElse(false);
         return mode(attachment) == ResourceFilterMode.WHITELIST ? matches : !matches;
+    }
+
+    /**
+     * Same predicate as {@link #allowsResource(SideAttachment, NamespacedId)} for the
+     * host-aware capability queries: a stopped host refuses every resource regardless
+     * of the configured whitelist/blacklist mode.
+     */
+    protected final boolean allowsResource(
+        SideAttachment attachment,
+        NamespacedId resourceId,
+        AttachmentHostState hostState
+    ) {
+        return !hostState.stopped() && allowsResource(attachment, resourceId);
     }
 
     private void requireIdentity(SideAttachment attachment) {
