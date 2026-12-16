@@ -107,8 +107,46 @@ def verifyCoreArchitecture = tasks.register(
     sourceDirectory.set(layout.projectDirectory.dir('src/main/java'))
 }
 
+// Issue #392 (fine-grained #348 / D158): MaterialIdentityResolver is the single form-legality
+// query. Existing call sites that still ask CompleteContentCatalog.loadDefault().supports(...)
+// directly are counted here. Warning only - the number may only go down. Baseline on main
+// 1f4b407ff: 16 call lines in neoforge main (data providers and machine helpers).
+def reportFormLegalityBypasses = tasks.register('reportFormLegalityBypasses') {
+    group = 'verification'
+    description = 'Counts form-legality queries that bypass MaterialIdentityResolver (issue #392).'
+    def moduleRoot = rootProject.layout.projectDirectory.asFile
+    def javaSources = [
+        fileTree(layout.projectDirectory.dir('src/main/java')) { include '**/*.java' },
+        fileTree(rootProject.layout.projectDirectory.dir('neoforge/src/main/java')) { include '**/*.java' },
+    ]
+    inputs.files(javaSources)
+
+    doLast {
+        def call = java.util.regex.Pattern.compile('CompleteContentCatalog\\.loadDefault\\(\\)\\.supports\\(')
+        def sites = []
+        int total = 0
+        javaSources.each { tree ->
+            tree.files.sort { it.path }.each { File source ->
+                if (source.getName() == 'MaterialIdentityResolver.java') return
+                int count = 0
+                source.getText('UTF-8').readLines().each { line ->
+                    def trimmed = line.trim()
+                    if (!trimmed.startsWith('*') && !trimmed.startsWith('//') && call.matcher(line).find()) count++
+                }
+                if (count > 0) {
+                    total += count
+                    sites << '  ' + moduleRoot.toPath().relativize(source.toPath()).toString().replace('\\', '/') + ': ' + count
+                }
+            }
+        }
+        logger.lifecycle('reportFormLegalityBypasses: ' + total + ' direct CompleteContentCatalog.supports() call line(s) bypass MaterialIdentityResolver (baseline 16)')
+        sites.each { logger.lifecycle(it) }
+    }
+}
+
 tasks.named('check') {
     dependsOn verifyCoreArchitecture
+    dependsOn reportFormLegalityBypasses
 }
 
 tasks.withType(JavaCompile).configureEach {
