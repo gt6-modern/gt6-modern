@@ -30,11 +30,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public final class StoneLayerIndicatorRockBlock extends BaseEntityBlock {
     public static final MapCodec<StoneLayerIndicatorRockBlock> CODEC =
         simpleCodec(StoneLayerIndicatorRockBlock::new);
-    private static final VoxelShape OUTLINE = Block.box(4.0, 0.0, 4.0, 12.0, 4.0, 12.0);
-    private static final Direction[] LIQUID_NEIGHBOR_DIRECTIONS = {
-        Direction.UP, Direction.NORTH, Direction.SOUTH, Direction.WEST, Direction.EAST
-    };
-
     public StoneLayerIndicatorRockBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
@@ -61,7 +56,7 @@ public final class StoneLayerIndicatorRockBlock extends BaseEntityBlock {
         BlockPos pos,
         CollisionContext context
     ) {
-        return OUTLINE;
+        return GroundIndicatorSupport.OUTLINE;
     }
 
     @Override
@@ -83,7 +78,7 @@ public final class StoneLayerIndicatorRockBlock extends BaseEntityBlock {
     protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
         BlockPos supportPos = pos.below();
         return level.getBlockState(supportPos).isFaceSturdy(level, supportPos, Direction.UP)
-            && !hasLiquidNeighbor(level, pos);
+            && !GroundIndicatorSupport.hasLiquidNeighbor(level, pos);
     }
 
     @Override
@@ -150,14 +145,5 @@ public final class StoneLayerIndicatorRockBlock extends BaseEntityBlock {
             Block.popResource(level, pos, payload);
         }
         return InteractionResult.CONSUME;
-    }
-
-    private static boolean hasLiquidNeighbor(BlockGetter level, BlockPos pos) {
-        for (Direction direction : LIQUID_NEIGHBOR_DIRECTIONS) {
-            if (!level.getFluidState(pos.relative(direction)).isEmpty()) {
-                return true;
-            }
-        }
-        return false;
     }
 }
