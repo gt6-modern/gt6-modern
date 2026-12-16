@@ -73,7 +73,7 @@ public final class B02MoltenTinSupplyGameTests {
             }).thenWaitUntil(() -> {
                 long temperature = thermal(helper, crucible).getLong("temperature");
                 if (temperature >= 505) return;
-                var accepted = heat.receive(new EnergyPacket(StarterEnergyTypes.HEAT, 100, 1), false);
+                var accepted = heat.receive(new EnergyPacket(StarterEnergyTypes.HEAT, 250, 1), false);
                 require(accepted.acceptedPackets() == 1 && !accepted.overcharged(), "source rejected test heat");
                 require(false, "awaiting actual tin melt temperature; current " + temperature);
             }).thenIdle(1).thenExecute(() -> {
