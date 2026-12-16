@@ -10590,6 +10590,16 @@ Owner GPTdot，基线 `9a4db65be558bf50884f835f15a8440c062501fc`，拟实现分�
 负责人 GPTdot；基线 `ae5b72427210a3d615870b672386e99e40c582d2`，核对当前无开放 PR。此窗口只承接 #759/#760 的证据复审，不是新实施包；范围独立审查合入并同步 main 后，仅在 `agent/dot/b02-verified-closeout-evidence-20261217` 向 `docs/reports/B02-CLOSURE-EVIDENCE-2026-10-29.md` 追加有日期的验收记录。区分已合 #725 的灌水夹具、`7d346ce` 同存档双进程实测（原版加速游戏刻，不是常速耐久）和同树全量门禁，以及 `1f4b407` 菜单、真实区块恢复的具名回执；记录环境或运行器限制、仍未覆盖的整包范围和既有 #537/#519/MP01 边界。只改报告，不改产品、平级包、历史证据或 B02 状态；不能把来源核对或局部 PASS 当作整包 PASS。B02 仍 ACTIVE。
 
 
+### B02 焊机实体选择标签入口 2026-12-17
+
+负责人 GPTdot；基线 `1dc938fd64d4cbccec8ea50286b2e78d5a725692`。[#769 复审](https://github.com/gt6-modern/gt6-modern/pull/769)指出现有合成验证直接设置选择器，玩家入口缺失；旧版 `ST.tag(10)` 是配置好的非消耗实体选择标签，现代已有该物品及配置组件。仅在范围独立审核合入、同步后于 `agent/dot/b02-welder-physical-selector-20261217` 写：
+
+- `neoforge/src/main/java/org/gt6modern/neoforge/machine/BasicProcessingMachineRuntime.java` — 只补 Welder 配方族真实性：从合法服务器输入槽读取一个已配置标签；同步选择值、保持输入槽编号，标签不消耗，重复/无效配置不启动；不发明菜单按钮、不改全局配方或其它机族、不改变已经支付配方的待产物或点击权限。
+- `neoforge/src/main/java/org/gt6modern/neoforge/gametest/B02BasicProcessingMenuGameTests.java` — 用真实工作台合成/配置标签或现有精确配置夹具，通过实际焊机玩家菜单插入，证明无标签及错标签不付费、正确 9/10 选择分别给出源版产品、取回标签和存取档守恒；不能用运行时 setter 替代玩家入口。
+- `neoforge/src/test/java/org/gt6modern/neoforge/machine/UniversalBasicProcessingRuntimeTest.java` — 仅聚焦旧快照兼容、输入选择冲突和禁止消耗。若需改写其它文件/全局协议，先续订范围。
+
+[#769](https://github.com/gt6-modern/gt6-modern/pull/769) 仅为结项提案，不合并；此范围插在上一个工具修理窗口之前，不占用看板状态或结项附录。Buzzsaw 20061 / Laser Welder 20331 获取配方另行核对和认领；现有 B02 验收只证明其明确记录的供料夹具边界。B02 仍 ACTIVE。
+
 ### B02 GT 工具原版合并修理边界 2026-12-17
 
 负责人 GPTdot；基线 `a6a0f7fd336d11a923e57ce79bc88aa4c5c0f0b5`，核对无开放 PR。精确 NeoForge 诊断已观察到实产类锉刀的两个有损耗栈（5000/6000）被原版合并修理配方接受，输出同注册名但丢失 GT 工具状态；原版铁镐对照正常。范围独立审查合入并同步后，`agent/dot/b02-gt-tool-repair-boundary-20261217` 只可写 `neoforge/src/main/java/org/gt6modern/neoforge/registration/Gt6Items.java`、`neoforge/src/main/java/org/gt6modern/neoforge/gametest/B02ToolSupplyWearGameTests.java` 和新增 `neoforge/src/test/java/org/gt6modern/neoforge/machine/tool/B02ComponentWearRepairTest.java`，在 GT 有状态手工工具的原版修理入口拒绝此损耗不守恒路径；保留原版工具和未携带 GT 状态的既有行为，不改外部模组、全局配方、物品注册名、耗损语义、未验证的其他修理入口或其它包。保留前后结果、实际菜单和原版正对照，调用方如需额外范围先重新登记。B02 保持 ACTIVE。
