@@ -111,6 +111,43 @@ class UniversalBasicProcessingRuntimeTest {
         }
     }
 
+    @Test void physicalWelderTagPersistsAndNeverBecomesAPaidIngredient() {
+        var entry = MachineCatalog.loadDefault().getByLegacyId(20331).getFirst();
+        var config = BasicProcessingConfig.fromCatalog(entry);
+        var index = new UniversalRecipeIndex(List.of(new UniversalProcessingRecipe(
+            RecipeId.gt6Modern("b02/test/physical_welder_selector"), config.recipeMapId(),
+            List.of(ingredient(Items.APPLE,false)),List.of(ADAPTER.toRecipeInput(new ItemStack(Items.PAPER),REGISTRIES).orElseThrow()),
+            List.of(10000), List.of(), List.of(), 1, new EnergyRequirement(config.acceptedEnergyType(),0),
+            10, new RecipeFlags(false,true,true))));
+        var runtime = new BasicProcessingMachineRuntime(entry,()->{});
+        runtime.tick(index,REGISTRIES);
+        var tag = selectorTag(10);
+        assertTrue(runtime.inventory().inputView().insertItem(0,tag,false).isEmpty());
+        assertTrue(runtime.inventory().inputView().insertItem(1,new ItemStack(Items.APPLE),false).isEmpty());
+        var duplicate = selectorTag(9);
+        assertTrue(runtime.inventory().inputView().insertItem(2,duplicate,false).isEmpty());
+        assertEquals(ProcessingTickEvent.IDLE,runtime.tick(index,REGISTRIES).event());
+        assertTrue(runtime.inventory().getStackInSlot(1).is(Items.APPLE));
+        assertTrue(ItemStack.matches(duplicate,runtime.inventory().getStackInSlot(2)));
+        runtime.inventory().setStackInSlot(2,ItemStack.EMPTY);
+
+        var restored = new BasicProcessingMachineRuntime(entry,()->{});
+        restored.load(runtime.save(REGISTRIES),REGISTRIES);
+        assertEquals(10,restored.recipeSelector());
+        assertEquals(ProcessingTickEvent.COMPLETED,restored.tick(index,REGISTRIES).event());
+        assertTrue(ItemStack.matches(tag,restored.inventory().getStackInSlot(0)));
+        assertTrue(restored.inventory().getStackInSlot(1).isEmpty(), "paid input slot shifted past tag");
+        assertTrue(restored.inventory().getStackInSlot(BasicProcessingInventory.OUTPUT_START).is(Items.PAPER));
+        assertEquals(ProcessingTickEvent.IDLE,restored.tick(index,REGISTRIES).event());
+        assertEquals(1,restored.inventory().getStackInSlot(BasicProcessingInventory.OUTPUT_START).getCount());
+    }
+
+    private static ItemStack selectorTag(int value) {
+        var tag = new ItemStack(org.gt6modern.neoforge.registration.Gt6Items.SELECTOR_TAG.get());
+        tag.set(org.gt6modern.neoforge.registration.Gt6DataComponents.SELECTOR_CONFIGURATION.get(),value);
+        return tag;
+    }
+
     private static BasicProcessingMachineRuntime runtime() {return new BasicProcessingMachineRuntime(MACHINE,()->{});}
     private static RecipeIngredient ingredient(Item item,boolean container) {
         return new RecipeIngredient(new RecipeItemSelector.Item(NamespacedId.parse(BuiltInRegistries.ITEM.getKey(item).toString()),Map.of()),1,container);

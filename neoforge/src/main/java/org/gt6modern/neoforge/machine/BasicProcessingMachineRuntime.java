@@ -6,6 +6,7 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.Function;
+import java.util.function.IntFunction;
 import java.util.function.IntUnaryOperator;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -33,10 +34,14 @@ import org.gt6modern.core.recipe.ProcessingRecipe;
 import org.gt6modern.core.recipe.FluidProcessingRecipe;
 import org.gt6modern.core.recipe.FluidRecipeIndex;
 import org.gt6modern.core.recipe.RecipeIndex;
+import org.gt6modern.core.recipe.RecipeItemStack;
+import org.gt6modern.core.recipe.RecipeMapId;
 import org.gt6modern.neoforge.energy.Gt6EnergyHandler;
 import org.gt6modern.neoforge.energy.PacketEnergyCapabilityAdapter;
 import org.gt6modern.neoforge.fluid.FluidStackAdapter;
 import org.gt6modern.neoforge.recipe.ItemStackRecipeAdapter;
+import org.gt6modern.neoforge.registration.Gt6DataComponents;
+import org.gt6modern.neoforge.registration.Gt6Items;
 
 /** NeoForge transaction coordinator shared by every basic-processing catalog row. */
 public final class BasicProcessingMachineRuntime {
@@ -49,6 +54,8 @@ public final class BasicProcessingMachineRuntime {
     private static final String PROCESSING = "processing";
     private static final String RECIPE_SELECTOR = "recipe_selector";
     private static final String UNIVERSAL_PENDING = "universal_pending_items";
+    private static final RecipeMapId WELDER = RecipeMapId.gt6Modern("welder");
+    private static final int INVALID_PHYSICAL_SELECTOR = -1;
 
     private final BasicProcessingConfig config;
     private final Function<ItemStack, Optional<MaterialFormStack>> itemInputAdapter;
@@ -191,8 +198,9 @@ public final class BasicProcessingMachineRuntime {
             HolderLookup.Provider registries) {
         Objects.requireNonNull(recipes);
         Objects.requireNonNull(registries);
-        inventory.bindUniversalAdmission(stack -> universalAdapter.toRecipeInput(stack,registries)
-            .filter(item->recipes.containsInput(config.recipeMapId(),item)).isPresent());
+        inventory.bindUniversalAdmission(stack -> isPhysicalSelector(stack) ? readPhysicalSelector(stack) >= 0
+            : universalAdapter.toRecipeInput(stack,registries)
+                .filter(item -> recipes.containsInput(config.recipeMapId(),item)).isPresent());
         var before=processing.state();
         long energyBefore=energyBuffer.storedUnits();
         if(before.phase()==ProcessingPhase.IDLE && !stopped) tryStartUniversal(recipes,registries);
@@ -217,9 +225,16 @@ public final class BasicProcessingMachineRuntime {
     private void tryStartUniversal(org.gt6modern.core.recipe.UniversalRecipeIndex recipes,
             HolderLookup.Provider registries) {
         var actualInputs=UniversalProcessingInventory.inputs(inventory);
-        var items=UniversalProcessingInventory.semantic(actualInputs,registries);
+        int selector = effectiveSelector(actualInputs::get);
+        if (selector == INVALID_PHYSICAL_SELECTOR) return;
+        // A source ST.tag(...) is a nonconsuming selector, not a recipe ingredient.
+        // Keep its positional placeholder so all paid allocations retain physical slot indices.
+        var items = config.recipeMapId().equals(WELDER)
+            ? actualInputs.stream().map(stack -> isPhysicalSelector(stack) ? RecipeItemStack.emptySlot()
+                : universalAdapter.toRecipeInput(stack,registries).orElseGet(RecipeItemStack::emptySlot)).toList()
+            : UniversalProcessingInventory.semantic(actualInputs,registries);
         var availableFluids=fluids.semanticInputs();
-        var matched=recipes.findMachineDriven(config.recipeMapId(),recipeSelector,items,availableFluids,
+        var matched=recipes.findMachineDriven(config.recipeMapId(),selector,items,availableFluids,
             config.timeUnit()?Long.MAX_VALUE:config.maximumInputUnits());
         if(matched.isEmpty()) return;
         var recipe=matched.orElseThrow().recipe();
@@ -248,7 +263,33 @@ public final class BasicProcessingMachineRuntime {
     }
 
     public int recipeSelector() {
-        return recipeSelector;
+        return config.recipeMapId().equals(WELDER)
+            ? Math.max(0, effectiveSelector(inventory::getStackInSlot)) : recipeSelector;
+    }
+
+    private boolean isPhysicalSelector(ItemStack stack) {
+        return config.recipeMapId().equals(WELDER) && stack.is(Gt6Items.SELECTOR_TAG.get());
+    }
+
+    private static int readPhysicalSelector(ItemStack stack) {
+        var value = stack.get(Gt6DataComponents.SELECTOR_CONFIGURATION.get());
+        return stack.getCount() == 1 && value != null && value >= 0 && value <= 24
+            ? value : INVALID_PHYSICAL_SELECTOR;
+    }
+
+    private int effectiveSelector(IntFunction<ItemStack> inputAt) {
+        if (!config.recipeMapId().equals(WELDER)) return recipeSelector;
+        int configured = recipeSelector;
+        boolean found = false;
+        for (int slot = 0; slot < BasicProcessingInventory.INPUT_SLOTS; slot++) {
+            var input = inputAt.apply(slot);
+            if (!isPhysicalSelector(input)) continue;
+            if (found) return INVALID_PHYSICAL_SELECTOR;
+            configured = readPhysicalSelector(input);
+            if (configured == INVALID_PHYSICAL_SELECTOR) return configured;
+            found = true;
+        }
+        return configured;
     }
 
     public void setRecipeSelector(int recipeSelector) {
