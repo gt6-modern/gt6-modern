@@ -674,3 +674,69 @@ Earlier tool/result-selection/hand-forming evidence remains in the existing
 [hand-forming](B02-HAND-FORMING-SURVIVAL-STAGE-2026-10-19.md) reports with their
 original candidate attribution. No wider coverage census or package completion
 is claimed; supplied B05/B07/B11 interfaces and independent MP01 remain bounded.
+
+## B02 composition evidence update — 2026-12-16
+
+**B02 remains ACTIVE.** This addendum separates observed game behavior, older
+stage evidence, and open boundaries. It does not reopen unrelated work or mark
+the package complete. Scope authority is [#759](https://github.com/gt6-modern/gt6-modern/pull/759)
+at `c5bc4a74f0e94108c6803738da16e7b0d3eeac76`; that merge changed only
+`docs/COORDINATION/CLAIMS.md`.
+
+### Exact tested snapshots
+
+- **Integrated snapshot `6711c185a6386588b7efcb1ee39638bf05a1a31b`.**
+  Its complete tree `0f16e6895579acaa567a0de13271f8092ab802ef` matches the
+  exact tested #758 head `00828f8898087ce1b7ac114ee045064f810c31f4`. Its
+  [Gradle receipt](https://github.com/gt6-modern/gt6-modern/pull/758#issuecomment-7765406694)
+  records 5,950 tests / 1,194 XML suites, zero failures, errors, or skips.
+  The [casting](https://github.com/gt6-modern/gt6-modern/pull/758#issuecomment-7765117152),
+  [wood/face/chunk](https://github.com/gt6-modern/gt6-modern/pull/758#issuecomment-7765492636),
+  [ore to tools](https://github.com/gt6-modern/gt6-modern/pull/758#issuecomment-7765576132),
+  and [paid canner restart](https://github.com/gt6-modern/gt6-modern/pull/758#issuecomment-7765696562)
+  receipts describe native runs separately from JUnit.
+- **Refreshed product snapshot `5c34a70e94971c67a3687d3d66960bdc471ba12e`.**
+  Product tree `a9dc214136911536a961d206ee6b29382bfabec3`. After 62 changed
+  files were synchronized and each blob checked, a new dedicated server verified
+  `naturalMaterialsReachPaidIronWrenchCurvedPlateAndRing`,
+  `copperAndTinProducePaidCastBronze` and
+  `restoredAutomaticFaucetPullsActualAdjacentCrucibleWithoutAPlayerClick`.
+  Independently named saved lime markers and driver/server exit 0/0 were
+  observed. Java 21 / Gradle 9.2.1 `test build --continue` exited 0 in 9m43s:
+  5,957 tests / 1,198 XML suites, zero failures/errors/skips, 4,855 PXL and
+  9,601 packaged loot checks. See [refreshed receipt](https://github.com/gt6-modern/gt6-modern/pull/759#issuecomment-7766208639).
+  The subsequent scope-only merge did not change these build or runtime inputs;
+  no new run is inferred for unrelated later updates.
+
+### DoD cross-check
+
+| Boundary | Runtime evidence and limit |
+| --- | --- |
+| World-resource input to tools, forming and repair | The ore-to-tools native case harvests placed oak/stone/coal/iron ore/gravel and B01 surface-rock fixtures, then consumes actual furnace output and paid hand-forming tools for the wrench, curved plate and ring. No claim of new-world resource generation. #474 and the [#515 final receipt](https://github.com/gt6-modern/gt6-modern/pull/515#issuecomment-6449045507) retain wider historical paid-tool and independent-furnace evidence. The saw case charges the actual stored saw on recovered wood. Paid tool wear/remainder and breakage are not evidence of deliberate vanilla tool repair; legacy `MultiItem` uses zero vanilla max damage, `MultiItemTool` stores wear in GT NBT and rejects the material-repair hook. The exact supported repair scope still needs mapping, not a new assumed mechanic. |
+| Alloy formation and casting | The real player supplied separate nine copper and three tin ingots; a cold attempt debited nothing, actual heat produced 12 U of bronze, the faucet moved 9 U with 3 U remaining, natural cooling preceded a single paid pickup. This is not the premixed Compounds or prefilled bronze fixture. Ingots, machines and heat are supplied interfaces. The first #758 run was red below the melt threshold, not a warm recipe failure; the revised fixture and exact passing run are documented in its receipts. |
+| Assembly, early powered processing and electrical parts | See bounded stage receipts below. Full survival supply for every intermediate, every processing map, or all material variants was not demonstrated. |
+| Own-family menus, side and saved state | The 6711c185 dedicated cases observed the partial paid output still present after physical chunk unload/reload and catalog energy faces tracking facing. The canner resumed the same paid state across two independent server processes: 16 units already paid, same saved world and run, distinct process IDs, exactly one output and no duplication. It did not exercise cutter restart, every machine family/face, or a multiplayer network session. |
+| Explicit boundaries | #537 lead name/tint/catalog presentation remains deferred by Owner; existing paid table acquisition is separate. The #519 72,000-tick run remains waived, not PASS. B03 energy and B04 fluid transfer interfaces are not B02 features; B05/B07 supplied inputs, B11 new-world integration, and MP01 real multiplayer remain distinct. |
+
+### Recent bounded stage receipts
+
+| Stage and merge | Observed stage only |
+| --- | --- |
+| [#735](https://github.com/gt6-modern/gt6-modern/pull/735#issuecomment-7752249569) `83e2b6afb0` | Paid, source-shaped LV canner acquisition, placement and actual operation. |
+| [#737](https://github.com/gt6-modern/gt6-modern/pull/737#issuecomment-7753894274) `997dc5886f`; [#739](https://github.com/gt6-modern/gt6-modern/pull/739#issuecomment-7755000004) `2e5143eea5` | Paid Bronze Wiremill/Press assembly and actual processing, with declared parts, input and energy. |
+| [#741](https://github.com/gt6-modern/gt6-modern/pull/741#issuecomment-7756307508) `229b4db8d0`; [#743](https://github.com/gt6-modern/gt6-modern/pull/743#issuecomment-7757225995) `22058a2890` | Native basic circuit pressing/soldering and upstream copper wiring/part stages; neither asserts all raw supply. |
+| [#745](https://github.com/gt6-modern/gt6-modern/pull/745#issuecomment-7758450768) `4bab7ee112`; [#747](https://github.com/gt6-modern/gt6-modern/pull/747#issuecomment-7759367147) `f8c03d06bb1` | Paid stainless Bath acquisition and actual melted tin feeding the Bath, with fixtures named in each receipt. |
+| [#749](https://github.com/gt6-modern/gt6-modern/pull/749#issuecomment-7760477772) `c83b5c78f5` | Physical redstone-alloy plate cutting, paid water and output/residue, with the actual cut chip consumed in the Press. Not a dual-process test. |
+| [#752](https://github.com/gt6-modern/gt6-modern/pull/752#issuecomment-7762189577) `37c4393026`; [#755](https://github.com/gt6-modern/gt6-modern/pull/755#issuecomment-7764502588) `9eef2f6db1` | Paid manual machine casing and separate small-casing routes; the dynamic small-casing workbench paid nine tiny stainless plates for two casings both at startup and after a real reload. The separate regression checks holder identity by publication generation. |
+
+### Still open
+
+The historical report, refreshed subset and stage receipts do not yet establish
+coverage of all own-family menu/state/save/side and dedicated runtime gates
+specified by B02. Keep source-only entries distinct from observed cases and
+separate older trees wherever later shared changes are relevant. #731 is now
+merged into the refreshed snapshot; it improved diagnostics in the native test
+but is not evidence that the external #725 cutter fixture or the cutter's
+separate-JVM recovery passed. Document any remaining in-scope native failures
+or restrictions rather than adopting intervening third-party candidates or
+counting their combined results as current main.
