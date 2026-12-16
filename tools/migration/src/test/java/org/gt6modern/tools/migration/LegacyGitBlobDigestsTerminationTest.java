@@ -32,11 +32,21 @@ class LegacyGitBlobDigestsTerminationTest {
     /** A child that stays alive until killed, so close() has something to terminate. */
     private static Process spawnSleeper(Path cwd) throws java.io.IOException {
         return new ProcessBuilder(javaExecutable(), "-XX:+UseSerialGC", "-Xshare:off",
-            "-cp", System.getProperty("java.class.path"),
+            "-cp", sleeperClasspath(),
             LegacyGitBlobDigestsTerminationTest.class.getName() + "$Sleeper")
             .directory(cwd.toFile())
             .redirectErrorStream(true)
             .start();
+    }
+
+    /** The test output that actually contains Sleeper; Gradle's worker classpath is not java.class.path. */
+    private static String sleeperClasspath() {
+        try {
+            return Path.of(LegacyGitBlobDigestsTerminationTest.class.getProtectionDomain()
+                .getCodeSource().getLocation().toURI()).toString();
+        } catch (java.net.URISyntaxException impossible) {
+            throw new IllegalStateException(impossible);
+        }
     }
 
     /** The JVM that is running this test, not whatever `java` happens to be first on PATH. */
