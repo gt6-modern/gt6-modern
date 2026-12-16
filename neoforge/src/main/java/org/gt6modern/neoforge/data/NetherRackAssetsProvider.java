@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.neoforge.data;
 
-import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -71,42 +70,7 @@ public final class NetherRackAssetsProvider implements DataProvider {
      * @param end  {@code up}/{@code down} texture; {@code null} means "same as side"
      */
     static JsonObject modelJson(String side, String end) {
-        JsonObject textures = new JsonObject();
-        textures.addProperty("particle", side);
-        textures.addProperty("all", side);
-        if (end != null) {
-            textures.addProperty("end", end);
-        }
-
-        JsonObject element = new JsonObject();
-        element.add("from", vector(4, 0, 4));
-        element.add("to", vector(12, 4, 12));
-        JsonObject faces = new JsonObject();
-        for (String direction : List.of("down", "up", "north", "south", "west", "east")) {
-            JsonObject face = new JsonObject();
-            boolean vertical = direction.equals("up") || direction.equals("down");
-            face.addProperty(
-                "texture", end != null && vertical ? "#end" : "#all");
-            faces.add(direction, face);
-        }
-        element.add("faces", faces);
-
-        JsonArray elements = new JsonArray();
-        elements.add(element);
-        JsonObject root = new JsonObject();
-        root.addProperty("parent", "minecraft:block/block");
-        root.addProperty("ambientocclusion", false);
-        root.add("textures", textures);
-        root.add("elements", elements);
-        return root;
-    }
-
-    private static JsonArray vector(int x, int y, int z) {
-        JsonArray vector = new JsonArray();
-        vector.add(x);
-        vector.add(y);
-        vector.add(z);
-        return vector;
+        return IndicatorBlockAssets.lowProfileModel(side, end);
     }
 
     /** Side (and {@code all}) texture for the payload. */
@@ -144,16 +108,10 @@ public final class NetherRackAssetsProvider implements DataProvider {
     }
 
     private Path blockstatePath() {
-        return output.getOutputFolder(PackOutput.Target.RESOURCE_PACK)
-            .resolve(Gt6ModernCore.MOD_ID)
-            .resolve("blockstates")
-            .resolve(BLOCK_PATH + ".json");
+        return IndicatorBlockAssets.blockstatePath(output, BLOCK_PATH);
     }
 
     private Path blockModelPath(NetherRackPayload payload) {
-        return output.getOutputFolder(PackOutput.Target.RESOURCE_PACK)
-            .resolve(Gt6ModernCore.MOD_ID)
-            .resolve("models/block")
-            .resolve(modelName(payload) + ".json");
+        return IndicatorBlockAssets.blockModelPath(output, modelName(payload));
     }
 }

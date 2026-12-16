@@ -435,7 +435,7 @@ public final class B01WorldResourceAcquisitionGameTests {
         }).thenIdle(1).thenExecute(() -> {
             var machine = MachineBlockEntities.machine(helper, pos);
             var state = machine.basicProcessing().state();
-            require(state.selectedRecipeId().orElseThrow().toString()
+            require(GameTestAssertions.present(state.selectedRecipeId(), "B01WorldResourceAcquisitionGameTests.java:438: state.selectedRecipeId()").toString()
                     .equals("gt6modern:welder/b01_dense_titanium_wall"),
                 "real Welder did not start the published B01 wall recipe");
             require(state.durationTicks() == 512 && state.energyUnitsPerTick() == 64

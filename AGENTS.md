@@ -224,6 +224,12 @@ Critical invariant areas must have tests before expansion:
 - bounded transfer per tick
 - network graph attach/detach behavior
 
+Failure injection: a PR that fixes a crash or dirty output caused by catalogue or
+registry data (a missing form, an unresolvable id, an unregistered block) must also
+add the failure-injection test that drives the production path with that broken
+input and asserts graceful degradation. A fix without the injection test is not
+complete (issue #395).
+
 ## Performance rules
 
 Do not:

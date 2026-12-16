@@ -93,7 +93,7 @@ public final class B04PumpCoverAcquisitionGameTests {
             });
         }).thenWaitUntil(() -> probe[0].await()).thenExecute(() -> {
             require(amount(to) > 0, "original pipe routing must deliver to actual downstream Drum");
-            var installed = ((SideAttachmentHost)host).attachments().attachment(AttachmentDirections.attachmentSide(Direction.WEST)).orElseThrow();
+            var installed = org.gt6modern.neoforge.gametest.GameTestAssertions.present(((SideAttachmentHost)host).attachments().attachment(AttachmentDirections.attachmentSide(Direction.WEST)), "installed pump cover attachment");
             require(installed.id().equals(AttachmentId.gt6Modern("cover_pump_" + tier.meta())), "tier identity survived operation");
         }).thenSucceed();
     }

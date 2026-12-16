@@ -59,6 +59,16 @@ public final class B03CustomGearboxGameTests {
     static BlockState box(int id) {
         return Gt6Blocks.machineBlocks().get(ResourceLocation.parse("gt6modern:machine/gear_box/" + id)).get().defaultBlockState();
     }
+    /** The transport catalogue owns the 48 gear_box axle rows, so they have no machine/ shell (#485). */
+    static BlockState axleBox(int id) {
+        return Gt6Blocks.catalogTransportBlocks().get(
+            ResourceLocation.parse("gt6modern:transport/rotational_axle/" + id)
+        ).get().defaultBlockState();
+    }
+    /** A plain machine shell: not a gearbox, no kinetic endpoint. */
+    static BlockState genericHost() {
+        return Gt6Blocks.machineBlocks().get(ResourceLocation.parse("gt6modern:machine/sensor/31019")).get().defaultBlockState();
+    }
     static ItemStack part(String form, String material, int count) {
         return MaterialFormStacks.create(MaterialId.gt6Modern(material), form, count);
     }
@@ -265,7 +275,7 @@ public final class B03CustomGearboxGameTests {
         var axleBlock=Gt6Blocks.catalogTransportBlocks().get(ResourceLocation.parse("gt6modern:transport/rotational_axle/24800")).get();
         for(int scenario=0;scenario<4;scenario++) {
             level.setBlockAndUpdate(pos.west(),Blocks.AIR.defaultBlockState());level.setBlockAndUpdate(pos,Blocks.AIR.defaultBlockState());
-            level.setBlockAndUpdate(pos,box(scenario==1?24770:24809));
+            level.setBlockAndUpdate(pos,scenario==1?genericHost():box(24809));
             if(scenario>=2) {
                 install(level,pos,player,"wood_treated",Direction.WEST,Direction.SOUTH);
                 if(scenario==2) {
@@ -461,7 +471,7 @@ public final class B03CustomGearboxGameTests {
             int id=early?24779:24829,axle=id-8;String material=early?"brass":"steel";
             List<ItemStack> grid=new ArrayList<>(java.util.Collections.nCopies(9,ItemStack.EMPTY));
             grid.set(0,tool("wrench"));grid.set(2,bucket);grid.set(4,part("casing_machine",material,1));
-            for(int slot:new int[]{1,3,5})grid.set(slot,new ItemStack(box(axle).getBlock()));
+            for(int slot:new int[]{1,3,5})grid.set(slot,new ItemStack(axleBox(axle).getBlock()));
             for(int slot=0;slot<9;slot++)table.inventory().setStackInSlot(21+slot,grid.get(slot));menu.broadcastChanges();
             var recipe=(CraftingRecipe)helper.getLevel().getRecipeManager().byKey(ResourceLocation.parse("gt6modern:b03/custom_gearbox_"+id)).orElseThrow().value();
             var input=CraftingInput.of(3,3,grid);require(recipe.matches(input,helper.getLevel()),"source assembly mismatch");

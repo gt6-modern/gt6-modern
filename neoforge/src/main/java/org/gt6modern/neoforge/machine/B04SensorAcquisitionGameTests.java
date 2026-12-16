@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.neoforge.machine;
 
+import org.gt6modern.neoforge.gametest.GameTestAssertions;
 import static org.gt6modern.neoforge.machine.B04ForwardedProgressSensorLifecycleGameTests.placeMachine;
 import static org.gt6modern.neoforge.machine.B04ForwardedProgressSensorLifecycleGameTests.registerCleanup;
 import static org.gt6modern.neoforge.machine.B04ForwardedProgressSensorLifecycleGameTests.require;
@@ -190,7 +191,7 @@ public final class B04SensorAcquisitionGameTests {
         require(sensor.sensorReading().isEmpty(), "TPS cannot sample before a natural boundary");
         helper.startSequence().thenIdle(25).thenWaitUntil(() -> {
             require(sensor.sensorReading().isPresent(), "waiting for natural TPS Post");
-            var reading = sensor.sensorReading().orElseThrow();
+            var reading = GameTestAssertions.present(sensor.sensorReading(), "B04SensorAcquisitionGameTests.java:193: sensor.sensorReading()");
             require(reading.max() == 2000 && reading.value() >= 0,
                 "actual server ring must yield a nonnegative TPS with the fixed reporting maximum");
             expect(sensor, reading.value(), 2000);
@@ -495,7 +496,7 @@ public final class B04SensorAcquisitionGameTests {
             expect(sensor, delivered, maximum); control(helper, sensor, true);
             require(battery.energyStored() == delivered, "sensor consumed or duplicated delivered energy");
         }).thenWaitUntil(() -> {
-            require(sensor.sensorReading().isPresent() && sensor.sensorReading().orElseThrow().value() == 0, "flow must expire on natural idle tick");
+            require(sensor.sensorReading().isPresent() && GameTestAssertions.present(sensor.sensorReading(), "B04SensorAcquisitionGameTests.java:498: sensor.sensorReading()").value() == 0, "flow must expire on natural idle tick");
             control(helper, sensor, false); require(battery.energyStored() == delivered, "idle observation changed sink energy");
         }).thenSucceed();
     }

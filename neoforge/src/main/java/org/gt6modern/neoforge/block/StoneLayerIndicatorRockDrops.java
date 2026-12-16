@@ -5,7 +5,6 @@ import java.util.Objects;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.enchantment.Enchantments;
 import org.gt6modern.core.content.CompleteContentCatalog;
 import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.worldgen.SurfaceRockHarvest;
@@ -32,11 +31,7 @@ public final class StoneLayerIndicatorRockDrops {
         int fortuneLevel,
         RandomSource random
     ) {
-        Objects.requireNonNull(random, "random");
-        if (fortuneLevel < 0) {
-            throw new IllegalArgumentException("Fortune level must not be negative");
-        }
-        return breakStack(material, fortuneLevel, random.nextInt(fortuneLevel + 1));
+        return breakStack(material, fortuneLevel, GroundIndicatorDrops.roll(random, fortuneLevel));
     }
 
     static ItemStack breakStack(MaterialId material, int fortuneLevel, int randomRoll) {
@@ -44,11 +39,7 @@ public final class StoneLayerIndicatorRockDrops {
     }
 
     public static int fortuneLevel(ItemStack tool, RegistryAccess registryAccess) {
-        Objects.requireNonNull(tool, "tool");
-        Objects.requireNonNull(registryAccess, "registryAccess");
-        var fortune = registryAccess.lookupOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT)
-            .getOrThrow(Enchantments.FORTUNE);
-        return tool.getEnchantmentLevel(fortune);
+        return GroundIndicatorDrops.fortuneLevel(tool, registryAccess);
     }
 
     static ItemStack stack(MaterialId material, int count) {
