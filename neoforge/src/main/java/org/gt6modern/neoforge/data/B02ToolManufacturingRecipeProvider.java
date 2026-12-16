@@ -162,7 +162,7 @@ public final class B02ToolManufacturingRecipeProvider implements DataProvider {
         tachometerKeys.add("C", binding(redstone));
         tachometer.add("key", tachometerKeys);
         tachometer.add("result", result("gt6modern:standalone_multi_item_random_tools_10004"));
-        return CompletableFuture.allOf(stainlessBathRecipe(cache), copperCircuitWiringRecipe(cache), bronzePressRecipe(cache), bronzeWiremillRecipe(cache), lvCannerRecipe(cache), brickBurningBoxRecipe(cache), hotFluidGeneratorRecipes(cache), liquidMotorRecipes(cache), leadTableRecipes(cache), electricalRecipes(cache), thermometerRecipe(cache), mortarRecipes(cache), save(cache, "handheld_tachometer", tachometer), save(cache, "stone_hardhammer", stone),
+        return CompletableFuture.allOf(stainlessMachineCasingRecipe(cache), stainlessBathRecipe(cache), copperCircuitWiringRecipe(cache), bronzePressRecipe(cache), bronzeWiremillRecipe(cache), lvCannerRecipe(cache), brickBurningBoxRecipe(cache), hotFluidGeneratorRecipes(cache), liquidMotorRecipes(cache), leadTableRecipes(cache), electricalRecipes(cache), thermometerRecipe(cache), mortarRecipes(cache), save(cache, "handheld_tachometer", tachometer), save(cache, "stone_hardhammer", stone),
             save(cache, "iron_hammer_head", head), save(cache, "iron_hardhammer", iron),
             save(cache, "stone_anvil", anvil), save(cache, "flint_knife", knife),
             save(cache, "iron_file_head", fileHead), save(cache, "iron_file", file),
@@ -282,6 +282,18 @@ public final class B02ToolManufacturingRecipeProvider implements DataProvider {
             save(cache, "lead_screw", screw), save(cache, "lead_advanced_crafting_table", table));
     }
 
+
+    private CompletableFuture<?> stainlessMachineCasingRecipe(CachedOutput cache) {
+        var recipe = shaped("src/main/java/gregtech/loaders/b/Loader_OreProcessing.java", 152,
+            "casingMachine", List.of("YXX", "XwX", "XXY"), false);
+        var keys = new JsonObject();
+        keys.add("X", material("stainless_steel", "plate"));
+        keys.add("Y", material("stainless_steel", "stick_long"));
+        keys.add("w", tool("craftingToolWrench"));
+        recipe.add("key", keys);
+        recipe.add("result", materialResult("casing_machine", "stainless_steel"));
+        return save(cache, "stainless_machine_casing", recipe);
+    }
 
     private CompletableFuture<?> stainlessBathRecipe(CachedOutput cache) {
         var recipe = shaped("src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java", 1653,
