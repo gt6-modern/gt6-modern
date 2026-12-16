@@ -280,9 +280,6 @@ class BedrockOreFloorBlockEntityTest {
 
     @Test
     void aRejectedWriteDropsTheGhostEvenWhenRestoreCannotTouchIt() {
-        // The already-placed kind makes changesBlockKind false, so restoreHost never calls
-        // setBlock(original) and therefore never refreshes the entity. Only the explicit
-        // removal can clear the ghost; without it this test sees a non-null entity.
         BedrockOreDefinition selected = OverworldBedrockOres.catalog()
             .definitions().getFirst();
         // Host is a sibling floor kind so `changesBlockKind` is true and the request is a
@@ -299,6 +296,56 @@ class BedrockOreFloorBlockEntityTest {
             selected), "a write that did not land must be rejected");
         assertNull(access.blockEntity(),
             "the ghost block entity must be dropped even though the host state was never rewritten");
+    }
+
+    @Test
+    void aRefusedWriteDropsTheLeftoverEntity() {
+        BedrockOreDefinition selected = OverworldBedrockOres.catalog()
+            .definitions().getFirst();
+        BlockState host = Blocks.BEDROCK.defaultBlockState();
+        BlockState requested = Gt6Blocks.BEDROCK_ORE_FLOOR.get().defaultBlockState();
+        // newBlockEntity runs before the level decides the position is unwritable, so a
+        // refused write (setBlock returning false) still leaves a block entity behind.
+        RefusingAccess access = new RefusingAccess(host,
+            new BedrockOreFloorBlockEntity(BlockPos.ZERO, requested));
+
+        assertFalse(Gt6BedrockOreFeature.placeFloorBlock(access, requested, selected),
+            "a refused write must be rejected");
+        assertNull(access.blockEntity(),
+            "the block entity created before the refusal must be dropped");
+        assertTrue(access.blockState().is(Blocks.BEDROCK),
+            "the host state must be untouched by the refused write");
+    }
+
+    /** A level that refuses every write but already holds the block entity it created. */
+    private static final class RefusingAccess implements Gt6BedrockOreFeature.FloorWorldAccess {
+        private final BlockState state;
+        private BedrockOreFloorBlockEntity entity;
+
+        private RefusingAccess(BlockState state, BedrockOreFloorBlockEntity leftover) {
+            this.state = state;
+            this.entity = leftover;
+        }
+
+        @Override
+        public BlockState blockState() {
+            return state;
+        }
+
+        @Override
+        public boolean setBlock(BlockState ignored) {
+            return false;
+        }
+
+        @Override
+        public BedrockOreFloorBlockEntity blockEntity() {
+            return entity;
+        }
+
+        @Override
+        public void removeBlockEntity() {
+            entity = null;
+        }
     }
 
     /**
