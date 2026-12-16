@@ -10590,6 +10590,15 @@ Owner GPTdot，基线 `9a4db65be558bf50884f835f15a8440c062501fc`，拟实现分�
 负责人 GPTdot；基线 `ae5b72427210a3d615870b672386e99e40c582d2`，核对当前无开放 PR。此窗口只承接 #759/#760 的证据复审，不是新实施包；范围独立审查合入并同步 main 后，仅在 `agent/dot/b02-verified-closeout-evidence-20261217` 向 `docs/reports/B02-CLOSURE-EVIDENCE-2026-10-29.md` 追加有日期的验收记录。区分已合 #725 的灌水夹具、`7d346ce` 同存档双进程实测（原版加速游戏刻，不是常速耐久）和同树全量门禁，以及 `1f4b407` 菜单、真实区块恢复的具名回执；记录环境或运行器限制、仍未覆盖的整包范围和既有 #537/#519/MP01 边界。只改报告，不改产品、平级包、历史证据或 B02 状态；不能把来源核对或局部 PASS 当作整包 PASS。B02 仍 ACTIVE。
 
 
+### B02 带锯 20061 与激光焊机 20331 生存获取 2026-12-17
+
+负责人 GPTdot；基线 `f28fe2f9c585f5de98b8ee4a2e2da29dbd84b6b9`。唯一开放的 #769 是结项草稿，不占用以下产品文件；保持其内容和状态不变。独立审核本范围、合入并同步 main 后，才在 `agent/dot/b02-buzzsaw-laser-welder-acquisition-20261217` 写：
+
+- `neoforge/src/main/java/org/gt6modern/neoforge/data/B02ToolManufacturingRecipeProvider.java`、`neoforge/src/test/java/org/gt6modern/neoforge/data/B02ToolManufacturingRecipeProviderTest.java`、`neoforge/src/main/java/org/gt6modern/neoforge/gametest/B02BuzzsawLaserWelderAcquisitionGameTests.java`。
+- `neoforge/src/generated/resources/data/gt6modern/recipe/b02/` 下只允许对应该 provider 新增的两个精确成品 `bronze_buzzsaw_20061.json`、`lv_laser_welder_20331.json`，以及证实缺失的直接、非循环上游 `bronze_double_machine_casing.json`、`galvanized_steel_machine_casing.json`、`<材质>_buzzsaw_blade.json`、`<材质>_yellow_lens.json`。刀片限固定源版 ANY.Steel 且现代目录有对应形式；透镜限固定源版 Yellow lens 成员、目录形式和同材质手工规则。优先复用已加载的直接上游，不覆写既有配方或生成无关产物；若发现其它文件或零件规则必须变更，先补范围。
+
+先在未加新配方的专服上确认工作台入口和零件上游，再逐项对照固定旧版 `3703e40308c8c030763fd6297dea8b210d2a77b1` 的 `Loader_MultiTileEntities.java:1318,1490`、`Loader_OreProcessing.java:146,152–153`、`Loader_Recipes_Handlers.java:417`。禁止用待造机器生产其首个不可替代的零件。原生生存玩家工作台验证缺件、近似错误材质与有效形状，实扣零件、工具磨损（仅带锯扳手及手工上游）、恰好一个正确 ID；放置实产机器，分别接已有动力并做一次真实切割/焊接，验证输入输出守恒。列明预供材料、基础电路、动力或加工输入，不能把创造目录、直接摆设机器或夹具称为完整自然资源链。配方生成重复运行不得有漂移；不改机族注册、运行时、通用编辑逻辑、其它机档、共享入口或 B03/B04。该窗口仅解决 #769 点名的获取缺口，B02 仍 ACTIVE；不得据两个例子宣布整包所有机族已可获取。
+
 ### B02 焊机实体选择标签入口 2026-12-17
 
 负责人 GPTdot；基线 `1dc938fd64d4cbccec8ea50286b2e78d5a725692`。[#769 复审](https://github.com/gt6-modern/gt6-modern/pull/769)指出现有合成验证直接设置选择器，玩家入口缺失；旧版 `ST.tag(10)` 是配置好的非消耗实体选择标签，现代已有该物品及配置组件。仅在范围独立审核合入、同步后于 `agent/dot/b02-welder-physical-selector-20261217` 写：
