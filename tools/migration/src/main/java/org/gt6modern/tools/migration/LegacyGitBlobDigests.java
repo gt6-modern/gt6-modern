@@ -79,7 +79,7 @@ public final class LegacyGitBlobDigests implements AutoCloseable {
      * Files.size} on the working tree under {@code core.autocrlf=true}).
      *
      * @throws IOException           if the git child process fails
-     * @throws IllegalStateException if the pinned blob does not exist
+     * @throws IOException if the pinned blob does not exist (D165: input failure)
      */
     public PinnedBlob info(String commit, String path) throws IOException {
         String request = commit + ":" + path + "\n";
@@ -91,7 +91,11 @@ public final class LegacyGitBlobDigests implements AutoCloseable {
         // Batch responses do not echo the request: "<oid> blob <size>" or
         // "<req> missing" (echoed) for absent objects.
         if (parts.length < 3 || !parts[1].equals("blob")) {
-            throw new IllegalStateException(
+            // D165 (issue #705): an unresolvable legacy root / absent pinned object is an
+            // *input* failure, not an internal invariant violation. Callers must be able to
+            // catch it as IOException together with the other git-process failures; throwing
+            // an unchecked type here made the contract test unsatisfiable.
+            throw new IOException(
                 "Pinned legacy blob is missing for " + path + " at " + commit
                     + " (git answered: " + header.trim() + ")"
             );
@@ -140,7 +144,7 @@ public final class LegacyGitBlobDigests implements AutoCloseable {
      * {@code cat-file} output, so the returned bytes are checkout-independent.
      *
      * @throws IOException           if the git child process fails
-     * @throws IllegalStateException if the pinned blob does not exist
+     * @throws IOException if the pinned blob does not exist (D165: input failure)
      */
     public byte[] content(String commit, String path) throws IOException {
         String request = commit + ":" + path + "\n";
@@ -150,7 +154,8 @@ public final class LegacyGitBlobDigests implements AutoCloseable {
         String header = readLine();
         String[] parts = header.trim().split(" ");
         if (parts.length < 3 || !parts[1].equals("blob")) {
-            throw new IllegalStateException(
+            // See info(): D165 treats an absent pinned object as an input failure (IOException).
+            throw new IOException(
                 "Pinned legacy blob is missing for " + path + " at " + commit
                     + " (git answered: " + header.trim() + ")"
             );

@@ -141,28 +141,28 @@ class LegacyInventoryGeneratorTest {
 
         try (LegacyGitBlobDigests blobs = LegacyGitBlobDigests.open(fixture.root())) {
             assertThrows(
-                IllegalStateException.class,
+                IOException.class,
                 () -> blobs.info(
                     fixture.commit(),
                     "src/main/java/gregapi/data/DoesNotExist.java"
                 )
             );
             assertThrows(
-                IllegalStateException.class,
+                IOException.class,
                 () -> blobs.info(
                     "0000000000000000000000000000000000000000",
                     "src/main/java/gregapi/data/MT.java"
                 )
             );
             assertThrows(
-                IllegalStateException.class,
+                IOException.class,
                 () -> blobs.content(
                     fixture.commit(),
                     "src/main/java/gregapi/data/DoesNotExist.java"
                 )
             );
             assertThrows(
-                IllegalStateException.class,
+                IOException.class,
                 () -> blobs.content(
                     "0000000000000000000000000000000000000000",
                     "src/main/java/gregapi/data/MT.java"
