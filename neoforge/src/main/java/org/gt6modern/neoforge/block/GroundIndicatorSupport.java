@@ -1,8 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.neoforge.block;
 
+import java.util.function.BooleanSupplier;
+import java.util.function.Consumer;
+import java.util.function.Predicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -35,5 +40,30 @@ public final class GroundIndicatorSupport {
             }
         }
         return false;
+    }
+
+    /**
+     * Shared right-click pickup flow of the three ground indicator blocks. Clients only
+     * see the success swing; the server removes the block and hands the payload to the
+     * player, dropping it at the block when the inventory is full. An empty payload (an
+     * indicator with nothing to give) is still removed without an item.
+     */
+    public static InteractionResult pickUp(
+        boolean clientSide,
+        BooleanSupplier removeBlock,
+        ItemStack payload,
+        Predicate<ItemStack> give,
+        Consumer<ItemStack> pop
+    ) {
+        if (clientSide) {
+            return InteractionResult.SUCCESS;
+        }
+        if (!removeBlock.getAsBoolean()) {
+            return InteractionResult.FAIL;
+        }
+        if (!payload.isEmpty() && !give.test(payload)) {
+            pop.accept(payload);
+        }
+        return InteractionResult.CONSUME;
     }
 }

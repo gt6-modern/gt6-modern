@@ -69,7 +69,7 @@ public final class Gt6LeavesBlock extends Block {
                 || tool.getEnchantmentLevel(enchantments.getOrThrow(Enchantments.SILK_TOUCH)) > 0)) {
             return List.of(new ItemStack(this));
         }
-        int fortune = tool == null ? 0 : tool.getEnchantmentLevel(enchantments.getOrThrow(Enchantments.FORTUNE));
+        int fortune = GroundIndicatorDrops.fortuneOrZero(tool, builder.getLevel().registryAccess());
         List<ItemStack> result = new ArrayList<>();
         for (TreeLeafRules.Product product : TreeLeafRules.drops(species, fortune,
                 builder.getLevel().getRandom()::nextInt)) {
