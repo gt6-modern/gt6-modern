@@ -31,6 +31,8 @@ public final class NativeRecipeEdits {
     private record Domain(String id, int sourceOrder, Supplier<List<Operation>> operations) {}
     private record ReloadGeneration(List<RecipeHolder<?>> source,
             Map<ResourceLocation, RecipeHolder<?>> published) {}
+    private static final ResourceLocation HANDLER_CONVERSION =
+        ResourceLocation.parse("gt6modern:handler_material_conversion");
     private static final Map<String, Domain> DOMAINS = new LinkedHashMap<>();
     private static final Map<RecipeManager, ReloadGeneration> RELOAD_GENERATIONS =
         new java.util.WeakHashMap<>();
@@ -64,6 +66,11 @@ public final class NativeRecipeEdits {
         for (var domain : domains) {
             operations.addAll(List.copyOf(domain.operations().get()));
         }
+        applyReloadingOperations(manager, level, operations);
+    }
+
+    static void applyReloadingOperations(RecipeManager manager, ServerLevel level,
+            List<Operation> operations) {
         List<RecipeHolder<?>> current = List.copyOf(manager.getRecipes());
         List<RecipeHolder<?>> source;
         synchronized (NativeRecipeEdits.class) {
@@ -82,8 +89,18 @@ public final class NativeRecipeEdits {
 
     private static void applyReloadGeneration(RecipeManager manager, ServerLevel level,
             List<Operation> operations, List<RecipeHolder<?>> source) {
-        var editor = new Editor(level, source);
-        apply(manager, level, operations, editor, true, source);
+        // GT6_Main runs the Other removals (L197) before registering Handlers (L272).
+        // One earlier matching grid must not remove this entire multi-rule handler.
+        var handler = source.stream().filter(holder -> holder.id().equals(HANDLER_CONVERSION)
+            && holder.value() instanceof HandlerMaterialConversionRecipe).findFirst().orElse(null);
+        if (handler == null) {
+            apply(manager, level, operations, new Editor(level, source), true, source);
+            return;
+        }
+        var earlierRecipes = source.stream().filter(holder -> holder != handler).toList();
+        var orderedOperations = new java.util.ArrayList<>(operations);
+        orderedOperations.add(editor -> editor.put(handler));
+        apply(manager, level, orderedOperations, new Editor(level, earlierRecipes), true, source);
     }
 
     private static void apply(RecipeManager manager, ServerLevel level,

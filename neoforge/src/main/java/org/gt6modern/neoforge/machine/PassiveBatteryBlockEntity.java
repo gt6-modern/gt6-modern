@@ -161,10 +161,26 @@ public final class PassiveBatteryBlockEntity extends BlockEntity {
         // TileEntityBase09PowerCell: below one full packet the cell collapses to
         // its empty catalog variant (the legacy stack swap for block form).
         if (battery.collapsesWhenEmpty && battery.stored < battery.sizeMax) {
-            var empty = net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(battery.emptyVariant);
-            level.setBlock(pos, empty.defaultBlockState()
-                .setValue(BlockStateProperties.FACING, facing), 3);
+            BlockState collapse = collapseState(battery.emptyVariant, facing);
+            if (collapse == null) {
+                LOGGER.warn("Passive battery at {} cannot collapse to {}: the variant is not a "
+                    + "registered block carrying a six-way facing property", pos, battery.emptyVariant);
+            } else {
+                level.setBlock(pos, collapse, 3);
+            }
         }
+    }
+
+    /**
+     * Resolves the block state a collapsing Power Cell switches to, or {@code null}
+     * when the variant cannot be placed with the cell's facing. An unregistered id
+     * resolves to AIR, whose state has no facing; crash surface 3 of issue #395.
+     */
+    static BlockState collapseState(ResourceLocation emptyVariant, Direction facing) {
+        var block = net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(emptyVariant);
+        BlockState state = block.defaultBlockState();
+        if (!state.hasProperty(BlockStateProperties.FACING)) return null;
+        return state.setValue(BlockStateProperties.FACING, facing);
     }
 
     public long energyStored() {

@@ -33,15 +33,6 @@ public final class SurfaceRockBlock extends Block {
     public static final EnumProperty<SurfaceRockVariant> VARIANT =
         EnumProperty.create("variant", SurfaceRockVariant.class);
 
-    private static final VoxelShape OUTLINE = Block.box(4.0, 0.0, 4.0, 12.0, 4.0, 12.0);
-    private static final Direction[] LIQUID_NEIGHBOR_DIRECTIONS = {
-        Direction.UP,
-        Direction.NORTH,
-        Direction.SOUTH,
-        Direction.WEST,
-        Direction.EAST
-    };
-
     public SurfaceRockBlock(BlockBehaviour.Properties properties) {
         super(properties);
         registerDefaultState(
@@ -78,7 +69,7 @@ public final class SurfaceRockBlock extends Block {
         BlockPos pos,
         CollisionContext context
     ) {
-        return OUTLINE;
+        return GroundIndicatorSupport.OUTLINE;
     }
 
     @Override
@@ -107,7 +98,7 @@ public final class SurfaceRockBlock extends Block {
             level,
             supportPos,
             Direction.UP
-        ) && !hasLiquidNeighbor(level, pos);
+        ) && !GroundIndicatorSupport.hasLiquidNeighbor(level, pos);
     }
 
     @Override
@@ -128,9 +119,9 @@ public final class SurfaceRockBlock extends Block {
     @Override
     protected List<ItemStack> getDrops(BlockState state, LootParams.Builder builder) {
         ItemStack tool = builder.getOptionalParameter(LootContextParams.TOOL);
-        int fortuneLevel = tool == null
-            ? 0
-            : SurfaceRockDrops.fortuneLevel(tool, builder.getLevel().registryAccess());
+        int fortuneLevel = GroundIndicatorDrops.fortuneOrZero(
+            tool, builder.getLevel().registryAccess()
+        );
         return List.of(SurfaceRockDrops.breakStack(
             variant(state),
             fortuneLevel,
@@ -166,14 +157,5 @@ public final class SurfaceRockBlock extends Block {
             Block.popResource(level, pos, payload);
         }
         return InteractionResult.CONSUME;
-    }
-
-    private static boolean hasLiquidNeighbor(BlockGetter level, BlockPos pos) {
-        for (Direction direction : LIQUID_NEIGHBOR_DIRECTIONS) {
-            if (!level.getFluidState(pos.relative(direction)).isEmpty()) {
-                return true;
-            }
-        }
-        return false;
     }
 }

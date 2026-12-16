@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.neoforge.machine;
 
+import org.gt6modern.neoforge.gametest.GameTestAssertions;
 import java.lang.reflect.Field;
 import java.util.Comparator;
 import java.util.Map;
@@ -768,6 +769,6 @@ public final class B04ClockProgressSensorLifecycleGameTests {
             throw new net.minecraft.gametest.framework.GameTestAssertException(
                 "existing progress source must remain representable");
         }
-        return reading.orElseThrow();
+        return GameTestAssertions.present(reading, "B04ClockProgressSensorLifecycleGameTests.java:771: reading");
     }
 }

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.neoforge.transport;
 
+import org.gt6modern.neoforge.gametest.GameTestAssertions;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
@@ -25,14 +26,14 @@ public final class B04FluidPipeContactLifecycleGameTests {
         fill(pipe, fluid(pipe, false));
         var cow = cow(h, pos);
         h.startSequence().thenIdle(3).thenExecute(() -> {
-            require(pipe.fluidPipeTemperatureReading().orElseThrow().value() == 373, "steam observed");
+            require(GameTestAssertions.present(pipe.fluidPipeTemperatureReading(), "B04FluidPipeContactLifecycleGameTests.java:28: pipe.fluidPipeTemperatureReading()").value() == 373, "steam observed");
             require(pipe.fluidHandler(Direction.UP).drain(100, IFluidHandler.FluidAction.EXECUTE).getAmount() == 100, "exact drain");
             enter(cow);
         }).thenIdle(2).thenExecute(() -> {
             require(cow.getHealth() < cow.getMaxHealth(), "empty retained hot wall still damages");
             cow.moveTo(pos.getX()+2, pos.getY()+.8, pos.getZ()+.5);
         }).thenIdle(55).thenExecute(() -> {
-            require(pipe.fluidPipeTemperatureReading().orElseThrow().value() <= 320, "wall cooled below threshold");
+            require(GameTestAssertions.present(pipe.fluidPipeTemperatureReading(), "B04FluidPipeContactLifecycleGameTests.java:35: pipe.fluidPipeTemperatureReading()").value() <= 320, "wall cooled below threshold");
             cow.setHealth(cow.getMaxHealth()); cow.invulnerableTime = 0;
             cow.moveTo(pos.getX()+1.6, pos.getY()+.8, pos.getZ()+.5);
             enter(cow);
@@ -70,7 +71,7 @@ public final class B04FluidPipeContactLifecycleGameTests {
             var rebuiltChunk = level.getChunk(cp.x, cp.z);
             var rebuilt = (CatalogTransportBlockEntity) rebuiltChunk.getBlockEntities().get(pos);
             require(rebuiltChunk != oldChunk && rebuilt != pipe && rebuilt != null, "new chunk and BE identities");
-            require(rebuilt.fluidPipeTemperatureReading().orElseThrow().value() == 293, "D171 ephemeral temperature reset");
+            require(GameTestAssertions.present(rebuilt.fluidPipeTemperatureReading(), "B04FluidPipeContactLifecycleGameTests.java:73: rebuilt.fluidPipeTemperatureReading()").value() == 293, "D171 ephemeral temperature reset");
             var actual = rebuilt.fluidHandler(Direction.UP).getFluidInTank(0);
             require(FluidStack.isSameFluidSameComponents(actual, identity) && actual.getAmount() == 100, "saved full fluid identity conserved");
             rebuilt.fluidPipeRuntime().entityInside(rebuilt, observer);
