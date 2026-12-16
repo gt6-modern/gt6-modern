@@ -45,6 +45,16 @@ public final class B02BasicProcessingMenuGameTests {
     public void menuPreservesNonconsumingLensAndPublishedSelector(GameTestHelper helper){
         new Job(helper,"laser_engraver",0,List.of(material(helper,"platinum","foil",4),material(helper,"ruby","lens",1)),List.of(),false,false).start();
     }
+    @GameTest(template=B02ToolManufacturingGameTests.TEMPLATE,timeoutTicks=4500)
+    public void physicalSelectorNinePaysRealWelderTitaniumBlock(GameTestHelper helper) {
+        new Job(helper,"welder",9,List.of(material(helper,"titanium","ingot",9)),List.of(),false,false)
+            .startWithPhysicalSelector(10);
+    }
+    @GameTest(template=B02ToolManufacturingGameTests.TEMPLATE,timeoutTicks=1500)
+    public void physicalSelectorTenPaysRealWelderDenseTitaniumWall(GameTestHelper helper) {
+        new Job(helper,"welder",10,List.of(material(helper,"titanium","plate_dense",4)),List.of(),false,false)
+            .startWithPhysicalSelector(9);
+    }
     @GameTest(template=B02ToolManufacturingGameTests.TEMPLATE,timeoutTicks=650)
     public void partialOutputTransferSurvivesPhysicalChunkReload(GameTestHelper helper){
         persistenceTransfer(helper,true,new BlockPos(48704,200,48704));
@@ -297,6 +307,8 @@ public final class B02BasicProcessingMenuGameTests {
         BasicProcessingMenu menu;
         long offered;
         boolean reloaded,unblocked;
+        private ItemStack physicalSelector = ItemStack.EMPTY;
+        private static final int SELECTOR_TEST_SLOT = 5;
         Job(GameTestHelper helper,String map,int selector,List<ItemStack> inputs,List<FluidVolume> fluids,boolean roundtrip,boolean transfers){
             this(helper,map,selector,inputs,fluids,roundtrip,transfers,helper.absolutePos(new BlockPos(3,1,3)),false);
         }
@@ -335,6 +347,54 @@ public final class B02BasicProcessingMenuGameTests {
         });}
         void supply(){
             host.basicProcessing().setRecipeSelector(match.recipe().selector());
+            supplyInputs();
+        }
+        void startWithPhysicalSelector(int wrong) {
+            helper.runAfterDelay(2, () -> {
+                open();
+                supplyInputs();
+                offered = offer(match.recipe().energy().unitsPerTick());
+                check(offered > 0, "Welder did not accept proof energy");
+                helper.runAfterDelay(3, () -> {
+                    checkUnpaidWelder(0);
+                    ItemStack wrongTag = configuredTag(wrong);
+                    insertTestSelector(wrongTag);
+                    helper.runAfterDelay(3, () -> {
+                        checkUnpaidWelder(wrong);
+                        menu.clicked(SELECTOR_TEST_SLOT,0,ClickType.PICKUP,player);
+                        check(ItemStack.matches(menu.getCarried(),wrongTag), "wrong physical tag was not recoverable");
+                        menu.setCarried(ItemStack.EMPTY);
+                        physicalSelector = configuredTag(match.recipe().selector());
+                        insertTestSelector(physicalSelector);
+                        poll();
+                    });
+                });
+            });
+        }
+        private void checkUnpaidWelder(int shownSelector) {
+            var runtime = host.basicProcessing();
+            menu.broadcastChanges();
+            check(menu.recipeSelector() == shownSelector && runtime.state().phase() == ProcessingPhase.IDLE,
+                "wrong or missing tag unexpectedly selected a recipe");
+            check(runtime.energyBuffer().storedUnits() == offered && menu.getSlot(12).getItem().isEmpty(),
+                "wrong or missing tag paid energy or produced output");
+            for (int index = 0; index < inputs.size(); index++) {
+                check(ItemStack.matches(inputs.get(index), menu.getSlot(index).getItem()),
+                    "wrong or missing tag spent material");
+            }
+        }
+        private static ItemStack configuredTag(int selector) {
+            var stack = item("selector_tag");
+            stack.set(org.gt6modern.neoforge.registration.Gt6DataComponents.SELECTOR_CONFIGURATION.get(),selector);
+            return stack;
+        }
+        private void insertTestSelector(ItemStack stack) {
+            menu.setCarried(stack.copy());
+            menu.clicked(SELECTOR_TEST_SLOT,0,ClickType.PICKUP,player);
+            check(menu.getCarried().isEmpty() && ItemStack.matches(stack,menu.getSlot(SELECTOR_TEST_SLOT).getItem()),
+                "player menu rejected a configured Selector Tag");
+        }
+        private void supplyInputs(){
             for(int i=0;i<inputs.size();i++){
                 menu.setCarried(inputs.get(i).copy());menu.clicked(i,0,ClickType.PICKUP,player);
                 check(menu.getCarried().isEmpty(),"player input insertion rejected");
@@ -413,6 +473,15 @@ public final class B02BasicProcessingMenuGameTests {
                 check(menu.quickMoveStack(player,12).isEmpty(),"replayed output duplicated");
                 int count=player.getInventory().items.stream().filter(s->ItemStack.isSameItemSameComponents(s,expected)).mapToInt(ItemStack::getCount).sum();
                 check(count==expected.getCount(),"player paid output count");
+                if (!physicalSelector.isEmpty()) {
+                    check(menu.recipeSelector()==match.recipe().selector()
+                        && ItemStack.matches(physicalSelector,menu.getSlot(SELECTOR_TEST_SLOT).getItem()),
+                        "chosen physical tag or its displayed mode changed during payment");
+                    menu.clicked(SELECTOR_TEST_SLOT,0,ClickType.PICKUP,player);
+                    check(ItemStack.matches(physicalSelector,menu.getCarried()),"player could not retrieve paid-recipe tag");
+                    menu.broadcastChanges();
+                    check(menu.recipeSelector()==0,"physical tag removal did not restore default mode");
+                }
                 player.closeContainer();helper.getLevel().setBlockAndUpdate(pos,Blocks.AIR.defaultBlockState());
                 check(!menu.stillValid(player),"removed host remains valid");
                 helper.succeed();return;
