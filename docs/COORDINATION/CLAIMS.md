@@ -10588,3 +10588,8 @@ Owner GPTdot，基线 `9a4db65be558bf50884f835f15a8440c062501fc`，拟实现分�
 ### B02 切割与菜单复验收口证据 2026-12-17
 
 负责人 GPTdot；基线 `ae5b72427210a3d615870b672386e99e40c582d2`，核对当前无开放 PR。此窗口只承接 #759/#760 的证据复审，不是新实施包；范围独立审查合入并同步 main 后，仅在 `agent/dot/b02-verified-closeout-evidence-20261217` 向 `docs/reports/B02-CLOSURE-EVIDENCE-2026-10-29.md` 追加有日期的验收记录。区分已合 #725 的灌水夹具、`7d346ce` 同存档双进程实测（原版加速游戏刻，不是常速耐久）和同树全量门禁，以及 `1f4b407` 菜单、真实区块恢复的具名回执；记录环境或运行器限制、仍未覆盖的整包范围和既有 #537/#519/MP01 边界。只改报告，不改产品、平级包、历史证据或 B02 状态；不能把来源核对或局部 PASS 当作整包 PASS。B02 仍 ACTIVE。
+
+
+### B02 GT 工具原版合并修理边界 2026-12-17
+
+负责人 GPTdot；基线 `a6a0f7fd336d11a923e57ce79bc88aa4c5c0f0b5`，核对无开放 PR。精确 NeoForge 诊断已观察到实产类锉刀的两个有损耗栈（5000/6000）被原版合并修理配方接受，输出同注册名但丢失 GT 工具状态；原版铁镐对照正常。范围独立审查合入并同步后，`agent/dot/b02-gt-tool-repair-boundary-20261217` 只可写 `neoforge/src/main/java/org/gt6modern/neoforge/registration/Gt6Items.java`、`neoforge/src/main/java/org/gt6modern/neoforge/gametest/B02ToolSupplyWearGameTests.java` 和新增 `neoforge/src/test/java/org/gt6modern/neoforge/machine/tool/B02ComponentWearRepairTest.java`，在 GT 有状态手工工具的原版修理入口拒绝此损耗不守恒路径；保留原版工具和未携带 GT 状态的既有行为，不改外部模组、全局配方、物品注册名、耗损语义、未验证的其他修理入口或其它包。保留前后结果、实际菜单和原版正对照，调用方如需额外范围先重新登记。B02 保持 ACTIVE。
