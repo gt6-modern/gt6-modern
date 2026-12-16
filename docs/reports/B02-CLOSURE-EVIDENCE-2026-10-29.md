@@ -760,3 +760,5 @@ counting their combined results as current main.
 - The still-open cutter statement above refers to the historical snapshot. The specific two-process crystallizer/cutter path has now passed on the stated tree. This does not resolve unrelated native gates or widen the #519 waiver.
 - Finish the package-level review of distinct owned behavior and menu, model/text, saved state, side and permission coverage. Shared implementation reachability alone is not a test result. The source check on vanilla GT tool repair is not permission to invent another repair feature or declare any otherwise-unspecified repair route verified.
 - #537 remains deferred, the earlier #519 long run remains waived rather than passed, real multiplayer remains MP01, and complete new-world integration remains B11. B03 power, B04 transport and separately owned inputs remain interface boundaries.
+
+The [linked run receipts for all rows above](https://github.com/gt6-modern/gt6-modern/pull/765#issuecomment-7780177460) record the actual execution evidence, including the saved-region read after the live watchdog exited 9. The commit hashes identify the source snapshots, not the runs.
