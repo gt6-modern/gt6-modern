@@ -28,6 +28,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import org.gt6modern.core.energy.EnergyPacket;
 import org.gt6modern.core.fluid.CompleteFluidCatalog;
 import org.gt6modern.core.fluid.FluidVolume;
+import org.gt6modern.core.fluid.StarterFluids;
 import org.gt6modern.core.machine.BasicProcessingConfig;
 import org.gt6modern.core.machine.MachineCatalog;
 import org.gt6modern.core.machine.MachineFamily;
@@ -290,7 +291,11 @@ public final class B02AdvancedManufacturingGameTests {
     static ItemStack tech(int id) { return item("gt6modern:standalone_multi_item_technological_" + id); }
     static ItemStack item(String id) { var stack = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(id))); check(!stack.isEmpty(), "missing item " + id); return stack; }
     static ItemStack conductor(int legacyId) { return item(CompleteTransportCatalog.loadDefault().byLegacyId(legacyId).orElseThrow().id().toString()); }
-    static FluidVolume fluid(String name, int amount) { return new FluidVolume(CompleteFluidCatalog.loadDefault().resolveLegacyName(name).orElseThrow().id(), amount); }
+    static FluidVolume fluid(String name, int amount) {
+        // "water" is the vanilla fluid (minecraft:water); the GT6 fluid catalog has no alias for it.
+        if ("water".equals(name)) return new FluidVolume(StarterFluids.WATER, amount);
+        return new FluidVolume(CompleteFluidCatalog.loadDefault().resolveLegacyName(name).orElseThrow().id(), amount);
+    }
     static ItemStack tool(String form) {
         var stack = item("gt6modern:standalone_tool_" + form);
         ToolItemStateAdapter.write(stack, new ToolItemState(1, MaterialId.gt6Modern("tungstensteel"), MaterialId.gt6Modern(form.equals("wirecutter") ? "tungstensteel" : "wood"),
