@@ -134,7 +134,7 @@ public final class B04MediumFluidPipeSupplyGameTests {
         int waitTicks = 4 * pipeCase.durationTicks() + 10;
 
         helper.startSequence().thenIdle(1).thenExecute(() -> {
-            MachineBlockEntity machine = (MachineBlockEntity) helper.getBlockEntity(machinePos);
+            MachineBlockEntity machine = MachineBlockEntities.machine(helper, machinePos);
             var inputs = machine.itemHandler(net.minecraft.core.Direction.UP);
             for (int i = 0; i < 12; i++) {
                 if (!inputs.insertItem(0,
@@ -162,7 +162,7 @@ public final class B04MediumFluidPipeSupplyGameTests {
             // Selector 0 while energy is charged: inputs must stay untouched for a couple of ticks.
             machine.basicProcessing().setRecipeSelector(0);
         }).thenIdle(2).thenExecute(() -> {
-            MachineBlockEntity machine = (MachineBlockEntity) helper.getBlockEntity(machinePos);
+            MachineBlockEntity machine = MachineBlockEntities.machine(helper, machinePos);
             var inputs = machine.itemHandler(net.minecraft.core.Direction.UP);
             int held = 0;
             for (int slot = 0; slot < inputs.getSlots(); slot++) {
@@ -174,7 +174,7 @@ public final class B04MediumFluidPipeSupplyGameTests {
             }
             machine.basicProcessing().setRecipeSelector(3);
         }).thenIdle(waitTicks).thenExecute(() -> {
-            MachineBlockEntity machine = (MachineBlockEntity) helper.getBlockEntity(machinePos);
+            MachineBlockEntity machine = MachineBlockEntities.machine(helper, machinePos);
             var inputs = machine.itemHandler(net.minecraft.core.Direction.UP);
             int remaining = 0;
             for (int slot = 0; slot < inputs.getSlots(); slot++) {
@@ -205,7 +205,7 @@ public final class B04MediumFluidPipeSupplyGameTests {
                         + "4 in " + pipeCase.name());
             }
         }).thenIdle(5).thenExecute(() -> {
-            MachineBlockEntity machine = (MachineBlockEntity) helper.getBlockEntity(machinePos);
+            MachineBlockEntity machine = MachineBlockEntities.machine(helper, machinePos);
             Item expectedPipe = BuiltInRegistries.ITEM.get(ResourceLocation.parse(pipeCase.pipeId()));
             var outputs = machine.itemHandler(net.minecraft.core.Direction.DOWN);
             int produced = 0;

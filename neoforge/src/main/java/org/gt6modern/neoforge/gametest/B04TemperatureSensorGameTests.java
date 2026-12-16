@@ -43,7 +43,7 @@ public class B04TemperatureSensorGameTests {
     }
 
     private static SensorReading sample(GameTestHelper helper, BlockPos pos) {
-        MachineBlockEntity be = (MachineBlockEntity) helper.getBlockEntity(pos);
+        MachineBlockEntity be = MachineBlockEntities.machine(helper, pos);
         MachineBlockEntity.serverTick(helper.getLevel(), helper.absolutePos(pos), helper.getBlockState(pos), be);
         return be.sensorReading().orElseThrow(() -> new GameTestAssertException("no sensor reading"));
     }

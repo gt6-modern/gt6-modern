@@ -106,7 +106,7 @@ public final class B04TpsPostTickGameTests {
                 helper.setBlock(SENSOR, machineBlock.defaultBlockState()
                     .setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH));
 
-                MachineBlockEntity be = (MachineBlockEntity) helper.getBlockEntity(SENSOR);
+                MachineBlockEntity be = MachineBlockEntities.machine(helper, SENSOR);
                 if (be == null) throw new GameTestAssertException("placed TPSmeter carries no block entity");
                 SensorState state = be.sensorState();
                 if (state == null) throw new GameTestAssertException("placed TPSmeter carries no sensor runtime");
@@ -153,7 +153,7 @@ public final class B04TpsPostTickGameTests {
                 helper.setBlock(SENSOR, machineBlock.defaultBlockState()
                     .setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH));
 
-                MachineBlockEntity be = (MachineBlockEntity) helper.getBlockEntity(SENSOR);
+                MachineBlockEntity be = MachineBlockEntities.machine(helper, SENSOR);
                 if (be == null) throw new GameTestAssertException("placed TPSmeter carries no block entity");
                 SensorState state = be.sensorState();
                 if (state == null) throw new GameTestAssertException("placed TPSmeter carries no sensor runtime");

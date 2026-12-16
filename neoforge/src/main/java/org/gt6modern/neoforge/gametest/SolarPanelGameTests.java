@@ -54,7 +54,7 @@ public final class SolarPanelGameTests {
         helper.setBlock(front, Gt6Blocks.machineBlocks().get(RECEIVER).get().defaultBlockState());
         helper.setBlock(rear, Gt6Blocks.machineBlocks().get(RECEIVER).get().defaultBlockState());
         helper.setBlock(solarPos, Gt6Blocks.machineBlocks().get(SOLAR).get().defaultBlockState());
-        MachineBlockEntity solar = (MachineBlockEntity) helper.getBlockEntity(solarPos);
+        MachineBlockEntity solar = MachineBlockEntities.machine(helper, solarPos);
         // One empty battery per sink opens the doInject budget (mChargeableCount *
         // mInput * 2 = 16 EU/tick). The sink buffers are only read back here; their
         // output faces have no accepting neighbor, so any emission stays in the buffer
@@ -127,7 +127,7 @@ public final class SolarPanelGameTests {
         helper.getLevel().setRainLevel(0.0F);
         helper.setBlock(solarPos, Gt6Blocks.machineBlocks().get(SOLAR).get().defaultBlockState());
         helper.setBlock(wrongSide, Gt6Blocks.machineBlocks().get(RECEIVER).get().defaultBlockState());
-        MachineBlockEntity solar = (MachineBlockEntity) helper.getBlockEntity(solarPos);
+        MachineBlockEntity solar = MachineBlockEntities.machine(helper, solarPos);
         helper.startSequence().thenIdle(2).thenExecute(() -> {
             if (solar.solarState().storedEnergy() != 8) throw new GameTestAssertException("rejected offer was cleared");
         }).thenSucceed();
@@ -153,7 +153,7 @@ public final class SolarPanelGameTests {
     public void emptyHandInteractionUsesValidatedServerToggleAndRejectsHeldItems(GameTestHelper helper) {
         BlockPos solarPos = new BlockPos(3, 1, 3);
         helper.setBlock(solarPos, Gt6Blocks.machineBlocks().get(SOLAR).get().defaultBlockState());
-        MachineBlockEntity solar = (MachineBlockEntity) helper.getBlockEntity(solarPos);
+        MachineBlockEntity solar = MachineBlockEntities.machine(helper, solarPos);
         Player mock = helper.makeMockPlayer(GameType.SURVIVAL);
         BlockPos absolute = helper.absolutePos(solarPos);
         mock.setPos(Vec3.atCenterOf(absolute));

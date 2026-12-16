@@ -242,7 +242,7 @@ public final class B04SensorPanelGameTests {
         BlockState blockState = helper.getBlockState(SENSOR);
         helper.setBlock(SENSOR, Blocks.AIR);
         helper.setBlock(SENSOR, blockState);
-        MachineBlockEntity restored = (MachineBlockEntity) helper.getBlockEntity(SENSOR);
+        MachineBlockEntity restored = MachineBlockEntities.machine(helper, SENSOR);
         if (restored == null) throw new GameTestAssertException("restored sensor has no block entity");
         restored.loadWithComponents(saved, helper.getLevel().registryAccess());
         SensorState restoredState = restored.sensorState();
@@ -341,7 +341,7 @@ public final class B04SensorPanelGameTests {
         }
         helper.setBlock(SENSOR, machineBlock.defaultBlockState()
             .setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH));
-        MachineBlockEntity be = (MachineBlockEntity) helper.getBlockEntity(SENSOR);
+        MachineBlockEntity be = MachineBlockEntities.machine(helper, SENSOR);
         if (be == null) throw new GameTestAssertException("placed sensor carries no block entity");
         if (be.sensorState() == null) {
             throw new GameTestAssertException("the placed sensor carries no sensor runtime");

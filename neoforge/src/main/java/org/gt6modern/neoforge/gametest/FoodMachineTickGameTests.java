@@ -66,7 +66,7 @@ public final class FoodMachineTickGameTests {
         require(block != null, "mixer machine block is not registered: " + fixture.entry().id());
         BlockPos pos = new BlockPos(3, 1, 3);
         helper.setBlock(pos, block.get().defaultBlockState());
-        MachineBlockEntity placed = (MachineBlockEntity) helper.getBlockEntity(pos);
+        MachineBlockEntity placed = MachineBlockEntities.machine(helper, pos);
         BasicProcessingMachineRuntime basic = placed.basicProcessing();
         require(basic != null, "placed mixer has no basic-processing runtime");
         var energy = fixture.config().acceptedEnergyType();

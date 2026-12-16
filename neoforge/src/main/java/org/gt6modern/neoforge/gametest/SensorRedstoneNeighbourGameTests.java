@@ -137,7 +137,7 @@ public final class SensorRedstoneNeighbourGameTests {
             helper.absolutePos(CONTAINER), Direction.SOUTH) == null) {
             throw new GameTestAssertException("the fixture chest exposes no item handler capability to sample");
         }
-        MachineBlockEntity sensor = (MachineBlockEntity) helper.getBlockEntity(SENSOR);
+        MachineBlockEntity sensor = MachineBlockEntities.machine(helper, SENSOR);
         SensorState state = sensor.sensorState();
         if (state == null) throw new GameTestAssertException("the placed sensor carries no sensor runtime");
         while (state.mode() != mode) state.cycleMode();

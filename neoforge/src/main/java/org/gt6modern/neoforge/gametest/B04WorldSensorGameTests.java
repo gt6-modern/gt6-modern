@@ -192,7 +192,7 @@ public final class B04WorldSensorGameTests {
                 BlockState sensorState = helper.getBlockState(SENSOR);
                 helper.setBlock(SENSOR, Blocks.AIR);
                 helper.setBlock(SENSOR, sensorState);
-                MachineBlockEntity restored = (MachineBlockEntity) helper.getBlockEntity(SENSOR);
+                MachineBlockEntity restored = MachineBlockEntities.machine(helper, SENSOR);
                 restored.loadWithComponents(saved, helper.getLevel().registryAccess());
 
                 require(restored.sensorState().mode() == SensorMode.GREATER,
@@ -204,7 +204,7 @@ public final class B04WorldSensorGameTests {
             })
             .thenIdle(25)
             .thenExecute(() -> {
-                MachineBlockEntity restored = (MachineBlockEntity) helper.getBlockEntity(SENSOR);
+                MachineBlockEntity restored = MachineBlockEntities.machine(helper, SENSOR);
                 Optional<SensorReading> reading = restored.sensorReading();
                 require(reading.isPresent(),
                     "the reconstructed TPS meter must surface a reading after real idle ticks");
@@ -230,7 +230,7 @@ public final class B04WorldSensorGameTests {
         }
         helper.setBlock(SENSOR, machineBlock.defaultBlockState()
             .setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH));
-        MachineBlockEntity be = (MachineBlockEntity) helper.getBlockEntity(SENSOR);
+        MachineBlockEntity be = MachineBlockEntities.machine(helper, SENSOR);
         if (be == null) throw new GameTestAssertException("placed sensor carries no block entity");
         SensorState state = be.sensorState();
         if (state == null) throw new GameTestAssertException("the placed sensor carries no sensor runtime");

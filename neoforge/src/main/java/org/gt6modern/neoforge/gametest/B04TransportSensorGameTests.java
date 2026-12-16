@@ -53,7 +53,7 @@ public final class B04TransportSensorGameTests {
         helper.setBlock(wire, wireBlock.defaultBlockState());
         helper.setBlock(battery, batteryBlock.defaultBlockState().setValue(BlockStateProperties.FACING, Direction.EAST));
         helper.setBlock(lamp, lampBlock.defaultBlockState().setValue(BlockStateProperties.LIT, false));
-        MachineBlockEntity sensorBe = (MachineBlockEntity) helper.getBlockEntity(sensor);
+        MachineBlockEntity sensorBe = MachineBlockEntities.machine(helper, sensor);
         sensorBe.setSensorFacings(Direction.SOUTH, Direction.NORTH);
         while (sensorBe.sensorState().mode() != SensorMode.GREATER) {
             sensorBe.sensorState().cycleMode();
@@ -87,7 +87,7 @@ public final class B04TransportSensorGameTests {
         helper.setBlock(sensor, sensorBlock.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, Direction.SOUTH));
         helper.setBlock(battery, batteryBlock.defaultBlockState().setValue(BlockStateProperties.FACING, Direction.EAST));
         helper.setBlock(lamp, lampBlock.defaultBlockState().setValue(BlockStateProperties.LIT, false));
-        MachineBlockEntity sensorBe = (MachineBlockEntity) helper.getBlockEntity(sensor);
+        MachineBlockEntity sensorBe = MachineBlockEntities.machine(helper, sensor);
         sensorBe.setSensorFacings(Direction.SOUTH, Direction.NORTH);
         while (sensorBe.sensorState().mode() != SensorMode.GREATER) {
             sensorBe.sensorState().cycleMode();

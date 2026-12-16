@@ -410,7 +410,7 @@ public final class B01WorldResourceAcquisitionGameTests {
         helper.setBlock(pos, Gt6Blocks.machineBlocks().get(ResourceLocation.parse(
             "gt6modern:machine/basic_processing/20332")).get().defaultBlockState());
         helper.startSequence().thenIdle(1).thenExecute(() -> {
-            var machine = (MachineBlockEntity) helper.getBlockEntity(pos);
+            var machine = MachineBlockEntities.machine(helper, pos);
             machine.basicProcessing().setRecipeSelector(10);
             ItemStack plates = materialStack("titanium", "plate_dense");
             plates.setCount(4);
@@ -433,7 +433,7 @@ public final class B01WorldResourceAcquisitionGameTests {
             require(received.acceptedPackets() == 512 && !received.overcharged(),
                 "real Welder did not accept exactly 32768 LU");
         }).thenIdle(1).thenExecute(() -> {
-            var machine = (MachineBlockEntity) helper.getBlockEntity(pos);
+            var machine = MachineBlockEntities.machine(helper, pos);
             var state = machine.basicProcessing().state();
             require(GameTestAssertions.present(state.selectedRecipeId(), "B01WorldResourceAcquisitionGameTests.java:438: state.selectedRecipeId()").toString()
                     .equals("gt6modern:welder/b01_dense_titanium_wall"),
@@ -443,9 +443,9 @@ public final class B01WorldResourceAcquisitionGameTests {
                 "real Welder changed the source wall work or batch size");
             requireWelderWorkBoundary(machine, 1);
         }).thenIdle(510).thenExecute(() -> {
-            requireWelderWorkBoundary((MachineBlockEntity) helper.getBlockEntity(pos), 511);
+            requireWelderWorkBoundary(MachineBlockEntities.machine(helper, pos), 511);
         }).thenIdle(1).thenExecute(() -> {
-            var machine = (MachineBlockEntity) helper.getBlockEntity(pos);
+            var machine = MachineBlockEntities.machine(helper, pos);
             requireEmptyInputs(machine, "completed Welder");
             require(machine.basicProcessing().recipeSelector() == 10,
                 "Welder consumed or changed the non-consuming selector");
@@ -463,7 +463,7 @@ public final class B01WorldResourceAcquisitionGameTests {
             }
             require(count == 1, "Welder did not produce exactly one dense titanium wall");
         }).thenIdle(20).thenExecute(() -> {
-            var machine = (MachineBlockEntity) helper.getBlockEntity(pos);
+            var machine = MachineBlockEntities.machine(helper, pos);
             requireEmptyInputs(machine, "empty Welder");
             var output = machine.itemHandler(Direction.DOWN);
             for (int slot = 0; slot < output.getSlots(); slot++) {

@@ -44,7 +44,7 @@ public class B04LightSensorGameTests {
         var sensorBlock = Gt6Blocks.machineBlocks().get(ResourceLocation.fromNamespaceAndPath(entry.id().namespace(), entry.id().path())).get();
         helper.setBlock(SENSOR, sensorBlock.defaultBlockState()
                 .setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH));
-        MachineBlockEntity be = (MachineBlockEntity) helper.getBlockEntity(SENSOR);
+        MachineBlockEntity be = MachineBlockEntities.machine(helper, SENSOR);
 
         var state = be.sensorState();
         int guard = 0;
