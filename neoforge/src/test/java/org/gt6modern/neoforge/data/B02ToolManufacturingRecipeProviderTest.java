@@ -14,6 +14,27 @@ import org.junit.jupiter.api.io.TempDir;
 
 class B02ToolManufacturingRecipeProviderTest {
 
+    @Test void stainlessMachineCasingUsesPaidSourceWorkbenchPattern(@TempDir Path root) throws Exception {
+        new B02ToolManufacturingRecipeProvider(new PackOutput(root)).run(CachedOutput.NO_CACHE).join();
+        var recipe = read(root.resolve("data/gt6modern/recipe/b02"), "stainless_machine_casing");
+        assertEquals(List.of("YXX", "XwX", "XXY"), rows(recipe));
+        assertFalse(recipe.get("mirrored").getAsBoolean());
+        var keys = recipe.getAsJsonObject("key");
+        assertEquals(3, keys.size());
+        for (var form : List.of(List.of("X", "plate"), List.of("Y", "stick_long"))) {
+            var ingredient = keys.getAsJsonObject(form.get(0)).getAsJsonObject("ingredient");
+            assertEquals("gt6modern:form_" + form.get(1), ingredient.get("items").getAsString());
+            assertEquals("gt6modern:stainless_steel", ingredient.getAsJsonObject("components")
+                .get("gt6modern:material_id").getAsString());
+        }
+        assertEquals("craftingToolWrench", keys.getAsJsonObject("w").get("tool").getAsString());
+        var result = recipe.getAsJsonObject("result");
+        assertEquals("gt6modern:form_casing_machine", result.get("id").getAsString());
+        assertEquals("gt6modern:stainless_steel", result.getAsJsonObject("components").get("gt6modern:material_id").getAsString());
+        assertEquals(1, result.get("count").getAsInt());
+        assertEquals("152", recipe.getAsJsonObject("source").get("legacyLines").getAsString());
+    }
+
     @Test void stainlessBathUsesBothSourceCasingForms(@TempDir Path root) throws Exception {
         new B02ToolManufacturingRecipeProvider(new PackOutput(root)).run(CachedOutput.NO_CACHE).join();
         var recipe = read(root.resolve("data/gt6modern/recipe/b02"), "stainless_bath_22002");
