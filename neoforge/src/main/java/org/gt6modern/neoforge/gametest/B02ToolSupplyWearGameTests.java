@@ -134,6 +134,34 @@ public final class B02ToolSupplyWearGameTests {
     }
 
     @GameTest(template = TEMPLATE)
+    public void gtFilesCannotPayVanillaRepairAndOrdinaryPickaxesStillCan(GameTestHelper helper) {
+        var fixture = B02ToolManufacturingGameTests.table(helper, B02CraftingResultSelectionGameTests.realPlayer(helper));
+        var inventory = fixture.table().inventory();
+        inventory.setStackInSlot(21, file(helper, 5_000));
+        inventory.setStackInSlot(22, file(helper, 6_000));
+        fixture.menu().broadcastChanges();
+        var before = snapshot(fixture);
+        check(fixture.menu().getSlot(33).getItem().isEmpty(), "GT file repair offered a lossy vanilla result");
+        check(!request(fixture), "GT file repair accepted a result request");
+        unchanged(fixture, before);
+        check(fixture.menu().getCarried().isEmpty(), "denied repair created an output");
+
+        ItemStack vanilla = new ItemStack(Items.IRON_PICKAXE);
+        vanilla.setDamageValue(180);
+        inventory.setStackInSlot(21, vanilla);
+        inventory.setStackInSlot(22, vanilla.copy());
+        fixture.menu().broadcastChanges();
+        check(fixture.menu().getSlot(33).getItem().is(Items.IRON_PICKAXE), "vanilla control repair was hidden");
+        take(fixture);
+        ItemStack repaired = fixture.menu().getCarried();
+        check(repaired.is(Items.IRON_PICKAXE) && repaired.getCount() == 1 && repaired.getDamageValue() < 180,
+            "vanilla control repair did not return one repaired pickaxe");
+        check(inventory.getStackInSlot(21).isEmpty() && inventory.getStackInSlot(22).isEmpty(),
+            "vanilla control repair did not spend both inputs");
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
     public void sameCraftReusesStoredToolRemainderAndAccumulatesWear(GameTestHelper helper) {
         var fixture = B02ToolManufacturingGameTests.table(helper, B02CraftingResultSelectionGameTests.realPlayer(helper));
         ItemStack pristine = file(helper, 0);
@@ -141,7 +169,6 @@ public final class B02ToolSupplyWearGameTests {
         fixture.table().inventory().setStackInSlot(22, pristine.copy());
         fixture.table().inventory().setStackInSlot(70, file(helper, 5_000));
         withTestRecipe(helper, "two_tool_uses", "ff", toolIngredient(), () -> {
-            // Two files also match vanilla repair; explicitly select this transaction fixture.
             fixture.menu().broadcastChanges();
             for (int i = 0; i < fixture.menu().matchingResultCount()
                     && !fixture.menu().getSlot(33).getItem().is(Items.CLAY); i++) {

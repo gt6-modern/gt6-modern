@@ -381,6 +381,14 @@ public final class Gt6Items {
         if (entry.registryPath().equals("standalone_tool_builderwand")) {
             return new org.gt6modern.neoforge.tool.BuilderWandItem(properties);
         }
+        if (entry.registryPath().startsWith("standalone_tool_") && entry.stateOwnership().equals("VANILLA_DURABILITY")) {
+            return new Item(properties) {
+                @Override public boolean isRepairable(ItemStack stack) {
+                    // Vanilla repair assembles a fresh stack without the GT wear/material component.
+                    return !stack.has(Gt6DataComponents.TOOL_STATE.get()) && super.isRepairable(stack);
+                }
+            };
+        }
         // P12-G08 S3: the four loot bags get the Behavior_Drop_Loot port
         // (legacy MultiItemRandomTools L583-L586). The bags are consumables,
         // so the vanilla-durability default does not apply to them.
