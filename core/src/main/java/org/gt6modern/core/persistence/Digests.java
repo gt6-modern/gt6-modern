@@ -15,9 +15,10 @@ import java.util.HexFormat;
  * that one copy silently changes encoding (UTF-8 vs platform charset, upper vs lower hex)
  * and then two ledgers disagree about the same bytes.</p>
  *
- * <p>Every digest here is <b>lowercase hexadecimal over the exact bytes supplied</b>.
- * Callers hash bytes, not strings, so no charset decision is hidden in this class; a
- * caller hashing text must encode it explicitly.</p>
+ * <p>The three entry points state their contract explicitly: {@link #sha256(byte[])}
+ * returns lowercase hexadecimal over the exact bytes supplied; {@link #sha256Upper(byte[])}
+ * returns uppercase hexadecimal over those bytes (some committed ledgers store uppercase);
+ * and {@link #sha256Utf8(String)} encodes the text as UTF-8 and returns lowercase hex.</p>
  */
 public final class Digests {
     private static final HexFormat HEX = HexFormat.of();
