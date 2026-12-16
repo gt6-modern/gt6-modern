@@ -1,8 +1,8 @@
 name: CI
 
 on:
-  # L1 fast lane runs on every pull request, but only when a path that can affect
-  # the pure-Java domain changes. A docs/PNG-only PR triggers nothing, and the full
+  # L1 fast lane runs on every pull request; the path filter is `**` and excludes only
+  # `.pxl` sources, so docs, PNGs and everything else still trigger it. The full
   # `build` job stays workflow_dispatch so it only runs when someone asks for it.
   pull_request:
     paths:
@@ -160,9 +160,9 @@ jobs:
 
       # Single Gradle invocation: `build` depends on `check`, which runs `test`
       # for every module — one JVM/config pass instead of two sequential calls.
-      # `check` no longer re-derives the tracked artifacts (that costs ~6.5 min and
-      # belongs to artifact drift, not to a unit-test gate); the full job runs the
-      # aggregation explicitly so no coverage is lost here.
+      # `:migration-tools:check` still depends on `verifyGeneratedArtifacts` (it keeps
+      # the full artifact gate); the explicit task below is harmless duplication so
+      # the artifact aggregation stays visible in this job's command line.
       - name: Build (includes tests)
         run: ./gradlew build :migration-tools:verifyGeneratedArtifacts --stacktrace
 
