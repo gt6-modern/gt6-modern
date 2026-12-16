@@ -92,12 +92,66 @@ public final class B02BuzzsawLaserWelderAcquisitionGameTests {
     @GameTest(template = B02ToolManufacturingGameTests.TEMPLATE, timeoutTicks = 4500)
     public void b02CraftPlaceAndWeldWithLvLaserWelder(GameTestHelper helper) {
         var workbench = workbench(helper);
+        var hammer = tool(helper, "iron_hardhammer");
+        var gearGrid = grid(0, form("steel", "plate"), 4, hammer);
+        var steelGear = form("steel", "gear_gt_small");
+        var first = workbench.take(gearGrid, steelGear, Set.of(4));
+        var second = workbench.take(gearGrid, steelGear, Set.of(4));
+        require(ItemStack.isSameItemSameComponents(first, second), "created gears differ in material");
+        first.grow(second.getCount());
+        var level = helper.getLevel();
+        // Legacy Handlers:722 coats the existing steel prefix; coated stock cannot use the hand gear rule.
+        // The already-obtainable Bath and 32 mB molten zinc are fixtures. Its output, not a pre-supplied
+        // galvanized gear, is what enters the actual Welder workbench.
+        var bathPos = helper.absolutePos(new BlockPos(1, 1, 3));
+        var bathBlock = BuiltInRegistries.BLOCK.get(ResourceLocation.parse("gt6modern:machine/basic_processing/22002"));
+        level.setBlockAndUpdate(bathPos, bathBlock.defaultBlockState());
+        require(level.getBlockEntity(bathPos) instanceof MachineBlockEntity, "Bath fixture is not a real machine");
+        var bath = (MachineBlockEntity) level.getBlockEntity(bathPos);
+        var plated = form("steel_galvanized", "gear_gt_small");
+        plated.setCount(2);
+        var welder = new MachineBlockEntity[1];
+        var finish = form("bronze", "casing_machine");
+        helper.startSequence().thenWaitUntil(() -> require(bath.observedServerTicks() > 0, "waiting for Bath binding"))
+            .thenExecute(() -> {
+                var zinc = BuiltInRegistries.FLUID.get(ResourceLocation.parse("gt6modern:molten_zinc"));
+                var port = level.getCapability(Capabilities.FluidHandler.BLOCK, bathPos, Direction.UP);
+                require(port != null && port.fill(new FluidStack(zinc, 32), FluidAction.EXECUTE) == 32,
+                    "Bath refused 2 × 16 mB molten zinc");
+                insert(bath, 0, first);
+            }).thenWaitUntil(() -> require(count(bath.basicProcessing().inventory().outputView(), plated) == 2,
+                "waiting for two zinc-coated steel gears"))
+            .thenExecute(() -> {
+                var runtime = bath.basicProcessing();
+                var out = runtime.inventory().outputView();
+                var gears = out.extractItem(0, 2, false);
+                require(ItemStack.matches(plated, gears), "Bath output was not two galvanized gears");
+                requireEmpty(out, "Bath produced an extra item");
+                requireEmpty(runtime.inventory().inputView(), "Bath retained uncoated gears");
+                var tank = runtime.fluids().inputView();
+                for (int t = 0; t < tank.getTanks(); t++) {
+                    require(tank.getFluidInTank(t).isEmpty(), "Bath did not debit both zinc charges");
+                }
+                welder[0] = craftWelder(helper, workbench, gears.split(1), gears);
+            }).thenWaitUntil(() -> require(welder[0].observedServerTicks() > 0, "waiting for Welder binding"))
+            .thenExecute(() -> {
+                // Bronze plate/long rod and LU at the already-supported top inlet are operating fixtures.
+                insert(welder[0], 0, MaterialFormStacks.create(MaterialId.gt6Modern("bronze"), "plate", 6));
+                insert(welder[0], 1, MaterialFormStacks.create(MaterialId.gt6Modern("bronze"), "stick_long", 2));
+            }).thenWaitUntil(() -> {
+                power(helper, welder[0], Direction.UP, StarterEnergyTypes.LIGHT, 16);
+                require(count(welder[0].itemHandler(Direction.DOWN), finish) == 1, "waiting for the paid weld");
+            }).thenExecute(() -> {
+                requireEmpty(welder[0].basicProcessing().inventory().inputView(), "Welder retained paid plate and rod");
+                takeProduct(welder[0].itemHandler(Direction.DOWN), finish);
+            }).thenIdle(10).thenExecute(() ->
+                requireEmpty(welder[0].itemHandler(Direction.DOWN), "Welder produced a duplicate")).thenSucceed();
+    }
+
+    private static MachineBlockEntity craftWelder(GameTestHelper helper, Workbench workbench,
+            ItemStack gear, ItemStack otherGear) {
         String metal = "steel_galvanized";
         var screw = form(metal, "screw");
-        var gear = workbench.take(grid(0, form(metal, "plate"), 4, tool(helper, "iron_hardhammer")),
-            form(metal, "gear_gt_small"), Set.of(4));
-        var otherGear = workbench.take(grid(0, form(metal, "plate"), 4, tool(helper, "iron_hardhammer")),
-            form(metal, "gear_gt_small"), Set.of(4));
         var casing = craftCasing(workbench, tool(helper, "iron_wrench"), metal, "plate", "casing_machine");
         var lens = workbench.take(grid(0, form("yellow_sapphire", "plate_gem"), 4, tool(helper, "iron_file")),
             form("yellow_sapphire", "lens"), Set.of(4));
@@ -107,21 +161,7 @@ public final class B02BuzzsawLaserWelderAcquisitionGameTests {
             5, otherGear, 6, circuit, 7, casing, 8, circuit.copy());
         workbench.reject(parts, 1, form("sapphire", "lens"), machine);
         workbench.reject(parts, 6, ItemStack.EMPTY, machine);
-        var welder = place(helper, workbench.player(), workbench.take(parts, machine, Set.of()));
-        // Fixture: bronze plate/long rod and LU at the already-supported top inlet. No selector or direct runtime setter.
-        var finish = form("bronze", "casing_machine");
-        helper.startSequence().thenWaitUntil(() -> require(welder.observedServerTicks() > 0, "waiting for welder binding"))
-            .thenExecute(() -> {
-                insert(welder, 0, MaterialFormStacks.create(MaterialId.gt6Modern("bronze"), "plate", 6));
-                insert(welder, 1, MaterialFormStacks.create(MaterialId.gt6Modern("bronze"), "stick_long", 2));
-            }).thenWaitUntil(() -> {
-                power(helper, welder, Direction.UP, StarterEnergyTypes.LIGHT, 16);
-                require(count(welder.itemHandler(Direction.DOWN), finish) == 1, "waiting for the paid weld");
-            }).thenExecute(() -> {
-                requireEmpty(welder.basicProcessing().inventory().inputView(), "welding did not spend its plate and rod");
-                takeProduct(welder.itemHandler(Direction.DOWN), finish);
-            }).thenIdle(10).thenExecute(() ->
-                requireEmpty(welder.itemHandler(Direction.DOWN), "welder produced a duplicate")).thenSucceed();
+        return place(helper, workbench.player(), workbench.take(parts, machine, Set.of()));
     }
 
     private static ItemStack craftCasing(Workbench workbench, ItemStack wrench, String metal, String plate, String casing) {
