@@ -14,6 +14,27 @@ import org.junit.jupiter.api.io.TempDir;
 
 class B02ToolManufacturingRecipeProviderTest {
 
+    @Test void bronzeWiremillRetainsSourcePatternAndMaterials(@TempDir Path root) throws Exception {
+        new B02ToolManufacturingRecipeProvider(new PackOutput(root)).run(CachedOutput.NO_CACHE).join();
+        var recipe = read(root.resolve("data/gt6modern/recipe/b02"), "bronze_wiremill_20151");
+        assertEquals(List.of("SGS", "wMh"), rows(recipe));
+        assertFalse(recipe.get("mirrored").getAsBoolean());
+        var keys = recipe.getAsJsonObject("key");
+        assertEquals(5, keys.size());
+        String[][] forms = {{"S", "gear_gt_small"}, {"G", "gear_gt"}, {"M", "casing_machine"}};
+        for (var form : forms) {
+            var ingredient = keys.getAsJsonObject(form[0]).getAsJsonObject("ingredient");
+            assertEquals("gt6modern:form_" + form[1], ingredient.get("items").getAsString());
+            assertEquals("gt6modern:bronze", ingredient.getAsJsonObject("components")
+                .get("gt6modern:material_id").getAsString());
+        }
+        assertEquals("craftingToolWrench", keys.getAsJsonObject("w").get("tool").getAsString());
+        assertEquals("craftingToolHardHammer", keys.getAsJsonObject("h").get("tool").getAsString());
+        assertEquals("gt6modern:machine/basic_processing/20151", recipe.getAsJsonObject("result").get("id").getAsString());
+        assertEquals(1, recipe.getAsJsonObject("result").get("count").getAsInt());
+        assertEquals("1373", recipe.getAsJsonObject("source").get("legacyLines").getAsString());
+    }
+
     @Test void lvCannerPreservesSourceBindings(@TempDir Path root) throws Exception {
         new B02ToolManufacturingRecipeProvider(new PackOutput(root)).run(CachedOutput.NO_CACHE).join();
         var recipe = read(root.resolve("data/gt6modern/recipe/b02"), "lv_canner_20161");
@@ -40,8 +61,8 @@ class B02ToolManufacturingRecipeProviderTest {
         var folder = root.resolve("data/gt6modern/recipe/b02");
         List<Path> paths;
         try (var files = Files.walk(root)) { paths = files.filter(Files::isRegularFile).sorted().toList(); }
-        assertEquals(49, paths.size());
-        assertEquals(32, paths.stream().filter(p -> p.startsWith(folder)).count());
+        assertEquals(50, paths.size());
+        assertEquals(33, paths.stream().filter(p -> p.startsWith(folder)).count());
         var before = new java.util.ArrayList<String>();
         for (var path : paths) before.add(Files.readString(path));
         var stone = read(folder, "stone_hardhammer");
