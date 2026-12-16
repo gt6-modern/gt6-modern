@@ -8,7 +8,7 @@ import org.gt6modern.neoforge.machine.MachineBlockEntity;
 /**
  * Typed access to catalog machines from GameTests.
  *
- * <p>Issue #569: a bare {@code MachineBlockEntities.machine(helper, pos)} throws
+ * <p>Issue #569: a bare {@code (MachineBlockEntity) helper.getBlockEntity(pos)} throws
  * {@link ClassCastException} inside the server tick loop, which aborts the whole
  * {@code runGameTest} round and leaves no {@code GAME TESTS COMPLETE} summary. Since the
  * dedicated block-entity expansion (liquid motor, battery box, gearbox, turbine, ...) some
