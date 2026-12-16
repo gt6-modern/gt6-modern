@@ -100,37 +100,33 @@ public final class B02BasicCircuitGameTests {
             host.getBlockPos(), Direction.UP);
         require(soldering || ku != null && ku.energyType().equals(StarterEnergyTypes.KINETIC_PUSH),
             "press top did not expose source KU");
-        new Runnable() {
-            private long paidPackets;
-
-            @Override public void run() {
-                var actual = output.getStackInSlot(0);
-                if (!actual.isEmpty()) {
-                    require(ItemStack.matches(actual, tech(expected, 1)), "wrong output for " + expected);
-                    for (int slot = 0; slot < inputs.size(); slot++) {
-                        require(input.getStackInSlot(slot).isEmpty(), "input was not spent: " + slot);
-                    }
-                    require(paidPackets == (soldering ? 0 : 64) && runtime.energyBuffer().storedUnits() == 0,
-                        "unexpected power accounting");
-                    if (soldering) {
-                        int remaining = 0;
-                        for (int slot = 0; slot < tank.getTanks(); slot++) remaining += tank.getFluidInTank(slot).getAmount();
-                        require(remaining == 1, "expected exactly 72 mB of tin to be spent");
-                    }
-                    var taken = output.extractItem(0, 64, false);
-                    require(ItemStack.matches(taken, tech(expected, 1))
-                        && output.extractItem(0, 64, false).isEmpty(), "wrong paid extraction or duplicated output");
-                    next.accept(taken);
-                    return;
-                }
-                if (ku != null && paidPackets < 64) {
-                    var response = ku.receive(new EnergyPacket(ku.energyType(), 16, 1), false);
-                    require(!response.overcharged(), "source packet overcharged press");
-                    paidPackets += response.acceptedPackets();
-                }
-                helper.runAfterDelay(1, this);
+        var paidPackets = new long[1];
+        helper.startSequence().thenWaitUntil(() -> {
+            if (!output.getStackInSlot(0).isEmpty()) return;
+            if (ku != null && paidPackets[0] < 64) {
+                var response = ku.receive(new EnergyPacket(ku.energyType(), 16, 1), false);
+                require(!response.overcharged(), "source packet overcharged press");
+                paidPackets[0] += response.acceptedPackets();
             }
-        }.run();
+            require(false, "waiting for " + expected + " at progress " + runtime.state().progressTicks()
+                + " with " + paidPackets[0] + " paid packets");
+        }).thenExecute(() -> {
+            require(ItemStack.matches(output.getStackInSlot(0), tech(expected, 1)), "wrong output for " + expected);
+            for (int slot = 0; slot < inputs.size(); slot++) {
+                require(input.getStackInSlot(slot).isEmpty(), "input was not spent: " + slot);
+            }
+            require(paidPackets[0] == (soldering ? 0 : 64) && runtime.energyBuffer().storedUnits() == 0,
+                "unexpected power accounting");
+            if (soldering) {
+                int remaining = 0;
+                for (int slot = 0; slot < tank.getTanks(); slot++) remaining += tank.getFluidInTank(slot).getAmount();
+                require(remaining == 1, "expected exactly 72 mB of tin to be spent");
+            }
+            var taken = output.extractItem(0, 64, false);
+            require(ItemStack.matches(taken, tech(expected, 1))
+                && output.extractItem(0, 64, false).isEmpty(), "wrong paid extraction or duplicated output");
+            next.accept(taken);
+        });
     }
 
     private static ItemStack tech(int meta, int count) {
