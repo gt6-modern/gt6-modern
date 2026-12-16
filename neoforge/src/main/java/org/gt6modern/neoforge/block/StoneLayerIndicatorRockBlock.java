@@ -134,16 +134,12 @@ public final class StoneLayerIndicatorRockBlock extends BaseEntityBlock {
             || indicator.material().isEmpty()) {
             return InteractionResult.FAIL;
         }
-        if (level.isClientSide) {
-            return InteractionResult.SUCCESS;
-        }
-        ItemStack payload = StoneLayerIndicatorRockDrops.single(indicator.material().orElseThrow());
-        if (!level.removeBlock(pos, false)) {
-            return InteractionResult.FAIL;
-        }
-        if (!player.addItem(payload)) {
-            Block.popResource(level, pos, payload);
-        }
-        return InteractionResult.CONSUME;
+        return GroundIndicatorSupport.pickUp(
+            level.isClientSide,
+            () -> level.removeBlock(pos, false),
+            StoneLayerIndicatorRockDrops.single(indicator.material().orElseThrow()),
+            player::addItem,
+            payload -> Block.popResource(level, pos, payload)
+        );
     }
 }

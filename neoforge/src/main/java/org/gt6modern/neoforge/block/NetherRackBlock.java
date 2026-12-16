@@ -198,17 +198,13 @@ public final class NetherRackBlock extends Block {
 
     /** Production-used right-click seam supplied by the real block override. */
     InteractionResult useWithoutItem(BlockState state, PickupAccess access) {
-        if (access.clientSide()) {
-            return InteractionResult.SUCCESS;
-        }
-        if (!access.removeBlock()) {
-            return InteractionResult.FAIL;
-        }
-        ItemStack payload = pickupPayload(state);
-        if (!payload.isEmpty() && !access.give(payload)) {
-            access.pop(payload);
-        }
-        return InteractionResult.CONSUME;
+        return GroundIndicatorSupport.pickUp(
+            access.clientSide(),
+            access::removeBlock,
+            pickupPayload(state),
+            access::give,
+            access::pop
+        );
     }
 
     /** Exact one-item right-click payload, also used by automatic removal. */

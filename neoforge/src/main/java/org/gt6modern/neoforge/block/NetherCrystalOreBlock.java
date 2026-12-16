@@ -6,10 +6,8 @@ import com.mojang.serialization.Codec;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.RegistryAccess;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -31,9 +29,7 @@ public final class NetherCrystalOreBlock extends Block {
         ItemStack tool = builder.getOptionalParameter(LootContextParams.TOOL);
         boolean correctTool = tool != null && tool.isCorrectToolForDrops(state);
         RegistryAccess access = builder.getLevel().registryAccess();
-        int fortune = tool == null ? 0 : tool.getEnchantmentLevel(
-            access.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.FORTUNE)
-        );
+        int fortune = GroundIndicatorDrops.fortuneOrZero(tool, access);
         return dropsFor(correctTool, material, fortune, builder.getLevel().getRandom()::nextInt);
     }
 

@@ -146,16 +146,12 @@ public final class SurfaceRockBlock extends Block {
         Player player,
         BlockHitResult hit
     ) {
-        if (level.isClientSide) {
-            return InteractionResult.SUCCESS;
-        }
-        if (!level.removeBlock(pos, false)) {
-            return InteractionResult.FAIL;
-        }
-        ItemStack payload = SurfaceRockDrops.single(variant(state));
-        if (!player.addItem(payload)) {
-            Block.popResource(level, pos, payload);
-        }
-        return InteractionResult.CONSUME;
+        return GroundIndicatorSupport.pickUp(
+            level.isClientSide,
+            () -> level.removeBlock(pos, false),
+            SurfaceRockDrops.single(variant(state)),
+            player::addItem,
+            payload -> Block.popResource(level, pos, payload)
+        );
     }
 }
