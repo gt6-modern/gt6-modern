@@ -85,7 +85,7 @@ class ReviewedContentGeneratorTest {
             "batch-007-food-fluids",
             manifest.getAsJsonArray("fluidRecipeBatchIds").get(2).getAsString()
         );
-        assertEquals(100, manifest.get("formVariantCount").getAsInt());
+        assertEquals(100, manifest.get("reviewedFormVariantCount").getAsInt());
         assertEquals(4, manifest.get("recipeCount").getAsInt());
         assertEquals(259, manifest.get("fluidRecipeCount").getAsInt());
         // T127F batch D2 (D082): the twelve generalized Autoclave recipes of batch-004;
@@ -325,7 +325,7 @@ class ReviewedContentGeneratorTest {
         ).getAsJsonObject();
         assertEquals(2, manifest.get("batchCount").getAsInt());
         assertEquals(40, manifest.get("materialCount").getAsInt());
-        assertEquals(200, manifest.get("formVariantCount").getAsInt());
+        assertEquals(200, manifest.get("reviewedFormVariantCount").getAsInt());
         assertTrue(generated.files().get(
             "core/src/main/java/org/gt6modern/core/material/GeneratedBulkMaterials.java"
         ).contains("MaterialId.gt6Modern(\"test_tungsten\")"));

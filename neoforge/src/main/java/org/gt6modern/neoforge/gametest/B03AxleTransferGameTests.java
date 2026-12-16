@@ -227,7 +227,7 @@ public final class B03AxleTransferGameTests {
                 var handler = owner.nativeEnergyHandler(face);
                 if (handler.receive(new EnergyPacket(StarterEnergyTypes.KINETIC_ROTATION, -16, 1), true).acceptedPackets() != 1)
                     throw new GameTestAssertException("source-compatible probe refused " + face);
-                if (owner.axleRotationReading().orElseThrow().value() != 0 || owner.axleRuntime().rotation() != 0)
+                if (GameTestAssertions.present(owner.axleRotationReading(), "B03AxleTransferGameTests.java:230: owner.axleRotationReading()").value() != 0 || owner.axleRuntime().rotation() != 0)
                     throw new GameTestAssertException("simulation mutated axle");
                 for (Direction wrong : Direction.values()) if (wrong.getAxis() != face.getAxis()
                         && owner.nativeEnergyHandler(wrong).receive(new EnergyPacket(StarterEnergyTypes.KINETIC_ROTATION, 16, 1), false).acceptedPackets() != 0)
@@ -238,11 +238,11 @@ public final class B03AxleTransferGameTests {
             var handler = owner.nativeEnergyHandler(Direction.EAST);
             if (handler.receive(new EnergyPacket(StarterEnergyTypes.KINETIC_ROTATION, -16, 1), false).acceptedPackets() != 1)
                 throw new GameTestAssertException("first rotation did not consume source spin-up");
-            if (owner.axleRotationReading().orElseThrow().value() != 0)
+            if (GameTestAssertions.present(owner.axleRotationReading(), "B03AxleTransferGameTests.java:241: owner.axleRotationReading()").value() != 0)
                 throw new GameTestAssertException("transfer observation advanced publication");
         }).thenIdle(1).thenExecute(() -> {
             var owner = (CatalogTransportBlockEntity) helper.getBlockEntity(pos);
-            if (owner.axleRotationReading().orElseThrow().value() != 16)
+            if (GameTestAssertions.present(owner.axleRotationReading(), "B03AxleTransferGameTests.java:245: owner.axleRotationReading()").value() != 16)
                 throw new GameTestAssertException("host ticker did not publish actual spin-up");
             if (owner.nativeEnergyHandler(Direction.EAST).receive(new EnergyPacket(StarterEnergyTypes.KINETIC_ROTATION, 16, 1), false).acceptedPackets() != 0)
                 throw new GameTestAssertException("idle open axle fabricated downstream delivery");

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.neoforge.worldgen;
 
+import org.gt6modern.neoforge.gametest.GameTestAssertions;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -78,7 +79,7 @@ public final class G02NaturalOreLifecycleGameTests {
                         if (!level.getBlockState(marker.pos()).is(Gt6Blocks.STONE_LAYER_INDICATOR_ROCK.get())
                             || !(level.getBlockEntity(marker.pos()) instanceof StoneLayerIndicatorRockBlockEntity reloaded)
                             || reloaded == marker.original()
-                            || !reloaded.material().orElseThrow().equals(marker.material())) {
+                            || !GameTestAssertions.present(reloaded.material(), "G02NaturalOreLifecycleGameTests.java:81: reloaded.material()").equals(marker.material())) {
                             throw new GameTestAssertException("Saved natural marker lost material at " + marker.pos());
                         }
                     }

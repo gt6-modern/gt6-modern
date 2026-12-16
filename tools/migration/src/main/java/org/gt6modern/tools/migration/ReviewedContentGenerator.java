@@ -242,7 +242,8 @@ public final class ReviewedContentGenerator {
         manifest.add("batchIds", stringArray(batch.sourceBatchIds()));
         manifest.addProperty("legacyCommit", batch.legacyCommit());
         manifest.addProperty("materialCount", batch.materials().size());
-        manifest.addProperty("formVariantCount", batch.materials().size() * batch.forms().size());
+        // #190: this counts the reviewed batch only (100 = 20 materials x 5 forms), not the full catalog.
+        manifest.addProperty("reviewedFormVariantCount", batch.materials().size() * batch.forms().size());
         manifest.addProperty("recipeCount", batch.recipes().size());
         manifest.addProperty("oreProfileCount", batch.oreProfiles().size());
         manifest.addProperty("fluidRecipeCount", batch.fluidRecipes().size());

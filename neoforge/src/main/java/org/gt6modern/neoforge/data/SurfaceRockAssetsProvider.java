@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.neoforge.data;
 
-import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -65,29 +64,7 @@ public final class SurfaceRockAssetsProvider implements DataProvider {
     }
 
     static JsonObject modelJson(String texture) {
-        JsonObject textures = new JsonObject();
-        textures.addProperty("particle", texture);
-        textures.addProperty("all", texture);
-
-        JsonObject element = new JsonObject();
-        element.add("from", vector(4, 0, 4));
-        element.add("to", vector(12, 4, 12));
-        JsonObject faces = new JsonObject();
-        for (String direction : List.of("down", "up", "north", "south", "west", "east")) {
-            JsonObject face = new JsonObject();
-            face.addProperty("texture", "#all");
-            faces.add(direction, face);
-        }
-        element.add("faces", faces);
-
-        JsonArray elements = new JsonArray();
-        elements.add(element);
-        JsonObject root = new JsonObject();
-        root.addProperty("parent", "minecraft:block/block");
-        root.addProperty("ambientocclusion", false);
-        root.add("textures", textures);
-        root.add("elements", elements);
-        return root;
+        return IndicatorBlockAssets.lowProfileModel(texture, null);
     }
 
     static JsonObject stoneLayerIndicatorBlockstateJson() {
@@ -105,14 +82,6 @@ public final class SurfaceRockAssetsProvider implements DataProvider {
         return root;
     }
 
-    private static JsonArray vector(int x, int y, int z) {
-        JsonArray vector = new JsonArray();
-        vector.add(x);
-        vector.add(y);
-        vector.add(z);
-        return vector;
-    }
-
     private static String texture(SurfaceRockPayload payload) {
         return switch (payload) {
             case STONE_ROCK -> "minecraft:block/stone";
@@ -127,23 +96,14 @@ public final class SurfaceRockAssetsProvider implements DataProvider {
     }
 
     private Path blockstatePath() {
-        return output.getOutputFolder(PackOutput.Target.RESOURCE_PACK)
-            .resolve(Gt6ModernCore.MOD_ID)
-            .resolve("blockstates")
-            .resolve(BLOCK_PATH + ".json");
+        return IndicatorBlockAssets.blockstatePath(output, BLOCK_PATH);
     }
 
     private Path blockModelPath(SurfaceRockPayload payload) {
-        return output.getOutputFolder(PackOutput.Target.RESOURCE_PACK)
-            .resolve(Gt6ModernCore.MOD_ID)
-            .resolve("models/block")
-            .resolve(modelName(payload) + ".json");
+        return IndicatorBlockAssets.blockModelPath(output, modelName(payload));
     }
 
     private Path stoneLayerIndicatorBlockstatePath() {
-        return output.getOutputFolder(PackOutput.Target.RESOURCE_PACK)
-            .resolve(Gt6ModernCore.MOD_ID)
-            .resolve("blockstates")
-            .resolve(STONE_LAYER_INDICATOR_PATH + ".json");
+        return IndicatorBlockAssets.blockstatePath(output, STONE_LAYER_INDICATOR_PATH);
     }
 }
