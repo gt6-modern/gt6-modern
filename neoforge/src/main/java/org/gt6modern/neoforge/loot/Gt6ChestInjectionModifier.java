@@ -59,13 +59,17 @@ public final class Gt6ChestInjectionModifier extends LootModifier {
     protected ObjectArrayList<ItemStack> doApply(
         ObjectArrayList<ItemStack> loot, LootContext context) {
         var pool = Gt6VanillaChestLoot.injections(category);
-        if (pool.isEmpty()) {
+        if (pool.stream().noneMatch(Gt6VanillaChestLoot::resolvable)) {
+            // D-6: an empty pool and an all-guarded pool both have nothing to roll.
             return loot;
         }
         RandomSource random = context.getRandom();
         int rolls = MIN_ROLLS + random.nextInt(MAX_ROLLS - MIN_ROLLS + 1);
         for (int roll = 0; roll < rolls; roll++) {
             Gt6LootTables.Roll picked = pick(category, pool, random);
+            if (picked == null) {
+                continue;
+            }
             ItemStack stack = LootRefResolver.resolve(picked.ref());
             if (stack != null) {
                 stack.setCount(picked.count());
@@ -75,11 +79,19 @@ public final class Gt6ChestInjectionModifier extends LootModifier {
         return loot;
     }
 
-    /** One weighted pick over the resolvable injections with the legacy count band. */
+    /**
+     * One weighted pick over the resolvable injections with the legacy count band.
+     *
+     * @return the roll, or {@code null} when every entry of the pool is guarded (D-6)
+     *     — the caller skips that roll rather than failing the loot table
+     */
     static Gt6LootTables.Roll pick(String category,
         java.util.List<Gt6VanillaChestLoot.Injection> pool, RandomSource random) {
         java.util.List<Gt6VanillaChestLoot.Injection> resolvable = pool.stream()
             .filter(Gt6VanillaChestLoot::resolvable).toList();
+        if (resolvable.isEmpty()) {
+            return null;
+        }
         long totalWeight = 0;
         for (Gt6VanillaChestLoot.Injection injection : resolvable) {
             totalWeight += injection.weight();
