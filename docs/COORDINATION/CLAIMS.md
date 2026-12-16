@@ -10540,4 +10540,4 @@ Owner GPTdot，基线 `9a4db65be558bf50884f835f15a8440c062501fc`，拟实现分�
 
 - `neoforge/src/main/java/org/gt6modern/neoforge/gametest/B02StainlessCasingSupplyGameTests.java`
 
-核对固定旧版 HandlerCraftingRuleCatalog 对应 610 的九块微型板之外壳配方、WelderRuleDefinitions 对应的普通机器壳配方及 Loader_MultiTileEntities.java:1653。原生实付不锈钢供料、两种壳分别核对准确 ID/数量，再用实际产出的两种壳作为浸浴机 22002 工作台装配的输入，核对补充板材、扳手扣耗、成品身份和无重复；若已有规则无法运行，记录实测缺口，另行登记运行时修复。原材料、供能、工具、机器为夹具，不称矿石至机器的完整取得链；不改运行时、配方、共享测试或其他 owner。B02 仍 ACTIVE。
+优先核对固定旧版 Loader_OreProcessing.java:152 的手工机械外壳工作台路线（6 板、2 长杆和扳手），避免用依赖电路的焊机证明首枚电路的供料。小外壳优先检查现有铁砧锤击取得，也可核对 Loader_Recipes_Handlers.java:610 的九微型板配方；浸浴机仍按 Loader_MultiTileEntities.java:1653。原生实付不锈钢供料、两种壳分别核对准确 ID/数量，再用实际产出的两种壳作为浸浴机 22002 工作台装配的输入，核对补充板材、扳手扣耗、成品身份和无重复；若已有规则无法运行，记录实测缺口，另行登记运行时修复。原材料、供能、工具、机器为夹具，不称矿石至机器的完整取得链；不改运行时、配方、共享测试或其他 owner。B02 仍 ACTIVE。
