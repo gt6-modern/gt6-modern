@@ -1,13 +1,22 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.tools.migration;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.io.OutputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.Duration;
 import java.util.Comparator;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -22,12 +31,19 @@ class LegacyGitBlobDigestsTerminationTest {
 
     /** A child that stays alive until killed, so close() has something to terminate. */
     private static Process spawnSleeper(Path cwd) throws java.io.IOException {
-        return new ProcessBuilder("java", "-XX:+UseSerialGC", "-Xshare:off",
+        return new ProcessBuilder(javaExecutable(), "-XX:+UseSerialGC", "-Xshare:off",
             "-cp", System.getProperty("java.class.path"),
             LegacyGitBlobDigestsTerminationTest.class.getName() + "$Sleeper")
             .directory(cwd.toFile())
             .redirectErrorStream(true)
             .start();
+    }
+
+    /** The JVM that is running this test, not whatever `java` happens to be first on PATH. */
+    private static String javaExecutable() {
+        String name = System.getProperty("os.name", "").toLowerCase().startsWith("win")
+            ? "java.exe" : "java";
+        return Path.of(System.getProperty("java.home"), "bin", name).toString();
     }
 
     /** Runs until killed; exists only to be a controllable child process. */
@@ -86,6 +102,104 @@ class LegacyGitBlobDigestsTerminationTest {
             child.destroyForcibly();
             child.waitFor();
         }
+    }
+
+    /** destroy() is a no-op here; only destroyForcibly() ends the child. */
+    private static final class StubbornProcess extends Process {
+        private final ByteArrayOutputStream sink = new ByteArrayOutputStream();
+        private final ByteArrayInputStream source = new ByteArrayInputStream(new byte[0]);
+        volatile boolean alive = true;
+        volatile boolean destroyCalled;
+        volatile boolean forcedCalled;
+
+        @Override public OutputStream getOutputStream() { return sink; }
+        @Override public InputStream getInputStream() { return source; }
+        @Override public InputStream getErrorStream() { return source; }
+        @Override public int exitValue() {
+            if (alive) throw new IllegalThreadStateException();
+            return 0;
+        }
+        @Override public boolean isAlive() { return alive; }
+        @Override public void destroy() { destroyCalled = true; }
+        @Override public Process destroyForcibly() { forcedCalled = true; alive = false; return this; }
+
+        @Override public int waitFor() throws InterruptedException {
+            while (alive) Thread.sleep(5);
+            return 0;
+        }
+
+        @Override public boolean waitFor(long timeout, TimeUnit unit) throws InterruptedException {
+            long deadline = System.nanoTime() + unit.toNanos(timeout);
+            while (alive && System.nanoTime() < deadline) Thread.sleep(5);
+            return !alive;
+        }
+    }
+
+    @Test
+    void aChildThatSurvivesTheDeadlineIsReportedAfterTheFullWait() {
+        StubbornProcess child = new StubbornProcess();
+        long start = System.nanoTime();
+        IllegalStateException failure = assertThrows(IllegalStateException.class,
+            () -> LegacyGitBlobDigests.awaitTerminationUninterruptibly(child, Duration.ofMillis(150)));
+        long elapsedMs = TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - start);
+        assertTrue(elapsedMs >= 130, "must wait for the whole deadline before reporting, was " + elapsedMs);
+        assertTrue(failure.getMessage().contains("survived"), failure.getMessage());
+        assertTrue(child.isAlive(), "the report is about a child that is still alive");
+    }
+
+    @Test
+    void repeatedInterruptsDoNotEndTheWaitEarlyAndTheFlagIsRestored() throws Exception {
+        StubbornProcess child = new StubbornProcess();
+        Thread target = Thread.currentThread();
+        AtomicBoolean stop = new AtomicBoolean();
+        Thread interrupter = new Thread(() -> {
+            while (!stop.get()) {
+                try {
+                    Thread.sleep(40);
+                } catch (InterruptedException e) {
+                    return;
+                }
+                target.interrupt();
+            }
+        }, "repeated-interrupter");
+        interrupter.setDaemon(true);
+        interrupter.start();
+        long start = System.nanoTime();
+        try {
+            IllegalStateException failure = assertThrows(IllegalStateException.class,
+                () -> LegacyGitBlobDigests.awaitTerminationUninterruptibly(child, Duration.ofMillis(500)));
+            long elapsedMs = TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - start);
+            assertTrue(elapsedMs >= 450, "an interrupt must not end the wait early, waited " + elapsedMs);
+            assertTrue(failure.getMessage().contains("survived"), failure.getMessage());
+            assertTrue(Thread.currentThread().isInterrupted(),
+                "the interrupt status must be restored once the wait is over");
+            assertTrue(Thread.interrupted(), "clear the restored flag before returning to the pool");
+        } finally {
+            stop.set(true);
+            boolean joined = false;
+            while (!joined) {
+                try {
+                    interrupter.join();
+                    joined = true;
+                } catch (InterruptedException stillShuttingDown) {
+                    // keep joining until the interrupter has actually stopped
+                }
+            }
+            Thread.interrupted();
+        }
+    }
+
+    @Test
+    void closeEscalatesToDestroyForciblyWhenDestroyAloneDoesNotEndTheChild() throws Exception {
+        StubbornProcess child = new StubbornProcess();
+        LegacyGitBlobDigests digests = LegacyGitBlobDigests.forTesting(child, "unused");
+        long start = System.nanoTime();
+        digests.close();
+        long elapsedMs = TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - start);
+        assertTrue(child.destroyCalled, "close() calls destroy() first");
+        assertTrue(child.forcedCalled, "close() must reach destroyForcibly() when the child survives destroy()");
+        assertFalse(child.isAlive(), "close() must not return with the child still alive");
+        assertTrue(elapsedMs >= 4900, "the graceful wait must have run before escalating, was " + elapsedMs);
     }
 
     private static void deleteRecursively(Path root) throws java.io.IOException {
