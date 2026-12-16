@@ -32,6 +32,12 @@
       "note": "Needs a naturally generated world with a fixed seed; GameTest runs in a flat structure world."
     },
     {
+      "testId": "resumepaidcannerafterserverrestart",
+      "message": "requires a prepared checkpoint from an independent server",
+      "attribution": "environment",
+      "note": "Restart test (manualOnly, PR #733): continues the paid canner job from the command-storage checkpoint written by a previous server process in preparePaidCannerBeforeServerRestart; the single-JVM GameTest lane has no such checkpoint."
+    },
+    {
       "testId": "verifyaxlerestartandremove",
       "message": "restart needs independent process A/B",
       "attribution": "environment",
