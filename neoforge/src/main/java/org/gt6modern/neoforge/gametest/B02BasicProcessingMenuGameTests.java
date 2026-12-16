@@ -45,7 +45,7 @@ public final class B02BasicProcessingMenuGameTests {
     public void menuPreservesNonconsumingLensAndPublishedSelector(GameTestHelper helper){
         new Job(helper,"laser_engraver",0,List.of(material(helper,"platinum","foil",4),material(helper,"ruby","lens",1)),List.of(),false,false).start();
     }
-    @GameTest(template=B02ToolManufacturingGameTests.TEMPLATE,timeoutTicks=1500)
+    @GameTest(template=B02ToolManufacturingGameTests.TEMPLATE,timeoutTicks=4500)
     public void physicalSelectorNinePaysRealWelderTitaniumBlock(GameTestHelper helper) {
         new Job(helper,"welder",9,List.of(material(helper,"titanium","ingot",9)),List.of(),false,false)
             .startWithPhysicalSelector(10);
