@@ -359,8 +359,9 @@ public final class B04PressureValveWorldGameTests {
         Fixture f=new Fixture(h);var owner=place(f,f.origin,BRONZE);installValve(f.actor,owner,Direction.WEST,cover(2000));stop(f,owner);
         var readiness=valveReady(List.of(owner));Probe[] probe=new Probe[1];
         h.startSequence().thenWaitUntil(readiness::visible).thenExecute(readiness::drainEntityIo).thenWaitUntil(readiness::ticked).thenExecute(()->{
-            var entry=Gt6Fluids.catalog().entries().stream().filter(e->e.phase()==FluidPhase.GAS&&e.temperatureKelvin()>320&&e.temperatureKelvin()<600)
-                .filter(e->tank(owner).fill(new FluidStack(BuiltInRegistries.FLUID.get(ResourceLocation.parse(e.id().toString())),1),IFluidHandler.FluidAction.SIMULATE)==1).findFirst().orElseThrow();
+            var gasCandidate=Gt6Fluids.catalog().entries().stream().filter(e->e.phase()==FluidPhase.GAS&&e.temperatureKelvin()>320&&e.temperatureKelvin()<600)
+                .filter(e->tank(owner).fill(new FluidStack(BuiltInRegistries.FLUID.get(ResourceLocation.parse(e.id().toString())),1),IFluidHandler.FluidAction.SIMULATE)==1).findFirst();
+            var entry = org.gt6modern.neoforge.gametest.GameTestAssertions.present(gasCandidate, "a gas fluid the tank accepts");
             var identity=new FluidStack(BuiltInRegistries.FLUID.get(ResourceLocation.parse(entry.id().toString())),1);
             var exposed=cow(h,f,f.origin,0);var protectedCow=cow(h,f,f.origin,.8);var outside=cow(h,f,f.origin,5);
             protectedCow.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE,200));

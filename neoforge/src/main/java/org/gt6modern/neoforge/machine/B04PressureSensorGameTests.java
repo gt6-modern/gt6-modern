@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.neoforge.machine;
 
+import org.gt6modern.neoforge.gametest.GameTestAssertions;
 import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -1287,7 +1288,7 @@ public class B04PressureSensorGameTests {
                 })
                 .thenExecute(() -> {
                     panelAtUnload[0] = pressureLifecyclePanel(oldSensor[0]);
-                    rawAtUnload[0] = oldSensor[0].sensorReading().orElseThrow();
+                    rawAtUnload[0] = GameTestAssertions.present(oldSensor[0].sensorReading(), "B04PressureSensorGameTests.java:1290: oldSensor[0].sensorReading()");
                     dirtyAtUnload[0] = dirty.count;
                 })
                 .thenIdle(5)
@@ -1426,7 +1427,7 @@ public class B04PressureSensorGameTests {
                         throw new GameTestAssertException("source removed by sensor removal");
                     }
                     oldPanel[0] = pressureLifecyclePanel(oldSensor[0]);
-                    oldRaw[0] = oldSensor[0].sensorReading().orElseThrow();
+                    oldRaw[0] = GameTestAssertions.present(oldSensor[0].sensorReading(), "B04PressureSensorGameTests.java:1429: oldSensor[0].sensorReading()");
                     oldDirty[0] = dirty.count;
                 })
                 .thenExecute(() -> {

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.neoforge.machine;
 
+import org.gt6modern.neoforge.gametest.GameTestAssertions;
 import static org.gt6modern.neoforge.machine.B04BasicProcessingProgressSensorGameTests.*;
 import static org.gt6modern.neoforge.machine.B04ForwardedProgressSensorLifecycleGameTests.placeMachine;
 import static org.gt6modern.neoforge.machine.B04ForwardedProgressSensorLifecycleGameTests.registerCleanup;
@@ -318,8 +319,8 @@ public final class B04BasicProcessingProgressSensorLifecycleGameTests {
                 require(reading(f.part).equals(reading(f.source)), "normal check must restore real part ownership");
                 require(f.source.basicProcessing().state().progressTicks() > progress[0].value(), "real recipe must continue from saved work");
                 f.sensors.forEach(sensor -> require(sensor.sensorReading().isPresent()
-                    && sensor.sensorReading().orElseThrow().value() >= progress[0].value()
-                    && sensor.sensorReading().orElseThrow().max() == 3600,
+                    && GameTestAssertions.present(sensor.sensorReading(), "B04BasicProcessingProgressSensorLifecycleGameTests.java:321: sensor.sensorReading()").value() >= progress[0].value()
+                    && GameTestAssertions.present(sensor.sensorReading(), "B04BasicProcessingProgressSensorLifecycleGameTests.java:322: sensor.sensorReading()").max() == 3600,
                     "all reconstructed direct/part/Universal consumers must resume natural Post"));
             })
             .thenSucceed();

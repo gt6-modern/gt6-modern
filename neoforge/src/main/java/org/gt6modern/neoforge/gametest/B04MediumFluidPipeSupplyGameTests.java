@@ -293,7 +293,7 @@ public final class B04MediumFluidPipeSupplyGameTests {
                     throw new GameTestAssertException("wrench name not preserved in "
                             + pipeCase.name());
                 }
-                long damage = ToolItemStateAdapter.read(center).orElseThrow().damage();
+                long damage = GameTestAssertions.present(ToolItemStateAdapter.read(center), "B04MediumFluidPipeSupplyGameTests.java:296: ToolItemStateAdapter.read(center)").damage();
                 if (damage != 5800) {
                     throw new GameTestAssertException("wrench damage " + damage
                             + " expected 5800 in " + pipeCase.name());
