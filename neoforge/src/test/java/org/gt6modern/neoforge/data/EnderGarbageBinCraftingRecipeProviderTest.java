@@ -49,8 +49,11 @@ class EnderGarbageBinCraftingRecipeProviderTest {
     void generatesOnlyBinRecipeWithExactShapeAndProvenance(@TempDir Path directory) throws Exception {
         new EnderGarbageBinCraftingRecipeProvider(new PackOutput(directory)).run(CachedOutput.NO_CACHE).join();
         try (var files = Files.walk(directory)) {
-            assertEquals(List.of(DATA_PATH), files.filter(Files::isRegularFile)
-                .map(directory::relativize).map(Path::toString).toList());
+            assertEquals(List.of(Path.of(DATA_PATH)), files.filter(Files::isRegularFile)
+                // Compare Path objects, not strings: on POSIX a backslash is a legal
+                // filename character, so rewriting '\\' to '/' would make a wrong name
+                // look correct. Path equality handles the Windows separator itself.
+                .map(directory::relativize).toList());
         }
         JsonObject json = JsonParser.parseString(Files.readString(directory.resolve(DATA_PATH))).getAsJsonObject();
         assertEquals(EnderGarbageBinCraftingRecipeProvider.recipeJson(), json);
