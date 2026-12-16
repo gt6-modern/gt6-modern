@@ -58,7 +58,7 @@ public final class ToolFaucetRedstoneGameTests {
             "redstone-mode faucet poured immediately during same-tick neighbour notification");
         helper.startSequence().thenIdle(1).thenExecute(() -> {
             require(basin.thermalSnapshot().content().isPresent()
-                    && basin.thermalSnapshot().content().orElseThrow().amount().units() == 5_837_832_000L,
+                    && GameTestAssertions.present(basin.thermalSnapshot().content(), "ToolFaucetRedstoneGameTests.java:61: basin.thermalSnapshot().content()").amount().units() == 5_837_832_000L,
                 "redstone-mode faucet did not coalesce powered neighbour updates into one next-tick pull");
         }).thenSucceed();
     }

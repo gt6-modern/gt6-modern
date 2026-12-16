@@ -75,7 +75,7 @@ public final class SurfaceStickBlock extends Block {
     }
     @Override protected java.util.List<ItemStack> getDrops(BlockState state, LootParams.Builder builder) {
         ItemStack tool = builder.getOptionalParameter(LootContextParams.TOOL);
-        int fortune = tool == null ? 0 : SurfaceRockDrops.fortuneLevel(tool, builder.getLevel().registryAccess());
+        int fortune = GroundIndicatorDrops.fortuneOrZero(tool, builder.getLevel().registryAccess());
         var origin = builder.getParameter(LootContextParams.ORIGIN);
         return java.util.List.of(product(builder.getLevel(), BlockPos.containing(origin), SurfaceStickRules.fortuneCount(fortune, builder.getLevel().random::nextInt)));
     }

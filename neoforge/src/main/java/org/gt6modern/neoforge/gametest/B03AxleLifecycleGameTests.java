@@ -71,7 +71,7 @@ public final class B03AxleLifecycleGameTests {
                 "reload reused stale owner");
             var fresh = (CatalogTransportBlockEntity) level.getBlockEntity(far);
             require(fresh.axleRuntime().connections() == 48, "configured mask lost on reload");
-            require(fresh.axleRotationReading().orElseThrow().value() == 0, "reload invented telemetry");
+            require(GameTestAssertions.present(fresh.axleRotationReading(), "B03AxleLifecycleGameTests.java:74: fresh.axleRotationReading()").value() == 0, "reload invented telemetry");
             require(cached.receive(PACKET, true).acceptedPackets() == 0, "stale handle reattached");
         }).thenSucceed();
     }
@@ -187,7 +187,7 @@ public final class B03AxleLifecycleGameTests {
                     + " ticking=" + level.isPositionEntityTicking(RESTART));
         }).thenIdle(1).thenExecute(() -> {
             var owner = (CatalogTransportBlockEntity) level.getBlockEntity(RESTART);
-            require(owner.axleRotationReading().orElseThrow().value() == 16, "actual prepare transfer missing");
+            require(GameTestAssertions.present(owner.axleRotationReading(), "B03AxleLifecycleGameTests.java:190: owner.axleRotationReading()").value() == 16, "actual prepare transfer missing");
             level.getChunkSource().save(true);
             com.mojang.logging.LogUtils.getLogger().info("B03_AXLE_RESTART_PREPARED process={} run={}", PROCESS, marker.getString("run"));
         }).thenSucceed();
@@ -203,7 +203,7 @@ public final class B03AxleLifecycleGameTests {
             "waiting for restart chunk entity tracking")).thenExecute(() -> {
             var owner = (CatalogTransportBlockEntity) level.getBlockEntity(RESTART);
             require(owner != null && owner.axleRuntime().connections() == 48, "restart lost connection mask");
-            require(owner.axleRotationReading().orElseThrow().value() == 0, "restart restored transient energy counter");
+            require(GameTestAssertions.present(owner.axleRotationReading(), "B03AxleLifecycleGameTests.java:206: owner.axleRotationReading()").value() == 0, "restart restored transient energy counter");
             var cached = owner.nativeEnergyHandler(Direction.WEST);
             var item = owner.getBlockState().getBlock().asItem();
             level.destroyBlock(RESTART, true);
