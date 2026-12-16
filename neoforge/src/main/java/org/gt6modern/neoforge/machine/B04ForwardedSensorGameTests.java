@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.neoforge.machine;
 
+import org.gt6modern.neoforge.gametest.GameTestAssertions;
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
@@ -644,7 +645,7 @@ public final class B04ForwardedSensorGameTests {
                     sourceTemp = mold.temperatureKelvin();
             }
 
-                SensorReading reading = thermometer.sensorReading().orElseThrow();
+                SensorReading reading = GameTestAssertions.present(thermometer.sensorReading(), "B04ForwardedSensorGameTests.java:647: thermometer.sensorReading()");
                 require(reading.value() == sourceTemp, "sensor reading should equal source temperature");
 
                 org.gt6modern.core.registry.NamespacedId id = org.gt6modern.core.registry.NamespacedId.parse(
@@ -665,7 +666,7 @@ public final class B04ForwardedSensorGameTests {
                         ? ((ToolSmelteryBlockEntity) helper.getBlockEntity(source)).temperatureKelvin()
                         : ((ToolMoldBlockEntity) helper.getBlockEntity(source)).temperatureKelvin()),
                         "source temperature should remain unchanged");
-                        SensorReading r = thermometer.sensorReading().orElseThrow();
+                        SensorReading r = GameTestAssertions.present(thermometer.sensorReading(), "B04ForwardedSensorGameTests.java:668: thermometer.sensorReading()");
                         require(r.value() == sourceTemp, "sensor reading should remain source temperature");
                         require(r.max() == max, "sensor max should match catalog maximum");
                         CompoundTag after = helper.getBlockEntity(source).saveWithoutMetadata(helper.getLevel().registryAccess());
@@ -817,7 +818,7 @@ public final class B04ForwardedSensorGameTests {
         .thenExecute(() -> {
                 require(be.observedServerTicks() > 0, "sensor should have observed server ticks");
                 require(!be.sensorIsPostTickMeasurement(), "sensor should not be post-tick measurement");
-                require(be.sensorReading().orElseThrow().equals(new SensorReading(0, 15)),
+                require(GameTestAssertions.present(be.sensorReading(), "B04ForwardedSensorGameTests.java:820: be.sensorReading()").equals(new SensorReading(0, 15)),
                 "natural reading should be 0/15");
                 require(be.sensorState().redstone() == 0, "natural redstone should be 0");
         })
@@ -826,7 +827,7 @@ public final class B04ForwardedSensorGameTests {
         })
         .thenIdle(10)
         .thenExecute(() -> {
-                require(be.sensorReading().orElseThrow().equals(new SensorReading(15, 15)),
+                require(GameTestAssertions.present(be.sensorReading(), "B04ForwardedSensorGameTests.java:829: be.sensorReading()").equals(new SensorReading(15, 15)),
                 "GLOWSTONE source reading should be 15/15");
                 require(be.sensorState().redstone() == 15, "GLOWSTONE source redstone should be 15");
                 require(helper.getLevel().getMaxLocalRawBrightness(helper.absolutePos(RELAY)) < 15,
@@ -840,7 +841,7 @@ public final class B04ForwardedSensorGameTests {
         .thenExecute(() -> {
                 require(helper.getLevel().getMaxLocalRawBrightness(helper.absolutePos(source)) == 14,
                 "source raw brightness should be 14 from far GLOWSTONE");
-                require(be.sensorReading().orElseThrow().equals(new SensorReading(14, 15)),
+                require(GameTestAssertions.present(be.sensorReading(), "B04ForwardedSensorGameTests.java:843: be.sensorReading()").equals(new SensorReading(14, 15)),
                 "forwarded reading should be 14/15");
                 require(helper.getLevel().getMaxLocalRawBrightness(helper.absolutePos(RELAY)) < 14,
                 "relay raw brightness should stay below 14");
@@ -850,7 +851,7 @@ public final class B04ForwardedSensorGameTests {
         })
         .thenIdle(10)
         .thenExecute(() -> {
-                require(be.sensorReading().orElseThrow().equals(new SensorReading(0, 15)),
+                require(GameTestAssertions.present(be.sensorReading(), "B04ForwardedSensorGameTests.java:853: be.sensorReading()").equals(new SensorReading(0, 15)),
                 "cleared reading should be 0/15");
                 require(be.sensorState().redstone() == 0, "cleared redstone should be 0");
         })

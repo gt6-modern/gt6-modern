@@ -31,7 +31,7 @@ import org.gt6modern.neoforge.registration.Gt6Items;
 @GameTestHolder("gt6modern")
 @PrefixGameTestTemplate(false)
 public final class ExplosiveDrinkGameTests {
-    @GameTest(template = "transportconnectiongametests.itempipeconnectstoexistingneighbouronplace")
+    @GameTest(template = "transportconnectiongametests.airexplosion")
     public void paidGrenadeJuiceReallyExplodesAndKillsEvenCreativeButShortServingDoesNeither(GameTestHelper helper) {
         var level = helper.getLevel();
         var center = helper.absolutePos(new BlockPos(2, 32, 2));

@@ -48,7 +48,7 @@ public final class ItemFilterCoverBehavior extends ResourceFilterCoverBehavior {
         NamespacedId itemId,
         AttachmentHostState hostState
     ) {
-        return !hostState.stopped() && allowsResource(attachment, itemId);
+        return allowsResource(attachment, itemId, hostState);
     }
 
     @Override
@@ -67,6 +67,6 @@ public final class ItemFilterCoverBehavior extends ResourceFilterCoverBehavior {
         NamespacedId itemId,
         AttachmentHostState hostState
     ) {
-        return !hostState.stopped() && allowsResource(attachment, itemId);
+        return allowsResource(attachment, itemId, hostState);
     }
 }
