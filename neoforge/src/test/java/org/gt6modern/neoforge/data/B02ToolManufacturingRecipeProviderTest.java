@@ -182,8 +182,9 @@ class B02ToolManufacturingRecipeProviderTest {
         var folder = root.resolve("data/gt6modern/recipe/b02");
         List<Path> paths;
         try (var files = Files.walk(root)) { paths = files.filter(Files::isRegularFile).sorted().toList(); }
-        assertEquals(54, paths.size());
-        assertEquals(37, paths.stream().filter(p -> p.startsWith(folder)).count());
+        // Two machines, two casings, three source steel blades, and twelve source yellow lenses.
+        assertEquals(73, paths.size());
+        assertEquals(56, paths.stream().filter(p -> p.startsWith(folder)).count());
         var before = new java.util.ArrayList<String>();
         for (var path : paths) before.add(Files.readString(path));
         var stone = read(folder, "stone_hardhammer");
