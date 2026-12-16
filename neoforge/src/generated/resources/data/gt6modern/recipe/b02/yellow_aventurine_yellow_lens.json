@@ -1,0 +1,35 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "X": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:yellow_aventurine"
+        },
+        "items": "gt6modern:form_plate_gem"
+      }
+    },
+    "f": {
+      "tool": "craftingToolFile"
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "X ",
+    " f"
+  ],
+  "result": {
+    "components": {
+      "gt6modern:material_id": "gt6modern:yellow_aventurine"
+    },
+    "count": 1,
+    "id": "gt6modern:form_lens"
+  },
+  "source": {
+    "legacyLines": "417",
+    "legacyPath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
+    "legacySymbol": "lens",
+    "sourceEntryKey": "source/src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java#L417#lens@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}
