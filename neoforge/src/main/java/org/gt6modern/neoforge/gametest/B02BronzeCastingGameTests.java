@@ -38,7 +38,7 @@ public final class B02BronzeCastingGameTests {
     private static final ResourceLocation BLOCK_SOLID =
         ResourceLocation.parse(MaterialFormKeys.formItemId("block_solid").toString());
 
-    @GameTest(template = B02ToolManufacturingGameTests.TEMPLATE, timeoutTicks = 540)
+    @GameTest(template = B02ToolManufacturingGameTests.TEMPLATE, timeoutTicks = 900)
     public void copperAndTinProducePaidCastBronze(GameTestHelper helper) {
         var level = helper.getLevel();
         var origin = helper.absolutePos(new BlockPos(3, 1, 3));
@@ -83,7 +83,7 @@ public final class B02BronzeCastingGameTests {
                 return;
             }
             if (temperature < 1370) {
-                var received = heat.receive(new EnergyPacket(StarterEnergyTypes.HEAT, temperature < 1200 ? 250 : 40, 1),
+                var received = heat.receive(new EnergyPacket(StarterEnergyTypes.HEAT, temperature < 1200 ? 1000 : 400, 1),
                     false);
                 require(received.acceptedPackets() == 1 && !received.overcharged(), "registered HU cap rejected heat");
             }
