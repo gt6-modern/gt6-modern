@@ -949,11 +949,13 @@ def verifyPackagedData = tasks.register('verifyPackagedData') {
     description = 'Fails when build/resources/main loot tables differ from the declared sources (issue #598).'
     dependsOn 'processResources'
 
+    // The whole loot_table subtree, not only loot_table/blocks: the generator also emits
+    // loot_table/gt, and a stale file in either subtree is just as fatal at datapack load.
     def lootTableSources = [
-            layout.projectDirectory.dir('src/main/resources/data/gt6modern/loot_table/blocks').asFile,
-            layout.projectDirectory.dir('src/generated/resources/data/gt6modern/loot_table/blocks').asFile
+            layout.projectDirectory.dir('src/main/resources/data/gt6modern/loot_table').asFile,
+            layout.projectDirectory.dir('src/generated/resources/data/gt6modern/loot_table').asFile
     ]
-    def packagedLootTables = layout.buildDirectory.dir('resources/main/data/gt6modern/loot_table/blocks').get().asFile
+    def packagedLootTables = layout.buildDirectory.dir('resources/main/data/gt6modern/loot_table').get().asFile
 
     doLast {
         def relativeFiles = { File root ->
