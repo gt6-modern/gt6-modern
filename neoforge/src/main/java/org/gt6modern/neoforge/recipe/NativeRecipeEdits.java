@@ -66,6 +66,11 @@ public final class NativeRecipeEdits {
         for (var domain : domains) {
             operations.addAll(List.copyOf(domain.operations().get()));
         }
+        applyReloadingOperations(manager, level, operations);
+    }
+
+    static void applyReloadingOperations(RecipeManager manager, ServerLevel level,
+            List<Operation> operations) {
         List<RecipeHolder<?>> current = List.copyOf(manager.getRecipes());
         List<RecipeHolder<?>> source;
         synchronized (NativeRecipeEdits.class) {
