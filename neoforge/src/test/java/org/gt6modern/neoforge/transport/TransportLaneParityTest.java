@@ -38,10 +38,17 @@ import org.junit.jupiter.params.provider.MethodSource;
 
 /**
  * D159 parity ledger for the three transport lanes (catalog, Brass item pipe,
- * Bronze fluid pipe). Each behaviour named by D159 is asserted once over every
- * lane. "same" entries lock the shared surface; the one "different" entry
- * carries its D159 reference, so converging that behaviour means changing that
- * assertion, not discovering it by accident.
+ * Bronze fluid pipe), narrowed to what this file actually asserts: the shared
+ * block surface (the six connection properties, render shape, occlusion and
+ * signal source), the base geometry of every connection mask at diameter 8, and
+ * the cover strong-signal difference between the catalog lane and the two named
+ * lanes on a non-{@code Level} {@link BlockGetter}. "same" entries lock the shared
+ * surface; the one "different" entry carries its D159 reference, so converging
+ * that behaviour means changing that assertion, not discovering it by accident.
+ *
+ * <p>Not covered by this ledger: capability-based connections, the Bronze
+ * steam-engine front exception, and the Brass side-configuration loop (D159
+ * items 1, 2 and 4). Do not read this file as complete coverage of D159.</p>
  */
 class TransportLaneParityTest {
     private static final BlockPos POS = new BlockPos(2, 64, 2);
