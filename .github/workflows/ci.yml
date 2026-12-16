@@ -1,8 +1,26 @@
 name: CI
 
 on:
-  # Manual on-demand only: no push / pull_request auto triggers.
-  # Run via "Run workflow" in the Actions tab or
+  # L1 fast lane runs on every pull request; the path filter is `**` and excludes only
+  # `.pxl` sources, so docs, PNGs and everything else still trigger it. The full
+  # `build` job stays workflow_dispatch so it only runs when someone asks for it.
+  pull_request:
+    paths:
+      # Every tracked input the selected tasks actually read. The core and migration
+      # suites read generated resources and the pinned legacy sources, so those paths
+      # must trigger too - omitting them silently skipped verification for PRs that only
+      # changed inputs.
+      # Broad on purpose: the selected suites read far more than their own module. The
+      # migration tests open docs/DECISIONS.md, docs/PARITY_MATRIX.md, docs/topics/,
+      # docs/reports/, neoforge generated resources and PNG assets to verify ledgers, so
+      # carving the filter finer risks skipping a PR that does change a test outcome.
+      # Only demonstrably inert paths are excluded below.
+      - '**'
+      # Verified inert: no selected test opens these. `.md` outside docs/ is still
+      # included because report files under docs/ are read, and translations are not
+      # markdown. Keep this list short and justify every addition.
+      - '!**/*.pxl'
+  # Manual on-demand: full gate. Run via "Run workflow" in the Actions tab or
   # `gh workflow run CI --ref <branch>`.
   workflow_dispatch:
 
@@ -14,8 +32,63 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  fast:
+    name: L1 fast lane / pure Java
+    # Per-PR shuttle: core + tools only. No Minecraft artifacts, no datagen, no
+    # verify* generators, so a regression in the domain layer costs 3-5 minutes
+    # instead of a 20-minute full build. The `build` job below stays the full gate.
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out sources
+        uses: actions/checkout@v6
+        with:
+          submodules: false
+          fetch-depth: 1
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-provider: basic
+          # The pinned legacy-reference submodule ships an ancient wrapper jar that can
+          # never be in the known-good list. Validation must be off here as well, or the
+          # lane dies before a single test runs; the top-level jar is pinned by hash below.
+          validate-wrappers: false
+
+      - name: Pin-check top-level Gradle wrapper jar
+        shell: bash
+        run: |
+          echo "423cb469ccc0ecc31f0e4e1c309976198ccb734cdcbb7029d4bda0f18f57e8d9  gradle/wrapper/gradle-wrapper.jar" | sha256sum -c -
+
+      # Only after setup-gradle: an ancient legacy wrapper jar must never reach the
+      # validator, and this lane needs the sources (not the Minecraft artifacts).
+      - name: Check out pinned legacy reference
+        shell: bash
+        run: |
+          set -euo pipefail
+          legacy_commit=3703e40308c8c030763fd6297dea8b210d2a77b1
+          test "$(git ls-tree --format='%(objectmode) %(objecttype) %(objectname)' HEAD -- legacy-reference)" = "160000 commit ${legacy_commit}"
+          git -c core.autocrlf=false -c core.eol=lf submodule update --init --depth 1 -- legacy-reference
+          test "$(git -C legacy-reference rev-parse HEAD)" = "${legacy_commit}"
+
+      - name: Core architecture guard and domain tests
+        run: |
+          ./gradlew :core:check :core:test :migration-tools:test :localization-tools:test --stacktrace
+
   build:
     name: Java 21 / Gradle
+    # The full gate stays manual. Without this condition it would also run on every
+    # path-matched pull_request, so each qualifying PR would pay the 45-minute build on
+    # top of the fast lane - slower than before this workflow had any pull_request
+    # trigger at all, and twice the runner quota.
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     # 45, not 30: one `build` invocation covers configuration + NeoForge artefacts + the
     # core/neoforge suites (~2,700 tests) + verifyPxl over 4,855 artefacts + the jar, and
@@ -59,7 +132,12 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v6
         with:
+          # `basic` cached only dependencies, so every run recompiled from scratch and
+          # reported "no cached configuration is available". The Gradle build cache and the
+          # configuration cache are what remove the 3-6 minute recompile, so cache them too.
           cache-provider: basic
+          cache-read-only: false
+          gradle-home-cache-cleanup: true
           # Automatic wrapper validation is disabled because the pinned,
           # read-only legacy-reference submodule ships its own ancient
           # gradle-wrapper.jar that can never be in the known-good list.
@@ -82,8 +160,11 @@ jobs:
 
       # Single Gradle invocation: `build` depends on `check`, which runs `test`
       # for every module — one JVM/config pass instead of two sequential calls.
+      # `:migration-tools:check` still depends on `verifyGeneratedArtifacts` (it keeps
+      # the full artifact gate); the explicit task below is harmless duplication so
+      # the artifact aggregation stays visible in this job's command line.
       - name: Build (includes tests)
-        run: ./gradlew build --no-daemon --stacktrace
+        run: ./gradlew build :migration-tools:verifyGeneratedArtifacts --stacktrace
 
       - name: Retain raw JUnit XML
         if: ${{ always() }}
@@ -97,4 +178,3 @@ jobs:
             tools/localization/build/test-results/test/TEST-*.xml
           if-no-files-found: error
           retention-days: 7
-

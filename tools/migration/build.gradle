@@ -31,7 +31,14 @@ def verifyDrinkFluidCatalog = tasks.register('verifyDrinkFluidCatalog', JavaExec
     args 'verify', '--repo-root', rootProject.layout.projectDirectory.asFile.absolutePath
     onlyIf { drinkLegacySourceDirectory.isDirectory() }
 }
-tasks.named('check') { dependsOn verifyDrinkFluidCatalog }
+// `check` keeps the full artifact gate: the fast lane runs `:migration-tools:test`
+// directly, so this costs that lane nothing while preserving verification for every
+// other consumer of `check` (and therefore of the root `build`).
+tasks.named('check') {
+    // Task-name string, not the bare property: the task is registered further down,
+    // and a string dependency resolves lazily, so declaration order cannot matter.
+    dependsOn verifyDrinkFluidCatalog, 'verifyGeneratedArtifacts'
+}
 
 tasks.register('generateAlloyRules', JavaExec) {
     group = 'migration'
@@ -388,7 +395,16 @@ def verifyRuleMaterialSource = tasks.register('verifyRuleMaterialSource', JavaEx
     args legacyRootPath.get(), rootProject.layout.projectDirectory.asFile.absolutePath, 'verify'
 }
 
-tasks.named('check') {
+// Re-deriving every tracked artifact from the pinned legacy sources costs ~6.5 minutes
+// on a cold checkout. It is part of `check` (declared above), so `./gradlew check` and
+// the root `./gradlew build` - the gate the repository mandates - both detect stale
+// generated artifacts instead of relying on someone remembering a manual command.
+// The CI fast lane invokes explicit `test` tasks rather than `check`, which is the only
+// reason it does not pay this cost (see .github/workflows/ci.yml). Do not move this
+// task out of `check` to speed the gate up: the fast lane already bypasses it.
+tasks.register('verifyGeneratedArtifacts') {
+    group = 'verification'
+    description = 'Re-derives every tracked generated artifact from the pinned legacy sources.'
     dependsOn verifyAlloyRules, verifyLegacyInventory, verifyReviewedContent, verifyMaterialCatalog,
         verifyFormContentCatalog, verifyFluidCatalog, verifyEnergyTransportCoverCatalog,
         verifyMachineCatalog, verifyRecipeCatalog, verifyVanillaRecipeChanges,
@@ -397,6 +413,12 @@ tasks.named('check') {
         verifyHandlerRecipeRuleAudit,
         verifySemanticCoverage,
         verifyT128Triage, verifyRuleMaterialSource
+}
+
+// `build` depends on `check`; attaching the aggregation here restores the coverage
+// that moving it off `check` would otherwise have removed.
+tasks.named('build') {
+    dependsOn tasks.named('verifyGeneratedArtifacts')
 }
 
 tasks.withType(JavaCompile).configureEach {
