@@ -41,6 +41,24 @@ class SmallOreDropGuardTest {
     }
 
     @Test
+    void aProviderThatResolvesToAirFallsBackInsteadOfReturningAnAirStack() {
+        var unregistered = org.gt6modern.core.registry.NamespacedId.parse(
+            "gt6modern:not_a_registered_item");
+        assertEquals(Items.AIR,
+            net.minecraft.core.registries.BuiltInRegistries.ITEM.get(
+                net.minecraft.resources.ResourceLocation.parse(unregistered.toString())),
+            "fixture: the provider id must be unregistered in this test JVM");
+
+        ItemStack stack = SmallOreDropModifier.dropStack(
+            new SmallOreDrops.Drop(MaterialId.gt6Modern("copper"), DUST, 1),
+            java.util.Optional.of(unregistered));
+
+        assertNotNull(stack, "the catalog fallback must still produce a stack");
+        assertFalse(stack.is(Items.AIR),
+            "a provider that resolves to AIR must never become an AIR stack");
+    }
+
+    @Test
     void supportedDropStillResolvesToARealStack() {
         ItemStack stack = SmallOreDropModifier.dropStack(
             new SmallOreDrops.Drop(MaterialId.gt6Modern("copper"), DUST, 2));

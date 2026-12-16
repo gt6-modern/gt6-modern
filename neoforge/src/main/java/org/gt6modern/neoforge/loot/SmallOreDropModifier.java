@@ -152,9 +152,18 @@ public final class SmallOreDropModifier extends LootModifier {
     static ItemStack dropStack(SmallOreDrops.Drop drop) {
         MaterialId catalogMaterial = CatalogMaterialBindings.catalogId(drop.material());
         String formPath = drop.form().value().path();
+        return dropStack(drop, CatalogMaterialBindings.vanillaItem(catalogMaterial, formPath));
+    }
 
-        Optional<ResourceLocation> vanilla = CatalogMaterialBindings
-            .vanillaItem(catalogMaterial, formPath)
+    /**
+     * Package-private seam: {@code vanillaProvider} is normally the declaration from
+     * {@link CatalogMaterialBindings}; tests inject it to exercise an unregistered id.
+     */
+    static ItemStack dropStack(SmallOreDrops.Drop drop, Optional<org.gt6modern.core.registry.NamespacedId> vanillaProvider) {
+        MaterialId catalogMaterial = CatalogMaterialBindings.catalogId(drop.material());
+        String formPath = drop.form().value().path();
+
+        Optional<ResourceLocation> vanilla = vanillaProvider
             .map(provider -> ResourceLocation.parse(provider.toString()));
         if (vanilla.isPresent()) {
             Item item = BuiltInRegistries.ITEM.get(vanilla.get());
