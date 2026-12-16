@@ -162,7 +162,7 @@ public final class B02ToolManufacturingRecipeProvider implements DataProvider {
         tachometerKeys.add("C", binding(redstone));
         tachometer.add("key", tachometerKeys);
         tachometer.add("result", result("gt6modern:standalone_multi_item_random_tools_10004"));
-        return CompletableFuture.allOf(bronzePressRecipe(cache), bronzeWiremillRecipe(cache), lvCannerRecipe(cache), brickBurningBoxRecipe(cache), hotFluidGeneratorRecipes(cache), liquidMotorRecipes(cache), leadTableRecipes(cache), electricalRecipes(cache), thermometerRecipe(cache), mortarRecipes(cache), save(cache, "handheld_tachometer", tachometer), save(cache, "stone_hardhammer", stone),
+        return CompletableFuture.allOf(copperCircuitWiringRecipe(cache), bronzePressRecipe(cache), bronzeWiremillRecipe(cache), lvCannerRecipe(cache), brickBurningBoxRecipe(cache), hotFluidGeneratorRecipes(cache), liquidMotorRecipes(cache), leadTableRecipes(cache), electricalRecipes(cache), thermometerRecipe(cache), mortarRecipes(cache), save(cache, "handheld_tachometer", tachometer), save(cache, "stone_hardhammer", stone),
             save(cache, "iron_hammer_head", head), save(cache, "iron_hardhammer", iron),
             save(cache, "stone_anvil", anvil), save(cache, "flint_knife", knife),
             save(cache, "iron_file_head", fileHead), save(cache, "iron_file", file),
@@ -282,6 +282,23 @@ public final class B02ToolManufacturingRecipeProvider implements DataProvider {
             save(cache, "lead_screw", screw), save(cache, "lead_advanced_crafting_table", table));
     }
 
+
+    private CompletableFuture<?> copperCircuitWiringRecipe(CachedOutput cache) {
+        var recipe = shaped("src/main/java/gregtech/items/MultiItemTechnological.java", 571,
+            "CR.shaped", List.of("WWW", "WxW", "WWW"), false);
+        var keys = new JsonObject();
+        var copperWires = new JsonArray();
+        for (var member : RuleMaterialProfiles.members("Cu")) {
+            var material = member.materialId();
+            CatalogRecipeFormResolver.resolve(material, "wire_fine", 1).ifPresent(wire ->
+                copperWires.add(material(material.value().path(), "wire_fine").get("ingredient")));
+        }
+        keys.add("W", binding(copperWires));
+        keys.add("x", tool("craftingToolWireCutter"));
+        recipe.add("key", keys);
+        recipe.add("result", result("gt6modern:standalone_multi_item_technological_30001"));
+        return save(cache, "copper_circuit_wiring_30001", recipe);
+    }
 
     private CompletableFuture<?> bronzePressRecipe(CachedOutput cache) {
         var recipe = shaped("src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java", 1425,
