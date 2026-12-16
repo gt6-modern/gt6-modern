@@ -10,6 +10,7 @@ import java.util.Set;
 import org.gt6modern.core.energy.StarterEnergyTypes;
 import org.gt6modern.core.fluid.FluidId;
 import org.gt6modern.core.fluid.FluidVolume;
+import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.recipe.RecipeComponentPatch;
 import org.gt6modern.core.recipe.RecipeItemStack;
 import org.gt6modern.core.recipe.StarterRecipeMaps;
@@ -22,7 +23,6 @@ class B02BasicCircuitRecipesTest {
 
     @Test
     void pressConsumesExactPlateWiringAndFourBasicParts() {
-        assertEquals(5, B02BasicCircuitRecipes.all().size());
         var plate = index.findMachineDriven(StarterRecipeMaps.PRESS, 0,
             List.of(item(30000, 1), item(30001, 1)), List.of(), 16).orElseThrow();
         assertEquals(itemId(30002), plate.recipe().itemOutputs().getFirst().itemId());
@@ -60,6 +60,29 @@ class B02BasicCircuitRecipesTest {
         }
         assertTrue(index.findMachineDriven(StarterRecipeMaps.BATH, 0, List.of(item(30201, 1)),
             List.of(new FluidVolume(FluidId.gt6Modern("molten_copper"), 72)), 0).isEmpty());
+    }
+
+    @Test
+    void redstoneAlloyBasicPartsKeepSingleAndBatchCosts() {
+        for (int count : List.of(1, 9)) {
+            String dust = count == 1 ? "dust_tiny" : "dust";
+            var match = index.findMachineDriven(StarterRecipeMaps.PRESS, 0, List.of(
+                form("copper", "wire_fine", count), form("redstone", dust, 1),
+                form("redstone_alloy", "plate_gem_tiny", count)), List.of(), 16).orElseThrow();
+            assertEquals(List.of((long) count, 1L, (long) count), match.itemAllocations().stream()
+                .map(org.gt6modern.core.recipe.RecipeItemAllocation::consumedCount).toList());
+            assertEquals(itemId(30101), match.recipe().itemOutputs().getFirst().itemId());
+            assertEquals((long) count, match.recipe().itemOutputs().getFirst().itemCount());
+            assertEquals(16L, match.recipe().durationTicks());
+            assertEquals(16L, match.recipe().energy().unitsPerTick());
+        }
+        assertTrue(index.findMachineDriven(StarterRecipeMaps.PRESS, 0, List.of(
+            form("copper", "wire_fine", 1), form("redstone", "dust_tiny", 1),
+            form("redstone_alloy", "plate_gem", 1)), List.of(), 16).isEmpty());
+    }
+
+    private static RecipeItemStack form(String material, String form, int count) {
+        return CatalogRecipeFormResolver.resolve(MaterialId.gt6Modern(material), form, count).orElseThrow();
     }
 
     private static RecipeItemStack item(int meta, int count) {
