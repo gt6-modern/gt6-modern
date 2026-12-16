@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.neoforge.machine;
 
+import org.gt6modern.neoforge.gametest.GameTestAssertions;
 import java.lang.reflect.Field;
 import java.util.Comparator;
 import java.util.HashSet;
@@ -453,7 +454,7 @@ public final class B04ForwardedSensorLifecycleGameTests {
         .thenExecute(() -> {
             for (int i = 0; i < fs.length; i++) {
                 frozenPanel[i] = panel(fs[i].sensor);
-                frozenRaw[i] = fs[i].sensor.sensorReading().orElseThrow();
+                frozenRaw[i] = GameTestAssertions.present(fs[i].sensor.sensorReading(), "B04ForwardedSensorLifecycleGameTests.java:456: fs[i].sensor.sensorReading()");
                 fs[i].drop(missing[i]);
             }
         })
@@ -697,7 +698,7 @@ public final class B04ForwardedSensorLifecycleGameTests {
         helper.startSequence().thenIdle(5).thenWaitUntil(() -> {
             for (int i = 0; i < 2; i++) require(controlledTick(fs[i].sensor), "loaded direct samples");
             expect(fs[0].sensor, 15, 15);
-            require(fs[1].sensor.sensorReading().orElseThrow().value() > 0, "direct thermometer nonzero");
+            require(GameTestAssertions.present(fs[1].sensor.sensorReading(), "B04ForwardedSensorLifecycleGameTests.java:700: fs[1].sensor.sensorReading()").value() > 0, "direct thermometer nonzero");
         })
         .thenExecute(() -> {
             for (int i = 0; i < 2; i++) {
@@ -706,7 +707,7 @@ public final class B04ForwardedSensorLifecycleGameTests {
                     controlledTick(f.sensor);
                 }
                 saved[i] = panel(f.sensor);
-                raw[i] = f.sensor.sensorReading().orElseThrow();
+                raw[i] = GameTestAssertions.present(f.sensor.sensorReading(), "B04ForwardedSensorLifecycleGameTests.java:709: f.sensor.sensorReading()");
                 require(f.sensor.sensorState().redstone() == 15, "nonzero preserved signal");
                 f.drop(f.relayChunk);
             }
@@ -740,7 +741,7 @@ public final class B04ForwardedSensorLifecycleGameTests {
             for (int i = 0; i < 2; i++) {
                 require(dirty[i][0] > 0, "natural host resumed");
                 require(fs[i].sensor.observedServerTicks() > 0, "real block ticks");
-                require(raw[i].equals(fs[i].sensor.sensorReading().orElseThrow()), "live direct source read");
+                require(raw[i].equals(GameTestAssertions.present(fs[i].sensor.sensorReading(), "B04ForwardedSensorLifecycleGameTests.java:743: fs[i].sensor.sensorReading()")), "live direct source read");
             }
         })
         .thenExecuteFor(8, () -> {
