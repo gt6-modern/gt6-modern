@@ -6,8 +6,6 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.core.RegistryAccess;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.world.item.enchantment.Enchantments;
 import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.worldgen.SurfaceRockHarvest;
 import org.gt6modern.neoforge.item.MaterialFormStacks;
@@ -45,11 +43,7 @@ public final class NetherRackDrops {
         int fortuneLevel,
         RandomSource random
     ) {
-        Objects.requireNonNull(random, "random");
-        if (fortuneLevel < 0) {
-            throw new IllegalArgumentException("Fortune level must not be negative");
-        }
-        return breakStack(variant, fortuneLevel, random.nextInt(1 + fortuneLevel));
+        return breakStack(variant, fortuneLevel, GroundIndicatorDrops.roll(random, fortuneLevel));
     }
 
     /** Deterministic seam for legacy {@code 1 + rng(1 + Fortune)}. */
@@ -65,11 +59,7 @@ public final class NetherRackDrops {
     }
 
     public static int fortuneLevel(ItemStack tool, RegistryAccess registryAccess) {
-        Objects.requireNonNull(tool, "tool");
-        Objects.requireNonNull(registryAccess, "registryAccess");
-        var fortune = registryAccess.lookupOrThrow(Registries.ENCHANTMENT)
-            .getOrThrow(Enchantments.FORTUNE);
-        return tool.getEnchantmentLevel(fortune);
+        return GroundIndicatorDrops.fortuneLevel(tool, registryAccess);
     }
 
     public static ItemStack stack(NetherRackVariant variant, int count) {

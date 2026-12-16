@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.neoforge.transport;
 
+import org.gt6modern.neoforge.gametest.GameTestAssertions;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.Comparator;
@@ -344,12 +345,12 @@ public class B04FluidPipeThermalLifecycleGameTests {
                 .thenIdle(5)
                 .thenExecute(() -> {
                     f.source.fluidPipeRuntime().tickServer(f.level, f.source);
-                    SensorReading sr = f.source.fluidPipeTemperatureReading().orElseThrow();
+                    SensorReading sr = GameTestAssertions.present(f.source.fluidPipeTemperatureReading(), "B04FluidPipeThermalLifecycleGameTests.java:347: f.source.fluidPipeTemperatureReading()");
                     require(new SensorReading(STEAM_KELVIN, STEAM_MAX).equals(sr), "source reading must be steam max");
                     require(sampleControlled(f.sensor), "sensor must be controlled (1)");
                     require(sampleControlled(f.sensor), "sensor must be controlled (2)");
                     require(sampleControlled(f.sensor), "sensor must be controlled (3)");
-                    SensorReading raw = f.sensor.sensorReading().orElseThrow();
+                    SensorReading raw = GameTestAssertions.present(f.sensor.sensorReading(), "B04FluidPipeThermalLifecycleGameTests.java:352: f.sensor.sensorReading()");
                     require(sr.equals(raw), "sensor reading must equal source reading");
                     require(f.sensor.sensorState().currentValue() == 373L, "current value must be 373");
                     require(f.sensor.sensorState().redstone() == 15, "redstone must be 15");
@@ -387,7 +388,7 @@ public class B04FluidPipeThermalLifecycleGameTests {
                     int before = f.sensor.sensorState().averagingIndex();
                     require(sampleControlled(f.sensor), "sensor must be controlled after reload");
                     require(f.sensor.sensorState().averagingIndex() == (before + 1) % 3, "averaging index must advance by one");
-                    SensorReading raw = f.sensor.sensorReading().orElseThrow();
+                    SensorReading raw = GameTestAssertions.present(f.sensor.sensorReading(), "B04FluidPipeThermalLifecycleGameTests.java:390: f.sensor.sensorReading()");
                     require(raw.value() == 373L, "raw value must be 373");
                     require(raw.max() == 1696L, "raw max must be 1696");
                     require(f.sensor.sensorState().redstone() == 15, "redstone must be 15 after reload");
@@ -536,7 +537,7 @@ public static void relayNonFull(GameTestHelper helper) {
                     require(sampleControlled(f.sensor), "sensor must be controlled (1)");
                     require(sampleControlled(f.sensor), "sensor must be controlled (2)");
                     require(sampleControlled(f.sensor), "sensor must be controlled (3)");
-                    SensorReading raw = f.sensor.sensorReading().orElseThrow();
+                    SensorReading raw = GameTestAssertions.present(f.sensor.sensorReading(), "B04FluidPipeThermalLifecycleGameTests.java:539: f.sensor.sensorReading()");
                     require(new SensorReading(373L, 1696L).equals(raw), "raw reading must be 373/1696");
                     require(f.sensor.sensorState().currentValue() == 373L, "current value must be 373");
                     require(f.sensor.sensorState().redstone() == 15, "redstone must be 15");

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.neoforge.transport;
 
+import org.gt6modern.neoforge.gametest.GameTestAssertions;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -82,14 +83,14 @@ public final class B04FluidPipeContactGameTests {
         }
         if (protection.equals("resistance")) cow.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE, 200));
         h.startSequence().thenIdle(3).thenExecute(() -> {
-            long k = pipe.fluidPipeTemperatureReading().orElseThrow().value();
+            long k = GameTestAssertions.present(pipe.fluidPipeTemperatureReading(), "B04FluidPipeContactGameTests.java:85: pipe.fluidPipeTemperatureReading()").value();
             require(cold ? k < 260 : k == 373, "real thermal observation");
             enter(cow);
         }).thenIdle(2).thenExecute(() -> {
             boolean protectedContact = !protection.equals("none") && !protection.equals("partial") || !pipe.definition().hasFlag("CONTACT_DAMAGE");
             float lost = cow.getMaxHealth() - cow.getHealth();
             require(protectedContact ? lost == 0 : lost > 0, "contact protection/damage: " + protection + " lost=" + lost);
-            if (!protectedContact && protection.equals("none")) require(Math.abs(lost - expected(pipe.fluidPipeTemperatureReading().orElseThrow().value())) < .001, "actual contact magnitude " + lost);
+            if (!protectedContact && protection.equals("none")) require(Math.abs(lost - expected(GameTestAssertions.present(pipe.fluidPipeTemperatureReading(), "B04FluidPipeContactGameTests.java:92: pipe.fluidPipeTemperatureReading()").value())) < .001, "actual contact magnitude " + lost);
             require(pipe.fluidHandler(Direction.UP).getFluidInTank(0).getAmount() == 100, "contact preserves fluid");
             cow.discard();
         }).thenSucceed();

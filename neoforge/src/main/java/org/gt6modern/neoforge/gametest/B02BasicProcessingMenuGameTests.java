@@ -53,6 +53,177 @@ public final class B02BasicProcessingMenuGameTests {
     public void existingInputMergeSurvivesPhysicalChunkReload(GameTestHelper helper){
         persistenceTransfer(helper,false,new BlockPos(48736,200,48736));
     }
+
+
+    @GameTest(template=B02ToolManufacturingGameTests.TEMPLATE, timeoutTicks=1500)
+    public void craftPlaceAndRunLvCanner(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var player = B02CraftingResultSelectionGameTests.realPlayer(helper);
+        var table = helper.absolutePos(new BlockPos(1, 1, 1));
+        level.setBlockAndUpdate(table, Blocks.CRAFTING_TABLE.defaultBlockState());
+        player.setPos(table.getCenter().add(1, 0, 0));
+        player.gameMode.useItemOn(player, level, ItemStack.EMPTY, InteractionHand.MAIN_HAND,
+            new BlockHitResult(table.getCenter(), Direction.UP, table, false));
+        check(player.containerMenu instanceof net.minecraft.world.inventory.CraftingMenu,
+            "could not open the actual crafting table");
+        var menu = (net.minecraft.world.inventory.CraftingMenu) player.containerMenu;
+        var wrench = toolFixture(helper, "iron_wrench");
+        var hammer = toolFixture(helper, "iron_hardhammer");
+        // Vanilla may shrink the original ItemStack instances on the paid take.
+        long beforeWrench = toolWear(wrench, "initial wrench");
+        long beforeHammer = toolWear(hammer, "initial hardhammer");
+        var pipe = item("transport/fluid_pipe/26160");
+        var pump = item("standalone_multi_item_technological_12021");
+        var grid = List.of(wrench, pipe, hammer, pump,
+            material(helper, "steel_galvanized", "casing_machine", 1), pump.copy(),
+            item("standalone_multi_item_technological_30306"), pipe.copy(), item("transport/electric_wire/28050"));
+        for (int i = 0; i < grid.size(); i++) menu.getSlot(i + 1).set(grid.get(i));
+        check(menu.getSlot(0).getItem().isEmpty(), "bare tin wire was accepted as insulated cable");
+        menu.getSlot(9).set(item("transport/electric_cable/28066"));
+        var machine = item("machine/basic_processing/20161");
+        check(!machine.isEmpty() && ItemStack.matches(menu.getSlot(0).getItem(), machine),
+            "source inputs did not preview the exact LV canner");
+        menu.clicked(0, 0, ClickType.PICKUP, player);
+        var paid = menu.getCarried();
+        check(ItemStack.matches(paid, machine), "paid menu take did not produce one LV canner");
+        menu.setCarried(ItemStack.EMPTY);
+        check(toolWear(menu.getSlot(1).getItem(), "wrench remainder") > beforeWrench,
+            "wrench did not pay wear");
+        check(toolWear(menu.getSlot(3).getItem(), "hardhammer remainder") > beforeHammer,
+            "hardhammer did not pay wear");
+        for (int i : new int[] {2, 4, 5, 6, 7, 8, 9}) {
+            check(menu.getSlot(i).getItem().isEmpty(), "assembly did not consume input slot " + i);
+        }
+        player.closeContainer();
+        var pos = helper.absolutePos(new BlockPos(3, 1, 3));
+        level.setBlockAndUpdate(pos.below(), Blocks.STONE.defaultBlockState());
+        player.setPos(pos.getCenter().add(2, 0, 0));
+        player.setItemInHand(InteractionHand.MAIN_HAND, paid);
+        var hit = new BlockHitResult(pos.below().getCenter().add(0, .5, 0), Direction.UP, pos.below(), false);
+        check(paid.getItem() instanceof net.minecraft.world.item.BlockItem block
+            && block.place(new net.minecraft.world.item.context.BlockPlaceContext(
+                player, InteractionHand.MAIN_HAND, paid, hit)).consumesAction()
+            && player.getMainHandItem().isEmpty(), "could not place and spend the crafted machine");
+        new Job(helper, "canner", 0, List.of(item("standalone_multi_item_technological_11000")),
+            List.of(B02AdvancedManufacturingGameTests.fluid("heliumneon", 1000)), false, false, pos, true, player).start();
+    }
+
+    private static ItemStack toolFixture(GameTestHelper helper, String recipe) {
+        var level = helper.getLevel();
+        return level.getRecipeManager().byKey(ResourceLocation.parse("gt6modern:b02/" + recipe))
+            .orElseThrow(() -> new GameTestAssertException("missing source tool recipe " + recipe))
+            .value().getResultItem(level.registryAccess()).copy();
+    }
+
+    private static long toolWear(ItemStack tool, String role) {
+        return org.gt6modern.neoforge.machine.tool.ToolItemStateAdapter.read(tool)
+            .orElseThrow(() -> new GameTestAssertException("missing tool state: " + role)).damage();
+    }
+    private static final BlockPos RESTART_CANNER = new BlockPos(163, -57, 3);
+    private static final ResourceLocation RESTART_CHECKPOINT =
+        ResourceLocation.fromNamespaceAndPath("gt6modern", "b02_canner_restart_test");
+    private static final String RESTART_PROCESS = java.util.UUID.randomUUID().toString();
+
+    @GameTest(template=B02ToolManufacturingGameTests.TEMPLATE,timeoutTicks=1500,manualOnly=true)
+    public void preparePaidCannerForServerRestart(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var storage = level.getServer().getCommandStorage();
+        check(storage.get(RESTART_CHECKPOINT).isEmpty(), "use a fresh test world for canner prepare");
+        var chunk = new net.minecraft.world.level.ChunkPos(RESTART_CANNER);
+        level.setChunkForced(chunk.x, chunk.z, true);
+        check(level.isEmptyBlock(RESTART_CANNER), "canner restart fixture position is occupied");
+        var job = restartCanner(helper, false);
+        helper.startSequence().thenIdle(2).thenExecute(job::open).thenWaitUntil(() -> {
+            // A just-forced chunk may load its block entity before the machine gets a server tick.
+            check(job.menu.getSlot(0).mayPlace(job.inputs.getFirst()), "waiting for canner input admission");
+        }).thenExecute(() -> {
+            job.supply();
+            long rate = job.match.recipe().energy().unitsPerTick();
+            check(rate > 0 && job.match.recipe().durationTicks() > 1, "requires a multi-tick paid recipe");
+            check(job.offer(rate) == rate, "failed to supply only the first paid tick");
+        }).thenWaitUntil(() -> {
+            var runtime = job.host.basicProcessing();
+            var state = runtime.state();
+            check(state.phase() == ProcessingPhase.PROCESSING && state.progressTicks() == 1
+                && runtime.energyBuffer().storedUnits() == 0, "waiting for exactly one paid tick");
+            var marker = new net.minecraft.nbt.CompoundTag();
+            marker.putString("phase", "prepared");
+            marker.putString("process", RESTART_PROCESS);
+            marker.putString("run", java.util.UUID.randomUUID().toString());
+            marker.putString("recipe", state.selectedRecipeId().orElseThrow(
+                () -> new GameTestAssertException("missing admitted recipe")).toString());
+            marker.putLong("paid", job.match.recipe().energy().unitsPerTick());
+            storage.set(RESTART_CHECKPOINT, marker);
+            job.player.closeContainer();
+            com.mojang.logging.LogUtils.getLogger().info("B02_CANNER_RESTART_PREPARED run={} process={}",
+                marker.getString("run"), RESTART_PROCESS);
+        }).thenSucceed();
+    }
+
+    @GameTest(template=B02ToolManufacturingGameTests.TEMPLATE,timeoutTicks=1500,manualOnly=true)
+    public void resumePaidCannerAfterServerRestart(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var storage = level.getServer().getCommandStorage();
+        var marker = storage.get(RESTART_CHECKPOINT);
+        check("prepared".equals(marker.getString("phase")) && !marker.getString("run").isEmpty()
+            && !marker.getString("process").isEmpty() && !RESTART_PROCESS.equals(marker.getString("process")),
+            "requires a prepared checkpoint from an independent server");
+        // The vanilla GameTest runner unforces every chunk at the end of the prepare batch.
+        var chunk = new net.minecraft.world.level.ChunkPos(RESTART_CANNER);
+        level.setChunkForced(chunk.x, chunk.z, true);
+        var job = restartCanner(helper, true);
+        var runtime = job.host.basicProcessing();
+        var state = runtime.state();
+        long rate = job.match.recipe().energy().unitsPerTick();
+        long total = rate * job.match.recipe().durationTicks();
+        check(state.phase() == ProcessingPhase.PROCESSING && state.progressTicks() == 1
+            && state.selectedRecipeId().map(id -> id.toString().equals(marker.getString("recipe"))).orElse(false)
+            && runtime.energyBuffer().storedUnits() == 0 && marker.getLong("paid") == rate,
+            "saved job, recipe, or completed payment was not restored");
+        job.open();
+        for (int slot = 12; slot < 24; slot++) {
+            check(job.menu.getSlot(slot).getItem().isEmpty(), "saved world already contains output");
+            runtime.inventory().setStackInSlot(slot, new ItemStack(Items.DIRT, 64));
+        }
+        check(job.offer(total - rate) == total - rate, "remaining payment rejected");
+        helper.startSequence().thenWaitUntil(() -> {
+            check(runtime.state().phase() == ProcessingPhase.OUTPUT_BLOCKED, "waiting for blocked completion");
+        }).thenExecute(() -> {
+            for (int slot = 12; slot < 24; slot++) {
+                check(job.menu.getSlot(slot).getItem().is(Items.DIRT), "output overwrote a blocker");
+                check(!job.menu.quickMoveStack(job.player, slot).isEmpty()
+                    && job.menu.getSlot(slot).getItem().isEmpty(), "failed to remove output blocker");
+            }
+            job.player.getInventory().clearContent();
+        }).thenWaitUntil(() -> {
+            check(ItemStack.matches(job.expected, job.menu.getSlot(12).getItem()), "waiting for exact paid output");
+        }).thenExecute(() -> {
+            check(runtime.energyBuffer().storedUnits() == 0
+                && runtime.inventory().getStackInSlot(0).isEmpty(), "energy or input conservation failed");
+            for (int tank = 0; tank < 6; tank++) {
+                check(runtime.fluids().inputView().getFluidInTank(tank).isEmpty(), "fluid payment not consumed");
+            }
+            check(!job.menu.quickMoveStack(job.player, 12).isEmpty(), "could not take paid output");
+        }).thenIdle(5).thenExecute(() -> {
+            check(job.player.getInventory().countItem(job.expected.getItem()) == job.expected.getCount()
+                && job.menu.getSlot(12).getItem().isEmpty()
+                && job.menu.quickMoveStack(job.player, 12).isEmpty(), "paid job produced duplicate output");
+            job.player.closeContainer();
+            marker.putString("phase", "verified");
+            marker.putString("verify_process", RESTART_PROCESS);
+            storage.set(RESTART_CHECKPOINT, marker);
+            com.mojang.logging.LogUtils.getLogger().info("B02_CANNER_RESTART_VERIFIED run={} prepare={} verify={}",
+                marker.getString("run"), marker.getString("process"), RESTART_PROCESS);
+            level.removeBlock(RESTART_CANNER, false);
+            level.setChunkForced(chunk.x, chunk.z, false);
+        }).thenSucceed();
+    }
+
+    private static Job restartCanner(GameTestHelper helper, boolean restore) {
+        return new Job(helper, "canner", 0, List.of(item("standalone_multi_item_technological_11000")),
+            List.of(B02AdvancedManufacturingGameTests.fluid("heliumneon", 1000)), false, false,
+            RESTART_CANNER, restore);
+    }
     private static void persistenceTransfer(GameTestHelper helper,boolean output,BlockPos pos){
         var level=helper.getLevel();var cache=level.getChunkSource();
         var chunkPos=new net.minecraft.world.level.ChunkPos(pos);
@@ -127,6 +298,12 @@ public final class B02BasicProcessingMenuGameTests {
         long offered;
         boolean reloaded,unblocked;
         Job(GameTestHelper helper,String map,int selector,List<ItemStack> inputs,List<FluidVolume> fluids,boolean roundtrip,boolean transfers){
+            this(helper,map,selector,inputs,fluids,roundtrip,transfers,helper.absolutePos(new BlockPos(3,1,3)),false);
+        }
+        private Job(GameTestHelper helper,String map,int selector,List<ItemStack> inputs,List<FluidVolume> fluids,boolean roundtrip,boolean transfers,BlockPos pos,boolean restore){
+            this(helper,map,selector,inputs,fluids,roundtrip,transfers,pos,restore,B02CraftingResultSelectionGameTests.realPlayer(helper));
+        }
+        private Job(GameTestHelper helper,String map,int selector,List<ItemStack> inputs,List<FluidVolume> fluids,boolean roundtrip,boolean transfers,BlockPos pos,boolean restore,ServerPlayer player){
             this.helper=helper;this.inputs=inputs;this.fluids=fluids;this.roundtrip=roundtrip;this.transfers=transfers;
             var adapter=new ItemStackRecipeAdapter();
             var nativeInputs=inputs.stream().map(s->adapter.toRecipeInput(s,helper.getLevel().registryAccess()).orElseThrow()).toList();
@@ -136,10 +313,13 @@ public final class B02BasicProcessingMenuGameTests {
                 var c=BasicProcessingConfig.fromCatalog(row);long rate=match.recipe().energy().unitsPerTick();
                 return c.recipeMapId().equals(match.recipe().recipeMapId())&&c.efficiencyBasisPoints()==10000&&(rate==0||c.minimumInputUnits()<=rate&&c.maximumInputUnits()>=rate);
             }).findFirst().orElseThrow();
-            pos=helper.absolutePos(new BlockPos(3,1,3));
-            helper.getLevel().setBlockAndUpdate(pos,Gt6Blocks.machineBlocks().get(ResourceLocation.parse(entry.id().toString())).get().defaultBlockState());
+            this.pos=pos;
+            var block=Gt6Blocks.machineBlocks().get(ResourceLocation.parse(entry.id().toString())).get();
+            if(!restore)helper.getLevel().setBlockAndUpdate(pos,block.defaultBlockState());
+            check(helper.getLevel().getBlockState(pos).is(block)
+                && helper.getLevel().getBlockEntity(pos) instanceof MachineBlockEntity,"expected catalog machine at fixture position");
             host=(MachineBlockEntity)helper.getLevel().getBlockEntity(pos);
-            player=B02CraftingResultSelectionGameTests.realPlayer(helper);player.setGameMode(GameType.SURVIVAL);player.setPos(pos.getX()+2,pos.getY(),pos.getZ());
+            this.player=player;player.setGameMode(GameType.SURVIVAL);player.setPos(pos.getX()+2,pos.getY(),pos.getZ());
         }
         void open(){
             player.setItemInHand(InteractionHand.MAIN_HAND,ItemStack.EMPTY);
@@ -150,6 +330,10 @@ public final class B02BasicProcessingMenuGameTests {
         void start(){helper.runAfterDelay(2,()->{
             open();
             if(transfers)transferChecks();
+            supply();
+            poll();
+        });}
+        void supply(){
             host.basicProcessing().setRecipeSelector(match.recipe().selector());
             for(int i=0;i<inputs.size();i++){
                 menu.setCarried(inputs.get(i).copy());menu.clicked(i,0,ClickType.PICKUP,player);
@@ -166,8 +350,7 @@ public final class B02BasicProcessingMenuGameTests {
                 check(menu.quickMoveStack(player,24).isEmpty()&&menu.getCarried().isEmpty(),"ghost fluid extracted");
                 check(host.basicProcessing().fluids().inputView().getFluidInTank(0).getAmount()==fluids.getFirst().amountMb(),"ghost clicks changed tank");
             }
-            poll();
-        });}
+        }
         void transferChecks(){
             // Declared inventory-capacity fixtures; these are inputs/blockers, never recipe outputs.
             menu.setCarried(new ItemStack(Items.ROTTEN_FLESH,64));menu.clicked(0,0,ClickType.PICKUP,player);
@@ -187,15 +370,22 @@ public final class B02BasicProcessingMenuGameTests {
             player.setPos(pos.getX()+2,pos.getY(),pos.getZ());
             player.setGameMode(GameType.SPECTATOR);check(!menu.stillValid(player),"spectator menu valid");player.setGameMode(GameType.SURVIVAL);
         }
+        long offer(long units){
+            var runtime=host.basicProcessing();
+            for(var side:Direction.values()){
+                var energy=helper.getLevel().getCapability(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,pos,side);
+                if(energy==null)continue;
+                long size=runtime.energyBuffer().family().sizeIrrelevant()?1:match.recipe().energy().unitsPerTick();
+                var result=energy.receive(new EnergyPacket(energy.energyType(),size,units/size),false);
+                check(!result.overcharged(),"source-sized energy overcharge");
+                return result.acceptedPackets()*size;
+            }
+            return 0;
+        }
         void poll(){
             var runtime=host.basicProcessing();
             long total=match.recipe().durationTicks()*match.recipe().energy().unitsPerTick();
-            if(offered<total)for(var side:Direction.values()){
-                var energy=helper.getLevel().getCapability(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,pos,side);if(energy==null)continue;
-                long size=runtime.energyBuffer().family().sizeIrrelevant()?1:match.recipe().energy().unitsPerTick();
-                var result=energy.receive(new EnergyPacket(energy.energyType(),size,(total-offered)/size),false);
-                check(!result.overcharged(),"source-sized energy overcharge");offered+=result.acceptedPackets()*size;break;
-            }
+            if(offered<total)offered+=offer(total-offered);
             menu.broadcastChanges();
             check(menu.progressTicks()==runtime.state().progressTicks()&&menu.durationTicks()==runtime.state().durationTicks()&&menu.storedEnergy()==runtime.energyBuffer().storedUnits()&&menu.phase()==runtime.state().phase()&&menu.recipeSelector()==runtime.recipeSelector(),"menu runtime sync");
             if(roundtrip&&!reloaded&&runtime.state().progressTicks()>0){

@@ -6,5 +6,78 @@
     "stale-expectation": "the test still describes legacy behaviour that was deliberately changed",
     "environment": "the fixture cannot run in the lane that produced the report"
   },
-  "entries": []
+  "entries": [
+    {
+      "testId": "independentrestartfinishesrealfurnaceandusesacquiredtoolsonce",
+      "message": "requires prepared world in a different JVM",
+      "attribution": "environment",
+      "note": "Restart test: needs a prepared world handed over from a previous JVM; the single-JVM GameTest lane has none."
+    },
+    {
+      "testId": "independentrestartfinishesredstonecrystalandcutstinyplates",
+      "message": "requires same checkpoint in independent JVM",
+      "attribution": "environment",
+      "note": "Restart test: needs the same checkpoint in an independent JVM; the single-JVM lane cannot start a second process."
+    },
+    {
+      "testId": "manufacturedtowerminesnaturalbedrockwithoutduplicateoutput",
+      "message": "requires ordinary natural world seed602214076000, not a flat GameTest world",
+      "attribution": "environment",
+      "note": "Needs a naturally generated world with a fixed seed; GameTest runs in a flat structure world."
+    },
+    {
+      "testId": "preparemanufactureddrillrestartafteractualchunkeviction",
+      "message": "requires ordinary natural world seed602214076000, not a flat GameTest world",
+      "attribution": "environment",
+      "note": "Needs a naturally generated world with a fixed seed; GameTest runs in a flat structure world."
+    },
+    {
+      "testId": "verifyaxlerestartandremove",
+      "message": "restart needs independent process A/B",
+      "attribution": "environment",
+      "note": "Restart test: requires two independent server processes (A/B); only one JVM exists in this lane."
+    },
+    {
+      "testId": "verifygearboxrestartnotransientreplay",
+      "message": "restart marker missing",
+      "attribution": "environment",
+      "note": "Restart test: looks for the marker file written by a previous server process; none exists in the single-JVM lane."
+    },
+    {
+      "testId": "verifyhotfluidgeneratordistinctprocessrestart",
+      "message": "distinct JVM required",
+      "attribution": "environment",
+      "note": "Restart test: requires a distinct JVM; only one runs here."
+    },
+    {
+      "testId": "verifyliquidmotordistinctprocessrestart",
+      "message": "restart marker missing",
+      "attribution": "environment",
+      "note": "Restart test: looks for the marker file written by a previous server process; none exists in the single-JVM lane."
+    },
+    {
+      "testId": "verifymanufactureddrillindependentrestartcontinuesexactlyonce",
+      "message": "restart must reuse prepared natural world",
+      "attribution": "environment",
+      "note": "Restart test: requires reusing a natural world prepared outside this lane."
+    },
+    {
+      "testId": "verifysecondaxlerestartnoreplay",
+      "message": "restart marker missing",
+      "attribution": "environment",
+      "note": "Restart test: looks for the marker file written by a previous server process; none exists in the single-JVM lane."
+    },
+    {
+      "testId": "verifysecondturbinerestartnoreplay",
+      "message": "requires distinct A/B/C processes",
+      "attribution": "environment",
+      "note": "Restart test: requires three independent server processes (A/B/C)."
+    },
+    {
+      "testId": "verifyturbinerestartandremove",
+      "message": "requires distinct process A/B",
+      "attribution": "environment",
+      "note": "Restart test: requires two independent server processes (A/B)."
+    }
+  ]
 }

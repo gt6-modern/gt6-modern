@@ -1,0 +1,42 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "W": {
+      "ingredient": [
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:copper"
+          },
+          "items": "gt6modern:form_wire_fine"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:annealed_copper"
+          },
+          "items": "gt6modern:form_wire_fine"
+        }
+      ]
+    },
+    "x": {
+      "tool": "craftingToolWireCutter"
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "WWW",
+    "WxW",
+    "WWW"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:standalone_multi_item_technological_30001"
+  },
+  "source": {
+    "legacyLines": "571",
+    "legacyPath": "src/main/java/gregtech/items/MultiItemTechnological.java",
+    "legacySymbol": "CR.shaped",
+    "sourceEntryKey": "source/src/main/java/gregtech/items/MultiItemTechnological.java#L571#CR.shaped@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}
