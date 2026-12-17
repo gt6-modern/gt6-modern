@@ -52,6 +52,10 @@ independent later real-multiplayer acceptance task (2026-10-18), outside
 implementation-package completion; see the active plan for its boundary.
 Claim work only in the current
 board at the top of [`docs/COORDINATION/CLAIMS.md`](docs/COORDINATION/CLAIMS.md).
+The board file holds only the claim rules and the 14 current package rows; a
+row links to its stage-window file under `docs/COORDINATION/windows/`. Do not
+inline a path list in a board table cell: stage registrations and exact path
+lists go in the package's window file, and the board row links to it.
 
 The old forty `P12-*` packages, 32–50 package-count rule, 3/5/10-task batches,
 and micro-slices are historical evidence, not additional claimable tasks.

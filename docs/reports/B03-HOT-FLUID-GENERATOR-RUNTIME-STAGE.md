@@ -313,7 +313,7 @@ records this bounded coexistence and its convergence trigger: before a third
 copy or synchronized correction, register a joint exact window and regress both
 hosts. It does not authorize a current framework or shared-loader refactor.
 
-The parent coordinated the [docs-only supplement](../COORDINATION/CLAIMS.md#b03-hotmotor-cover-prevalidation-decision-supplement--2026-10-30)
+The parent coordinated the [docs-only supplement](../COORDINATION/windows/B03.md#b03-hotmotor-cover-prevalidation-decision-supplement--2026-10-30)
 after B04 froze #562 at `9a2515fbfb7a8e67e9dcad24f445b893e8bad193` and released
 DECISIONS writes. Only CLAIMS, the independent appended decision, and this report
 change. All non-document bytes remain those validated on

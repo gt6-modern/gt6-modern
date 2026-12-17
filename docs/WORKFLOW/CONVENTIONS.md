@@ -51,6 +51,7 @@
 - **每次 commit 后立即 push**（多 agent 协作下远端是唯一协调面；本地积压 = 协调盲区）。push 被拒（他人先推）时 fetch + 融合后重推，不得 force。
 - **分支纪律**：代码改动一律在已认领包的任务分支（`agent/<agent-id>/<Bxx-name>`）上进行并 push 该分支，**代码不得直推 main**。分支名、base SHA 和写入范围在 CLAIMS 既有 Bxx 行声明；检查并保留同域有效在途 owner，不重复认领。
 - **合并流程**：可审查的完整功能阶段或整包候选通过 PR 提交到 main，描述包含任务简报、独立 verifier 结论、验证结果与剩余整包范围。所有代码 PR 均须至少一次独立审查，不能以实现者自评替代；必须满足根 AGENTS.md 与当前计划要求的 test/build 和适用验收后，按合并授权流程处理。阶段 PR 合并不代表包完成；仅在全部整包验收满足且已进入当前 main 后，将 CLAIMS 同一行标为 `COMPLETE_ON_MAIN`。
+- **看板不内联路径清单**：`docs/COORDINATION/CLAIMS.md` 只保留认领规则与当前 14 行看板；阶段窗口和精确路径清单一律写入 `docs/COORDINATION/windows/<package>.md`（看板对应行链接过去）。新阶段登记追加到对应窗口文件，不得在看板单元格内联路径列表或整段窗口原文（#478）。
 - **纯文档直推**：遵守根 AGENTS.md；文档、报告等非代码修改可直接提交并推送 main。只提交本次已授权的非代码文件，混入功能代码则改走代码 PR；先同步远端，同文件冲突时融合并保留双方有效内容，不 force push。
 - **push 防呆自检**（所有 push 前）：`git branch --show-current`（代码提交应在任务分支）+ `git diff --cached --name-only`（直推 main 的文档提交只含本次非代码文件）——任一不符立即中止。
 - 多 agent 并行时先读正式计划与 `docs/COORDINATION/CLAIMS.md` 当前看板；ACTIVE 实现包不设全仓数量硬上限，同包协作者和 Issue 不另开项目任务。认领前核实依赖和 owner，登记精确写入范围并解决共享文件冲突；已有有效在途工作保留原 owner。
