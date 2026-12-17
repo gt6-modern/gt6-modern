@@ -218,6 +218,8 @@ For platform code, add the narrowest practical test:
 - dedicated-server smoke test for server-side features;
 - resource/data generation verification for generated content.
 
+Every non-doc functional-stage PR states its verification cost in three lines (`new @Test: N`, `new assertions: M`, `full test/build time: T`; add one sentence when a stage adds no test and fixes no defect). A PR that changes a generator or its inputs states the generated-file impact count from its own git diff (`origin/main...HEAD`), split into expected / to-confirm with a one-line reason. Details: `docs/WORKFLOW/CONVENTIONS.md` §6.
+
 Critical invariant areas must have tests before expansion:
 - no item/fluid/energy duplication
 - no accidental loss except explicitly designed loss

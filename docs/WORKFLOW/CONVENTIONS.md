@@ -52,6 +52,20 @@
 - **分支纪律**：代码改动一律在已认领包的任务分支（`agent/<agent-id>/<Bxx-name>`）上进行并 push 该分支，**代码不得直推 main**。分支名、base SHA 和写入范围在 CLAIMS 既有 Bxx 行声明；检查并保留同域有效在途 owner，不重复认领。
 - **合并流程**：可审查的完整功能阶段或整包候选通过 PR 提交到 main，描述包含任务简报、独立 verifier 结论、验证结果与剩余整包范围。所有代码 PR 均须至少一次独立审查，不能以实现者自评替代；必须满足根 AGENTS.md 与当前计划要求的 test/build 和适用验收后，按合并授权流程处理。阶段 PR 合并不代表包完成；仅在全部整包验收满足且已进入当前 main 后，将 CLAIMS 同一行标为 `COMPLETE_ON_MAIN`。
 - **看板不内联路径清单**：`docs/COORDINATION/CLAIMS.md` 只保留认领规则与当前 14 行看板；阶段窗口和精确路径清单一律写入 `docs/COORDINATION/windows/<package>.md`（看板对应行链接过去）。新阶段登记追加到对应窗口文件，不得在看板单元格内联路径列表或整段窗口原文（#478）。
+- **阶段 PR 的验证成本披露（#444）**：每个非纯文档的可审查功能阶段 PR 在描述里写三行：
+  ```
+  本阶段新增 @Test: N
+  本阶段新增断言: M
+  全套 test/build 耗时: T
+  ```
+  若本阶段没有新增测试且没有修复缺陷（纯重构、纯资源、纯类型搬运），另补一句说明为何仍需跑全套（如改动了共享生成器或影响既有断言）。不设门禁、不要求凑数（允许 `@Test: 0` 并说明理由），存量已合入阶段不追溯；与 §9.4 类规模、#445 影响面是不同维度。
+- **生成器改动的影响面披露（#445，git diff 口径）**：改动数据生成器（datagen provider、迁移/审计生成器、PXL 的 `targets.tsv` 或 `.pxl` 源）或其输入时，直接用本 PR 的 git diff 统计受影响生成文件数并写进描述（不必为估数重新生成全量树）：
+  ```
+  受影响生成文件数（git diff origin/main...HEAD）: N
+  预期内: X / 待确认: Y
+  原因: 一行
+  ```
+  统计范围：`neoforge/src/generated/`、`migration/generated/`、PXL 编译产物（`neoforge/src/main/resources/assets/gt6modern/textures/` 下由 `.pxl` 生成的 PNG）及 `docs/reports/data/` 生成锁表；可用 `git diff --name-only origin/main...HEAD -- neoforge/src/generated migration/generated docs/reports/data <texture 子目录>`。不新增门禁、不改「datagen 连续两次零 diff」要求（§4）；只要求总数与量级在 PR 层面可见。
 - **纯文档直推**：遵守根 AGENTS.md；文档、报告等非代码修改可直接提交并推送 main。只提交本次已授权的非代码文件，混入功能代码则改走代码 PR；先同步远端，同文件冲突时融合并保留双方有效内容，不 force push。
 - **push 防呆自检**（所有 push 前）：`git branch --show-current`（代码提交应在任务分支）+ `git diff --cached --name-only`（直推 main 的文档提交只含本次非代码文件）——任一不符立即中止。
 - 多 agent 并行时先读正式计划与 `docs/COORDINATION/CLAIMS.md` 当前看板；ACTIVE 实现包不设全仓数量硬上限，同包协作者和 Issue 不另开项目任务。认领前核实依赖和 owner，登记精确写入范围并解决共享文件冲突；已有有效在途工作保留原 owner。
