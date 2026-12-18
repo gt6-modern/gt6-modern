@@ -14,6 +14,48 @@ import org.junit.jupiter.api.io.TempDir;
 
 class B02ToolManufacturingRecipeProviderTest {
 
+    @Test void buzzsawAndLaserWelderUseExactSourceAndReachableComponents(@TempDir Path root) throws Exception {
+        var provider = new B02ToolManufacturingRecipeProvider(new PackOutput(root));
+        provider.run(CachedOutput.NO_CACHE).join();
+        var path = root.resolve("data/gt6modern/recipe/b02");
+        var saw = read(path, "bronze_buzzsaw_20061");
+        var welder = read(path, "lv_laser_welder_20331");
+        assertEquals(List.of("DGS", "wMS"), rows(saw));
+        assertEquals(List.of("TLT", "GPG", "CMC"), rows(welder));
+        assertFalse(saw.get("mirrored").getAsBoolean());
+        assertFalse(welder.get("mirrored").getAsBoolean());
+        assertEquals("1318", saw.getAsJsonObject("source").get("legacyLines").getAsString());
+        assertEquals("1490", welder.getAsJsonObject("source").get("legacyLines").getAsString());
+        assertEquals("gt6modern:machine/basic_processing/20061", saw.getAsJsonObject("result").get("id").getAsString());
+        assertEquals("gt6modern:machine/basic_processing/20331", welder.getAsJsonObject("result").get("id").getAsString());
+        assertEquals(1, saw.getAsJsonObject("result").get("count").getAsInt());
+        assertEquals(1, welder.getAsJsonObject("result").get("count").getAsInt());
+        var sawKeys = saw.getAsJsonObject("key");
+        assertEquals("craftingToolWrench", sawKeys.getAsJsonObject("w").get("tool").getAsString());
+        assertEquals(12, sawKeys.getAsJsonObject("D").getAsJsonArray("ingredient").size());
+        var blades = sawKeys.getAsJsonObject("G").getAsJsonArray("ingredient");
+        assertEquals(java.util.Set.of("steel", "knightmetal", "meteoric_steel"),
+            blades.asList().stream().map(entry -> entry.getAsJsonObject().getAsJsonObject("components")
+                .get("gt6modern:material_id").getAsString().substring("gt6modern:".length()))
+                .collect(java.util.stream.Collectors.toSet()));
+        var weldKeys = welder.getAsJsonObject("key");
+        var lenses = weldKeys.getAsJsonObject("L").getAsJsonArray("ingredient");
+        assertEquals(12, lenses.size());
+        assertTrue(lenses.asList().stream().anyMatch(entry -> entry.toString().contains("gt6modern:yellow_sapphire")));
+        assertFalse(lenses.asList().stream().anyMatch(entry -> entry.toString().contains("\"gt6modern:sapphire\"")));
+        assertEquals("gt6modern:circuit1",
+            weldKeys.getAsJsonObject("C").getAsJsonObject("ingredient").get("tag").getAsString());
+        assertTrue(weldKeys.getAsJsonObject("P").getAsJsonArray("ingredient").asList().stream()
+            .anyMatch(entry -> entry.toString().contains("minecraft:terracotta")));
+        var blade = read(path, "steel_buzzsaw_blade");
+        assertEquals(List.of("wPh", "P P", "fPx"), rows(blade));
+        assertEquals("craftingToolWireCutter", blade.getAsJsonObject("key").getAsJsonObject("x").get("tool").getAsString());
+        assertEquals(List.of("X ", " f"), rows(read(path, "yellow_sapphire_yellow_lens")));
+        for (String casing : List.of("bronze_double_machine_casing", "galvanized_steel_machine_casing")) {
+            assertEquals(List.of("YXX", "XwX", "XXY"), rows(read(path, casing)));
+        }
+    }
+
     @Test void stainlessMachineCasingUsesPaidSourceWorkbenchPattern(@TempDir Path root) throws Exception {
         new B02ToolManufacturingRecipeProvider(new PackOutput(root)).run(CachedOutput.NO_CACHE).join();
         var recipe = read(root.resolve("data/gt6modern/recipe/b02"), "stainless_machine_casing");
@@ -140,8 +182,9 @@ class B02ToolManufacturingRecipeProviderTest {
         var folder = root.resolve("data/gt6modern/recipe/b02");
         List<Path> paths;
         try (var files = Files.walk(root)) { paths = files.filter(Files::isRegularFile).sorted().toList(); }
-        assertEquals(54, paths.size());
-        assertEquals(37, paths.stream().filter(p -> p.startsWith(folder)).count());
+        // Two machines, two casings, three source steel blades, and twelve source yellow lenses.
+        assertEquals(73, paths.size());
+        assertEquals(56, paths.stream().filter(p -> p.startsWith(folder)).count());
         var before = new java.util.ArrayList<String>();
         for (var path : paths) before.add(Files.readString(path));
         var stone = read(folder, "stone_hardhammer");

@@ -17,6 +17,10 @@ import org.gt6modern.core.recipe.rule.CatalogRecipeFormResolver;
 public final class B02ToolManufacturingRecipeProvider implements DataProvider {
     private static final String SOURCE = "src/main/java/gregtech/loaders/a/Loader_Tools.java";
     private static final String PIN = "3703e40308c8c030763fd6297dea8b210d2a77b1";
+    // DYE_INDEX_Yellow on the pinned GT6 material declarations; only catalog-backed lens forms.
+    private static final List<String> YELLOW_LENS_MATERIALS = List.of("yellow_diamond",
+        "diamond_industrial", "heliodor", "yellow_sapphire", "andradite", "rainforest_jasper",
+        "yellow_jasper", "tiger_eye", "tiger_iron", "yellow_aventurine", "golden_amber", "infused_air");
     private final PackOutput output;
 
     public B02ToolManufacturingRecipeProvider(PackOutput output) { this.output = output; }
@@ -162,7 +166,7 @@ public final class B02ToolManufacturingRecipeProvider implements DataProvider {
         tachometerKeys.add("C", binding(redstone));
         tachometer.add("key", tachometerKeys);
         tachometer.add("result", result("gt6modern:standalone_multi_item_random_tools_10004"));
-        return CompletableFuture.allOf(stainlessMachineCasingRecipe(cache), stainlessBathRecipe(cache), copperCircuitWiringRecipe(cache), bronzePressRecipe(cache), bronzeWiremillRecipe(cache), lvCannerRecipe(cache), brickBurningBoxRecipe(cache), hotFluidGeneratorRecipes(cache), liquidMotorRecipes(cache), leadTableRecipes(cache), electricalRecipes(cache), thermometerRecipe(cache), mortarRecipes(cache), save(cache, "handheld_tachometer", tachometer), save(cache, "stone_hardhammer", stone),
+        return CompletableFuture.allOf(buzzsawAndLaserWelderRecipes(cache), stainlessMachineCasingRecipe(cache), stainlessBathRecipe(cache), copperCircuitWiringRecipe(cache), bronzePressRecipe(cache), bronzeWiremillRecipe(cache), lvCannerRecipe(cache), brickBurningBoxRecipe(cache), hotFluidGeneratorRecipes(cache), liquidMotorRecipes(cache), leadTableRecipes(cache), electricalRecipes(cache), thermometerRecipe(cache), mortarRecipes(cache), save(cache, "handheld_tachometer", tachometer), save(cache, "stone_hardhammer", stone),
             save(cache, "iron_hammer_head", head), save(cache, "iron_hardhammer", iron),
             save(cache, "stone_anvil", anvil), save(cache, "flint_knife", knife),
             save(cache, "iron_file_head", fileHead), save(cache, "iron_file", file),
@@ -283,16 +287,101 @@ public final class B02ToolManufacturingRecipeProvider implements DataProvider {
     }
 
 
+    private CompletableFuture<?> buzzsawAndLaserWelderRecipes(CachedOutput cache) {
+        String machines = "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java";
+        var saw = shaped(machines, 1318, "MultiTileEntityBasicMachine", List.of("DGS", "wMS"), false);
+        var sawKeys = new JsonObject();
+        var diamondDust = new JsonArray();
+        for (var member : RuleMaterialProfiles.members("Diamond")) {
+            addCatalogMaterial(diamondDust, member.materialId(), "dust");
+        }
+        var blades = new JsonArray();
+        var outputs = new java.util.ArrayList<CompletableFuture<?>>();
+        for (var member : RuleMaterialProfiles.members("Steel")) {
+            var id = member.materialId();
+            if (!addCatalogMaterial(blades, id, "tool_head_buzz_saw") || member.hasProperty("ANTIMATTER")
+                || member.hasProperty("COATED") || CatalogRecipeFormResolver.resolve(id, "plate", 1).isEmpty()) continue;
+            var name = id.value().path();
+            var blade = shaped("src/main/java/gregtech/loaders/b/Loader_OreProcessing.java", 146,
+                "toolHeadBuzzSaw", List.of("wPh", "P P", "fPx"), false);
+            var bladeKeys = new JsonObject();
+            bladeKeys.add("P", material(name, "plate"));
+            bladeKeys.add("w", tool("craftingToolWrench"));
+            bladeKeys.add("h", tool("craftingToolHardHammer"));
+            bladeKeys.add("f", tool("craftingToolFile"));
+            bladeKeys.add("x", tool("craftingToolWireCutter"));
+            blade.add("key", bladeKeys);
+            blade.add("result", materialResult("tool_head_buzz_saw", name));
+            outputs.add(save(cache, name + "_buzzsaw_blade", blade));
+        }
+        sawKeys.add("D", binding(diamondDust));
+        sawKeys.add("G", binding(blades));
+        sawKeys.add("S", material("bronze", "gear_gt_small"));
+        sawKeys.add("w", tool("craftingToolWrench"));
+        sawKeys.add("M", material("bronze", "casing_machine_double"));
+        saw.add("key", sawKeys);
+        saw.add("result", result("gt6modern:machine/basic_processing/20061"));
+        outputs.add(save(cache, "bronze_buzzsaw_20061", saw));
+        outputs.add(save(cache, "bronze_double_machine_casing",
+            handMachineCasing("bronze", "plate_double", "casing_machine_double", 153, "casingMachineDouble")));
+
+        var welder = shaped(machines, 1490, "MultiTileEntityBasicMachine", List.of("TLT", "GPG", "CMC"), false);
+        var weldKeys = new JsonObject();
+        var lenses = new JsonArray();
+        for (String name : YELLOW_LENS_MATERIALS) {
+            var id = MaterialId.gt6Modern(name);
+            if (!addCatalogMaterial(lenses, id, "lens")
+                || CatalogRecipeFormResolver.resolve(id, "plate_gem", 1).isEmpty()) continue;
+            var profile = RuleMaterialProfiles.require(id);
+            if (profile.hasProperty("ANTIMATTER") || profile.hasProperty("COATED")) continue;
+            var lens = shaped("src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java", 417,
+                "lens", List.of("X ", " f"), false);
+            var lensKeys = new JsonObject();
+            lensKeys.add("X", material(name, "plate_gem"));
+            lensKeys.add("f", tool("craftingToolFile"));
+            lens.add("key", lensKeys);
+            lens.add("result", materialResult("lens", name));
+            outputs.add(save(cache, name + "_yellow_lens", lens));
+        }
+        weldKeys.add("T", material("steel_galvanized", "screw"));
+        weldKeys.add("L", binding(lenses));
+        weldKeys.add("G", material("steel_galvanized", "gear_gt_small"));
+        // Pinned LoaderItemData:733–734 and LoaderOreDictReRegistrations:634.
+        var clay = new JsonArray();
+        clay.add(tag("minecraft:terracotta").get("ingredient"));
+        clay.add(material("ceramic", "plate").get("ingredient"));
+        weldKeys.add("P", binding(clay));
+        weldKeys.add("C", tag("gt6modern:circuit1"));
+        weldKeys.add("M", material("steel_galvanized", "casing_machine"));
+        welder.add("key", weldKeys);
+        welder.add("result", result("gt6modern:machine/basic_processing/20331"));
+        outputs.add(save(cache, "lv_laser_welder_20331", welder));
+        outputs.add(save(cache, "galvanized_steel_machine_casing",
+            handMachineCasing("steel_galvanized", "plate", "casing_machine", 152, "casingMachine")));
+        return CompletableFuture.allOf(outputs.toArray(CompletableFuture[]::new));
+    }
+
+    private static boolean addCatalogMaterial(JsonArray choices, MaterialId id, String form) {
+        if (CatalogRecipeFormResolver.resolve(id, form, 1).isEmpty()) return false;
+        choices.add(material(id.value().path(), form).get("ingredient"));
+        return true;
+    }
+
     private CompletableFuture<?> stainlessMachineCasingRecipe(CachedOutput cache) {
-        var recipe = shaped("src/main/java/gregtech/loaders/b/Loader_OreProcessing.java", 152,
-            "casingMachine", List.of("YXX", "XwX", "XXY"), false);
+        return save(cache, "stainless_machine_casing",
+            handMachineCasing("stainless_steel", "plate", "casing_machine", 152, "casingMachine"));
+    }
+
+    private static JsonObject handMachineCasing(String metal, String plate, String casing, int line, String symbol) {
+        var recipe = shaped("src/main/java/gregtech/loaders/b/Loader_OreProcessing.java", line,
+            symbol, List.of("YXX", "XwX", "XXY"), false);
         var keys = new JsonObject();
-        keys.add("X", material("stainless_steel", "plate"));
-        keys.add("Y", material("stainless_steel", "stick_long"));
+        keys.add("X", material(metal, plate));
+        keys.add("Y", material(metal, "stick_long"));
         keys.add("w", tool("craftingToolWrench"));
         recipe.add("key", keys);
-        recipe.add("result", materialResult("casing_machine", "stainless_steel"));
-        return save(cache, "stainless_machine_casing", recipe);
+        recipe.add("result", materialResult(casing, metal));
+        return recipe;
     }
 
     private CompletableFuture<?> stainlessBathRecipe(CachedOutput cache) {
@@ -557,6 +646,12 @@ public final class B02ToolManufacturingRecipeProvider implements DataProvider {
     private static JsonObject item(String id) {
         var ingredient = new JsonObject();
         ingredient.addProperty("item", id);
+        return binding(ingredient);
+    }
+
+    private static JsonObject tag(String id) {
+        var ingredient = new JsonObject();
+        ingredient.addProperty("tag", id);
         return binding(ingredient);
     }
 
