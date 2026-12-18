@@ -14,13 +14,17 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import org.gt6modern.core.energy.EnergyPacket;
 import org.gt6modern.core.energy.StarterEnergyTypes;
+import org.gt6modern.core.machine.tool.ToolItemState;
+import org.gt6modern.core.machine.tool.ToolMoldShape;
 import org.gt6modern.core.machine.tool.ToolThermalCatalog;
 import org.gt6modern.core.material.MaterialAmount;
 import org.gt6modern.core.material.MaterialId;
@@ -28,17 +32,21 @@ import org.gt6modern.core.registry.NamespacedId;
 import org.gt6modern.neoforge.energy.Gt6EnergyCapabilities;
 import org.gt6modern.neoforge.energy.Gt6EnergyHandler;
 import org.gt6modern.neoforge.item.MaterialFormStacks;
+import org.gt6modern.neoforge.machine.ToolMoldBlockEntity;
 import org.gt6modern.neoforge.machine.ToolSmelteryBlockEntity;
+import org.gt6modern.neoforge.machine.tool.ToolItemStateAdapter;
 
 @GameTestHolder("gt6modern")
 @PrefixGameTestTemplate(false)
 public final class B02TungstenCarbideCrucibleGameTests {
     private static final String VESSEL = "gt6modern:machine/tool_machine/1024";
+    private static final String MOLD = "gt6modern:machine/tool_machine/1074";
+    private static final MaterialId CARBIDE = MaterialId.gt6Modern("tungsten_carbide");
     private static final long U = MaterialAmount.UNITS_PER_WHOLE;
     private static final Map<String, Long> REACTANTS = Map.of("gt6modern:tungsten", U, "gt6modern:carbon", U);
     private static final Map<String, Long> ALLOY = Map.of("gt6modern:tungsten_carbide", 2 * U);
 
-    @GameTest(template = B02ToolManufacturingGameTests.TEMPLATE, timeoutTicks = 200)
+    @GameTest(template = B02ToolManufacturingGameTests.TEMPLATE, timeoutTicks = 500)
     public void alloyColdTungstenAndCarbonAtSourceThreshold(GameTestHelper helper) {
         var level = helper.getLevel();
         var block = BuiltInRegistries.BLOCK.get(ResourceLocation.parse(VESSEL));
@@ -54,6 +62,24 @@ public final class B02TungstenCarbideCrucibleGameTests {
         var player = B02CraftingResultSelectionGameTests.realPlayer(helper);
         player.setGameMode(GameType.SURVIVAL);
         player.setPos(pos.getCenter().add(0, 1, 1));
+        var moldPos = pos.east();
+        var moldBlock = BuiltInRegistries.BLOCK.get(ResourceLocation.parse(MOLD));
+        require(moldBlock != Blocks.AIR, "missing tungsten-family mold");
+        level.setBlockAndUpdate(moldPos, moldBlock.defaultBlockState());
+        require(level.getBlockEntity(moldPos) instanceof ToolMoldBlockEntity, "missing real mold");
+        var mold = (ToolMoldBlockEntity) level.getBlockEntity(moldPos);
+        var chisel = tool("chisel");
+        for (int x = 0; x < 5; x++) {
+            for (int z = 0; z < 3; z++) {
+                use(helper, player, moldPos, chisel, .2 + .15 * x, .2 + .15 * z);
+            }
+        }
+        require("ingot".equals(ToolMoldShape.form(mold.shapeMask())) && mold.requiredMaterialUnits() == U
+            && damage(chisel) > 0, "survival chisel did not carve a paid one-unit ingot mold");
+        require(mold.thermalSnapshot().content().isEmpty() && mold.thermalSnapshot().output().isEmpty(),
+            "ingot mold did not start empty");
+        var ingot = MaterialFormStacks.create(CARBIDE, "ingot", 1);
+        require(!ingot.isEmpty() && inventoryCount(player, ingot) == 0, "invalid exact ingot control");
         var tungsten = drop(player, pos, "tungsten", "ingot");
         var carbon = drop(player, pos, "carbon", "dust");
         helper.startSequence().thenWaitUntil(() -> require(!tungsten.isAlive() && !carbon.isAlive()
@@ -74,10 +100,68 @@ public final class B02TungstenCarbideCrucibleGameTests {
                 require(level.getBlockEntity(pos) == vessel, "crucible was lost while heating");
                 require(contents(helper, vessel).equals(ALLOY), "waiting for exactly two alloy units");
                 require(vessel.temperatureKelvin() == 3695, "alloy did not form at the pinned threshold");
-            }).thenIdle(5).thenExecute(() ->
+            }).thenIdle(5).thenExecute(() -> {
                 require(level.getBlockEntity(pos) == vessel && contents(helper, vessel).equals(ALLOY),
-                    "alloy count changed or crucible was lost after completion"))
-            .thenSucceed();
+                    "alloy count changed or crucible was lost after completion");
+                use(helper, player, moldPos, ItemStack.EMPTY, .1, .5);
+                var wet = mold.thermalSnapshot();
+                require(wet.content().filter(unit -> unit.materialId().equals(CARBIDE)
+                    && unit.amount().units() == U).isPresent()
+                    && wet.output().isEmpty() && wet.temperatureKelvin() >= 3070
+                    && contents(helper, vessel).equals(Map.of(CARBIDE.toString(), U)),
+                    "first top-edge pour did not transfer exactly one molten unit");
+                use(helper, player, moldPos, ItemStack.EMPTY, .1, .5);
+                require(mold.thermalSnapshot().equals(wet)
+                    && contents(helper, vessel).equals(Map.of(CARBIDE.toString(), U)),
+                    "second top-edge pour changed a full mold or debited the source");
+            }).thenWaitUntil(() -> {
+                require(level.getBlockEntity(moldPos) == mold && level.getBlockEntity(pos) == vessel,
+                    "casting destroyed the crucible or mold");
+                var cooled = mold.thermalSnapshot();
+                require(cooled.output().filter(unit -> unit.materialId().equals(CARBIDE)
+                    && unit.amount().units() == U).isPresent(), "waiting for exactly one solid cast");
+                require(cooled.content().isEmpty() && cooled.temperatureKelvin() < 3070,
+                    "casting did not solidify below the alloy melt point");
+            }).thenExecute(() -> {
+                var pincers = tool("pincers");
+                use(helper, player, moldPos, pincers, .5, .5);
+                long paidWear = damage(pincers);
+                require(paidWear > 0 && inventoryCount(player, ingot) == 1
+                    && mold.thermalSnapshot().content().isEmpty() && mold.thermalSnapshot().output().isEmpty(),
+                    "survival pincers did not pay work and deliver the exact cast ingot");
+                use(helper, player, moldPos, pincers, .5, .5);
+                require(damage(pincers) == paidWear && inventoryCount(player, ingot) == 1
+                    && mold.thermalSnapshot().content().isEmpty() && mold.thermalSnapshot().output().isEmpty()
+                    && level.getBlockEntity(moldPos) == mold && level.getBlockEntity(pos) == vessel
+                    && contents(helper, vessel).equals(Map.of(CARBIDE.toString(), U)),
+                    "second pickup changed wear, material balance, or the live vessels");
+            }).thenSucceed();
+    }
+
+    private static ItemStack tool(String action) {
+        var item = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse("gt6modern:standalone_tool_" + action)));
+        var steel = MaterialId.gt6Modern("steel");
+        ToolItemStateAdapter.write(item, new ToolItemState(1, steel, steel, 1000000, 0, 0, 0, 0, "default"));
+        return item;
+    }
+
+    private static long damage(ItemStack tool) {
+        return ToolItemStateAdapter.read(tool).orElseThrow().damage();
+    }
+
+    private static long inventoryCount(ServerPlayer player, ItemStack expected) {
+        long count = 0;
+        for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
+            var stack = player.getInventory().getItem(i);
+            if (ItemStack.isSameItemSameComponents(stack, expected)) count += stack.getCount();
+        }
+        return count;
+    }
+
+    private static void use(GameTestHelper helper, ServerPlayer player, BlockPos pos, ItemStack held, double x, double z) {
+        player.setItemInHand(InteractionHand.MAIN_HAND, held);
+        var hit = new BlockHitResult(Vec3.atLowerCornerOf(pos).add(x, .1875, z), Direction.UP, pos, false);
+        player.gameMode.useItemOn(player, helper.getLevel(), held, InteractionHand.MAIN_HAND, hit);
     }
 
     private static ItemEntity drop(ServerPlayer player, BlockPos pos, String material, String form) {
