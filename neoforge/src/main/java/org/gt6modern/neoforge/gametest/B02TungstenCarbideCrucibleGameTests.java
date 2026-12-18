@@ -14,7 +14,11 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.inventory.CraftingMenu;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.BlockHitResult;
@@ -64,19 +68,18 @@ public final class B02TungstenCarbideCrucibleGameTests {
         player.setGameMode(GameType.SURVIVAL);
         player.setPos(pos.getCenter().add(0, 1, 1));
         var moldPos = pos.east();
-        var moldBlock = BuiltInRegistries.BLOCK.get(ResourceLocation.parse(MOLD));
-        require(moldBlock != Blocks.AIR, "missing tungsten-family mold");
-        level.setBlockAndUpdate(moldPos, moldBlock.defaultBlockState());
+        var chisel = craftAndPlaceMold(helper, player, moldPos);
+        player.setPos(pos.getCenter().add(0, 1, 1));
         require(level.getBlockEntity(moldPos) instanceof ToolMoldBlockEntity, "missing real mold");
         var mold = (ToolMoldBlockEntity) level.getBlockEntity(moldPos);
-        var chisel = tool("chisel");
+        long wearBeforeCarving = damage(chisel);
         for (int x = 0; x < 5; x++) {
             for (int z = 0; z < 3; z++) {
                 use(helper, player, moldPos, chisel, .2 + .15 * x, .2 + .15 * z);
             }
         }
         require("ingot".equals(ToolMoldShape.form(mold.shapeMask())) && mold.requiredMaterialUnits() == U
-            && damage(chisel) > 0, "survival chisel did not carve a paid one-unit ingot mold");
+            && damage(chisel) > wearBeforeCarving, "survival chisel did not carve a paid one-unit ingot mold");
         require(mold.thermalSnapshot().content().isEmpty() && mold.thermalSnapshot().output().isEmpty(),
             "ingot mold did not start empty");
         var ingot = MaterialFormStacks.create(CARBIDE, "ingot", 1);
@@ -141,6 +144,59 @@ public final class B02TungstenCarbideCrucibleGameTests {
                 require(mold.thermalSnapshot().content().isEmpty() && mold.thermalSnapshot().output().isEmpty(),
                     "mold did not clear the zero-unit ledger after pickup"))
             .thenSucceed();
+    }
+
+    private static ItemStack craftAndPlaceMold(GameTestHelper helper, ServerPlayer player, BlockPos pos) {
+        var level = helper.getLevel();
+        var table = helper.absolutePos(new BlockPos(1, 1, 1));
+        level.setBlockAndUpdate(table, Blocks.CRAFTING_TABLE.defaultBlockState());
+        player.setPos(table.getCenter().add(1, 0, 0));
+        use(helper, player, table, ItemStack.EMPTY, .5, .5);
+        require(player.containerMenu instanceof CraftingMenu, "survival workbench did not open for the mold");
+        var menu = (CraftingMenu) player.containerMenu;
+        var hammer = tool("hardhammer");
+        var chisel = tool("chisel");
+        var plate = MaterialFormStacks.create(MaterialId.gt6Modern("tungsten"), "plate", 1);
+        var foreign = MaterialFormStacks.create(MaterialId.gt6Modern("iron"), "plate", 1);
+        require(!plate.isEmpty() && !foreign.isEmpty(), "missing real workbench comparison plates");
+        var plateSlots = new int[]{4, 6, 7, 8, 9};
+        for (int slot : plateSlots) menu.getSlot(slot).set(plate.copy());
+        menu.getSlot(3).set(chisel.copy());
+        require(menu.getSlot(0).getItem().isEmpty(), "missing hard hammer must not make a mold");
+        menu.getSlot(1).set(hammer.copy());
+        menu.getSlot(3).set(ItemStack.EMPTY);
+        require(menu.getSlot(0).getItem().isEmpty(), "missing chisel must not make a mold");
+        menu.getSlot(3).set(chisel.copy());
+        menu.getSlot(9).set(foreign);
+        require(menu.getSlot(0).getItem().isEmpty(), "foreign plate must not substitute for a W-family plate");
+        menu.getSlot(9).set(plate.copy());
+        var expected = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(MOLD)));
+        require(!expected.isEmpty() && ItemStack.matches(expected, menu.getSlot(0).getItem()),
+            "source pattern did not preview the exact 1074 mold");
+        menu.clicked(0, 0, ClickType.PICKUP, player);
+        var paid = menu.getCarried();
+        require(ItemStack.matches(expected, paid), "survival workbench did not buy exactly one 1074 mold");
+        menu.setCarried(ItemStack.EMPTY);
+        for (int slot : plateSlots) require(menu.getSlot(slot).getItem().isEmpty(), "unpaid plate in slot " + slot);
+        require(damage(menu.getSlot(1).getItem()) - damage(hammer) == 400
+            && damage(menu.getSlot(3).getItem()) - damage(chisel) == 400, "both tools must pay exact workbench wear");
+        menu.clicked(0, 0, ClickType.PICKUP, player);
+        require(menu.getCarried().isEmpty(), "already spent grid produced a second mold");
+        menu.clicked(3, 0, ClickType.PICKUP, player);
+        var paidChisel = menu.getCarried();
+        require(!paidChisel.isEmpty(), "player could not retrieve the actual worn chisel");
+        menu.setCarried(ItemStack.EMPTY);
+        player.closeContainer();
+
+        var support = pos.below();
+        level.setBlockAndUpdate(support, Blocks.STONE.defaultBlockState());
+        player.setPos(pos.getCenter().add(0, 0, 2));
+        player.setItemInHand(InteractionHand.MAIN_HAND, paid);
+        var hit = new BlockHitResult(support.getCenter().add(0, .5, 0), Direction.UP, support, false);
+        require(paid.getItem() instanceof BlockItem block && block.place(new BlockPlaceContext(player,
+            InteractionHand.MAIN_HAND, paid, hit)).consumesAction() && player.getMainHandItem().isEmpty(),
+            "player did not physically place and spend the paid 1074 mold");
+        return paidChisel;
     }
 
     private static boolean noMoltenUnits(MoldState.Snapshot snapshot) {

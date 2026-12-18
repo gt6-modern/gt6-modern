@@ -106,6 +106,23 @@ class B02ToolManufacturingRecipeProviderTest {
         assertEquals("287", recipe.getAsJsonObject("source").get("legacyLines").getAsString());
     }
 
+    @Test void wFamilyMoldUsesExactSourceAndPaidTools(@TempDir Path root) throws Exception {
+        new B02ToolManufacturingRecipeProvider(new PackOutput(root)).run(CachedOutput.NO_CACHE).join();
+        var folder = root.resolve("data/gt6modern/recipe/b02");
+        var recipe = read(folder, "w_family_mold_1074");
+        assertEquals(List.of("h y", "P P", "PPP"), rows(recipe));
+        assertFalse(recipe.get("mirrored").getAsBoolean());
+        var keys = recipe.getAsJsonObject("key");
+        assertEquals(3, keys.size());
+        assertToolBinding(recipe, "h", "craftingToolHardHammer");
+        assertToolBinding(recipe, "y", "craftingToolChisel");
+        var crucible = read(folder, "w_family_crucible_1024").getAsJsonObject("key");
+        assertEquals(crucible.getAsJsonObject("P"), keys.getAsJsonObject("P"));
+        assertEquals("gt6modern:machine/tool_machine/1074", recipe.getAsJsonObject("result").get("id").getAsString());
+        assertEquals(1, recipe.getAsJsonObject("result").get("count").getAsInt());
+        assertEquals("383", recipe.getAsJsonObject("source").get("legacyLines").getAsString());
+    }
+
     @Test void stainlessBathUsesBothSourceCasingForms(@TempDir Path root) throws Exception {
         new B02ToolManufacturingRecipeProvider(new PackOutput(root)).run(CachedOutput.NO_CACHE).join();
         var recipe = read(root.resolve("data/gt6modern/recipe/b02"), "stainless_bath_22002");
@@ -292,8 +309,8 @@ class B02ToolManufacturingRecipeProviderTest {
         List<Path> paths;
         try (var files = Files.walk(root)) { paths = files.filter(Files::isRegularFile).sorted().toList(); }
         // Includes the B02 machines, paid casings, source blades, and lenses.
-        assertEquals(78, paths.size());
-        assertEquals(61, paths.stream().filter(p -> p.startsWith(folder)).count());
+        assertEquals(79, paths.size());
+        assertEquals(62, paths.stream().filter(p -> p.startsWith(folder)).count());
         var before = new java.util.ArrayList<String>();
         for (var path : paths) before.add(Files.readString(path));
         var stone = read(folder, "stone_hardhammer");
