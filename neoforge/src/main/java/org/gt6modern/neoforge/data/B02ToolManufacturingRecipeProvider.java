@@ -166,7 +166,7 @@ public final class B02ToolManufacturingRecipeProvider implements DataProvider {
         tachometerKeys.add("C", binding(redstone));
         tachometer.add("key", tachometerKeys);
         tachometer.add("result", result("gt6modern:standalone_multi_item_random_tools_10004"));
-        return CompletableFuture.allOf(buzzsawAndLaserWelderRecipes(cache), stainlessMachineCasingRecipe(cache), stainlessBathRecipe(cache), wFamilyCrucibleRecipe(cache), wFamilyMoldRecipe(cache), copperCircuitWiringRecipe(cache), bronzePressRecipe(cache), bronzeRollingMillRecipe(cache), lvLaserEngraverRecipe(cache), mvLaserEngraverRecipes(cache), bronzeWiremillRecipe(cache), lvCannerRecipe(cache), brickBurningBoxRecipe(cache), hotFluidGeneratorRecipes(cache), liquidMotorRecipes(cache), leadTableRecipes(cache), electricalRecipes(cache), thermometerRecipe(cache), mortarRecipes(cache), save(cache, "handheld_tachometer", tachometer), save(cache, "stone_hardhammer", stone),
+        return CompletableFuture.allOf(buzzsawAndLaserWelderRecipes(cache), stainlessMachineCasingRecipe(cache), stainlessBathRecipe(cache), wFamilyCrucibleRecipe(cache), wFamilyMoldRecipe(cache), copperCircuitWiringRecipe(cache), bronzePressRecipe(cache), bronzeRollingMillRecipe(cache), lvLaserEngraverRecipe(cache), mvLaserEngraverRecipes(cache), mvExtruderRecipes(cache), bronzeWiremillRecipe(cache), lvCannerRecipe(cache), brickBurningBoxRecipe(cache), hotFluidGeneratorRecipes(cache), liquidMotorRecipes(cache), leadTableRecipes(cache), electricalRecipes(cache), thermometerRecipe(cache), mortarRecipes(cache), save(cache, "handheld_tachometer", tachometer), save(cache, "stone_hardhammer", stone),
             save(cache, "iron_hammer_head", head), save(cache, "iron_hardhammer", iron),
             save(cache, "stone_anvil", anvil), save(cache, "flint_knife", knife),
             save(cache, "iron_file_head", fileHead), save(cache, "iron_file", file),
@@ -499,6 +499,38 @@ public final class B02ToolManufacturingRecipeProvider implements DataProvider {
         return CompletableFuture.allOf(save(cache, "mv_laser_engraver_20322", recipe),
             save(cache, "aluminium_machine_casing",
                 handMachineCasing("aluminium", "plate", "casing_machine", 152, "casingMachine")));
+    }
+
+    private CompletableFuture<?> mvExtruderRecipes(CachedOutput cache) {
+        var blade = shaped("src/main/java/gregtech/loaders/b/Loader_OreProcessing.java", 146,
+            "toolHeadBuzzSaw", List.of("wPh", "P P", "fPx"), false);
+        var bladeKeys = new JsonObject();
+        bladeKeys.add("P", material("tungsten_carbide", "plate"));
+        bladeKeys.add("w", tool("craftingToolWrench"));
+        bladeKeys.add("h", tool("craftingToolHardHammer"));
+        bladeKeys.add("f", tool("craftingToolFile"));
+        bladeKeys.add("x", tool("craftingToolWireCutter"));
+        blade.add("key", bladeKeys);
+        blade.add("result", materialResult("tool_head_buzz_saw", "tungsten_carbide"));
+
+        var extruder = shaped("src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java", 1407,
+            "MultiTileEntityBasicMachine", List.of("GPw", "PMS", "GPD"), false);
+        var keys = new JsonObject();
+        keys.add("G", material("invar", "gear_gt"));
+        keys.add("P", material("tungsten_carbide", "plate_double"));
+        keys.add("w", tool("craftingToolWrench"));
+        keys.add("M", material("invar", "casing_machine_double"));
+        keys.add("S", material("tungsten_carbide", "tool_head_buzz_saw"));
+        var dusts = new JsonArray();
+        for (var member : RuleMaterialProfiles.members("Diamond")) {
+            addCatalogMaterial(dusts, member.materialId(), "dust");
+        }
+        if (dusts.isEmpty()) throw new IllegalStateException("ANY.Diamond has no registered dust binding");
+        keys.add("D", binding(dusts));
+        extruder.add("key", keys);
+        extruder.add("result", result("gt6modern:machine/basic_processing/20202"));
+        return CompletableFuture.allOf(save(cache, "tungsten_carbide_buzzsaw_blade", blade),
+            save(cache, "mv_extruder_20202", extruder));
     }
 
     private CompletableFuture<?> bronzeRollingMillRecipe(CachedOutput cache) {

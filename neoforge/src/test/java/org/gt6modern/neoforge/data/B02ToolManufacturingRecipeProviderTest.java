@@ -240,6 +240,46 @@ class B02ToolManufacturingRecipeProviderTest {
         assertEquals("152", casing.getAsJsonObject("source").get("legacyLines").getAsString());
     }
 
+    @Test void carbideBladeAndInvarExtruderUseExactSourceParts(@TempDir Path root) throws Exception {
+        new B02ToolManufacturingRecipeProvider(new PackOutput(root)).run(CachedOutput.NO_CACHE).join();
+        var folder = root.resolve("data/gt6modern/recipe/b02");
+        var blade = read(folder, "tungsten_carbide_buzzsaw_blade");
+        assertEquals(List.of("wPh", "P P", "fPx"), rows(blade));
+        assertFalse(blade.get("mirrored").getAsBoolean());
+        assertEquals(5, blade.getAsJsonObject("key").size());
+        assertToolBinding(blade, "w", "craftingToolWrench");
+        assertToolBinding(blade, "h", "craftingToolHardHammer");
+        assertToolBinding(blade, "f", "craftingToolFile");
+        assertToolBinding(blade, "x", "craftingToolWireCutter");
+        assertFormMaterial(blade, "P", "plate", "tungsten_carbide");
+        assertEquals("gt6modern:form_tool_head_buzz_saw", blade.getAsJsonObject("result").get("id").getAsString());
+        assertEquals("gt6modern:tungsten_carbide", blade.getAsJsonObject("result").getAsJsonObject("components")
+            .get("gt6modern:material_id").getAsString());
+        assertEquals("146", blade.getAsJsonObject("source").get("legacyLines").getAsString());
+
+        var extruder = read(folder, "mv_extruder_20202");
+        assertEquals(List.of("GPw", "PMS", "GPD"), rows(extruder));
+        assertFalse(extruder.get("mirrored").getAsBoolean());
+        assertEquals(6, extruder.getAsJsonObject("key").size());
+        assertToolBinding(extruder, "w", "craftingToolWrench");
+        assertFormMaterial(extruder, "G", "gear_gt", "invar");
+        assertFormMaterial(extruder, "P", "plate_double", "tungsten_carbide");
+        assertFormMaterial(extruder, "M", "casing_machine_double", "invar");
+        assertFormMaterial(extruder, "S", "tool_head_buzz_saw", "tungsten_carbide");
+        var sawKeys = read(folder, "bronze_buzzsaw_20061").getAsJsonObject("key");
+        assertEquals(sawKeys.getAsJsonObject("D"), extruder.getAsJsonObject("key").getAsJsonObject("D"));
+        assertFalse(sawKeys.getAsJsonObject("G").toString().contains("tungsten_carbide"));
+        assertEquals("gt6modern:machine/basic_processing/20202", extruder.getAsJsonObject("result").get("id").getAsString());
+        assertEquals(1, extruder.getAsJsonObject("result").get("count").getAsInt());
+        assertEquals("1407", extruder.getAsJsonObject("source").get("legacyLines").getAsString());
+    }
+
+    private static void assertFormMaterial(com.google.gson.JsonObject recipe, String key, String form, String material) {
+        var ingredient = ingredient(recipe, key);
+        assertEquals("gt6modern:form_" + form, ingredient.get("items").getAsString());
+        assertEquals("gt6modern:" + material, ingredient.getAsJsonObject("components").get("gt6modern:material_id").getAsString());
+    }
+
     @Test void bronzeRollingMillRetainsSourcePatternAndMaterials(@TempDir Path root) throws Exception {
         new B02ToolManufacturingRecipeProvider(new PackOutput(root)).run(CachedOutput.NO_CACHE).join();
         var recipe = read(root.resolve("data/gt6modern/recipe/b02"), "bronze_rolling_mill_20111");
@@ -309,8 +349,8 @@ class B02ToolManufacturingRecipeProviderTest {
         List<Path> paths;
         try (var files = Files.walk(root)) { paths = files.filter(Files::isRegularFile).sorted().toList(); }
         // Includes the B02 machines, paid casings, source blades, and lenses.
-        assertEquals(79, paths.size());
-        assertEquals(62, paths.stream().filter(p -> p.startsWith(folder)).count());
+        assertEquals(81, paths.size());
+        assertEquals(64, paths.stream().filter(p -> p.startsWith(folder)).count());
         var before = new java.util.ArrayList<String>();
         for (var path : paths) before.add(Files.readString(path));
         var stone = read(folder, "stone_hardhammer");
