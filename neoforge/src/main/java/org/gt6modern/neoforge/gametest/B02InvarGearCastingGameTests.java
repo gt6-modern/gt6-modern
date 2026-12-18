@@ -45,10 +45,23 @@ public final class B02InvarGearCastingGameTests {
     private static final String MOLD = "gt6modern:machine/tool_machine/1055";
     private static final MaterialId INVAR = MaterialId.gt6Modern("invar");
     private static final long U = MaterialAmount.UNITS_PER_WHOLE;
+    private static final MaterialId WROUGHT = MaterialId.gt6Modern("wrought_iron");
+    private static final MaterialId NICKEL = MaterialId.gt6Modern("nickel");
+    private static final long ALLOY_KELVIN = 1916;
+    private static final Map<String, Long> COLD_CHARGE = Map.of(WROUGHT.toString(), 4 * U, NICKEL.toString(), 2 * U);
     private static final int[] SHAPE = {0, 2, 4, 6, 7, 8, 10, 11, 13, 14, 16, 17, 18, 20, 22, 24};
 
     @GameTest(template = B02ToolManufacturingGameTests.TEMPLATE, timeoutTicks = 850)
     public void castFullInvarGearFromFourPaidIngots(GameTestHelper helper) {
+        castGear(helper, false);
+    }
+
+    @GameTest(template = B02ToolManufacturingGameTests.TEMPLATE, timeoutTicks = 850)
+    public void castFullInvarGearFromColdAlloyCharge(GameTestHelper helper) {
+        castGear(helper, true);
+    }
+
+    private static void castGear(GameTestHelper helper, boolean alloy) {
         var level = helper.getLevel();
         var pos = helper.absolutePos(new BlockPos(1, 1, 3));
         var moldPos = pos.east();
@@ -78,26 +91,45 @@ public final class B02InvarGearCastingGameTests {
             && damage(chisel) > 0, "did not pay wear to carve a four-unit full-gear shape");
         var gear = MaterialFormStacks.create(INVAR, "gear_gt", 1);
         require(!gear.isEmpty() && inventoryCount(player, gear) == 0, "invalid starting gear inventory");
-        var initialStock = drop(player, pos, 3);
-        var last = new ItemEntity[1];
-        helper.startSequence().thenWaitUntil(() -> {
-            require(!initialStock.isAlive() && stock(helper, vessel, 3), "waiting for three cold ingots to debit");
-        }).thenWaitUntil(() -> heatTo(vessel, heat, melt))
-            .thenExecute(() -> {
-                use(helper, player, moldPos, ItemStack.EMPTY, .1, .5);
-                require(stock(helper, vessel, 3) && mold.thermalSnapshot().content().isEmpty()
-                    && mold.thermalSnapshot().output().isEmpty() && inventoryCount(player, gear) == 0,
-                    "three units must not debit or cast a full gear");
-                last[0] = drop(player, pos, 1);
-            }).thenWaitUntil(() -> {
-                require(!last[0].isAlive() && stock(helper, vessel, 4), "waiting for the fourth ingot debit");
+        var sequence = helper.startSequence();
+        if (alloy) {
+            require(melt == ALLOY_KELVIN, "pinned Invar melt point changed");
+            var wrought = drop(player, pos, WROUGHT, 4);
+            var nickel = drop(player, pos, NICKEL, 2);
+            sequence.thenWaitUntil(() -> require(!wrought.isAlive() && !nickel.isAlive()
+                && contents(helper, vessel).equals(COLD_CHARGE), "waiting for the complete cold player charge"))
+                .thenWaitUntil(() -> heatTo(vessel, heat, ALLOY_KELVIN - 1))
+                .thenIdle(2).thenExecute(() -> {
+                    require(vessel.temperatureKelvin() == ALLOY_KELVIN - 1
+                        && contents(helper, vessel).equals(COLD_CHARGE)
+                        && mold.thermalSnapshot().content().isEmpty() && mold.thermalSnapshot().output().isEmpty(),
+                        "alloy formed before its source boundary");
+                    inject(heat, heatPerKelvin(vessel));
+                }).thenWaitUntil(() -> require(vessel.temperatureKelvin() == ALLOY_KELVIN
+                    && stock(helper, vessel, 6), "waiting for exactly six molten Invar units at 1916 K"));
+        } else {
+            var initialStock = drop(player, pos, INVAR, 3);
+            var last = new ItemEntity[1];
+            sequence.thenWaitUntil(() -> {
+                require(!initialStock.isAlive() && stock(helper, vessel, 3), "waiting for three cold ingots to debit");
             }).thenWaitUntil(() -> heatTo(vessel, heat, melt))
+                .thenExecute(() -> {
+                    use(helper, player, moldPos, ItemStack.EMPTY, .1, .5);
+                    require(stock(helper, vessel, 3) && mold.thermalSnapshot().content().isEmpty()
+                        && mold.thermalSnapshot().output().isEmpty() && inventoryCount(player, gear) == 0,
+                        "three units must not debit or cast a full gear");
+                    last[0] = drop(player, pos, INVAR, 1);
+                }).thenWaitUntil(() -> {
+                    require(!last[0].isAlive() && stock(helper, vessel, 4), "waiting for the fourth ingot debit");
+                }).thenWaitUntil(() -> heatTo(vessel, heat, melt));
+        }
+        sequence
             .thenExecute(() -> {
                 use(helper, player, moldPos, ItemStack.EMPTY, .1, .5);
                 var wet = mold.thermalSnapshot();
                 require(wet.content().filter(unit -> INVAR.equals(unit.materialId()) && unit.amount().units() == 4 * U)
                     .isPresent() && wet.output().isEmpty() && wet.temperatureKelvin() >= melt
-                    && spentCharge(helper, vessel), "adjacent pour did not transfer exactly four molten units");
+                    && remainingCharge(helper, vessel, alloy), "adjacent pour did not transfer exactly four molten units");
             }).thenWaitUntil(() -> {
                 require(level.getBlockEntity(moldPos) == mold && level.getBlockEntity(pos) == vessel,
                     "thermal path destroyed the ceramic equipment");
@@ -112,11 +144,12 @@ public final class B02InvarGearCastingGameTests {
                 use(helper, player, moldPos, pincers, .5, .5);
                 require(wear == damage(pincers) && inventoryCount(player, gear) == 1
                     && noMoltenUnits(mold.thermalSnapshot()) && mold.thermalSnapshot().output().isEmpty()
-                    && spentCharge(helper, vessel), "second pickup changed wear, stock, or paid gear count");
+                    && remainingCharge(helper, vessel, alloy), "second pickup changed wear, stock, or paid gear count");
             }).thenSucceed();
     }
 
-    private static boolean spentCharge(GameTestHelper helper, ToolSmelteryBlockEntity vessel) {
+    private static boolean remainingCharge(GameTestHelper helper, ToolSmelteryBlockEntity vessel, boolean alloy) {
+        if (alloy) return stock(helper, vessel, 2);
         // A paid pour can leave a zero-unit source entry until the vessel ticks.
         var balance = contents(helper, vessel);
         return balance.isEmpty() || balance.equals(Map.of(INVAR.toString(), 0L));
@@ -164,12 +197,12 @@ public final class B02InvarGearCastingGameTests {
         player.gameMode.useItemOn(player, helper.getLevel(), held, InteractionHand.MAIN_HAND, hit);
     }
 
-    private static ItemEntity drop(ServerPlayer player, BlockPos pos, int count) {
-        var item = MaterialFormStacks.create(INVAR, "ingot", count);
-        require(!item.isEmpty(), "missing solid Invar ingot fixture");
+    private static ItemEntity drop(ServerPlayer player, BlockPos pos, MaterialId material, int count) {
+        var item = MaterialFormStacks.create(material, "ingot", count);
+        require(!item.isEmpty(), "missing exact ingot fixture");
         player.setItemInHand(InteractionHand.MAIN_HAND, item);
         var dropped = player.drop(player.getMainHandItem().split(count), false);
-        require(dropped != null && player.getMainHandItem().isEmpty(), "could not debit the physical Invar ingots");
+        require(dropped != null && player.getMainHandItem().isEmpty(), "could not debit the physical ingots");
         var opening = pos.getCenter().add(0, .4, 0);
         dropped.setPos(opening.x, opening.y, opening.z);
         dropped.setDeltaMovement(Vec3.ZERO);
