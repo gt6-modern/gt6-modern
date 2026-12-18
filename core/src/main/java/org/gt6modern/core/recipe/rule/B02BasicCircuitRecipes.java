@@ -22,7 +22,7 @@ import org.gt6modern.core.recipe.StarterRecipeMaps;
 import org.gt6modern.core.recipe.UniversalProcessingRecipe;
 import org.gt6modern.core.registry.NamespacedId;
 
-/** Copper plate, basic board and basic circuit from the pinned MultiItemTechnological source. */
+/** Copper plate, basic and good circuits from the pinned MultiItemTechnological source. */
 public final class B02BasicCircuitRecipes {
     private static final List<UniversalProcessingRecipe> ALL = definitions();
 
@@ -32,7 +32,21 @@ public final class B02BasicCircuitRecipes {
             press(674, 30002, 30101, 4, 30201),
             solder(720, "molten.lead"),
             solder(721, "molten.tin"),
-            solder(722, "molten.solderingalloy")));
+            solder(722, "molten.solderingalloy"),
+            press(675, 30002, 30102, 4, 30202),
+            recipe(724, StarterRecipeMaps.BATH, List.of(part(30202, 1)), 30302,
+                List.of(new FluidVolume(CompleteFluidCatalog.loadDefault().resolveLegacyName("molten.tin")
+                    .orElseThrow().id(), 72)), new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 0))));
+        // Source line 609: choose the pinned copper/red-alloy/redstone-alloy combination.
+        var goodWire = form(MaterialId.gt6Modern("copper"), "wire_fine", 1);
+        var redWire = form(MaterialId.gt6Modern("red_alloy"), "wire_fine", 1);
+        var goodChip = form(MaterialId.gt6Modern("redstone_alloy"), "plate_gem_tiny", 1);
+        if (goodWire.isPresent() && redWire.isPresent() && goodChip.isPresent()) {
+            result.add(new UniversalProcessingRecipe(RecipeId.gt6Modern("b02/basic_circuit/source_609/copper"),
+                StarterRecipeMaps.PRESS, List.of(goodWire.orElseThrow(), redWire.orElseThrow(), goodChip.orElseThrow()),
+                List.of(stack(30102, 1)), null, List.of(), List.of(), 16,
+                new EnergyRequirement(StarterEnergyTypes.KINETIC_PUSH, 16), 0, new RecipeFlags(false, true, true)));
+        }
         var chipMaterials = List.of("silicon", "germanium", "redstone_alloy");
         for (var copper : RuleMaterialProfiles.members("Cu")) {
             for (int i = 0; i < chipMaterials.size(); i++) {
