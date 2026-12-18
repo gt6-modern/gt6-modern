@@ -1,0 +1,45 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "X": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:aluminium"
+        },
+        "items": "gt6modern:form_plate"
+      }
+    },
+    "Y": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:aluminium"
+        },
+        "items": "gt6modern:form_stick_long"
+      }
+    },
+    "w": {
+      "tool": "craftingToolWrench"
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "YXX",
+    "XwX",
+    "XXY"
+  ],
+  "result": {
+    "components": {
+      "gt6modern:material_id": "gt6modern:aluminium"
+    },
+    "count": 1,
+    "id": "gt6modern:form_casing_machine"
+  },
+  "source": {
+    "legacyLines": "152",
+    "legacyPath": "src/main/java/gregtech/loaders/b/Loader_OreProcessing.java",
+    "legacySymbol": "casingMachine",
+    "sourceEntryKey": "source/src/main/java/gregtech/loaders/b/Loader_OreProcessing.java#L152#casingMachine@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}
