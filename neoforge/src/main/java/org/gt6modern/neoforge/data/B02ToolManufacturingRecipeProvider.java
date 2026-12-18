@@ -166,7 +166,7 @@ public final class B02ToolManufacturingRecipeProvider implements DataProvider {
         tachometerKeys.add("C", binding(redstone));
         tachometer.add("key", tachometerKeys);
         tachometer.add("result", result("gt6modern:standalone_multi_item_random_tools_10004"));
-        return CompletableFuture.allOf(buzzsawAndLaserWelderRecipes(cache), stainlessMachineCasingRecipe(cache), stainlessBathRecipe(cache), wFamilyCrucibleRecipe(cache), copperCircuitWiringRecipe(cache), bronzePressRecipe(cache), bronzeWiremillRecipe(cache), lvCannerRecipe(cache), brickBurningBoxRecipe(cache), hotFluidGeneratorRecipes(cache), liquidMotorRecipes(cache), leadTableRecipes(cache), electricalRecipes(cache), thermometerRecipe(cache), mortarRecipes(cache), save(cache, "handheld_tachometer", tachometer), save(cache, "stone_hardhammer", stone),
+        return CompletableFuture.allOf(buzzsawAndLaserWelderRecipes(cache), stainlessMachineCasingRecipe(cache), stainlessBathRecipe(cache), wFamilyCrucibleRecipe(cache), copperCircuitWiringRecipe(cache), bronzePressRecipe(cache), bronzeRollingMillRecipe(cache), bronzeWiremillRecipe(cache), lvCannerRecipe(cache), brickBurningBoxRecipe(cache), hotFluidGeneratorRecipes(cache), liquidMotorRecipes(cache), leadTableRecipes(cache), electricalRecipes(cache), thermometerRecipe(cache), mortarRecipes(cache), save(cache, "handheld_tachometer", tachometer), save(cache, "stone_hardhammer", stone),
             save(cache, "iron_hammer_head", head), save(cache, "iron_hardhammer", iron),
             save(cache, "stone_anvil", anvil), save(cache, "flint_knife", knife),
             save(cache, "iron_file_head", fileHead), save(cache, "iron_file", file),
@@ -443,6 +443,19 @@ public final class B02ToolManufacturingRecipeProvider implements DataProvider {
         recipe.add("key", keys);
         recipe.add("result", result("gt6modern:machine/basic_processing/20231"));
         return save(cache, "bronze_press_20231", recipe);
+    }
+
+    private CompletableFuture<?> bronzeRollingMillRecipe(CachedOutput cache) {
+        var recipe = shaped("src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java", 1349,
+            "MultiTileEntityBasicMachine", List.of("Gh", "M ", "Gw"), false);
+        var keys = new JsonObject();
+        keys.add("G", material("bronze", "gear_gt"));
+        keys.add("M", material("bronze", "casing_machine_double"));
+        keys.add("w", tool("craftingToolWrench"));
+        keys.add("h", tool("craftingToolHardHammer"));
+        recipe.add("key", keys);
+        recipe.add("result", result("gt6modern:machine/basic_processing/20111"));
+        return save(cache, "bronze_rolling_mill_20111", recipe);
     }
 
     private CompletableFuture<?> bronzeWiremillRecipe(CachedOutput cache) {
