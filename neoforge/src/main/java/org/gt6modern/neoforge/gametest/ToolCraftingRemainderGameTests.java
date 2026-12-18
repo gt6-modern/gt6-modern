@@ -14,6 +14,7 @@ import org.gt6modern.core.machine.tool.ToolItemState;
 import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.neoforge.machine.tool.ToolItemStateAdapter;
 import org.gt6modern.neoforge.machine.tool.ToolCraftingStateAdapter;
+import org.gt6modern.neoforge.registration.Gt6DataComponents;
 
 @GameTestHolder("gt6modern")
 @PrefixGameTestTemplate(false)
@@ -50,6 +51,36 @@ public final class ToolCraftingRemainderGameTests {
         if (!ToolCraftingStateAdapter.matchesCraftingTool(file, "craftingToolFile")
             || ToolCraftingStateAdapter.matchesCraftingTool(file, "craftingToolHardHammer")) {
             throw new GameTestAssertException("real file did not match exactly its source crafting tool role");
+        }
+        helper.succeed();
+    }
+    @GameTest(template = "transportconnectiongametests.itempipeconnectstoexistingneighbouronplace", timeoutTicks = 20)
+    public void handChiselCraftingMatchesPaysAndReturnsSourceScrap(GameTestHelper helper) {
+        var chisel = tool("chisel");
+        var file = tool("file");
+        if (!ToolCraftingStateAdapter.matchesCraftingTool(chisel, "craftingToolChisel")
+            || ToolCraftingStateAdapter.matchesCraftingTool(chisel, "craftingToolFile")
+            || ToolCraftingStateAdapter.matchesCraftingTool(file, "craftingToolChisel")) {
+            throw new GameTestAssertException("ordinary hand chisel must match its source role only");
+        }
+        var worn = ToolCraftingStateAdapter.prepareCraftingRemainder(chisel, RandomSource.create(42)).orElseThrow();
+        if (worn.getItem() != chisel.getItem() || worn.getCount() != 1
+            || ToolItemStateAdapter.read(worn).orElseThrow().damage() != 5400
+            || ToolItemStateAdapter.read(chisel).orElseThrow().damage() != 5000) {
+            throw new GameTestAssertException("craft remainder must copy the hand chisel and charge exactly 400 raw wear");
+        }
+
+        var state = ToolItemStateAdapter.read(chisel).orElseThrow();
+        ToolItemStateAdapter.write(chisel, new ToolItemState(1, state.primaryMaterialId(), state.secondaryMaterialId(),
+            100_000, 99_600, 0, 0, 0, "default"));
+        var scrapItem = BuiltInRegistries.ITEM.get(ResourceLocation.parse("gt6modern:form_scrap_gt"));
+        for (int seed = 0; seed < 32; seed++) {
+            var scrap = ToolCraftingStateAdapter.prepareCraftingRemainder(chisel, RandomSource.create(seed)).orElseThrow();
+            if (scrap.getItem() != scrapItem || scrap.getCount() < 1 || scrap.getCount() > 6
+                || !state.primaryMaterialId().toString().equals(scrap.get(Gt6DataComponents.MATERIAL_ID.get()))
+                || ToolItemStateAdapter.read(chisel).orElseThrow().damage() != 99_600) {
+                throw new GameTestAssertException("chisel at break threshold must copy one to six matching-material scraps");
+            }
         }
         helper.succeed();
     }
