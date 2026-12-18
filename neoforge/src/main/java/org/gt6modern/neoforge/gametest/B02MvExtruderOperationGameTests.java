@@ -70,6 +70,8 @@ public final class B02MvExtruderOperationGameTests {
         var lowPos = helper.absolutePos(new BlockPos(1, 1, 3));
         var invarPos = helper.absolutePos(new BlockPos(3, 1, 3));
         var paidExtruder = craftMvExtruder(helper, player);
+        var paidDie = craftGearDie(helper, player);
+        require(ItemStack.matches(die, paidDie), "actual paid die is not the exact 10023 catalyst");
         var low = place(helper, player, lowPos, item("machine/basic_processing/20201"));
         var invar = place(helper, player, invarPos, paidExtruder);
         var lowHeat = bottomHeat(helper, lowPos);
@@ -82,9 +84,9 @@ public final class B02MvExtruderOperationGameTests {
         long[] invarAccepted = {0};
         BasicProcessingMenu[] menu = new BasicProcessingMenu[1];
         helper.startSequence().thenIdle(2).thenExecute(() -> {
-            load(player, lowPos, ingots, die);
+            load(player, lowPos, ingots, die.copy());
             player.closeContainer();
-            menu[0] = load(player, invarPos, ingots, die);
+            menu[0] = load(player, invarPos, ingots, paidDie);
         }).thenExecuteFor(duration + 2, () -> {
             lowAccepted[0] += receive(lowHeat, LOW_RATE);
             var lowInventory = low.basicProcessing().inventory();
@@ -109,15 +111,58 @@ public final class B02MvExtruderOperationGameTests {
         }).thenSucceed();
     }
 
+    private static ItemStack craftGearDie(GameTestHelper helper, ServerPlayer player) {
+        var menu = openWorkbench(helper, player);
+        var carbide = form("tungsten_carbide", "plate_double");
+        var cutter = tool("wirecutter");
+        menu.getSlot(1).set(tool("hardhammer"));
+        menu.getSlot(2).set(tool("file"));
+        menu.getSlot(5).set(carbide.copy());
+        require(menu.getSlot(0).getItem().isEmpty(), "missing cutter must not make the empty extruder shape");
+        menu.getSlot(4).set(cutter);
+        menu.getSlot(5).set(form("tungsten_carbide", "plate"));
+        require(menu.getSlot(0).getItem().isEmpty(), "a single plate must not pay for the empty extruder shape");
+        menu.getSlot(5).set(carbide);
+        var emptyShape = takePaid(player, menu, item("standalone_multi_item_technological_10000"),
+            new int[]{5}, new int[]{1, 2, 4});
+        var wornCutter = takeTool(player, menu, 4);
+        player.closeContainer();
+
+        var ring = openWorkbench(helper, player);
+        insertCraftingInput(player, ring, 5, emptyShape);
+        insertCraftingInput(player, ring, 8, wornCutter);
+        var intermediate = takePaid(player, ring, item("standalone_multi_item_technological_10004"),
+            new int[]{5}, new int[]{8});
+        var twiceWornCutter = takeTool(player, ring, 8);
+        player.closeContainer();
+
+        var gear = openWorkbench(helper, player);
+        insertCraftingInput(player, gear, 5, intermediate);
+        insertCraftingInput(player, gear, 1, twiceWornCutter);
+        var paidDie = takePaid(player, gear, item("standalone_multi_item_technological_10023"),
+            new int[]{5}, new int[]{1});
+        player.closeContainer();
+        return paidDie;
+    }
+
+    private static ItemStack takeTool(ServerPlayer player, CraftingMenu menu, int slot) {
+        menu.clicked(slot, 0, ClickType.PICKUP, player);
+        var usedTool = menu.getCarried();
+        require(!usedTool.isEmpty() && menu.getSlot(slot).getItem().isEmpty(), "actual worn cutter was not returned");
+        menu.setCarried(ItemStack.EMPTY);
+        return usedTool;
+    }
+
+    private static void insertCraftingInput(ServerPlayer player, CraftingMenu menu, int slot, ItemStack actual) {
+        var expected = actual.copy();
+        menu.setCarried(actual);
+        menu.clicked(slot, 0, ClickType.PICKUP, player);
+        require(menu.getCarried().isEmpty() && ItemStack.matches(expected, menu.getSlot(slot).getItem()),
+            "workbench did not receive the actual carried part or tool");
+    }
+
     private static ItemStack craftMvExtruder(GameTestHelper helper, ServerPlayer player) {
-        var level = helper.getLevel();
-        var bench = helper.absolutePos(new BlockPos(1, 1, 1));
-        level.setBlockAndUpdate(bench, Blocks.CRAFTING_TABLE.defaultBlockState());
-        player.setPos(bench.getCenter().add(1, 0, 0));
-        player.gameMode.useItemOn(player, level, ItemStack.EMPTY, InteractionHand.MAIN_HAND,
-            new BlockHitResult(bench.getCenter().add(0, .5, 0), Direction.UP, bench, false));
-        require(player.containerMenu instanceof CraftingMenu, "survival workbench did not open");
-        var menu = (CraftingMenu) player.containerMenu;
+        var menu = openWorkbench(helper, player);
         var bladePlates = new int[]{2, 4, 6, 8};
         for (int slot : bladePlates) menu.getSlot(slot).set(form("tungsten_carbide", "plate"));
         menu.getSlot(1).set(tool("wrench"));
@@ -137,10 +182,7 @@ public final class B02MvExtruderOperationGameTests {
         require(!wrench.isEmpty(), "first wrench disappeared from the workbench");
         menu.setCarried(ItemStack.EMPTY);
         player.closeContainer();
-        player.gameMode.useItemOn(player, level, ItemStack.EMPTY, InteractionHand.MAIN_HAND,
-            new BlockHitResult(bench.getCenter().add(0, .5, 0), Direction.UP, bench, false));
-        require(player.containerMenu instanceof CraftingMenu, "could not reopen the same workbench");
-        var assembly = (CraftingMenu) player.containerMenu;
+        var assembly = openWorkbench(helper, player);
         assembly.getSlot(1).set(form("invar", "gear_gt"));
         assembly.getSlot(2).set(form("tungsten_carbide", "plate_double"));
         assembly.getSlot(4).set(form("tungsten_carbide", "plate_double"));
@@ -159,6 +201,18 @@ public final class B02MvExtruderOperationGameTests {
         player.closeContainer();
         return extruder;
     }
+
+    private static CraftingMenu openWorkbench(GameTestHelper helper, ServerPlayer player) {
+        var level = helper.getLevel();
+        var bench = helper.absolutePos(new BlockPos(1, 1, 1));
+        level.setBlockAndUpdate(bench, Blocks.CRAFTING_TABLE.defaultBlockState());
+        player.setPos(bench.getCenter().add(1, 0, 0));
+        player.gameMode.useItemOn(player, level, ItemStack.EMPTY, InteractionHand.MAIN_HAND,
+            new BlockHitResult(bench.getCenter().add(0, .5, 0), Direction.UP, bench, false));
+        require(player.containerMenu instanceof CraftingMenu, "survival workbench did not open");
+        return (CraftingMenu) player.containerMenu;
+    }
+
 
     private static ItemStack takePaid(ServerPlayer player, CraftingMenu menu, ItemStack expected,
             int[] consumables, int[] tools) {
@@ -223,9 +277,11 @@ public final class B02MvExtruderOperationGameTests {
         var menu = (BasicProcessingMenu) player.containerMenu;
         var parts = List.of(ingots, die);
         for (int i = 0; i < parts.size(); i++) {
-            menu.setCarried(parts.get(i).copy());
+            var carried = parts.get(i);
+            var expected = carried.copy();
+            menu.setCarried(i == 0 ? carried.copy() : carried);
             menu.clicked(i, 0, ClickType.PICKUP, player);
-            require(menu.getCarried().isEmpty() && ItemStack.matches(parts.get(i), menu.getSlot(i).getItem()),
+            require(menu.getCarried().isEmpty() && ItemStack.matches(expected, menu.getSlot(i).getItem()),
                 "source extruder rejected survival input slot " + i);
         }
         return menu;
