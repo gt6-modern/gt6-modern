@@ -12,6 +12,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.inventory.CraftingMenu;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -23,12 +24,14 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import org.gt6modern.core.energy.EnergyPacket;
 import org.gt6modern.core.energy.StarterEnergyTypes;
 import org.gt6modern.core.material.MaterialId;
+import org.gt6modern.core.machine.tool.ToolItemState;
 import org.gt6modern.core.recipe.RecipeMapId;
 import org.gt6modern.neoforge.energy.Gt6EnergyCapabilities;
 import org.gt6modern.neoforge.energy.Gt6EnergyHandler;
 import org.gt6modern.neoforge.item.MaterialFormStacks;
 import org.gt6modern.neoforge.machine.BasicProcessingMenu;
 import org.gt6modern.neoforge.machine.MachineBlockEntity;
+import org.gt6modern.neoforge.machine.tool.ToolItemStateAdapter;
 import org.gt6modern.neoforge.recipe.ItemStackRecipeAdapter;
 import org.gt6modern.neoforge.recipe.UniversalProcessingRecipeManager;
 
@@ -66,8 +69,9 @@ public final class B02MvExtruderOperationGameTests {
 
         var lowPos = helper.absolutePos(new BlockPos(1, 1, 3));
         var invarPos = helper.absolutePos(new BlockPos(3, 1, 3));
-        var low = place(helper, player, lowPos, 20201);
-        var invar = place(helper, player, invarPos, 20202);
+        var paidExtruder = craftMvExtruder(helper, player);
+        var low = place(helper, player, lowPos, item("machine/basic_processing/20201"));
+        var invar = place(helper, player, invarPos, paidExtruder);
         var lowHeat = bottomHeat(helper, lowPos);
         var invarHeat = bottomHeat(helper, invarPos);
         require(low.basicProcessing().config().maximumInputUnits() == LOW_RATE
@@ -105,18 +109,102 @@ public final class B02MvExtruderOperationGameTests {
         }).thenSucceed();
     }
 
-    private static MachineBlockEntity place(GameTestHelper helper, ServerPlayer player, BlockPos pos, int id) {
+    private static ItemStack craftMvExtruder(GameTestHelper helper, ServerPlayer player) {
+        var level = helper.getLevel();
+        var bench = helper.absolutePos(new BlockPos(1, 1, 1));
+        level.setBlockAndUpdate(bench, Blocks.CRAFTING_TABLE.defaultBlockState());
+        player.setPos(bench.getCenter().add(1, 0, 0));
+        player.gameMode.useItemOn(player, level, ItemStack.EMPTY, InteractionHand.MAIN_HAND,
+            new BlockHitResult(bench.getCenter().add(0, .5, 0), Direction.UP, bench, false));
+        require(player.containerMenu instanceof CraftingMenu, "survival workbench did not open");
+        var menu = (CraftingMenu) player.containerMenu;
+        var bladePlates = new int[]{2, 4, 6, 8};
+        for (int slot : bladePlates) menu.getSlot(slot).set(form("tungsten_carbide", "plate"));
+        menu.getSlot(1).set(tool("wrench"));
+        menu.getSlot(3).set(tool("hardhammer"));
+        menu.getSlot(7).set(tool("file"));
+        require(menu.getSlot(0).getItem().isEmpty(), "missing cutter must not craft a blade");
+        menu.getSlot(9).set(tool("wirecutter"));
+        menu.getSlot(8).set(form("invar", "plate"));
+        require(menu.getSlot(0).getItem().isEmpty(), "foreign plate must not make a carbide blade");
+        menu.getSlot(8).set(form("tungsten_carbide", "plate"));
+        var blade = takePaid(player, menu, form("tungsten_carbide", "tool_head_buzz_saw"),
+            bladePlates, new int[]{1, 3, 7, 9});
+
+        // Recover the worn wrench from the blade workbench to pay for final assembly.
+        menu.clicked(1, 0, ClickType.PICKUP, player);
+        var wrench = menu.getCarried();
+        require(!wrench.isEmpty(), "first wrench disappeared from the workbench");
+        menu.setCarried(ItemStack.EMPTY);
+        player.closeContainer();
+        player.gameMode.useItemOn(player, level, ItemStack.EMPTY, InteractionHand.MAIN_HAND,
+            new BlockHitResult(bench.getCenter().add(0, .5, 0), Direction.UP, bench, false));
+        require(player.containerMenu instanceof CraftingMenu, "could not reopen the same workbench");
+        var assembly = (CraftingMenu) player.containerMenu;
+        assembly.getSlot(1).set(form("invar", "gear_gt"));
+        assembly.getSlot(2).set(form("tungsten_carbide", "plate_double"));
+        assembly.getSlot(4).set(form("tungsten_carbide", "plate_double"));
+        assembly.getSlot(5).set(form("invar", "casing_machine_double"));
+        assembly.getSlot(6).set(blade);
+        assembly.getSlot(7).set(form("invar", "gear_gt"));
+        assembly.getSlot(8).set(form("tungsten_carbide", "plate_double"));
+        assembly.getSlot(9).set(form("diamond", "dust"));
+        require(assembly.getSlot(0).getItem().isEmpty(), "missing wrench must not assemble 20202");
+        assembly.getSlot(3).set(wrench);
+        assembly.getSlot(2).set(form("tungsten_carbide", "plate"));
+        require(assembly.getSlot(0).getItem().isEmpty(), "single plate must not substitute for the double plate");
+        assembly.getSlot(2).set(form("tungsten_carbide", "plate_double"));
+        var extruder = takePaid(player, assembly, item("machine/basic_processing/20202"),
+            new int[]{1, 2, 4, 5, 6, 7, 8, 9}, new int[]{3});
+        player.closeContainer();
+        return extruder;
+    }
+
+    private static ItemStack takePaid(ServerPlayer player, CraftingMenu menu, ItemStack expected,
+            int[] consumables, int[] tools) {
+        long[] wear = java.util.Arrays.stream(tools).mapToLong(i -> damage(menu.getSlot(i).getItem())).toArray();
+        require(!expected.isEmpty() && ItemStack.matches(expected, menu.getSlot(0).getItem()),
+            "pinned source recipe did not produce the expected preview " + expected.getItem());
+        menu.clicked(0, 0, ClickType.PICKUP, player);
+        var paid = menu.getCarried();
+        require(ItemStack.matches(expected, paid), "actual workbench take did not pay for " + expected.getItem());
+        menu.setCarried(ItemStack.EMPTY);
+        for (int slot : consumables) require(menu.getSlot(slot).getItem().isEmpty(), "unpaid input in slot " + slot);
+        for (int i = 0; i < tools.length; i++) require(damage(menu.getSlot(tools[i]).getItem()) > wear[i],
+            "crafting tool did not pay wear in slot " + tools[i]);
+        menu.clicked(0, 0, ClickType.PICKUP, player);
+        require(menu.getCarried().isEmpty(), "paid recipe produced another output from the spent grid");
+        return paid;
+    }
+
+    private static ItemStack form(String metal, String form) {
+        var result = MaterialFormStacks.create(MaterialId.gt6Modern(metal), form, 1);
+        require(!result.isEmpty(), "missing exact material form " + metal + "/" + form);
+        return result;
+    }
+
+    private static ItemStack tool(String name) {
+        var stack = item("standalone_tool_" + name);
+        var steel = MaterialId.gt6Modern("steel");
+        ToolItemStateAdapter.write(stack, new ToolItemState(1, steel, steel, 1_000_000, 0, 0, 0, 0, "default"));
+        return stack;
+    }
+
+    private static long damage(ItemStack stack) {
+        return ToolItemStateAdapter.read(stack).orElseThrow().damage();
+    }
+
+    private static MachineBlockEntity place(GameTestHelper helper, ServerPlayer player, BlockPos pos, ItemStack item) {
         var level = helper.getLevel();
         level.setBlockAndUpdate(pos.below(), Blocks.STONE.defaultBlockState());
         player.setPos(pos.getCenter().add(0, 0, 2));
-        var item = item("machine/basic_processing/" + id);
         player.setItemInHand(InteractionHand.MAIN_HAND, item);
         var support = pos.below();
         var hit = new BlockHitResult(support.getCenter().add(0, .5, 0), Direction.UP, support, false);
         require(item.getItem() instanceof BlockItem block
             && block.place(new BlockPlaceContext(player, InteractionHand.MAIN_HAND, item, hit)).consumesAction()
             && player.getMainHandItem().isEmpty() && level.getBlockEntity(pos) instanceof MachineBlockEntity,
-            "survival placement failed for " + id);
+            "survival placement failed to spend its exact machine item");
         return (MachineBlockEntity) level.getBlockEntity(pos);
     }
 
