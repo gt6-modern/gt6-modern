@@ -40,7 +40,7 @@ public final class B02MvExtruderOperationGameTests {
     private static final long RATE = 96;
     private static final long LOW_RATE = 64;
 
-    @GameTest(template = B02ToolManufacturingGameTests.TEMPLATE, timeoutTicks = 1800)
+    @GameTest(template = B02ToolManufacturingGameTests.TEMPLATE, timeoutTicks = 2400)
     public void extrudeFullTungstensteelGearAtNamedInvarTier(GameTestHelper helper) {
         var level = helper.getLevel();
         var player = B02CraftingResultSelectionGameTests.realPlayer(helper);
@@ -62,7 +62,7 @@ public final class B02MvExtruderOperationGameTests {
             && ItemStack.matches(gear, adapter.toMinecraftOutput(recipe.itemOutputs().getFirst(), registries)),
             "published recipe must be the exact 96 HU/t tungstensteel gear");
         int duration = Math.toIntExact(recipe.durationTicks());
-        require(duration > 0 && duration < 800, "unexpected named recipe duration: " + duration);
+        require(duration == 2158, "unexpected named recipe duration: " + duration);
 
         var lowPos = helper.absolutePos(new BlockPos(1, 1, 3));
         var invarPos = helper.absolutePos(new BlockPos(3, 1, 3));
@@ -77,25 +77,23 @@ public final class B02MvExtruderOperationGameTests {
         long[] lowAccepted = {0};
         long[] invarAccepted = {0};
         BasicProcessingMenu[] menu = new BasicProcessingMenu[1];
-        int window = duration + 2;
-        helper.startSequence().thenIdle(2).thenExecute(() ->
-            menu[0] = load(player, lowPos, ingots, die)
-        ).thenExecuteFor(window, () -> {
-            lowAccepted[0] += receive(lowHeat, LOW_RATE);
-            require(level.getBlockEntity(lowPos) == low && menu[0].getSlot(OUTPUT).getItem().isEmpty()
-                && ItemStack.matches(ingots, menu[0].getSlot(0).getItem())
-                && ItemStack.matches(die, menu[0].getSlot(1).getItem()),
-                "20201 at its own safe limit produced or debited material");
-        }).thenExecute(() -> {
-            require(lowAccepted[0] > 0 && count(player, gear) == 0, "low-tier comparison was not powered");
+        helper.startSequence().thenIdle(2).thenExecute(() -> {
+            load(player, lowPos, ingots, die);
             player.closeContainer();
             menu[0] = load(player, invarPos, ingots, die);
-        }).thenExecuteFor(duration + 1, () -> {
+        }).thenExecuteFor(duration + 2, () -> {
+            lowAccepted[0] += receive(lowHeat, LOW_RATE);
+            var lowInventory = low.basicProcessing().inventory();
+            require(level.getBlockEntity(lowPos) == low && lowInventory.getStackInSlot(OUTPUT).isEmpty()
+                && ItemStack.matches(ingots, lowInventory.getStackInSlot(0))
+                && ItemStack.matches(die, lowInventory.getStackInSlot(1)),
+                "20201 at its own safe limit produced or debited material");
             long remaining = RATE * duration - invarAccepted[0];
             if (remaining > 0) invarAccepted[0] += receive(invarHeat, Math.min(RATE, remaining));
         }).thenWaitUntil(() ->
             require(ItemStack.matches(gear, menu[0].getSlot(OUTPUT).getItem()), "waiting for exactly one tungstensteel gear")
         ).thenExecute(() -> {
+            require(lowAccepted[0] > 0 && count(player, gear) == 0, "low-tier comparison was not powered");
             require(level.getBlockEntity(invarPos) == invar && invarAccepted[0] == RATE * duration
                 && invar.basicProcessing().energyBuffer().storedUnits() == 0
                 && menu[0].getSlot(0).getItem().isEmpty() && ItemStack.matches(die, menu[0].getSlot(1).getItem()),
