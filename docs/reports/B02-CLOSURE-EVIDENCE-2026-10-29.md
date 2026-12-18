@@ -762,3 +762,39 @@ counting their combined results as current main.
 - #537 remains deferred, the earlier #519 long run remains waived rather than passed, real multiplayer remains MP01, and complete new-world integration remains B11. B03 power, B04 transport and separately owned inputs remain interface boundaries.
 
 The [linked run receipts for all rows above](https://github.com/gt6-modern/gt6-modern/pull/765#issuecomment-7780177460) record the actual execution evidence, including the saved-region read after the live watchdog exited 9. The commit hashes identify the source snapshots, not the runs.
+
+
+## 2026-12-19 — Current-main audit after paid extruder acquisition
+
+**Disposition: B02 remains ACTIVE.** This is a dated evidence update under #808, not a closure claim or change to the package checklist. Product snapshot: `45df527bada75d2071dbcc8b16e0111fe42fba11`, exact Git tree `ac5e8b337e50a0d6e6cac5b4cbb730065c2db75d`, identical to reviewed #807 head `39ca006c5a52c94fef6f14c543d24c0a050981d1`. The scope/report proposals add documentation only. That product tree's [full test/build evidence](https://github.com/gt6-modern/gt6-modern/pull/807#issuecomment-7848890509) is 6,002 tests in 1,207 XML reports, zero failures/errors/skips, and matching shipped pixel artifacts. [Hosted required L1](https://github.com/gt6-modern/gt6-modern/actions/runs/50352022642/job/155331501001) actually ran all 11 steps. Neither result is a run of all native cases.
+
+### Fresh native reproduction for the original #769 objections
+
+Each row dispatched only the named case in its own fresh dedicated world at default tick rate, on the same product tree above. The observer flushed to disk and read a named lime marker at `[111,-61,2]` (structure `[112,-60,3]`). Driver, launcher and server exited 0 for each. Region SHA-256 is from the successful save, before shutdown.
+
+| Case | Observed scope | Stop (UTC, Dec 18) | Region SHA-256 |
+| --- | --- | --- | --- |
+| `physicalselectorninepaysrealweldertitaniumblock` | With an actual tag, the player selects 9 via the Welder menu, rejects the wrong tag and gets the paid titanium block. | 17:59:54 | `5ed570fb8cbf4e4a598a00bcc74000a771c6e7acdbca85ecf8b44e90d2707df7` |
+| `physicalselectortenpaysrealwelderdensetitaniumwall` | With an actual tag, the player selects 10 via the menu and gets the paid dense titanium wall; the tag is not spent. | 18:02:07 | `d8250f919abfc506acf6657e18c511664e7c9e9f39268a26be10fabc1ff7e5ac` |
+| `b02craftplaceandweldwithlvlaserwelder` | Real galvanizing and survival workbench acquisition, paid placement, and real output using 20331. | 18:04:07 | `092d55f4963c38d12e91b1d03a4d804234656df2a07dff5f96a657ea24f2260b` |
+| `b02craftplaceandcutwithbronzebuzzsaw` | Survival pays for and places 20061; the cutter takes real input and gives the cut parts plus residue once. | 18:06:07 | `bc44343bd0f779ed7ddb9ebcf998b37d6291e5f8cdb142755df713773238c9e9` |
+
+The prior combined run on `2b61bc8d8fe066c74f77b4c64ebaf60ff539af02` did record a first cut test's lime but the second structure started at Y −64 (marker would be Y −65, outside the world). Its observer timed out with exit 10, launcher/server exited 0. It is not a four-case PASS or a selector failure. The isolated runs above supersede that ambiguous observer result without erasing it.
+
+These cases directly answer the two examples cited in [#769 selector objection](https://github.com/gt6-modern/gt6-modern/pull/769#discussion_r4952569474) and [machine-acquisition objection](https://github.com/gt6-modern/gt6-modern/pull/769#discussion_r4952569492). They do not make the old draft current or retroactively turn its advanced fixture's direct setter into player gameplay. That fixture remains a separate supplied-input combination, and the acquisition coverage question applies beyond those two machines.
+
+### Other bounded evidence already on main
+
+| Needed path | Evidence and boundary |
+| --- | --- |
+| Durability/repair and recipe choice | [#768](https://github.com/gt6-modern/gt6-modern/pull/768) prevents the ordinary repair path discarding GT state, while the vanilla control works; [#771](https://github.com/gt6-modern/gt6-modern/pull/771) added the physical selector path. Earlier paid menu/state/chunk and manual restart results remain in this report with their original trees. |
+| Canner, press, bath and circuits | Earlier results above cover paid base machines, 30301 and actual molten tin. [#781](https://github.com/gt6-modern/gt6-modern/pull/781) adds 30302 from actually paid copper press and soldering operations; initial supplies are fixtures. [#777](https://github.com/gt6-modern/gt6-modern/pull/777) is the acquired 20111 rolling mill. |
+| Engravers | [#779](https://github.com/gt6-modern/gt6-modern/pull/779) pays for and uses 20321; [#802](https://github.com/gt6-modern/gt6-modern/pull/802#issuecomment-7845561490) makes the actual aluminium casing, consumes it for 20322 and engraves with a retained lens. These are named tests, not complete aluminium or power sourcing. |
+| Alloy, casting and stock | [#775](https://github.com/gt6-modern/gt6-modern/pull/775) obtains 1024; [#803](https://github.com/gt6-modern/gt6-modern/pull/803#issuecomment-7846678544) pays for and places 1074 and casts an ingot from real W+C. [#793](https://github.com/gt6-modern/gt6-modern/pull/793#issuecomment-7839235402) processes the exact carbide plates. [#795](https://github.com/gt6-modern/gt6-modern/pull/795), [#799](https://github.com/gt6-modern/gt6-modern/pull/799#issuecomment-7843761013) and [#801](https://github.com/gt6-modern/gt6-modern/pull/801#issuecomment-7845207105) cover Invar casing, initial big gear from raw charge, double plate and long rod as separate staged receipts, not one simultaneous supplied batch. |
+| Extruder | [#805](https://github.com/gt6-modern/gt6-modern/pull/805#issuecomment-7847167065) spends the exact newly cut carbide blade in a paid 20202, then runs it. [#807](https://github.com/gt6-modern/gt6-modern/pull/807#issuecomment-7848699549) additionally pays for three physical die steps (10000 → 10004 → 10023) and uses that die in the same paid machine, while a separate 20201 safe-rate control does not run or debit the high-rate job. Low-tier machine, supplies, heat and some parts remain fixtures. |
+
+### Remaining acceptance work
+
+- A narrow scan of 2,652 tracked recipe JSONs in main/generated data found the relevant 20061, 20111, 20202, 20321, 20322, 20331, 1024, 1074 and die outputs above. It did **not** find a fixed output for 20201 or 1019. This scan cannot rule out a dynamic, non-workbench, or other legitimate acquisition route. Native-test the pinned 20201 workbench pattern (legacy Loader L1406) first: it currently figures as a preplaced negative control only. Then verify 1019 (L263 uses graphene plates, not carbon plates) and its domain ownership against actual player paths. A working 1024 does not itself prove 1019 acquisition. Register a narrow correction only when real behavior demonstrates a gap.
+- Current-code inventory is 37 B02-named holder files with 73 annotated methods (65 default, eight manual-only). This is a count, not execution. The four current-tree cases above and the #807 chain do not replace the broader applicable menu, authority, reload, saved-state and assembly set. Reconcile applicable unchanged native cases and true process-restart receipts against the current tree; identify what must be rerun before proposing status closure.
+- Keep #537 Owner's Lead presentation deferral and the specific #519 soak waiver as such, not PASS. MP01 actual multiplayer and B11 full-world integration stay separate; B03 energy, B04 fluid interfaces are declared boundary inputs, not evidence for missing B02-owned crafting or behavior. No B03/B04 status or work is claimed here.
