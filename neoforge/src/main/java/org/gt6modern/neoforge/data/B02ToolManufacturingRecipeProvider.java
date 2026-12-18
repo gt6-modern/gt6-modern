@@ -166,7 +166,7 @@ public final class B02ToolManufacturingRecipeProvider implements DataProvider {
         tachometerKeys.add("C", binding(redstone));
         tachometer.add("key", tachometerKeys);
         tachometer.add("result", result("gt6modern:standalone_multi_item_random_tools_10004"));
-        return CompletableFuture.allOf(buzzsawAndLaserWelderRecipes(cache), stainlessMachineCasingRecipe(cache), stainlessBathRecipe(cache), wFamilyCrucibleRecipe(cache), copperCircuitWiringRecipe(cache), bronzePressRecipe(cache), bronzeRollingMillRecipe(cache), bronzeWiremillRecipe(cache), lvCannerRecipe(cache), brickBurningBoxRecipe(cache), hotFluidGeneratorRecipes(cache), liquidMotorRecipes(cache), leadTableRecipes(cache), electricalRecipes(cache), thermometerRecipe(cache), mortarRecipes(cache), save(cache, "handheld_tachometer", tachometer), save(cache, "stone_hardhammer", stone),
+        return CompletableFuture.allOf(buzzsawAndLaserWelderRecipes(cache), stainlessMachineCasingRecipe(cache), stainlessBathRecipe(cache), wFamilyCrucibleRecipe(cache), copperCircuitWiringRecipe(cache), bronzePressRecipe(cache), bronzeRollingMillRecipe(cache), lvLaserEngraverRecipe(cache), bronzeWiremillRecipe(cache), lvCannerRecipe(cache), brickBurningBoxRecipe(cache), hotFluidGeneratorRecipes(cache), liquidMotorRecipes(cache), leadTableRecipes(cache), electricalRecipes(cache), thermometerRecipe(cache), mortarRecipes(cache), save(cache, "handheld_tachometer", tachometer), save(cache, "stone_hardhammer", stone),
             save(cache, "iron_hammer_head", head), save(cache, "iron_hardhammer", iron),
             save(cache, "stone_anvil", anvil), save(cache, "flint_knife", knife),
             save(cache, "iron_file_head", fileHead), save(cache, "iron_file", file),
@@ -443,6 +443,25 @@ public final class B02ToolManufacturingRecipeProvider implements DataProvider {
         recipe.add("key", keys);
         recipe.add("result", result("gt6modern:machine/basic_processing/20231"));
         return save(cache, "bronze_press_20231", recipe);
+    }
+
+    private CompletableFuture<?> lvLaserEngraverRecipe(CachedOutput cache) {
+        var recipe = shaped("src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java", 1483,
+            "MultiTileEntityBasicMachine", List.of("TdT", "GPG", "CMC"), false);
+        var keys = new JsonObject();
+        keys.add("T", material("steel_galvanized", "screw"));
+        keys.add("d", tool("craftingToolScrewdriver"));
+        keys.add("G", material("steel_galvanized", "gear_gt_small"));
+        // Same legacy craftingHardenedClay and circuit1 bindings as the LV laser welder.
+        var clay = new JsonArray();
+        clay.add(tag("minecraft:terracotta").get("ingredient"));
+        clay.add(material("ceramic", "plate").get("ingredient"));
+        keys.add("P", binding(clay));
+        keys.add("C", tag("gt6modern:circuit1"));
+        keys.add("M", material("steel_galvanized", "casing_machine"));
+        recipe.add("key", keys);
+        recipe.add("result", result("gt6modern:machine/basic_processing/20321"));
+        return save(cache, "lv_laser_engraver_20321", recipe);
     }
 
     private CompletableFuture<?> bronzeRollingMillRecipe(CachedOutput cache) {
