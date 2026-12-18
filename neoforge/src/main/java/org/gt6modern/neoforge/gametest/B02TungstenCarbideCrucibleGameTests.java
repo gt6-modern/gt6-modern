@@ -60,7 +60,8 @@ public final class B02TungstenCarbideCrucibleGameTests {
                 require(contents(helper, vessel).equals(REACTANTS), "premature alloy or consumed reactant");
                 if (kelvin == 3694) return;
                 require(kelvin < 3694, "overshot the lower comparison");
-                inject(heat, Math.min(250, (3694 - kelvin) * heatPerKelvin(vessel)));
+                // Supply up to a 100 K step at the measured charge weight, without overshooting.
+                inject(heat, Math.min(100, 3694 - kelvin) * heatPerKelvin(vessel));
                 require(false, "waiting for 3694 K; current " + kelvin);
             }).thenIdle(2).thenExecute(() -> {
                 require(vessel.temperatureKelvin() == 3694 && contents(helper, vessel).equals(REACTANTS),
