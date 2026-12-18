@@ -163,7 +163,7 @@ public final class B02InvarGearCastingGameTests {
         require(!item.isEmpty(), "missing solid Invar ingot fixture");
         player.setItemInHand(InteractionHand.MAIN_HAND, item);
         var dropped = player.drop(player.getMainHandItem().split(count), false);
-        require(dropped != null && player.getMainHandItem().isEmpty(), "could not debit the solid fixture " + material);
+        require(dropped != null && player.getMainHandItem().isEmpty(), "could not debit the physical Invar ingots");
         var opening = pos.getCenter().add(0, .4, 0);
         dropped.setPos(opening.x, opening.y, opening.z);
         dropped.setDeltaMovement(Vec3.ZERO);
