@@ -21,8 +21,10 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import org.gt6modern.core.energy.EnergyPacket;
 import org.gt6modern.core.energy.StarterEnergyTypes;
+import org.gt6modern.core.machine.tool.ToolThermalCatalog;
 import org.gt6modern.core.material.MaterialAmount;
 import org.gt6modern.core.material.MaterialId;
+import org.gt6modern.core.registry.NamespacedId;
 import org.gt6modern.neoforge.energy.Gt6EnergyCapabilities;
 import org.gt6modern.neoforge.energy.Gt6EnergyHandler;
 import org.gt6modern.neoforge.item.MaterialFormStacks;
@@ -31,6 +33,7 @@ import org.gt6modern.neoforge.machine.ToolSmelteryBlockEntity;
 @GameTestHolder("gt6modern")
 @PrefixGameTestTemplate(false)
 public final class B02TungstenCarbideCrucibleGameTests {
+    private static final String VESSEL = "gt6modern:machine/tool_machine/1024";
     private static final long U = MaterialAmount.UNITS_PER_WHOLE;
     private static final Map<String, Long> REACTANTS = Map.of("gt6modern:tungsten", U, "gt6modern:carbon", U);
     private static final Map<String, Long> ALLOY = Map.of("gt6modern:tungsten_carbide", 2 * U);
@@ -38,7 +41,7 @@ public final class B02TungstenCarbideCrucibleGameTests {
     @GameTest(template = B02ToolManufacturingGameTests.TEMPLATE, timeoutTicks = 200)
     public void alloyColdTungstenAndCarbonAtSourceThreshold(GameTestHelper helper) {
         var level = helper.getLevel();
-        var block = BuiltInRegistries.BLOCK.get(ResourceLocation.parse("gt6modern:machine/tool_machine/1024"));
+        var block = BuiltInRegistries.BLOCK.get(ResourceLocation.parse(VESSEL));
         require(block != Blocks.AIR, "missing tungsten vessel");
         var pos = helper.absolutePos(new BlockPos(1, 1, 3));
         level.setBlockAndUpdate(pos, block.defaultBlockState());
@@ -91,7 +94,10 @@ public final class B02TungstenCarbideCrucibleGameTests {
     }
 
     private static long heatPerKelvin(ToolSmelteryBlockEntity vessel) {
-        return 1 + (long) (vessel.contentsWeightKg() / 100);
+        // SmelteryState includes seven material units of the vessel itself.
+        var profile = ToolThermalCatalog.all().get(NamespacedId.parse(VESSEL));
+        double vesselWeight = profile.material().weight(new MaterialAmount(7 * U));
+        return 1 + (long) ((vesselWeight + vessel.contentsWeightKg()) / 100);
     }
 
     private static void inject(Gt6EnergyHandler heat, long units) {
