@@ -77,6 +77,35 @@ class B02ToolManufacturingRecipeProviderTest {
         assertEquals("152", recipe.getAsJsonObject("source").get("legacyLines").getAsString());
     }
 
+    @Test void wFamilyCrucibleUsesExactSourceAndRegisteredPlates(@TempDir Path root) throws Exception {
+        new B02ToolManufacturingRecipeProvider(new PackOutput(root)).run(CachedOutput.NO_CACHE).join();
+        var recipe = read(root.resolve("data/gt6modern/recipe/b02"), "w_family_crucible_1024");
+        assertEquals(List.of("PhP", "PwP", "PPP"), rows(recipe));
+        assertFalse(recipe.get("mirrored").getAsBoolean());
+        var keys = recipe.getAsJsonObject("key");
+        assertEquals(3, keys.size());
+        assertEquals("craftingToolHardHammer", keys.getAsJsonObject("h").get("tool").getAsString());
+        assertEquals("craftingToolWrench", keys.getAsJsonObject("w").get("tool").getAsString());
+        var exact = new java.util.HashSet<String>();
+        for (var ingredient : keys.getAsJsonObject("P").getAsJsonArray("ingredient")) {
+            var plate = ingredient.getAsJsonObject();
+            assertEquals("gt6modern:form_plate", plate.get("items").getAsString());
+            assertTrue(exact.add(plate.getAsJsonObject("components").get("gt6modern:material_id").getAsString()));
+        }
+        var expected = new java.util.HashSet<String>();
+        for (var id : List.of("tungsten", "tungsten_sintered")) {
+            var material = org.gt6modern.core.material.MaterialId.gt6Modern(id);
+            if (org.gt6modern.core.recipe.rule.CatalogRecipeFormResolver.resolve(material, "plate", 1).isPresent()) {
+                expected.add("gt6modern:" + id);
+            }
+        }
+        assertTrue(expected.contains("gt6modern:tungsten"));
+        assertEquals(expected, exact);
+        assertEquals("gt6modern:machine/tool_machine/1024", recipe.getAsJsonObject("result").get("id").getAsString());
+        assertEquals(1, recipe.getAsJsonObject("result").get("count").getAsInt());
+        assertEquals("287", recipe.getAsJsonObject("source").get("legacyLines").getAsString());
+    }
+
     @Test void stainlessBathUsesBothSourceCasingForms(@TempDir Path root) throws Exception {
         new B02ToolManufacturingRecipeProvider(new PackOutput(root)).run(CachedOutput.NO_CACHE).join();
         var recipe = read(root.resolve("data/gt6modern/recipe/b02"), "stainless_bath_22002");
@@ -182,9 +211,9 @@ class B02ToolManufacturingRecipeProviderTest {
         var folder = root.resolve("data/gt6modern/recipe/b02");
         List<Path> paths;
         try (var files = Files.walk(root)) { paths = files.filter(Files::isRegularFile).sorted().toList(); }
-        // Two machines, two casings, three source steel blades, and twelve source yellow lenses.
-        assertEquals(73, paths.size());
-        assertEquals(56, paths.stream().filter(p -> p.startsWith(folder)).count());
+        // Includes the crucible plus two machines, two casings, three source blades and twelve lenses.
+        assertEquals(74, paths.size());
+        assertEquals(57, paths.stream().filter(p -> p.startsWith(folder)).count());
         var before = new java.util.ArrayList<String>();
         for (var path : paths) before.add(Files.readString(path));
         var stone = read(folder, "stone_hardhammer");
