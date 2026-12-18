@@ -240,6 +240,38 @@ class B02ToolManufacturingRecipeProviderTest {
         assertEquals("152", casing.getAsJsonObject("source").get("legacyLines").getAsString());
     }
 
+    @Test void lowHeatExtruderPreservesExactSourceFamiliesAndShapes(@TempDir Path root) throws Exception {
+        new B02ToolManufacturingRecipeProvider(new PackOutput(root)).run(CachedOutput.NO_CACHE).join();
+        var folder = root.resolve("data/gt6modern/recipe/b02");
+        var recipe = read(folder, "lv_low_heat_extruder_20201");
+        assertEquals(List.of("GPw", "PMS", "GPD"), rows(recipe));
+        assertFalse(recipe.get("mirrored").getAsBoolean());
+        var keys = recipe.getAsJsonObject("key");
+        assertEquals(6, keys.size());
+        assertToolBinding(recipe, "w", "craftingToolWrench");
+        for (var entry : java.util.Map.of("G", "gear_gt", "P", "plate", "M", "casing_machine_double",
+                "S", "tool_head_buzz_saw", "D", "dust").entrySet()) {
+            String family = entry.getKey().equals("D") ? "Diamond" : "Steel";
+            String form = entry.getValue();
+            var expected = new java.util.HashSet<String>();
+            for (var p : org.gt6modern.core.recipe.rule.RuleMaterialProfiles.members(family)) {
+                if (org.gt6modern.core.recipe.rule.CatalogRecipeFormResolver.resolve(p.materialId(), form, 1).isPresent()) {
+                    expected.add(p.materialId().toString());
+                }
+            }
+            var actual = new java.util.HashSet<String>();
+            for (var choice : keys.getAsJsonObject(entry.getKey()).getAsJsonArray("ingredient")) {
+                assertEquals("gt6modern:form_" + form, choice.getAsJsonObject().get("items").getAsString());
+                assertTrue(actual.add(choice.getAsJsonObject().getAsJsonObject("components").get("gt6modern:material_id").getAsString()));
+            }
+            assertFalse(expected.isEmpty());
+            assertEquals(expected, actual);
+        }
+        assertEquals("gt6modern:machine/basic_processing/20201", recipe.getAsJsonObject("result").get("id").getAsString());
+        assertEquals(1, recipe.getAsJsonObject("result").get("count").getAsInt());
+        assertEquals("1406", recipe.getAsJsonObject("source").get("legacyLines").getAsString());
+    }
+
     @Test void carbideBladeAndInvarExtruderUseExactSourceParts(@TempDir Path root) throws Exception {
         new B02ToolManufacturingRecipeProvider(new PackOutput(root)).run(CachedOutput.NO_CACHE).join();
         var folder = root.resolve("data/gt6modern/recipe/b02");
@@ -349,8 +381,8 @@ class B02ToolManufacturingRecipeProviderTest {
         List<Path> paths;
         try (var files = Files.walk(root)) { paths = files.filter(Files::isRegularFile).sorted().toList(); }
         // Includes the B02 machines, paid casings, source blades, and lenses.
-        assertEquals(81, paths.size());
-        assertEquals(64, paths.stream().filter(p -> p.startsWith(folder)).count());
+        assertEquals(82, paths.size());
+        assertEquals(65, paths.stream().filter(p -> p.startsWith(folder)).count());
         var before = new java.util.ArrayList<String>();
         for (var path : paths) before.add(Files.readString(path));
         var stone = read(folder, "stone_hardhammer");
