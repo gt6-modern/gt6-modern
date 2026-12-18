@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.neoforge.gametest;
 
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -10,10 +11,16 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.inventory.CraftingMenu;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.fluids.FluidUtil;
@@ -28,6 +35,7 @@ import org.gt6modern.core.recipe.rule.CatalogRecipeFormResolver;
 import org.gt6modern.neoforge.energy.Gt6EnergyCapabilities;
 import org.gt6modern.neoforge.machine.MachineBlockEntity;
 import org.gt6modern.neoforge.machine.ToolSmelteryBlockEntity;
+import org.gt6modern.neoforge.machine.tool.ToolItemStateAdapter;
 import org.gt6modern.neoforge.recipe.ItemStackRecipeAdapter;
 
 @GameTestHolder("gt6modern")
@@ -43,7 +51,7 @@ public final class B02MoltenTinSupplyGameTests {
         var level = helper.getLevel();
         var player = B02CraftingResultSelectionGameTests.realPlayer(helper);
         player.setGameMode(GameType.SURVIVAL);
-        var cruciblePos = place(helper, new BlockPos(1, 1, 3), "tool_machine/1024");
+        var cruciblePos = craftAndPlaceCrucible(helper, player);
         var bathPos = place(helper, new BlockPos(4, 1, 3), "basic_processing/22002");
         require(level.getBlockEntity(cruciblePos) instanceof ToolSmelteryBlockEntity, "missing actual crucible");
         require(level.getBlockEntity(bathPos) instanceof MachineBlockEntity, "missing actual Bath");
@@ -92,6 +100,10 @@ public final class B02MoltenTinSupplyGameTests {
                     && player.getMainHandItem().is(Items.BUCKET), "Bath top capability did not empty the actual bucket");
                 require(tank.getFluidInTank(0).getFluid() == fluid
                     && tank.getFluidInTank(0).getAmount() == BUCKET_MB, "Bath input differs from the actual transfer");
+                clickTop(player, cruciblePos);
+                require(player.getMainHandItem().is(Items.BUCKET)
+                    && tinUnits(thermal(helper, crucible)) == INGOTS * U - BUCKET_UNITS,
+                    "the remainder should not fill a second bucket or debit tin");
                 var board = item(30201);
                 require(!board.isEmpty() && runtime.inventory().inputView().insertItem(0, board, false).isEmpty(),
                     "Bath did not accept the basic board");
@@ -104,6 +116,66 @@ public final class B02MoltenTinSupplyGameTests {
                 require(ItemStack.matches(output.extractItem(0, 64, false), item(30301))
                     && output.extractItem(0, 64, false).isEmpty(), "wrong or duplicate paid output");
             }).thenSucceed();
+    }
+
+    private static BlockPos craftAndPlaceCrucible(GameTestHelper helper, ServerPlayer player) {
+        var level = helper.getLevel();
+        var table = helper.absolutePos(new BlockPos(1, 1, 1));
+        level.setBlockAndUpdate(table, Blocks.CRAFTING_TABLE.defaultBlockState());
+        player.setPos(table.getCenter().add(1, 0, 0));
+        clickTop(player, table);
+        require(player.containerMenu instanceof CraftingMenu, "survival workbench did not open");
+        var menu = (CraftingMenu) player.containerMenu;
+        var hammer = tool(helper, "iron_hardhammer");
+        var wrench = tool(helper, "iron_wrench");
+        var plate = plate(helper, "tungsten");
+        var grid = List.of(plate, hammer, plate, plate, wrench, plate, plate, plate, plate);
+        for (int i = 0; i < grid.size(); i++) menu.getSlot(i + 1).set(grid.get(i).copy());
+        menu.getSlot(1).set(plate(helper, "iron"));
+        require(menu.getSlot(0).getItem().isEmpty(), "a foreign plate previewed a crucible");
+        menu.getSlot(1).set(plate.copy());
+        menu.getSlot(5).set(ItemStack.EMPTY);
+        require(menu.getSlot(0).getItem().isEmpty(), "missing wrench previewed a crucible");
+        menu.getSlot(5).set(wrench.copy());
+        var expected = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse("gt6modern:machine/tool_machine/1024")));
+        require(!expected.isEmpty() && ItemStack.matches(expected, menu.getSlot(0).getItem()),
+            "source pattern did not preview one 1024");
+        menu.clicked(0, 0, ClickType.PICKUP, player);
+        var paid = menu.getCarried();
+        require(ItemStack.matches(expected, paid), "paid take did not produce exactly one 1024");
+        menu.setCarried(ItemStack.EMPTY);
+        for (int slot : new int[]{1, 3, 4, 6, 7, 8, 9}) {
+            require(menu.getSlot(slot).getItem().isEmpty(), "plate was not debited in slot " + slot);
+        }
+        require(wear(menu.getSlot(2).getItem()) > wear(hammer) && wear(menu.getSlot(5).getItem()) > wear(wrench),
+            "tools must pay wear");
+        menu.clicked(0, 0, ClickType.PICKUP, player);
+        require(menu.getCarried().isEmpty(), "spent grid yielded another crucible");
+        player.closeContainer();
+        var pos = helper.absolutePos(new BlockPos(1, 1, 3));
+        level.setBlockAndUpdate(pos.below(), Blocks.STONE.defaultBlockState());
+        player.setPos(pos.getCenter().add(2, 0, 0));
+        player.setItemInHand(InteractionHand.MAIN_HAND, paid);
+        var hit = new BlockHitResult(pos.below().getCenter().add(0, .5, 0), Direction.UP, pos.below(), false);
+        require(paid.getItem() instanceof BlockItem block
+            && block.place(new BlockPlaceContext(player, InteractionHand.MAIN_HAND, paid, hit)).consumesAction()
+            && player.getMainHandItem().isEmpty(), "player must place and spend the crafted crucible");
+        return pos;
+    }
+
+    private static ItemStack plate(GameTestHelper helper, String material) {
+        var source = CatalogRecipeFormResolver.resolve(MaterialId.gt6Modern(material), "plate", 1).orElseThrow();
+        return new ItemStackRecipeAdapter().toMinecraftOutput(source, helper.getLevel().registryAccess());
+    }
+
+    private static ItemStack tool(GameTestHelper helper, String tool) {
+        var level = helper.getLevel();
+        return level.getRecipeManager().byKey(ResourceLocation.parse("gt6modern:b02/" + tool))
+            .orElseThrow().value().getResultItem(level.registryAccess()).copy();
+    }
+
+    private static long wear(ItemStack stack) {
+        return ToolItemStateAdapter.read(stack).orElseThrow().damage();
     }
 
     private static BlockPos place(GameTestHelper helper, BlockPos relative, String path) {
