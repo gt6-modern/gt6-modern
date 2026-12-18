@@ -164,6 +164,29 @@ class B02ToolManufacturingRecipeProviderTest {
         assertEquals("1425", recipe.getAsJsonObject("source").get("legacyLines").getAsString());
     }
 
+    @Test void lvLaserEngraverPreservesSourcePatternAndTier(@TempDir Path root) throws Exception {
+        new B02ToolManufacturingRecipeProvider(new PackOutput(root)).run(CachedOutput.NO_CACHE).join();
+        var recipe = read(root.resolve("data/gt6modern/recipe/b02"), "lv_laser_engraver_20321");
+        assertEquals(List.of("TdT", "GPG", "CMC"), rows(recipe));
+        assertFalse(recipe.get("mirrored").getAsBoolean());
+        var keys = recipe.getAsJsonObject("key");
+        assertEquals(6, keys.size());
+        String[][] forms = {{"T", "screw"}, {"G", "gear_gt_small"}, {"M", "casing_machine"}};
+        for (var form : forms) {
+            var ingredient = keys.getAsJsonObject(form[0]).getAsJsonObject("ingredient");
+            assertEquals("gt6modern:form_" + form[1], ingredient.get("items").getAsString());
+            assertEquals("gt6modern:steel_galvanized", ingredient.getAsJsonObject("components")
+                .get("gt6modern:material_id").getAsString());
+        }
+        assertEquals("craftingToolScrewdriver", keys.getAsJsonObject("d").get("tool").getAsString());
+        assertTrue(keys.getAsJsonObject("P").toString().contains("minecraft:terracotta"));
+        assertTrue(keys.getAsJsonObject("P").toString().contains("gt6modern:ceramic"));
+        assertTrue(keys.getAsJsonObject("C").toString().contains("gt6modern:circuit1"));
+        assertEquals("gt6modern:machine/basic_processing/20321", recipe.getAsJsonObject("result").get("id").getAsString());
+        assertEquals(1, recipe.getAsJsonObject("result").get("count").getAsInt());
+        assertEquals("1483", recipe.getAsJsonObject("source").get("legacyLines").getAsString());
+    }
+
     @Test void bronzeRollingMillRetainsSourcePatternAndMaterials(@TempDir Path root) throws Exception {
         new B02ToolManufacturingRecipeProvider(new PackOutput(root)).run(CachedOutput.NO_CACHE).join();
         var recipe = read(root.resolve("data/gt6modern/recipe/b02"), "bronze_rolling_mill_20111");
@@ -232,9 +255,9 @@ class B02ToolManufacturingRecipeProviderTest {
         var folder = root.resolve("data/gt6modern/recipe/b02");
         List<Path> paths;
         try (var files = Files.walk(root)) { paths = files.filter(Files::isRegularFile).sorted().toList(); }
-        // Includes the crucible plus three machines, two casings, three source blades and twelve lenses.
-        assertEquals(75, paths.size());
-        assertEquals(58, paths.stream().filter(p -> p.startsWith(folder)).count());
+        // Includes the crucible plus four machines, two casings, three source blades and twelve lenses.
+        assertEquals(76, paths.size());
+        assertEquals(59, paths.stream().filter(p -> p.startsWith(folder)).count());
         var before = new java.util.ArrayList<String>();
         for (var path : paths) before.add(Files.readString(path));
         var stone = read(folder, "stone_hardhammer");
