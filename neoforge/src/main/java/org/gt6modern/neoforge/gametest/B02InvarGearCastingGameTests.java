@@ -97,7 +97,7 @@ public final class B02InvarGearCastingGameTests {
                 var wet = mold.thermalSnapshot();
                 require(wet.content().filter(unit -> INVAR.equals(unit.materialId()) && unit.amount().units() == 4 * U)
                     .isPresent() && wet.output().isEmpty() && wet.temperatureKelvin() >= melt
-                    && contents(helper, vessel).isEmpty(), "adjacent pour did not transfer exactly four molten units");
+                    && spentCharge(helper, vessel), "adjacent pour did not transfer exactly four molten units");
             }).thenWaitUntil(() -> {
                 require(level.getBlockEntity(moldPos) == mold && level.getBlockEntity(pos) == vessel,
                     "thermal path destroyed the ceramic equipment");
@@ -112,8 +112,14 @@ public final class B02InvarGearCastingGameTests {
                 use(helper, player, moldPos, pincers, .5, .5);
                 require(wear == damage(pincers) && inventoryCount(player, gear) == 1
                     && noMoltenUnits(mold.thermalSnapshot()) && mold.thermalSnapshot().output().isEmpty()
-                    && contents(helper, vessel).isEmpty(), "second pickup changed wear, stock, or paid gear count");
+                    && spentCharge(helper, vessel), "second pickup changed wear, stock, or paid gear count");
             }).thenSucceed();
+    }
+
+    private static boolean spentCharge(GameTestHelper helper, ToolSmelteryBlockEntity vessel) {
+        // A paid pour can leave a zero-unit source entry until the vessel ticks.
+        var balance = contents(helper, vessel);
+        return balance.isEmpty() || balance.equals(Map.of(INVAR.toString(), 0L));
     }
 
     private static boolean stock(GameTestHelper helper, ToolSmelteryBlockEntity vessel, int count) {
