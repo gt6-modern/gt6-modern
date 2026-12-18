@@ -23,6 +23,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import org.gt6modern.core.energy.EnergyPacket;
 import org.gt6modern.core.energy.StarterEnergyTypes;
+import org.gt6modern.core.machine.tool.MoldState;
 import org.gt6modern.core.machine.tool.ToolItemState;
 import org.gt6modern.core.machine.tool.ToolMoldShape;
 import org.gt6modern.core.machine.tool.ToolThermalCatalog;
@@ -120,22 +121,30 @@ public final class B02TungstenCarbideCrucibleGameTests {
                 var cooled = mold.thermalSnapshot();
                 require(cooled.output().filter(unit -> unit.materialId().equals(CARBIDE)
                     && unit.amount().units() == U).isPresent(), "waiting for exactly one solid cast");
-                require(cooled.content().isEmpty() && cooled.temperatureKelvin() < 3070,
+                // A solid cast retains a zero-unit ledger entry until the output is taken and the mold ticks.
+                require(noMoltenUnits(cooled) && cooled.temperatureKelvin() < 3070,
                     "casting did not solidify below the alloy melt point");
             }).thenExecute(() -> {
                 var pincers = tool("pincers");
                 use(helper, player, moldPos, pincers, .5, .5);
                 long paidWear = damage(pincers);
                 require(paidWear > 0 && inventoryCount(player, ingot) == 1
-                    && mold.thermalSnapshot().content().isEmpty() && mold.thermalSnapshot().output().isEmpty(),
+                    && noMoltenUnits(mold.thermalSnapshot()) && mold.thermalSnapshot().output().isEmpty(),
                     "survival pincers did not pay work and deliver the exact cast ingot");
                 use(helper, player, moldPos, pincers, .5, .5);
                 require(damage(pincers) == paidWear && inventoryCount(player, ingot) == 1
-                    && mold.thermalSnapshot().content().isEmpty() && mold.thermalSnapshot().output().isEmpty()
+                    && noMoltenUnits(mold.thermalSnapshot()) && mold.thermalSnapshot().output().isEmpty()
                     && level.getBlockEntity(moldPos) == mold && level.getBlockEntity(pos) == vessel
                     && contents(helper, vessel).equals(Map.of(CARBIDE.toString(), U)),
                     "second pickup changed wear, material balance, or the live vessels");
-            }).thenSucceed();
+            }).thenIdle(1).thenExecute(() ->
+                require(mold.thermalSnapshot().content().isEmpty() && mold.thermalSnapshot().output().isEmpty(),
+                    "mold did not clear the zero-unit ledger after pickup"))
+            .thenSucceed();
+    }
+
+    private static boolean noMoltenUnits(MoldState.Snapshot snapshot) {
+        return snapshot.content().map(unit -> unit.amount().units() == 0).orElse(true);
     }
 
     private static ItemStack tool(String action) {
