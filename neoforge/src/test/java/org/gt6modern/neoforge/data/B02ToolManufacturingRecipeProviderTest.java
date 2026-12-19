@@ -77,6 +77,48 @@ class B02ToolManufacturingRecipeProviderTest {
         assertEquals("152", recipe.getAsJsonObject("source").get("legacyLines").getAsString());
     }
 
+    @Test void bronzeLatheAndSifterUseExactSourceBindings(@TempDir Path root) throws Exception {
+        new B02ToolManufacturingRecipeProvider(new PackOutput(root)).run(CachedOutput.NO_CACHE).join();
+        var folder = root.resolve("data/gt6modern/recipe/b02");
+        var lathe = read(folder, "bronze_lathe_20041");
+        var sifter = read(folder, "bronze_sifter_20051");
+        assertEquals(List.of("TDS", "dMG"), rows(lathe));
+        assertEquals(List.of("WxW", "RMR", "SwS"), rows(sifter));
+        assertToolBinding(lathe, "d", "craftingToolScrewdriver");
+        assertToolBinding(sifter, "x", "craftingToolWireCutter");
+        assertToolBinding(sifter, "w", "craftingToolWrench");
+        for (var pair : List.of(List.of("T:screw", "S:gear_gt_small", "M:casing_machine_double", "G:gear_gt"),
+                List.of("W:wire_fine", "R:stick", "M:casing_machine_double", "S:spring"))) {
+            var recipe = pair.getFirst().startsWith("T") ? lathe : sifter;
+            var keys = recipe.getAsJsonObject("key");
+            assertEquals(6, keys.size());
+            assertFalse(recipe.get("mirrored").getAsBoolean());
+            for (String row : pair) {
+                var split = row.split(":");
+                var ingredient = keys.getAsJsonObject(split[0]).getAsJsonObject("ingredient");
+                assertEquals("gt6modern:form_" + split[1], ingredient.get("items").getAsString());
+                assertEquals("gt6modern:bronze", ingredient.getAsJsonObject("components").get("gt6modern:material_id").getAsString());
+            }
+            assertEquals(1, recipe.getAsJsonObject("result").get("count").getAsInt());
+        }
+        var diamondPlates = lathe.getAsJsonObject("key").getAsJsonObject("D").getAsJsonArray("ingredient");
+        var actual = new java.util.HashSet<String>();
+        for (var variant : diamondPlates) {
+            var ingredient = variant.getAsJsonObject();
+            assertEquals("gt6modern:form_plate_gem_tiny", ingredient.get("items").getAsString());
+            actual.add(ingredient.getAsJsonObject("components").get("gt6modern:material_id").getAsString());
+        }
+        var expected = org.gt6modern.core.recipe.rule.RuleMaterialProfiles.members("Diamond").stream()
+            .filter(m -> org.gt6modern.core.recipe.rule.CatalogRecipeFormResolver.resolve(m.materialId(), "plate_gem_tiny", 1).isPresent())
+            .map(m -> m.materialId().toString()).collect(java.util.stream.Collectors.toSet());
+        assertFalse(expected.isEmpty());
+        assertEquals(expected, actual);
+        assertEquals("gt6modern:machine/basic_processing/20041", lathe.getAsJsonObject("result").get("id").getAsString());
+        assertEquals("gt6modern:machine/basic_processing/20051", sifter.getAsJsonObject("result").get("id").getAsString());
+        assertEquals("1306", lathe.getAsJsonObject("source").get("legacyLines").getAsString());
+        assertEquals("1312", sifter.getAsJsonObject("source").get("legacyLines").getAsString());
+    }
+
     @Test void lowSteelOvenUsesSourcePlateAndCasingFamilies(@TempDir Path root) throws Exception {
         new B02ToolManufacturingRecipeProvider(new PackOutput(root)).run(CachedOutput.NO_CACHE).join();
         var recipe = read(root.resolve("data/gt6modern/recipe/b02"), "lv_steel_oven_20001");
@@ -498,8 +540,8 @@ class B02ToolManufacturingRecipeProviderTest {
         List<Path> paths;
         try (var files = Files.walk(root)) { paths = files.filter(Files::isRegularFile).sorted().toList(); }
         // Includes the B02 machines, paid casings, source blades, and lenses.
-        assertEquals(87, paths.size());
-        assertEquals(70, paths.stream().filter(p -> p.startsWith(folder)).count());
+        assertEquals(89, paths.size());
+        assertEquals(72, paths.stream().filter(p -> p.startsWith(folder)).count());
         var before = new java.util.ArrayList<String>();
         for (var path : paths) before.add(Files.readString(path));
         var stone = read(folder, "stone_hardhammer");

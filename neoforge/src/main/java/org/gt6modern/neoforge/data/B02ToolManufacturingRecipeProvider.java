@@ -166,7 +166,7 @@ public final class B02ToolManufacturingRecipeProvider implements DataProvider {
         tachometerKeys.add("C", binding(redstone));
         tachometer.add("key", tachometerKeys);
         tachometer.add("result", result("gt6modern:standalone_multi_item_random_tools_10004"));
-        return CompletableFuture.allOf(buzzsawAndLaserWelderRecipes(cache), stainlessMachineCasingRecipe(cache), stainlessBathRecipe(cache), wFamilyCrucibleRecipe(cache), carbonCrucibleRecipe(cache), lvNanofabRecipe(cache), wFamilyMoldRecipe(cache), copperCircuitWiringRecipe(cache), bronzePressRecipe(cache), bronzeCrusherRecipe(cache), lvSteelOvenRecipe(cache), bronzeRollingMillRecipe(cache), lvLaserEngraverRecipe(cache), mvLaserEngraverRecipes(cache), mvExtruderRecipes(cache), lvLowHeatExtruderRecipe(cache), bronzeWiremillRecipe(cache), lvCannerRecipe(cache), brickBurningBoxRecipe(cache), hotFluidGeneratorRecipes(cache), liquidMotorRecipes(cache), leadTableRecipes(cache), electricalRecipes(cache), thermometerRecipe(cache), mortarRecipes(cache), save(cache, "handheld_tachometer", tachometer), save(cache, "stone_hardhammer", stone),
+        return CompletableFuture.allOf(buzzsawAndLaserWelderRecipes(cache), stainlessMachineCasingRecipe(cache), stainlessBathRecipe(cache), wFamilyCrucibleRecipe(cache), carbonCrucibleRecipe(cache), lvNanofabRecipe(cache), wFamilyMoldRecipe(cache), copperCircuitWiringRecipe(cache), bronzePressRecipe(cache), bronzeCrusherRecipe(cache), lvSteelOvenRecipe(cache), bronzeLatheAndSifterRecipes(cache), bronzeRollingMillRecipe(cache), lvLaserEngraverRecipe(cache), mvLaserEngraverRecipes(cache), mvExtruderRecipes(cache), lvLowHeatExtruderRecipe(cache), bronzeWiremillRecipe(cache), lvCannerRecipe(cache), brickBurningBoxRecipe(cache), hotFluidGeneratorRecipes(cache), liquidMotorRecipes(cache), leadTableRecipes(cache), electricalRecipes(cache), thermometerRecipe(cache), mortarRecipes(cache), save(cache, "handheld_tachometer", tachometer), save(cache, "stone_hardhammer", stone),
             save(cache, "iron_hammer_head", head), save(cache, "iron_hardhammer", iron),
             save(cache, "stone_anvil", anvil), save(cache, "flint_knife", knife),
             save(cache, "iron_file_head", fileHead), save(cache, "iron_file", file),
@@ -584,6 +584,33 @@ public final class B02ToolManufacturingRecipeProvider implements DataProvider {
         extruder.add("result", result("gt6modern:machine/basic_processing/20202"));
         return CompletableFuture.allOf(save(cache, "tungsten_carbide_buzzsaw_blade", blade),
             save(cache, "mv_extruder_20202", extruder));
+    }
+
+    private CompletableFuture<?> bronzeLatheAndSifterRecipes(CachedOutput cache) {
+        var path = "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java";
+        var symbol = "MultiTileEntityBasicMachine";
+        var lathe = shaped(path, 1306, symbol, List.of("TDS", "dMG"), false);
+        var keys = new JsonObject();
+        keys.add("T", material("bronze", "screw"));
+        keys.add("D", sourceMaterialFamily("Diamond", "plate_gem_tiny"));
+        keys.add("S", material("bronze", "gear_gt_small"));
+        keys.add("d", tool("craftingToolScrewdriver"));
+        keys.add("M", material("bronze", "casing_machine_double"));
+        keys.add("G", material("bronze", "gear_gt"));
+        lathe.add("key", keys);
+        lathe.add("result", result("gt6modern:machine/basic_processing/20041"));
+
+        var sifter = shaped(path, 1312, symbol, List.of("WxW", "RMR", "SwS"), false);
+        keys = new JsonObject();
+        keys.add("W", material("bronze", "wire_fine"));
+        keys.add("x", tool("craftingToolWireCutter"));
+        keys.add("R", material("bronze", "stick"));
+        keys.add("M", material("bronze", "casing_machine_double"));
+        keys.add("S", material("bronze", "spring"));
+        keys.add("w", tool("craftingToolWrench"));
+        sifter.add("key", keys);
+        sifter.add("result", result("gt6modern:machine/basic_processing/20051"));
+        return CompletableFuture.allOf(save(cache, "bronze_lathe_20041", lathe), save(cache, "bronze_sifter_20051", sifter));
     }
 
     private CompletableFuture<?> lvSteelOvenRecipe(CachedOutput cache) {
