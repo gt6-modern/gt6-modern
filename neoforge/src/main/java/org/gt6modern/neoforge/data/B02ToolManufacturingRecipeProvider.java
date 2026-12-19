@@ -590,7 +590,10 @@ public final class B02ToolManufacturingRecipeProvider implements DataProvider {
         var recipe = shaped("src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java", 1300,
             "MultiTileEntityBasicMachine", List.of("DMD", "hSw"), false);
         var keys = new JsonObject();
-        keys.add("D", sourceMaterialFamily("Diamond", "gem"));
+        var gems = sourceMaterialFamily("Diamond", "gem").getAsJsonArray("ingredient");
+        // The legacy gemDiamond entry includes the vanilla diamond item.
+        gems.add(item("minecraft:diamond").get("ingredient"));
+        keys.add("D", binding(gems));
         keys.add("M", material("bronze", "casing_machine_double"));
         keys.add("h", tool("craftingToolHardHammer"));
         keys.add("S", material("bronze", "spring"));

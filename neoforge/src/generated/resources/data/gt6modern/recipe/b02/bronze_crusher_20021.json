@@ -86,6 +86,9 @@
             "gt6modern:material_id": "gt6modern:diamantine"
           },
           "items": "gt6modern:form_gem"
+        },
+        {
+          "item": "minecraft:diamond"
         }
       ]
     },
