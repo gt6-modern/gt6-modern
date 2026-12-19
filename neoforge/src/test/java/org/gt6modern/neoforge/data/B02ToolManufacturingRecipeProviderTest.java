@@ -156,6 +156,15 @@ class B02ToolManufacturingRecipeProviderTest {
         assertEquals(expected, actual);
     }
 
+    @Test void bronzeCompressorUsesQuintuplePlatesAndSourceTool(@TempDir Path root) throws Exception {
+        new B02ToolManufacturingRecipeProvider(new PackOutput(root)).run(CachedOutput.NO_CACHE).join();
+        var compressor = read(root.resolve("data/gt6modern/recipe/b02"), "bronze_compressor_20101");
+        assertEquals(List.of("PPR", "wMS"), rows(compressor));
+        assertBronzeAcquisition(compressor, "20101", "1343", 5,
+            List.of("P:plate_quintuple", "R:stick", "M:casing_machine_double", "S:spring"));
+        assertToolBinding(compressor, "w", "craftingToolWrench");
+    }
+
     private static void assertBronzeAcquisition(JsonObject recipe, String machine, String line,
             int keyCount, List<String> parts) {
         var keys = recipe.getAsJsonObject("key");
@@ -594,8 +603,8 @@ class B02ToolManufacturingRecipeProviderTest {
         List<Path> paths;
         try (var files = Files.walk(root)) { paths = files.filter(Files::isRegularFile).sorted().toList(); }
         // Includes the B02 machines, paid casings, source blades, and lenses.
-        assertEquals(92, paths.size());
-        assertEquals(75, paths.stream().filter(p -> p.startsWith(folder)).count());
+        assertEquals(93, paths.size());
+        assertEquals(76, paths.stream().filter(p -> p.startsWith(folder)).count());
         var before = new java.util.ArrayList<String>();
         for (var path : paths) before.add(Files.readString(path));
         var stone = read(folder, "stone_hardhammer");
