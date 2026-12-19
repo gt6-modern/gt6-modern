@@ -456,7 +456,8 @@ public final class BasicProcessingFluidStorage {
             }
             for (FluidStack tank : tanks) {
                 if (!tank.isEmpty()) {
-                    return drainMatching(tank, maxDrain, action);
+                    // Draining may empty the live tank before subsequent matches and the return copy.
+                    return drainMatching(tank.copy(), maxDrain, action);
                 }
             }
             return FluidStack.EMPTY;
