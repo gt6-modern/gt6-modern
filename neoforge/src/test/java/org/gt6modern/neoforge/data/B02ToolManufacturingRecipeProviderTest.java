@@ -77,6 +77,26 @@ class B02ToolManufacturingRecipeProviderTest {
         assertEquals("152", recipe.getAsJsonObject("source").get("legacyLines").getAsString());
     }
 
+    @Test void compactEmitterKeepsSourceBareTinAndInsulatedCableDistinct(@TempDir Path root) throws Exception {
+        new B02ToolManufacturingRecipeProvider(new PackOutput(root)).run(CachedOutput.NO_CACHE).join();
+        var path = root.resolve("data/gt6modern/recipe/b02");
+        var recipe = read(path, "compact_lv_emitter");
+        assertEquals(List.of("SPC", "WQP", "CWS"), rows(recipe));
+        assertFalse(recipe.get("mirrored").getAsBoolean());
+        var keys = recipe.getAsJsonObject("key");
+        assertEquals(5, keys.size());
+        assertEquals("gt6modern:transport/electric_wire/28053",
+            keys.getAsJsonObject("S").getAsJsonObject("ingredient").get("item").getAsString());
+        assertEquals("gt6modern:transport/electric_cable/28066",
+            keys.getAsJsonObject("W").getAsJsonObject("ingredient").get("item").getAsString());
+        var sensorKeys = read(path, "compact_lv_sensor").getAsJsonObject("key");
+        for (String key : List.of("P", "Q", "C")) assertEquals(sensorKeys.get(key), keys.get(key));
+        assertEquals("gt6modern:standalone_multi_item_technological_12121",
+            recipe.getAsJsonObject("result").get("id").getAsString());
+        assertEquals(1, recipe.getAsJsonObject("result").get("count").getAsInt());
+        assertEquals("437", recipe.getAsJsonObject("source").get("legacyLines").getAsString());
+    }
+
     @Test void lvNanofabUsesExactSourceInputsAndCircuitTier(@TempDir Path root) throws Exception {
         new B02ToolManufacturingRecipeProvider(new PackOutput(root)).run(CachedOutput.NO_CACHE).join();
         var recipe = read(root.resolve("data/gt6modern/recipe/b02"), "lv_nanofab_20441");
@@ -423,8 +443,8 @@ class B02ToolManufacturingRecipeProviderTest {
         List<Path> paths;
         try (var files = Files.walk(root)) { paths = files.filter(Files::isRegularFile).sorted().toList(); }
         // Includes the B02 machines, paid casings, source blades, and lenses.
-        assertEquals(84, paths.size());
-        assertEquals(67, paths.stream().filter(p -> p.startsWith(folder)).count());
+        assertEquals(85, paths.size());
+        assertEquals(68, paths.stream().filter(p -> p.startsWith(folder)).count());
         var before = new java.util.ArrayList<String>();
         for (var path : paths) before.add(Files.readString(path));
         var stone = read(folder, "stone_hardhammer");
