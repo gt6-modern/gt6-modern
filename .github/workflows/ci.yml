@@ -80,7 +80,7 @@ jobs:
 
       - name: Core architecture guard and domain tests
         run: |
-          ./gradlew :core:check :core:test :migration-tools:test :localization-tools:test --stacktrace
+          ./gradlew --configure-on-demand :core:check :core:test :migration-tools:test :localization-tools:test --stacktrace
 
   build:
     name: Java 21 / Gradle
