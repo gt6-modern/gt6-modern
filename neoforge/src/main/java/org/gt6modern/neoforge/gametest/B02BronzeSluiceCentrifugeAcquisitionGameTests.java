@@ -65,8 +65,8 @@ public final class B02BronzeSluiceCentrifugeAcquisitionGameTests {
             List.of(plate, plate, plate, rotor, gear, rotor, gear, casing, gear),
             Set.of(), 1, bronze("plate"));
         var centrifuge = assemble(player, table, 20081,
-            List.of(gear, wrench, bronze("stick_long"), casing, gear, hammer),
-            Set.of(2, 6), 3, bronze("stick"));
+            List.of(gear, wrench, ItemStack.EMPTY, bronze("stick_long"), casing, ItemStack.EMPTY, gear, hammer),
+            Set.of(2, 8), 4, bronze("stick"));
 
         var crushPos = place(helper, player, new BlockPos(2, 1, 3), crusher);
         var washPos = place(helper, player, new BlockPos(4, 1, 3), sluice);
@@ -158,8 +158,12 @@ public final class B02BronzeSluiceCentrifugeAcquisitionGameTests {
         open(player, table);
         require(player.containerMenu instanceof CraftingMenu, "ordinary survival workbench did not open");
         var menu = (CraftingMenu) player.containerMenu;
-        require(!wrong.isEmpty() && grid.stream().noneMatch(ItemStack::isEmpty), "assembly fixture missing a binding");
-        for (int i = 0; i < grid.size(); i++) menu.getSlot(i + 1).set(grid.get(i).copy());
+        require(!wrong.isEmpty() && !grid.get(badSlot - 1).isEmpty(), "invalid wrong-part control");
+        for (int i = 0; i < grid.size(); i++) {
+            boolean unusedThirdColumn = id == 20081 && (i == 2 || i == 5);
+            require(grid.get(i).isEmpty() == unusedThirdColumn, "missing binding or wrong width at slot " + (i + 1));
+            menu.getSlot(i + 1).set(grid.get(i).copy());
+        }
         menu.getSlot(badSlot).set(wrong);
         var snapshot = IntStream.rangeClosed(1, grid.size()).mapToObj(i -> menu.getSlot(i).getItem().copy()).toList();
         require(menu.getSlot(0).getItem().isEmpty(), "wrong part previewed a machine");
