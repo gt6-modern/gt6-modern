@@ -104,9 +104,13 @@ public final class B02BronzeCrusherAcquisitionGameTests {
             var output = item("copper_crushed");
             output.setCount(2);
             require(!output.isEmpty(), "registered crushed copper output absent");
-            helper.startSequence().thenExecuteFor(128, () -> {
+            int[] accepted = {0};
+            helper.startSequence().thenWaitUntil(() -> {
+                if (accepted[0] == 128) return;
                 var received = rear.receive(new EnergyPacket(StarterEnergyTypes.KINETIC_PUSH, 16, 1), false);
                 require(!received.overcharged() && received.acceptedPackets() == 1, "source KU packet rejected");
+                accepted[0]++;
+                require(accepted[0] == 128, "waiting to pay all 128 KU packets");
             }).thenWaitUntil(() -> require(ItemStack.matches(output, menu.getSlot(12).getItem()),
                 "awaiting two paid crushed copper output")).thenExecute(() -> {
                     require(menu.getSlot(0).getItem().isEmpty(), "must consume the actual copper ore");
