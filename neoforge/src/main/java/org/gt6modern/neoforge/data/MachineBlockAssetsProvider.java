@@ -388,38 +388,62 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         JsonArray elements = new JsonArray();
         // Source renderer flips Y/Z. The static item additionally turns SOUTH to NORTH.
         for (boolean overlay : new boolean[]{false, true}) {
-            elements.add(chestCuboid(1, 9, 1, 15, 14, 15, 14, 5, 14, 0, 0, overlay));
-            elements.add(chestCuboid(7, 7, 0, 9, 11, 1, 2, 4, 1, 0, 0, overlay));
-            elements.add(chestCuboid(1, 0, 1, 15, 10, 15, 14, 10, 14, 0, 19, overlay));
+            elements.add(chestCuboid(1, 9, 1, 15, 14, 15, 14, 5, 14, 0, 0, overlay, true));
+            elements.add(chestCuboid(7, 7, 0, 9, 11, 1, 2, 4, 1, 0, 0, overlay, true));
+            elements.add(chestCuboid(1, 0, 1, 15, 10, 15, 14, 10, 14, 0, 19, overlay, true));
         }
         model.add("elements", elements);
         return model;
     }
 
+    /**
+     * The same closed chest geometry drawn from one full-colour sheet (#483).
+     *
+     * <p>Catalog chests are material-parameterised: {@code <sheet>_colored} is a greyscale
+     * tint mask, every face carries {@code tintindex: 0}, and {@code <sheet>_plain} is layered
+     * on top. A block that is one fixed identity — the dungeon safe — instead draws a dedicated
+     * sheet as it is: one element set, no overlay layer and no tint.</p>
+     */
+    static JsonObject singleTextureChestClosedModel(String texture) {
+        JsonObject model = new JsonObject();
+        model.addProperty("parent", "minecraft:block/block");
+        model.addProperty("render_type", "minecraft:cutout");
+        JsonObject textures = new JsonObject();
+        textures.addProperty("base", texture);
+        textures.addProperty("particle", texture);
+        model.add("textures", textures);
+        JsonArray elements = new JsonArray();
+        elements.add(chestCuboid(1, 9, 1, 15, 14, 15, 14, 5, 14, 0, 0, false, false));
+        elements.add(chestCuboid(7, 7, 0, 9, 11, 1, 2, 4, 1, 0, 0, false, false));
+        elements.add(chestCuboid(1, 0, 1, 15, 10, 15, 14, 10, 14, 0, 19, false, false));
+        model.add("elements", elements);
+        return model;
+    }
+
     private static JsonObject chestCuboid(int x0, int y0, int z0, int x1, int y1, int z1,
-            int width, int height, int depth, int u, int v, boolean overlay) {
+            int width, int height, int depth, int u, int v, boolean overlay, boolean tinted) {
         JsonObject element = new JsonObject();
         JsonArray from = new JsonArray(); from.add(x0); from.add(y0); from.add(z0);
         JsonArray to = new JsonArray(); to.add(x1); to.add(y1); to.add(z1);
         element.add("from", from); element.add("to", to);
         JsonObject faces = new JsonObject();
-        faces.add("up", chestFace(u + depth, v, u + depth + width, v + depth, 180, overlay));
-        faces.add("down", chestFace(u + depth + width, v + depth, u + depth + 2 * width, v, 180, overlay));
-        faces.add("east", chestFace(u, v + depth, u + depth, v + depth + height, 0, overlay));
-        faces.add("north", chestFace(u + depth, v + depth, u + depth + width, v + depth + height, 0, overlay));
-        faces.add("west", chestFace(u + depth + width, v + depth, u + 2 * depth + width, v + depth + height, 0, overlay));
-        faces.add("south", chestFace(u + 2 * depth + width, v + depth, u + 2 * depth + 2 * width, v + depth + height, 0, overlay));
+        faces.add("up", chestFace(u + depth, v, u + depth + width, v + depth, 180, overlay, tinted));
+        faces.add("down", chestFace(u + depth + width, v + depth, u + depth + 2 * width, v, 180, overlay, tinted));
+        faces.add("east", chestFace(u, v + depth, u + depth, v + depth + height, 0, overlay, tinted));
+        faces.add("north", chestFace(u + depth, v + depth, u + depth + width, v + depth + height, 0, overlay, tinted));
+        faces.add("west", chestFace(u + depth + width, v + depth, u + 2 * depth + width, v + depth + height, 0, overlay, tinted));
+        faces.add("south", chestFace(u + 2 * depth + width, v + depth, u + 2 * depth + 2 * width, v + depth + height, 0, overlay, tinted));
         element.add("faces", faces);
         return element;
     }
 
-    private static JsonObject chestFace(int u0, int v0, int u1, int v1, int rotation, boolean overlay) {
+    private static JsonObject chestFace(int u0, int v0, int u1, int v1, int rotation, boolean overlay, boolean tinted) {
         JsonObject face = new JsonObject();
         face.addProperty("texture", overlay ? "#overlay" : "#base");
         JsonArray uv = new JsonArray(); uv.add(u0 / 4F); uv.add(v0 / 4F); uv.add(u1 / 4F); uv.add(v1 / 4F);
         face.add("uv", uv);
         if (rotation != 0) face.addProperty("rotation", rotation);
-        if (!overlay) face.addProperty("tintindex", 0);
+        if (!overlay && tinted) face.addProperty("tintindex", 0);
         return face;
     }
 
