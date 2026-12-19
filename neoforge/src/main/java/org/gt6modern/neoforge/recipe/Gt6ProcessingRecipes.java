@@ -13,6 +13,7 @@ public final class Gt6ProcessingRecipes {
         OreDictionaryProcessingDomain.register();
         OreDictionaryFurnaceNativeDomain.register();
         OreDictionaryWoodNativeDomain.register();
+        B02OvenSmeltingNativeDomain.register();
         NeoForge.EVENT_BUS.addListener(Gt6ProcessingRecipes::onAddReloadListener);
     }
 

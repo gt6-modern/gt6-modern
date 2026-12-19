@@ -77,6 +77,35 @@ class B02ToolManufacturingRecipeProviderTest {
         assertEquals("152", recipe.getAsJsonObject("source").get("legacyLines").getAsString());
     }
 
+    @Test void lowSteelOvenUsesSourcePlateAndCasingFamilies(@TempDir Path root) throws Exception {
+        new B02ToolManufacturingRecipeProvider(new PackOutput(root)).run(CachedOutput.NO_CACHE).join();
+        var recipe = read(root.resolve("data/gt6modern/recipe/b02"), "lv_steel_oven_20001");
+        assertEquals(List.of("wMh", "BCB"), rows(recipe));
+        assertFalse(recipe.get("mirrored").getAsBoolean());
+        var keys = recipe.getAsJsonObject("key");
+        assertEquals(5, keys.size());
+        assertToolBinding(recipe, "w", "craftingToolWrench");
+        assertToolBinding(recipe, "h", "craftingToolHardHammer");
+        assertEquals("minecraft:bricks", keys.getAsJsonObject("B").getAsJsonObject("ingredient").get("item").getAsString());
+        for (var row : List.of(List.of("M", "casing_machine", "Steel"), List.of("C", "plate_double", "Cu"))) {
+            var actual = new java.util.HashSet<String>();
+            for (var e : keys.getAsJsonObject(row.get(0)).getAsJsonArray("ingredient")) {
+                var stack = e.getAsJsonObject();
+                assertEquals("gt6modern:form_" + row.get(1), stack.get("items").getAsString());
+                actual.add(stack.getAsJsonObject("components").get("gt6modern:material_id").getAsString());
+            }
+            var expected = org.gt6modern.core.recipe.rule.RuleMaterialProfiles.members(row.get(2)).stream()
+                .filter(m -> org.gt6modern.core.recipe.rule.CatalogRecipeFormResolver.resolve(m.materialId(), row.get(1), 1).isPresent())
+                .map(m -> m.materialId().toString()).collect(java.util.stream.Collectors.toSet());
+            assertFalse(expected.isEmpty());
+            assertEquals(expected, actual);
+        }
+        assertEquals("gt6modern:machine/basic_processing/20001",
+            recipe.getAsJsonObject("result").get("id").getAsString());
+        assertEquals(1, recipe.getAsJsonObject("result").get("count").getAsInt());
+        assertEquals("1288", recipe.getAsJsonObject("source").get("legacyLines").getAsString());
+    }
+
     @Test void bronzeCrusherKeepsSourceGemFamilyAndDoubleCasing(@TempDir Path root) throws Exception {
         new B02ToolManufacturingRecipeProvider(new PackOutput(root)).run(CachedOutput.NO_CACHE).join();
         var recipe = read(root.resolve("data/gt6modern/recipe/b02"), "bronze_crusher_20021");
@@ -469,8 +498,8 @@ class B02ToolManufacturingRecipeProviderTest {
         List<Path> paths;
         try (var files = Files.walk(root)) { paths = files.filter(Files::isRegularFile).sorted().toList(); }
         // Includes the B02 machines, paid casings, source blades, and lenses.
-        assertEquals(86, paths.size());
-        assertEquals(69, paths.stream().filter(p -> p.startsWith(folder)).count());
+        assertEquals(87, paths.size());
+        assertEquals(70, paths.stream().filter(p -> p.startsWith(folder)).count());
         var before = new java.util.ArrayList<String>();
         for (var path : paths) before.add(Files.readString(path));
         var stone = read(folder, "stone_hardhammer");
