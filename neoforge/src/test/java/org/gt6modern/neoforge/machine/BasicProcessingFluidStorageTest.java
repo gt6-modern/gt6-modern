@@ -79,6 +79,56 @@ class BasicProcessingFluidStorageTest {
     }
 
     @Test
+    void numericDrainReturnsTheExactComponentFluidWhenItsTankEmpties() {
+        BasicProcessingFluidStorage storage = componentStorage(1_000);
+        storage.insertOutputsExact(List.of(new FluidVolume(WATER, 900)));
+        var output = storage.outputView();
+        var identity = output.getFluidInTank(0);
+        CompoundTag original = storage.save(REGISTRIES);
+
+        var quote = output.drain(1_000, IFluidHandler.FluidAction.SIMULATE);
+        assertEquals(900, quote.getAmount());
+        assertTrue(FluidStack.isSameFluidSameComponents(identity, quote));
+        assertEquals(original, storage.save(REGISTRIES));
+
+        var paid = output.drain(1_000, IFluidHandler.FluidAction.EXECUTE);
+        assertEquals(900, paid.getAmount());
+        assertTrue(FluidStack.isSameFluidSameComponents(identity, paid));
+        assertTrue(output.getFluidInTank(0).isEmpty());
+        assertTrue(output.drain(1_000, IFluidHandler.FluidAction.EXECUTE).isEmpty());
+    }
+
+    @Test
+    void numericDrainCarriesIdentityAcrossTanksWithoutTouchingAnotherFluid() {
+        BasicProcessingFluidStorage storage = new BasicProcessingFluidStorage(
+            1_000, BasicProcessingFluidStorageTest::toCore,
+            volume -> volume.fluidId().equals(WATER)
+                ? componentWater("numeric drain", 41, Math.toIntExact(volume.amountMb()))
+                : toPlatform(volume),
+            () -> { }
+        );
+        storage.insertOutputsExact(List.of(new FluidVolume(WATER, 2_500), new FluidVolume(LAVA, 750)));
+        var output = storage.outputView();
+        var water = output.getFluidInTank(0);
+        var lava = output.getFluidInTank(3);
+        CompoundTag original = storage.save(REGISTRIES);
+
+        var quote = output.drain(1_500, IFluidHandler.FluidAction.SIMULATE);
+        assertEquals(1_500, quote.getAmount());
+        assertTrue(FluidStack.isSameFluidSameComponents(water, quote));
+        assertEquals(original, storage.save(REGISTRIES));
+
+        var paid = output.drain(1_500, IFluidHandler.FluidAction.EXECUTE);
+        assertEquals(1_500, paid.getAmount());
+        assertTrue(FluidStack.isSameFluidSameComponents(water, paid));
+        assertTrue(output.getFluidInTank(0).isEmpty());
+        assertEquals(500, output.getFluidInTank(1).getAmount());
+        assertEquals(500, output.getFluidInTank(2).getAmount());
+        assertEquals(750, output.getFluidInTank(3).getAmount());
+        assertTrue(FluidStack.isSameFluidSameComponents(lava, output.getFluidInTank(3)));
+    }
+
+    @Test
     void nbtRoundTripPreservesEveryTank() {
         BasicProcessingFluidStorage original = storage(1_000);
         original.inputView().fill(
