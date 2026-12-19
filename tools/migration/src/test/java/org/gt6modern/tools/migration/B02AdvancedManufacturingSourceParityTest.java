@@ -20,7 +20,7 @@ class B02AdvancedManufacturingSourceParityTest {
 
     @BeforeAll static void requireSource() { LegacyReferenceAvailability.assumePresent(); }
 
-    @Test void sevenPublishedFamiliesRetainPinnedSourceCountsAndDurations() throws Exception {
+    @Test void allElevenPublishedFamiliesRetainPinnedSourceCountsAndDurations() throws Exception {
         assertEquals("3703e40308c8c030763fd6297dea8b210d2a77b1", B02AdvancedManufacturingRecipes.LEGACY_COMMIT);
         assertEquals("src/main/java/" + TECHNOLOGICAL, B02AdvancedManufacturingRecipes.LEGACY_SOURCE);
         var source = lines(TECHNOLOGICAL);
@@ -35,11 +35,19 @@ class B02AdvancedManufacturingSourceParityTest {
             "IL.Circuit_Part_Ultimate   .get(4)", "IL.Circuit_Board_Ultimate");
         family(source, 737, 30306, 64, "RM.Bath.addRecipe1", "0, 64", "IL.Circuit_Board_Ultimate",
             "MT.SolderingAlloy  .liquid(U2, T)", "IL.Circuit_Ultimate");
+        family(source, 398, 11003, 128, "RM.Canner.addRecipe1", "16, 128", "IL.Comp_Laser_Gas_Empty.get(1)",
+            "MT.Ar", ".gas(U, T)", "IL.Comp_Laser_Gas_Ar.get(1)");
+        family(source, 399, 11004, 128, "RM.Canner.addRecipe1", "16, 128", "IL.Comp_Laser_Gas_Empty.get(1)",
+            "MT.Kr", ".gas(U, T)", "IL.Comp_Laser_Gas_Kr.get(1)");
+        family(source, 400, 11005, 128, "RM.Canner.addRecipe1", "16, 128", "IL.Comp_Laser_Gas_Empty.get(1)",
+            "MT.Xe", ".gas(U, T)", "IL.Comp_Laser_Gas_Xe.get(1)");
         family(source, 401, 11006, 128, "RM.Canner.addRecipe1", "16, 128", "IL.Comp_Laser_Gas_Empty.get(1)",
             "MT.HeNe    .gas(U, T)", "IL.Comp_Laser_Gas_HeNe.get(1)");
         family(source, 768, 30502, 16, "RM.Press.addRecipe2", "16, 16", "IL.Processor_Crystal_Empty.get(1)",
             "IL.Circuit_Crystal_Ruby    .get(1)", "IL.Processor_Crystal_Ruby    .get(1)");
-        assertEquals(Set.of(401, 551, 575, 616, 691, 737, 768), B02AdvancedManufacturingRecipes.all().stream()
+        family(source, 770, 30504, 16, "RM.Press.addRecipe2", "16, 16", "IL.Processor_Crystal_Empty.get(1)",
+            "IL.Circuit_Crystal_Sapphire.get(1)", "IL.Processor_Crystal_Sapphire.get(1)");
+        assertEquals(Set.of(398, 399, 400, 401, 551, 575, 616, 691, 737, 768, 770), B02AdvancedManufacturingRecipes.all().stream()
             .map(r -> Integer.parseInt(r.id().value().path().split("/")[2].substring(7))).collect(Collectors.toSet()));
         assertEquals(List.of(1L, 4L), at(691).itemInputs().stream().map(i -> i.itemCount()).toList());
     }
@@ -55,7 +63,12 @@ class B02AdvancedManufacturingSourceParityTest {
             "UT.Code.units(aMaterialAmount, mGasUnit, rFluid.amount, aRoundUp)");
         assertEquals(144 / 2, at(737).fluidInputs().getFirst().amountMb());
         assertEquals("gt6modern:molten_soldering_alloy", at(737).fluidInputs().getFirst().fluidId().toString());
-        assertEquals(1000, at(401).fluidInputs().getFirst().amountMb());
+        for (int line : List.of(398, 399, 400, 401)) {
+            assertEquals(1000, at(line).fluidInputs().getFirst().amountMb());
+        }
+        assertEquals("gt6modern:argon", at(398).fluidInputs().getFirst().fluidId().toString());
+        assertEquals("gt6modern:krypton", at(399).fluidInputs().getFirst().fluidId().toString());
+        assertEquals("gt6modern:xenon", at(400).fluidInputs().getFirst().fluidId().toString());
         assertEquals("gt6modern:helium_neon", at(401).fluidInputs().getFirst().fluidId().toString());
     }
 

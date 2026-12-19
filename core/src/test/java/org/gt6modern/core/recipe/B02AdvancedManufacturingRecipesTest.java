@@ -18,14 +18,15 @@ import org.junit.jupiter.api.Test;
 class B02AdvancedManufacturingRecipesTest {
     @Test void exactFamiliesAmountsEnergyAndConsumption() {
         var all = B02AdvancedManufacturingRecipes.all();
-        assertEquals(Set.of(30000, 30006, 30106, 30206, 30306, 11006, 30502),
+        assertEquals(Set.of(30000, 30006, 30106, 30206, 30306, 11003, 11004, 11005, 11006, 30502, 30504),
             all.stream().map(r -> Integer.parseInt(r.itemOutputs().getFirst().itemId().path()
                 .replace("standalone_multi_item_technological_", ""))).collect(java.util.stream.Collectors.toSet()));
         assertEquals(all.size(), all.stream().map(UniversalProcessingRecipe::id).distinct().count());
         for (var recipe : all) {
             int line = Integer.parseInt(recipe.id().value().path().split("/")[2].substring(7));
-            assertEquals(line == 401 ? 128 : line == 616 || line == 768 ? 16 : 64, recipe.durationTicks());
-            assertEquals(new EnergyRequirement(line == 401 || line == 737 ? StarterEnergyTypes.ELECTRICITY
+            boolean gasFill = line >= 398 && line <= 401;
+            assertEquals(gasFill ? 128 : line == 616 || line == 768 || line == 770 ? 16 : 64, recipe.durationTicks());
+            assertEquals(new EnergyRequirement(gasFill || line == 737 ? StarterEnergyTypes.ELECTRICITY
                 : StarterEnergyTypes.KINETIC_PUSH, line == 737 ? 0 : 16), recipe.energy());
             assertEquals(new RecipeFlags(false, true, true), recipe.flags());
             assertEquals(1, recipe.itemOutputs().getFirst().itemCount());
@@ -45,6 +46,9 @@ class B02AdvancedManufacturingRecipesTest {
         assertEquals(List.of(1L, 4L), at(691).itemInputs().stream().map(RecipeIngredient::itemCount).toList());
         assertEquals(List.of(new FluidVolume(FluidId.parse("gt6modern:molten_soldering_alloy"), 72)), at(737).fluidInputs());
         assertEquals(List.of(new FluidVolume(FluidId.parse("gt6modern:helium_neon"), 1000)), at(401).fluidInputs());
+        assertEquals(List.of(new FluidVolume(FluidId.gt6Modern("argon"), 1000)), at(398).fluidInputs());
+        assertEquals(List.of(new FluidVolume(FluidId.gt6Modern("krypton"), 1000)), at(399).fluidInputs());
+        assertEquals(List.of(new FluidVolume(FluidId.gt6Modern("xenon"), 1000)), at(400).fluidInputs());
     }
 
     @Test void sourceUltimatePartRequiresTheThreeDifferentMaterialsAndFourPartsForBoard() {
@@ -82,7 +86,7 @@ class B02AdvancedManufacturingRecipesTest {
     }
 
     @Test void fluidInputsRejectWrongFluidAndOneMillibucketShort() {
-        for (int line : List.of(401, 737)) {
+        for (int line : List.of(398, 399, 400, 401, 737)) {
             var r = at(line);
             var items = r.itemInputs().stream().map(B02AdvancedManufacturingRecipesTest::physical).toList();
             var fluid = r.fluidInputs().getFirst();
