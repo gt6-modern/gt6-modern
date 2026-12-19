@@ -229,7 +229,7 @@ public final class BasicProcessingMachineRuntime {
         if (selector == INVALID_PHYSICAL_SELECTOR) return;
         // A source ST.tag(...) is a nonconsuming selector, not a recipe ingredient.
         // Keep its positional placeholder so all paid allocations retain physical slot indices.
-        var items = config.recipeMapId().equals(WELDER)
+        var items = usesPhysicalSelector()
             ? actualInputs.stream().map(stack -> isPhysicalSelector(stack) ? RecipeItemStack.emptySlot()
                 : universalAdapter.toRecipeInput(stack,registries).orElseGet(RecipeItemStack::emptySlot)).toList()
             : UniversalProcessingInventory.semantic(actualInputs,registries);
@@ -263,12 +263,17 @@ public final class BasicProcessingMachineRuntime {
     }
 
     public int recipeSelector() {
-        return config.recipeMapId().equals(WELDER)
+        return usesPhysicalSelector()
             ? Math.max(0, effectiveSelector(inventory::getStackInSlot)) : recipeSelector;
     }
 
+    private boolean usesPhysicalSelector() {
+        return config.recipeMapId().equals(WELDER)
+            || config.recipeMapId().equals(org.gt6modern.core.recipe.StarterRecipeMaps.NANOFAB);
+    }
+
     private boolean isPhysicalSelector(ItemStack stack) {
-        return config.recipeMapId().equals(WELDER) && stack.is(Gt6Items.SELECTOR_TAG.get());
+        return usesPhysicalSelector() && stack.is(Gt6Items.SELECTOR_TAG.get());
     }
 
     private static int readPhysicalSelector(ItemStack stack) {
@@ -278,7 +283,7 @@ public final class BasicProcessingMachineRuntime {
     }
 
     private int effectiveSelector(IntFunction<ItemStack> inputAt) {
-        if (!config.recipeMapId().equals(WELDER)) return recipeSelector;
+        if (!usesPhysicalSelector()) return recipeSelector;
         int configured = recipeSelector;
         boolean found = false;
         for (int slot = 0; slot < BasicProcessingInventory.INPUT_SLOTS; slot++) {
