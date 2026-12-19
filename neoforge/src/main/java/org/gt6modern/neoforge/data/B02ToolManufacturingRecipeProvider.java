@@ -166,7 +166,7 @@ public final class B02ToolManufacturingRecipeProvider implements DataProvider {
         tachometerKeys.add("C", binding(redstone));
         tachometer.add("key", tachometerKeys);
         tachometer.add("result", result("gt6modern:standalone_multi_item_random_tools_10004"));
-        return CompletableFuture.allOf(buzzsawAndLaserWelderRecipes(cache), stainlessMachineCasingRecipe(cache), stainlessBathRecipe(cache), wFamilyCrucibleRecipe(cache), carbonCrucibleRecipe(cache), lvNanofabRecipe(cache), wFamilyMoldRecipe(cache), copperCircuitWiringRecipe(cache), bronzePressRecipe(cache), bronzeCrusherRecipe(cache), lvSteelOvenRecipe(cache), bronzeLatheAndSifterRecipes(cache), bronzeRollingMillRecipe(cache), lvLaserEngraverRecipe(cache), mvLaserEngraverRecipes(cache), mvExtruderRecipes(cache), lvLowHeatExtruderRecipe(cache), bronzeWiremillRecipe(cache), lvCannerRecipe(cache), brickBurningBoxRecipe(cache), hotFluidGeneratorRecipes(cache), liquidMotorRecipes(cache), leadTableRecipes(cache), electricalRecipes(cache), thermometerRecipe(cache), mortarRecipes(cache), save(cache, "handheld_tachometer", tachometer), save(cache, "stone_hardhammer", stone),
+        return CompletableFuture.allOf(buzzsawAndLaserWelderRecipes(cache), stainlessMachineCasingRecipe(cache), stainlessBathRecipe(cache), wFamilyCrucibleRecipe(cache), carbonCrucibleRecipe(cache), lvNanofabRecipe(cache), wFamilyMoldRecipe(cache), copperCircuitWiringRecipe(cache), bronzePressRecipe(cache), bronzeCrusherRecipe(cache), lvSteelOvenRecipe(cache), bronzeLatheAndSifterRecipes(cache), bronzeSluiceAndCentrifugeRecipes(cache), bronzeRollingMillRecipe(cache), lvLaserEngraverRecipe(cache), mvLaserEngraverRecipes(cache), mvExtruderRecipes(cache), lvLowHeatExtruderRecipe(cache), bronzeWiremillRecipe(cache), lvCannerRecipe(cache), brickBurningBoxRecipe(cache), hotFluidGeneratorRecipes(cache), liquidMotorRecipes(cache), leadTableRecipes(cache), electricalRecipes(cache), thermometerRecipe(cache), mortarRecipes(cache), save(cache, "handheld_tachometer", tachometer), save(cache, "stone_hardhammer", stone),
             save(cache, "iron_hammer_head", head), save(cache, "iron_hardhammer", iron),
             save(cache, "stone_anvil", anvil), save(cache, "flint_knife", knife),
             save(cache, "iron_file_head", fileHead), save(cache, "iron_file", file),
@@ -611,6 +611,32 @@ public final class B02ToolManufacturingRecipeProvider implements DataProvider {
         sifter.add("key", keys);
         sifter.add("result", result("gt6modern:machine/basic_processing/20051"));
         return CompletableFuture.allOf(save(cache, "bronze_lathe_20041", lathe), save(cache, "bronze_sifter_20051", sifter));
+    }
+
+    private CompletableFuture<?> bronzeSluiceAndCentrifugeRecipes(CachedOutput cache) {
+        var path = "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java";
+        var symbol = "MultiTileEntityBasicMachine";
+        var sluice = shaped(path, 1464, symbol, List.of("PPP", "RGR", "GMG"), false);
+        var keys = new JsonObject();
+        keys.add("P", material("bronze", "plate_double"));
+        keys.add("R", material("bronze", "rotor"));
+        keys.add("G", material("bronze", "gear_gt"));
+        keys.add("M", material("bronze", "casing_machine_double"));
+        sluice.add("key", keys);
+        sluice.add("result", result("gt6modern:machine/basic_processing/20291"));
+
+        var centrifuge = shaped(path, 1330, symbol, List.of("Gw", "SM", "Gh"), false);
+        keys = new JsonObject();
+        keys.add("G", material("bronze", "gear_gt"));
+        keys.add("w", tool("craftingToolWrench"));
+        keys.add("S", material("bronze", "stick_long"));
+        keys.add("M", material("bronze", "casing_machine_double"));
+        keys.add("h", tool("craftingToolHardHammer"));
+        centrifuge.add("key", keys);
+        centrifuge.add("result", result("gt6modern:machine/basic_processing/20081"));
+
+        return CompletableFuture.allOf(save(cache, "bronze_sluice_20291", sluice),
+            save(cache, "bronze_centrifuge_20081", centrifuge));
     }
 
     private CompletableFuture<?> lvSteelOvenRecipe(CachedOutput cache) {
