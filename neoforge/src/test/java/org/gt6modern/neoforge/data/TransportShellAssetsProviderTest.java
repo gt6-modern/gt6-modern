@@ -2,6 +2,7 @@
 package org.gt6modern.neoforge.data;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
@@ -57,6 +58,59 @@ class TransportShellAssetsProviderTest {
             assertEquals(
                 "gt6modern:block/transport/_shell/8_arm_" + direction.getName(),
                 part.getAsJsonObject("apply").get("model").getAsString());
+        }
+    }
+
+    @Test
+    void iconsetShellUsesItsImportedTextureAndTintsEveryFace() {
+        String texture = "gt6modern:block/transport/iconsets/axle";
+        JsonObject model = TransportShellAssetsProvider.centerModel(6, texture, true);
+        assertEquals(texture, model.getAsJsonObject("textures").get("all").getAsString());
+        assertEquals(texture, model.getAsJsonObject("textures").get("particle").getAsString());
+        assertTintedFaces(model, "centre");
+        assertTintedFaces(
+            TransportShellAssetsProvider.armModel(6, Direction.EAST, texture, true), "arm");
+    }
+
+    @Test
+    void placeholderShellStaysUntintedOnIronBlock() {
+        JsonObject model = TransportShellAssetsProvider.centerModel(6);
+        assertEquals("minecraft:block/iron_block",
+            model.getAsJsonObject("textures").get("all").getAsString());
+        JsonObject face = model.getAsJsonArray("elements").get(0).getAsJsonObject()
+            .getAsJsonObject("faces").getAsJsonObject(Direction.UP.getName());
+        assertFalse(face.has("tintindex"),
+            "the neutral placeholder must not pick up a material colour");
+    }
+
+    @Test
+    void iconsetEntriesGetTheirOwnShellKeyWhileOtherKindsShareByDiameter() {
+        var catalog = org.gt6modern.core.transport.CompleteTransportCatalog.loadDefault();
+        assertEquals("axle_6", TransportShellAssetsProvider.shellKey(
+            catalog.byLegacyId(24770).orElseThrow()));
+        assertEquals("insulation_full_4", TransportShellAssetsProvider.shellKey(
+            catalog.byLegacyId(27006).orElseThrow()));
+        assertEquals("wire_2", TransportShellAssetsProvider.shellKey(
+            catalog.byLegacyId(27000).orElseThrow()));
+        assertEquals("4", TransportShellAssetsProvider.shellKey(
+            catalog.byLegacyId(28066).orElseThrow()),
+            "a kind without an iconset keeps sharing the diameter shell");
+        JsonObject state = TransportShellAssetsProvider.blockstate("axle_6");
+        assertEquals("gt6modern:block/transport/_shell/axle_6_center",
+            state.getAsJsonArray("multipart").get(0).getAsJsonObject()
+                .getAsJsonObject("apply").get("model").getAsString());
+        assertEquals("gt6modern:block/transport/_shell/axle_6_center",
+            TransportShellAssetsProvider.itemModel("axle_6").get("parent").getAsString());
+    }
+
+    private static void assertTintedFaces(JsonObject model, String what) {
+        JsonObject faces = model.getAsJsonArray("elements").get(0).getAsJsonObject()
+            .getAsJsonObject("faces");
+        for (Direction direction : Direction.values()) {
+            JsonObject face = faces.getAsJsonObject(direction.getName());
+            assertEquals("#all", face.get("texture").getAsString(), what + " " + direction);
+            assertEquals(0, face.get("tintindex").getAsInt(),
+                what + " " + direction + " must carry the material tint");
         }
     }
 

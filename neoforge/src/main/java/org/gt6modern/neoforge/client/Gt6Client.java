@@ -61,6 +61,9 @@ public final class Gt6Client {
         modEventBus.addListener(Gt6Client::registerMultiblockMainItemColors);
         modEventBus.addListener(Gt6Client::registerCrossingBlockColors);
         modEventBus.addListener(Gt6Client::registerCrossingItemColors);
+        // #456: axle/wire shells are imported iconsets tinted by the entry material colour.
+        modEventBus.addListener(Gt6Client::registerTransportBlockColors);
+        modEventBus.addListener(Gt6Client::registerTransportItemColors);
         // D187: the bee blocks' colored/* masks are greyscale and need a material colour.
         modEventBus.addListener(BeeBlockColors::registerBlockColors);
         modEventBus.addListener(BeeBlockColors::registerItemColors);
@@ -104,6 +107,33 @@ public final class Gt6Client {
         if (material == null || material.indexOf(':') <= 0) return 0xFFFFFFFF;
         return org.gt6modern.neoforge.data.CompleteMaterialAppearance.display(
             org.gt6modern.core.material.MaterialId.parse(material)).argb();
+    }
+
+    /**
+     * #456: the axle and wire shells draw imported iconsets whose legacy counterparts take the
+     * tile entity's material colour as their tint ({@code BlockTextureDefault.get(icon, mRGBa)}).
+     * Entries without an iconset keep the untinted placeholder and are not registered.
+     */
+    static void registerTransportBlockColors(
+        net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.Block event
+    ) {
+        org.gt6modern.neoforge.registration.Gt6Blocks.catalogTransportBlocks().forEach((id, block) -> {
+            if (!(block.get() instanceof org.gt6modern.neoforge.transport.CatalogTransportBlock transport)) return;
+            int tint = org.gt6modern.neoforge.data.TransportIconsetAssets.tintOf(transport.definition());
+            if (tint == org.gt6modern.neoforge.data.TransportIconsetAssets.NO_TINT) return;
+            event.register((state, level, pos, tintIndex) -> tintIndex == 0 ? tint : -1, block.get());
+        });
+    }
+
+    static void registerTransportItemColors(
+        net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.Item event
+    ) {
+        org.gt6modern.neoforge.registration.Gt6Blocks.catalogTransportBlocks().forEach((id, block) -> {
+            if (!(block.get() instanceof org.gt6modern.neoforge.transport.CatalogTransportBlock transport)) return;
+            int tint = org.gt6modern.neoforge.data.TransportIconsetAssets.tintOf(transport.definition());
+            if (tint == org.gt6modern.neoforge.data.TransportIconsetAssets.NO_TINT) return;
+            event.register((stack, tintIndex) -> tintIndex == 0 ? tint : -1, block.get().asItem());
+        });
     }
 
     private static void registerMassStorageBlockColors(

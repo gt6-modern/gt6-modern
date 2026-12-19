@@ -6,19 +6,20 @@ import com.google.gson.JsonObject;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.TreeSet;
+import java.util.TreeMap;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.Direction;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
-import net.minecraft.resources.ResourceLocation;
 import org.gt6modern.core.Gt6ModernCore;
+import org.gt6modern.core.transport.TransportCatalogEntry;
 import org.gt6modern.neoforge.registration.Gt6Blocks;
 import org.gt6modern.neoforge.transport.CatalogTransportBlock;
 
 /**
- * Renders each catalog transport block from the geometry it actually collides with (#566).
+ * Renders each catalog transport block from the geometry it actually collides with (#566),
+ * and draws the axle and wire families with the iconsets imported in #456.
  *
  * <p>{@code CatalogTransportBlock} resolves both its outline and its collision box through
  * {@code TransportConnectionGeometry.shape(state, definition.diameterPixels())}: a centre cube
@@ -28,15 +29,17 @@ import org.gt6modern.neoforge.transport.CatalogTransportBlock;
  * invisible where an arm extends.</p>
  *
  * <p>This provider emits a multipart blockstate driven by the same six boolean properties the
- * block state definition exposes, and the shells are shared per diameter rather than per id, so
- * 1,096 blocks cost a few dozen models instead of 1,096.</p>
- *
- * <p>Textures stay on the existing {@code minecraft:block/iron_block} placeholder: this change
- * is about geometry agreement, not art.</p>
+ * block state definition exposes. Shells are shared: entries with an iconset share one model
+ * set per iconset and diameter (tinted by the entry's material colour through block colours),
+ * and every other entry keeps sharing the neutral {@code minecraft:block/iron_block} shell per
+ * diameter, so 1,096 blocks still cost a few dozen models instead of 1,096.</p>
  */
 public final class TransportShellAssetsProvider implements DataProvider {
     private static final String SHELL_DIR = "transport/_shell";
     private static final String PLACEHOLDER_TEXTURE = "minecraft:block/iron_block";
+
+    private record Shell(int diameter, String texture, boolean tinted) {
+    }
 
     private final PackOutput output;
 
@@ -50,28 +53,34 @@ public final class TransportShellAssetsProvider implements DataProvider {
         Path assets = output.getOutputFolder(PackOutput.Target.RESOURCE_PACK)
             .resolve(Gt6ModernCore.MOD_ID);
 
-        var diameters = new TreeSet<Integer>();
+        var shells = new TreeMap<String, Shell>();
         Gt6Blocks.catalogTransportBlocks().forEach((id, supplier) -> {
-            int diameter = ((CatalogTransportBlock) supplier.get()).definition().diameterPixels();
-            diameters.add(diameter);
+            TransportCatalogEntry definition = ((CatalogTransportBlock) supplier.get()).definition();
+            String shellKey = shellKey(definition);
+            TransportIconsetAssets.Art art = TransportIconsetAssets.artOf(definition);
+            shells.putIfAbsent(shellKey, art == null
+                ? new Shell(definition.diameterPixels(), PLACEHOLDER_TEXTURE, false)
+                : new Shell(definition.diameterPixels(), art.texture(), true));
             String path = id.getPath();
-            writes.add(DataProvider.saveStable(cache, blockstate(path, diameter),
+            writes.add(DataProvider.saveStable(cache, blockstate(shellKey),
                 assets.resolve("blockstates/" + path + ".json")));
             // The inventory form shows the centre shell: a full cube entry in the creative tab
             // for something that is a thin bar in the world would be the same mismatch again.
-            writes.add(DataProvider.saveStable(cache, itemModel(diameter),
+            writes.add(DataProvider.saveStable(cache, itemModel(shellKey),
                 assets.resolve("models/item/" + path + ".json")));
         });
 
-        for (int diameter : diameters) {
-            writes.add(DataProvider.saveStable(cache, centerModel(diameter),
-                assets.resolve("models/block/" + SHELL_DIR + "/" + diameter + "_center.json")));
+        shells.forEach((shellKey, shell) -> {
+            writes.add(DataProvider.saveStable(cache,
+                centerModel(shell.diameter(), shell.texture(), shell.tinted()),
+                assets.resolve("models/block/" + SHELL_DIR + "/" + shellKey + "_center.json")));
             for (Direction direction : Direction.values()) {
-                writes.add(DataProvider.saveStable(cache, armModel(diameter, direction),
-                    assets.resolve("models/block/" + SHELL_DIR + "/" + diameter
+                writes.add(DataProvider.saveStable(cache,
+                    armModel(shell.diameter(), direction, shell.texture(), shell.tinted()),
+                    assets.resolve("models/block/" + SHELL_DIR + "/" + shellKey
                         + "_arm_" + direction.getName() + ".json")));
             }
-        }
+        });
         return CompletableFuture.allOf(writes.toArray(CompletableFuture[]::new));
     }
 
@@ -81,21 +90,35 @@ public final class TransportShellAssetsProvider implements DataProvider {
     }
 
     /**
+     * The model-key stem a catalog entry's shell uses: entries with an iconset get one shell set
+     * per iconset and diameter, everything else keeps sharing by diameter alone.
+     */
+    static String shellKey(TransportCatalogEntry definition) {
+        TransportIconsetAssets.Art art = TransportIconsetAssets.artOf(definition);
+        return art == null ? Integer.toString(definition.diameterPixels())
+            : art.key() + "_" + definition.diameterPixels();
+    }
+
+    /**
      * Multipart: the centre always draws, each arm only while its connection property is true.
      * The {@code when} keys are exactly the properties {@code TransportConnectionGeometry}
      * registers on the block state definition.
      */
     static JsonObject blockstate(String path, int diameter) {
+        return blockstate(Integer.toString(diameter));
+    }
+
+    static JsonObject blockstate(String shellKey) {
         JsonArray multipart = new JsonArray();
         JsonObject center = new JsonObject();
-        center.add("apply", reference(SHELL_DIR + "/" + diameter + "_center"));
+        center.add("apply", reference(SHELL_DIR + "/" + shellKey + "_center"));
         multipart.add(center);
         for (Direction direction : Direction.values()) {
             JsonObject when = new JsonObject();
             when.addProperty(direction.getName(), "true");
             JsonObject part = new JsonObject();
             part.add("when", when);
-            part.add("apply", reference(SHELL_DIR + "/" + diameter + "_arm_" + direction.getName()));
+            part.add("apply", reference(SHELL_DIR + "/" + shellKey + "_arm_" + direction.getName()));
             multipart.add(part);
         }
         JsonObject state = new JsonObject();
@@ -113,8 +136,12 @@ public final class TransportShellAssetsProvider implements DataProvider {
     }
 
     static JsonObject centerModel(int diameter) {
+        return centerModel(diameter, PLACEHOLDER_TEXTURE, false);
+    }
+
+    static JsonObject centerModel(int diameter, String texture, boolean tinted) {
         double[] span = span(diameter);
-        return cuboid(span[0], span[0], span[0], span[1], span[1], span[1]);
+        return cuboid(span[0], span[0], span[0], span[1], span[1], span[1], texture, tinted);
     }
 
     /**
@@ -122,36 +149,45 @@ public final class TransportShellAssetsProvider implements DataProvider {
      * axes. The bounds mirror {@code TransportConnectionGeometry.shapes()} entry for entry.
      */
     static JsonObject armModel(int diameter, Direction direction) {
+        return armModel(diameter, direction, PLACEHOLDER_TEXTURE, false);
+    }
+
+    static JsonObject armModel(int diameter, Direction direction, String texture, boolean tinted) {
         double[] span = span(diameter);
         double low = span[0];
         double high = span[1];
         return switch (direction) {
-            case DOWN -> cuboid(low, 0, low, high, low, high);
-            case UP -> cuboid(low, high, low, high, 16, high);
-            case NORTH -> cuboid(low, low, 0, high, high, low);
-            case SOUTH -> cuboid(low, low, high, high, high, 16);
-            case WEST -> cuboid(0, low, low, low, high, high);
-            case EAST -> cuboid(high, low, low, 16, high, high);
+            case DOWN -> cuboid(low, 0, low, high, low, high, texture, tinted);
+            case UP -> cuboid(low, high, low, high, 16, high, texture, tinted);
+            case NORTH -> cuboid(low, low, 0, high, high, low, texture, tinted);
+            case SOUTH -> cuboid(low, low, high, high, high, 16, texture, tinted);
+            case WEST -> cuboid(0, low, low, low, high, high, texture, tinted);
+            case EAST -> cuboid(high, low, low, 16, high, high, texture, tinted);
         };
     }
 
     static JsonObject itemModel(int diameter) {
+        return itemModel(Integer.toString(diameter));
+    }
+
+    static JsonObject itemModel(String shellKey) {
         JsonObject model = new JsonObject();
         model.addProperty("parent", Gt6ModernCore.MOD_ID + ":block/" + SHELL_DIR + "/"
-            + diameter + "_center");
+            + shellKey + "_center");
         return model;
     }
 
     private static JsonObject cuboid(
         double fromX, double fromY, double fromZ,
-        double toX, double toY, double toZ
+        double toX, double toY, double toZ,
+        String texture, boolean tinted
     ) {
         JsonObject model = new JsonObject();
         model.addProperty("parent", "minecraft:block/block");
         model.addProperty("ambientocclusion", false);
         JsonObject textures = new JsonObject();
-        textures.addProperty("particle", PLACEHOLDER_TEXTURE);
-        textures.addProperty("all", PLACEHOLDER_TEXTURE);
+        textures.addProperty("particle", texture);
+        textures.addProperty("all", texture);
         model.add("textures", textures);
 
         JsonObject element = new JsonObject();
@@ -169,6 +205,9 @@ public final class TransportShellAssetsProvider implements DataProvider {
         for (Direction direction : Direction.values()) {
             JsonObject face = new JsonObject();
             face.addProperty("texture", "#all");
+            if (tinted) {
+                face.addProperty("tintindex", 0);
+            }
             faces.add(direction.getName(), face);
         }
         element.add("faces", faces);
