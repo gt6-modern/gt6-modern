@@ -166,7 +166,7 @@ public final class B02ToolManufacturingRecipeProvider implements DataProvider {
         tachometerKeys.add("C", binding(redstone));
         tachometer.add("key", tachometerKeys);
         tachometer.add("result", result("gt6modern:standalone_multi_item_random_tools_10004"));
-        return CompletableFuture.allOf(buzzsawAndLaserWelderRecipes(cache), stainlessMachineCasingRecipe(cache), stainlessBathRecipe(cache), wFamilyCrucibleRecipe(cache), carbonCrucibleRecipe(cache), lvNanofabRecipe(cache), wFamilyMoldRecipe(cache), copperCircuitWiringRecipe(cache), bronzePressRecipe(cache), bronzeCrusherRecipe(cache), lvSteelOvenRecipe(cache), bronzeLatheAndSifterRecipes(cache), bronzeSluiceAndCentrifugeRecipes(cache), bronzeShredderRecipe(cache), bronzeRollingMillRecipe(cache), lvLaserEngraverRecipe(cache), mvLaserEngraverRecipes(cache), mvExtruderRecipes(cache), lvLowHeatExtruderRecipe(cache), bronzeWiremillRecipe(cache), lvCannerRecipe(cache), brickBurningBoxRecipe(cache), hotFluidGeneratorRecipes(cache), liquidMotorRecipes(cache), leadTableRecipes(cache), electricalRecipes(cache), thermometerRecipe(cache), mortarRecipes(cache), save(cache, "handheld_tachometer", tachometer), save(cache, "stone_hardhammer", stone),
+        return CompletableFuture.allOf(buzzsawAndLaserWelderRecipes(cache), stainlessMachineCasingRecipe(cache), stainlessBathRecipe(cache), wFamilyCrucibleRecipe(cache), carbonCrucibleRecipe(cache), lvNanofabRecipe(cache), wFamilyMoldRecipe(cache), copperCircuitWiringRecipe(cache), bronzePressRecipe(cache), bronzeCrusherRecipe(cache), lvSteelOvenRecipe(cache), bronzeLatheAndSifterRecipes(cache), bronzeSluiceAndCentrifugeRecipes(cache), bronzeShredderRecipe(cache), bronzeCompressorRecipe(cache), bronzeRollingMillRecipe(cache), lvLaserEngraverRecipe(cache), mvLaserEngraverRecipes(cache), mvExtruderRecipes(cache), lvLowHeatExtruderRecipe(cache), bronzeWiremillRecipe(cache), lvCannerRecipe(cache), brickBurningBoxRecipe(cache), hotFluidGeneratorRecipes(cache), liquidMotorRecipes(cache), leadTableRecipes(cache), electricalRecipes(cache), thermometerRecipe(cache), mortarRecipes(cache), save(cache, "handheld_tachometer", tachometer), save(cache, "stone_hardhammer", stone),
             save(cache, "iron_hammer_head", head), save(cache, "iron_hardhammer", iron),
             save(cache, "stone_anvil", anvil), save(cache, "flint_knife", knife),
             save(cache, "iron_file_head", fileHead), save(cache, "iron_file", file),
@@ -651,6 +651,20 @@ public final class B02ToolManufacturingRecipeProvider implements DataProvider {
         shredder.add("key", keys);
         shredder.add("result", result("gt6modern:machine/basic_processing/20011"));
         return save(cache, "bronze_shredder_20011", shredder);
+    }
+
+    private CompletableFuture<?> bronzeCompressorRecipe(CachedOutput cache) {
+        var compressor = shaped("src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java", 1343,
+            "MultiTileEntityBasicMachine", List.of("PPR", "wMS"), false);
+        var keys = new JsonObject();
+        keys.add("P", material("bronze", "plate_quintuple"));
+        keys.add("R", material("bronze", "stick"));
+        keys.add("w", tool("craftingToolWrench"));
+        keys.add("M", material("bronze", "casing_machine_double"));
+        keys.add("S", material("bronze", "spring"));
+        compressor.add("key", keys);
+        compressor.add("result", result("gt6modern:machine/basic_processing/20101"));
+        return save(cache, "bronze_compressor_20101", compressor);
     }
 
     private CompletableFuture<?> lvSteelOvenRecipe(CachedOutput cache) {
