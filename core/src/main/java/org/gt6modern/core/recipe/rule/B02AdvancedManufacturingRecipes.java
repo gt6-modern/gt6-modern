@@ -53,12 +53,22 @@ public final class B02AdvancedManufacturingRecipes {
         result.add(recipe(737, "ultimate_circuit", StarterRecipeMaps.BATH,
             List.of(part(30206, 1)), 30306, List.of(fluid("molten.solderingalloy", 72)), 64,
             new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 0)));
+        fillLaser(result, 398, "argon", 11003);
+        fillLaser(result, 399, "krypton", 11004);
+        fillLaser(result, 400, "xenon", 11005);
         result.add(recipe(401, "helium_neon_laser", StarterRecipeMaps.CANNER,
             List.of(part(11000, 1)), 11006, List.of(fluid("heliumneon", 1000)), 128,
             new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)));
         press(result, 768, "ruby_processor", List.of(part(30500, 1), part(30402, 1)), 30502, 16);
+        press(result, 770, "sapphire_processor", List.of(part(30500, 1), part(30404, 1)), 30504, 16);
         result.sort(java.util.Comparator.comparing(UniversalProcessingRecipe::id));
         return List.copyOf(result);
+    }
+
+    private static void fillLaser(List<UniversalProcessingRecipe> result, int line, String gas, int output) {
+        result.add(recipe(line, gas + "_laser", StarterRecipeMaps.CANNER,
+            List.of(part(11000, 1)), output, List.of(fluid(gas, 1000)), 128,
+            new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)));
     }
 
     private static void press(List<UniversalProcessingRecipe> result, int line, String suffix,
