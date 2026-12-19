@@ -1,0 +1,65 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "A": {
+      "ingredient": {
+        "item": "gt6modern:standalone_multi_item_technological_11003"
+      }
+    },
+    "C": {
+      "ingredient": {
+        "tag": "gt6modern:circuit6"
+      }
+    },
+    "K": {
+      "ingredient": {
+        "item": "gt6modern:standalone_multi_item_technological_11004"
+      }
+    },
+    "M": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:steel_galvanized"
+        },
+        "items": "gt6modern:form_casing_machine"
+      }
+    },
+    "S": {
+      "ingredient": {
+        "item": "gt6modern:standalone_multi_item_technological_30504"
+      }
+    },
+    "X": {
+      "ingredient": {
+        "item": "gt6modern:standalone_multi_item_technological_11005"
+      }
+    },
+    "Y": {
+      "ingredient": {
+        "item": "gt6modern:standalone_multi_item_technological_12121"
+      }
+    },
+    "Z": {
+      "ingredient": {
+        "item": "gt6modern:standalone_multi_item_technological_12141"
+      }
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "KAX",
+    "ZMY",
+    "CSC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:machine/basic_processing/20441"
+  },
+  "source": {
+    "legacyLines": "1563",
+    "legacyPath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
+    "legacySymbol": "MultiTileEntityBasicMachine",
+    "sourceEntryKey": "source/src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java#L1563#MultiTileEntityBasicMachine@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}

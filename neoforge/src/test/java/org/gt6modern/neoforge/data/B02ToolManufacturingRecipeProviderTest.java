@@ -77,6 +77,28 @@ class B02ToolManufacturingRecipeProviderTest {
         assertEquals("152", recipe.getAsJsonObject("source").get("legacyLines").getAsString());
     }
 
+    @Test void lvNanofabUsesExactSourceInputsAndCircuitTier(@TempDir Path root) throws Exception {
+        new B02ToolManufacturingRecipeProvider(new PackOutput(root)).run(CachedOutput.NO_CACHE).join();
+        var recipe = read(root.resolve("data/gt6modern/recipe/b02"), "lv_nanofab_20441");
+        assertEquals(List.of("KAX", "ZMY", "CSC"), rows(recipe));
+        assertFalse(recipe.get("mirrored").getAsBoolean());
+        var keys = recipe.getAsJsonObject("key");
+        assertEquals(8, keys.size());
+        for (var pair : List.of("K:11004", "A:11003", "X:11005", "Z:12141", "Y:12121", "S:30504")) {
+            var parts = pair.split(":");
+            assertEquals("gt6modern:standalone_multi_item_technological_" + parts[1],
+                keys.getAsJsonObject(parts[0]).getAsJsonObject("ingredient").get("item").getAsString());
+        }
+        assertEquals("gt6modern:circuit6",
+            keys.getAsJsonObject("C").getAsJsonObject("ingredient").get("tag").getAsString());
+        var casing = keys.getAsJsonObject("M").getAsJsonObject("ingredient");
+        assertEquals("gt6modern:form_casing_machine", casing.get("items").getAsString());
+        assertEquals("gt6modern:steel_galvanized", casing.getAsJsonObject("components").get("gt6modern:material_id").getAsString());
+        assertEquals("gt6modern:machine/basic_processing/20441", recipe.getAsJsonObject("result").get("id").getAsString());
+        assertEquals(1, recipe.getAsJsonObject("result").get("count").getAsInt());
+        assertEquals("1563", recipe.getAsJsonObject("source").get("legacyLines").getAsString());
+    }
+
     @Test void carbonCrucibleUsesExactGraphenePlateAndSourceTools(@TempDir Path root) throws Exception {
         new B02ToolManufacturingRecipeProvider(new PackOutput(root)).run(CachedOutput.NO_CACHE).join();
         var recipe = read(root.resolve("data/gt6modern/recipe/b02"), "carbon_crucible_1019");
@@ -401,8 +423,8 @@ class B02ToolManufacturingRecipeProviderTest {
         List<Path> paths;
         try (var files = Files.walk(root)) { paths = files.filter(Files::isRegularFile).sorted().toList(); }
         // Includes the B02 machines, paid casings, source blades, and lenses.
-        assertEquals(83, paths.size());
-        assertEquals(66, paths.stream().filter(p -> p.startsWith(folder)).count());
+        assertEquals(84, paths.size());
+        assertEquals(67, paths.stream().filter(p -> p.startsWith(folder)).count());
         var before = new java.util.ArrayList<String>();
         for (var path : paths) before.add(Files.readString(path));
         var stone = read(folder, "stone_hardhammer");
