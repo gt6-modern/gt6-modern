@@ -59,6 +59,18 @@ class TransportIconsetAssetsTest {
     }
 
     @Test
+    void noArtEntryFallsBackToTheMagentaUnknownAppearance() {
+        int checked = 0;
+        for (TransportCatalogEntry entry : CompleteTransportCatalog.loadDefault().entries()) {
+            if (TransportIconsetAssets.artOf(entry) == null) continue;
+            assertNotEquals(0xFFFF00FF, TransportIconsetAssets.tintOf(entry),
+                "art entry has an unregistered material: " + entry.id());
+            checked++;
+        }
+        assertEquals(60, checked, "52 axles + laser + logistics + six redstone wires");
+    }
+
+    @Test
     void kindsWithoutIconsetsKeepThePlaceholder() {
         TransportCatalogEntry cable = entry(28066);
         assertNull(TransportIconsetAssets.artOf(cable));
