@@ -77,6 +77,32 @@ class B02ToolManufacturingRecipeProviderTest {
         assertEquals("152", recipe.getAsJsonObject("source").get("legacyLines").getAsString());
     }
 
+    @Test void bronzeCrusherKeepsSourceGemFamilyAndDoubleCasing(@TempDir Path root) throws Exception {
+        new B02ToolManufacturingRecipeProvider(new PackOutput(root)).run(CachedOutput.NO_CACHE).join();
+        var recipe = read(root.resolve("data/gt6modern/recipe/b02"), "bronze_crusher_20021");
+        assertEquals(List.of("DMD", "hSw"), rows(recipe));
+        assertFalse(recipe.get("mirrored").getAsBoolean());
+        var keys = recipe.getAsJsonObject("key");
+        assertEquals(5, keys.size());
+        var gems = keys.getAsJsonObject("D").getAsJsonArray("ingredient");
+        assertTrue(gems.asList().stream().map(e -> e.getAsJsonObject())
+            .anyMatch(e -> e.has("item") && e.get("item").getAsString().equals("minecraft:diamond")));
+        assertTrue(gems.asList().stream().map(e -> e.getAsJsonObject())
+            .allMatch(e -> !e.has("items") || e.get("items").getAsString().equals("gt6modern:form_gem")));
+        for (var pair : List.of("M:casing_machine_double", "S:spring")) {
+            var split = pair.split(":");
+            var ingredient = keys.getAsJsonObject(split[0]).getAsJsonObject("ingredient");
+            assertEquals("gt6modern:form_" + split[1], ingredient.get("items").getAsString());
+            assertEquals("gt6modern:bronze",
+                ingredient.getAsJsonObject("components").get("gt6modern:material_id").getAsString());
+        }
+        assertToolBinding(recipe, "h", "craftingToolHardHammer");
+        assertToolBinding(recipe, "w", "craftingToolWrench");
+        assertEquals("gt6modern:machine/basic_processing/20021", recipe.getAsJsonObject("result").get("id").getAsString());
+        assertEquals(1, recipe.getAsJsonObject("result").get("count").getAsInt());
+        assertEquals("1300", recipe.getAsJsonObject("source").get("legacyLines").getAsString());
+    }
+
     @Test void compactEmitterKeepsSourceBareTinAndInsulatedCableDistinct(@TempDir Path root) throws Exception {
         new B02ToolManufacturingRecipeProvider(new PackOutput(root)).run(CachedOutput.NO_CACHE).join();
         var path = root.resolve("data/gt6modern/recipe/b02");
@@ -443,8 +469,8 @@ class B02ToolManufacturingRecipeProviderTest {
         List<Path> paths;
         try (var files = Files.walk(root)) { paths = files.filter(Files::isRegularFile).sorted().toList(); }
         // Includes the B02 machines, paid casings, source blades, and lenses.
-        assertEquals(85, paths.size());
-        assertEquals(68, paths.stream().filter(p -> p.startsWith(folder)).count());
+        assertEquals(86, paths.size());
+        assertEquals(69, paths.stream().filter(p -> p.startsWith(folder)).count());
         var before = new java.util.ArrayList<String>();
         for (var path : paths) before.add(Files.readString(path));
         var stone = read(folder, "stone_hardhammer");
