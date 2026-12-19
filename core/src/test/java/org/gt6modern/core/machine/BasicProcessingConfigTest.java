@@ -15,6 +15,7 @@ import org.gt6modern.core.fluid.FluidVolume;
 import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.recipe.RecipeComponentPatch;
 import org.gt6modern.core.recipe.RecipeItemStack;
+import org.gt6modern.core.recipe.RecipeMapId;
 import org.gt6modern.core.recipe.UniversalRecipeIndex;
 import org.gt6modern.core.recipe.rule.CatalogRecipeFormResolver;
 import org.gt6modern.core.recipe.rule.FormingRuleCatalog;
@@ -189,6 +190,47 @@ class BasicProcessingConfigTest {
                 assertEquals(List.of(CatalogRecipeFormResolver.resolve(material, "plate_curved", 1).orElseThrow()),
                     recipe.itemOutputs());
             }
+        }
+    }
+
+    @Test
+    void bridgesLegacyRollFormerOnAllFourActualCatalogTiers() {
+        assertRollingMap("rollformer", StarterRecipeMaps.ROLL_FORMER, 20131,
+            "gt6modern:forming/handlers_316/bronze", "rail_gt");
+    }
+
+    @Test
+    void bridgesLegacyClusterMillOnAllFourActualCatalogTiers() {
+        assertRollingMap("clustermill", StarterRecipeMaps.CLUSTER_MILL, 20141,
+            "gt6modern:forming/handlers_311/bronze", "foil");
+    }
+
+    private static void assertRollingMap(String catalogPath, RecipeMapId publishedMap, int firstId,
+            String recipeId, String form) {
+        var bronze = MaterialId.gt6Modern("bronze");
+        var plate = CatalogRecipeFormResolver.resolve(bronze, "plate", 1).orElseThrow();
+        var expectedOutput = CatalogRecipeFormResolver.resolve(bronze, form, 4).orElseThrow();
+        var existing = FormingRuleCatalog.all().stream()
+            .filter(recipe -> recipe.id().toString().equals(recipeId)).toList();
+        assertEquals(1, existing.size());
+        var index = new UniversalRecipeIndex(existing);
+        long[] rates = {32, 128, 512, 2048};
+        for (int tier = 0; tier < rates.length; tier++) {
+            var row = MachineCatalog.loadDefault().getByLegacyId(firstId + tier).getFirst();
+            var config = BasicProcessingConfig.fromCatalog(row);
+            assertEquals("gt6modern:recipe_map/" + catalogPath, row.recipeMapId());
+            assertEquals(publishedMap, config.recipeMapId(), row.id().toString());
+            assertEquals(StarterEnergyTypes.KINETIC_ROTATION, config.acceptedEnergyType());
+            assertEquals(rates[tier] / 2, config.minimumInputUnits());
+            assertEquals(rates[tier], config.recommendedInputUnits());
+            assertEquals(rates[tier] * 2, config.maximumInputUnits());
+            assertTrue(index.containsInput(config.recipeMapId(), plate), row.id().toString());
+            var recipe = index.findMachineDriven(config.recipeMapId(), 0, List.of(plate), List.of(),
+                config.maximumInputUnits()).orElseThrow().recipe();
+            assertEquals(recipeId, recipe.id().toString());
+            assertEquals(16, recipe.energy().unitsPerTick());
+            assertEquals(16, recipe.durationTicks());
+            assertEquals(List.of(expectedOutput), recipe.itemOutputs());
         }
     }
 

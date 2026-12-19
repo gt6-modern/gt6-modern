@@ -65,6 +65,10 @@ public record BasicProcessingConfig(
             recipeMapPath = "pressure_washer";
         } else if (recipeMapPath.equals("rollbender")) {
             recipeMapPath = "roll_bender";
+        } else if (recipeMapPath.equals("rollformer")) {
+            recipeMapPath = "roll_former";
+        } else if (recipeMapPath.equals("clustermill")) {
+            recipeMapPath = "cluster_mill";
         } else if (recipeMapPath.equals("cokeoven")) {
             recipeMapPath = "coke_oven";
         } else if (recipeMapPath.equals("laserengraver")) {
