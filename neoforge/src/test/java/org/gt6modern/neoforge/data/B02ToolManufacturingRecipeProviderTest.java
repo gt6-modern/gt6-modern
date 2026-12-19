@@ -77,6 +77,26 @@ class B02ToolManufacturingRecipeProviderTest {
         assertEquals("152", recipe.getAsJsonObject("source").get("legacyLines").getAsString());
     }
 
+    @Test void carbonCrucibleUsesExactGraphenePlateAndSourceTools(@TempDir Path root) throws Exception {
+        new B02ToolManufacturingRecipeProvider(new PackOutput(root)).run(CachedOutput.NO_CACHE).join();
+        var recipe = read(root.resolve("data/gt6modern/recipe/b02"), "carbon_crucible_1019");
+        assertEquals(List.of("ChC", "CyC", "CCC"), rows(recipe));
+        assertFalse(recipe.get("mirrored").getAsBoolean());
+        var keys = recipe.getAsJsonObject("key");
+        assertEquals(3, keys.size());
+        var plate = keys.getAsJsonObject("C").getAsJsonObject("ingredient");
+        assertEquals("neoforge:components", plate.get("type").getAsString());
+        assertEquals("gt6modern:form_plate", plate.get("items").getAsString());
+        assertEquals("gt6modern:graphene",
+            plate.getAsJsonObject("components").get("gt6modern:material_id").getAsString());
+        assertToolBinding(recipe, "h", "craftingToolHardHammer");
+        assertToolBinding(recipe, "y", "craftingToolChisel");
+        var result = recipe.getAsJsonObject("result");
+        assertEquals("gt6modern:machine/tool_machine/1019", result.get("id").getAsString());
+        assertEquals(1, result.get("count").getAsInt());
+        assertEquals("263", recipe.getAsJsonObject("source").get("legacyLines").getAsString());
+    }
+
     @Test void wFamilyCrucibleUsesExactSourceAndRegisteredPlates(@TempDir Path root) throws Exception {
         new B02ToolManufacturingRecipeProvider(new PackOutput(root)).run(CachedOutput.NO_CACHE).join();
         var recipe = read(root.resolve("data/gt6modern/recipe/b02"), "w_family_crucible_1024");
@@ -381,8 +401,8 @@ class B02ToolManufacturingRecipeProviderTest {
         List<Path> paths;
         try (var files = Files.walk(root)) { paths = files.filter(Files::isRegularFile).sorted().toList(); }
         // Includes the B02 machines, paid casings, source blades, and lenses.
-        assertEquals(82, paths.size());
-        assertEquals(65, paths.stream().filter(p -> p.startsWith(folder)).count());
+        assertEquals(83, paths.size());
+        assertEquals(66, paths.stream().filter(p -> p.startsWith(folder)).count());
         var before = new java.util.ArrayList<String>();
         for (var path : paths) before.add(Files.readString(path));
         var stone = read(folder, "stone_hardhammer");
