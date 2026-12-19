@@ -23,6 +23,7 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
+import net.minecraft.world.item.crafting.SmeltingRecipe;
 import net.neoforged.neoforge.common.crafting.DifferenceIngredient;
 import org.gt6modern.core.recipe.UniversalProcessingRecipe;
 
@@ -285,6 +286,22 @@ public final class NativeRecipeEdits {
                 changed++;
             }
             return changed;
+        }
+
+        /** Read the first staged ordinary smelt for a default stack, without editing any holders. */
+        Optional<ItemStack> ordinarySmeltingResult(ItemStack stack) {
+            Objects.requireNonNull(stack);
+            var input = new SingleRecipeInput(stack);
+            for (var holder : recipes.values()) {
+                if (holder.value().getType() != RecipeType.SMELTING) continue;
+                if (!(holder.value() instanceof AbstractCookingRecipe cooking)) return Optional.empty();
+                if (!cooking.matches(input, level)) continue;
+                if (cooking.getClass() != SmeltingRecipe.class || cooking.getIngredients().size() != 1
+                        || !cooking.getIngredients().getFirst().isSimple()) return Optional.empty();
+                var result = cooking.assemble(input, level.registryAccess());
+                return result.isEmpty() ? Optional.empty() : Optional.of(result.copy());
+            }
+            return Optional.empty();
         }
 
         /** Observe the first actual crafting result without changing the staged recipe set. */
