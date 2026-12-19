@@ -660,7 +660,19 @@ public final class B02ToolManufacturingRecipeProvider implements DataProvider {
         }
         keys.add("Q", binding(silica)); sensor.add("key", keys);
         sensor.add("result", result("gt6modern:standalone_multi_item_technological_12141"));
-        return CompletableFuture.allOf(save(cache, "handheld_electrometer", meter), save(cache, "compact_lv_sensor", sensor));
+
+        var emitter = shaped("src/main/java/gregtech/items/MultiItemTechnological.java", 437,
+            "IL.EMITTERS[1]", List.of("SPC", "WQP", "CWS"), false);
+        var emitterKeys = new JsonObject();
+        emitterKeys.add("P", material("steel_galvanized", "plate_curved"));
+        emitterKeys.add("S", item("gt6modern:transport/electric_wire/28053"));
+        emitterKeys.add("W", item("gt6modern:transport/electric_cable/28066"));
+        emitterKeys.add("C", binding(circuits.deepCopy()));
+        emitterKeys.add("Q", binding(silica.deepCopy()));
+        emitter.add("key", emitterKeys);
+        emitter.add("result", result("gt6modern:standalone_multi_item_technological_12121"));
+        return CompletableFuture.allOf(save(cache, "handheld_electrometer", meter), save(cache, "compact_lv_sensor", sensor),
+            save(cache, "compact_lv_emitter", emitter));
     }
 
     private CompletableFuture<?> thermometerRecipe(CachedOutput cache) {

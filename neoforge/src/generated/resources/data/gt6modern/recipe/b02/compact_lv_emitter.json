@@ -1,0 +1,157 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "C": {
+      "ingredient": {
+        "tag": "gt6modern:circuit1"
+      }
+    },
+    "P": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:steel_galvanized"
+        },
+        "items": "gt6modern:form_plate_curved"
+      }
+    },
+    "Q": {
+      "ingredient": [
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:milky_quartz"
+          },
+          "items": "gt6modern:form_gem"
+        },
+        {
+          "item": "minecraft:quartz"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:void_quartz"
+          },
+          "items": "gt6modern:form_gem"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:sunny_quartz"
+          },
+          "items": "gt6modern:form_gem"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:lavender_quartz"
+          },
+          "items": "gt6modern:form_gem"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:red_quartz"
+          },
+          "items": "gt6modern:form_gem"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:blaze_quartz"
+          },
+          "items": "gt6modern:form_gem"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:smokey_quartz"
+          },
+          "items": "gt6modern:form_gem"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:mana_quartz"
+          },
+          "items": "gt6modern:form_gem"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:elven_quartz"
+          },
+          "items": "gt6modern:form_gem"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:quartz_black"
+          },
+          "items": "gt6modern:form_gem"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:certus_quartz"
+          },
+          "items": "gt6modern:form_gem"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:charged_certus_quartz"
+          },
+          "items": "gt6modern:form_gem"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:fluix"
+          },
+          "items": "gt6modern:form_gem"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:quartzite"
+          },
+          "items": "gt6modern:form_gem"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:glass"
+          },
+          "items": "gt6modern:form_gem"
+        }
+      ]
+    },
+    "S": {
+      "ingredient": {
+        "item": "gt6modern:transport/electric_wire/28053"
+      }
+    },
+    "W": {
+      "ingredient": {
+        "item": "gt6modern:transport/electric_cable/28066"
+      }
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "SPC",
+    "WQP",
+    "CWS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:standalone_multi_item_technological_12121"
+  },
+  "source": {
+    "legacyLines": "437",
+    "legacyPath": "src/main/java/gregtech/items/MultiItemTechnological.java",
+    "legacySymbol": "IL.EMITTERS[1]",
+    "sourceEntryKey": "source/src/main/java/gregtech/items/MultiItemTechnological.java#L437#IL.EMITTERS[1]@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}
