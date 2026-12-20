@@ -87,6 +87,8 @@ public final class B02BronzeSandingDebarkingAcquisitionGameTests {
             .findMachineDriven(RecipeMapId.gt6Modern(map), 0,
                 List.of(adapter.toRecipeInput(input, reg).orElseThrow()), fluids, 32)
             .orElseThrow(() -> new GameTestAssertException("missing " + map + " route")).recipe();
+        require(recipe.outputChances().equals(wet ? List.of(10000, 10000) : List.of(10000, 7500)),
+            "source primary/byproduct chance contract changed");
         int ticks = Math.toIntExact(recipe.durationTicks());
         long rate = recipe.energy().unitsPerTick();
         require(rate > 0 && rate <= 32 && ticks > 0 && ticks < 450, "unexpected source energy or duration");
@@ -165,9 +167,10 @@ public final class B02BronzeSandingDebarkingAcquisitionGameTests {
                 accepted[0]++;
                 require(accepted[0] == ticks, "waiting to supply every paid processing tick");
             }).thenWaitUntil(() -> {
-                for (int i = 0; i < outputs.size(); i++)
-                    require(ItemStack.matches(outputs.get(i), menu.getSlot(12 + i).getItem()),
-                        "awaiting exact source output " + outputs.get(i));
+                require(ItemStack.matches(outputs.getFirst(), menu.getSlot(12).getItem()),
+                    "awaiting the guaranteed primary output");
+                if (wet) require(ItemStack.matches(outputs.get(1), menu.getSlot(13).getItem()),
+                    "awaiting the guaranteed bark output");
             }).thenExecute(() -> {
                 require(menu.getSlot(0).getItem().isEmpty() && host.basicProcessing().energyBuffer().storedUnits() == 0,
                     "machine did not conserve input and energy");
@@ -177,18 +180,27 @@ public final class B02BronzeSandingDebarkingAcquisitionGameTests {
                     for (int i = 0; i < tanks.getTanks(); i++) remaining += tanks.getFluidInTank(i).getAmount();
                     require(remaining == 1, "expected exactly 200 mB of water consumed");
                 }
-                for (int i = 0; i < outputs.size(); i++) {
+                var secondary = menu.getSlot(13).getItem().copy();
+                if (!wet && !secondary.isEmpty()) {
+                    require(ItemStack.isSameItemSameComponents(outputs.get(1), secondary)
+                        && secondary.getCount() <= outputs.get(1).getCount(),
+                        "probabilistic sharpening output is not 0–2 small copper dusts");
+                }
+                var actualOutputs = List.of(outputs.getFirst(), secondary);
+                for (int i = 0; i < actualOutputs.size(); i++) {
                     int slot = 12 + i;
                     menu.clicked(slot, 0, ClickType.PICKUP, player);
-                    require(ItemStack.matches(outputs.get(i), menu.getCarried()) && menu.getSlot(slot).getItem().isEmpty(),
-                        "expected one paid pickup from output slot " + slot);
-                    require(player.getInventory().add(menu.getCarried().copy()), "fixture inventory could not hold output");
+                    require(ItemStack.matches(actualOutputs.get(i), menu.getCarried()) && menu.getSlot(slot).getItem().isEmpty(),
+                        "could not collect the exact observed output from slot " + slot);
+                    if (!menu.getCarried().isEmpty()) {
+                        require(player.getInventory().add(menu.getCarried().copy()), "fixture inventory could not hold output");
+                    }
                     menu.setCarried(ItemStack.EMPTY);
                     menu.clicked(slot, 0, ClickType.PICKUP, player);
                     require(menu.getCarried().isEmpty(), "spent input yielded another payout");
                 }
                 com.mojang.logging.LogUtils.getLogger().info("B02_BRONZE_SANDER_WASHER machine={} ticks={} rate={} fluidUsed={} outputs={}",
-                    machine, ticks, rate, wet ? 200 : 0, outputs);
+                    machine, ticks, rate, wet ? 200 : 0, actualOutputs);
                 player.closeContainer();
             }).thenSucceed();
         });
