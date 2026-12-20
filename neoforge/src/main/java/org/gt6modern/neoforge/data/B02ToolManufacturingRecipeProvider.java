@@ -166,7 +166,7 @@ public final class B02ToolManufacturingRecipeProvider implements DataProvider {
         tachometerKeys.add("C", binding(redstone));
         tachometer.add("key", tachometerKeys);
         tachometer.add("result", result("gt6modern:standalone_multi_item_random_tools_10004"));
-        return CompletableFuture.allOf(buzzsawAndLaserWelderRecipes(cache), stainlessMachineCasingRecipe(cache), stainlessBathRecipe(cache), wFamilyCrucibleRecipe(cache), carbonCrucibleRecipe(cache), lvNanofabRecipe(cache), wFamilyMoldRecipe(cache), copperCircuitWiringRecipe(cache), bronzePressRecipe(cache), bronzeCrusherRecipe(cache), lvSteelOvenRecipe(cache), bronzeLatheAndSifterRecipes(cache), bronzeSluiceAndCentrifugeRecipes(cache), bronzeShredderRecipe(cache), bronzeCompressorRecipe(cache), bronzeRollingVariants(cache), bronzeRollingMillRecipe(cache), lvLaserEngraverRecipe(cache), mvLaserEngraverRecipes(cache), mvExtruderRecipes(cache), lvLowHeatExtruderRecipe(cache), bronzeWiremillRecipe(cache), lvCannerRecipe(cache), brickBurningBoxRecipe(cache), hotFluidGeneratorRecipes(cache), liquidMotorRecipes(cache), leadTableRecipes(cache), electricalRecipes(cache), thermometerRecipe(cache), mortarRecipes(cache), save(cache, "handheld_tachometer", tachometer), save(cache, "stone_hardhammer", stone),
+        return CompletableFuture.allOf(buzzsawAndLaserWelderRecipes(cache), stainlessMachineCasingRecipe(cache), stainlessBathRecipe(cache), wFamilyCrucibleRecipe(cache), carbonCrucibleRecipe(cache), lvNanofabRecipe(cache), wFamilyMoldRecipe(cache), copperCircuitWiringRecipe(cache), bronzePressRecipe(cache), bronzeCrusherRecipe(cache), lvSteelOvenRecipe(cache), bronzeLatheAndSifterRecipes(cache), bronzeSluiceAndCentrifugeRecipes(cache), bronzeShredderRecipe(cache), bronzeCompressorRecipe(cache), bronzeRollingVariants(cache), bronzeSandingAndPressureWashingRecipes(cache), bronzeRollingMillRecipe(cache), lvLaserEngraverRecipe(cache), mvLaserEngraverRecipes(cache), mvExtruderRecipes(cache), lvLowHeatExtruderRecipe(cache), bronzeWiremillRecipe(cache), lvCannerRecipe(cache), brickBurningBoxRecipe(cache), hotFluidGeneratorRecipes(cache), liquidMotorRecipes(cache), leadTableRecipes(cache), electricalRecipes(cache), thermometerRecipe(cache), mortarRecipes(cache), save(cache, "handheld_tachometer", tachometer), save(cache, "stone_hardhammer", stone),
             save(cache, "iron_hammer_head", head), save(cache, "iron_hardhammer", iron),
             save(cache, "stone_anvil", anvil), save(cache, "flint_knife", knife),
             save(cache, "iron_file_head", fileHead), save(cache, "iron_file", file),
@@ -665,6 +665,34 @@ public final class B02ToolManufacturingRecipeProvider implements DataProvider {
         compressor.add("key", keys);
         compressor.add("result", result("gt6modern:machine/basic_processing/20101"));
         return save(cache, "bronze_compressor_20101", compressor);
+    }
+
+    private CompletableFuture<?> bronzeSandingAndPressureWashingRecipes(CachedOutput cache) {
+        var source = "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java";
+        var sander = shaped(source, 1589, "MultiTileEntityBasicMachine", List.of("SGS", "XXX", "wMh"), false);
+        var sanderKeys = new JsonObject();
+        sanderKeys.add("S", material("bronze", "gear_gt_small"));
+        sanderKeys.add("G", material("bronze", "gear_gt"));
+        sanderKeys.add("X", tag("c:sandstone/blocks"));
+        sanderKeys.add("w", tool("craftingToolWrench"));
+        sanderKeys.add("M", material("bronze", "casing_machine_double"));
+        sanderKeys.add("h", tool("craftingToolHardHammer"));
+        sander.add("key", sanderKeys);
+        sander.add("result", result("gt6modern:machine/basic_processing/20511"));
+
+        var washer = shaped(source, 1615, "MultiTileEntityBasicMachine", List.of("RPG", "wMG"), false);
+        var washerKeys = new JsonObject();
+        washerKeys.add("R", material("stainless_steel", "rotor"));
+        washerKeys.add("P", item(CatalogRecipeFormResolver.resolve(
+            MaterialId.gt6Modern("stainless_steel"), "pipe_small", 1).orElseThrow().itemId().toString()));
+        washerKeys.add("G", material("bronze", "gear_gt_small"));
+        washerKeys.add("w", tool("craftingToolWrench"));
+        washerKeys.add("M", material("bronze", "casing_machine"));
+        washer.add("key", washerKeys);
+        washer.add("result", result("gt6modern:machine/basic_processing/20551"));
+
+        return CompletableFuture.allOf(save(cache, "bronze_sanding_machine_20511", sander),
+            save(cache, "bronze_pressure_washer_20551", washer));
     }
 
     private CompletableFuture<?> bronzeRollingVariants(CachedOutput cache) {
