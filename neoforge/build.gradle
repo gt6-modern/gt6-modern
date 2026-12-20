@@ -951,8 +951,10 @@ def verifyPackagedData = tasks.register('verifyPackagedData') {
 
     // The whole loot_table subtree, not only loot_table/blocks: the generator also emits
     // loot_table/gt, and a stale file in either subtree is just as fatal at datapack load.
+    // A clean checkout can have no hand-written loot tables; Git does not track empty directories.
+    def handwrittenLootTables = layout.projectDirectory.dir('src/main/resources/data/gt6modern/loot_table').asFile
     def lootTableSources = [
-            layout.projectDirectory.dir('src/main/resources/data/gt6modern/loot_table').asFile,
+            handwrittenLootTables,
             layout.projectDirectory.dir('src/generated/resources/data/gt6modern/loot_table').asFile
     ]
     def packagedLootTables = layout.buildDirectory.dir('resources/main/data/gt6modern/loot_table').get().asFile
@@ -969,10 +971,11 @@ def verifyPackagedData = tasks.register('verifyPackagedData') {
         }
         Set<String> expected = new TreeSet<>()
         lootTableSources.each { File dir ->
-            if (!dir.isDirectory()) {
+            if (dir.isDirectory()) {
+                expected.addAll(relativeFiles(dir))
+            } else if (dir != handwrittenLootTables || dir.exists()) {
                 throw new GradleException("verifyPackagedData: declared loot-table source missing at ${dir}")
             }
-            expected.addAll(relativeFiles(dir))
         }
         File packagedDir = packagedLootTables
         if (!packagedDir.isDirectory()) {
