@@ -11,6 +11,7 @@ import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.CustomRecipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.Level;
+import org.gt6modern.core.content.CatalogFormVocabulary;
 import org.gt6modern.core.content.CompleteContentCatalog;
 import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.recipe.rule.HandlerCraftingRuleCatalog;
@@ -163,6 +164,10 @@ public final class HandlerMaterialConversionRecipe extends CustomRecipe {
     }
 
     private record FormIdentity(MaterialId materialId, String formPath) {
+        FormIdentity {
+            // Starter and tag-backed stacks can use the registry dialect; rule keys use the catalog dialect.
+            formPath = CatalogFormVocabulary.catalogPath(formPath);
+        }
     }
 
     private record InputKey(String form, int count) {
