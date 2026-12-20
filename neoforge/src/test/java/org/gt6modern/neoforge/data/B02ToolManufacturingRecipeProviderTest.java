@@ -186,6 +186,34 @@ class B02ToolManufacturingRecipeProviderTest {
         }
     }
 
+    @Test void bronzeSanderAndWasherKeepSourceInputs(@TempDir Path root) throws Exception {
+        new B02ToolManufacturingRecipeProvider(new PackOutput(root)).run(CachedOutput.NO_CACHE).join();
+        var folder = root.resolve("data/gt6modern/recipe/b02");
+        var sander = read(folder, "bronze_sanding_machine_20511");
+        var washer = read(folder, "bronze_pressure_washer_20551");
+        assertEquals(List.of("SGS", "XXX", "wMh"), rows(sander));
+        assertEquals(List.of("RPG", "wMG"), rows(washer));
+        assertBronzeAcquisition(sander, "20511", "1589", 6,
+            List.of("S:gear_gt_small", "G:gear_gt", "M:casing_machine_double"));
+        assertBronzeAcquisition(washer, "20551", "1615", 5,
+            List.of("G:gear_gt_small", "M:casing_machine"));
+        var sanderKeys = sander.getAsJsonObject("key");
+        assertEquals("c:sandstone/blocks", sanderKeys.getAsJsonObject("X")
+            .getAsJsonObject("ingredient").get("tag").getAsString());
+        assertToolBinding(sander, "w", "craftingToolWrench");
+        assertToolBinding(sander, "h", "craftingToolHardHammer");
+        assertToolBinding(washer, "w", "craftingToolWrench");
+        var washerKeys = washer.getAsJsonObject("key");
+        var rotor = washerKeys.getAsJsonObject("R").getAsJsonObject("ingredient");
+        assertEquals("gt6modern:form_rotor", rotor.get("items").getAsString());
+        assertEquals("gt6modern:stainless_steel",
+            rotor.getAsJsonObject("components").get("gt6modern:material_id").getAsString());
+        var pipe = org.gt6modern.core.recipe.rule.CatalogRecipeFormResolver.resolve(
+            org.gt6modern.core.material.MaterialId.gt6Modern("stainless_steel"), "pipe_small", 1).orElseThrow();
+        assertEquals(pipe.itemId().toString(),
+            washerKeys.getAsJsonObject("P").getAsJsonObject("ingredient").get("item").getAsString());
+    }
+
     private static void assertBronzeAcquisition(JsonObject recipe, String machine, String line,
             int keyCount, List<String> parts) {
         var keys = recipe.getAsJsonObject("key");
@@ -624,8 +652,8 @@ class B02ToolManufacturingRecipeProviderTest {
         List<Path> paths;
         try (var files = Files.walk(root)) { paths = files.filter(Files::isRegularFile).sorted().toList(); }
         // Includes the B02 machines, paid casings, source blades, and lenses.
-        assertEquals(96, paths.size());
-        assertEquals(79, paths.stream().filter(p -> p.startsWith(folder)).count());
+        assertEquals(98, paths.size());
+        assertEquals(81, paths.stream().filter(p -> p.startsWith(folder)).count());
         var before = new java.util.ArrayList<String>();
         for (var path : paths) before.add(Files.readString(path));
         var stone = read(folder, "stone_hardhammer");
