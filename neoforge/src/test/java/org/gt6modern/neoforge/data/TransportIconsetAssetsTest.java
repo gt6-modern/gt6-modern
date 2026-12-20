@@ -37,6 +37,12 @@ class TransportIconsetAssetsTest {
             TransportIconsetAssets.artOf(laser).texture());
         assertEquals("gt6modern:block/transport/iconsets/logistics_wire",
             TransportIconsetAssets.artOf(logistics).texture());
+        assertEquals("gt6modern:block/transport/iconsets/fiber_wire_overlay",
+            TransportIconsetAssets.artOf(laser).overlay(),
+            "legacy layers fiber_wire OVERLAY untinted over the tinted base");
+        assertEquals("gt6modern:block/transport/iconsets/logistics_wire_overlay",
+            TransportIconsetAssets.artOf(logistics).overlay(),
+            "legacy layers logistics_wire OVERLAY untinted over the tinted base");
         assertEquals(TransportIconsetAssets.NEUTRAL_TINT, TransportIconsetAssets.tintOf(laser),
             "gt6modern:null has no appearance and stays white");
         assertEquals(TransportIconsetAssets.NEUTRAL_TINT, TransportIconsetAssets.tintOf(logistics));

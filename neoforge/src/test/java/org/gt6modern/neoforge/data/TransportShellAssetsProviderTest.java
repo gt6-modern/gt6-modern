@@ -114,6 +114,32 @@ class TransportShellAssetsProviderTest {
         }
     }
 
+    @Test
+    void iconsetOverlayIsLayeredUntintedOverTheTintedBase() {
+        String base = "gt6modern:block/transport/iconsets/fiber_wire";
+        String overlay = "gt6modern:block/transport/iconsets/fiber_wire_overlay";
+        JsonObject model = TransportShellAssetsProvider.centerModel(6, base, overlay, true);
+        var textures = model.getAsJsonObject("textures");
+        assertEquals(base, textures.get("all").getAsString());
+        assertEquals(overlay, textures.get("overlay").getAsString());
+        JsonArray elements = model.getAsJsonArray("elements");
+        assertEquals(2, elements.size(), "base element plus the overlay element");
+        JsonObject baseFaces = elements.get(0).getAsJsonObject().getAsJsonObject("faces");
+        JsonObject overlayFaces = elements.get(1).getAsJsonObject().getAsJsonObject("faces");
+        for (Direction direction : Direction.values()) {
+            JsonObject under = baseFaces.getAsJsonObject(direction.getName());
+            JsonObject over = overlayFaces.getAsJsonObject(direction.getName());
+            assertEquals("#all", under.get("texture").getAsString());
+            assertEquals(0, under.get("tintindex").getAsInt(), "base keeps the material tint");
+            assertEquals("#overlay", over.get("texture").getAsString());
+            assertFalse(over.has("tintindex"),
+                "legacy composites the OVERLAY layer untinted");
+        }
+        assertEquals(elements.get(0).getAsJsonObject().getAsJsonArray("from"),
+            elements.get(1).getAsJsonObject().getAsJsonArray("from"),
+            "the overlay sits at the same bounds as the base");
+    }
+
     private static void assertCuboid(
         JsonObject model, double fromX, double fromY, double fromZ,
         double toX, double toY, double toZ

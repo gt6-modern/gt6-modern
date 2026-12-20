@@ -30,15 +30,16 @@ import org.gt6modern.neoforge.transport.CatalogTransportBlock;
  *
  * <p>This provider emits a multipart blockstate driven by the same six boolean properties the
  * block state definition exposes. Shells are shared: entries with an iconset share one model
- * set per iconset and diameter (tinted by the entry's material colour through block colours),
- * and every other entry keeps sharing the neutral {@code minecraft:block/iron_block} shell per
- * diameter, so 1,096 blocks still cost a few dozen models instead of 1,096.</p>
+ * set per iconset and diameter (tinted by the entry's material colour through block colours,
+ * with the iconset's overlay sheet — e.g. {@code fiber_wire_overlay} — layered untinted on
+ * top), and every other entry keeps sharing the neutral {@code minecraft:block/iron_block}
+ * shell per diameter, so 1,096 blocks still cost a few dozen models instead of 1,096.</p>
  */
 public final class TransportShellAssetsProvider implements DataProvider {
     private static final String SHELL_DIR = "transport/_shell";
     private static final String PLACEHOLDER_TEXTURE = "minecraft:block/iron_block";
 
-    private record Shell(int diameter, String texture, boolean tinted) {
+    private record Shell(int diameter, String texture, String overlay, boolean tinted) {
     }
 
     private final PackOutput output;
@@ -59,8 +60,8 @@ public final class TransportShellAssetsProvider implements DataProvider {
             String shellKey = shellKey(definition);
             TransportIconsetAssets.Art art = TransportIconsetAssets.artOf(definition);
             shells.putIfAbsent(shellKey, art == null
-                ? new Shell(definition.diameterPixels(), PLACEHOLDER_TEXTURE, false)
-                : new Shell(definition.diameterPixels(), art.texture(), true));
+                ? new Shell(definition.diameterPixels(), PLACEHOLDER_TEXTURE, null, false)
+                : new Shell(definition.diameterPixels(), art.texture(), art.overlay(), true));
             String path = id.getPath();
             writes.add(DataProvider.saveStable(cache, blockstate(shellKey),
                 assets.resolve("blockstates/" + path + ".json")));
@@ -72,11 +73,11 @@ public final class TransportShellAssetsProvider implements DataProvider {
 
         shells.forEach((shellKey, shell) -> {
             writes.add(DataProvider.saveStable(cache,
-                centerModel(shell.diameter(), shell.texture(), shell.tinted()),
+                centerModel(shell.diameter(), shell.texture(), shell.overlay(), shell.tinted()),
                 assets.resolve("models/block/" + SHELL_DIR + "/" + shellKey + "_center.json")));
             for (Direction direction : Direction.values()) {
                 writes.add(DataProvider.saveStable(cache,
-                    armModel(shell.diameter(), direction, shell.texture(), shell.tinted()),
+                    armModel(shell.diameter(), direction, shell.texture(), shell.overlay(), shell.tinted()),
                     assets.resolve("models/block/" + SHELL_DIR + "/" + shellKey
                         + "_arm_" + direction.getName() + ".json")));
             }
@@ -140,8 +141,12 @@ public final class TransportShellAssetsProvider implements DataProvider {
     }
 
     static JsonObject centerModel(int diameter, String texture, boolean tinted) {
+        return centerModel(diameter, texture, null, tinted);
+    }
+
+    static JsonObject centerModel(int diameter, String texture, String overlay, boolean tinted) {
         double[] span = span(diameter);
-        return cuboid(span[0], span[0], span[0], span[1], span[1], span[1], texture, tinted);
+        return cuboid(span[0], span[0], span[0], span[1], span[1], span[1], texture, overlay, tinted);
     }
 
     /**
@@ -153,16 +158,22 @@ public final class TransportShellAssetsProvider implements DataProvider {
     }
 
     static JsonObject armModel(int diameter, Direction direction, String texture, boolean tinted) {
+        return armModel(diameter, direction, texture, null, tinted);
+    }
+
+    static JsonObject armModel(
+        int diameter, Direction direction, String texture, String overlay, boolean tinted
+    ) {
         double[] span = span(diameter);
         double low = span[0];
         double high = span[1];
         return switch (direction) {
-            case DOWN -> cuboid(low, 0, low, high, low, high, texture, tinted);
-            case UP -> cuboid(low, high, low, high, 16, high, texture, tinted);
-            case NORTH -> cuboid(low, low, 0, high, high, low, texture, tinted);
-            case SOUTH -> cuboid(low, low, high, high, high, 16, texture, tinted);
-            case WEST -> cuboid(0, low, low, low, high, high, texture, tinted);
-            case EAST -> cuboid(high, low, low, 16, high, high, texture, tinted);
+            case DOWN -> cuboid(low, 0, low, high, low, high, texture, overlay, tinted);
+            case UP -> cuboid(low, high, low, high, 16, high, texture, overlay, tinted);
+            case NORTH -> cuboid(low, low, 0, high, high, low, texture, overlay, tinted);
+            case SOUTH -> cuboid(low, low, high, high, high, 16, texture, overlay, tinted);
+            case WEST -> cuboid(0, low, low, low, high, high, texture, overlay, tinted);
+            case EAST -> cuboid(high, low, low, 16, high, high, texture, overlay, tinted);
         };
     }
 
@@ -177,10 +188,15 @@ public final class TransportShellAssetsProvider implements DataProvider {
         return model;
     }
 
+    /**
+     * One shell model. When the iconset carries an overlay sheet (legacy
+     * {@code BlockTextureMulti.get(base, overlay)}: {@code fiber_wire} / {@code logistics_wire}),
+     * a second element at the same bounds draws it untinted over the material-tinted base.
+     */
     private static JsonObject cuboid(
         double fromX, double fromY, double fromZ,
         double toX, double toY, double toZ,
-        String texture, boolean tinted
+        String texture, String overlay, boolean tinted
     ) {
         JsonObject model = new JsonObject();
         model.addProperty("parent", "minecraft:block/block");
@@ -188,8 +204,25 @@ public final class TransportShellAssetsProvider implements DataProvider {
         JsonObject textures = new JsonObject();
         textures.addProperty("particle", texture);
         textures.addProperty("all", texture);
+        if (overlay != null) {
+            textures.addProperty("overlay", overlay);
+        }
         model.add("textures", textures);
 
+        JsonArray elements = new JsonArray();
+        elements.add(cuboidElement(fromX, fromY, fromZ, toX, toY, toZ, "#all", tinted));
+        if (overlay != null) {
+            elements.add(cuboidElement(fromX, fromY, fromZ, toX, toY, toZ, "#overlay", false));
+        }
+        model.add("elements", elements);
+        return model;
+    }
+
+    private static JsonObject cuboidElement(
+        double fromX, double fromY, double fromZ,
+        double toX, double toY, double toZ,
+        String texture, boolean tinted
+    ) {
         JsonObject element = new JsonObject();
         JsonArray from = new JsonArray();
         from.add(fromX);
@@ -204,17 +237,14 @@ public final class TransportShellAssetsProvider implements DataProvider {
         JsonObject faces = new JsonObject();
         for (Direction direction : Direction.values()) {
             JsonObject face = new JsonObject();
-            face.addProperty("texture", "#all");
+            face.addProperty("texture", texture);
             if (tinted) {
                 face.addProperty("tintindex", 0);
             }
             faces.add(direction.getName(), face);
         }
         element.add("faces", faces);
-        JsonArray elements = new JsonArray();
-        elements.add(element);
-        model.add("elements", elements);
-        return model;
+        return element;
     }
 
     private static JsonObject reference(String modelPath) {

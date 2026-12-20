@@ -21,8 +21,14 @@ public final class TransportIconsetAssets {
     private TransportIconsetAssets() {
     }
 
-    /** One iconset shell family: the model-key stem and the texture its faces draw. */
-    public record Art(String key, String texture) {
+    /**
+     * One iconset shell family: the model-key stem, the texture its faces draw, and the
+     * untinted line overlay layered on top (legacy's {@code BlockTextureMulti(base, overlay)}).
+     */
+    public record Art(String key, String texture, String overlay) {
+        public Art(String key, String texture) {
+            this(key, texture, null);
+        }
     }
 
     /** Tint index meaning "this entry has no iconset and must not be tinted". */
@@ -48,8 +54,10 @@ public final class TransportIconsetAssets {
         Objects.requireNonNull(definition, "definition");
         return switch (definition.kind()) {
             case ROTATIONAL_AXLE -> new Art("axle", ICONSETS + "axle");
-            case LASER_WIRE -> new Art("fiber_wire", ICONSETS + "fiber_wire");
-            case LOGISTICS_WIRE -> new Art("logistics_wire", ICONSETS + "logistics_wire");
+            case LASER_WIRE -> new Art("fiber_wire", ICONSETS + "fiber_wire",
+                ICONSETS + "fiber_wire_overlay");
+            case LOGISTICS_WIRE -> new Art("logistics_wire", ICONSETS + "logistics_wire",
+                ICONSETS + "logistics_wire_overlay");
             case REDSTONE_WIRE -> definition.flags().contains(INSULATED)
                 ? new Art("insulation_full", ICONSETS + "insulation_full")
                 : new Art("wire", "gt6modern:block/material_family/wire");
