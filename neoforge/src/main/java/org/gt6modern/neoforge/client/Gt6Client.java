@@ -64,6 +64,9 @@ public final class Gt6Client {
         // #456: axle/wire shells are imported iconsets tinted by the entry material colour.
         modEventBus.addListener(Gt6Client::registerTransportBlockColors);
         modEventBus.addListener(Gt6Client::registerTransportItemColors);
+        // #849: the dungeon chest draws the 32745 loot-chest model, tinted Stone.
+        modEventBus.addListener(Gt6Client::registerDungeonChestBlockColors);
+        modEventBus.addListener(Gt6Client::registerDungeonChestItemColors);
         // D187: the bee blocks' colored/* masks are greyscale and need a material colour.
         modEventBus.addListener(BeeBlockColors::registerBlockColors);
         modEventBus.addListener(BeeBlockColors::registerItemColors);
@@ -134,6 +137,32 @@ public final class Gt6Client {
             if (tint == org.gt6modern.neoforge.data.TransportIconsetAssets.NO_TINT) return;
             event.register((stack, tintIndex) -> tintIndex == 0 ? tint : -1, block.get().asItem());
         });
+    }
+
+    /**
+     * #849: the dungeon chest draws the closed 32745 loot-chest model whose colored layer
+     * carries {@code tintindex: 0}; legacy tints that layer with Stone (Loader L151 binds the
+     * lootchest MTE to {@code MT.Stone}) and leaves the plain overlay white.
+     */
+    static int dungeonChestTint() {
+        return org.gt6modern.neoforge.data.CompleteMaterialAppearance.display(
+            org.gt6modern.core.material.MaterialId.parse("gt6modern:stone")).argb();
+    }
+
+    static void registerDungeonChestBlockColors(
+        net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.Block event
+    ) {
+        int tint = dungeonChestTint();
+        event.register((state, level, pos, tintIndex) -> tintIndex == 0 ? tint : -1,
+            org.gt6modern.neoforge.registration.Gt6Blocks.DUNGEON_CHEST.get());
+    }
+
+    static void registerDungeonChestItemColors(
+        net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.Item event
+    ) {
+        int tint = dungeonChestTint();
+        event.register((stack, tintIndex) -> tintIndex == 0 ? tint : -1,
+            org.gt6modern.neoforge.registration.Gt6Items.DUNGEON_CHEST_ITEM.get());
     }
 
     private static void registerMassStorageBlockColors(
