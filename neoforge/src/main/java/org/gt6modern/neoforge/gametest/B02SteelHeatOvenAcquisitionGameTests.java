@@ -94,11 +94,13 @@ public final class B02SteelHeatOvenAcquisitionGameTests {
             && block.place(new BlockPlaceContext(player, InteractionHand.MAIN_HAND, paid, hit)).consumesAction()
             && player.getMainHandItem().isEmpty(), "placement must spend the crafted machine");
 
-        helper.startSequence().thenIdle(2).thenExecute(() -> {
+        var machineEntity = MachineBlockEntities.machine(helper, new BlockPos(3, 1, 3));
+        // Recipe admission is bound by the machine tick, not by the GameTest clock.
+        helper.startSequence().thenWaitUntil(() -> require(machineEntity.observedServerTicks() > 0,
+            "waiting for the Steel Heat Oven's first server tick")).thenExecute(() -> {
             use(player, pos);
             require(player.containerMenu instanceof BasicProcessingMenu, "Steel Heat Oven menu did not open");
             var menu = (BasicProcessingMenu) player.containerMenu;
-            var machineEntity = MachineBlockEntities.machine(helper, new BlockPos(3, 1, 3));
             runSmelt(helper, player, menu, pos, machineEntity, Items.RAW_IRON, () ->
                 runSmelt(helper, player, menu, pos, machineEntity, Items.RAW_COPPER, () -> {
                     player.closeContainer();
