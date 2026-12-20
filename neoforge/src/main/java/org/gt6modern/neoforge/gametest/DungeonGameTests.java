@@ -1,7 +1,18 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.neoforge.gametest;
 
+import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.ChestBlock;
+import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.level.block.state.properties.ChestType;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
@@ -75,6 +86,63 @@ public final class DungeonGameTests {
         helper.assertTrue(DungeonKeyItem.getKeyId(new ItemStack(DungeonKeyItems.TIN_KEY.get())) == 0L,
             "a fresh key must be blank");
         helper.succeed();
+    }
+
+    /**
+     * #483 review: two adjacent safes must not become LEFT/RIGHT halves, or opening the blank
+     * side would expose the locked side's inventory through the combined chest menu.
+     */
+    @GameTest(template = EMPTY_TEMPLATE)
+    public void adjacentSafesNeverPairOnPlacement(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var player = helper.makeMockPlayer(GameType.SURVIVAL);
+        BlockPos first = helper.absolutePos(new BlockPos(1, 1, 1));
+        BlockPos second = first.east();
+        level.setBlockAndUpdate(first.below(), Blocks.STONE.defaultBlockState());
+        level.setBlockAndUpdate(second.below(), Blocks.STONE.defaultBlockState());
+        player.setPos(first.getCenter().add(0, 0, 2));
+        player.setYRot(0); // facing SOUTH, so both placements face NORTH and sit east-west
+        player.setXRot(0);
+        ItemStack stack = new ItemStack(Gt6Blocks.DUNGEON_SAFE.get());
+        BlockItem item = (BlockItem) stack.getItem();
+        helper.assertTrue(item.place(new BlockPlaceContext(player, InteractionHand.MAIN_HAND,
+            stack.copy(), hitOnTop(first))).consumesAction(), "first safe did not place");
+        helper.assertTrue(item.place(new BlockPlaceContext(player, InteractionHand.MAIN_HAND,
+            stack.copy(), hitOnTop(second))).consumesAction(), "second safe did not place");
+        for (BlockPos pos : List.of(first, second)) {
+            var state = level.getBlockState(pos);
+            helper.assertTrue(state.is(Gt6Blocks.DUNGEON_SAFE.get()), "safe missing at " + pos);
+            helper.assertTrue(state.getValue(ChestBlock.TYPE) == ChestType.SINGLE,
+                "adjacent safes must stay SINGLE, got " + state.getValue(ChestBlock.TYPE) + " at " + pos);
+            helper.assertTrue(state.getRenderShape() == RenderShape.MODEL,
+                "the safe must draw its own block model at " + pos);
+        }
+        helper.succeed();
+    }
+
+    /**
+     * #483 review: a stale LEFT/RIGHT state left in a save must normalise to SINGLE once a
+     * neighbour changes, so hoppers/comparators reading the state cannot combine two safes.
+     */
+    @GameTest(template = EMPTY_TEMPLATE)
+    public void stalePairedStateNormalisesToSingleOnNeighbourChange(GameTestHelper helper) {
+        var level = helper.getLevel();
+        BlockPos pos = helper.absolutePos(new BlockPos(1, 2, 1));
+        level.setBlockAndUpdate(pos, Gt6Blocks.DUNGEON_SAFE.get().defaultBlockState()
+            .setValue(ChestBlock.FACING, Direction.NORTH)
+            .setValue(ChestBlock.TYPE, ChestType.LEFT));
+        helper.assertTrue(level.getBlockState(pos).getValue(ChestBlock.TYPE) == ChestType.LEFT,
+            "fixture must start as a stale LEFT half");
+        level.setBlockAndUpdate(pos.south(), Blocks.STONE.defaultBlockState());
+        helper.assertTrue(level.getBlockState(pos).getValue(ChestBlock.TYPE) == ChestType.SINGLE,
+            "a neighbour change must normalise a stale paired state back to SINGLE, got "
+                + level.getBlockState(pos).getValue(ChestBlock.TYPE));
+        helper.succeed();
+    }
+
+    private static BlockHitResult hitOnTop(BlockPos target) {
+        return new BlockHitResult(target.below().getCenter().add(0, 0.5, 0), Direction.UP,
+            target.below(), false);
     }
 
     @GameTest(template = EMPTY_TEMPLATE)

@@ -4262,3 +4262,17 @@ are normalised to RGBA on read; the source PNGs themselves stay as they are.
 **Out of PXL scope.** PXL v1 has no animation metadata, so `.mcmeta` stays
 hand-maintained next to the artifact. A migration that moves or renames an animated
 texture must carry its sidecar explicitly; `verifyPxl` proves pixels only.
+
+## B09 dungeon_safe dedicated chest sheet (#483, 2026-12-20)
+
+First-party art created for this repository (no legacy import): the dungeon safe is one fixed
+identity rather than a material-parameterised row, so reusing the material chest sheets would
+need a tint mask with no colour source. Owner decision 2026-12-19: dedicated art.
+
+| File | Role | SHA-256 |
+|---|---|---|
+| `neoforge/src/main/pxl/block/machine/chests/dungeon_safe.pxl` | PXL v1 source (64×64, full colour: steel plates, gold trim, rivets and lock plate on the 64×64 chest layout the closed chest geometry reads) | `59346c8e9728d5af1a2659023012f1b30a381972c1869db0a5c0328afc69bee3` |
+| `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/chests/dungeon_safe.png` | texel-compiled artifact (`compilePxl`; pixel-identical per `verifyPxl`, row in `docs/reports/data/PXL-PIXEL-LOCK.tsv`) | `ce0181b7c83bf479d0a8287c40b570bcb7dd64006ddc40fa429cd86d4c493dd3` |
+
+Licence: AGPL-3.0-or-later as part of this repository; no third-party pixels. Used only by
+`gt6modern:dungeon_safe` (`DungeonSafeAssetsProvider`, model `gt6modern:block/dungeon_safe`).

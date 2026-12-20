@@ -4855,6 +4855,7 @@ block_blue_clay	block/blue_clay.pxl	assets/gt6modern/textures/block/blue_clay.pn
 block_brown_clay	block/brown_clay.pxl	assets/gt6modern/textures/block/brown_clay.png	-
 block_white_clay	block/white_clay.pxl	assets/gt6modern/textures/block/white_clay.png	-
 block_yellow_clay	block/yellow_clay.pxl	assets/gt6modern/textures/block/yellow_clay.png	-
+block_machine_chests_dungeon_safe	block/machine/chests/dungeon_safe.pxl	assets/gt6modern/textures/block/machine/chests/dungeon_safe.png	-
 block_transport_iconsets_axle	block/transport/iconsets/axle.pxl	assets/gt6modern/textures/block/transport/iconsets/axle.png	-
 block_transport_iconsets_axle_clockwise	block/transport/iconsets/axle_clockwise.pxl	assets/gt6modern/textures/block/transport/iconsets/axle_clockwise.png	-
 block_transport_iconsets_axle_counterclockwise	block/transport/iconsets/axle_counterclockwise.pxl	assets/gt6modern/textures/block/transport/iconsets/axle_counterclockwise.png	-
