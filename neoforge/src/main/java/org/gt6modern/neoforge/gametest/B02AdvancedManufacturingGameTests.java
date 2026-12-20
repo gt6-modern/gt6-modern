@@ -20,6 +20,7 @@ import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
@@ -51,23 +52,23 @@ import org.gt6modern.neoforge.registration.Gt6Blocks;
 @PrefixGameTestTemplate(false)
 public final class B02AdvancedManufacturingGameTests {
     static final String TEMPLATE = B02ToolManufacturingGameTests.TEMPLATE;
+    private static final String ARENA_TEMPLATE = "b02_advanced_manufacturing_arena";
 
     // Pinned source critical path32704ticks (TS block2880 + rolling11520 + casing17920 + advanced384).
-    @GameTest(template = TEMPLATE, timeoutTicks = 40000, manualOnly = true)
+    @GameTest(template = ARENA_TEMPLATE, timeoutTicks = 40000, manualOnly = true)
     public void suppliedInputsManufactureAllAdvancedDependencies(GameTestHelper helper) {
-        manufacture(helper, factory -> {
+        new Factory(helper, true).next(factory -> {
             check(factory.count(tech(30502)) == 2, "two real ruby processors");
             check(factory.count(tech(30306)) == 2, "two remaining controller circuits");
             check(factory.count(tech(12045)) == 1, "real conveyor");
             check(factory.count(factory.material("tungstensteel", "tool_head_drill", 1)) == 19, "nineteen paid drill tips");
             check(factory.count(item("gt6modern:machine/multiblock_part/18026")) == 35, "thirty-five welded walls");
-            factory.close();
             helper.succeed();
         });
     }
 
     static void manufacture(GameTestHelper helper, Consumer<Factory> done) {
-        Factory factory = new Factory(helper);
+        Factory factory = new Factory(helper, false);
         factory.next(done);
     }
 
@@ -76,12 +77,14 @@ public final class B02AdvancedManufacturingGameTests {
         final List<ItemStack> stock = new ArrayList<>();
         final List<Job> jobs = new ArrayList<>();
         final Set<ChunkPos> forced = new HashSet<>();
+        final boolean reservedArena;
         final B02ToolManufacturingGameTests.Fixture table;
         final ItemStack hammer = tool("hardhammer"), cutter = tool("wirecutter"), screwdriver = tool("screwdriver");
         int stage;
 
-        Factory(GameTestHelper helper) {
+        Factory(GameTestHelper helper, boolean reservedArena) {
             this.helper = helper;
+            this.reservedArena = reservedArena;
             var player = GameTestPlayers.create(helper);
             player.setGameMode(GameType.SURVIVAL);
             table = B02ToolManufacturingGameTests.table(helper, player);
@@ -173,8 +176,14 @@ public final class B02AdvancedManufacturingGameTests {
                     && (rate == 0 || config.minimumInputUnits() <= rate && config.maximumInputUnits() >= rate);
             }).findFirst().orElseThrow(() -> new GameTestAssertException("No source machine for " + match.recipe().id()));
             BlockPos pos = helper.absolutePos(new BlockPos(16 + (jobs.size() % 16) * 2, 1, 16 + (jobs.size() / 16) * 2));
-            ChunkPos chunk = new ChunkPos(pos);
-            if (forced.add(chunk)) helper.getLevel().setChunkForced(chunk.x, chunk.z, true);
+            if (reservedArena) {
+                check(helper.getBounds().contains(Vec3.atCenterOf(pos)),
+                    "manufacturing stage " + (stage - 1) + " falls outside its test arena at " + pos);
+            } else {
+                // External callers retain their original supplied-test fixture and chunk lifetime.
+                ChunkPos chunk = new ChunkPos(pos);
+                if (forced.add(chunk)) helper.getLevel().setChunkForced(chunk.x, chunk.z, true);
+            }
             helper.getLevel().setBlockAndUpdate(pos, Gt6Blocks.machineBlocks().get(ResourceLocation.parse(entry.id().toString())).get().defaultBlockState());
             jobs.add(new Job(pos, match, expected, inputs, List.of(fluids)));
         }
@@ -192,7 +201,10 @@ public final class B02AdvancedManufacturingGameTests {
             }
             boolean poll() {
                 if (complete) return true;
-                var machine = (MachineBlockEntity) helper.getLevel().getBlockEntity(pos);
+                if (!(helper.getLevel().getBlockEntity(pos) instanceof MachineBlockEntity machine)) {
+                    throw new GameTestAssertException("Missing machine for manufacturing stage " + (stage - 1)
+                        + " at " + pos + " for " + match.recipe().id());
+                }
                 var runtime = machine.basicProcessing();
                 // Wait for the real ticker to bind published input-admission rules.
                 if (machine.observedServerTicks() == 0) return false;
