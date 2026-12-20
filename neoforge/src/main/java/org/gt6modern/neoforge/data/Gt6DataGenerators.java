@@ -20,6 +20,10 @@ public final class Gt6DataGenerators {
         // 24-state blockstate, dedicated-sheet chest models and self-drop loot table.
         event.getGenerator().addProvider(event.includeClient() || event.includeServer(),
             new DungeonSafeAssetsProvider(event.getGenerator().getPackOutput()));
+        // #849: the dungeon chest's hand-written blockstate pointed at minecraft:block/chest
+        // (no elements) and the block never opted into RenderShape.MODEL, so it drew nothing.
+        event.getGenerator().addProvider(event.includeClient() || event.includeServer(),
+            new DungeonChestAssetsProvider(event.getGenerator().getPackOutput()));
         event.getGenerator().addProvider(
             event.includeClient(),
             new StarterLanguageProvider(
