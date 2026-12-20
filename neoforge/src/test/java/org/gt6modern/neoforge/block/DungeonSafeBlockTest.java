@@ -47,6 +47,17 @@ class DungeonSafeBlockTest {
     }
 
     @Test
+    void neighbourChangesAreOverriddenToKeepTheSafeSingle() throws Exception {
+        var update = DungeonSafeBlock.class.getDeclaredMethod("updateShape", BlockState.class,
+            net.minecraft.core.Direction.class, BlockState.class,
+            net.minecraft.world.level.LevelAccessor.class, net.minecraft.core.BlockPos.class,
+            net.minecraft.core.BlockPos.class);
+        assertEquals(DungeonSafeBlock.class, update.getDeclaringClass(),
+            "ChestBlock.updateShape would pair a SINGLE safe next to a stale LEFT/RIGHT half");
+        assertEquals(BlockState.class, update.getReturnType());
+    }
+
+    @Test
     void openFlowExistsOnTheBlock() throws Exception {
         assertNotNull(DungeonSafeBlock.class.getDeclaredMethod("useWithoutItem", BlockState.class,
             net.minecraft.world.level.Level.class, net.minecraft.core.BlockPos.class,

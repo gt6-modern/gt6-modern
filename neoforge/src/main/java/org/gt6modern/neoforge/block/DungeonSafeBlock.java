@@ -2,6 +2,7 @@
 package org.gt6modern.neoforge.block;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
@@ -12,6 +13,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.state.properties.ChestType;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -62,6 +64,19 @@ public final class DungeonSafeBlock extends ChestBlock {
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         return singleType(super.getStateForPlacement(context));
+    }
+
+    /**
+     * Neighbour changes must never leave a safe in a paired type: vanilla's
+     * {@link ChestBlock#updateShape} would turn a SINGLE safe next to a stale LEFT/RIGHT one into
+     * its opposite half, and a stale LEFT/RIGHT state left in a save is normalised back to
+     * {@link ChestType#SINGLE} as soon as anything next to it changes (hoppers and comparators
+     * read the state through {@link ChestBlock#getContainer}, which cannot be overridden here).
+     */
+    @Override
+    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighborState,
+        LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+        return singleType(super.updateShape(state, direction, neighborState, level, pos, neighborPos));
     }
 
     /**

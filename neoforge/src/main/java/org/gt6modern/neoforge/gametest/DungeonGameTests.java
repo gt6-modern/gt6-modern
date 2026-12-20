@@ -120,6 +120,26 @@ public final class DungeonGameTests {
         helper.succeed();
     }
 
+    /**
+     * #483 review: a stale LEFT/RIGHT state left in a save must normalise to SINGLE once a
+     * neighbour changes, so hoppers/comparators reading the state cannot combine two safes.
+     */
+    @GameTest(template = EMPTY_TEMPLATE)
+    public void stalePairedStateNormalisesToSingleOnNeighbourChange(GameTestHelper helper) {
+        var level = helper.getLevel();
+        BlockPos pos = helper.absolutePos(new BlockPos(1, 2, 1));
+        level.setBlockAndUpdate(pos, Gt6Blocks.DUNGEON_SAFE.get().defaultBlockState()
+            .setValue(ChestBlock.FACING, Direction.NORTH)
+            .setValue(ChestBlock.TYPE, ChestType.LEFT));
+        helper.assertTrue(level.getBlockState(pos).getValue(ChestBlock.TYPE) == ChestType.LEFT,
+            "fixture must start as a stale LEFT half");
+        level.setBlockAndUpdate(pos.south(), Blocks.STONE.defaultBlockState());
+        helper.assertTrue(level.getBlockState(pos).getValue(ChestBlock.TYPE) == ChestType.SINGLE,
+            "a neighbour change must normalise a stale paired state back to SINGLE, got "
+                + level.getBlockState(pos).getValue(ChestBlock.TYPE));
+        helper.succeed();
+    }
+
     private static BlockHitResult hitOnTop(BlockPos target) {
         return new BlockHitResult(target.below().getCenter().add(0, 0.5, 0), Direction.UP,
             target.below(), false);
