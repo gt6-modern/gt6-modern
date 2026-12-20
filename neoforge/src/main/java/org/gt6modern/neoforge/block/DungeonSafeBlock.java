@@ -3,6 +3,7 @@ package org.gt6modern.neoforge.block;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -11,6 +12,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.ChestType;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
@@ -48,6 +50,26 @@ public final class DungeonSafeBlock extends ChestBlock {
     @Override
     protected RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
+    }
+
+    /**
+     * #483 review: a safe never pairs. {@link ChestBlock#getStateForPlacement} would turn two
+     * adjacent same-facing safes into LEFT/RIGHT halves, and the combined chest menu would then
+     * show the locked half's inventory to whoever opens the blank or unlocked half without its
+     * key. Keep {@link ChestType#SINGLE} on every placement; facing and waterlogging still come
+     * from the vanilla implementation.
+     */
+    @Override
+    public BlockState getStateForPlacement(BlockPlaceContext context) {
+        return singleType(super.getStateForPlacement(context));
+    }
+
+    /**
+     * The only type a safe may be opened as: {@link ChestType#SINGLE}. A stale LEFT/RIGHT state
+     * left in a save is opened as its own single safe, never as a combined menu.
+     */
+    static BlockState singleType(BlockState state) {
+        return state.getValue(TYPE) == ChestType.SINGLE ? state : state.setValue(TYPE, ChestType.SINGLE);
     }
 
     @Override
@@ -97,6 +119,7 @@ public final class DungeonSafeBlock extends ChestBlock {
         if (level.getBlockEntity(pos) instanceof DungeonSafeBlockEntity safe && safe.isLocked()) {
             return InteractionResult.FAIL;
         }
-        return super.useWithoutItem(state, level, pos, player, hit);
+        // Even a stale LEFT/RIGHT state opens only this safe, never a combined menu.
+        return super.useWithoutItem(singleType(state), level, pos, player, hit);
     }
 }

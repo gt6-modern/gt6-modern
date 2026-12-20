@@ -73,9 +73,11 @@ public final class DungeonSafeAssetsProvider implements DataProvider {
      * All 24 {@link ChestBlock} states.
      *
      * <p>The model's latch is on the north face, so {@code facing=north} needs no rotation and
-     * the other three turn in 90-degree steps. Left and right chest halves reuse the single
-     * model: a safe never pairs, and pointing them at the same model is still strictly better
-     * than the missing-variant log the block produced before.</p>
+     * the other three turn in 90-degree steps. A safe never pairs: {@code DungeonSafeBlock}
+     * keeps {@link ChestType#SINGLE} on placement and opens only a SINGLE state, so the
+     * LEFT/RIGHT variants exist only because {@link ChestBlock}'s state definition carries all
+     * three types. They draw the same closed single model; leaving them out would put the
+     * missing-variant log back for any such state that does reach a world.</p>
      */
     static JsonObject blockstate() {
         JsonObject variants = new JsonObject();
