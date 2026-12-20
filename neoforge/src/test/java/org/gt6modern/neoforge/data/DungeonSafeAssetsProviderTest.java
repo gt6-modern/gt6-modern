@@ -12,6 +12,7 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import net.minecraft.world.level.block.ChestBlock;
+import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.state.BlockState;
 import org.gt6modern.neoforge.registration.Gt6Blocks;
 import org.junit.jupiter.api.Test;
@@ -36,11 +37,16 @@ class DungeonSafeAssetsProviderTest {
             "every chest state must have a variant, or the client logs a missing model");
 
         // Enumerate the real block's states and require each one to be present by name.
+        // neoforge.unitTest.enable (neoforge/build.gradle) binds the mod DeferredRegisters for
+        // the JUnit run, so the registered block resolves here (as in TransportShellAssetsTest).
         var block = Gt6Blocks.DUNGEON_SAFE.get();
         int seen = 0;
         for (BlockState possible : block.getStateDefinition().getPossibleStates()) {
             String key = variantKey(possible);
             assertTrue(variants.has(key), "no variant for real block state " + key);
+            assertEquals(RenderShape.MODEL, possible.getRenderShape(),
+                "ChestBlock defaults to ENTITYBLOCK_ANIMATED, which expects a renderer the safe"
+                    + " does not have; the safe must opt into its block model: " + key);
             seen++;
         }
         assertEquals(EXPECTED_VARIANTS, seen,

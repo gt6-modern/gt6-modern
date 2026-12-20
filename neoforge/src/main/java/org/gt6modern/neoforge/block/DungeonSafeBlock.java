@@ -9,6 +9,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
+import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -35,6 +36,18 @@ public final class DungeonSafeBlock extends ChestBlock {
 
     public DungeonSafeBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
         super(properties, Gt6BlockEntities.DUNGEON_SAFE::get);
+    }
+
+    /**
+     * #483: {@link ChestBlock} returns {@code ENTITYBLOCK_ANIMATED}, which expects a block
+     * entity renderer to draw the chest. None is registered for the safe; its visual is the
+     * generated dedicated-sheet chest model, so the block opts into {@code MODEL}. The lid
+     * ticker stays for {@link DungeonSafeBlockEntity} compatibility, but nothing animates it:
+     * the safe draws as a closed chest.
+     */
+    @Override
+    protected RenderShape getRenderShape(BlockState state) {
+        return RenderShape.MODEL;
     }
 
     @Override
