@@ -44,7 +44,7 @@ public final class B02BronzeSluiceCentrifugeAcquisitionGameTests {
     private static final int OUTPUT = 12;
 
     // Feed all nine real refined pieces directly into the paid shredder.
-    @GameTest(template = B02ToolManufacturingGameTests.TEMPLATE, timeoutTicks = 860)
+    @GameTest(template = B02ToolManufacturingGameTests.TEMPLATE, timeoutTicks = 1200)
     public void paidMachinesCrushWashAndCentrifugeSameCopper(GameTestHelper helper) {
         var level = helper.getLevel();
         var player = B02CraftingResultSelectionGameTests.realPlayer(helper);
@@ -177,7 +177,78 @@ public final class B02BronzeSluiceCentrifugeAcquisitionGameTests {
                 && inv.countItem(wantFrac.getItem()) - beforeFrac == 27, "incorrect collected four-machine copper totals");
             com.mojang.logging.LogUtils.getLogger().info("B02_COPPER_CHAIN_OK ore=1 leftoverCrushed=1 refinedConsumed=9 tinyDust=9 fractionalDust=27 shredderPackets={}", packets[0]);
             player.closeContainer();
-        }).thenSucceed();
+            packAndSmelt(helper, player, wantTiny, wantFrac);
+        });
+    }
+
+    private static void packAndSmelt(GameTestHelper helper, ServerPlayer player, ItemStack tiny, ItemStack fractional) {
+        var level = helper.getLevel();
+        var table = helper.absolutePos(new BlockPos(1, 1, 1));
+        var inv = player.getInventory();
+        open(player, table);
+        require(player.containerMenu instanceof CraftingMenu, "no real workbench for recovered dust");
+        var menu = (CraftingMenu) player.containerMenu;
+        for (int slot = 1; slot <= 9; slot++) {
+            int found = -1;
+            for (int i = 0; i < 36; i++) if (inv.getItem(i).is(tiny.getItem())) { found = i; break; }
+            require(found >= 0, "lost actual tiny dust before workbench");
+            menu.getSlot(slot).set(inv.removeItem(found, 1));
+        }
+        require(inv.countItem(tiny.getItem()) == 0 && inv.countItem(fractional.getItem()) == 27,
+            "unexpected tiny dust or fractional count before consolidation");
+        var expected = MaterialFormStacks.create(MaterialId.gt6Modern("copper"), "dust", 1);
+        var recovered = menu.getSlot(9).getItem().copy();
+        var wrong = MaterialFormStacks.create(MaterialId.gt6Modern("tin"), "dust_tiny", 1);
+        require(!wrong.isEmpty(), "wrong-material control missing");
+        menu.getSlot(9).set(wrong);
+        require(menu.getSlot(0).getItem().isEmpty(), "mixed material previewed copper dust");
+        menu.clicked(0,0,ClickType.PICKUP,player);
+        require(menu.getCarried().isEmpty() && ItemStack.matches(wrong, menu.getSlot(9).getItem()),
+            "wrong-material packing paid out or debited input");
+        for (int slot = 1; slot < 9; slot++) {
+            require(menu.getSlot(slot).getItem().is(tiny.getItem()) && menu.getSlot(slot).getItem().getCount() == 1,
+                "wrong-material packing debited actual copper");
+        }
+        menu.getSlot(9).set(recovered);
+        var output = menu.getSlot(0).getItem().copy();
+        require(ItemStack.matches(expected, output), "nine actual tiny copper products did not preview one full copper dust");
+        menu.clicked(0,0,ClickType.PICKUP,player);
+        var paid = menu.getCarried();
+        menu.setCarried(ItemStack.EMPTY);
+        require(ItemStack.matches(expected, paid), "actual tiny copper dust payout missing");
+        for (int i = 1; i <= 9; i++) require(menu.getSlot(i).getItem().isEmpty(), "packing did not consume actual piece");
+        menu.clicked(0,0,ClickType.PICKUP,player);
+        require(menu.getCarried().isEmpty(), "dust could be collected twice");
+        player.closeContainer();
+
+        var furnacePos = helper.absolutePos(new BlockPos(4, 1, 5));
+        level.setBlockAndUpdate(furnacePos, Blocks.FURNACE.defaultBlockState());
+        open(player, furnacePos);
+        require(player.containerMenu instanceof net.minecraft.world.inventory.AbstractFurnaceMenu,
+            "no real vanilla furnace menu for recovered full dust");
+        var furnace = (net.minecraft.world.inventory.AbstractFurnaceMenu) player.containerMenu;
+        furnace.setCarried(paid);
+        furnace.clicked(0,0,ClickType.PICKUP,player);
+        require(furnace.getCarried().isEmpty() && ItemStack.matches(expected, furnace.getSlot(0).getItem()),
+            "furnace did not accept source-backed paid dust");
+        furnace.setCarried(new ItemStack(Items.COAL));
+        furnace.clicked(1,0,ClickType.PICKUP,player);
+        require(furnace.getCarried().isEmpty(), "furnace did not accept supplied coal");
+        var ingot = MaterialFormStacks.create(MaterialId.gt6Modern("copper"), "ingot", 1);
+        helper.startSequence().thenWaitUntil(() ->
+            require(ItemStack.matches(ingot, furnace.getSlot(2).getItem()), "waiting source copper furnace output"))
+            .thenExecute(() -> {
+                require(furnace.getSlot(0).getItem().isEmpty() && furnace.getSlot(1).getItem().isEmpty(),
+                    "paid input or fuel was not consumed");
+                furnace.clicked(2,0,ClickType.PICKUP,player);
+                require(ItemStack.matches(ingot, furnace.getCarried()), "expected one actually paid copper ingot");
+                furnace.setCarried(ItemStack.EMPTY);
+                furnace.clicked(2,0,ClickType.PICKUP,player);
+                require(furnace.getCarried().isEmpty() && inv.countItem(fractional.getItem()) == 27,
+                    "duplicate ingot or lost fractional dust");
+                com.mojang.logging.LogUtils.getLogger().info("B02_COPPER_INGOT_OK actual9TinyToOneDustToOneIngot retained27Fractional=true");
+                player.closeContainer();
+            }).thenSucceed();
     }
 
     private static void runPaid(GameTestHelper helper, MachineBlockEntity host, BlockPos pos,

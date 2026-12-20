@@ -61,6 +61,33 @@ class HandlerMaterialConversionRecipeTest {
     }
 
     @Test
+    void starterAndCatalogCopperDustFormsUseTheSamePinnedPackingRules() {
+        assertCopperDustPacking(StarterMaterialForms.TINY_DUST, "dust_tiny", 9, 601);
+        assertCopperDustPacking(StarterMaterialForms.SMALL_DUST, "dust_small", 4, 602);
+    }
+
+    private void assertCopperDustPacking(org.gt6modern.core.form.MaterialForm starterForm,
+            String catalogForm, int count, int sourceLine) {
+        ItemStack starter = new ItemStack(Gt6Items.materialFormItems().get(
+            RegistryNames.materialFormItem(new MaterialFormVariant(StarterMaterials.COPPER, starterForm))).get());
+        ItemStack[] ingredients = new ItemStack[count];
+        for (int i = 0; i < count; i++) ingredients[i] = starter.copy();
+        assertPackedCopperDust(input(ingredients), sourceLine);
+        ingredients[count - 1] = stack("copper", catalogForm);
+        assertPackedCopperDust(input(ingredients), sourceLine);
+        ingredients[count - 1] = stack("tin", catalogForm);
+        assertFalse(recipe.matches(input(ingredients), null));
+    }
+
+    private void assertPackedCopperDust(CraftingInput input, int sourceLine) {
+        var match = HandlerMaterialConversionRecipe.findMatch(input).orElseThrow();
+        assertEquals(sourceLine, match.sourceLine());
+        assertEquals("dust", match.outputForm());
+        assertEquals(1, match.outputCount());
+        assertTrue(ItemStack.matches(stack("copper", "dust"), recipe.assemble(input, null)));
+    }
+
+    @Test
     void forgedComponentCannotTurnAnUnsupportedInputFormIntoABilletRecipe() {
         ItemStack forgedIronIngot = stack("copper", "ingot");
         forgedIronIngot.set(Gt6DataComponents.MATERIAL_ID.get(), "gt6modern:iron");
