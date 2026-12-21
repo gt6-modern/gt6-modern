@@ -3,7 +3,10 @@ package org.gt6modern.neoforge.gametest;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.gametest.framework.AfterBatch;
+import net.minecraft.gametest.framework.BeforeBatch;
 import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
@@ -17,7 +20,21 @@ import org.gt6modern.neoforge.registration.Gt6Blocks;
 @GameTestHolder("gt6modern")
 @PrefixGameTestTemplate(false)
 public final class FluidContainerWorldGameTests {
-    @GameTest(template = "transportconnectiongametests.itempipeconnectstoexistingneighbouronplace", timeoutTicks = 660)
+    private static final String RAIN_BATCH = "fluid_container_rain";
+    private static GameTestWeather.Snapshot savedWeather;
+
+    @BeforeBatch(batch = RAIN_BATCH)
+    public static void isolateWeatherBeforeBatch(ServerLevel level) {
+        savedWeather = GameTestWeather.capture(level);
+    }
+
+    @AfterBatch(batch = RAIN_BATCH)
+    public static void restoreWeatherAfterBatch(ServerLevel level) {
+        GameTestWeather.restore(level, savedWeather);
+        savedWeather = null;
+    }
+
+    @GameTest(template = "transportconnectiongametests.itempipeconnectstoexistingneighbouronplace", timeoutTicks = 660, batch = RAIN_BATCH)
     public void rainFillsExposedJugButNotRoofedJug(GameTestHelper helper) {
         var level = helper.getLevel();
         BlockPos open = new BlockPos(1, 2, 1);

@@ -4,7 +4,10 @@ package org.gt6modern.neoforge.gametest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.gametest.framework.AfterBatch;
+import net.minecraft.gametest.framework.BeforeBatch;
 import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
@@ -23,8 +26,22 @@ import org.gt6modern.neoforge.machine.ToolMixingBowlBlockEntity;
 public final class ToolMixingBowlRainDisplayGameTests {
     private static final String TEMPLATE = "transportconnectiongametests.itempipeconnectstoexistingneighbouronplace";
     private static final BlockPos RELATIVE = new BlockPos(3, 1, 3);
+    private static final String RAIN_BATCH = "tool_mixing_bowl_rain";
+    /** Day time and weather are level-wide; both are restored after the rain batch. */
+    private static GameTestWeather.Snapshot savedWeather;
 
-    @GameTest(template = TEMPLATE, timeoutTicks = 650, skyAccess = true)
+    @BeforeBatch(batch = RAIN_BATCH)
+    public static void isolateWeatherBeforeBatch(ServerLevel level) {
+        savedWeather = GameTestWeather.capture(level);
+    }
+
+    @AfterBatch(batch = RAIN_BATCH)
+    public static void restoreWeatherAfterBatch(ServerLevel level) {
+        GameTestWeather.restore(level, savedWeather);
+        savedWeather = null;
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 650, skyAccess = true, batch = RAIN_BATCH)
     public void mixingBowlOpenWarmRainAddsSourceScaledWaterOnItsSixHundredTickPhase(GameTestHelper helper) {
         ToolMixingBowlBlockEntity bowl = place(helper);
         helper.getLevel().setWeatherParameters(0, 1000, true, false);
