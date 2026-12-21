@@ -1,0 +1,68 @@
+name: B02 native acceptance
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Verify source and initialize the pinned legacy reference
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          echo "423cb469ccc0ecc31f0e4e1c309976198ccb734cdcbb7029d4bda0f18f57e8d9  gradle/wrapper/gradle-wrapper.jar" | sha256sum -c -
+          legacy_commit="$(git rev-parse HEAD:legacy-reference)"
+          git -c core.autocrlf=false -c core.eol=lf submodule update --init --depth 1 -- legacy-reference
+          test "$(git -C legacy-reference rev-parse HEAD)" = "$legacy_commit"
+          test -z "$(git status --porcelain)"
+          mkdir -p "$RUNNER_TEMP/b02-native"
+          printf 'head=%s\ntree=%s\nlegacy=%s\n' "$GITHUB_SHA" "$(git rev-parse 'HEAD^{tree}')" "$legacy_commit" \
+            | tee "$RUNNER_TEMP/b02-native/source.txt"
+
+      - name: Run the unfiltered native suite
+        shell: bash
+        run: |
+          # Fresh dedicated test runtime, following qa/run-acceptance.sh.
+          mkdir -p neoforge/build/gameTestRuntime
+          printf 'eula=true\n' > neoforge/build/gameTestRuntime/eula.txt
+          evidence="$RUNNER_TEMP/b02-native"
+          status=0
+          python3 qa/gametest_gate.py run --timeout 11000 --report-dir "$evidence/report" || status=$?
+          printf '%s\n' "$status" > "$evidence/gate-exit.txt"
+          if [ "$status" -eq 2 ]; then
+            exit "$status"
+          fi
+          classification=0
+          python3 qa/gametest_gate.py known-red --actual "$evidence/report/summary.json" \
+            > "$evidence/known-red.json" || classification=$?
+          printf '%s\n' "$classification" > "$evidence/known-red-exit.txt"
+          # Classification does not erase raw suite failures.
+          if [ "$status" -ne 0 ]; then
+            exit "$status"
+          fi
+          exit "$classification"
+
+      - name: Archive native evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: b02-native-${{ github.sha }}
+          path: ${{ runner.temp }}/b02-native/
+          if-no-files-found: error
+          retention-days: 7
