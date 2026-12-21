@@ -100,7 +100,9 @@ public final class ToolAnvilChanceReviewGameTests {
         try {
             UniversalProcessingRecipeManager.registerReloadingDomain(DOMAIN, provider -> List.of(chanceRecipe()));
         } catch (IllegalArgumentException alreadyInstalled) { }
-        UniversalProcessingRecipeManager.instance().refreshTagDomains(registries);
+        // Publish only this fixture, not a global tag generation that resets native projections.
+        UniversalProcessingRecipeManager.instance().replaceReloadingDomains(
+            Map.of(DOMAIN, List.of(chanceRecipe())), registries);
     }
 
     private static UniversalProcessingRecipe chanceRecipe() {
