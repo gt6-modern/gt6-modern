@@ -3,7 +3,10 @@ package org.gt6modern.neoforge.gametest;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.gametest.framework.AfterBatch;
+import net.minecraft.gametest.framework.BeforeBatch;
 import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
@@ -30,6 +33,9 @@ import org.gt6modern.neoforge.registration.Gt6Blocks;
 @PrefixGameTestTemplate(false)
 public final class SolarPanelGameTests {
     private static final String TEMPLATE = "transportconnectiongametests.itempipeconnectstoexistingneighbouronplace";
+    private static final String SOLAR_BATCH = "solar_panel_weather";
+    /** The solar tests pin clear weather and day time, both level-wide; restore them after the batch. */
+    private static GameTestWeather.Snapshot savedWeather;
     private static final ResourceLocation SOLAR = ResourceLocation.parse("gt6modern:machine/burning_box_generator/10050");
     // Dedicated battery boxes are the only stable EU sink fixture: a real packet
     // converter's admission gate changes its storage every tick, so it cannot serve
@@ -37,7 +43,18 @@ public final class SolarPanelGameTests {
     // the panel dispatches.
     private static final ResourceLocation RECEIVER = ResourceLocation.parse("gt6modern:machine/battery_box/10080939");
 
-    @GameTest(template = TEMPLATE, timeoutTicks = 160, skyAccess = true)
+    @BeforeBatch(batch = SOLAR_BATCH)
+    public static void isolateWeatherBeforeBatch(ServerLevel level) {
+        savedWeather = GameTestWeather.capture(level);
+    }
+
+    @AfterBatch(batch = SOLAR_BATCH)
+    public static void restoreWeatherAfterBatch(ServerLevel level) {
+        GameTestWeather.restore(level, savedWeather);
+        savedWeather = null;
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 160, skyAccess = true, batch = SOLAR_BATCH)
     public void frontReceiverConsumesAndRoofNeighbourImmediatelyBlocksThenRestores(GameTestHelper helper) {
         BlockPos solarPos = new BlockPos(3, 1, 3);
         BlockPos front = solarPos.north();
@@ -114,7 +131,7 @@ public final class SolarPanelGameTests {
         }).thenSucceed();
     }
 
-    @GameTest(template = TEMPLATE, timeoutTicks = 80, skyAccess = true)
+@GameTest(template = TEMPLATE, timeoutTicks = 80, skyAccess = true, batch = SOLAR_BATCH)
     public void nonFrontReceiverNeverConsumesAndRejectedOfferStaysBuffered(GameTestHelper helper) {
         BlockPos solarPos = new BlockPos(3, 1, 3);
         BlockPos wrongSide = solarPos.south();
