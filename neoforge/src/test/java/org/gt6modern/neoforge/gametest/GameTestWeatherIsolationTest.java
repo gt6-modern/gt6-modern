@@ -138,6 +138,21 @@ class GameTestWeatherIsolationTest {
     }
 
     @Test
+    void aBraceCharacterLiteralDoesNotTruncateTheBody() {
+        String source = String.join("\n",
+            "class Fixture {",
+            "    void aTest(GameTestHelper h) {",
+            "        char close = '}'; // a brace as a char literal",
+            "        h.getLevel().setDayTime(6000L);",
+            "    }",
+            "}");
+        var bodies = GameTestWeatherIsolationTest.methodBodies(source);
+        assertTrue(bodies.get("aTest").contains("setDayTime("),
+            "a brace character literal must not end the body early");
+        assertTrue(GameTestWeatherIsolationTest.mutatingMethods(bodies).contains("aTest"));
+    }
+
+    @Test
     void aCleanupElsewhereInTheClassDoesNotCountAsRestoringThisTest() {
         String source = String.join("\n",
             "class Fixture {",
@@ -289,7 +304,8 @@ class GameTestWeatherIsolationTest {
                     char d = out[i];
                     if (d == '\\') { out[i] = ' '; if (i + 1 < out.length) out[i + 1] = ' '; i += 2; continue; }
                     if (d == '\'') { out[i] = ' '; i++; break; }
-                    i++;
+                    // Blank the character itself too: '}' must not reach the brace matcher.
+                    out[i] = ' '; i++;
                 }
             } else i++;
         }
