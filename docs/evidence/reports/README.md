@@ -2,7 +2,7 @@
 
 本目录保存**当前认领窗口仍明确授权追加**的收口/阶段报告。它们是活证据：历史段落不得改写，只允许对应窗口指名的 owner 在末尾追加注明日期的证据段。
 
-| 页面 | 授权来源（Owns 写入窗口） | 允许的修改 |
+| 页面 | 负责内容（Owns 写入窗口） | 允许的修改 |
 | --- | --- | --- |
 | [`B02-CLOSURE-EVIDENCE-2026-10-29.md`](B02-CLOSURE-EVIDENCE-2026-10-29.md) | `B02.md` 多轮登记（2026-12-16 / 2026-12-17 / 2026-12-19 等） | 只在末尾追加注明日期的收口对照章节，不改历史段落 |
 | [`B02-HAND-FORMING-SURVIVAL-STAGE-2026-10-19.md`](B02-HAND-FORMING-SURVIVAL-STAGE-2026-10-19.md) | `B02.md` 的 "Existing report only" / "Existing evidence windows" | 追加 CI155 失败与后续修复/验证证据、方法级可达性 |

@@ -1,12 +1,12 @@
 # 维护中的证据数据（`evidence/data/`）
 
-本目录保存仍会被工具重新生成的证据数据表；与 `docs/evidence/data/` 的静态历史数据不同，这里的文件随工具运行更新。
+本目录保存仍会被工具重新生成的证据数据表；与 [`../../archive/reports/data/`](../../archive/reports/data/README.md) 的静态历史数据不同，这里的文件随工具运行更新。
 
 | 页面 | 负责内容（Owns） | 消费者 / 校验 |
 | --- | --- | --- |
-| [`PXL-PIXEL-LOCK.tsv`](PXL-PIXEL-LOCK.tsv) | `tools/pxl/PxlPixelLock.java all` | `tools/pxl/VerifyPixelLock.java`、`PxlPixelLockTableTest` |
-| [`tint-targets.tsv`](tint-targets.tsv) | 同上 | PXL 管线交叉校验 |
-| [`material-family-primary-colours.tsv`](material-family-primary-colours.tsv) | 同上 | PXL 管线交叉校验 |
+| [`PXL-PIXEL-LOCK.tsv`](PXL-PIXEL-LOCK.tsv) | 由 `tools/pxl/PxlPixelLock.java all` 生成、`tools/pxl/VerifyPixelLock.java` 校验 | `PxlPixelLockTableTest` |
+| [`tint-targets.tsv`](tint-targets.tsv) | 由 `tools/pxl/PxlPixelLock.java all` 生成 | PXL 管线交叉校验 |
+| [`material-family-primary-colours.tsv`](material-family-primary-colours.tsv) | 由 `tools/pxl/PxlPixelLock.java all` 生成 | PXL 管线交叉校验 |
 
 ## 规则
 
