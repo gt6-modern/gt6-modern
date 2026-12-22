@@ -1,26 +1,28 @@
 # Continuous integration
 
 The GitHub Actions workflow in `.github/workflows/ci.yml` protects the modern
-build baseline. It runs on every pull request (`pull_request` with path filter
-`**` minus `.pxl` sources) and on manual `workflow_dispatch`. A third job,
-`required` (`CI required`), aggregates the results into the single status
-check required by the default-branch governance ruleset
-([`../github-settings.md`](../github-settings.md)). The wrapper JAR is pinned
-and verified by SHA256 instead of Gradle's automatic wrapper validation.
+build baseline. The fast lane runs on every pull request (`pull_request` with
+path filter `**` minus `.pxl` sources) and on manual `workflow_dispatch`. A
+third job, `required` (`CI required`), aggregates **only** the fast lane into
+the single status check required by the default-branch governance ruleset
+([`../github-settings.md`](../github-settings.md)). The full build stays
+manual. The wrapper JAR is pinned and verified by SHA256 instead of Gradle's
+automatic wrapper validation.
 
 ## Jobs
 
 | Job | Name | Trigger | Scope |
 | --- | --- | --- | --- |
 | `fast` | L1 fast lane / pure Java | `pull_request`, `workflow_dispatch` | core architecture guard and domain tests, migration/localization tool tests, offline governance snapshot tests, docs link check |
-| `build` | Java 21 / Gradle | `pull_request`, `workflow_dispatch` | full `./gradlew build :migration-tools:verifyGeneratedArtifacts`, repository attribute and worldgen audit driver checks, raw JUnit XML artifact |
-| `required` | CI required | always, `needs: [fast, build]` | fails unless every dependency result is `success` |
+| `required` | CI required | always, `needs: [fast]` | fails unless the fast lane result is `success`; this alone is the merge gate |
+| `build` | Java 21 / Gradle | `workflow_dispatch` only (manual, not required) | full `./gradlew build :migration-tools:verifyGeneratedArtifacts`, repository attribute and worldgen audit driver checks, raw JUnit XML artifact |
 
-Because `build` runs on every pull request, each PR pays for the full build
-(roughly 45 minutes) in addition to the fast lane. This is deliberate: the
-`CI required` merge gate must reflect the complete gate, not only the fast
-subset. If the policy ever changes, update `.github/workflows/ci.yml`,
-`docs/github-settings.json`, `tools/github/` and this guide together.
+The `CI required` merge gate covers only the fast lane (a few minutes), not
+the roughly 45-minute full build. Run the full build on demand for release
+validation, generator or dependency changes, and before claiming a complete
+package acceptance; record its result separately. If the policy ever changes,
+update `.github/workflows/ci.yml`, `docs/github-settings.json`,
+`tools/github/` and this guide together.
 
 Generated artifacts under `docs/archive/reports/` that embed their own
 location are regenerated together with the tools that read them:

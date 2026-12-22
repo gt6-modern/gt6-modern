@@ -44,7 +44,7 @@ class GovernanceFilesTest(unittest.TestCase):
                     continue
                 self.assertRegex(action, r"^[\w.-]+/[\w./-]+@[0-9a-f]{40}$", f"{path.name}: {action}")
 
-    def test_required_summary_covers_every_job_and_checks_success(self):
+    def test_required_summary_aggregates_only_fast_and_checks_success(self):
         text = (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
         jobs_part = text.split("\njobs:\n", 1)[1]
         jobs = set(re.findall(r"^  ([\w-]+):\s*$", jobs_part, re.M))
@@ -52,22 +52,25 @@ class GovernanceFilesTest(unittest.TestCase):
         summary = jobs_part.split("\n  required:\n", 1)[1]
         needs_line = re.search(r"needs:\s*\[([^\]]*)\]", summary).group(1)
         needs = {x.strip() for x in needs_line.split(",")}
-        self.assertEqual(jobs - {"required"}, needs)
+        # Merge gate is the fast lane only; the 45-minute full build stays manual.
+        self.assertEqual({"fast"}, needs)
+        self.assertNotIn("build", needs)
         self.assertIn("name: CI required", summary)
         self.assertIn("if: always()", summary)
         self.assertIn("toJSON(needs)", summary)
         self.assertIn("success", summary)
 
-    def test_both_build_jobs_run_on_pull_request_and_manual_dispatch(self):
+    def test_fast_runs_on_pr_and_dispatch_while_full_build_stays_manual(self):
         text = (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
         self.assertIn("\n  pull_request:\n", text)
         self.assertIn("\n  workflow_dispatch:\n", text)
         jobs_part = text.split("\njobs:\n", 1)[1]
-        self.assertNotIn("github.event_name == 'workflow_dispatch'", jobs_part)
-        self.assertNotIn("github.event_name == 'pull_request'", jobs_part)
         fast = jobs_part.split("\n  build:\n", 1)[0]
+        build = jobs_part.split("\n  build:\n", 1)[1].split("\n  required:\n", 1)[0]
+        self.assertNotIn("if:", fast.split("runs-on:", 1)[0])
         self.assertIn("check_markdown_links.py", fast)
         self.assertIn("tools/github", fast)
+        self.assertIn("if: github.event_name == 'workflow_dispatch'", build)
 
     def test_governance_docs_mention_two_rulesets(self):
         text = (ROOT / "GOVERNANCE.md").read_text(encoding="utf-8")

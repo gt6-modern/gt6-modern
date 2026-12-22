@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "notes": "Normalized governance settings for gt6-modern/gt6-modern. Offline snapshot validated by tools/github/test_github_settings.py; applied with tools/github/apply_github_settings.py and read back with gh api.",
+  "notes": "Normalized governance settings for gt6-modern/gt6-modern. Offline snapshot validated by tools/github/test_github_settings.py; applied with tools/github/apply_github_settings.py and read back with gh api. The required check 'CI required' (integration_id 15368) aggregates only the fast lane (L1 fast lane / pure Java); the full 'Java 21 / Gradle' build stays manual workflow_dispatch and is not a required check.",
   "repository": {
     "allow_auto_merge": true,
     "allow_merge_commit": false,

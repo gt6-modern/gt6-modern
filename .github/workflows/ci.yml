@@ -1,10 +1,12 @@
 name: CI
 
 on:
-  # Both jobs run on every pull request and on manual dispatch. `required` aggregates
-  # them into the single `CI required` check bound by the default-branch governance
-  # ruleset (docs/github-settings.json). The path filter is `**` and excludes only
-  # `.pxl` sources, so docs, PNGs and everything else still trigger the checks.
+  # `fast` runs on every pull request and on manual dispatch. `required` aggregates
+  # only the fast lane into the single `CI required` check bound by the
+  # default-branch governance ruleset (docs/github-settings.json), so the merge
+  # gate stays fast. The full `build` job stays manual (`workflow_dispatch`) and is
+  # not part of `CI required`. The path filter is `**` and excludes only `.pxl`
+  # sources, so docs, PNGs and everything else still trigger the fast lane.
   pull_request:
     paths:
       # Every tracked input the selected tasks actually read. The core and migration
@@ -37,8 +39,8 @@ jobs:
     name: L1 fast lane / pure Java
     # Fast lane: core + tools only. No Minecraft artifacts, no datagen, no
     # verify* generators, so a regression in the domain layer costs 3-5 minutes.
-    # It runs on every pull request and on manual dispatch; `build` below is the
-    # full gate and runs on both events too.
+    # It runs on every pull request and on manual dispatch and is the only job
+    # aggregated into `CI required`. `build` below stays manual.
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -91,9 +93,10 @@ jobs:
 
   build:
     name: Java 21 / Gradle
-    # The full gate runs on every pull request and on manual dispatch. This is the
-    # cost of making `CI required` a real merge gate: each PR pays the full build
-    # (about 45 minutes) in addition to the fast lane. See docs/github-settings.md.
+    # The full gate stays manual (`workflow_dispatch`): it takes about 45 minutes,
+    # and it is NOT part of the `CI required` merge gate, which aggregates only the
+    # fast lane. Run it on demand for release validation or full-build changes.
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     # 45, not 30: one `build` invocation covers configuration + NeoForge artefacts + the
     # core/neoforge suites (~2,700 tests) + verifyPxl over 4,855 artefacts + the jar, and
@@ -186,11 +189,14 @@ jobs:
 
   required:
     name: CI required
+    # Required merge gate: aggregates ONLY the fast lane so every PR gets a fast,
+    # predictable mandatory check. The full `build` job remains manual and is not
+    # a dependency here; see docs/github-settings.md and docs/guides/CI.md.
     if: always()
-    needs: [fast, build]
+    needs: [fast]
     runs-on: ubuntu-latest
     steps:
-      - name: Require success from every CI job
+      - name: Require success from every required CI job
         env:
           NEEDS_JSON: ${{ toJSON(needs) }}
         run: |

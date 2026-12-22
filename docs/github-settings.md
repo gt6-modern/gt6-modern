@@ -44,13 +44,14 @@ the governance ruleset stays free of bypass actors and contains no
 `code_scanning` rule (CodeQL is not required).
 
 `CI required` is produced by the `required` job in
-[`.github/workflows/ci.yml`](../.github/workflows/ci.yml): it needs both `fast`
-and `build`, runs even when a dependency failed (`if: always()`), and exits
-non-zero unless every dependency result is `success`. Both jobs now run on
-`pull_request` and `workflow_dispatch`. This means each pull request pays for
-the full `Java 21 / Gradle` build (about 45 minutes) in addition to the fast
-lane; that is the deliberate cost of a truthful merge gate. All external
-actions are pinned to full commit SHAs.
+[`.github/workflows/ci.yml`](../.github/workflows/ci.yml): it needs only the
+`fast` lane, runs even when that dependency failed (`if: always()`), and exits
+non-zero unless every dependency result is `success`. `fast` runs on
+`pull_request` and `workflow_dispatch`. The full `build` job (`Java 21 /
+Gradle`, about 45 minutes) stays manual via `workflow_dispatch` and is **not**
+part of `CI required`, so the merge gate stays fast and predictable; run it on
+demand for release validation or full-build changes. All external actions are
+pinned to full commit SHAs.
 
 ## Applying the settings
 
