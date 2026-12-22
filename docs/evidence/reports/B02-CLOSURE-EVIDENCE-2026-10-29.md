@@ -681,7 +681,7 @@ is claimed; supplied B05/B07/B11 interfaces and independent MP01 remain bounded.
 stage evidence, and open boundaries. It does not reopen unrelated work or mark
 the package complete. Scope authority is [#759](https://github.com/gt6-modern/gt6-modern/pull/759)
 at `c5bc4a74f0e94108c6803738da16e7b0d3eeac76`; that merge changed only
-`docs/COORDINATION/CLAIMS.md`.
+`docs/coordination/CLAIMS.md`.
 
 ### Exact tested snapshots
 

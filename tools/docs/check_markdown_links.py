@@ -200,7 +200,9 @@ def check_file(path: Path, rel: str, slugs_cache: dict[Path, set[str]]):
             if raw in STALE or cleaned in STALE:
                 stale_hits.append((rel, i, raw))
                 continue
-            if Path(cleaned).exists() or candidate.exists():
+            # Case-exact existence: on Windows ``Path.exists`` would accept a
+            # stale ``docs/COORDINATION/...`` path that fails on Linux CI.
+            if exists_exact_case(Path(cleaned)) or exists_exact_case(candidate):
                 continue
             # deliberate former-path mentions (e.g. "docs/reports/ is no longer a write target")
             line_l = line.lower()
