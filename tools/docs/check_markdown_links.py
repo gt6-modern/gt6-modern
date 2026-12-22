@@ -109,6 +109,32 @@ def is_external(target: str) -> bool:
     return bool(re.match(r"^(?:[a-zA-Z][a-zA-Z0-9+.-]*:|//)", target))
 
 
+def exists_exact_case(path: Path) -> bool:
+    """True only when every component matches the directory entry's case.
+
+    Windows and macOS checkouts resolve ``COORDINATION/`` and ``coordination/``
+    alike; GitHub Actions runs on a case-sensitive filesystem, so a link that
+    only works here would fail CI.  Walking the components makes the check
+    platform-independent.
+    """
+    try:
+        resolved = path.resolve()
+    except OSError:
+        return False
+    cur = Path(resolved.anchor)
+    for part in resolved.parts[1:]:
+        if not cur.is_dir():
+            return False
+        try:
+            names = os.listdir(cur)
+        except OSError:
+            return False
+        if part not in names:
+            return False
+        cur = cur / part
+    return True
+
+
 STALE: set[str] = set()
 stale_hits: list[tuple[str, int, str]] = []
 
@@ -125,6 +151,9 @@ def check_file(path: Path, rel: str, slugs_cache: dict[Path, set[str]]):
         resolved = (path.parent / decoded).resolve()
         if not resolved.exists():
             broken.append((rel, lineno, raw, "missing target"))
+            continue
+        if not exists_exact_case(path.parent / decoded):
+            broken.append((rel, lineno, raw, "case mismatch (fails on Linux)"))
             continue
         if frag and resolved.is_file() and resolved.suffix == ".md":
             if resolved not in slugs_cache:
@@ -175,7 +204,7 @@ def archive_broken(baseline: set[str]) -> list[str]:
                     continue
                 target, _, frag = raw.partition("#")
                 resolved = (p.parent / urllib.parse.unquote(target)).resolve()
-                if not resolved.exists():
+                if not resolved.exists() or not exists_exact_case(p.parent / urllib.parse.unquote(target)):
                     key = f"{rel}:{lineno}:missing"
                     if key not in baseline:
                         new.append(key)
