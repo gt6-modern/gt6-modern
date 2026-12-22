@@ -191,7 +191,7 @@ class OtherStoneLayerRemainderCatalogTest {
     void reportAndGroupedRemainderStayDeferred() throws IOException {
         Path repository = repositoryRoot();
         String report = Files.readString(repository.resolve(
-            "docs/reports/T127G_W_F_STONE_REMAINDER_OTHER_2026-08-31.zh_CN.md"
+            "docs/archive/reports/T127G_W_F_STONE_REMAINDER_OTHER_2026-08-31.zh_CN.md"
         ));
         assertTrue(report.contains("24 = 6 + 10 + 8"));
         assertTrue(report.contains("24 = 21 + 3"));

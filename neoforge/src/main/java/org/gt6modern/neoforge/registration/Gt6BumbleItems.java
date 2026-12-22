@@ -20,7 +20,7 @@ import org.gt6modern.neoforge.item.bumble.BumbleBeeItem;
  * flags: queen and dead stacks are hidden from the creative tab while drones and
  * princesses are shown (pinned legacy {@code 3703e403}, {@code MultiItemBumbles.make};
  * the global {@code SHOW_BUMBLEBEES=F} hide switch is intentionally not carried over —
- * see {@code docs/DECISIONS.md} D135).</p>
+ * see {@code docs/reference/DECISIONS.md} D135).</p>
  */
 public final class Gt6BumbleItems {
     public static final ResourceLocation DRONE_ID = ResourceLocation.fromNamespaceAndPath(

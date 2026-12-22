@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-DOC = REPO / "docs/topics/ASSET_PROVENANCE.md"
+DOC = REPO / "docs/assets/ASSET_PROVENANCE.md"
 
 MODERN = "textures/block/machine/multiblockmains/"
 RENAMES = {
@@ -74,7 +74,7 @@ def main(argv: list[str]) -> int:
         return 0
 
     DOC.write_text(updated, encoding="utf-8", newline="")
-    print("wrote docs/topics/ASSET_PROVENANCE.md")
+    print("wrote docs/assets/ASSET_PROVENANCE.md")
     return 0
 
 

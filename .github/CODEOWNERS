@@ -1,0 +1,4 @@
+# Default owners for the whole repository (see GOVERNANCE.md).
+# Both maintainers own every path; an approval must come from someone other
+# than the author, so every merge needs the other maintainer's participation.
+* @huangsijun17 @mydanyi

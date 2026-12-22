@@ -34,26 +34,26 @@ Pin the exact NeoForge/Gradle dependency versions chosen during T000 and record 
 
 When sources disagree, use this order:
 
-1. The active delivery package's scope and acceptance criteria in `docs/PLANS/PROJECT-DELIVERY-2026-10-03.md`, with the retained behavioral requirements in `docs/PORTING_PLAN.md`.
-2. Explicit decisions already recorded in `docs/DECISIONS.md`.
+1. The active delivery package's scope and acceptance criteria in `docs/plans/PROJECT-DELIVERY-2026-10-03.md`, with the retained behavioral requirements in `docs/reference/PORTING_PLAN.md`.
+2. Explicit decisions already recorded in `docs/reference/DECISIONS.md`.
 3. Verified behavior of the pinned GT6 legacy source.
 4. Current NeoForge 1.21.1 APIs and official documentation.
-5. A new assumption, only when unavoidable; record it in `docs/DECISIONS.md`.
+5. A new assumption, only when unavoidable; record it in `docs/reference/DECISIONS.md`.
 
 Do not guess legacy behavior when the source can be inspected.
 
 ## Current task and claim entry point
 
 The Owner-approved plan effective 2026-10-03 is
-[`docs/PLANS/PROJECT-DELIVERY-2026-10-03.md`](docs/PLANS/PROJECT-DELIVERY-2026-10-03.md):
+[`docs/plans/PROJECT-DELIVERY-2026-10-03.md`](docs/plans/PROJECT-DELIVERY-2026-10-03.md):
 **B00–B11** are the twelve base-content delivery packages, **B12** is optional
 compatibility, and **B13** is release hardening. **MP01** is the Owner-approved
 independent later real-multiplayer acceptance task (2026-10-18), outside
 implementation-package completion; see the active plan for its boundary.
 Claim work only in the current
-board at the top of [`docs/COORDINATION/CLAIMS.md`](docs/COORDINATION/CLAIMS.md).
+board at the top of [`docs/coordination/CLAIMS.md`](docs/coordination/CLAIMS.md).
 The board file holds only the claim rules and the 14 current package rows; a
-row links to its stage-window file under `docs/COORDINATION/windows/`. Do not
+row links to its stage-window file under `docs/coordination/windows/`. Do not
 inline a path list in a board table cell: stage registrations and exact path
 lists go in the package's window file, and the board row links to it.
 
@@ -118,7 +118,7 @@ Examples:
 
 ## Branch and PR discipline
 
-- Code changes are developed on a dedicated branch per task and integrated into `main` **only via pull request**, with **at least one independent review** (self-review does not count). See `docs/COORDINATION/CLAIMS.md` for the claim protocol (first-come, first-served, claim before starting work).
+- Code changes are developed on a dedicated branch per task and integrated into `main` **only via pull request**, with **at least one independent review** (self-review does not count). See `docs/coordination/CLAIMS.md` for the claim protocol (first-come, first-served, claim before starting work).
 - **Exception**: non-code changes (documentation, reports, comments) may be pushed directly to `main`.
 
 ## Mandatory scope-control skill
@@ -141,13 +141,13 @@ If the skill is not installed or cannot be loaded, state that briefly and apply 
 For every task:
 
 1. Read this `AGENTS.md`.
-2. Read the active package in `docs/PLANS/PROJECT-DELIVERY-2026-10-03.md`, the current claim board in `docs/COORDINATION/CLAIMS.md`, and its retained behavioral requirements in `docs/PORTING_PLAN.md`.
+2. Read the active package in `docs/plans/PROJECT-DELIVERY-2026-10-03.md`, the current claim board in `docs/coordination/CLAIMS.md`, and its retained behavioral requirements in `docs/reference/PORTING_PLAN.md`.
 3. Read relevant parts of:
-   - `docs/topics/ARCHITECTURE.md`
-   - `docs/LEGACY_MAPPING.md`
-   - `docs/DECISIONS.md`
-   - `docs/PARITY_MATRIX.md`
-   - `docs/topics/LOCALIZATION.md` whenever the task has player-visible text
+   - `docs/architecture/ARCHITECTURE.md`
+   - `docs/reference/LEGACY_MAPPING.md`
+   - `docs/reference/DECISIONS.md`
+   - `docs/reference/PARITY_MATRIX.md`
+   - `docs/architecture/LOCALIZATION.md` whenever the task has player-visible text
 4. Inspect repository status before editing.
 5. Inspect every legacy GT6 file/symbol named by the task.
 6. If the task names only a subsystem, search the pinned legacy source and identify the exact symbols before implementing.
@@ -176,7 +176,7 @@ Do not perform broad refactors during an unrelated task.
 
 ## Legacy migration classification
 
-Every legacy subsystem/symbol inspected should eventually be classified in `docs/LEGACY_MAPPING.md` as one of:
+Every legacy subsystem/symbol inspected should eventually be classified in `docs/reference/LEGACY_MAPPING.md` as one of:
 
 - `KEEP_LOGIC`: mostly pure behavior can be retained/adapted.
 - `TRANSLATE_MODEL`: semantics retained, representation redesigned.
@@ -206,7 +206,7 @@ Do not automatically preserve:
 - obsolete cross-mod hacks
 - class/package names with no public compatibility value
 
-Every intentional gameplay difference must be recorded in `docs/DECISIONS.md`.
+Every intentional gameplay difference must be recorded in `docs/reference/DECISIONS.md`.
 
 ## Testing rules
 
@@ -218,7 +218,7 @@ For platform code, add the narrowest practical test:
 - dedicated-server smoke test for server-side features;
 - resource/data generation verification for generated content.
 
-Every non-doc functional-stage PR states its verification cost in three lines (`new @Test: N`, `new assertions: M`, `full test/build time: T`; add one sentence when a stage adds no test and fixes no defect). A PR that changes a generator or its inputs states the generated-file impact count from its own git diff (`origin/main...HEAD`), split into expected / to-confirm with a one-line reason. Details: `docs/WORKFLOW/CONVENTIONS.md` §6.
+Every non-doc functional-stage PR states its verification cost in three lines (`new @Test: N`, `new assertions: M`, `full test/build time: T`; add one sentence when a stage adds no test and fixes no defect). A PR that changes a generator or its inputs states the generated-file impact count from its own git diff (`origin/main...HEAD`), split into expected / to-confirm with a one-line reason. Details: `docs/workflow/CONVENTIONS.md` §6.
 
 Critical invariant areas must have tests before expansion:
 - no item/fluid/energy duplication
@@ -289,7 +289,7 @@ Compatibility code must be isolated under a clearly named package/module such as
 
 Localization is a foundation requirement.
 
-Before implementing player-visible text, read `docs/topics/LOCALIZATION.md`.
+Before implementing player-visible text, read `docs/architecture/LOCALIZATION.md`.
 
 Rules:
 - `core` contains semantic state only, never localized UI strings or Minecraft `Component`s;
@@ -317,7 +317,7 @@ Before importing any legacy asset, verify and record its license/provenance.
 
 For implemented GT6 content with a direct visual match, prefer the pinned
 legacy repository's verified non-logo CC0 art over Minecraft built-in
-placeholders. Keep each imported path traceable in `docs/topics/ASSET_PROVENANCE.md`.
+placeholders. Keep each imported path traceable in `docs/assets/ASSET_PROVENANCE.md`.
 
 ### Delivery gating before any asset work (#497)
 
@@ -359,7 +359,7 @@ only actionable when that row is actually a delivery target.
   编译（未变化的 `.pxl` 不会被重新翻译），再由 `:neoforge:verifyPxl` 对**全部
   4,855 个**入库产物逐个比对——每个产物与它自身源的新鲜编译结果按 D192 逐像素
   比较，而不是把全部源码重译一遍。期望值另存于锁表
-  `docs/reports/data/PXL-PIXEL-LOCK.tsv`（每产物一行 `out` / 宽 / 高 / 像素
+  `docs/archive/reports/data/PXL-PIXEL-LOCK.tsv`（每产物一行 `out` / 宽 / 高 / 像素
   SHA-256，由 `tools/pxl/PxlPixelLock.java` 生成，见 D194）。该表当前**没有自动
   消费者**（无 Gradle 任务、测试或 `qa/` 脚本读取它），过期是静默的，只能靠重跑
   生成器维持。
@@ -383,7 +383,7 @@ Consequences for this repository:
   `plate_gem`). It may appear to work on a case-insensitive filesystem, but it
   fails to resolve on Linux servers and case-sensitive CI.
 - When a legacy name must be preserved for provenance, keep the traceability
-  record in `docs/topics/ASSET_PROVENANCE.md` and use a lowercase path in the
+  record in `docs/assets/ASSET_PROVENANCE.md` and use a lowercase path in the
   tree; do not mirror the legacy capitalisation into an id.
 
 ## Completion report format
@@ -412,10 +412,10 @@ Commands/tests run and their results.
 Which of `LEGACY_MAPPING.md`, `DECISIONS.md`, `PARITY_MATRIX.md` changed.
 
 ### Test reachability
-For every production class this task added or changed, name the test class **and the test method** that covers it — a filename alone is not enough. Use identifier-boundary matching, not bare substring, and do not count a class that merely appears in an import or as a parameter type. When the class has **10 or more public methods or the file is 200 lines or longer**, list the covering test per public method. List every uncovered class or method individually with the reason or the declared exemption; a pure datagen provider covered by the double-run zero-diff check, and a record/DTO with no testable behavior, are accepted exemptions. "Tests exist and pass" is not the same as "this class is reachable from a test". See `docs/WORKFLOW/CONVENTIONS.md` §9.1.
+For every production class this task added or changed, name the test class **and the test method** that covers it — a filename alone is not enough. Use identifier-boundary matching, not bare substring, and do not count a class that merely appears in an import or as a parameter type. When the class has **10 or more public methods or the file is 200 lines or longer**, list the covering test per public method. List every uncovered class or method individually with the reason or the declared exemption; a pure datagen provider covered by the double-run zero-diff check, and a record/DTO with no testable behavior, are accepted exemptions. "Tests exist and pass" is not the same as "this class is reachable from a test". See `docs/workflow/CONVENTIONS.md` §9.1.
 
 ### Duplication
-State whether this task introduced a **structural clone** — a second implementation of an existing capability where each copy is 100 lines or more, or where the duplicated body carries state, persistence, networking or registration logic. If it did, reference the `DECISIONS.md` entry that records why the duplication is necessary and what the convergence condition is. Mechanical small helpers (under 30 lines of stateless factory/constructor code) and `RuleCatalog` row tables are not blockers; record them only. Existing duplication is not retroactively in scope, and the bounded coexistence of the three transport lanes stays governed by D159. See `docs/WORKFLOW/CONVENTIONS.md` §9.2. Also state whether any production class you added exceeds 800 lines (generated artifacts exempt); if so, give the split plan or the governing issue. See §9.4.
+State whether this task introduced a **structural clone** — a second implementation of an existing capability where each copy is 100 lines or more, or where the duplicated body carries state, persistence, networking or registration logic. If it did, reference the `DECISIONS.md` entry that records why the duplication is necessary and what the convergence condition is. Mechanical small helpers (under 30 lines of stateless factory/constructor code) and `RuleCatalog` row tables are not blockers; record them only. Existing duplication is not retroactively in scope, and the bounded coexistence of the three transport lanes stays governed by D159. See `docs/workflow/CONVENTIONS.md` §9.2. Also state whether any production class you added exceeds 800 lines (generated artifacts exempt); if so, give the split plan or the governing issue. See §9.4.
 
 ### Risks / TODO
 Only unresolved items relevant to the completed task.

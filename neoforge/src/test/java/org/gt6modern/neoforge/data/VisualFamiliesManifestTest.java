@@ -162,7 +162,7 @@ class VisualFamiliesManifestTest {
         assertTrue(Files.exists(script), "qa/run-visual-qa.sh present");
         String source = Files.readString(script, StandardCharsets.UTF_8);
         assertTrue(
-            source.contains("docs/reports/screenshots/visual-families-manifest.json"),
+            source.contains("docs/archive/reports/screenshots/visual-families-manifest.json"),
             "capture lane reads the tracked visual-families manifest"
         );
         assertTrue(
@@ -178,7 +178,7 @@ class VisualFamiliesManifestTest {
         // freshness gate would fail); progress is recorded in the lane's own
         // report artifacts and the PNGs are published to the screenshot dir.
         assertTrue(
-            source.contains("publish_dir=") && source.contains("docs/reports/screenshots"),
+            source.contains("publish_dir=") && source.contains("docs/archive/reports/screenshots"),
             "capture lane publishes per-family PNGs into the tracked screenshot directory"
         );
         assertTrue(
@@ -215,7 +215,7 @@ class VisualFamiliesManifestTest {
     }
 
     private static JsonObject loadManifest() throws IOException {
-        Path manifest = repoRoot().resolve("docs/reports/screenshots/visual-families-manifest.json");
+        Path manifest = repoRoot().resolve("docs/archive/reports/screenshots/visual-families-manifest.json");
         assertTrue(Files.exists(manifest), "tracked manifest exists");
         try (var reader = Files.newBufferedReader(manifest, StandardCharsets.UTF_8)) {
             return JsonParser.parseReader(reader).getAsJsonObject();

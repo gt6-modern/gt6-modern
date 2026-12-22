@@ -23,7 +23,7 @@ class PressureValveCoverTextureResourceContractTest {
             {"front", "c387e4fdee1e12821557f20e469168b38b0d173416bf94054bea6867c61f5f5e"},
             {"side", "edb1753aff88e8694a099f7803a285cf43aaf8bb75c2959f3e6f87c62ec51255"}
         };
-        String provenance = Files.readString(root().resolve("docs/topics/ASSET_PROVENANCE.md"));
+        String provenance = Files.readString(root().resolve("docs/assets/ASSET_PROVENANCE.md"));
         for (String[] file : files) {
             Path png = root().resolve("neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/cover/pressurevalve/" + file[0] + ".png");
             assertEquals(file[1], HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(png))));

@@ -12,8 +12,10 @@ repository uses a modern architecture instead of compiling the 1.7.10 source.
 
 The set of GT6 content that exists in the repository changes with each
 completed task; the current task status and milestones are tracked in
-[the current claim board](docs/COORDINATION/CLAIMS.md#current-delivery-board) and
-[delivery plan](docs/PLANS/PROJECT-DELIVERY-2026-10-03.md).
+[the current claim board](docs/coordination/CLAIMS.md#current-delivery-board) and
+[delivery plan](docs/plans/PROJECT-DELIVERY-2026-10-03.md). The documentation
+portal is [`docs/README.md`](docs/README.md); participation and merge rules are
+in [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`GOVERNANCE.md`](GOVERNANCE.md).
 
 ## Build
 
@@ -35,9 +37,9 @@ save/stop/restart assertions and an Xvfb headless-client resource smoke test.
 See `qa/README.zh_CN.md` for the Chinese operating guide and the boundary
 between automated and milestone-only manual testing.
 
-Pinned versions are recorded in `docs/topics/BUILD_VERSIONS.md`.
+Pinned versions are recorded in `docs/guides/BUILD_VERSIONS.md`.
 The GitHub Actions baseline and its local-equivalent commands are documented
-in `docs/topics/CI.md`.
+in `docs/guides/CI.md`.
 
 ## Legacy behavioral reference
 
@@ -49,21 +51,21 @@ git submodule update --init --recursive
 ```
 
 The exact repository, commit, verification commands and read-only rules are
-recorded in `docs/LEGACY_REFERENCE.md`. The legacy tree is not part of the
+recorded in `docs/guides/LEGACY_REFERENCE.md`. The legacy tree is not part of the
 modern Gradle build.
 
 ## Execution plan
 
-Read `AGENTS.md`, then the [active delivery plan](docs/PLANS/PROJECT-DELIVERY-2026-10-03.md)
-and [current claim board](docs/COORDINATION/CLAIMS.md#current-delivery-board).
+Read `AGENTS.md`, then the [active delivery plan](docs/plans/PROJECT-DELIVERY-2026-10-03.md)
+and [current claim board](docs/coordination/CLAIMS.md#current-delivery-board).
 Work is grouped into B00–B11 (base content), B12 (optional compatibility), and
 B13 (release hardening). There is no repository-wide numeric cap on ACTIVE packages.
 Claim an existing package row before coding; verify dependencies, preserve valid
 in-flight owners and declare exact write scope with shared-file conflicts resolved.
 Historical plans and claim tables are archived and do not authorize new tasks.
-The retained behavioral scope is documented in `docs/PORTING_PLAN.md`.
+The retained behavioral scope is documented in `docs/reference/PORTING_PLAN.md`.
 
-Localization is an architectural foundation. See `docs/topics/LOCALIZATION.md`.
+Localization is an architectural foundation. See `docs/architecture/LOCALIZATION.md`.
 
 The development-only legacy localization importer lives in
 `tools/localization`. It can turn the pinned TeamNED GT6 Chinese source into a
@@ -74,7 +76,7 @@ their existing implementations and translation importer are retained. Remaining
 shared text and presentation work belongs to B10; each delivery package owns
 its own new player-visible text. Use the active delivery plan for scope and
 the current claim board for status, without creating a separate translation
-task. Historical phase evidence remains in `docs/PORTING_PLAN.md` and reports.
+task. Historical phase evidence remains in `docs/reference/PORTING_PLAN.md` and reports.
 
 ## License and provenance
 
@@ -84,4 +86,4 @@ GT6 Modern's project-original code is licensed under `AGPL-3.0-or-later`; see
 `legacy-reference/` submodule; GT6 Modern does not bundle copies of upstream
 license texts. Third-party licensing details are in
 `THIRD_PARTY_NOTICES.md`. Assets use separate terms and must be recorded in
-`docs/topics/ASSET_PROVENANCE.md` before import.
+`docs/assets/ASSET_PROVENANCE.md` before import.

@@ -61,7 +61,7 @@ class CraftingCoverTextureTest {
         try (var item = getClass().getResourceAsStream("/assets/gt6modern/textures/item/legacy/standalone/gt.multiitem.technological/1001.png")) {
             assertNotNull(item); assertNotNull(ImageIO.read(item));
         }
-        String provenance = java.nio.file.Files.readString(root.resolve("docs/topics/ASSET_PROVENANCE.md"));
+        String provenance = java.nio.file.Files.readString(root.resolve("docs/assets/ASSET_PROVENANCE.md"));
         assertTrue(provenance.contains("B04 Crafting Cover1001 six world designs"));
         assertTrue(provenance.contains("d403c86476790756560098c83ab374be268510434f88669f66b31e7cde22a59a"));
     }

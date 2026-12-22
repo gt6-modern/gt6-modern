@@ -1,9 +1,10 @@
 name: CI
 
 on:
-  # L1 fast lane runs on every pull request; the path filter is `**` and excludes only
-  # `.pxl` sources, so docs, PNGs and everything else still trigger it. The full
-  # `build` job stays workflow_dispatch so it only runs when someone asks for it.
+  # Both jobs run on every pull request and on manual dispatch. `required` aggregates
+  # them into the single `CI required` check bound by the default-branch governance
+  # ruleset (docs/github-settings.json). The path filter is `**` and excludes only
+  # `.pxl` sources, so docs, PNGs and everything else still trigger the checks.
   pull_request:
     paths:
       # Every tracked input the selected tasks actually read. The core and migration
@@ -11,8 +12,8 @@ on:
       # must trigger too - omitting them silently skipped verification for PRs that only
       # changed inputs.
       # Broad on purpose: the selected suites read far more than their own module. The
-      # migration tests open docs/DECISIONS.md, docs/PARITY_MATRIX.md, docs/topics/,
-      # docs/reports/, neoforge generated resources and PNG assets to verify ledgers, so
+      # migration tests open docs/reference/DECISIONS.md, docs/reference/PARITY_MATRIX.md,
+      # docs/archive/reports/, docs/assets/, neoforge generated resources and PNG assets, so
       # carving the filter finer risks skipping a PR that does change a test outcome.
       # Only demonstrably inert paths are excluded below.
       - '**'
@@ -34,27 +35,27 @@ concurrency:
 jobs:
   fast:
     name: L1 fast lane / pure Java
-    # Per-PR shuttle: core + tools only. No Minecraft artifacts, no datagen, no
-    # verify* generators, so a regression in the domain layer costs 3-5 minutes
-    # instead of a 20-minute full build. The `build` job below stays the full gate.
-    if: github.event_name == 'pull_request'
+    # Fast lane: core + tools only. No Minecraft artifacts, no datagen, no
+    # verify* generators, so a regression in the domain layer costs 3-5 minutes.
+    # It runs on every pull request and on manual dispatch; `build` below is the
+    # full gate and runs on both events too.
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - name: Check out sources
-        uses: actions/checkout@v6
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           submodules: false
           fetch-depth: 1
 
       - name: Set up Java 21
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
         with:
           distribution: temurin
           java-version: "21"
 
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v6
+        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6
         with:
           cache-provider: basic
           # The pinned legacy-reference submodule ships an ancient wrapper jar that can
@@ -78,17 +79,21 @@ jobs:
           git -c core.autocrlf=false -c core.eol=lf submodule update --init --depth 1 -- legacy-reference
           test "$(git -C legacy-reference rev-parse HEAD)" = "${legacy_commit}"
 
+      - name: Repository governance snapshot and docs link checks
+        shell: bash
+        run: |
+          python3 -m unittest discover -s tools/github -p "test_*.py"
+          python3 tools/docs/check_markdown_links.py
+
       - name: Core architecture guard and domain tests
         run: |
           ./gradlew --configure-on-demand :core:check :core:test :migration-tools:test :localization-tools:test --stacktrace
 
   build:
     name: Java 21 / Gradle
-    # The full gate stays manual. Without this condition it would also run on every
-    # path-matched pull_request, so each qualifying PR would pay the 45-minute build on
-    # top of the fast lane - slower than before this workflow had any pull_request
-    # trigger at all, and twice the runner quota.
-    if: github.event_name == 'workflow_dispatch'
+    # The full gate runs on every pull request and on manual dispatch. This is the
+    # cost of making `CI required` a real merge gate: each PR pays the full build
+    # (about 45 minutes) in addition to the fast lane. See docs/github-settings.md.
     runs-on: ubuntu-24.04
     # 45, not 30: one `build` invocation covers configuration + NeoForge artefacts + the
     # core/neoforge suites (~2,700 tests) + verifyPxl over 4,855 artefacts + the jar, and
@@ -99,7 +104,7 @@ jobs:
 
     steps:
       - name: Check out sources
-        uses: actions/checkout@v6
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           # Initialize only the pinned reference below, with explicit LF handling.
           submodules: false
@@ -124,13 +129,13 @@ jobs:
           test "$(git -C legacy-reference rev-parse HEAD)" = "${legacy_commit}"
 
       - name: Set up Java 21
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
         with:
           distribution: temurin
           java-version: "21"
 
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v6
+        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6
         with:
           # `basic` cached only dependencies, so every run recompiled from scratch and
           # reported "no cached configuration is available". The Gradle build cache and the
@@ -178,3 +183,22 @@ jobs:
             tools/localization/build/test-results/test/TEST-*.xml
           if-no-files-found: error
           retention-days: 7
+
+  required:
+    name: CI required
+    if: always()
+    needs: [fast, build]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require success from every CI job
+        env:
+          NEEDS_JSON: ${{ toJSON(needs) }}
+        run: |
+          python3 - <<'PY'
+          import json, os, sys
+          results = json.loads(os.environ["NEEDS_JSON"])
+          failed = {name: value["result"] for name, value in results.items()
+                    if value["result"] != "success"}
+          print(json.dumps(results, sort_keys=True))
+          sys.exit(1 if failed or not results else 0)
+          PY

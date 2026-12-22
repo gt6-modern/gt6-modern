@@ -25,7 +25,7 @@ import javax.imageio.stream.ImageInputStream;
 import org.junit.jupiter.api.Test;
 
 /**
- * D194 follow-up: {@code docs/reports/data/PXL-PIXEL-LOCK.tsv} had no consumer, so a PNG
+ * D194 follow-up: {@code docs/archive/reports/data/PXL-PIXEL-LOCK.tsv} had no consumer, so a PNG
  * edited without regenerating the lock was a silent staleness. This test is that consumer
  * (runs on every {@code :neoforge:test}); it recomputes each row's D192 alpha-weighted pixel
  * hash straight from the committed PNG and fails on any drift, missing row or extra target.
@@ -36,7 +36,7 @@ import org.junit.jupiter.api.Test;
  * The {@code gt6modern.repoRoot} system property is set by {@code neoforge/build.gradle}.
  */
 class PxlPixelLockTableTest {
-    private static final String LOCK = "docs/reports/data/PXL-PIXEL-LOCK.tsv";
+    private static final String LOCK = "docs/archive/reports/data/PXL-PIXEL-LOCK.tsv";
     private static final String TARGETS = "neoforge/src/main/pxl/targets.tsv";
     private static final String RESOURCES = "neoforge/src/main/resources";
 

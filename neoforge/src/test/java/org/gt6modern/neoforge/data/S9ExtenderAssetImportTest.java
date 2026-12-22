@@ -13,7 +13,7 @@ import org.junit.jupiter.api.Test;
 /**
  * Issue #377: the nine legacy texture directories that the S9 extender/bridge and
  * endergarbage-bin rows resolve to were listed as imported by the "P12-H03 S9 batch 5"
- * paragraph in {@code docs/topics/ASSET_PROVENANCE.md} but were in fact absent from the
+ * paragraph in {@code docs/assets/ASSET_PROVENANCE.md} but were in fact absent from the
  * tree and from the P12-H02 SHA ledger. Models for 30000/30001/30002/30255 (extenders),
  * 30500-30502/30755 (bridges) and 32709 (endergarbage bin) therefore referenced textures
  * that resolved to nothing and rendered as missing textures.

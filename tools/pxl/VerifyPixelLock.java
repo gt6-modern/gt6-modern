@@ -1,7 +1,7 @@
 // =============================================================================
 // tools/pxl/VerifyPixelLock.java - single-file Java 21 dev tool, zero dependencies.
 //
-// WHY  AGENTS.md / D194 flag that docs/reports/data/PXL-PIXEL-LOCK.tsv had no consumer,
+// WHY  AGENTS.md / D194 flag that docs/archive/reports/data/PXL-PIXEL-LOCK.tsv had no consumer,
 // so a stale row was silent. This tool is that consumer, and it enforces the table's
 // own contract: every targets.tsv out has exactly one lock row (and nothing else), the
 // locked pixel hash matches the committed PNG, and neither table carries a duplicate.
@@ -27,7 +27,7 @@ import java.util.*;
 public final class VerifyPixelLock {
     private static final String TARGETS = "neoforge/src/main/pxl/targets.tsv";
     private static final String RESOURCES = "neoforge/src/main/resources";
-    private static final String LOCK = "docs/reports/data/PXL-PIXEL-LOCK.tsv";
+    private static final String LOCK = "docs/archive/reports/data/PXL-PIXEL-LOCK.tsv";
 
     public static void main(String[] args) throws Exception {
         Path root = findRoot();

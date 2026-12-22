@@ -226,7 +226,7 @@ End replacement 可仅指定 `GT6_WORLDGEN_AUDIT_DIMENSION=minecraft:the_end`：
 Bash/PowerShell 缺省 catalog 为 `gt6modern:end_large_veins`，窗口为 -6..6；
 显式 `GT6_WORLDGEN_AUDIT_CATALOG` 仍优先。PR #380 修正后已用 catalog
 环境变量确实缺省的两份真实 End 世界验证该入口和同坐标聚合性能门，结果见
-[B01 报告](../docs/reports/B01-WORLD-RESOURCES-ACCEPTANCE-2026-10-08.md)。
+[B01 报告](../docs/archive/reports/B01-WORLD-RESOURCES-ACCEPTANCE-2026-10-08.md)。
 
 两个驱动的比较与配置契约另由同一组完整夹具实际执行：
 
@@ -249,7 +249,7 @@ replacement 零容差、两轮配置摘要绑定、三维度配置文本/摘要�
 16 CPU / 32 GiB。
 
 B01 当前重建候选结果与丢失前历史结果分开记录于
-[候选验收报告](../docs/reports/B01-WORLD-RESOURCES-ACCEPTANCE-2026-10-08.md)。
+[候选验收报告](../docs/archive/reports/B01-WORLD-RESOURCES-ACCEPTANCE-2026-10-08.md)。
 驱动夹具、资源/像素检查不替代三维度真实 A/B、正常世界、跨进程重启及真实
 客户端视觉门；X socket 拒绝使本轮客户端门仍阻塞，不能记为通过。
 

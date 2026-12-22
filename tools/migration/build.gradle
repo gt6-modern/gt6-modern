@@ -433,7 +433,7 @@ def legacyReferenceDir = new File(legacyRootPath.get())
 // legacy-reference sources. When the submodule is absent (e.g. CI without
 // submodule checkout) these tasks skip cleanly instead of failing; the tracked
 // generated artifacts are re-derived and verified only in environments where
-// the legacy sources are present. See docs/DECISIONS.md (D129).
+// the legacy sources are present. See docs/reference/DECISIONS.md (D129).
 def skipWithoutLegacyReference = { String taskName ->
     tasks.named(taskName) { t ->
         t.onlyIf {

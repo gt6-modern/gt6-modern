@@ -20,9 +20,9 @@
 //   neoforge/src/generated/resources/assets/gt6modern/models/item/**/*.json.
 //   Add "--out <dir>" (relative to the root) when the host confines child
 //   processes to a scratch directory: the three tables then land there instead of
-//   docs/reports/data/ and can be reviewed before they are installed.
+//   docs/archive/reports/data/ and can be reviewed before they are installed.
 //
-// OUT 1 docs/reports/data/PXL-PIXEL-LOCK.tsv  out <TAB> width <TAB> height <TAB>
+// OUT 1 docs/archive/reports/data/PXL-PIXEL-LOCK.tsv  out <TAB> width <TAB> height <TAB>
 //   pixel_sha256, one row per targets.tsv entry, sorted by out ascending, so the
 //   file is byte-identical across runs. The hash is SHA-256 over the decoded RGBA
 //   bytes in row-major order, 4 bytes per pixel, upper case hex. Width and height
@@ -32,7 +32,7 @@
 //   A is 0. Files differing only under alpha 0 hash identically; a visible or
 //   alpha change does not.
 //
-// OUT 2 docs/reports/data/tint-targets.tsv
+// OUT 2 docs/archive/reports/data/tint-targets.tsv
 //   material <TAB> material_status <TAB> texture_set <TAB> form <TAB> tint_index
 //   <TAB> tint_argb <TAB> artifact. The natural material x form join is 1,497 x 179 =
 //   267,963 rows (179 forms = 105 item + 74 block, plan 6.2), past a 50,000 row cap this
@@ -46,7 +46,7 @@
 //   #497 / D188). Tinted models that do not split against a material are not
 //   material tint targets (tinted fluid buckets) and are omitted; the count goes to
 //   stdout, never into this header.
-// OUT 3 docs/reports/data/material-family-primary-colours.tsv  side <TAB> set <TAB>
+// OUT 3 docs/archive/reports/data/material-family-primary-colours.tsv  side <TAB> set <TAB>
 //   shape <TAB> artifact <TAB> width <TAB> height <TAB> opaque_pixels <TAB>
 //   distinct_colours <TAB> primary_rgb, one row per material_family_map.tsv row,
 //   sorted by side,set,shape. primary_rgb is measured from the pixels: among pixels
@@ -77,7 +77,7 @@ public final class PxlPixelLock {
             "core/src/main/resources/org/gt6modern/core/material/generated/material-catalog.tsv";
     private static final String MODELS =
             "neoforge/src/generated/resources/assets/gt6modern/models/item";
-    private static final String DATA = "docs/reports/data/";
+    private static final String DATA = "docs/archive/reports/data/";
     private static final Pattern COLOUR = Pattern.compile("\"color\"\\s*:\\s*\"([0-9A-Fa-f]{8})\"");
     private static Path out;  // output base directory; --out overrides it
 
