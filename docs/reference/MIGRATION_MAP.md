@@ -1,6 +1,10 @@
 # 文档路径迁移对照（2026-12-22 重构）
 
-本表由重构时的 `git mv` 清单生成：左列是重构前路径，右列是当前路径。外部旧链接与历史文档中的旧路径按此表查找；`docs/archive/**` 正文不改写，其相对链接已按本表修正（档案整体迁入 `reports/` 下的层保持原相对关系）。
+本表由重构时的 `git mv` 清单生成：左列是重构前路径，右列是**当前**路径。外部旧链接与历史文档中的旧路径按此表查找。
+
+- 右列每一行都是当前真实存在的目标；`tools/docs/check_markdown_links.py` 会逐行验证右列目标存在，`tools/github/test_governance_files.py` 也检查右列不为旧 `docs/plans/` 失效目标。
+- 5 个旧停用跳板页（`PHASE12-capability-packages.md` 等）已删除，其内容保留在 `docs/archive/plans/` 同名全文；右列直接指向保留全文。
+- 被工具继续写入或被当前窗口授权追加的报告/生成数据不留在冻结归档，已移入 `docs/evidence/`；`docs/archive/**` 只保留不再改写的静态历史证据。
 
 ## 整体目录映射
 
@@ -13,7 +17,8 @@
 | `docs/PLANS/（现行 3 篇）` | `docs/plans/` |
 | `docs/COORDINATION/（CLAIMS、PER-PR-TEAM-PLAYBOOK、windows/）` | `docs/coordination/` |
 | `docs/WORKFLOW/` | `docs/workflow/` |
-| `docs/reports/` | `docs/archive/reports/` |
+| `docs/reports/`（静态历史报告与证据） | `docs/archive/reports/` |
+| `docs/reports/` 中仍被写入/追加的 3 份报告与工具生成数据（`data/PXL-PIXEL-LOCK.tsv` 等、`screenshots/`） | `docs/evidence/`（不冻结） |
 | `docs/PLANS/archive/` | `docs/archive/plans/` |
 | `docs/COORDINATION/archive/、B06-WITHDRAWAL` | `docs/archive/coordination/` |
 | `docs/testing/` | `docs/archive/testing/` |
@@ -43,12 +48,12 @@
 | `docs/LEGACY_REFERENCE.md` | `docs/guides/LEGACY_REFERENCE.md` |
 | `docs/PARITY_MATRIX.md` | `docs/reference/PARITY_MATRIX.md` |
 | `docs/PLANS/B04-STORAGE-TRANSPORT-CONTROL-2026-10-08.md` | `docs/plans/B04-STORAGE-TRANSPORT-CONTROL-2026-10-08.md` |
-| `docs/PLANS/PHASE12-capability-packages.md` | `docs/plans/PHASE12-capability-packages.md` |
+| `docs/PLANS/PHASE12-capability-packages.md` | `docs/archive/plans/PHASE12-capability-packages.md` |
 | `docs/PLANS/PROJECT-DELIVERY-2026-10-03.md` | `docs/plans/PROJECT-DELIVERY-2026-10-03.md` |
-| `docs/PLANS/SURVIVAL-M1-2026-09-08.md` | `docs/plans/SURVIVAL-M1-2026-09-08.md` |
-| `docs/PLANS/T127F-recipes-plan.md` | `docs/plans/T127F-recipes-plan.md` |
-| `docs/PLANS/T127G-worldgen-content-plan.md` | `docs/plans/T127G-worldgen-content-plan.md` |
-| `docs/PLANS/TEN-TASKS-2026-09-08.md` | `docs/plans/TEN-TASKS-2026-09-08.md` |
+| `docs/PLANS/SURVIVAL-M1-2026-09-08.md` | `docs/archive/plans/SURVIVAL-M1-2026-09-08.md` |
+| `docs/PLANS/T127F-recipes-plan.md` | `docs/archive/plans/T127F-recipes-plan.md` |
+| `docs/PLANS/T127G-worldgen-content-plan.md` | `docs/archive/plans/T127G-worldgen-content-plan.md` |
+| `docs/PLANS/TEN-TASKS-2026-09-08.md` | `docs/archive/plans/TEN-TASKS-2026-09-08.md` |
 | `docs/PLANS/TEXEL-PXL-ASSET-PIPELINE-2026-11-18.md` | `docs/plans/TEXEL-PXL-ASSET-PIPELINE-2026-11-18.md` |
 | `docs/PLANS/archive/PHASE12-capability-packages.md` | `docs/archive/plans/PHASE12-capability-packages.md` |
 | `docs/PLANS/archive/SURVIVAL-M1-2026-09-08.md` | `docs/archive/plans/SURVIVAL-M1-2026-09-08.md` |
@@ -74,9 +79,9 @@
 | `docs/reports/B01-WORLD-RESOURCES-ACCEPTANCE-2026-10-08.md` | `docs/archive/reports/B01-WORLD-RESOURCES-ACCEPTANCE-2026-10-08.md` |
 | `docs/reports/B01-WORLD-RESOURCES-CLOSURE-2026-10-18.md` | `docs/archive/reports/B01-WORLD-RESOURCES-CLOSURE-2026-10-18.md` |
 | `docs/reports/B02-ADVANCED-MANUFACTURING-2026-10-27.md` | `docs/archive/reports/B02-ADVANCED-MANUFACTURING-2026-10-27.md` |
-| `docs/reports/B02-CLOSURE-EVIDENCE-2026-10-29.md` | `docs/archive/reports/B02-CLOSURE-EVIDENCE-2026-10-29.md` |
+| `docs/reports/B02-CLOSURE-EVIDENCE-2026-10-29.md` | `docs/evidence/reports/B02-CLOSURE-EVIDENCE-2026-10-29.md` |
 | `docs/reports/B02-CRAFTING-RESULT-SELECTION-2026-10-18.md` | `docs/archive/reports/B02-CRAFTING-RESULT-SELECTION-2026-10-18.md` |
-| `docs/reports/B02-HAND-FORMING-SURVIVAL-STAGE-2026-10-19.md` | `docs/archive/reports/B02-HAND-FORMING-SURVIVAL-STAGE-2026-10-19.md` |
+| `docs/reports/B02-HAND-FORMING-SURVIVAL-STAGE-2026-10-19.md` | `docs/evidence/reports/B02-HAND-FORMING-SURVIVAL-STAGE-2026-10-19.md` |
 | `docs/reports/B02-HAND-TOOL-SUPPLY-2026-10-27.md` | `docs/archive/reports/B02-HAND-TOOL-SUPPLY-2026-10-27.md` |
 | `docs/reports/B02-LEAD-WORKBENCH-PRESENTATION-PROPOSAL-2026-10-29.md` | `docs/archive/reports/B02-LEAD-WORKBENCH-PRESENTATION-PROPOSAL-2026-10-29.md` |
 | `docs/reports/B02-REDSTONE-CRYSTAL-SUPPLY-2026-10-27.md` | `docs/archive/reports/B02-REDSTONE-CRYSTAL-SUPPLY-2026-10-27.md` |
@@ -138,7 +143,7 @@
 | `docs/reports/B04-MATERIAL-BOOKSHELVES-BOTTLE-CRATES-2026-10-12.md` | `docs/archive/reports/B04-MATERIAL-BOOKSHELVES-BOTTLE-CRATES-2026-10-12.md` |
 | `docs/reports/B04-MATERIAL-CHEST-LOCKER-STAGE-2026-10-12.md` | `docs/archive/reports/B04-MATERIAL-CHEST-LOCKER-STAGE-2026-10-12.md` |
 | `docs/reports/B04-MATERIAL-HOPPER-QUEUE-STAGE-2026-10-12.md` | `docs/archive/reports/B04-MATERIAL-HOPPER-QUEUE-STAGE-2026-10-12.md` |
-| `docs/reports/B04-MECHANICAL-SAFE-STAGE-2026-10-12.md` | `docs/archive/reports/B04-MECHANICAL-SAFE-STAGE-2026-10-12.md` |
+| `docs/reports/B04-MECHANICAL-SAFE-STAGE-2026-10-12.md` | `docs/evidence/reports/B04-MECHANICAL-SAFE-STAGE-2026-10-12.md` |
 | `docs/reports/B04-MEDIUM-FLUID-PIPE-SUPPLY-2026-10-09.md` | `docs/archive/reports/B04-MEDIUM-FLUID-PIPE-SUPPLY-2026-10-09.md` |
 | `docs/reports/B04-NATIVE-WOOD-STORAGE-2026-10-12.md` | `docs/archive/reports/B04-NATIVE-WOOD-STORAGE-2026-10-12.md` |
 | `docs/reports/B04-PACKET-CHEST-COMBINED-VALIDATION-2026-10-09.md` | `docs/archive/reports/B04-PACKET-CHEST-COMBINED-VALIDATION-2026-10-09.md` |
@@ -448,21 +453,21 @@
 | `docs/reports/data/P12-H02-B3-VANILLA-CENSUS.tsv` | `docs/archive/reports/data/P12-H02-B3-VANILLA-CENSUS.tsv` |
 | `docs/reports/data/PR-BATCH-MERGED-73-RUN.tsv` | `docs/archive/reports/data/PR-BATCH-MERGED-73-RUN.tsv` |
 | `docs/reports/data/PR-BATCH-STANDALONE-RUNS.tsv` | `docs/archive/reports/data/PR-BATCH-STANDALONE-RUNS.tsv` |
-| `docs/reports/data/PXL-PIXEL-LOCK.tsv` | `docs/archive/reports/data/PXL-PIXEL-LOCK.tsv` |
-| `docs/reports/data/material-family-primary-colours.tsv` | `docs/archive/reports/data/material-family-primary-colours.tsv` |
-| `docs/reports/data/tint-targets.tsv` | `docs/archive/reports/data/tint-targets.tsv` |
-| `docs/reports/screenshots/t127h-capture-attestation.json` | `docs/archive/reports/screenshots/t127h-capture-attestation.json` |
-| `docs/reports/screenshots/t127h-family-cross-plant.png` | `docs/archive/reports/screenshots/t127h-family-cross-plant.png` |
-| `docs/reports/screenshots/t127h-family-custom-element-cutout.png` | `docs/archive/reports/screenshots/t127h-family-custom-element-cutout.png` |
-| `docs/reports/screenshots/t127h-family-liquid-fallback.png` | `docs/archive/reports/screenshots/t127h-family-liquid-fallback.png` |
-| `docs/reports/screenshots/t127h-family-machine-oriented.png` | `docs/archive/reports/screenshots/t127h-family-machine-oriented.png` |
-| `docs/reports/screenshots/t127h-family-multi-variant.png` | `docs/archive/reports/screenshots/t127h-family-multi-variant.png` |
-| `docs/reports/screenshots/t127h-family-multipart-connection.png` | `docs/archive/reports/screenshots/t127h-family-multipart-connection.png` |
-| `docs/reports/screenshots/t127h-family-plain-cube.png` | `docs/archive/reports/screenshots/t127h-family-plain-cube.png` |
-| `docs/reports/screenshots/t127h-family-rotatable-pillar.png` | `docs/archive/reports/screenshots/t127h-family-rotatable-pillar.png` |
-| `docs/reports/screenshots/t127h-family-single-variant.png` | `docs/archive/reports/screenshots/t127h-family-single-variant.png` |
-| `docs/reports/screenshots/t127h-family-top-bottom-side.png` | `docs/archive/reports/screenshots/t127h-family-top-bottom-side.png` |
-| `docs/reports/screenshots/visual-families-manifest.json` | `docs/archive/reports/screenshots/visual-families-manifest.json` |
+| `docs/reports/data/PXL-PIXEL-LOCK.tsv` | `docs/evidence/data/PXL-PIXEL-LOCK.tsv` |
+| `docs/reports/data/material-family-primary-colours.tsv` | `docs/evidence/data/material-family-primary-colours.tsv` |
+| `docs/reports/data/tint-targets.tsv` | `docs/evidence/data/tint-targets.tsv` |
+| `docs/reports/screenshots/t127h-capture-attestation.json` | `docs/evidence/screenshots/t127h-capture-attestation.json` |
+| `docs/reports/screenshots/t127h-family-cross-plant.png` | `docs/evidence/screenshots/t127h-family-cross-plant.png` |
+| `docs/reports/screenshots/t127h-family-custom-element-cutout.png` | `docs/evidence/screenshots/t127h-family-custom-element-cutout.png` |
+| `docs/reports/screenshots/t127h-family-liquid-fallback.png` | `docs/evidence/screenshots/t127h-family-liquid-fallback.png` |
+| `docs/reports/screenshots/t127h-family-machine-oriented.png` | `docs/evidence/screenshots/t127h-family-machine-oriented.png` |
+| `docs/reports/screenshots/t127h-family-multi-variant.png` | `docs/evidence/screenshots/t127h-family-multi-variant.png` |
+| `docs/reports/screenshots/t127h-family-multipart-connection.png` | `docs/evidence/screenshots/t127h-family-multipart-connection.png` |
+| `docs/reports/screenshots/t127h-family-plain-cube.png` | `docs/evidence/screenshots/t127h-family-plain-cube.png` |
+| `docs/reports/screenshots/t127h-family-rotatable-pillar.png` | `docs/evidence/screenshots/t127h-family-rotatable-pillar.png` |
+| `docs/reports/screenshots/t127h-family-single-variant.png` | `docs/evidence/screenshots/t127h-family-single-variant.png` |
+| `docs/reports/screenshots/t127h-family-top-bottom-side.png` | `docs/evidence/screenshots/t127h-family-top-bottom-side.png` |
+| `docs/reports/screenshots/visual-families-manifest.json` | `docs/evidence/screenshots/visual-families-manifest.json` |
 | `docs/superpowers/plans/2026-09-03-p12-e03-basic-processing.md` | `docs/archive/superpowers/plans/2026-09-03-p12-e03-basic-processing.md` |
 | `docs/superpowers/plans/2026-09-03-p12-f02-ore-processing.md` | `docs/archive/superpowers/plans/2026-09-03-p12-f02-ore-processing.md` |
 | `docs/superpowers/specs/2026-09-03-p12-e03-basic-processing-design.md` | `docs/archive/superpowers/specs/2026-09-03-p12-e03-basic-processing-design.md` |

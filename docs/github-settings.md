@@ -21,7 +21,7 @@ outside the repository before any write.
 | Default-branch rulesets | `Copilot review for default branch` (id 24245684): `deletion`, `non_fast_forward`, `copilot_code_review` | Three rulesets, see below |
 | `actions` token | `read`, cannot approve PR reviews | unchanged |
 | `sha_pinning_required` | `false` | **`true`** |
-| secret scanning / push protection / Dependabot security updates | `disabled` / `disabled` / `disabled` | **enabled** |
+| secret scanning / push protection / Dependabot security updates | `disabled` / `disabled` / `disabled` | **enabled** (repository PATCH enables secret scanning and push protection only; Dependabot security updates are enabled via the dedicated `PUT /repos/{owner}/{repo}/automated-security-fixes` endpoint) |
 | private vulnerability reporting | not enabled | **enabled** |
 | Environments / Discussions / releases | none / disabled / none | not introduced (see snapshot `reason` fields) |
 
@@ -53,6 +53,13 @@ part of `CI required`, so the merge gate stays fast and predictable; run it on
 demand for release validation or full-build changes. All external actions are
 pinned to full commit SHAs.
 
+The workflow has **no `paths` / `paths-ignore` filter** on `pull_request`: a
+path filter would skip the entire workflow for excluded changes (previously
+`!**/*.pxl`), so no `CI required` check would be created and a strict required
+check would block that PR indefinitely. The workflow always triggers; whether a
+job runs is decided inside the workflow (`fast` always, `build` only for
+`workflow_dispatch`).
+
 ## Applying the settings
 
 Rollout order matters: the `required` / `CI required` job and the SHA pins must
@@ -64,7 +71,8 @@ Otherwise every pull request is blocked waiting for a check that never appears.
 python tools/github/apply_github_settings.py
 
 # 2. Apply: backs up complete current JSON to .local/github-backups/<timestamp>/
-#    then converges repository options, rulesets, Actions and security settings.
+#    then converges repository options, rulesets, Actions, security settings and
+#    Dependabot security updates (dedicated automated-security-fixes endpoint).
 python tools/github/apply_github_settings.py --apply
 
 # 3. Read back and confirm.
@@ -82,7 +90,8 @@ PUTs the declared settings and renames the existing ruleset in place.
 1. Stop applying. Restore from `.local/github-backups/<timestamp>/`:
    - repository options: `PATCH /repos/{owner}/{repo}` with `allow_merge_commit`, `allow_auto_merge`, `allow_update_branch`, `delete_branch_on_merge` and security settings as originally returned;
    - rulesets: `PUT /repos/{owner}/{repo}/rulesets/{id}` with the saved body for the renamed ruleset, and `DELETE` the two rulesets this rollout created (`Default branch governance`, `Protect version tags`);
-   - Actions: `PUT /repos/{owner}/{repo}/actions/permissions` and `/actions/permissions/workflow` with the saved bodies.
+   - Actions: `PUT /repos/{owner}/{repo}/actions/permissions` and `/actions/permissions/workflow` with the saved bodies;
+   - Dependabot security updates: `PUT /repos/{owner}/{repo}/automated-security-fixes` with `{"enabled": false}` if it was originally disabled.
 2. Emergency recovery of a blocked required check: an administrator saves both
    default-branch rulesets, removes only the blocking rule from `Default branch
    governance`, keeps all approval/deletion/force-push rules active, merges the

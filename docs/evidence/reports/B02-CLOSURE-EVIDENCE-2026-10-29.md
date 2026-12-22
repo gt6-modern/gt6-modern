@@ -543,7 +543,7 @@ MachineBlockEntity. This report does not claim those issues resolved.
    not establish a newly discovered gameplay defect. Earlier B02 stages outside
    this six-stage matrix still need their existing evidence carried into any
    eventual whole-package closure decision.
-3. **Durable stage reports:** the inspected tracked `docs/reports` contains older
+3. **Durable stage reports:** the inspected tracked `docs/reports` (no longer a directory) contains older
    B02 tool manufacturing, crafting result selection, hand forming, hand-tool
    supply, advanced manufacturing and redstone-crystal supply reports. The six
    recent stages do not each have a dedicated committed report. A CLAIMS scope
@@ -669,8 +669,8 @@ manufacturing/drill/lifecycle fixture files and #515's ToolCraftingTransaction
 plus two hand-tool supply/lifecycle fixtures match their respective final heads.
 This is selected-file applicability evidence, not a new current-main full run.
 Earlier tool/result-selection/hand-forming evidence remains in the existing
-[tool](B02-TOOL-MANUFACTURING-2026-10-18.md),
-[selection](B02-CRAFTING-RESULT-SELECTION-2026-10-18.md) and
+[tool](../../archive/reports/B02-TOOL-MANUFACTURING-2026-10-18.md),
+[selection](../../archive/reports/B02-CRAFTING-RESULT-SELECTION-2026-10-18.md) and
 [hand-forming](B02-HAND-FORMING-SURVIVAL-STAGE-2026-10-19.md) reports with their
 original candidate attribution. No wider coverage census or package completion
 is claimed; supplied B05/B07/B11 interfaces and independent MP01 remain bounded.

@@ -359,7 +359,7 @@ only actionable when that row is actually a delivery target.
   编译（未变化的 `.pxl` 不会被重新翻译），再由 `:neoforge:verifyPxl` 对**全部
   4,855 个**入库产物逐个比对——每个产物与它自身源的新鲜编译结果按 D192 逐像素
   比较，而不是把全部源码重译一遍。期望值另存于锁表
-  `docs/archive/reports/data/PXL-PIXEL-LOCK.tsv`（每产物一行 `out` / 宽 / 高 / 像素
+  `docs/evidence/data/PXL-PIXEL-LOCK.tsv`（每产物一行 `out` / 宽 / 高 / 像素
   SHA-256，由 `tools/pxl/PxlPixelLock.java` 生成，见 D194）。该表当前**没有自动
   消费者**（无 Gradle 任务、测试或 `qa/` 脚本读取它），过期是静默的，只能靠重跑
   生成器维持。

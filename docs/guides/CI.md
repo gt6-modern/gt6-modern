@@ -1,8 +1,9 @@
 # Continuous integration
 
 The GitHub Actions workflow in `.github/workflows/ci.yml` protects the modern
-build baseline. The fast lane runs on every pull request (`pull_request` with
-path filter `**` minus `.pxl` sources) and on manual `workflow_dispatch`. A
+build baseline. The fast lane runs on every pull request (`pull_request`, no
+path filter: the workflow always triggers so `CI required` is always created)
+and on manual `workflow_dispatch`. A
 third job, `required` (`CI required`), aggregates **only** the fast lane into
 the single status check required by the default-branch governance ruleset
 ([`../github-settings.md`](../github-settings.md)). The full build stays
@@ -13,7 +14,7 @@ automatic wrapper validation.
 
 | Job | Name | Trigger | Scope |
 | --- | --- | --- | --- |
-| `fast` | L1 fast lane / pure Java | `pull_request`, `workflow_dispatch` | core architecture guard and domain tests, migration/localization tool tests, offline governance snapshot tests, docs link check |
+| `fast` | L1 fast lane / pure Java | `pull_request`, `workflow_dispatch` | governance snapshot/application tests, docs link check (including migration-map targets and per-directory READMEs), core architecture guard and domain tests, migration/localization tool tests |
 | `required` | CI required | always, `needs: [fast]` | fails unless the fast lane result is `success`; this alone is the merge gate |
 | `build` | Java 21 / Gradle | `workflow_dispatch` only (manual, not required) | full `./gradlew build :migration-tools:verifyGeneratedArtifacts`, repository attribute and worldgen audit driver checks, raw JUnit XML artifact |
 
@@ -24,14 +25,16 @@ package acceptance; record its result separately. If the policy ever changes,
 update `.github/workflows/ci.yml`, `docs/github-settings.json`,
 `tools/github/` and this guide together.
 
-Generated artifacts under `docs/archive/reports/` that embed their own
-location are regenerated together with the tools that read them:
-`node qa/derive-visual-families.js` rewrites
-`docs/archive/reports/screenshots/visual-families-manifest.json` (its `policy`
-text embeds the `docs/archive/reports/screenshots/` path, and
-`VisualFamiliesManifestTest` checks byte-exact freshness), while the PXL tables
-under `docs/archive/reports/data/` do not embed their own path and only the
-reader constants moved.
+Generated artifacts that embed their own location are regenerated together
+with the tools that read them, and they live in the maintained evidence area
+`docs/evidence/` (not in the frozen archive): `node qa/derive-visual-families.js`
+rewrites `docs/evidence/screenshots/visual-families-manifest.json` (its `policy`
+text embeds the `docs/evidence/screenshots/` path, and
+`VisualFamiliesManifestTest` checks byte-exact freshness); the PXL tables under
+`docs/evidence/data/` do not embed their own path and only the reader constants
+moved; `qa/run-visual-qa.sh` publishes family PNGs and the capture attestation
+into `docs/evidence/screenshots/`. See [`../evidence/README.md`](../evidence/README.md).
+The archive keeps only static historical reports and data.
 
 ## Environment
 
@@ -71,6 +74,12 @@ python3 -m unittest discover -s tools/github -p "test_*.py"
 python3 tools/docs/check_markdown_links.py
 ./gradlew --configure-on-demand :core:check :core:test :migration-tools:test :localization-tools:test --stacktrace
 ```
+
+The governance tests are offline (`tools/github/test_apply_github_settings.py`
+drives the settings application logic against a stubbed `gh`); they validate
+the declared snapshot, action pins, README coverage, migration-map targets,
+required-check aggregation and the readiness of the workflow — they never query
+live GitHub.
 
 `build` runs:
 

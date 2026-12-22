@@ -5,7 +5,9 @@ Default mode is a dry run that prints the planned differences and writes
 nothing.  ``--apply`` saves a complete backup of the current state under
 ``.local/github-backups/<UTC timestamp>/`` before changing anything, then
 applies repository options, Actions permissions, security settings and the
-rulesets declared in the snapshot.  ``--check`` only compares.
+rulesets declared in the snapshot. Dependabot security updates use their own
+endpoint (``/automated-security-fixes``), because the repository PATCH endpoint
+does not accept ``dependabot_security_updates``. ``--check`` only compares.
 
 Requires the authenticated GitHub CLI (``gh``) with admin permission on the
 repository.  The script only PATCHes/PUTs declared settings and creates or
@@ -39,7 +41,9 @@ REPO_KEYS = [
     "delete_branch_on_merge", "has_discussions", "has_wiki", "visibility",
     "web_commit_signoff_required",
 ]
-SECURITY_KEYS = ["secret_scanning", "secret_scanning_push_protection", "dependabot_security_updates"]
+# Repository PATCH accepts only these security_and_analysis keys. Dependabot
+# security updates are configured through /automated-security-fixes instead.
+SECURITY_KEYS = ["secret_scanning", "secret_scanning_push_protection"]
 
 
 def gh(method: str, path: str, body: dict | None = None, allow_404: bool = False):
@@ -61,6 +65,7 @@ def read_state(desired: dict) -> dict:
     perms = gh("GET", f"repos/{REPO}/actions/permissions")
     wf = gh("GET", f"repos/{REPO}/actions/permissions/workflow")
     pvr = gh("GET", f"repos/{REPO}/private-vulnerability-reporting", allow_404=True)
+    dependabot = gh("GET", f"repos/{REPO}/automated-security-fixes", allow_404=True) or {"enabled": False}
     listed = gh("GET", f"repos/{REPO}/rulesets") or []
     rulesets = []
     for item in listed:
@@ -71,6 +76,7 @@ def read_state(desired: dict) -> dict:
         "actions_permissions": perms,
         "actions_workflow_permissions": wf,
         "private_vulnerability_reporting": pvr or {"enabled": False},
+        "automated_security_fixes": {"enabled": bool(dependabot.get("enabled", False))},
         "rulesets": rulesets,
     }
 
@@ -144,6 +150,11 @@ def plan(desired: dict, live: dict) -> list[tuple[str, str]]:
         have = (repo.get("security_and_analysis", {}).get(key) or {}).get("status")
         if have != want:
             actions.append(("patch_security", f"{key}: {have!r} -> {want!r}"))
+    want_dependabot = desired["repository"]["security_and_analysis"]["dependabot_security_updates"]["status"] == "enabled"
+    have_dependabot = live.get("automated_security_fixes", {}).get("enabled", False)
+    if have_dependabot != want_dependabot:
+        actions.append(("put_dependabot_security_updates",
+                        f"enabled: {have_dependabot!r} -> {want_dependabot!r}"))
     for key in ("allowed_actions", "enabled", "sha_pinning_required"):
         have = live["actions_permissions"].get(key)
         want = desired["actions"]["permissions"][key]
@@ -210,6 +221,10 @@ def apply(desired: dict, live: dict, actions: list[tuple[str, str]]) -> None:
         if body:
             gh("PATCH", f"repos/{REPO}", body)
             print("updated repository settings:", ", ".join(sorted(body)))
+    if "put_dependabot_security_updates" in kinds:
+        want = desired["repository"]["security_and_analysis"]["dependabot_security_updates"]["status"] == "enabled"
+        gh("PUT", f"repos/{REPO}/automated-security-fixes", {"enabled": want})
+        print("updated Dependabot security updates (automated-security-fixes)")
     if "put_actions" in kinds:
         gh("PUT", f"repos/{REPO}/actions/permissions", desired["actions"]["permissions"])
         print("updated Actions permissions")

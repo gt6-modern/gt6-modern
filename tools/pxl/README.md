@@ -19,6 +19,6 @@ repository root with the JDK (not on `PATH` here):
 
 Notes:
 
-- `PxlPixelLock` is the only tool here that writes files (the ledger tables under `docs/archive/reports/data/`); the other Java tools are read-only.
+- `PxlPixelLock` is the only tool here that writes files (the ledger tables under `docs/evidence/data/`); the other Java tools are read-only.
 - The **automatic** consumer of the pixel lock is the neoforge test `PxlPixelLockTableTest`, which runs in `:neoforge:test`; `VerifyPixelLock` is its manual, single-file counterpart for a quick local check.
 - `MapVerify` and `VerifyPixelLock` re-implement the ~40-line stateless D192 decode on purpose so each stays a self-contained `java tools/pxl/*.java` program; a third consumer should extract it into a shared file.

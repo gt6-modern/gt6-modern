@@ -5,24 +5,14 @@ on:
   # only the fast lane into the single `CI required` check bound by the
   # default-branch governance ruleset (docs/github-settings.json), so the merge
   # gate stays fast. The full `build` job stays manual (`workflow_dispatch`) and is
-  # not part of `CI required`. The path filter is `**` and excludes only `.pxl`
-  # sources, so docs, PNGs and everything else still trigger the fast lane.
+  # not part of `CI required`.
+  #
+  # Deliberately NO `paths`/`paths-ignore` filter: a path filter would skip the whole
+  # workflow for excluded changes, so no `CI required` check would ever be created and
+  # a strict required check would block that PR forever. The workflow must always be
+  # triggered; whether a job runs (`fast` always, `build` only on manual dispatch) is
+  # decided inside the workflow, never by event filtering.
   pull_request:
-    paths:
-      # Every tracked input the selected tasks actually read. The core and migration
-      # suites read generated resources and the pinned legacy sources, so those paths
-      # must trigger too - omitting them silently skipped verification for PRs that only
-      # changed inputs.
-      # Broad on purpose: the selected suites read far more than their own module. The
-      # migration tests open docs/reference/DECISIONS.md, docs/reference/PARITY_MATRIX.md,
-      # docs/archive/reports/, docs/assets/, neoforge generated resources and PNG assets, so
-      # carving the filter finer risks skipping a PR that does change a test outcome.
-      # Only demonstrably inert paths are excluded below.
-      - '**'
-      # Verified inert: no selected test opens these. `.md` outside docs/ is still
-      # included because report files under docs/ are read, and translations are not
-      # markdown. Keep this list short and justify every addition.
-      - '!**/*.pxl'
   # Manual on-demand: full gate. Run via "Run workflow" in the Actions tab or
   # `gh workflow run CI --ref <branch>`.
   workflow_dispatch:

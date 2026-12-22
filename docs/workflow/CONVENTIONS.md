@@ -65,7 +65,7 @@
   预期内: X / 待确认: Y
   原因: 一行
   ```
-  统计范围：`neoforge/src/generated/`、`migration/generated/`、PXL 编译产物（`neoforge/src/main/resources/assets/gt6modern/textures/` 下由 `.pxl` 生成的 PNG）及 `docs/archive/reports/data/` 生成锁表；可用 `git diff --name-only origin/main...HEAD -- neoforge/src/generated migration/generated docs/archive/reports/data <texture 子目录>`。不新增门禁、不改「datagen 连续两次零 diff」要求（§4）；只要求总数与量级在 PR 层面可见。
+  统计范围：`neoforge/src/generated/`、`migration/generated/`、PXL 编译产物（`neoforge/src/main/resources/assets/gt6modern/textures/` 下由 `.pxl` 生成的 PNG）及 `docs/evidence/data/` 生成锁表；可用 `git diff --name-only origin/main...HEAD -- neoforge/src/generated migration/generated docs/archive/reports/data <texture 子目录>`。不新增门禁、不改「datagen 连续两次零 diff」要求（§4）；只要求总数与量级在 PR 层面可见。
 - **纯文档直推**：遵守根 AGENTS.md；文档、报告等非代码修改可直接提交并推送 main。只提交本次已授权的非代码文件，混入功能代码则改走代码 PR；先同步远端，同文件冲突时融合并保留双方有效内容，不 force push。
 - **push 防呆自检**（所有 push 前）：`git branch --show-current`（代码提交应在任务分支）+ `git diff --cached --name-only`（直推 main 的文档提交只含本次非代码文件）——任一不符立即中止。
 - 多 agent 并行时先读正式计划与 `docs/coordination/CLAIMS.md` 当前看板；ACTIVE 实现包不设全仓数量硬上限，同包协作者和 Issue 不另开项目任务。认领前核实依赖和 owner，登记精确写入范围并解决共享文件冲突；已有有效在途工作保留原 owner。

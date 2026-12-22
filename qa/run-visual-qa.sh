@@ -588,8 +588,8 @@ xdotool key --window "$window_id" e
 # drives this capture loop. R3: the tracked manifest is NEVER mutated by a
 # capture run (the byte-exact freshness gate node qa/derive-visual-families.js
 # --check must keep passing); capture progress is recorded in this lane's own
-# report artifacts and the PNGs are published to docs/archive/reports/screenshots/.
-manifest_path="$repository_root/docs/archive/reports/screenshots/visual-families-manifest.json"
+# report artifacts and the PNGs are published to docs/evidence/screenshots/.
+manifest_path="$repository_root/docs/evidence/screenshots/visual-families-manifest.json"
 [[ -f $manifest_path ]] || fail "Missing visual-family manifest: $manifest_path"
 families_report="$report_directory/t127h-visual-families.txt"
 : > "$families_report"
@@ -698,7 +698,7 @@ fi
 # then failed its missing-model/texture gate, so "the file exists" could not tell
 # a passing capture from a failed run. The attestation is written at the same
 # point, so only a run that reaches here can record a family as captured.
-publish_dir="$repository_root/docs/archive/reports/screenshots"
+publish_dir="$repository_root/docs/evidence/screenshots"
 attestation="$publish_dir/t127h-capture-attestation.json"
 # Stage into the run's own directory first. Nothing is written into the tracked
 # tree until the staged attestation has been validated by the derivation, so a
@@ -770,7 +770,7 @@ const doc = {
   generatedBy: 'qa/run-visual-qa.sh (publish step)',
   commit,
   note: 'One entry per family the lane captured in a PASSING run. Written only after every gate in run-visual-qa.sh passed, so a failed run cannot produce it. derive-visual-families.js marks a family captured only when an entry exists with status=passed, its representative still matches the derivation, and the published PNG still hashes to sha256.',
-  sha256Contract: 'Hash of the published PNG bytes in docs/archive/reports/screenshots/. Re-recording a family means re-running the lane and rewriting this file; it is never hand-edited.',
+  sha256Contract: 'Hash of the published PNG bytes in docs/evidence/screenshots/. Re-recording a family means re-running the lane and rewriting this file; it is never hand-edited.',
   // Recorded so the withdrawal itself survives regeneration: a reviewer diffing a
   // re-run against this file must see the decisions, not a silently shorter list.
   withdrawn: [...NOT_ATTESTABLE].sort().map(family => ({

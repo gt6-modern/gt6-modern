@@ -140,6 +140,23 @@ STALE: set[str] = set()
 stale_hits: list[tuple[str, int, str]] = []
 
 
+MIGRATION_ROW_RE = re.compile(r"^\| `(docs/[^`\s]+)` \| `(docs/[^`\s]+)` \|$")
+
+
+def check_migration_map(path: Path, rel: str):
+    """Every right-column target of a per-file mapping row must exist (exact case)."""
+    broken = []
+    for lineno, line in enumerate(path.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+        m = MIGRATION_ROW_RE.match(line.strip())
+        if not m:
+            continue
+        old_path, new_path = m.group(1), m.group(2)
+        target = path.parent.parent.parent / new_path  # repo root relative to docs/reference
+        if not exists_exact_case(target) or not target.exists():
+            broken.append((rel, lineno, f"{old_path} -> {new_path}", "migration map target missing"))
+    return broken
+
+
 def check_file(path: Path, rel: str, slugs_cache: dict[Path, set[str]]):
     broken = []
     for lineno, raw in iter_links(path):
@@ -162,9 +179,12 @@ def check_file(path: Path, rel: str, slugs_cache: dict[Path, set[str]]):
             frag_dec = urllib.parse.unquote(frag).lower()
             if frag_dec not in slugs_cache[resolved]:
                 broken.append((rel, lineno, raw, f"anchor not found: {frag}"))
-    # plain-text docs/ references (outside links already covered): verify they exist
-    # The migration map deliberately lists former paths in its left column.
+    # The migration map deliberately lists former paths in its left column, so the
+    # generic plain-text scan is skipped; instead every per-file row's RIGHT column
+    # must be a current, existing target. This is what catches a mapping row that
+    # points at a deleted or moved file (for example a removed stub page).
     if rel == "docs/reference/MIGRATION_MAP.md":
+        broken.extend(check_migration_map(path, rel))
         return broken
     text = strip_fences(path.read_text(encoding="utf-8", errors="replace"))
     for i, line in enumerate(text.splitlines(), 1):
