@@ -114,15 +114,16 @@ def exists_exact_case(path: Path) -> bool:
 
     Windows and macOS checkouts resolve ``COORDINATION/`` and ``coordination/``
     alike; GitHub Actions runs on a case-sensitive filesystem, so a link that
-    only works here would fail CI.  Walking the components makes the check
-    platform-independent.
+    only works here would fail CI.  The path is normalised lexically (never via
+    ``resolve()``/``realpath()``, which on Windows rebuilds the canonical case of
+    existing names) and every component is compared with ``os.listdir``.
     """
-    try:
-        resolved = path.resolve()
-    except OSError:
+    normalised = Path(os.path.normpath(os.path.join(os.getcwd(), str(path))))
+    parts = list(normalised.parts)
+    if not parts:
         return False
-    cur = Path(resolved.anchor)
-    for part in resolved.parts[1:]:
+    cur = Path(parts[0])
+    for part in parts[1:]:
         if not cur.is_dir():
             return False
         try:
@@ -221,6 +222,8 @@ def archive_broken(baseline: set[str]) -> list[str]:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=".")
+    ap.add_argument("--archive", action="store_true",
+                    help="also print confirmation that archive debt beyond the baseline is zero")
     ap.add_argument("--write-baseline", action="store_true",
                     help="rewrite archive baseline from the current archive tree")
     args = ap.parse_args()
