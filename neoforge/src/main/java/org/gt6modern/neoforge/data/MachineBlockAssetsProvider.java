@@ -746,11 +746,17 @@ public final class MachineBlockAssetsProvider implements DataProvider {
      * cryomixer 20571-20575, boxinator 20581-20585, unboxinator 20591-20595
      * and the single-machine rows coagulator 22000, generifier 22001, bath 22002,
      * fermenter 22003, autoclave 22004, melter 22010 (batch 10, final).
-     * crusher 20021-20024 is intentionally absent: those rows keep the T111
-     * dedicated crusher visual family.
+     *
+     * The four Crusher rows 20021-20024 are catalog shells of MultiTileEntityBasicMachine
+     * (Loader_MultiTileEntities.java:1300-1303, NBT_TEXTURE "crusher"); they are NOT the
+     * dedicated T111 kinetic_crusher block, which is a separate registration. Their art
+     * lives at machines/basicmachines/crusher in the pinned legacy tree and was imported
+     * into gt6modern:block/machine/crusher (see {@link #basicProcessingDirectory}).
      */
     private static final Map<Integer, String> BASIC_PROCESSING_TEXTURES = Map.ofEntries(
         Map.entry(20001, "oven"), Map.entry(20002, "oven"), Map.entry(20003, "oven"), Map.entry(20004, "oven"),
+        // Crusher 20021-20024: catalog shells whose imported art sits under machine/crusher, not basicmachines/crusher.
+        Map.entry(20021, "crusher"), Map.entry(20022, "crusher"), Map.entry(20023, "crusher"), Map.entry(20024, "crusher"),
         // Bumblelyzer 20541-20545 (MultiTileEntityBasicMachineElectric, machines/basicmachines/bumblelyzer).
         Map.entry(20541, "bumblelyzer"), Map.entry(20542, "bumblelyzer"), Map.entry(20543, "bumblelyzer"),
         Map.entry(20544, "bumblelyzer"), Map.entry(20545, "bumblelyzer"),
@@ -2773,13 +2779,24 @@ public final class MachineBlockAssetsProvider implements DataProvider {
     }
 
     /**
+     * Texture root of the legacy basicmachines family {@code texture}. Every other family
+     * lives at {@code machine/basicmachines/<name>/}; the four Crusher catalog shells reuse
+     * the already imported {@code machine/crusher/} set, which is byte-identical to the
+     * pinned {@code machines/basicmachines/crusher} art (D197; ASSET_PROVENANCE S9).
+     */
+    static String basicProcessingDirectory(String texture) {
+        return "crusher".equals(texture) ? "gt6modern:block/machine/crusher/" : "gt6modern:block/machine/basicmachines/" + texture + "/";
+    }
+
+    /**
      * Legacy basic-machine look (MultiTileEntityBasicMachine): colored base layer plus an
-     * overlay layer on every face. {@code active} swaps the static overlay for the animated
-     * overlay_active front/side strip. The legacy third layer overlay_running is not
-     * ported: D145 exposes exactly two presentation states.
+     * overlay layer on every face, rooted at {@link #basicProcessingDirectory(String)}.
+     * {@code active} swaps the static overlay for the animated overlay_active front/side
+     * strip. The legacy third layer overlay_running is not ported: D145 exposes exactly
+     * two presentation states.
      */
     private static JsonObject basicMachineJson(String texture, boolean active) {
-        String base = "gt6modern:block/machine/basicmachines/" + texture + "/";
+        String base = basicProcessingDirectory(texture);
         JsonObject root = new JsonObject();
         root.addProperty("render_type", "minecraft:cutout_mipped");
         JsonObject textures = new JsonObject();

@@ -10,6 +10,7 @@ import java.io.IOException;
 import org.gt6modern.core.machine.MachineCatalog;
 import org.gt6modern.core.machine.MachineCatalogEntry;
 import com.google.gson.JsonArray;
+import java.util.Map;
 import org.junit.jupiter.api.Test;
 
 class MachineBlockAssetsProviderTest {
@@ -971,6 +972,137 @@ class MachineBlockAssetsProviderTest {
                 }
             }
         }
+    }
+
+    /**
+     * D197: the four Crusher catalog shells 20021-20024 (MultiTileEntityBasicMachine, NBT_TEXTURE
+     * "crusher") are real placed blocks — B02 #824's survival recipe outputs 20021 — and used to
+     * fall through to the cube_all/iron_block placeholder because the T111 kinetic_crusher model
+     * was mistaken for their art. They must now draw the imported machine/crusher layers with
+     * the same facing x machine_state shape as every other basic_processing row, while every
+     * other row's model stays on machine/basicmachines/<family>/.
+     */
+    @Test
+    void crusherShellRowsUseImportedCrusherLayersInFacingStateShape() throws IOException {
+        String base = "gt6modern:block/machine/crusher/";
+        // facing -> y rotation of the north-authored model, and the face the model shows north.
+        var facingRotations = Map.of("north", 0, "east", 90, "south", 180, "west", 270);
+        // Named texture keys are the face names the model refers to (#front, #back, ...); the
+        // north face carries the legacy "front" layer, matching every basic_processing row.
+        var faceForSide = Map.of(
+            "north", "front", "south", "back", "west", "left", "east", "right", "up", "top", "down", "bottom");
+        int checked = 0;
+        for (int tail : new int[] {20021, 20022, 20023, 20024}) {
+            MachineCatalogEntry entry = MachineCatalog.loadDefault().getByLegacyId(tail).getFirst();
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath("gt6modern", entry.id().path());
+            assertEquals("MultiTileEntityBasicMachine", entry.legacyClass(), "catalog class of " + tail);
+            assertEquals("crusher", entry.texture(), "NBT_TEXTURE of " + tail);
+            assertTrue(MachineCatalog.loadDefault().getByLegacyId(tail).stream()
+                .anyMatch(e -> e.isModernRegistrationEligible()), "row " + tail + " is still delivered");
+            assertEquals("crusher", MachineBlockAssetsProvider.basicProcessingTexture(id), "family of " + tail);
+
+            // Blockstate: object-map variants for exactly four horizontal facings x two states.
+            String statePath = "assets/gt6modern/blockstates/machine/basic_processing/" + tail + ".json";
+            JsonObject state = generatedJson(statePath);
+            JsonObject variants = state.getAsJsonObject("variants");
+            assertEquals(8, variants.size(), "facing x machine_state variants of " + tail);
+            for (var facing : facingRotations.entrySet()) {
+                for (String mode : new String[] {"idle", "active"}) {
+                    JsonObject variant = variants.getAsJsonObject(
+                        "facing=" + facing.getKey() + ",machine_state=" + mode);
+                    assertTrue(variant != null, "missing variant " + facing.getKey() + "/" + mode + " of " + tail);
+                    assertEquals("gt6modern:block/machine/basic_processing/" + tail
+                        + ("active".equals(mode) ? "_active" : ""), variant.get("model").getAsString());
+                    assertEquals(facing.getValue(), variant.has("y") ? variant.get("y").getAsInt() : 0,
+                        "y rotation of " + facing.getKey());
+                }
+            }
+
+            // Models: cutout_mipped layered cube, tinted by nothing, idle overlay vs active overlay_active.
+            for (String mode : new String[] {"idle", "active"}) {
+                String suffix = "idle".equals(mode) ? "" : "_active";
+                String modelPath = "assets/gt6modern/models/block/machine/basic_processing/" + tail + suffix + ".json";
+                String raw = generatedText(modelPath);
+                assertTrue(!raw.contains("minecraft:block/iron_block"), "no placeholder in " + modelPath);
+                JsonObject model = generatedJson(modelPath);
+                assertEquals("minecraft:cutout_mipped", model.get("render_type").getAsString());
+                assertTrue(!model.has("parent"), "element model of " + modelPath);
+                JsonObject textures = model.getAsJsonObject("textures");
+                assertEquals(base + "colored/front", textures.get("particle").getAsString());
+                for (var face : faceForSide.entrySet()) {
+                    assertEquals(base + "colored/" + face.getValue(),
+                        textures.get(face.getValue()).getAsString(), "colored " + face.getValue() + " of " + modelPath);
+                    assertEquals(base + ("idle".equals(mode) ? "overlay/" : "overlay_active/") + face.getValue(),
+                        textures.get("overlay_" + face.getValue()).getAsString(),
+                        "overlay " + face.getValue() + " of " + modelPath);
+                }
+                assertEquals(13, textures.size(), "six colored, six overlay and particle in " + modelPath);
+                JsonArray elements = model.getAsJsonArray("elements");
+                assertEquals(2, elements.size(), "base + overlay cube in " + modelPath);
+                for (int pass = 0; pass < 2; pass++) {
+                    JsonObject element = elements.get(pass).getAsJsonObject();
+                    int[] from = {element.getAsJsonArray("from").get(0).getAsInt(),
+                        element.getAsJsonArray("from").get(1).getAsInt(),
+                        element.getAsJsonArray("from").get(2).getAsInt()};
+                    int[] to = {element.getAsJsonArray("to").get(0).getAsInt(),
+                        element.getAsJsonArray("to").get(1).getAsInt(),
+                        element.getAsJsonArray("to").get(2).getAsInt()};
+                    org.junit.jupiter.api.Assertions.assertArrayEquals(new int[] {0, 0, 0}, from,
+                        "full cube from in " + modelPath);
+                    org.junit.jupiter.api.Assertions.assertArrayEquals(new int[] {16, 16, 16}, to,
+                        "full cube to in " + modelPath);
+                    JsonObject faces = element.getAsJsonObject("faces");
+                    assertEquals(6, faces.size(), "six faces per pass in " + modelPath);
+                    for (String face : faceForSide.keySet()) {
+                        JsonObject value = faces.getAsJsonObject(face);
+                        // The element refers to its layer by name: north/south/up/down use the
+                        // face name; east takes the legacy "left" layer and west the "right" one.
+                        String layerRef = face.equals("north") ? "front" : face.equals("south") ? "back"
+                            : face.equals("up") ? "top" : face.equals("down") ? "bottom"
+                            : face.equals("east") ? "left" : "right";
+                        assertEquals("#" + (pass == 1 ? "overlay_" : "") + layerRef,
+                            value.get("texture").getAsString(), "face " + face + " pass " + pass + " of " + modelPath);
+                        assertEquals(face, value.get("cullface").getAsString(), "cullface " + face);
+                        // Legacy tints the colored layer with mRGBa, whose default is UNCOLORED (white):
+                        // no tint index here, matching every other basic_processing row.
+                        assertTrue(!value.has("tintindex"), "no tint on pass " + pass + " of " + modelPath);
+                    }
+                }
+                // Every referenced layer must be a packaged texture.
+                for (var texture : textures.entrySet()) {
+                    String ref = texture.getValue().getAsString();
+                    assertTrue(ref.startsWith(base), "layer under machine/crusher: " + ref);
+                    String png = "assets/gt6modern/textures/" + ref.substring("gt6modern:".length()) + ".png";
+                    assertTrue(getClass().getClassLoader().getResource(png) != null, "packaged layer " + png);
+                }
+            }
+
+            // Item model unchanged: still the idle block model, so the inventory icon is the static shell.
+            String itemPath = "assets/gt6modern/models/item/machine/basic_processing/" + tail + ".json";
+            assertEquals("gt6modern:block/machine/basic_processing/" + tail,
+                generatedJson(itemPath).get("parent").getAsString(), "item parent of " + tail);
+            checked++;
+        }
+        assertEquals(4, checked, "the four Crusher catalog shells");
+
+        // Every other basic_processing family keeps the basicmachines/<name>/ roots.
+        for (var sample : Map.of(20001, "oven", 20011, "shredder", 20111, "rollingmill", 22004, "autoclave").entrySet()) {
+            String dir = MachineBlockAssetsProvider.basicProcessingDirectory(sample.getValue());
+            assertEquals("gt6modern:block/machine/basicmachines/" + sample.getValue() + "/", dir);
+            JsonObject model = generatedJson("assets/gt6modern/models/block/machine/basic_processing/" + sample.getKey() + ".json");
+            assertEquals(dir + "colored/front", model.getAsJsonObject("textures").get("front").getAsString());
+        }
+    }
+
+    private static String generatedText(String resource) throws IOException {
+        try (var in = MachineBlockAssetsProviderTest.class.getClassLoader().getResourceAsStream(resource)) {
+            assertTrue(in != null, "missing generated resource " + resource);
+            return new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
+        }
+    }
+
+    private static JsonObject generatedJson(String resource) throws IOException {
+        return com.google.gson.JsonParser.parseString(generatedText(resource)).getAsJsonObject();
     }
 
     private static int[] ints(JsonArray array) {
