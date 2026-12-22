@@ -2,7 +2,7 @@
 
 本目录保存仍由 QA 工具维护的视觉族证据；与冻结归档不同，这里的清单会被确定性派生工具更新，截图在通过门禁的运行后发布。
 
-| 文件 | 生成/更新方式 |
+| 页面 | 负责内容（Owns） |
 | --- | --- |
 | [`visual-families-manifest.json`](visual-families-manifest.json) | `node qa/derive-visual-families.js` 从生成的 blockstates 确定性派生；`node qa/derive-visual-families.js --check` 做字节级新鲜度门禁（清单的 `policy` 文本嵌入本目录路径） |
 | `t127h-family-*.png` | `qa/run-visual-qa.sh` 在 Linux + Xvfb 车道通过所有门禁后发布；不得用旧截图或伪造清单 |

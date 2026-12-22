@@ -4,7 +4,7 @@
 
 ## 内容导航
 
-| 文档 / 文件 | 讲什么 |
+| 页面 | 负责内容（Owns） |
 | --- | --- |
 | [`ASSET_PROVENANCE.md`](ASSET_PROVENANCE.md) | 资产来源与许可总账：每一项导入/自绘资产的出处、可追溯路径与校验信息 |
 | [`MACHINE_VISUALS.md`](MACHINE_VISUALS.md) | 机器朝向、状态与必要的动态视觉 |

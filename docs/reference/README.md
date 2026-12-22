@@ -4,7 +4,7 @@
 
 ## 内容导航
 
-| 文档 | 讲什么 | 使用建议 |
+| 页面 | 负责内容（Owns） | 使用建议 |
 | --- | --- | --- |
 | [`DECISIONS.md`](DECISIONS.md) | 全部决策 `Dxxx` 与 Correction（单文件、编号稳定；`D130` 有历史重复编号，按原文保留） | 新决策取下一个编号追加；改动前先搜索既有决策 |
 | [`PARITY_MATRIX.md`](PARITY_MATRIX.md) | 领域行为验收状态矩阵 | 评估交付状态与缺口时读；只追加新证据或 `Correction` |

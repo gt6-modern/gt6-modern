@@ -4,7 +4,7 @@
 
 ## 内容导航
 
-| 文档 | 讲什么 |
+| 页面 | 负责内容（Owns） |
 | --- | --- |
 | [`BUILD_VERSIONS.md`](BUILD_VERSIONS.md) | 固定的构建版本与依赖基线（不要静默升级） |
 | [`CI.md`](CI.md) | GitHub Actions 工作流、`CI required` 合并门禁、本地等价命令与分支保护说明 |

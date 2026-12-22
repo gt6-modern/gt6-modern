@@ -4,7 +4,7 @@
 
 ## 内容导航
 
-| 文档 | 讲什么 |
+| 页面 | 负责内容（Owns） |
 | --- | --- |
 | [`ARCHITECTURE.md`](ARCHITECTURE.md) | 总体架构：`core` 纯 Java 21 领域逻辑与 `neoforge` 平台集成的边界 |
 | [`DOMAIN_MODEL.md`](DOMAIN_MODEL.md) | 领域术语与语义模型 |

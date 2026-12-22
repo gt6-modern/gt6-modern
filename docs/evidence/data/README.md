@@ -2,7 +2,7 @@
 
 本目录保存仍会被工具重新生成的证据数据表；与 `docs/evidence/data/` 的静态历史数据不同，这里的文件随工具运行更新。
 
-| 文件 | 生成工具与命令 | 消费者 / 校验 |
+| 页面 | 负责内容（Owns） | 消费者 / 校验 |
 | --- | --- | --- |
 | [`PXL-PIXEL-LOCK.tsv`](PXL-PIXEL-LOCK.tsv) | `tools/pxl/PxlPixelLock.java all` | `tools/pxl/VerifyPixelLock.java`、`PxlPixelLockTableTest` |
 | [`tint-targets.tsv`](tint-targets.tsv) | 同上 | PXL 管线交叉校验 |
