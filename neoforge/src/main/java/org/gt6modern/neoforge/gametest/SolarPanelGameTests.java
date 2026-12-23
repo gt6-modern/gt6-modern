@@ -80,24 +80,50 @@ public final class SolarPanelGameTests {
         BatteryBoxBlockEntity rearSink = (BatteryBoxBlockEntity) helper.getBlockEntity(rear);
         frontSink.itemHandler(null).insertItem(0, battery(0, 32_000), false);
         rearSink.itemHandler(null).insertItem(0, battery(0, 32_000), false);
+        // Observe the existing natural ticks without advancing the server or resampling the panel.
+        // Neighbor updates and skylight propagation need not become visible in the same tick.
+        var timeline = new java.util.ArrayList<String>();
+        java.util.function.Consumer<String> observe = phase -> {
+            var level = helper.getLevel();
+            var pos = helper.absolutePos(solarPos);
+            var state = solar.solarState();
+            timeline.add(phase + " gameTime=" + level.getGameTime()
+                + " observed=" + solar.observedServerTicks()
+                + " liveSky=" + level.canSeeSky(pos.above())
+                + " skyKnown=" + state.skyKnown() + " cachedSky=" + state.skyVisible()
+                + " roof=" + level.getBlockState(pos.above())
+                + " lastEmit=" + solar.lastEmittedUnits() + " frontStored=" + frontSink.energyStored()
+                + " rearStored=" + rearSink.energyStored());
+        };
+        observe.accept("placed");
+        for (int tick = 1; tick <= 6; tick++) {
+            final int scheduled = tick;
+            helper.runAtTickTime(tick, () -> observe.accept("scheduled-" + scheduled));
+        }
         helper.startSequence().thenIdle(2).thenExecute(() -> {
             if (frontSink.energyStored() != 16) throw new GameTestAssertException(
                 "front receiver did not receive solar EU: stored " + frontSink.energyStored()
                 + " lastEmit " + solar.lastEmittedUnits() + " offer " + solar.solarState().storedEnergy()
                 + " boxInput " + frontSink.inputPerPacket() + " boxMax " + frontSink.bufferMax()
                 + " day " + helper.getLevel().isDay() + " rain " + helper.getLevel().isRaining()
-                + " block " + helper.getLevel().getBlockState(helper.absolutePos(front)).getBlock());
-            if (rearSink.energyStored() != 0) throw new GameTestAssertException("roof neighbour absorbed solar EU");
-            if (solar.lastEmittedUnits() != 8) throw new GameTestAssertException("ticker did not record one 8 EU front dispatch");
-            if (solar.solarState().storedEnergy() != 0) throw new GameTestAssertException("successful front dispatch did not clear offer");
+                + " block " + helper.getLevel().getBlockState(helper.absolutePos(front)).getBlock()
+                + " timeline=" + timeline);
+            if (rearSink.energyStored() != 0) throw new GameTestAssertException("roof neighbour absorbed solar EU" + " timeline=" + timeline);
+            if (solar.lastEmittedUnits() != 8) throw new GameTestAssertException("ticker did not record one 8 EU front dispatch" + " timeline=" + timeline);
+            if (solar.solarState().storedEnergy() != 0) throw new GameTestAssertException("successful front dispatch did not clear offer" + " timeline=" + timeline);
+            observe.accept("before-roof");
             helper.setBlock(solarPos.above(), Blocks.STONE);
+            observe.accept("after-roof");
         }).thenIdle(2).thenExecute(() -> {
-            if (solar.solarState().storedEnergy() != 0) throw new GameTestAssertException("roof neighbour update did not immediately force zero output");
-            if (frontSink.energyStored() != 16) throw new GameTestAssertException("roofed panel leaked to front receiver");
-            if (rearSink.energyStored() != 0) throw new GameTestAssertException("roofed panel leaked to rear neighbour");
-            if (solar.lastEmittedUnits() != 0) throw new GameTestAssertException("roofed panel recorded an emit");
+            if (solar.solarState().storedEnergy() != 0) throw new GameTestAssertException("roof neighbour update did not immediately force zero output" + " timeline=" + timeline);
+            if (frontSink.energyStored() != 16) throw new GameTestAssertException("roofed panel leaked to front receiver" + " timeline=" + timeline);
+            if (rearSink.energyStored() != 0) throw new GameTestAssertException("roofed panel leaked to rear neighbour" + " timeline=" + timeline);
+            if (solar.lastEmittedUnits() != 0) throw new GameTestAssertException("roofed panel recorded an emit" + " timeline=" + timeline);
+            observe.accept("before-unroof");
             helper.setBlock(solarPos.above(), Blocks.AIR);
+            observe.accept("after-unroof");
         }).thenIdle(2).thenExecute(() -> {
+            observe.accept("restore-assertion");
             if (frontSink.energyStored() != 32) {
                 var level = helper.getLevel();
                 var pos = helper.absolutePos(solarPos);
@@ -124,10 +150,10 @@ public final class SolarPanelGameTests {
                     + " solarBlock=" + level.getBlockState(pos) + " roofBlock=" + level.getBlockState(pos.above())
                     + " frontBlock=" + level.getBlockState(frontPos) + " solarCurrent=" + (level.getBlockEntity(pos) == solar)
                     + " frontCurrent=" + (level.getBlockEntity(frontPos) == frontSink)
-                    + " ticking=" + level.isPositionEntityTicking(pos));
+                    + " ticking=" + level.isPositionEntityTicking(pos) + " timeline=" + timeline);
             }
-            if (rearSink.energyStored() != 0) throw new GameTestAssertException("unroofed panel leaked to rear neighbour");
-            if (solar.lastEmittedUnits() != 8) throw new GameTestAssertException("unroofed panel did not record an emit");
+            if (rearSink.energyStored() != 0) throw new GameTestAssertException("unroofed panel leaked to rear neighbour" + " timeline=" + timeline);
+            if (solar.lastEmittedUnits() != 8) throw new GameTestAssertException("unroofed panel did not record an emit" + " timeline=" + timeline);
         }).thenSucceed();
     }
 
