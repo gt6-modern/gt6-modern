@@ -34,7 +34,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_oreprocessing.java-247-c53-addrecipe1-d6dba60ce03b9622",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f08",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f08",
       "decision": "P12-F08/shared-handler-or-alternate-processing",
       "evidence": "These fixed rows are generic recycling, rock-output, hammer, or sifting handlers outside the reviewed P12-F02 profile expansion; P12-F08 retains ownership. Legacy call: loader_oreprocessing.java line 247 (RM.Mortar.addRecipe1).",
       "testEvidence": [
@@ -44,7 +44,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_oreprocessing.java-249-c53-addrecipe1-7d57529f1f5d8b9e",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f08",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f08",
       "decision": "P12-F08/shared-handler-or-alternate-processing",
       "evidence": "These fixed rows are generic recycling, rock-output, hammer, or sifting handlers outside the reviewed P12-F02 profile expansion; P12-F08 retains ownership. Legacy call: loader_oreprocessing.java line 249 (RM.Mortar.addRecipe1).",
       "testEvidence": [
@@ -54,7 +54,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_oreprocessing.java-290-c15-addrecipe1-35a5c6a4847ad4af",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "These fixed rows are melting, smelting, oilsand separation, canning, squeezing, or component decomposition; their primary chemical/fluid capability remains owned by P12-F03. Legacy call: loader_oreprocessing.java line 290 (RM.Melter.addRecipe1).",
       "testEvidence": [
@@ -64,7 +64,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_oreprocessing.java-291-c15-addrecipe1-e976cd790cc9fe5e",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "These fixed rows are melting, smelting, oilsand separation, canning, squeezing, or component decomposition; their primary chemical/fluid capability remains owned by P12-F03. Legacy call: loader_oreprocessing.java line 291 (RM.Smelter.addRecipe1).",
       "testEvidence": [
@@ -74,7 +74,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_oreprocessing.java-300-c18-addrecipe1-a4af6cef12cef21d",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "These fixed rows are melting, smelting, oilsand separation, canning, squeezing, or component decomposition; their primary chemical/fluid capability remains owned by P12-F03. Legacy call: loader_oreprocessing.java line 300 (RM.Centrifuge.addRecipe1).",
       "testEvidence": [
@@ -84,7 +84,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_oreprocessing.java-322-c15-addrecipe1-376d5dac921cba88",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f08",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f08",
       "decision": "P12-F08/shared-handler-or-alternate-processing",
       "evidence": "These fixed rows are generic recycling, rock-output, hammer, or sifting handlers outside the reviewed P12-F02 profile expansion; P12-F08 retains ownership. Legacy call: loader_oreprocessing.java line 322 (RM.Crusher.addRecipe1).",
       "testEvidence": [
@@ -94,7 +94,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_oreprocessing.java-323-c15-addrecipe1-84696287aa5caf57",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f08",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f08",
       "decision": "P12-F08/shared-handler-or-alternate-processing",
       "evidence": "These fixed rows are generic recycling, rock-output, hammer, or sifting handlers outside the reviewed P12-F02 profile expansion; P12-F08 retains ownership. Legacy call: loader_oreprocessing.java line 323 (RM.Hammer.addRecipe1).",
       "testEvidence": [
@@ -112,7 +112,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_oreprocessing.java-351-c46-addrecipe1-39ff21c4507509b8",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f08",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f08",
       "decision": "P12-F08/shared-handler-or-alternate-processing",
       "evidence": "These fixed rows are generic recycling, rock-output, hammer, or sifting handlers outside the reviewed P12-F02 profile expansion; P12-F08 retains ownership. Legacy call: loader_oreprocessing.java line 351 (RM.Sifting.addRecipe1).",
       "testEvidence": [
@@ -122,7 +122,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_oreprocessing.java-409-c15-addrecipe2-2a58bd2d0afdcec1",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "These fixed rows are melting, smelting, oilsand separation, canning, squeezing, or component decomposition; their primary chemical/fluid capability remains owned by P12-F03. Legacy call: loader_oreprocessing.java line 409 (RM.Canner.addRecipe2).",
       "testEvidence": [
@@ -132,7 +132,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_oreprocessing.java-411-c15-addrecipe1-9f9dd2e7fba83888",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "These fixed rows are melting, smelting, oilsand separation, canning, squeezing, or component decomposition; their primary chemical/fluid capability remains owned by P12-F03. Legacy call: loader_oreprocessing.java line 411 (RM.Canner.addRecipe1).",
       "testEvidence": [
@@ -142,7 +142,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_oreprocessing.java-416-c15-addrecipe1-ac700879135f1ef4",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "These fixed rows are melting, smelting, oilsand separation, canning, squeezing, or component decomposition; their primary chemical/fluid capability remains owned by P12-F03. Legacy call: loader_oreprocessing.java line 416 (RM.Canner.addRecipe1).",
       "testEvidence": [
@@ -152,7 +152,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_oreprocessing.java-418-c15-addrecipe1-eb0f2aedacbc382a",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "These fixed rows are melting, smelting, oilsand separation, canning, squeezing, or component decomposition; their primary chemical/fluid capability remains owned by P12-F03. Legacy call: loader_oreprocessing.java line 418 (RM.Canner.addRecipe1).",
       "testEvidence": [
@@ -162,7 +162,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_oreprocessing.java-441-c17-addrecipe1-108b453cbf59f78f",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "These fixed rows are melting, smelting, oilsand separation, canning, squeezing, or component decomposition; their primary chemical/fluid capability remains owned by P12-F03. Legacy call: loader_oreprocessing.java line 441 (RM.Squeezer.addRecipe1).",
       "testEvidence": [
@@ -172,7 +172,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_oreprocessing.java-474-c80-addrecipe-68e9fc116cef13ff",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "These fixed rows are melting, smelting, oilsand separation, canning, squeezing, or component decomposition; their primary chemical/fluid capability remains owned by P12-F03. Legacy call: loader_oreprocessing.java line 474 (mTargetRecipeMap.addRecipe).",
       "testEvidence": [
@@ -182,7 +182,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-100-c23-addrecipe1-6dfb06c2e9867937",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 100 (RM.Centrifuge.addRecipe1).",
       "testEvidence": [
@@ -192,7 +192,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-101-c23-addrecipe1-a151d097daf73ef1",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 101 (RM.Centrifuge.addRecipe1).",
       "testEvidence": [
@@ -202,7 +202,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-102-c23-addrecipe1-4eb9382e4f299196",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 102 (RM.Centrifuge.addRecipe1).",
       "testEvidence": [
@@ -212,7 +212,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-103-c23-addrecipe1-593d3bf7cc87defc",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 103 (RM.Centrifuge.addRecipe1).",
       "testEvidence": [
@@ -222,7 +222,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-104-c23-addrecipe1-e214bdefac0f6287",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 104 (RM.Centrifuge.addRecipe1).",
       "testEvidence": [
@@ -232,7 +232,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-105-c23-addrecipe1-1e5d7896d70132fe",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 105 (RM.Centrifuge.addRecipe1).",
       "testEvidence": [
@@ -242,7 +242,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-109-c10-addrecipe1-63bf36440525f565",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 109 (RM.Bath.addRecipe1).",
       "testEvidence": [
@@ -252,7 +252,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-110-c10-addrecipe1-ad6a57dbf71c4404",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 110 (RM.Bath.addRecipe1).",
       "testEvidence": [
@@ -262,7 +262,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-113-c10-addrecipe1-7e8d2d0df5c00fc8",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 113 (RM.Bath.addRecipe1).",
       "testEvidence": [
@@ -272,7 +272,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-114-c10-addrecipe1-d92198d1da9fac85",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 114 (RM.Bath.addRecipe1).",
       "testEvidence": [
@@ -282,7 +282,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-117-c10-addrecipe1-99a80493f7e33a95",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 117 (RM.Bath.addRecipe1).",
       "testEvidence": [
@@ -292,7 +292,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-118-c10-addrecipe1-51406aa3f34de469",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 118 (RM.Bath.addRecipe1).",
       "testEvidence": [
@@ -302,7 +302,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-121-c10-addrecipe1-57a4c840ffeb029b",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 121 (RM.Bath.addRecipe1).",
       "testEvidence": [
@@ -312,7 +312,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-122-c10-addrecipe1-e51047ebdeaea503",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 122 (RM.Bath.addRecipe1).",
       "testEvidence": [
@@ -322,7 +322,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-125-c10-addrecipe1-6e7b2d08cc8c6217",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 125 (RM.Bath.addRecipe1).",
       "testEvidence": [
@@ -332,7 +332,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-126-c10-addrecipe1-55b015a772581b43",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 126 (RM.Bath.addRecipe1).",
       "testEvidence": [
@@ -342,7 +342,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-129-c10-addrecipe1-92ffe6c267b39aa5",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 129 (RM.Bath.addRecipe1).",
       "testEvidence": [
@@ -352,7 +352,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-130-c10-addrecipe1-52bec64ffc30641d",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 130 (RM.Bath.addRecipe1).",
       "testEvidence": [
@@ -362,7 +362,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-133-c10-addrecipe1-904dc80eedc36d72",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 133 (RM.Bath.addRecipe1).",
       "testEvidence": [
@@ -372,7 +372,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-134-c10-addrecipe1-a729456771221dc5",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 134 (RM.Bath.addRecipe1).",
       "testEvidence": [
@@ -382,7 +382,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-137-c10-addrecipe1-afefb8fade9a517e",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 137 (RM.Bath.addRecipe1).",
       "testEvidence": [
@@ -392,7 +392,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-138-c10-addrecipe1-7cd5fa6c99624361",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 138 (RM.Bath.addRecipe1).",
       "testEvidence": [
@@ -402,7 +402,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-141-c10-addrecipe1-a69084afc15202f0",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 141 (RM.Bath.addRecipe1).",
       "testEvidence": [
@@ -412,7 +412,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-142-c10-addrecipe1-3a43ab17eeb245f5",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 142 (RM.Bath.addRecipe1).",
       "testEvidence": [
@@ -422,7 +422,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-145-c10-addrecipe1-832500837583c008",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 145 (RM.Bath.addRecipe1).",
       "testEvidence": [
@@ -432,7 +432,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-146-c10-addrecipe1-e39499aea216bb3b",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 146 (RM.Bath.addRecipe1).",
       "testEvidence": [
@@ -442,7 +442,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-149-c10-addrecipe1-e4a301cc4daa5863",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 149 (RM.Bath.addRecipe1).",
       "testEvidence": [
@@ -452,7 +452,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-150-c10-addrecipe1-e82925b4e7e43699",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 150 (RM.Bath.addRecipe1).",
       "testEvidence": [
@@ -462,7 +462,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-153-c10-addrecipe1-23092247d059889e",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 153 (RM.Bath.addRecipe1).",
       "testEvidence": [
@@ -472,7 +472,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-154-c10-addrecipe1-ebd4b36c8dbce627",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 154 (RM.Bath.addRecipe1).",
       "testEvidence": [
@@ -482,7 +482,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-157-c10-addrecipe1-f3961e1123a05249",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 157 (RM.Bath.addRecipe1).",
       "testEvidence": [
@@ -492,7 +492,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-158-c10-addrecipe1-d1c75323f35c1aaa",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 158 (RM.Bath.addRecipe1).",
       "testEvidence": [
@@ -502,7 +502,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-161-c10-addrecipe1-059570141d53a8bb",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 161 (RM.Bath.addRecipe1).",
       "testEvidence": [
@@ -512,7 +512,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-162-c10-addrecipe1-d08773706d0ced46",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 162 (RM.Bath.addRecipe1).",
       "testEvidence": [
@@ -522,7 +522,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-163-c10-addrecipe1-ce520dd214b6dbc7",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 163 (RM.Bath.addRecipe1).",
       "testEvidence": [
@@ -532,7 +532,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-164-c10-addrecipe1-f99591ebc9ed95a3",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 164 (RM.Bath.addRecipe1).",
       "testEvidence": [
@@ -542,7 +542,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-165-c10-addrecipe1-6aa8d9ef560bccdb",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 165 (RM.Bath.addRecipe1).",
       "testEvidence": [
@@ -552,7 +552,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-166-c10-addrecipe1-3e1e6536a91a99cb",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 166 (RM.Bath.addRecipe1).",
       "testEvidence": [
@@ -562,7 +562,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-168-c10-addrecipe1-628d7915a18aeeca",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 168 (RM.Bath.addRecipe1).",
       "testEvidence": [
@@ -572,7 +572,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-169-c10-addrecipe1-44f8d813a65c9761",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 169 (RM.Bath.addRecipe1).",
       "testEvidence": [
@@ -582,7 +582,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-170-c10-addrecipe1-014e9473453d2759",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 170 (RM.Bath.addRecipe1).",
       "testEvidence": [
@@ -592,7 +592,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-171-c10-addrecipe1-1ac94e81e735dd5e",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 171 (RM.Bath.addRecipe1).",
       "testEvidence": [
@@ -602,7 +602,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-175-c10-addrecipe1-dde7aa09bf87f8a6",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 175 (RM.Bath.addRecipe1).",
       "testEvidence": [
@@ -612,7 +612,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-176-c10-addrecipe1-1b043e14066b0a67",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 176 (RM.Bath.addRecipe1).",
       "testEvidence": [
@@ -622,7 +622,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-177-c10-addrecipe1-189017f3b5b3e029",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 177 (RM.Bath.addRecipe1).",
       "testEvidence": [
@@ -632,7 +632,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-180-c10-addrecipe1-63da586d8eb294f0",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 180 (RM.Bath.addRecipe1).",
       "testEvidence": [
@@ -642,7 +642,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-181-c10-addrecipe1-da034d15a7f737fd",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 181 (RM.Bath.addRecipe1).",
       "testEvidence": [
@@ -652,7 +652,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-182-c10-addrecipe1-8b1a5883129de90e",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 182 (RM.Bath.addRecipe1).",
       "testEvidence": [
@@ -662,7 +662,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-185-c10-addrecipe1-2e02aa137fdf7acf",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 185 (RM.Bath.addRecipe1).",
       "testEvidence": [
@@ -672,7 +672,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-186-c10-addrecipe1-a9bca58e3a79d312",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 186 (RM.Bath.addRecipe1).",
       "testEvidence": [
@@ -682,7 +682,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-187-c10-addrecipe1-6a86ebd54ec77822",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 187 (RM.Bath.addRecipe1).",
       "testEvidence": [
@@ -932,7 +932,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-224-c65-addrecipe1-da15dd4287e4508c",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f08",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f08",
       "decision": "P12-F08/shared-handler-or-alternate-processing",
       "evidence": "These fixed Sifting rows have a vanilla or GT-owned primary input and base-game output path. Optional bonus outputs do not make the whole recipe compatibility-only; P12-F08 retains shared-recipe ownership. Legacy call: loader_recipes_ores.java line 224 (RM.Sifting.addRecipe1).",
       "testEvidence": [
@@ -942,7 +942,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-225-c65-addrecipe1-cf9c4ca98371e227",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f08",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f08",
       "decision": "P12-F08/shared-handler-or-alternate-processing",
       "evidence": "These fixed Sifting rows have a vanilla or GT-owned primary input and base-game output path. Optional bonus outputs do not make the whole recipe compatibility-only; P12-F08 retains shared-recipe ownership. Legacy call: loader_recipes_ores.java line 225 (RM.Sifting.addRecipe1).",
       "testEvidence": [
@@ -1080,7 +1080,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-242-c65-addrecipe1-5cb9fbe94fae4504",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f08",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f08",
       "decision": "P12-F08/shared-handler-or-alternate-processing",
       "evidence": "These fixed Sifting rows have a vanilla or GT-owned primary input and base-game output path. Optional bonus outputs do not make the whole recipe compatibility-only; P12-F08 retains shared-recipe ownership. Legacy call: loader_recipes_ores.java line 242 (RM.Sifting.addRecipe1).",
       "testEvidence": [
@@ -1178,7 +1178,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-254-c65-addrecipe1-e4c6608124079637",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f08",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f08",
       "decision": "P12-F08/shared-handler-or-alternate-processing",
       "evidence": "These fixed Sifting rows have a vanilla or GT-owned primary input and base-game output path. Optional bonus outputs do not make the whole recipe compatibility-only; P12-F08 retains shared-recipe ownership. Legacy call: loader_recipes_ores.java line 254 (RM.Sifting.addRecipe1).",
       "testEvidence": [
@@ -1260,7 +1260,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-264-c65-addrecipe1-ace9a021dd14f810",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f08",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f08",
       "decision": "P12-F08/shared-handler-or-alternate-processing",
       "evidence": "These fixed Sifting rows have a vanilla or GT-owned primary input and base-game output path. Optional bonus outputs do not make the whole recipe compatibility-only; P12-F08 retains shared-recipe ownership. Legacy call: loader_recipes_ores.java line 264 (RM.Sifting.addRecipe1).",
       "testEvidence": [
@@ -1286,7 +1286,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-267-c65-addrecipe1-98430a5ca777baab",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f08",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f08",
       "decision": "P12-F08/shared-handler-or-alternate-processing",
       "evidence": "These fixed Sifting rows have a vanilla or GT-owned primary input and base-game output path. Optional bonus outputs do not make the whole recipe compatibility-only; P12-F08 retains shared-recipe ownership. Legacy call: loader_recipes_ores.java line 267 (RM.Sifting.addRecipe1).",
       "testEvidence": [
@@ -1320,7 +1320,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-271-c65-addrecipe1-24d961e47ccdc15f",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f08",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f08",
       "decision": "P12-F08/shared-handler-or-alternate-processing",
       "evidence": "These fixed Sifting rows have a vanilla or GT-owned primary input and base-game output path. Optional bonus outputs do not make the whole recipe compatibility-only; P12-F08 retains shared-recipe ownership. Legacy call: loader_recipes_ores.java line 271 (RM.Sifting.addRecipe1).",
       "testEvidence": [
@@ -1330,7 +1330,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-272-c26-addrecipe1-6d7baf6ef970c3f0",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f08",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f08",
       "decision": "P12-F08/shared-handler-or-alternate-processing",
       "evidence": "These fixed Sifting rows have a vanilla or GT-owned primary input and base-game output path. Optional bonus outputs do not make the whole recipe compatibility-only; P12-F08 retains shared-recipe ownership. Legacy call: loader_recipes_ores.java line 272 (RM.Sifting.addRecipe1).",
       "testEvidence": [
@@ -1340,7 +1340,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-273-c26-addrecipe1-31de7a25070d9529",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f08",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f08",
       "decision": "P12-F08/shared-handler-or-alternate-processing",
       "evidence": "These fixed Sifting rows have a vanilla or GT-owned primary input and base-game output path. Optional bonus outputs do not make the whole recipe compatibility-only; P12-F08 retains shared-recipe ownership. Legacy call: loader_recipes_ores.java line 273 (RM.Sifting.addRecipe1).",
       "testEvidence": [
@@ -1350,7 +1350,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-274-c26-addrecipe1-8cc172d167aa76dd",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f08",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f08",
       "decision": "P12-F08/shared-handler-or-alternate-processing",
       "evidence": "These fixed Sifting rows have a vanilla or GT-owned primary input and base-game output path. Optional bonus outputs do not make the whole recipe compatibility-only; P12-F08 retains shared-recipe ownership. Legacy call: loader_recipes_ores.java line 274 (RM.Sifting.addRecipe1).",
       "testEvidence": [
@@ -1400,7 +1400,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-284-c19-addrecipe1-2ed03e154cd81f26",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f08",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f08",
       "decision": "P12-F08/shared-handler-or-alternate-processing",
       "evidence": "These fixed rows are specialized sifting or alternate sand-processing recipes, not the P12-F02 primary ore-to-dust chain; the shared recipe migration package retains ownership. Legacy call: loader_recipes_ores.java line 284 (RM.Sifting.addRecipe1).",
       "testEvidence": [
@@ -1410,7 +1410,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-285-c19-addrecipe1-d54e9a72808d2572",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f08",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f08",
       "decision": "P12-F08/shared-handler-or-alternate-processing",
       "evidence": "These fixed rows are specialized sifting or alternate sand-processing recipes, not the P12-F02 primary ore-to-dust chain; the shared recipe migration package retains ownership. Legacy call: loader_recipes_ores.java line 285 (RM.Sifting.addRecipe1).",
       "testEvidence": [
@@ -1420,7 +1420,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-286-c19-addrecipe1-8030f2aafe18b06f",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f08",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f08",
       "decision": "P12-F08/shared-handler-or-alternate-processing",
       "evidence": "These fixed rows are specialized sifting or alternate sand-processing recipes, not the P12-F02 primary ore-to-dust chain; the shared recipe migration package retains ownership. Legacy call: loader_recipes_ores.java line 286 (RM.Sifting.addRecipe1).",
       "testEvidence": [
@@ -1430,7 +1430,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-287-c19-addrecipe1-5c8fae3ee49f7bb5",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f08",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f08",
       "decision": "P12-F08/shared-handler-or-alternate-processing",
       "evidence": "These fixed rows are specialized sifting or alternate sand-processing recipes, not the P12-F02 primary ore-to-dust chain; the shared recipe migration package retains ownership. Legacy call: loader_recipes_ores.java line 287 (RM.Sifting.addRecipe1).",
       "testEvidence": [
@@ -1440,7 +1440,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-288-c19-addrecipe1-5cf12049c024131a",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f08",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f08",
       "decision": "P12-F08/shared-handler-or-alternate-processing",
       "evidence": "These fixed rows are specialized sifting or alternate sand-processing recipes, not the P12-F02 primary ore-to-dust chain; the shared recipe migration package retains ownership. Legacy call: loader_recipes_ores.java line 288 (RM.Sifting.addRecipe1).",
       "testEvidence": [
@@ -1450,7 +1450,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-289-c19-addrecipe1-2c94297efcfca201",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f08",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f08",
       "decision": "P12-F08/shared-handler-or-alternate-processing",
       "evidence": "These fixed rows are specialized sifting or alternate sand-processing recipes, not the P12-F02 primary ore-to-dust chain; the shared recipe migration package retains ownership. Legacy call: loader_recipes_ores.java line 289 (RM.Sifting.addRecipe1).",
       "testEvidence": [
@@ -1460,7 +1460,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-292-c19-addrecipe1-7cccaf51b31b3030",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f08",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f08",
       "decision": "P12-F08/shared-handler-or-alternate-processing",
       "evidence": "These fixed rows are specialized sifting or alternate sand-processing recipes, not the P12-F02 primary ore-to-dust chain; the shared recipe migration package retains ownership. Legacy call: loader_recipes_ores.java line 292 (RM.Sifting.addRecipe1).",
       "testEvidence": [
@@ -1470,7 +1470,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-293-c19-addrecipe1-2a5a8c11ade71be3",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f08",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f08",
       "decision": "P12-F08/shared-handler-or-alternate-processing",
       "evidence": "These fixed rows are specialized sifting or alternate sand-processing recipes, not the P12-F02 primary ore-to-dust chain; the shared recipe migration package retains ownership. Legacy call: loader_recipes_ores.java line 293 (RM.Sifting.addRecipe1).",
       "testEvidence": [
@@ -1480,7 +1480,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-294-c19-addrecipe1-f6a23c23661be2d2",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f08",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f08",
       "decision": "P12-F08/shared-handler-or-alternate-processing",
       "evidence": "These fixed rows are specialized sifting or alternate sand-processing recipes, not the P12-F02 primary ore-to-dust chain; the shared recipe migration package retains ownership. Legacy call: loader_recipes_ores.java line 294 (RM.Sifting.addRecipe1).",
       "testEvidence": [
@@ -1490,7 +1490,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-295-c19-addrecipe1-858c9e7d7656fb55",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f08",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f08",
       "decision": "P12-F08/shared-handler-or-alternate-processing",
       "evidence": "These fixed rows are specialized sifting or alternate sand-processing recipes, not the P12-F02 primary ore-to-dust chain; the shared recipe migration package retains ownership. Legacy call: loader_recipes_ores.java line 295 (RM.Sifting.addRecipe1).",
       "testEvidence": [
@@ -1500,7 +1500,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-298-c19-addrecipe1-4cf9023d775e1d73",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f08",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f08",
       "decision": "P12-F08/shared-handler-or-alternate-processing",
       "evidence": "These fixed rows are specialized sifting or alternate sand-processing recipes, not the P12-F02 primary ore-to-dust chain; the shared recipe migration package retains ownership. Legacy call: loader_recipes_ores.java line 298 (RM.Sifting.addRecipe1).",
       "testEvidence": [
@@ -1510,7 +1510,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-299-c19-addrecipe1-270876427f4f8771",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f08",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f08",
       "decision": "P12-F08/shared-handler-or-alternate-processing",
       "evidence": "These fixed rows are specialized sifting or alternate sand-processing recipes, not the P12-F02 primary ore-to-dust chain; the shared recipe migration package retains ownership. Legacy call: loader_recipes_ores.java line 299 (RM.Sifting.addRecipe1).",
       "testEvidence": [
@@ -1520,7 +1520,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-300-c19-addrecipe1-fda99abfd3fe720c",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f08",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f08",
       "decision": "P12-F08/shared-handler-or-alternate-processing",
       "evidence": "These fixed rows are specialized sifting or alternate sand-processing recipes, not the P12-F02 primary ore-to-dust chain; the shared recipe migration package retains ownership. Legacy call: loader_recipes_ores.java line 300 (RM.Sifting.addRecipe1).",
       "testEvidence": [
@@ -1530,7 +1530,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-301-c19-addrecipe1-937e90e46e9bf8bd",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f08",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f08",
       "decision": "P12-F08/shared-handler-or-alternate-processing",
       "evidence": "These fixed rows are specialized sifting or alternate sand-processing recipes, not the P12-F02 primary ore-to-dust chain; the shared recipe migration package retains ownership. Legacy call: loader_recipes_ores.java line 301 (RM.Sifting.addRecipe1).",
       "testEvidence": [
@@ -1540,7 +1540,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-302-c19-addrecipe1-61e9e91f36e50877",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f08",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f08",
       "decision": "P12-F08/shared-handler-or-alternate-processing",
       "evidence": "These fixed rows are specialized sifting or alternate sand-processing recipes, not the P12-F02 primary ore-to-dust chain; the shared recipe migration package retains ownership. Legacy call: loader_recipes_ores.java line 302 (RM.Sifting.addRecipe1).",
       "testEvidence": [
@@ -1550,7 +1550,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-303-c19-addrecipe1-e3cf234af1d5438a",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f08",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f08",
       "decision": "P12-F08/shared-handler-or-alternate-processing",
       "evidence": "These fixed rows are specialized sifting or alternate sand-processing recipes, not the P12-F02 primary ore-to-dust chain; the shared recipe migration package retains ownership. Legacy call: loader_recipes_ores.java line 303 (RM.Sifting.addRecipe1).",
       "testEvidence": [
@@ -1560,7 +1560,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-304-c19-addrecipe1-4fcb6f27a9592602",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f08",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f08",
       "decision": "P12-F08/shared-handler-or-alternate-processing",
       "evidence": "These fixed rows are specialized sifting or alternate sand-processing recipes, not the P12-F02 primary ore-to-dust chain; the shared recipe migration package retains ownership. Legacy call: loader_recipes_ores.java line 304 (RM.Sifting.addRecipe1).",
       "testEvidence": [
@@ -1570,7 +1570,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-305-c19-addrecipe1-16fe8ef022789845",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f08",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f08",
       "decision": "P12-F08/shared-handler-or-alternate-processing",
       "evidence": "These fixed rows are specialized sifting or alternate sand-processing recipes, not the P12-F02 primary ore-to-dust chain; the shared recipe migration package retains ownership. Legacy call: loader_recipes_ores.java line 305 (RM.Sifting.addRecipe1).",
       "testEvidence": [
@@ -1580,7 +1580,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-306-c19-addrecipe1-411b71b8a530951a",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f08",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f08",
       "decision": "P12-F08/shared-handler-or-alternate-processing",
       "evidence": "These fixed rows are specialized sifting or alternate sand-processing recipes, not the P12-F02 primary ore-to-dust chain; the shared recipe migration package retains ownership. Legacy call: loader_recipes_ores.java line 306 (RM.Sifting.addRecipe1).",
       "testEvidence": [
@@ -1590,7 +1590,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-307-c19-addrecipe1-34cff8bf15b8555e",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f08",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f08",
       "decision": "P12-F08/shared-handler-or-alternate-processing",
       "evidence": "These fixed rows are specialized sifting or alternate sand-processing recipes, not the P12-F02 primary ore-to-dust chain; the shared recipe migration package retains ownership. Legacy call: loader_recipes_ores.java line 307 (RM.Sifting.addRecipe1).",
       "testEvidence": [
@@ -1600,7 +1600,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-308-c19-addrecipe1-e38cd8f4c8093a36",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f08",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f08",
       "decision": "P12-F08/shared-handler-or-alternate-processing",
       "evidence": "These fixed rows are specialized sifting or alternate sand-processing recipes, not the P12-F02 primary ore-to-dust chain; the shared recipe migration package retains ownership. Legacy call: loader_recipes_ores.java line 308 (RM.Sifting.addRecipe1).",
       "testEvidence": [
@@ -1610,7 +1610,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-309-c19-addrecipe1-8fd5dc345b45bd0a",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f08",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f08",
       "decision": "P12-F08/shared-handler-or-alternate-processing",
       "evidence": "These fixed rows are specialized sifting or alternate sand-processing recipes, not the P12-F02 primary ore-to-dust chain; the shared recipe migration package retains ownership. Legacy call: loader_recipes_ores.java line 309 (RM.Sifting.addRecipe1).",
       "testEvidence": [
@@ -1620,7 +1620,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-312-c23-addrecipe1-8707319e51e25e67",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f08",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f08",
       "decision": "P12-F08/shared-handler-or-alternate-processing",
       "evidence": "These fixed rows are specialized sifting or alternate sand-processing recipes, not the P12-F02 primary ore-to-dust chain; the shared recipe migration package retains ownership. Legacy call: loader_recipes_ores.java line 312 (RM.Sifting.addRecipe1).",
       "testEvidence": [
@@ -1630,7 +1630,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-313-c23-addrecipe1-dee55470dc279b70",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f08",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f08",
       "decision": "P12-F08/shared-handler-or-alternate-processing",
       "evidence": "These fixed rows are specialized sifting or alternate sand-processing recipes, not the P12-F02 primary ore-to-dust chain; the shared recipe migration package retains ownership. Legacy call: loader_recipes_ores.java line 313 (RM.MagneticSeparator.addRecipe1).",
       "testEvidence": [
@@ -1640,7 +1640,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-314-c23-addrecipe1-4ff9e8086e85a882",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f08",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f08",
       "decision": "P12-F08/shared-handler-or-alternate-processing",
       "evidence": "These fixed rows are specialized sifting or alternate sand-processing recipes, not the P12-F02 primary ore-to-dust chain; the shared recipe migration package retains ownership. Legacy call: loader_recipes_ores.java line 314 (RM.Centrifuge.addRecipe1).",
       "testEvidence": [
@@ -1650,7 +1650,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-315-c23-addrecipe1-aa1de9e0c5f332c5",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f08",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f08",
       "decision": "P12-F08/shared-handler-or-alternate-processing",
       "evidence": "These fixed rows are specialized sifting or alternate sand-processing recipes, not the P12-F02 primary ore-to-dust chain; the shared recipe migration package retains ownership. Legacy call: loader_recipes_ores.java line 315 (RM.Sifting.addRecipe1).",
       "testEvidence": [
@@ -1660,7 +1660,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-316-c23-addrecipe1-f5d4f02f6375d231",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f08",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f08",
       "decision": "P12-F08/shared-handler-or-alternate-processing",
       "evidence": "These fixed rows are specialized sifting or alternate sand-processing recipes, not the P12-F02 primary ore-to-dust chain; the shared recipe migration package retains ownership. Legacy call: loader_recipes_ores.java line 316 (RM.MagneticSeparator.addRecipe1).",
       "testEvidence": [
@@ -1670,7 +1670,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-317-c23-addrecipe1-63219b823be68d06",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f08",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f08",
       "decision": "P12-F08/shared-handler-or-alternate-processing",
       "evidence": "These fixed rows are specialized sifting or alternate sand-processing recipes, not the P12-F02 primary ore-to-dust chain; the shared recipe migration package retains ownership. Legacy call: loader_recipes_ores.java line 317 (RM.Centrifuge.addRecipe1).",
       "testEvidence": [
@@ -1680,7 +1680,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-318-c23-addrecipe1-823a32cd73fea872",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f08",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f08",
       "decision": "P12-F08/shared-handler-or-alternate-processing",
       "evidence": "These fixed rows are specialized sifting or alternate sand-processing recipes, not the P12-F02 primary ore-to-dust chain; the shared recipe migration package retains ownership. Legacy call: loader_recipes_ores.java line 318 (RM.Sifting.addRecipe1).",
       "testEvidence": [
@@ -1690,7 +1690,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-319-c23-addrecipe1-055eb938eb6e2fe9",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f08",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f08",
       "decision": "P12-F08/shared-handler-or-alternate-processing",
       "evidence": "These fixed rows are specialized sifting or alternate sand-processing recipes, not the P12-F02 primary ore-to-dust chain; the shared recipe migration package retains ownership. Legacy call: loader_recipes_ores.java line 319 (RM.MagneticSeparator.addRecipe1).",
       "testEvidence": [
@@ -1700,7 +1700,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-320-c23-addrecipe1-5e57adc0b18f5dd1",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f08",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f08",
       "decision": "P12-F08/shared-handler-or-alternate-processing",
       "evidence": "These fixed rows are specialized sifting or alternate sand-processing recipes, not the P12-F02 primary ore-to-dust chain; the shared recipe migration package retains ownership. Legacy call: loader_recipes_ores.java line 320 (RM.Centrifuge.addRecipe1).",
       "testEvidence": [
@@ -1782,7 +1782,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-334-c19-addrecipe1-7bea0d13f7bac5d1",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is isotope separation, smelting, mixing, lightning, or another chemical/material transformation outside P12-F02; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 334 (RM.Smelter.addRecipe1).",
       "testEvidence": [
@@ -1792,7 +1792,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-335-c19-addrecipe1-ef294c08067e0a35",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is isotope separation, smelting, mixing, lightning, or another chemical/material transformation outside P12-F02; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 335 (RM.Smelter.addRecipe1).",
       "testEvidence": [
@@ -1802,7 +1802,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-336-c19-addrecipe1-2ab84eba38948a37",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is isotope separation, smelting, mixing, lightning, or another chemical/material transformation outside P12-F02; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 336 (RM.Smelter.addRecipe1).",
       "testEvidence": [
@@ -1812,7 +1812,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-339-c19-addrecipe2-5d4aefa7b95b446e",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is isotope separation, smelting, mixing, lightning, or another chemical/material transformation outside P12-F02; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 339 (RM.Lightning.addRecipe2).",
       "testEvidence": [
@@ -1822,7 +1822,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-340-c19-addrecipe2-10c0bda4d30c817f",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is isotope separation, smelting, mixing, lightning, or another chemical/material transformation outside P12-F02; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 340 (RM.Lightning.addRecipe2).",
       "testEvidence": [
@@ -1832,7 +1832,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-341-c19-addrecipe2-78d15c042748a887",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is isotope separation, smelting, mixing, lightning, or another chemical/material transformation outside P12-F02; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 341 (RM.Nanofab.addRecipe2).",
       "testEvidence": [
@@ -1842,7 +1842,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-342-c19-addrecipe2-778273862a7a4bb4",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is isotope separation, smelting, mixing, lightning, or another chemical/material transformation outside P12-F02; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 342 (RM.Nanofab.addRecipe2).",
       "testEvidence": [
@@ -1852,7 +1852,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-343-c19-addrecipe2-cdd6ba048f737716",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is isotope separation, smelting, mixing, lightning, or another chemical/material transformation outside P12-F02; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 343 (RM.Nanofab.addRecipe2).",
       "testEvidence": [
@@ -1862,7 +1862,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-344-c19-addrecipe2-3623ce8e76b94828",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is isotope separation, smelting, mixing, lightning, or another chemical/material transformation outside P12-F02; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 344 (RM.Nanofab.addRecipe2).",
       "testEvidence": [
@@ -1872,7 +1872,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-347-c19-addrecipe2-ec683d2f3adda6a5",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is isotope separation, smelting, mixing, lightning, or another chemical/material transformation outside P12-F02; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 347 (RM.Mixer.addRecipe2).",
       "testEvidence": [
@@ -1882,7 +1882,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-348-c19-addrecipe2-3a20ca93ab044c64",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is isotope separation, smelting, mixing, lightning, or another chemical/material transformation outside P12-F02; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 348 (RM.Mixer.addRecipe2).",
       "testEvidence": [
@@ -1892,7 +1892,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-349-c19-addrecipe2-033c32c1820a15af",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is isotope separation, smelting, mixing, lightning, or another chemical/material transformation outside P12-F02; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 349 (RM.Mixer.addRecipe2).",
       "testEvidence": [
@@ -1902,7 +1902,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-350-c19-addrecipe2-d00e7532be26e649",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is isotope separation, smelting, mixing, lightning, or another chemical/material transformation outside P12-F02; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 350 (RM.Mixer.addRecipe2).",
       "testEvidence": [
@@ -1912,7 +1912,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-351-c19-addrecipe2-f9bb54fca427dbbb",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is isotope separation, smelting, mixing, lightning, or another chemical/material transformation outside P12-F02; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 351 (RM.Mixer.addRecipe2).",
       "testEvidence": [
@@ -1922,7 +1922,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-352-c19-addrecipe2-e40b59e7f13feb36",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is isotope separation, smelting, mixing, lightning, or another chemical/material transformation outside P12-F02; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 352 (RM.Mixer.addRecipe2).",
       "testEvidence": [
@@ -1932,7 +1932,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-353-c19-addrecipe2-936cddae57b516e0",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is isotope separation, smelting, mixing, lightning, or another chemical/material transformation outside P12-F02; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 353 (RM.Mixer.addRecipe2).",
       "testEvidence": [
@@ -1942,7 +1942,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-354-c19-addrecipe2-5c5de24ea340735e",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is isotope separation, smelting, mixing, lightning, or another chemical/material transformation outside P12-F02; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 354 (RM.Mixer.addRecipe2).",
       "testEvidence": [
@@ -1952,7 +1952,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-355-c19-addrecipe2-86a381a7c4d77fea",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is isotope separation, smelting, mixing, lightning, or another chemical/material transformation outside P12-F02; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 355 (RM.Mixer.addRecipe2).",
       "testEvidence": [
@@ -1962,7 +1962,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-356-c19-addrecipe2-2e85f3a690ce8cdb",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is isotope separation, smelting, mixing, lightning, or another chemical/material transformation outside P12-F02; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 356 (RM.Mixer.addRecipe2).",
       "testEvidence": [
@@ -1972,7 +1972,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-357-c19-addrecipe2-c2c18beb9e602365",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is isotope separation, smelting, mixing, lightning, or another chemical/material transformation outside P12-F02; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 357 (RM.Mixer.addRecipe2).",
       "testEvidence": [
@@ -1982,7 +1982,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-358-c19-addrecipe2-59d7ea128a61906f",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is isotope separation, smelting, mixing, lightning, or another chemical/material transformation outside P12-F02; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 358 (RM.Mixer.addRecipe2).",
       "testEvidence": [
@@ -1992,7 +1992,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-361-c19-addrecipe1-35a4f2c86989f093",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is isotope separation, smelting, mixing, lightning, or another chemical/material transformation outside P12-F02; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 361 (RM.Centrifuge.addRecipe1).",
       "testEvidence": [
@@ -2002,7 +2002,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-362-c19-addrecipe1-98538ea661ab5924",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is isotope separation, smelting, mixing, lightning, or another chemical/material transformation outside P12-F02; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 362 (RM.Centrifuge.addRecipe1).",
       "testEvidence": [
@@ -2012,7 +2012,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-363-c19-addrecipe1-6fca98fdfc8bf27c",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is isotope separation, smelting, mixing, lightning, or another chemical/material transformation outside P12-F02; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 363 (RM.Centrifuge.addRecipe1).",
       "testEvidence": [
@@ -2022,7 +2022,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-364-c19-addrecipe1-733391238c6d273d",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is isotope separation, smelting, mixing, lightning, or another chemical/material transformation outside P12-F02; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 364 (RM.Centrifuge.addRecipe1).",
       "testEvidence": [
@@ -2032,7 +2032,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-365-c19-addrecipe1-f0bf00d584ec2c2e",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is isotope separation, smelting, mixing, lightning, or another chemical/material transformation outside P12-F02; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 365 (RM.Centrifuge.addRecipe1).",
       "testEvidence": [
@@ -2042,7 +2042,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-366-c19-addrecipe1-18b0452ab079a38e",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is isotope separation, smelting, mixing, lightning, or another chemical/material transformation outside P12-F02; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 366 (RM.Centrifuge.addRecipe1).",
       "testEvidence": [
@@ -2052,7 +2052,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-367-c19-addrecipe1-0eaa0a5f3e344a4a",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is isotope separation, smelting, mixing, lightning, or another chemical/material transformation outside P12-F02; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 367 (RM.Centrifuge.addRecipe1).",
       "testEvidence": [
@@ -2062,7 +2062,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-368-c19-addrecipe1-e44d581ddbcb8c1e",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is isotope separation, smelting, mixing, lightning, or another chemical/material transformation outside P12-F02; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 368 (RM.Centrifuge.addRecipe1).",
       "testEvidence": [
@@ -2072,7 +2072,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-369-c19-addrecipe1-5f0e8dd9723e74ce",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is isotope separation, smelting, mixing, lightning, or another chemical/material transformation outside P12-F02; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 369 (RM.Centrifuge.addRecipe1).",
       "testEvidence": [
@@ -2082,7 +2082,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-370-c19-addrecipe1-bd84e4b7fb923728",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is isotope separation, smelting, mixing, lightning, or another chemical/material transformation outside P12-F02; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 370 (RM.Centrifuge.addRecipe1).",
       "testEvidence": [
@@ -2092,7 +2092,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-372-c19-addrecipe1-5e85def8c5f2be39",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is isotope separation, smelting, mixing, lightning, or another chemical/material transformation outside P12-F02; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 372 (RM.Centrifuge.addRecipe1).",
       "testEvidence": [
@@ -2102,7 +2102,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-373-c19-addrecipe1-01b0ff1fb19f99e4",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is isotope separation, smelting, mixing, lightning, or another chemical/material transformation outside P12-F02; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 373 (RM.Centrifuge.addRecipe1).",
       "testEvidence": [
@@ -2112,7 +2112,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-375-c19-addrecipe1-bf8f9e7722b0c9ec",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is isotope separation, smelting, mixing, lightning, or another chemical/material transformation outside P12-F02; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 375 (RM.Centrifuge.addRecipe1).",
       "testEvidence": [
@@ -2122,7 +2122,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-376-c19-addrecipe1-e586812c471c7b71",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is isotope separation, smelting, mixing, lightning, or another chemical/material transformation outside P12-F02; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 376 (RM.Centrifuge.addRecipe1).",
       "testEvidence": [
@@ -2132,7 +2132,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-377-c19-addrecipe1-cad2b7bb9b2e689f",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is isotope separation, smelting, mixing, lightning, or another chemical/material transformation outside P12-F02; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 377 (RM.Centrifuge.addRecipe1).",
       "testEvidence": [
@@ -2142,7 +2142,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-378-c19-addrecipe1-92e331e07eb6c815",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is isotope separation, smelting, mixing, lightning, or another chemical/material transformation outside P12-F02; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 378 (RM.Centrifuge.addRecipe1).",
       "testEvidence": [
@@ -2152,7 +2152,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-379-c19-addrecipe1-fa8a3e15eded1ad4",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is isotope separation, smelting, mixing, lightning, or another chemical/material transformation outside P12-F02; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 379 (RM.Centrifuge.addRecipe1).",
       "testEvidence": [
@@ -2162,7 +2162,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-380-c19-addrecipe1-bd28f426a1fb6a94",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is isotope separation, smelting, mixing, lightning, or another chemical/material transformation outside P12-F02; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 380 (RM.Centrifuge.addRecipe1).",
       "testEvidence": [
@@ -2227,7 +2227,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-43-c23-addrecipe1-96306c96984c314b",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 43 (RM.Centrifuge.addRecipe1).",
       "testEvidence": [
@@ -2314,7 +2314,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-455-c25-addrecipe1-1a7c1bab5ac5d9ed",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f08",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f08",
       "decision": "P12-F08/shared-handler-or-alternate-processing",
       "evidence": "Magnetic-separator and gem-sifting alternatives are explicitly outside the P12-F02 primary chain and remain with the shared recipe migration package. Legacy call: loader_recipes_ores.java line 455 (RM.MagneticSeparator.addRecipe1).",
       "testEvidence": [
@@ -2324,7 +2324,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-456-c25-addrecipe1-5f89a17ea4054346",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f08",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f08",
       "decision": "P12-F08/shared-handler-or-alternate-processing",
       "evidence": "Magnetic-separator and gem-sifting alternatives are explicitly outside the P12-F02 primary chain and remain with the shared recipe migration package. Legacy call: loader_recipes_ores.java line 456 (RM.MagneticSeparator.addRecipe1).",
       "testEvidence": [
@@ -2334,7 +2334,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-46-c23-addrecipe1-e743e8ea82c2f978",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 46 (RM.Mixer.addRecipe1).",
       "testEvidence": [
@@ -2344,7 +2344,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-460-c15-addrecipe1-7727024c3c6ea9fc",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f08",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f08",
       "decision": "P12-F08/shared-handler-or-alternate-processing",
       "evidence": "Magnetic-separator and gem-sifting alternatives are explicitly outside the P12-F02 primary chain and remain with the shared recipe migration package. Legacy call: loader_recipes_ores.java line 460 (RM.Sifting.addRecipe1).",
       "testEvidence": [
@@ -2354,7 +2354,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-461-c15-addrecipe1-4e8ab6f518d0fa04",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f08",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f08",
       "decision": "P12-F08/shared-handler-or-alternate-processing",
       "evidence": "Magnetic-separator and gem-sifting alternatives are explicitly outside the P12-F02 primary chain and remain with the shared recipe migration package. Legacy call: loader_recipes_ores.java line 461 (RM.Sifting.addRecipe1).",
       "testEvidence": [
@@ -2375,7 +2375,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-47-c23-addrecipe1-25cae569c3d0db74",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 47 (RM.Mixer.addRecipe1).",
       "testEvidence": [
@@ -2396,7 +2396,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-480-c21-addrecipe1-02485aaf9f7b72a9",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "Steam and wax cracking is a chemical-fluid route owned by P12-F03, not the P12-F02 mechanical ore chain. Legacy call: loader_recipes_ores.java line 480 (RM.SteamCracking.addRecipe1).",
       "testEvidence": [
@@ -2406,7 +2406,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-481-c21-addrecipe1-90320245ca245de1",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "Steam and wax cracking is a chemical-fluid route owned by P12-F03, not the P12-F02 mechanical ore chain. Legacy call: loader_recipes_ores.java line 481 (RM.SteamCracking.addRecipe1).",
       "testEvidence": [
@@ -2416,7 +2416,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-49-c23-addrecipe0-eb550738730ce320",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 49 (RM.Drying.addRecipe0).",
       "testEvidence": [
@@ -2426,7 +2426,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-50-c23-addrecipe0-ca585384379fb338",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 50 (RM.Centrifuge.addRecipe0).",
       "testEvidence": [
@@ -2436,7 +2436,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-51-c23-addrecipe1-f78d6c7e71c2129c",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 51 (RM.MagneticSeparator.addRecipe1).",
       "testEvidence": [
@@ -2446,7 +2446,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-52-c23-addrecipe1-632691464a5a34b4",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 52 (RM.MagneticSeparator.addRecipe1).",
       "testEvidence": [
@@ -2456,7 +2456,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-53-c23-addrecipe1-230c29f8867f86c8",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 53 (RM.MagneticSeparator.addRecipe1).",
       "testEvidence": [
@@ -2466,7 +2466,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-54-c23-addrecipe1-f60930d8a96c8a10",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 54 (RM.MagneticSeparator.addRecipe1).",
       "testEvidence": [
@@ -2476,7 +2476,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-56-c23-addrecipe1-0478746fbba3976f",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 56 (RM.Centrifuge.addRecipe1).",
       "testEvidence": [
@@ -2486,7 +2486,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-57-c23-addrecipe1-3a6fbf44483fd239",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 57 (RM.Centrifuge.addRecipe1).",
       "testEvidence": [
@@ -2496,7 +2496,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-58-c23-addrecipe1-e45f31070165f039",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 58 (RM.MagneticSeparator.addRecipe1).",
       "testEvidence": [
@@ -2506,7 +2506,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-59-c23-addrecipe1-fc8c9f7dd7a897a3",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 59 (RM.MagneticSeparator.addRecipe1).",
       "testEvidence": [
@@ -2516,7 +2516,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-61-c23-addrecipe1-2191d0a9df3d7611",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 61 (RM.MagneticSeparator.addRecipe1).",
       "testEvidence": [
@@ -2526,7 +2526,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-62-c23-addrecipe1-fc4cc9e4c5023b20",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 62 (RM.MagneticSeparator.addRecipe1).",
       "testEvidence": [
@@ -2536,7 +2536,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-63-c23-addrecipe1-f04342279ed1ff1d",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 63 (RM.MagneticSeparator.addRecipe1).",
       "testEvidence": [
@@ -2546,7 +2546,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-64-c23-addrecipe1-58b7d93461ef7637",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 64 (RM.MagneticSeparator.addRecipe1).",
       "testEvidence": [
@@ -2556,7 +2556,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-67-c23-addrecipe1-7247535478fe87b9",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 67 (RM.Drying.addRecipe1).",
       "testEvidence": [
@@ -2566,7 +2566,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-68-c23-addrecipe1-7726c1c21f29f979",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 68 (RM.Drying.addRecipe1).",
       "testEvidence": [
@@ -2576,7 +2576,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-70-c23-addrecipe1-82e770e102b14ffa",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 70 (RM.Centrifuge.addRecipe1).",
       "testEvidence": [
@@ -2586,7 +2586,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-71-c23-addrecipe1-54d84cbccf72fcf0",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 71 (RM.Centrifuge.addRecipe1).",
       "testEvidence": [
@@ -2596,7 +2596,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-72-c23-addrecipe1-6043d7c7818ca652",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 72 (RM.Centrifuge.addRecipe1).",
       "testEvidence": [
@@ -2606,7 +2606,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-73-c23-addrecipe1-c1827b02c9f4f3d8",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 73 (RM.Centrifuge.addRecipe1).",
       "testEvidence": [
@@ -2616,7 +2616,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-74-c23-addrecipe1-d56cb512e96803bd",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 74 (RM.Centrifuge.addRecipe1).",
       "testEvidence": [
@@ -2626,7 +2626,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-76-c23-addrecipe1-04d8206fb5a05715",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 76 (RM.Centrifuge.addRecipe1).",
       "testEvidence": [
@@ -2636,7 +2636,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-77-c23-addrecipe1-39de4716693a8ab3",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 77 (RM.Centrifuge.addRecipe1).",
       "testEvidence": [
@@ -2646,7 +2646,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-78-c23-addrecipe1-27d399da4d74175b",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 78 (RM.Centrifuge.addRecipe1).",
       "testEvidence": [
@@ -2656,7 +2656,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-79-c23-addrecipe1-94101454b9d7cc35",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 79 (RM.Centrifuge.addRecipe1).",
       "testEvidence": [
@@ -2666,7 +2666,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-80-c23-addrecipe1-9879e7395aa05516",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 80 (RM.Centrifuge.addRecipe1).",
       "testEvidence": [
@@ -2676,7 +2676,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-82-c23-addrecipe0-e1e77e32f3b78d6f",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 82 (RM.Centrifuge.addRecipe0).",
       "testEvidence": [
@@ -2686,7 +2686,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-83-c23-addrecipe0-a67cd64a566943e6",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 83 (RM.Centrifuge.addRecipe0).",
       "testEvidence": [
@@ -2696,7 +2696,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-85-c23-addrecipe0-1e979894671b8ca4",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 85 (RM.Centrifuge.addRecipe0).",
       "testEvidence": [
@@ -2706,7 +2706,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-87-c23-addrecipe1-44da2ba4635a8b14",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 87 (RM.Centrifuge.addRecipe1).",
       "testEvidence": [
@@ -2716,7 +2716,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-89-c23-addrecipe1-7b8678f415803334",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 89 (RM.Centrifuge.addRecipe1).",
       "testEvidence": [
@@ -2726,7 +2726,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-90-c23-addrecipe1-6092a21fb1a05d84",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 90 (RM.Centrifuge.addRecipe1).",
       "testEvidence": [
@@ -2736,7 +2736,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-91-c23-addrecipe1-aa66943a17348062",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 91 (RM.Centrifuge.addRecipe1).",
       "testEvidence": [
@@ -2746,7 +2746,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-92-c23-addrecipe1-6409c126aff9650c",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 92 (RM.Centrifuge.addRecipe1).",
       "testEvidence": [
@@ -2756,7 +2756,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-93-c23-addrecipe1-7d390e8c5470386e",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 93 (RM.Centrifuge.addRecipe1).",
       "testEvidence": [
@@ -2766,7 +2766,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-94-c23-addrecipe1-e455b9bba2dfab11",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 94 (RM.Centrifuge.addRecipe1).",
       "testEvidence": [
@@ -2776,7 +2776,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-95-c23-addrecipe1-53a103e1b8afc52e",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 95 (RM.Centrifuge.addRecipe1).",
       "testEvidence": [
@@ -2786,7 +2786,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-96-c23-addrecipe1-4787a8a70dcf070b",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 96 (RM.Centrifuge.addRecipe1).",
       "testEvidence": [
@@ -2796,7 +2796,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-97-c23-addrecipe1-553b76e04edc1e54",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 97 (RM.Centrifuge.addRecipe1).",
       "testEvidence": [
@@ -2806,7 +2806,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-98-c23-addrecipe1-4ed3a44990c56d14",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 98 (RM.Centrifuge.addRecipe1).",
       "testEvidence": [
@@ -2816,7 +2816,7 @@
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-99-c23-addrecipe1-fa1abe91e24fb0d1",
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f03",
+      "target": "docs/archive/plans/PHASE12-capability-packages.md#p12-f03",
       "decision": "P12-F03/chemical-and-fluid-processing",
       "evidence": "The primary capability is static chemical, thermal, fluid, or material processing outside the P12-F02 ore-chain package; P12-F03 retains ownership. Legacy call: loader_recipes_ores.java line 99 (RM.Centrifuge.addRecipe1).",
       "testEvidence": [

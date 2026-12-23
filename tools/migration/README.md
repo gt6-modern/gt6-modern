@@ -50,7 +50,7 @@ validation:
 
 The first batch emits 20 pure-core materials, 100 valid material/form items,
 four already-reviewed Crusher definitions, presentation mappings and the
-translation/content QA reports documented in `docs/topics/BULK_MIGRATION.md`.
+translation/content QA reports documented in `docs/guides/BULK_MIGRATION.md`.
 Generation is deterministic and exact verification is part of root `check`.
 
 ## T127F progression reachability

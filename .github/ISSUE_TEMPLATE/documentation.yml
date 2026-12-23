@@ -1,0 +1,24 @@
+name: Documentation
+description: Report unclear, stale or incorrect documentation
+title: "[Docs] "
+labels: ["documentation"]
+body:
+  - type: markdown
+    attributes:
+      value: "Please search existing issues first. Documentation lives under docs/; see docs/README.md."
+
+  - type: input
+    id: location
+    attributes:
+      label: Page or section
+      description: File path and heading or line.
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem and suggested correction
+      description: What is wrong or missing, and what should it say instead?
+    validations:
+      required: true

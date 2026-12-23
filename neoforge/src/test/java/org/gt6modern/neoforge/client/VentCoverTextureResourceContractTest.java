@@ -24,7 +24,7 @@ class VentCoverTextureResourceContractTest {
             {"back", "3a9ee5f389dda29955f504ccea94ba002b2d6c59ae9981d340e17727e59f89c9"},
             {"sides", "0256a6939c3593ee24eff57651ab94ea8120e4bfebbb71d69a3132c3cc330689"}
         };
-        String provenance = Files.readString(root.resolve("docs/topics/ASSET_PROVENANCE.md"));
+        String provenance = Files.readString(root.resolve("docs/assets/ASSET_PROVENANCE.md"));
         for (String[] file : files) {
             Path path = root.resolve("neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/cover/vent/" + file[0] + ".png");
             assertEquals(file[1], HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(path))));

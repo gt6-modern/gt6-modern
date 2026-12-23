@@ -8,7 +8,7 @@ import java.nio.file.Path;
 /**
  * Skips tests that re-read the read-only legacy-reference sources when those
  * sources are not available (e.g. CI without submodule checkout, see
- * docs/DECISIONS.md D129). Tests verifying only tracked generated artifacts
+ * docs/reference/DECISIONS.md D129). Tests verifying only tracked generated artifacts
  * must NOT use this guard.
  */
 public final class LegacyReferenceAvailability {

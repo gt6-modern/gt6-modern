@@ -46,7 +46,7 @@ import org.gt6modern.neoforge.registration.Gt6Blocks;
  * a drone family (count = the offspring gene) of the site species plus the species'
  * comb, all carrying environment-driven random genes. The legacy paint color is a
  * cosmetic of the old paintable multitileentity and is intentionally not persisted
- * (see {@code docs/DECISIONS.md}).</p>
+ * (see {@code docs/reference/DECISIONS.md}).</p>
  */
 public final class BumbleHiveFeature extends Feature<NoneFeatureConfiguration> {
 

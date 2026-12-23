@@ -7,7 +7,7 @@
   "domain": "T128 source audit for Loader_Recipes_Food.java: one proven fluid-only slice runs in the D085/T127H dedicated food sub-batch; all other source keys remain UNREVIEWED",
   "reviewedBatch": "migration/reviewed/batch-007-food-fluids.json",
   "catalog": "migration/generated/recipe-catalog.json",
-  "auditReport": "docs/reports/T128_RCP_SRC_FOOD_REPORT_2026-08-31.zh_CN.md",
+  "auditReport": "docs/archive/reports/T128_RCP_SRC_FOOD_REPORT_2026-08-31.zh_CN.md",
   "decisionSummary": {
     "T127H-FOOD/migrated-coffee-fluid-slice": 1
   },

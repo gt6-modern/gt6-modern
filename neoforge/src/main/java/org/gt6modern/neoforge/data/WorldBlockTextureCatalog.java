@@ -8,7 +8,7 @@ import java.util.Map;
  * P12-H02 C1-second (T-H02-20): world-block texture replacements. Each entry
  * maps a standalone catalog block to an exact byte-identical copy of the
  * pinned legacy {@code iconsets} texture (CC0, non-logo); per-file SHA-256
- * values are recorded in docs/topics/ASSET_PROVENANCE.md.
+ * values are recorded in docs/assets/ASSET_PROVENANCE.md.
  */
 public final class WorldBlockTextureCatalog {
     private static final Map<String, String> LEGACY_SOURCES = Map.ofEntries(

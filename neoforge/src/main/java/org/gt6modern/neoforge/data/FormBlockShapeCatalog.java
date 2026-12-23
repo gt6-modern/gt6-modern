@@ -11,7 +11,7 @@ import org.gt6modern.core.Gt6ModernCore;
  * P12-H02 C1-first (T-H02-17): maps content-catalog form block paths with a
  * direct legacy METALLIC shape match to the exact imported CC0 texture.
  * Zero-modification copies from the pinned legacy revision; every imported
- * file carries its SHA-256 in docs/topics/ASSET_PROVENANCE.md.
+ * file carries its SHA-256 in docs/assets/ASSET_PROVENANCE.md.
  */
 public final class FormBlockShapeCatalog {
     private static final Map<String, String> LEGACY_SHAPES = Map.ofEntries(

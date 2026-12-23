@@ -169,7 +169,7 @@ class T128SteamEngineAssetResolutionTest {
         ), StandardCharsets.UTF_8);
         assertTrue(bands.contains("BAND_COUNT = 32"));
 
-        String visuals = Files.readString(root().resolve("docs/topics/MACHINE_VISUALS.md"),
+        String visuals = Files.readString(root().resolve("docs/assets/MACHINE_VISUALS.md"),
             StandardCharsets.UTF_8);
         assertTrue(visuals.contains("does not invent a moving piston, rod, cage or"));
         assertTrue(visuals.contains("pipe animation"));

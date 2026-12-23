@@ -1,0 +1,28 @@
+name: Feature request
+description: Propose a scoped gameplay, tooling or compatibility change
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: "GT6 Modern is a behavioral port. Proposals should reference the pinned legacy behavior or state the intentional difference. Scope and claims live in docs/plans/ and docs/coordination/CLAIMS.md."
+
+  - type: textarea
+    id: use-case
+    attributes:
+      label: Concrete use case
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior and alternatives
+    validations:
+      required: true
+
+  - type: textarea
+    id: legacy
+    attributes:
+      label: Legacy reference or compatibility impact
+      description: Relevant GregTech 6 classes/lines, or why this differs intentionally.

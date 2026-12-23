@@ -5,9 +5,9 @@
 ## 从这里开始
 
 1. 读 [AGENTS.md](AGENTS.md) 并加载 stop-that-shit。
-2. 读 [正式交付计划](docs/PLANS/PROJECT-DELIVERY-2026-10-03.md)：B00–B11 为 12 个本体包，B12 可选兼容，B13 发布加固。
-3. 只在 [CLAIMS 当前看板](docs/COORDINATION/CLAIMS.md#current-delivery-board) 领取/更新既有 Bxx 行。旧计划、旧 PR 队列、历史认领表均已停用。
-4. 查所属包的 [完整历史与 Issue 映射](docs/reports/PROJECT-REBASELINE-2026-10-03.md)，保留已有成果及有效在途 owner。
+2. 读 [正式交付计划](docs/plans/PROJECT-DELIVERY-2026-10-03.md)：B00–B11 为 12 个本体包，B12 可选兼容，B13 发布加固。
+3. 只在 [CLAIMS 当前看板](docs/coordination/CLAIMS.md#current-delivery-board) 领取/更新既有 Bxx 行。旧计划、旧 PR 队列、历史认领表均已停用。
+4. 查所属包的 [完整历史与 Issue 映射](docs/archive/reports/PROJECT-REBASELINE-2026-10-03.md)，保留已有成果及有效在途 owner。
 
 ## 当前事实与下一步
 
@@ -21,6 +21,6 @@
 
 ## 历史记录
 
-- [原 HANDOFF 全文](docs/reports/archive/HANDOFF-before-2026-10-03.md)：保留旧会话、旧队列和工具环境记录，不能直接照其中的“下一任务”执行。
-- [旧 CLAIMS 全文](docs/COORDINATION/archive/CLAIMS-before-2026-10-03.md)：保留原负责人、分支、验收报告与 PR 线索；当前状态须核实。
-- [旧计划归档](docs/PLANS/archive/)和 [重基线核对报告](docs/reports/PROJECT-REBASELINE-2026-10-03.md)：查历史范围与映射，不新增微切片。
+- [原 HANDOFF 全文](docs/archive/reports/archive/HANDOFF-before-2026-10-03.md)：保留旧会话、旧队列和工具环境记录，不能直接照其中的“下一任务”执行。
+- [旧 CLAIMS 全文](docs/archive/coordination/CLAIMS-before-2026-10-03.md)：保留原负责人、分支、验收报告与 PR 线索；当前状态须核实。
+- [旧计划归档](docs/archive/plans/)和 [重基线核对报告](docs/archive/reports/PROJECT-REBASELINE-2026-10-03.md)：查历史范围与映射，不新增微切片。
