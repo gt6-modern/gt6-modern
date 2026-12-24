@@ -711,7 +711,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         processingCompletedLevel = null;
     }
 
-    /** B04: true only when this is an ordinary single-block basic-processing machine. */
+    /** Existing machine control endpoint, including the source gas-only off command. */
     @Override
     public boolean supportsMachineControl() {
         return liquidBurningBox != null && liquidBurningBox.box.gas()

@@ -13,7 +13,7 @@ import org.gt6modern.core.fuel.FuelMap;
 import org.gt6modern.core.fuel.FuelMapId;
 import org.gt6modern.core.fuel.StarterFuelMaps;
 
-/** Paid FM.Burn liquid-fuel state, distinct from passive HOT and solid burners. */
+/** Paid FM.Burn fluid-fuel state (source liquid and gas families), distinct from passive HOT and solid burners. */
 public final class LiquidBurningBox {
     public record Definition(int legacyId,int rate,int efficiency,FluidPhase phase) {
         public int capacity() { return Math.multiplyExact(rate,10); }

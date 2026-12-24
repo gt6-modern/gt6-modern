@@ -102,7 +102,7 @@ public final class Gt6MachineCapabilities {
             Gt6BlockEntities.familyType(org.gt6modern.core.machine.MachineFamily.BURNING_BOX_GENERATOR),
             (entity, side) -> entity instanceof MachineBlockEntity machine
                 ? machine.itemHandler(side) : null);
-        // Only the source liquid-burning-box identities own a real liquid fuel tank.
+        // Only source liquid and gas burning-box identities own a real fluid fuel tank.
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK,
             Gt6BlockEntities.familyType(org.gt6modern.core.machine.MachineFamily.BURNING_BOX_GENERATOR),
             (entity, side) -> entity instanceof MachineBlockEntity machine
