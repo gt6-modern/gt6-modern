@@ -29,6 +29,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import org.gt6modern.core.machine.MachineCatalogEntry;
 import org.gt6modern.core.machine.MaterialStorageVariant;
 import org.gt6modern.core.machine.SolidBurningBox;
+import org.gt6modern.core.machine.LiquidBurningBox;
 import org.gt6modern.core.machine.SteamBoiler;
 import org.gt6modern.core.registry.NamespacedId;
 import org.gt6modern.neoforge.attachment.SideAttachmentInteractions;
@@ -602,6 +603,8 @@ public class MachineBlock extends BaseEntityBlock {
             }
             return net.minecraft.world.ItemInteractionResult.SUCCESS;
         }
+        if (level.getBlockEntity(pos) instanceof MachineBlockEntity liquidHost && liquidHost.liquidBurningBox()!=null)
+            return liquidHost.liquidBurningBox().use(stack,player,hand,hit);
         if (!isSurvivalSteam()) return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (stack.isEmpty()) return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (level.isClientSide) return net.minecraft.world.ItemInteractionResult.SUCCESS;
@@ -633,7 +636,7 @@ public class MachineBlock extends BaseEntityBlock {
         if (isMaterialChest()) return Block.box(1, 0, 1, 15, 14, 15);
         if (CatalogBookshelfRuntime.handles(entry)) return bookshelfShape(state);
         if (CatalogBottleCrateRuntime.handles(entry)) return Block.box(0, 0, 0, 16, 10, 16);
-        if (entry != null && (SolidBurningBox.supports(entry.legacyId()))) return Block.box(0, 0, 0, 16, 14, 16);
+        if (entry != null && (SolidBurningBox.supports(entry.legacyId())||LiquidBurningBox.supports(entry.legacyId()))) return Block.box(0, 0, 0, 16, 14, 16);
         if (entry != null && SteamBoiler.supports(entry.legacyId())) return Block.box(2, 2, 2, 14, 14, 14);
         return super.getCollisionShape(state, level, pos, context);
     }
@@ -704,6 +707,15 @@ public class MachineBlock extends BaseEntityBlock {
     }
 
     @Override
+    protected float getDestroyProgress(BlockState state, Player player, net.minecraft.world.level.BlockGetter level, BlockPos pos){
+        float progress=super.getDestroyProgress(state,player,level,pos);
+        if(entry!=null&&LiquidBurningBox.supports(entry.legacyId())
+            &&entry.legacyClass().equals("MultiTileEntityGeneratorLiquid")
+            &&state.hasProperty(VISUAL_STATE)&&state.getValue(VISUAL_STATE)==MachineVisualState.ACTIVE)return progress/16f;
+        return progress;
+    }
+
+    @Override
     public boolean canEntityDestroy(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos,
             net.minecraft.world.entity.Entity entity) {
         if (level.getBlockEntity(pos) instanceof MachineBlockEntity host
@@ -717,6 +729,10 @@ public class MachineBlock extends BaseEntityBlock {
             && machine.survivalSteam() != null) {
             float damage = machine.survivalSteam().contactDamage();
             if (damage > 0) entity.hurt(level.damageSources().hotFloor(), damage);
+        }
+        if(!level.isClientSide&&level.getBlockEntity(pos) instanceof MachineBlockEntity liquidHost&&liquidHost.liquidBurningBox()!=null){
+            float damage=liquidHost.liquidBurningBox().contactDamage();
+            if(damage>0)entity.hurt(level.damageSources().hotFloor(),damage);
         }
         super.entityInside(state, level, pos, entity);
     }

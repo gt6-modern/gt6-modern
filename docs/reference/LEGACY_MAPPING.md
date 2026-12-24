@@ -1593,3 +1593,28 @@ rather than accepting generic unpaid HU. Preserve existing brick/bronze
 format and strictly validate empty historical generic data; retain unreadable
 or nonempty old data. [Actual stage evidence](../evidence/reports/B03-SOLID-METAL-BURNING-BOX-RUNTIME-2026-12-24.md).
 The separate legal workbench acquisition gap remains open, no B03 closure.
+
+## B03 metal solid burning-box acquisition — 2026-12-24
+
+**KEEP_LOGIC** exact legacy PCP/PwP/BBB, own source material forms, ANY.Cu
+thickness and wrench/brick-block payment; **TRANSLATE_MODEL** for modern
+registered material group recipes and the actual native workbench.
+26 metal recipes supplement the existing brick 1199 identity unchanged.
+[Measured acquisition stage](../evidence/reports/B03-SOLID-METAL-BURNING-BOX-ACQUISITION-2026-12-24.md)
+is separately linked to paid runtime evidence; no full B03/MP01 signoff.
+
+## B02 paid tier-two press / canner / laser welder acquisition — 2026-12-24
+
+Pinned Loader_MultiTileEntities.java lines 1426 (20232), 1380 (20162), 1491 (20332) now map to the exact source-shaped paid machine recipes and registered product identities. No generic machine runtime changes. The earlier actual workbench absence is superseded only for these three routes by the [dedicated paid-acquisition witness](https://github.com/gt6-modern/gt6-modern/pull/896#issuecomment-8034482121): lower/upper controls paid, seven wrong mixed grids rejected, each actual obtained and placed host paid source materials and energy, produced its exact source output. Source supply boundaries and full final-head gates are in the [stage evidence](../evidence/reports/B02-PRESS-MV-CANNER-WELDER-ACQUISITION-2026-12-24.md); B02 remains ACTIVE, no B04 or MP01 claim.
+
+## B03 liquid burning box paid fuel runtime — verified source family
+
+The 22 active legacy GeneratorLiquid identities 1402–1412 and 1452–1462 (source loader lines 619–629 and 633–643; commented Pb/Bi excluded) are bound to source-paid BURN liquid fuel runtime, not generic free HU output. The prior registered-host red baseline and later missing world-fluid registration red are retained. Actual r4 native [receipt](https://github.com/gt6-modern/gt6-modern/pull/898#issuecomment-8037176382) confirms representative 1402/1404/1452/1459 initially emit no heat, then debit real diesel and exactly conserve paid HU delivered upward and retained; persisted state, paid ignition/extinguisher, tap/funnel rollback and source mouth behavior passed. All 22 definition rows have source-bound parity; this is four representative independent actual hosts, not 22 native tests. See [stage evidence](../evidence/reports/B03-LIQUID-BURNING-BOX-RUNTIME-2026-12-24.md). Acquisition, upstream fuel, other generator families, B04 and MP01 remain separate.
+
+## B02 Titanium tier-three core acquisition — source-paid obtained-host stage
+
+Pinned GT6 Kinetic_T[3] Ti, eleven IDs 20013/20023/20043/20053/20063/20103/20113/20123/20133/20143/20153 now have exact source-shaped paid recipes. All eleven earlier actual absent workbench routes are superseded by [paid dedicated-server evidence](https://github.com/gt6-modern/gt6-modern/pull/901#issuecomment-8037645572): 11 Steel positive and 11 paid Titanium routes, 12 wrong part negatives, all eleven actual obtained hosts spent in placement and operated with source 512 tier. Existing source Diamond and Cobalt Brass bindings retained; no runtime speculation. See [stage evidence](../evidence/reports/B02-TITANIUM-CORE-ACQUISITION-2026-12-24.md). Supplied parts/energy are distinct from upstream Titanium availability; B02 remains ACTIVE.
+
+## B03 gas burning box source-paid runtime — verified stage
+
+Pinned MultiTileEntityGeneratorGas extends the liquid burning-box source and overrides fuel phase and on/off semantics. Active 22 IDs 1602–1612 and 1652–1662 use actual BURN gas phase, exact rate/efficiency, immediate off while burning, no ignition from on command, compatible source-paid runtime, and exact world fuel endpoint. Four representative native hosts verified cold no heat and actual methane payment/heat conservation and restored off; positive liquid and previously established three liquid-native cases preserved. [Native receipt](https://github.com/gt6-modern/gt6-modern/pull/908#issuecomment-8042671245) and [stage evidence](../evidence/reports/B03-GAS-BURNING-BOX-RUNTIME-2026-12-25.md). This is not gas-machine survival acquisition, upstream methane production, whole B03 or MP01.

@@ -801,6 +801,102 @@ class B02ToolManufacturingRecipeProviderTest {
         assertEquals(1, recipe.getAsJsonObject("result").get("count").getAsInt());
         assertEquals("1379", recipe.getAsJsonObject("source").get("legacyLines").getAsString());
     }
+    @Test void tierTwoPressCannerAndWelderMatchPinnedShapesAndReachableParts(@TempDir Path root) throws Exception {
+        new B02ToolManufacturingRecipeProvider(new PackOutput(root)).run(CachedOutput.NO_CACHE).join();
+        var folder = root.resolve("data/gt6modern/recipe/b02");
+        var press = read(folder, "steel_press_20232");
+        var canner = read(folder, "mv_canner_20162");
+        var welder = read(folder, "mv_laser_welder_20332");
+        assertTierTwo(press, 20232, 1426, List.of("RS", "PM", "Pw"));
+        assertTierTwo(canner, 20162, 1380, List.of("wPh", "XMX", "CPW"));
+        assertTierTwo(welder, 20332, 1491, List.of("TLT", "GPG", "CMC"));
+        var pressKeys = press.getAsJsonObject("key");
+        for (var entry : java.util.Map.of("R","stick","S","spring","P","plate_double","M","casing_machine").entrySet()) {
+            var actual = new java.util.HashSet<String>();
+            for (var variant : pressKeys.getAsJsonObject(entry.getKey()).getAsJsonArray("ingredient")) {
+                var ingredient = variant.getAsJsonObject();
+                assertEquals("gt6modern:form_" + entry.getValue(), ingredient.get("items").getAsString());
+                assertTrue(actual.add(ingredient.getAsJsonObject("components").get("gt6modern:material_id").getAsString()));
+            }
+            assertEquals(java.util.Set.of("gt6modern:steel","gt6modern:knightmetal","gt6modern:meteoric_steel"), actual);
+        }
+        assertToolBinding(press,"w","craftingToolWrench");
+        assertToolBinding(canner,"w","craftingToolWrench");
+        assertToolBinding(canner,"h","craftingToolHardHammer");
+        var ck = canner.getAsJsonObject("key");
+        assertEquals("gt6modern:transport/fluid_pipe/26161", ck.getAsJsonObject("P").getAsJsonObject("ingredient").get("item").getAsString());
+        assertEquals("gt6modern:standalone_multi_item_technological_12022", ck.getAsJsonObject("X").getAsJsonObject("ingredient").get("item").getAsString());
+        assertEquals("gt6modern:circuit2", ck.getAsJsonObject("C").getAsJsonObject("ingredient").get("tag").getAsString());
+        assertEquals(java.util.Set.of("gt6modern:transport/electric_cable/28366","gt6modern:transport/electric_cable/28416"),
+            ck.getAsJsonObject("W").getAsJsonArray("ingredient").asList().stream()
+                .map(e->e.getAsJsonObject().get("item").getAsString()).collect(java.util.stream.Collectors.toSet()));
+        assertEquals(2,ck.getAsJsonObject("W").getAsJsonArray("ingredient").size());
+        assertAluminiumPart(ck,"M","casing_machine");
+        var wk=welder.getAsJsonObject("key");
+        assertAluminiumPart(wk,"M","casing_machine");
+        assertAluminiumPart(wk,"T","screw");
+        assertAluminiumPart(wk,"G","gear_gt_small");
+        assertEquals("gt6modern:circuit2",wk.getAsJsonObject("C").getAsJsonObject("ingredient").get("tag").getAsString());
+        var lv=read(folder,"lv_laser_welder_20331").getAsJsonObject("key");
+        assertEquals(lv.get("L"),wk.get("L"));
+        assertEquals(lv.get("P"),wk.get("P"));
+    }
+    private static void assertTierTwo(JsonObject recipe,int id,int line,List<String> shape) {
+        assertEquals(shape,rows(recipe));
+        assertFalse(recipe.get("mirrored").getAsBoolean());
+        assertEquals("gt6modern:machine/basic_processing/"+id,recipe.getAsJsonObject("result").get("id").getAsString());
+        assertEquals(1,recipe.getAsJsonObject("result").get("count").getAsInt());
+        assertEquals(Integer.toString(line),recipe.getAsJsonObject("source").get("legacyLines").getAsString());
+        assertEquals(String.join("",shape).chars().distinct().count(),recipe.getAsJsonObject("key").size());
+    }
+    private static void assertAluminiumPart(JsonObject keys,String symbol,String form) {
+        var part=keys.getAsJsonObject(symbol).getAsJsonObject("ingredient");
+        assertEquals("gt6modern:form_"+form,part.get("items").getAsString());
+        assertEquals("gt6modern:aluminium",part.getAsJsonObject("components").get("gt6modern:material_id").getAsString());
+    }
+
+    @Test void elevenTitaniumCoreMachinesKeepExactSourceShapesAndPaidBindings(@TempDir Path root) throws Exception {
+        new B02ToolManufacturingRecipeProvider(new PackOutput(root)).run(CachedOutput.NO_CACHE).join();
+        var folder=root.resolve("data/gt6modern/recipe/b02");
+        int[] ids={20013,20023,20043,20053,20063,20103,20113,20123,20133,20143,20153};
+        int[] lines={1296,1302,1308,1314,1320,1345,1351,1357,1363,1369,1375};
+        String[] names={"shredder","crusher","lathe","sifter","buzzsaw","compressor","rolling_mill",
+            "roll_bender","roll_former","cluster_mill","wiremill"};
+        var shapes=List.of(List.of("GDG","hMw"),List.of("DMD","hSw"),List.of("TDS","dMG"),
+            List.of("WxW","RMR","SwS"),List.of("DGS","wMS"),List.of("PPR","wMS"),List.of("Gh","M ","Gw"),
+            List.of("wS ","GMG"," Sh"),List.of("wG ","GMG"," Gh"),List.of("SSS","wGh","SMS"),List.of("SGS","wMh"));
+        var expected=List.of(
+            java.util.Map.of("G","gear_gt","M","casing_machine_double"),
+            java.util.Map.of("M","casing_machine_double","S","spring"),
+            java.util.Map.of("T","screw","S","gear_gt_small","M","casing_machine_double","G","gear_gt"),
+            java.util.Map.of("W","wire_fine","R","stick","M","casing_machine_double","S","spring"),
+            java.util.Map.of("S","gear_gt_small","M","casing_machine_double"),
+            java.util.Map.of("P","plate_quintuple","R","stick","M","casing_machine_double","S","spring"),
+            java.util.Map.of("G","gear_gt","M","casing_machine_double"),
+            java.util.Map.of("G","gear_gt","S","gear_gt_small","M","casing_machine_double"),
+            java.util.Map.of("G","gear_gt","M","casing_machine_double"),
+            java.util.Map.of("G","gear_gt","S","gear_gt_small","M","casing_machine_quadruple"),
+            java.util.Map.of("G","gear_gt","S","gear_gt_small","M","casing_machine"));
+        for(int i=0;i<ids.length;i++){
+            var j=read(folder,"titanium_"+names[i]+"_"+ids[i]);
+            var steel=read(folder,"steel_"+names[i]+"_"+(ids[i]-1));
+            assertEquals(shapes.get(i),rows(j));
+            assertFalse(j.get("mirrored").getAsBoolean());
+            assertEquals(Integer.toString(lines[i]),j.getAsJsonObject("source").get("legacyLines").getAsString());
+            assertEquals("gt6modern:machine/basic_processing/"+ids[i],j.getAsJsonObject("result").get("id").getAsString());
+            assertEquals(1,j.getAsJsonObject("result").get("count").getAsInt());
+            var keys=j.getAsJsonObject("key");var prior=steel.getAsJsonObject("key");
+            assertEquals(prior.keySet(),keys.keySet());
+            for(var key:keys.keySet()){
+                if(expected.get(i).containsKey(key)){
+                    var part=keys.getAsJsonObject(key).getAsJsonObject("ingredient");
+                    assertEquals("gt6modern:form_"+expected.get(i).get(key),part.get("items").getAsString());
+                    assertEquals("gt6modern:titanium",part.getAsJsonObject("components").get("gt6modern:material_id").getAsString());
+                }else assertEquals(prior.get(key),keys.get(key),"source tool/Diamond/Cobalt Brass changed "+ids[i]+" "+key);
+            }
+        }
+    }
+
     @Test void generatesExactSourceBackedChainAndStableSecondRun(@TempDir Path root) throws Exception {
         var provider = new B02ToolManufacturingRecipeProvider(new PackOutput(root));
         provider.run(CachedOutput.NO_CACHE).join();
@@ -808,8 +904,8 @@ class B02ToolManufacturingRecipeProviderTest {
         List<Path> paths;
         try (var files = Files.walk(root)) { paths = files.filter(Files::isRegularFile).sorted().toList(); }
         // Includes the B02 machines, paid casings, source blades, and lenses.
-        assertEquals(139, paths.size());
-        assertEquals(96, paths.stream().filter(p -> p.startsWith(folder)).count());
+        assertEquals(179, paths.size());
+        assertEquals(110, paths.stream().filter(p -> p.startsWith(folder)).count());
         var before = new java.util.ArrayList<String>();
         for (var path : paths) before.add(Files.readString(path));
         var stone = read(folder, "stone_hardhammer");

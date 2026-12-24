@@ -1272,3 +1272,40 @@ Independent input fixtures; no complete progression/MP01/B02 signoff.
 | 1102 and 1199, new variant saves | Retain old formats and paid state; only exact empty legacy generic shell migrates; identity/foreign/unreadable retained | Focused persisted-state and native controls in the same report. |
 
 Registered fixtures do not establish normal survival workbench acquisition.
+
+## B03 metal solid burning-box acquisition — 2026-12-24
+
+| Source | Contract | Evidence |
+| --- | --- | --- |
+| 1100–1112 and 1150–1162 | PCP/PwP/BBB, exact registered own plate/quintuple, ANY.Cu double/dense, actual tool and brick-block payment | 26 canonical recipe outputs, official double generation, source/provider, actual paid workbench and obtained runtime receipts in the [stage report](../evidence/reports/B03-SOLID-METAL-BURNING-BOX-ACQUISITION-2026-12-24.md). |
+
+Separate phase, supplied upstream parts; no B03/MP01 closure.
+
+## B02 tier-two paid acquisition and processing stage — 2026-12-24
+
+| Source identity | Verified paid obtained-host route |
+| --- | --- |
+| 20232 Steel Press | Actual workbench TAKE, placement spent the item, top KU size128, 64×16=1024 paid/used, plastic/quartzite → one 30000 substrate. |
+| 20162 MV Canner | Actual workbench TAKE, placement spent the item, rear south EU size128, 128×16=2048 paid/used, component11000 + 1000mB helium-neon → one 11006 laser, 1mB retained from 1001mB. |
+| 20332 T2 Laser Welder | Actual workbench TAKE, placement spent the item, top LU size128, 128×16=2048 paid/used, six bronze plates and two long rods → one bronze casing. |
+
+The 3 lower-tier paid controls retained, 7 invalid mixed grids no preview/no debit, all 4 dedicated cases passed with saved markers. Both official datagen passes stable (three new files, then zero). See [exact stage evidence](../evidence/reports/B02-PRESS-MV-CANNER-WELDER-ACQUISITION-2026-12-24.md). Supplied legal parts and energy are fixtures, not entire upstream survival availability, B04 or MP01 completion.
+
+## B03 source-paid liquid burning box runtime — representative actual server acceptance
+
+| Identity | Empty HU | Actual diesel mB | HU delivered above | HU retained | Paid total |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1402 | 0 | 2 | 360 | 120 | 480 |
+| 1404 | 0 | 3 | 480 | 192 | 672 |
+| 1452 | 0 | 7 | 1440 | 240 | 1680 |
+| 1459 | 0 | 55 | 15360 | 2240 | 17600 |
+
+Sixteen natural ticks, all wrong receivers zero; actual fuel capacity and exact simulation/drain, gas/water rejection, front paid ignition, paid CO2 extinguisher, NBT state restoration and no output after extinguishing, source mouth obstruction and carpet/chest fire, and exact reversible tap/funnel payment witnessed. Three native cases saved green on exact combined source, earlier red baseline preserved. See [stage evidence](../evidence/reports/B03-LIQUID-BURNING-BOX-RUNTIME-2026-12-24.md). Runtime stage only; 22 source-bound definitions, not 22 independent native observations or survival acquisition. B03 remains ACTIVE.
+
+## B02 Titanium core paid acquisition stage — 2026-12-24
+
+Actual native products: shredder refined copper dust, crusher two crushed copper, lathe two oak sticks, sifter three copper dust, buzzsaw eight tiny redstone-alloy gem plates plus tiny dust with source water, compressor dense bronze plate, rolling mill steel plate, roll bender curved bronze plate, roll former four bronze rails, cluster mill four bronze foil, wiremill two copper wires. Every host actually paid through survival workbench and spent in placement; exact nominal 512 tier/side/input/energy conservation and one output pickup. 13 native green markers, 11 lower controls and 12 wrong controls, only 11 new recipes then second run zero writes. See [actual stage evidence](../evidence/reports/B02-TITANIUM-CORE-ACQUISITION-2026-12-24.md). Scope stage only; supplied materials and B03 energy are fixtures, no B04 or MP01 claim.
+
+## B03 gas burning boxes paid fuel — representative actual server acceptance
+
+Actual native registered 1602/1604/1652/1659 no longer emit unpaid HU when cold; all six world gas ports, phase rejection and paid front ignition validated, fuel consumption and HU conserved 1152=360+792 / 1075=480+595 / 2304=1440+864 / 18432=15360+3072; wrong receiver 0, immediate off and reconstructed on without ignition. Liquid control and three #898 native tests passed. Definitions source-bound for 22 gas identities, only four distinct native representatives. [Stage evidence](../evidence/reports/B03-GAS-BURNING-BOX-RUNTIME-2026-12-25.md). Runtime stage only; B03 remains ACTIVE.

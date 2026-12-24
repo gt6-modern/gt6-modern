@@ -30,4 +30,20 @@ class Gt6MachineCapabilitiesTest {
             "the coke oven keeps its previous null handlers");
         assertFalse(Gt6MachineCapabilities.exposesBedrockDrillCapabilities(null));
     }
+    @Test
+    void onlyFortyFourSourceFluidBurningBoxesPublishWorldFuelCapability(){
+        var catalog=MachineCatalog.loadDefault();
+        var actual=catalog.entries().stream().filter(Gt6MachineCapabilities::exposesLiquidBurningBoxFuelCapabilities)
+            .map(org.gt6modern.core.machine.MachineCatalogEntry::legacyId).collect(java.util.stream.Collectors.toSet());
+        var expected=new java.util.HashSet<Integer>();
+        for(int id:new int[]{1402,1403,1404,1405,1406,1407,1408,1409,1410,1411,1412}){
+            expected.add(id);expected.add(id+50);expected.add(id+200);expected.add(id+250);
+        }
+        org.junit.jupiter.api.Assertions.assertEquals(expected,actual);
+        for(int id:new int[]{1102,1199,1202,1600,1651,9103}){
+            for(var row:catalog.getByLegacyId(id))
+                assertFalse(Gt6MachineCapabilities.exposesLiquidBurningBoxFuelCapabilities(row),"unrelated host "+id);
+        }
+        assertFalse(Gt6MachineCapabilities.exposesLiquidBurningBoxFuelCapabilities(null));
+    }
 }
