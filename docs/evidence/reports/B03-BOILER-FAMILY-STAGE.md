@@ -54,6 +54,26 @@ as heat. The existing Bronze kind/schema and status text stay unchanged.
   explicit registration call and retains both exact membership lists.
   The actual pinned-source retest exited 0, two tests passed; the checked-out legacy revision was the pinned commit above.
 
+## Full JVM regression and required derivative build gate
+
+- [Full core/migration/localization regression](https://github.com/gt6-modern/gt6-modern/pull/876#issuecomment-8018026397)
+  passed 2,938 + 432 + 3 = 3,373 cases. Four distinct actual Gradle NeoForge
+  partitions passed all 3,029 cases over 586 unique XML suites (no duplicates,
+  removed prior classes, failures, errors or skips), for
+  [6,402 Java tests](https://github.com/gt6-modern/gt6-modern/pull/876#issuecomment-8019199253)
+  on the code tree before the documentation sync.
+- The [first complete build attempt](https://github.com/gt6-modern/gt6-modern/pull/876#issuecomment-8019371154)
+  reached `verifyReviewedContent` and exposed the derived localization
+  manifest as stale. A read-only real generator probe compared 1,090 files,
+  finding exactly three differences: community reconciliation and localization
+  QA canonical keys +1 (16055 to 16056), and the reviewed manifest payload
+  digest. Scope [#878](https://github.com/gt6-modern/gt6-modern/pull/878) was
+  separately approved & merged; official generation twice exited 0 and
+  produced identical byte hashes for just those three files matching the probe.
+  Actual `:migration-tools:verifyReviewedContent` and the two direct manifest
+  test classes (8/8 tests) then passed, exit 0. The complete build rerun and
+  native acceptance are distinct; the first build is not claimed as passing.
+
 ## Acceptance still required
 
 - Run the full required regression and build validation. Corrected targeted tests and pinned migration-source tests passed in the staged runs recorded above.

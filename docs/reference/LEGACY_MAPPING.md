@@ -1526,3 +1526,20 @@ and the [current parity handoff](PARITY_MATRIX.md#b02-instrument-manufacturing-h
 Supplied refined inputs/T6/chemistry do not prove full survival acquisition.
 No new runtime change/test run or package closure; #537 remains deferred and
 #519's long native gate remains WAIVED, never PASS.
+
+## B03 single-block boiler family integration — 2026-12-24
+
+[Fixed legacy loader rows 551–579](https://github.com/GregTech6/gregtech6/blob/3703e40308c8c030763fd6297dea8b210d2a77b1/src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java#L551-L579):
+26 ordinary and strong `MultiTileEntityBoilerTank` machine identities
+(1200–1212, 1250–1262). **TRANSLATE_MODEL** for the single common
+`SteamBoiler` domain runtime and `SurvivalSteamRuntime` host, source-shaped
+five double/strong dense plate manufacturing, and identity-bound state.
+**KEEP_LOGIC** for source rates/capacity/heat, conversion/cooling/pressure,
+tool and plate payment, side contracts, and the existing Bronze compatibility.
+Generic empty legacy-modern shell saves are migrated under D197; unreadable or
+paid generic records are retained instead of converted to heat.
+[Stage evidence](../evidence/reports/B03-BOILER-FAMILY-STAGE.md) distinguishes
+the actual missing pre-change crafting routes and passed JVM/source/data gates
+from pending dedicated-world operation, current build, and full B03 closure.
+Dynamic barometer art, maintenance tools and full material self-supply are
+outside this bounded stage; no legacy behavior is claimed complete by ID alone.
