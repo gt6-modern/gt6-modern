@@ -4,7 +4,7 @@
 
 B10 — public material presentation. Stage branch `agent/captain/b10-crusher-rows-20261222`, forked from
 main `9eefa30201e638684e632b8830c884b2d5800121` and, after independent review, merged with `origin/main`
-`2b1e2387c` (2026-12-24 docs restructure and later package work). Decision **D198** (the initial D197 draft
+`2b1e2387c` (2026-12-24 docs restructure and later package work). Decision **D199** (the initial D197 draft
 was renumbered because main took D197 for the B03 boiler decision in #876). This is reviewable stage PR #867,
 not a B10 completion claim.
 
@@ -93,7 +93,7 @@ inherit from `cube_all → cube → block/block` when they moved to the parentle
 setting `parent: minecraft:block/block` for `crusher` only (no geometry change; world rendering
 unchanged) and asserting that parent for both idle and active models. Existing other basic_processing
 families were already parentless before this PR and are left untouched (recorded as a pre-existing gap
-in D198).
+in D199).
 
 ## Test reachability
 
@@ -111,7 +111,7 @@ in D198).
 ## Risks / limits
 
 - No paint-channel parity (`mRGBa` stays `UNCOLORED` white → no tint), no `overlay_running`, no
-  `OUTPUT_BLOCKED` state on these rows — same as all other `basic_processing` rows (D145/D198).
+  `OUTPUT_BLOCKED` state on these rows — same as all other `basic_processing` rows (D145/D199).
 - `kinetic_crusher` (dedicated id) and the four catalog shells coexist as before; this stage neither
   introduces nor resolves any duplicate-identity question and does not close B10 or issue #416.
 

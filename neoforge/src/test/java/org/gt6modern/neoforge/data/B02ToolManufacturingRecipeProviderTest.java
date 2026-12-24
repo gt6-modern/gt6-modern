@@ -897,6 +897,42 @@ class B02ToolManufacturingRecipeProviderTest {
         }
     }
 
+    @Test void fourTitaniumFinishingWashMachinesKeepExactSourceShapesAndPaidBindings(@TempDir Path root) throws Exception {
+        new B02ToolManufacturingRecipeProvider(new PackOutput(root)).run(CachedOutput.NO_CACHE).join();
+        var folder=root.resolve("data/gt6modern/recipe/b02");
+        int[] ids={20083,20293,20513,20553};
+        int[] lines={1332,1466,1591,1617};
+        String[] names={"centrifuge","sluice","sanding_machine","pressure_washer"};
+        var shapes=List.of(List.of("Gw","SM","Gh"),List.of("PPP","RGR","GMG"),
+            List.of("SGS","XXX","wMh"),List.of("RPG","wMG"));
+        var expected=List.of(
+            java.util.Map.of("G","gear_gt","M","casing_machine_double","S","stick_long"),
+            java.util.Map.of("M","casing_machine_double","R","rotor","G","gear_gt","P","plate_double"),
+            java.util.Map.of("S","gear_gt_small","G","gear_gt","M","casing_machine_double"),
+            java.util.Map.of("G","gear_gt_small","M","casing_machine"));
+        for(int i=0;i<ids.length;i++){
+            var j=read(folder,"titanium_"+names[i]+"_"+ids[i]);
+            var steel=read(folder,"steel_"+names[i]+"_"+(ids[i]-1));
+            assertEquals(shapes.get(i),rows(j));
+            assertFalse(j.get("mirrored").getAsBoolean());
+            assertEquals(Integer.toString(lines[i]),j.getAsJsonObject("source").get("legacyLines").getAsString());
+            assertEquals("gt6modern:machine/basic_processing/"+ids[i],j.getAsJsonObject("result").get("id").getAsString());
+            assertEquals(1,j.getAsJsonObject("result").get("count").getAsInt());
+            var keys=j.getAsJsonObject("key");var prior=steel.getAsJsonObject("key");
+            assertEquals(prior.keySet(),keys.keySet());
+            for(var key:keys.keySet()){
+                if(expected.get(i).containsKey(key)){
+                    var part=keys.getAsJsonObject(key).getAsJsonObject("ingredient");
+                    assertEquals("gt6modern:form_"+expected.get(i).get(key),part.get("items").getAsString());
+                    assertEquals("gt6modern:titanium",part.getAsJsonObject("components").get("gt6modern:material_id").getAsString());
+                }else if(ids[i]==20553 && key.equals("P")) {
+                    assertEquals("gt6modern:transport/fluid_pipe/26163",
+                        keys.getAsJsonObject("P").getAsJsonObject("ingredient").get("item").getAsString());
+                }else assertEquals(prior.get(key),keys.get(key),"source tool/sandstone/StainlessSteel rotor changed "+ids[i]+" "+key);
+            }
+        }
+    }
+
     @Test void generatesExactSourceBackedChainAndStableSecondRun(@TempDir Path root) throws Exception {
         var provider = new B02ToolManufacturingRecipeProvider(new PackOutput(root));
         provider.run(CachedOutput.NO_CACHE).join();
@@ -904,8 +940,8 @@ class B02ToolManufacturingRecipeProviderTest {
         List<Path> paths;
         try (var files = Files.walk(root)) { paths = files.filter(Files::isRegularFile).sorted().toList(); }
         // Includes the B02 machines, paid casings, source blades, and lenses.
-        assertEquals(179, paths.size());
-        assertEquals(110, paths.stream().filter(p -> p.startsWith(folder)).count());
+        assertEquals(183, paths.size());
+        assertEquals(114, paths.stream().filter(p -> p.startsWith(folder)).count());
         var before = new java.util.ArrayList<String>();
         for (var path : paths) before.add(Files.readString(path));
         var stone = read(folder, "stone_hardhammer");

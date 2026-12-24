@@ -1309,3 +1309,7 @@ Actual native products: shredder refined copper dust, crusher two crushed copper
 ## B03 gas burning boxes paid fuel — representative actual server acceptance
 
 Actual native registered 1602/1604/1652/1659 no longer emit unpaid HU when cold; all six world gas ports, phase rejection and paid front ignition validated, fuel consumption and HU conserved 1152=360+792 / 1075=480+595 / 2304=1440+864 / 18432=15360+3072; wrong receiver 0, immediate off and reconstructed on without ignition. Liquid control and three #898 native tests passed. Definitions source-bound for 22 gas identities, only four distinct native representatives. [Stage evidence](../evidence/reports/B03-GAS-BURNING-BOX-RUNTIME-2026-12-25.md). Runtime stage only; B03 remains ACTIVE.
+
+## B02 titanium finishing and washing — source-paid runtime witness
+
+Four Titanium identities 20083/20293/20513/20553 are source-shaped paid acquisition routes, with actual acquired machines used for sluice→centrifuge, copper sanding, cherry debarking. [Native paid evidence](https://github.com/gt6-modern/gt6-modern/pull/909#issuecomment-8045298386), [report](../evidence/reports/B02-TITANIUM-FINISHING-WASH-ACQUISITION-2026-12-25.md). Existing B02 source/behavior classification retains the narrower stage; B02 remains ACTIVE.
