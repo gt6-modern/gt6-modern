@@ -13,6 +13,71 @@ import org.junit.jupiter.api.Test;
 /** Production boundaries required by legacy GeneratorSolid and BoilerTank. */
 class SurvivalSteamRuntimeTest {
     @org.junit.jupiter.params.ParameterizedTest
+    @org.junit.jupiter.params.provider.ValueSource(ints = {
+        1100,1101,1103,1104,1105,1106,1107,1108,1109,1110,1111,1112,
+        1150,1151,1152,1153,1154,1155,1156,1157,1158,1159,1160,1161,1162})
+    void metalFamilyFuelSidesAndIdentityBoundSave(int id) {
+        var host = machine(id);
+        var runtime = host.survivalSteam();
+        assertNotNull(runtime);
+        assertNotNull(runtime.box);
+        assertNull(host.itemHandler(host.facing()));
+        for (var side : Direction.values()) {
+            assertNull(host.nativeEnergyHandler(side), "no externally paid HU input");
+            if (side != host.facing()) assertNotNull(host.itemHandler(side));
+        }
+        var handler = host.itemHandler(Direction.DOWN);
+        var coal = new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.COAL, 2);
+        assertTrue(handler.insertItem(0, coal, false).isEmpty());
+        runtime.ignite();
+        runtime.box.tick(true);
+        var saved = new net.minecraft.nbt.CompoundTag();
+        host.saveAdditional(saved, registries());
+        assertEquals(id, saved.getCompound("gt6modern_machine").getCompound("survival_steam").getInt("legacy_id"));
+        var restored = machine(id);
+        restored.loadAdditional(saved, registries());
+        assertFalse(restored.hasUnreadableSurvivalSteamState());
+        assertEquals(runtime.box.snapshot(), restored.survivalSteam().box.snapshot());
+        var bad = saved.copy();
+        bad.getCompound("gt6modern_machine").getCompound("survival_steam").putInt("legacy_id", id == 1100 ? 1101 : 1100);
+        restored.loadAdditional(bad, registries());
+        assertTrue(restored.hasUnreadableSurvivalSteamState());
+        var retained = new net.minecraft.nbt.CompoundTag(); restored.saveAdditional(retained, registries());
+        assertEquals(bad.getCompound("gt6modern_machine"), retained.getCompound("gt6modern_machine"));
+        assertEquals(runtime.box.snapshot(), restored.survivalSteam().box.snapshot());
+    }
+
+    @org.junit.jupiter.params.ParameterizedTest
+    @org.junit.jupiter.params.provider.ValueSource(ints = {1100,1104,1152,1154})
+    void onlyEmptyKnownGenericMetalShellMigrates(int id) {
+        var source = machine(id);
+        var empty = new net.minecraft.nbt.CompoundTag(); source.saveAdditional(empty, registries());
+        var envelope = empty.getCompound("gt6modern_machine");
+        envelope.remove("survival_steam");
+        envelope.put("energy", org.gt6modern.neoforge.energy.PacketEnergyNbt.write(
+            new org.gt6modern.core.energy.PacketEnergySnapshot(1, source.energyState().emittedType(), 0, 0)));
+        var upgraded = machine(id);
+        upgraded.loadAdditional(empty, registries());
+        assertFalse(upgraded.hasUnreadableSurvivalSteamState());
+        assertEquals(0, upgraded.survivalSteam().box.snapshot().heat());
+        assertEquals(0, upgraded.survivalSteam().box.snapshot().fuelCount());
+        for (boolean unexplained : new boolean[]{false, true}) {
+            var bad = empty.copy(); var old = bad.getCompound("gt6modern_machine");
+            if (unexplained) old.putString("unknown_payload", "retain");
+            else {
+                old.getCompound("energy").putLong("stored_units", 100);
+                old.getCompound("energy").putInt("last_sign", 1);
+            }
+            var refused = machine(id);
+            refused.loadAdditional(bad, registries());
+            assertTrue(refused.hasUnreadableSurvivalSteamState());
+            assertNull(refused.itemHandler(Direction.DOWN));
+            var retained = new net.minecraft.nbt.CompoundTag(); refused.saveAdditional(retained, registries());
+            assertEquals(old, retained.getCompound("gt6modern_machine"));
+        }
+    }
+
+    @org.junit.jupiter.params.ParameterizedTest
     @org.junit.jupiter.params.provider.ValueSource(ints = {1102, 1199})
     void sixPlanksRetainIdentityAcrossSaveAndRejectMismatchedFuel(int id) {
         var planks = new net.minecraft.world.item.Item[]{net.minecraft.world.item.Items.OAK_PLANKS,
