@@ -1539,7 +1539,7 @@ tool and plate payment, side contracts, and the existing Bronze compatibility.
 Generic empty legacy-modern shell saves are migrated under D197; unreadable or
 paid generic records are retained instead of converted to heat.
 [Stage evidence](../evidence/reports/B03-BOILER-FAMILY-STAGE.md) distinguishes
-the actual missing pre-change crafting routes and passed JVM/source/data gates
-from pending dedicated-world operation, current build, and full B03 closure.
+the actual missing pre-change crafting routes, passing JVM/source/data/build
+gates and five actual dedicated-world cases from remaining full B03 closure.
 Dynamic barometer art, maintenance tools and full material self-supply are
 outside this bounded stage; no legacy behavior is claimed complete by ID alone.

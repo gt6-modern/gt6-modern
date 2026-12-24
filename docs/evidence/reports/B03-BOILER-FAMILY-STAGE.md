@@ -1,6 +1,6 @@
 # B03 boiler family integration stage
 
-Status: draft, B03 ACTIVE. Scope [#594](https://github.com/gt6-modern/gt6-modern/pull/594)
+Status: bounded family implementation and acceptance verified; B03 remains ACTIVE pending final integration and later package stages. Scope [#594](https://github.com/gt6-modern/gt6-modern/pull/594)
 and [#873](https://github.com/gt6-modern/gt6-modern/pull/873). No claim of whole
 package, whole dedicated suite, MP01, or upstream material closure.
 
@@ -74,17 +74,46 @@ as heat. The existing Bronze kind/schema and status text stay unchanged.
   test classes (8/8 tests) then passed, exit 0. The complete build rerun and
   native acceptance are distinct; the first build is not claimed as passing.
 
-## Acceptance still required
+## Actual native and complete build acceptance
 
-- Run the full required regression and build validation. Corrected targeted tests and pinned migration-source tests passed in the staged runs recorded above.
-- Native survival menu: obtain all 26 items with exact five-plate and tool
-  payment, no repeated result. Supplied plates, tools, fuel and water are
-  inputs, not proof of their upstream acquisition.
-- Actual placed ordinary and strong lead units: natural coal/heat/water/
-  turbine transfer, state and cover preservation through same-server NBT
-  reconstruction, continued consumption; restored full-pressure hazard
-  fixtures separately. NBT reconstruction is not proof of cross-process
-  cold restart, and seeded pressure is not naturally earned pressure.
-- Complete exact latest-head review, required CI and record the actual native
-  and regression outcomes before merge. Dynamic art, alternate tooling,
-  full material acquisition and whole B03 signoff remain out of scope.
+- [Corrected complete build](https://github.com/gt6-modern/gt6-modern/pull/876#issuecomment-8019904007)
+  on tree `e7c2479f92da0849874318f4e1847ccb4843110b`: exit 0 after
+  3m54s, all remaining required verification gates passed; 9,610 loot tables,
+  4,872 independently pixel-verified PXL artifacts and 32,115 translations.
+  Both NeoForge runtime and sources JAR ZIP CRC checks passed. All 6,402
+  Java test cases had already passed on identical production Java/tests,
+  plus the eight relevant reviewed-content tests rerun after official
+  derivative generation. No product logic, recipes or locale key changed
+  between the full Java evidence and the corrected build.
+- [Three initial native PASS cases](https://github.com/gt6-modern/gt6-modern/pull/876#issuecomment-8020122005):
+  real survival menu paid all 26 boiler results with five corresponding
+  plates and the exact wrench/hard-hammer wear, each TAKE only once.
+  Two separately restored pressure-hazard fixtures confirmed full pressure
+  removed the actual placed ordinary and strong Lead hosts. Those were
+  seeded pressure, not naturally earned pressure. Each case has a unique
+  saved lime native result and preserved region receipt.
+- [Ordinary Lead natural chain](https://github.com/gt6-modern/gt6-modern/pull/876#issuecomment-8020195910):
+  paid and placed 1200, natural coal burn, actual water conversion and
+  steam transfer to the placed turbine; own NBT reconstruction retained
+  state/cover and continued consumption. Saved terminal boiler water 2,980,
+  steam 160,618, coal count 29/32, turbine consumed 1,098, east cover
+  present. Unique lime marker in actual world.
+- [Strong Lead natural chain and native finish](https://github.com/gt6-modern/gt6-modern/pull/876#issuecomment-8020460829):
+  paid and placed 1250, natural fuel, initial water and paid refill, own
+  variant capacity and steam transfer; same-server NBT reconstruction
+  preserved identity/cover and subsequent conversion. Saved terminal water
+  1,900, steam 640,000, coal count 21/32, turbine consumed 1,114, east
+  cover present. All 5/5 native tests PASS, driver/server/launcher exit 0.
+  Both natural turbine tests intentionally have no external RU receiver;
+  actual steam consumption is witnessed, not external emitted power.
+  Same-server NBT reconstruction is not a separate process restart.
+
+## Delivery boundary
+
+This stage is verified for paid boiler-family manufacture from supplied
+materials/tools, identity-bound runtime and host boundaries, natural thermal
+conversion/steam consumers, persistence reconstruction, and restored-pressure
+hazards. It is not full upstream plate/tool/fuel acquisition, native
+cross-process restart, dynamic barometer art, chisel/plunger maintenance,
+full external power-system integration, MP01, or whole B03 acceptance.
+Final exact-head review and dependency-order integration still apply.

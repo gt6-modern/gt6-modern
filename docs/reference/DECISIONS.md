@@ -1881,9 +1881,9 @@ rule only asks the second one to move).
 
 ### D197 — Identity-bound boiler host and empty generic-save transition
 
-- **Status:** Proposed as part of the scoped B03 boiler stage; becomes accepted on product merge.
+- **Status:** Accepted for this independently reviewed bounded stage on product merge.
 - **Date:** 2026-12-24
 - **Task:** B03 single-block ordinary/strong boiler family, [#594](https://github.com/gt6-modern/gt6-modern/pull/594), [#873](https://github.com/gt6-modern/gt6-modern/pull/873), [#876](https://github.com/gt6-modern/gt6-modern/pull/876).
 - **Decision:** Reuse the Bronze host for all 26 source identities with per-identity capacity and rates. Preserve the 1202 schema-1/2 Bronze load and snapshot API, but bind all newly active variants to their own identity in a new saved kind/schema. A valid old empty generic packet-buffer envelope can become an empty boiler with valid covers. Nonzero, malformed or foreign generic energy and unreadable cover/save data remain raw quarantined records; do not reinterpret old generic energy as HU, discard paid state, or revive stale handler access.
 - **Legacy behavior:** GT6 pressure, cooling, output, source recipes and heat/water sides remain the governing behavior. The modern generic-shell transition is a compatibility policy for existing migrated registry identities, not a GT6 source save-format assertion.
-- **Evidence and limits:** [Stage report](../evidence/reports/B03-BOILER-FAMILY-STAGE.md); identity, bounds, stale-handler rejection, valid migration and Bronze regression host tests are actual; native placement/operation and world effects remain independently gated. No claim of full B03 or dynamic maintenance-tool/art parity.
+- **Evidence and limits:** [Stage report](../evidence/reports/B03-BOILER-FAMILY-STAGE.md); identity, bounds, stale-handler rejection, valid migration and Bronze regression host tests are actual; paid placement, ordinary/strong natural steam consumption, NBT reconstruction and restored-pressure world effects all have dedicated server evidence. External RU output and cold restart are not claimed. No claim of full B03 or dynamic maintenance-tool/art parity.
