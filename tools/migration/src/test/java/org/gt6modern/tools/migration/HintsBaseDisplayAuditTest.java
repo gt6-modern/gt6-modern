@@ -161,12 +161,12 @@ class HintsBaseDisplayAuditTest {
             assertFalse(LEGACY_SOURCE.equals(call.getAsJsonObject("source").get("path").getAsString()));
         }
 
-        String decisions = read("docs/DECISIONS.md");
+        String decisions = read("docs/reference/DECISIONS.md");
         assertTrue(decisions.contains("### D086"));
         assertTrue(decisions.contains("fake NEI-only recipes are not migrated into core"));
         assertTrue(decisions.contains("their display equivalent is decided in the JEI/EMI phase"));
 
-        String parity = read("docs/PARITY_MATRIX.md");
+        String parity = read("docs/reference/PARITY_MATRIX.md");
         assertTrue(parity.contains("| EMI/JEI | `NOT_STARTED` |"));
     }
 

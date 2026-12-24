@@ -28,7 +28,7 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-DOC = REPO / "docs/topics/ASSET_PROVENANCE.md"
+DOC = REPO / "docs/assets/ASSET_PROVENANCE.md"
 
 STAGING = "E:/src/gt6-modern/.wt/f02/"
 FAMILY = re.compile(r"^- \*\*(?P<family>[^*]+)\*\*.*$")

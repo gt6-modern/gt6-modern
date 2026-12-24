@@ -37,7 +37,7 @@ No upstream license texts are bundled in this repository; they remain in the
 pinned read-only `legacy-reference/` submodule.
 
 GregTech 6 assets are imported only under the license terms above, and every
-import is recorded in `docs/topics/ASSET_PROVENANCE.md` before it is committed.
+import is recorded in `docs/assets/ASSET_PROVENANCE.md` before it is committed.
 As of 2026-09-05 that provenance log tracks 14 imported legacy asset entries
 (exact non-logo CC0 art with a direct visual match); no logo or logo derivative
 is included. Imports beyond that log remain forbidden until recorded there.

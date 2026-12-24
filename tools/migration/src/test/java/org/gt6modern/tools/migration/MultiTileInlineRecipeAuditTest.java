@@ -31,8 +31,10 @@ class MultiTileInlineRecipeAuditTest {
         "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java";
     private static final String CATALOG_SOURCE = "legacy-reference/" + SOURCE;
     private static final String RESERVED_BATCH_ID = "022-t128-recipes-multitile";
+    // 2026-12-22 docs restructure: the ledger's 195 ownership targets moved from
+    // docs/PLANS/PHASE12-capability-packages.md to docs/archive/plans/; no other byte changed.
     private static final String BASE_LEDGER_SHA256 =
-        "036de9a9709f99bc5dc47b2cf049e158c8586f46f9878dc8e0739c5d81db9541";
+        "0ecd458018d21aae5e92ee6e7c8d3c4292740ad54e32da1b3b09c0ae33ac3f15";
     private static final String BASE_SUMMARY_SHA256 =
         "de700bdc7c145db38e4efca0362fee8fb5512748cf35d8338f23d0054bdfd166";
     private static final Pattern KEY_CALL = Pattern.compile(

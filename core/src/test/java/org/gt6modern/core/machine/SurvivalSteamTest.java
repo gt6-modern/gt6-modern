@@ -6,6 +6,44 @@ import org.junit.jupiter.api.Test;
 
 class SurvivalSteamTest {
     @org.junit.jupiter.params.ParameterizedTest
+    @org.junit.jupiter.params.provider.CsvSource({
+        "1100,16,5000", "1101,20,4500", "1102,24,7500", "1103,16,10000",
+        "1104,32,7000", "1105,112,8500", "1106,96,8500", "1107,128,10000",
+        "1108,128,9000", "1109,256,10000", "1110,96,9000", "1111,24,8000",
+        "1112,28,9000", "1150,64,5000", "1151,80,4500", "1152,96,7500",
+        "1153,64,10000", "1154,128,7000", "1155,448,8500", "1156,384,8500",
+        "1157,512,10000", "1158,512,9000", "1159,1024,10000", "1160,384,9000",
+        "1161,96,8000", "1162,112,9000", "1199,16,2500"})
+    void solidFamilyConsumesPaidFuelAndEmitsOwnRate(int id, int rate, int efficiency) {
+        var box = new SolidBurningBox(id);
+        assertTrue(SolidBurningBox.supports(id));
+        assertEquals(rate, box.rate());
+        assertEquals(efficiency, box.efficiency());
+        assertEquals(0, box.tick(true).heat());
+        box.ignite();
+        assertEquals(0, box.tick(true).heat());
+        assertEquals(0, box.snapshot().heat());
+        assertEquals(1, box.insert("gt6modern:coal", "vanilla_coal", 1, false));
+        box.ignite();
+        assertEquals(0, box.tick(false).heat());
+        assertEquals(1, box.snapshot().fuelCount());
+        box.ignite();
+        assertEquals(0, box.tick(true).heat());
+        assertEquals(0, box.snapshot().fuelCount());
+        assertEquals(40000L * efficiency / 10000, box.snapshot().heat());
+        var restored = new SolidBurningBox(id);
+        restored.restore(box.snapshot());
+        assertEquals(rate, restored.tick(true).heat());
+        assertEquals(40000L * efficiency / 10000 - rate, restored.snapshot().heat());
+        assertEquals(0, restored.snapshot().fuelCount());
+    }
+
+    @Test void unrelatedCatalogIdsAreNotSolidBoxes() {
+        for (int id : new int[]{1099, 1113, 1149, 1163, 1198, 1200, 1202})
+            assertFalse(SolidBurningBox.supports(id));
+    }
+
+    @org.junit.jupiter.params.ParameterizedTest
     @org.junit.jupiter.params.provider.CsvSource({"1102,5625", "1199,1875"})
     void vanillaPlankPaysExactHeatAndTinyAsh(int id, long expectedHeat) {
         var box = new SolidBurningBox(id);

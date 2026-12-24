@@ -6,7 +6,7 @@ changes CI, adds scheduled triggers, or enables automatic runs. The CI workflow 
 
 ## Historical known-red baseline (provenance only)
 
-`docs/reports/data/P12-GAMETEST-KNOWN-RED-BASELINE.tsv` (schema v2) restores the
+`docs/archive/reports/data/P12-GAMETEST-KNOWN-RED-BASELINE.tsv` (schema v2) restores the
 historical failure rows recorded against `baseline_commit = ab42e45d2` (2026-09-29)
 with confirmation run `af7a98b705`. Source: PR339 and issue325
 (<https://github.com/gt6-modern/gt6-modern/pull/339>,

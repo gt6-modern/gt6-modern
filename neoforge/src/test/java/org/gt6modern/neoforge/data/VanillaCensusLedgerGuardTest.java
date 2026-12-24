@@ -31,7 +31,7 @@ import org.junit.jupiter.api.Test;
 /**
  * P12-H02 B3 fail-closed consistency guard for the hand-maintained vanilla
  * placeholder-model census ledger
- * (docs/reports/data/P12-H02-B3-VANILLA-CENSUS.tsv). The census is a
+ * (docs/archive/reports/data/P12-H02-B3-VANILLA-CENSUS.tsv). The census is a
  * human-annotated ledger with no generator, so this guard is the drift
  * backstop:
  *
@@ -64,8 +64,8 @@ import org.junit.jupiter.api.Test;
 class VanillaCensusLedgerGuardTest {
 
     static final String CENSUS_RELATIVE_PATH =
-        "docs/reports/data/P12-H02-B3-VANILLA-CENSUS.tsv";
-    static final String PROVENANCE_RELATIVE_PATH = "docs/topics/ASSET_PROVENANCE.md";
+        "docs/archive/reports/data/P12-H02-B3-VANILLA-CENSUS.tsv";
+    static final String PROVENANCE_RELATIVE_PATH = "docs/assets/ASSET_PROVENANCE.md";
 
     /** The ledger literal header line (its 3rd column label is "by-design"). */
     private static final String EXPECTED_HEADER =

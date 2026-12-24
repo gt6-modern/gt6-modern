@@ -29,6 +29,9 @@ import org.gt6modern.core.energy.EnergyPacket;
 import org.gt6modern.core.energy.EnergyTypeId;
 import org.gt6modern.core.energy.StarterEnergyTypes;
 import org.gt6modern.core.material.MaterialId;
+import org.gt6modern.core.recipe.RecipeId;
+import org.gt6modern.core.recipe.rule.RecipeRuleArithmetic;
+import org.gt6modern.core.recipe.rule.RuleMaterialProfiles;
 import org.gt6modern.neoforge.energy.Gt6EnergyCapabilities;
 import org.gt6modern.neoforge.energy.Gt6EnergyHandler;
 import org.gt6modern.neoforge.item.MaterialFormStacks;
@@ -97,6 +100,82 @@ public final class B02BronzeHeavyStockSupplyGameTests {
         sequence.thenSucceed();
     }
 
+    @GameTest(template = B02ToolManufacturingGameTests.TEMPLATE, timeoutTicks = 14_000)
+    public void paidQuintupleSteelStockBuildsWorkingCompressor(GameTestHelper helper) {
+        var bench = new Bench(helper, 5);
+        bench.seed(steel("ingot", 10), bronze("plate", 9));
+        var ingot = steel("ingot_quintuple", 1);
+        var plate = steel("plate_quintuple", 1);
+        var sequence = helper.startSequence().thenIdle(2);
+        appendSteelStock(bench, sequence, 2, 5, "quintuple", 322, 268);
+        var machine = new MachineBlockEntity[1];
+        sequence.thenExecute(() -> {
+            require(count(bench.player, ingot) == 0 && count(bench.player, plate) == 2
+                && count(bench.player, steel("ingot", 1)) == 0, "ten ordinary steel ingots did not pay both quintuple plates");
+            var paid = bench.assemble(20102, List.of(takeActual(bench.player, plate), takeActual(bench.player, plate),
+                steel("stick", 1), bench.tool("iron_wrench"), steel("casing_machine_double", 1),
+                steel("spring", 1)), Set.of(4));
+            require(count(bench.player, plate) == 0, "real steel plates left after crafting");
+            machine[0] = bench.place(6, paid);
+        }).thenIdle(2);
+        bench.job(sequence, () -> machine[0], host -> host.facing().getClockWise(), StarterEnergyTypes.KINETIC_PUSH,
+            0, List.of(bronze("plate", 9)), 144, bronze("plate_dense", 1), 128, "forming/handlers_228/bronze");
+        sequence.thenExecute(() -> System.out.println("B02_STEEL_HEAVY_STOCK compressor=20102 ingots=10 quintuplePlates=2 result=PASS")).thenSucceed();
+    }
+
+    @GameTest(template = B02ToolManufacturingGameTests.TEMPLATE, timeoutTicks = 40_000)
+    public void paidQuadrupleSteelCasingBuildsWorkingClusterMill(GameTestHelper helper) {
+        var bench = new Bench(helper, 4);
+        bench.seed(steel("ingot", 24), steel("stick", 4), bronze("plate", 1));
+        var ingot = steel("ingot_quadruple", 1);
+        var plate = steel("plate_quadruple", 1);
+        var casing = steel("casing_machine_quadruple", 1);
+        var sequence = helper.startSequence().thenIdle(2);
+        appendSteelStock(bench, sequence, 6, 4, "quadruple", 321, 267);
+        var inputAmount = RuleMaterialProfiles.formAmount("plate_quadruple").times(6)
+            .plus(RuleMaterialProfiles.formAmount("stick").times(4));
+        int casingTicks = Math.toIntExact(RecipeRuleArithmetic.prefixDuration(inputAmount,
+            RuleMaterialProfiles.formAmount("casing_machine_quadruple"), 64,
+            RuleMaterialProfiles.require(MaterialId.gt6Modern("steel"))));
+        bench.job(sequence, () -> bench.welder, host -> Direction.UP, StarterEnergyTypes.LIGHT, 0,
+            List.of(steel("plate_quadruple", 6), steel("stick", 4)), casingTicks, casing,
+            RATE, "forming/handlers_357/steel");
+        var machine = new MachineBlockEntity[1];
+        sequence.thenExecute(() -> {
+            require(count(bench.player, ingot) == 0 && count(bench.player, plate) == 0
+                && count(bench.player, steel("ingot", 1)) == 0 && count(bench.player, steel("stick", 1)) == 0
+                && count(bench.player, casing) == 1, "quadruple steel supply was not conserved");
+            var small = steel("gear_gt_small", 1);
+            var paid = bench.assemble(20142, List.of(small, small, small, bench.tool("iron_wrench"),
+                steel("gear_gt", 1), bench.tool("iron_hardhammer"), small, takeActual(bench.player, casing), small),
+                Set.of(4, 6));
+            require(count(bench.player, casing) == 0, "the real steel casing was left behind");
+            machine[0] = bench.place(6, paid);
+        }).thenIdle(2);
+        bench.job(sequence, () -> machine[0], host -> host.facing().getOpposite(), StarterEnergyTypes.KINETIC_ROTATION,
+            0, List.of(bronze("plate", 1)), 16, bronze("foil", 4), 128, "forming/handlers_311/bronze");
+        sequence.thenExecute(() -> System.out.println("B02_STEEL_HEAVY_STOCK cluster=20142 ingots=24 plates=6 rods=4 result=PASS")).thenSucceed();
+    }
+
+    private static void appendSteelStock(Bench bench, GameTestSequence sequence, int batches,
+            int mode, String thickness, int weldLine, int rollLine) {
+        var profile = RuleMaterialProfiles.require(MaterialId.gt6Modern("steel"));
+        require(!profile.hasProperty("FURNACE") && !profile.hasProperty("SOFT"), "expected hard steel source branch");
+        var ingot = steel("ingot_" + thickness, 1);
+        var plate = steel("plate_" + thickness, 1);
+        int weldTicks = Math.toIntExact(RecipeRuleArithmetic.prefixDuration(
+            RuleMaterialProfiles.formAmount("ingot").times(mode),
+            RuleMaterialProfiles.formAmount("ingot_" + thickness), 64, profile));
+        int rollTicks = Math.toIntExact(256L * mode * (profile.toolQuality() + 1L));
+        for (int batch = 0; batch < batches; batch++) {
+            bench.job(sequence, () -> bench.welder, host -> Direction.UP, StarterEnergyTypes.LIGHT, mode,
+                List.of(steel("ingot", mode)), weldTicks, ingot, RATE, "forming/handlers_" + weldLine + "/steel");
+            bench.job(sequence, () -> bench.roller, host -> host.facing().getOpposite(),
+                StarterEnergyTypes.KINETIC_ROTATION, 0, List.of(ingot), rollTicks, plate,
+                RATE, "forming/handlers_" + rollLine + "/steel");
+        }
+    }
+
     private static void appendStock(Bench bench, GameTestSequence sequence, int batches, int mode,
             int ticks, ItemStack ingot, ItemStack plate) {
         for (int batch = 0; batch < batches; batch++) {
@@ -136,6 +215,15 @@ public final class B02BronzeHeavyStockSupplyGameTests {
 
         void job(GameTestSequence sequence, Supplier<MachineBlockEntity> machine, Function<MachineBlockEntity, Direction> face,
                 EnergyTypeId energy, int selector, List<ItemStack> inputs, int ticks, ItemStack expected) {
+            job(sequence, machine, face, energy, selector, inputs, ticks, expected, RATE, null);
+        }
+
+        void job(GameTestSequence sequence, Supplier<MachineBlockEntity> machine, Function<MachineBlockEntity, Direction> face,
+                EnergyTypeId energy, int selector, List<ItemStack> inputs, int ticks, ItemStack expected,
+                int packetUnits, String recipePath) {
+            long totalUnits = Math.multiplyExact((long) ticks, RATE);
+            require(totalUnits % packetUnits == 0, "source duration not aligned with legal packet size");
+            int requiredPackets = Math.toIntExact(totalUnits / packetUnits);
             var menu = new BasicProcessingMenu[1];
             var port = new Gt6EnergyHandler[1];
             var observedTag = new ItemStack[1];
@@ -165,12 +253,22 @@ public final class B02BronzeHeavyStockSupplyGameTests {
                     host.getBlockPos(), face.apply(host));
                 require(port[0] != null && port[0].energyType().equals(energy), "unexpected physical energy entry");
                 priorCount[0] = count(player, expected);
-            }).thenWaitUntil(() -> {
-                if (packets[0] == ticks) return;
-                var paid = port[0].receive(new EnergyPacket(energy, RATE, 1), false);
+            });
+            if (recipePath != null) sequence.thenWaitUntil(() -> {
+                var state = machine.get().basicProcessing().state();
+                require(state.selectedRecipeId().isPresent(), "waiting for loaded source plan");
+                require(state.selectedRecipeId().orElseThrow().equals(RecipeId.gt6Modern(recipePath))
+                    && state.durationTicks() == ticks && state.energyUnitsPerTick() == RATE && state.batchCount() == 1,
+                    "loaded recipe did not match pinned source duration/rate: " + state);
+            });
+            sequence.thenWaitUntil(() -> {
+                if (packets[0] == requiredPackets) return;
+                if (packetUnits > RATE && machine.get().basicProcessing().energyBuffer().storedUnits() >= RATE)
+                    require(false, "waiting for buffered energy to be used");
+                var paid = port[0].receive(new EnergyPacket(energy, packetUnits, 1), false);
                 require(paid.acceptedPackets() == 1 && !paid.overcharged(), "valid packet rejected");
                 packets[0]++;
-                require(packets[0] == ticks, "waiting for every paid packet");
+                require(packets[0] == requiredPackets, "waiting for every paid packet");
             }).thenWaitUntil(() -> require(ItemStack.matches(expected, menu[0].getSlot(OUTPUT).getItem()),
                 "awaiting real output " + expected)).thenExecute(() -> {
                     for (int i = 0; i < inputs.size(); i++)
@@ -189,6 +287,8 @@ public final class B02BronzeHeavyStockSupplyGameTests {
                         menu[0].setCarried(ItemStack.EMPTY);
                         require(menu[0].recipeSelector() == 0, "recovered tag still selected its recipe");
                     }
+                    if (recipePath != null) System.out.println("B02_STEEL_STOCK_JOB recipe=" + recipePath
+                        + " ticks=" + ticks + " energy=" + totalUnits + " output=" + expected + " result=PASS");
                     player.closeContainer();
                 });
         }
@@ -271,6 +371,10 @@ public final class B02BronzeHeavyStockSupplyGameTests {
 
     private static ItemStack bronze(String form, int amount) {
         return MaterialFormStacks.create(MaterialId.gt6Modern("bronze"), form, amount);
+    }
+
+    private static ItemStack steel(String form, int amount) {
+        return MaterialFormStacks.create(MaterialId.gt6Modern("steel"), form, amount);
     }
 
     private static ItemStack item(String path) {

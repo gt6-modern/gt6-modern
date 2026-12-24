@@ -1,0 +1,38 @@
+name: Bug report
+description: Report a reproducible defect
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "Please search existing issues first. Do not include secrets, tokens or private server addresses."
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: Exact steps or input, the command you ran, expected behavior, and actual behavior. Attach logs or screenshots when helpful.
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Commit or version
+      description: Git commit SHA or release tag, plus branch if not main.
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Java 21 distribution, NeoForge/Minecraft version, and whether the issue reproduces on a dedicated server, a client, or both.
+    validations:
+      required: true
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Additional context
+      description: Related package row (docs/coordination/CLAIMS.md), decision IDs, or suspected legacy behavior.

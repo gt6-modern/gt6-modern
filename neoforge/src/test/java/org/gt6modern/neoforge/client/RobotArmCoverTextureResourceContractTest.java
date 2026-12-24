@@ -31,7 +31,7 @@ class RobotArmCoverTextureResourceContractTest {
                 assertEquals(2, metadata.getAsJsonObject("animation").get("frametime").getAsInt());
             }
         }
-        String provenance = Files.readString(root.resolve("docs/reports/B04-ROBOT-ARM-COVER-ASSET-SOURCES-2026-10-13.md"));
+        String provenance = Files.readString(root.resolve("docs/archive/reports/B04-ROBOT-ARM-COVER-ASSET-SOURCES-2026-10-13.md"));
         for (String[] file : expected) assertTrue(provenance.contains(file[1]));
         assertTrue(provenance.contains("3703e40308c8c030763fd6297dea8b210d2a77b1"));
     }

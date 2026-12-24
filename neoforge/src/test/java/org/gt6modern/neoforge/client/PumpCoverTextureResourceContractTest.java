@@ -31,7 +31,7 @@ class PumpCoverTextureResourceContractTest {
                 assertEquals(2, metadata.getAsJsonObject("animation").get("frametime").getAsInt());
             }
         }
-        String provenance = Files.readString(root.resolve("docs/topics/ASSET_PROVENANCE.md"));
+        String provenance = Files.readString(root.resolve("docs/assets/ASSET_PROVENANCE.md"));
         for (String[] file : expected) assertTrue(provenance.contains(file[1]));
         assertTrue(provenance.contains("3703e40308c8c030763fd6297dea8b210d2a77b1"));
     }
