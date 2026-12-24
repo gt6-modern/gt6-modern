@@ -1,0 +1,56 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "B": {
+      "ingredient": {
+        "item": "minecraft:bricks"
+      }
+    },
+    "C": {
+      "ingredient": [
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:copper"
+          },
+          "items": "gt6modern:form_plate_dense"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:annealed_copper"
+          },
+          "items": "gt6modern:form_plate_dense"
+        }
+      ]
+    },
+    "P": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:arsenic_copper"
+        },
+        "items": "gt6modern:form_plate_quintuple"
+      }
+    },
+    "w": {
+      "tool": "craftingToolWrench"
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "PCP",
+    "PwP",
+    "BBB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:machine/burning_box_generator/1161"
+  },
+  "source": {
+    "legacyLines": "539",
+    "legacyPath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
+    "legacySymbol": "MultiTileEntityGeneratorMetal",
+    "sourceEntryKey": "source/src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java#L539#MultiTileEntityGeneratorMetal@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}
