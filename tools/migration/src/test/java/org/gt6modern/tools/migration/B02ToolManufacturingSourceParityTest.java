@@ -81,6 +81,22 @@ class B02ToolManufacturingSourceParityTest {
             "NBT_TANK_SIDE_IN, SBIT_U|SBIT_D");
     }
 
+    @Test void steelFinishingWashTierMatchesPinnedSourceGroupsAndSides() throws Exception {
+        var source = lines("gregtech/loaders/b/Loader_MultiTileEntities.java");
+        assertSteelMachine(source, 1331, 20082, "RU", "SBIT_D", "\"Gw\", \"SM\", \"Gh\"",
+            "'M', OP.casingMachineDouble.dat(aMat)", "'G', OP.gearGt.dat(aMat)", "'S', OP.stickLong.dat(aMat)",
+            "NBT_PARALLEL,  2", "NBT_PARALLEL_DURATION, T");
+        assertSteelMachine(source, 1465, 20292, "RU", "SBIT_B", "\"PPP\", \"RGR\", \"GMG\"",
+            "'M', OP.casingMachineDouble.dat(aMat)", "'R', OP.rotor.dat(aMat)", "'G', OP.gearGt.dat(aMat)",
+            "'P', OP.plateDouble.dat(aMat)", "NBT_TANK_SIDE_IN, SBIT_L|SBIT_U", "NBT_TANK_SIDE_OUT, SBIT_R|SBIT_D");
+        assertSteelMachine(source, 1590, 20512, "RU", "SBIT_U", "\"SGS\", \"XXX\", \"wMh\"",
+            "'M', OP.casingMachineDouble.dat(aMat)", "'S', OP.gearGtSmall.dat(aMat)", "'G', OP.gearGt.dat(aMat)", "'X', OD.sandstone");
+        assertSteelMachine(source, 1616, 20552, "RU", "SBIT_B", "\"RPG\", \"wMG\"",
+            "'M', OP.casingMachine.dat(aMat)", "'G', OP.gearGtSmall.dat(aMat)", "'R', OP.rotor.dat(MT.StainlessSteel)",
+            "'P', OP.pipeMedium   .dat(MT.StainlessSteel)", "NBT_TANK_SIDE_IN, SBIT_U|SBIT_D");
+        assertTrue(source.get(1614).contains("'P', OP.pipeSmall    .dat(MT.StainlessSteel)"));
+    }
+
     private static void assertSteelMachine(List<String> source, int line, int id, String energy, String side,
             String pattern, String... parts) {
         var definition = source.get(line - 1);

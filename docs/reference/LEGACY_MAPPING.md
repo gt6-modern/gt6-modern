@@ -1570,3 +1570,15 @@ The [actual before/after witness](../evidence/reports/B03-SOLAR-SYNCHRONOUS-SKY-
 records the stale-light cache leakage, the unchanged roof test and real
 opaque/glass/restored/no-sky behavior and full bounded gates. No generic
 lighting-engine modification, timer relaxation or B03 closure.
+
+## B02 steel finishing and wash acquisition — 2026-12-24
+
+**KEEP_LOGIC** for the four source workbench shapes/material groups, tool
+payment, legal ports, real processing recipes and optional outputs; **TRANSLATE_MODEL**
+for modern registered Steel machines and their shaped recipe provider.
+The previously unavailable 20082 centrifuge, 20292 sluice, 20512 sanding
+machine and 20552 pressure washer source recipes now have real linked
+paid acquisition/processing, with unchanged Bronze controls, source parity,
+official generated-resource and full integration gates. See
+[measured stage evidence](../evidence/reports/B02-STEEL-FINISHING-WASH-ACQUISITION-2026-12-24.md).
+No new runtime behavior, fabricated source-chain claims, or B02 closure.
