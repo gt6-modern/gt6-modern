@@ -137,11 +137,11 @@ public final class B03SolidMetalBurningBoxAcquisitionGameTests {
         }).thenSucceed();
     }
 
-    private static ServerPlayer player(GameTestHelper helper) {
+    static ServerPlayer player(GameTestHelper helper) {
         var player=GameTestPlayers.create(helper);player.setGameMode(GameType.SURVIVAL);
         player.getAbilities().instabuild=false;return player;
     }
-    private static CraftingMenu bench(GameTestHelper helper,ServerPlayer player) {
+    static CraftingMenu bench(GameTestHelper helper,ServerPlayer player) {
         var table=helper.absolutePos(new BlockPos(1,1,1));
         helper.getLevel().setBlockAndUpdate(table,Blocks.CRAFTING_TABLE.defaultBlockState());
         player.setPos(table.getCenter().add(1,0,0));
@@ -149,7 +149,7 @@ public final class B03SolidMetalBurningBoxAcquisitionGameTests {
             new BlockHitResult(table.getCenter().add(0,.5,0),Direction.UP,table,false));
         require(player.containerMenu instanceof CraftingMenu,"actual survival workbench not open");return (CraftingMenu)player.containerMenu;
     }
-    private static List<ItemStack> grid(ServerPlayer player,int id) {
+    static List<ItemStack> grid(ServerPlayer player,int id) {
         boolean dense=id>=1150;int ordinary=dense?id-50:id;
         int index=-1;for(int i=0;i<IDS.length;i++)if(IDS[i]==ordinary)index=i;
         require(index>=0,"unknown source identity");
@@ -158,7 +158,7 @@ public final class B03SolidMetalBurningBoxAcquisitionGameTests {
         var brick=new ItemStack(Items.BRICKS);
         return List.of(own,copper,own,own,tool(player,"iron_wrench"),own,brick,brick,brick);
     }
-    private static ItemStack take(ServerPlayer player,CraftingMenu menu,String path,List<ItemStack> grid,Map<Integer,Integer> costs) {
+    static ItemStack take(ServerPlayer player,CraftingMenu menu,String path,List<ItemStack> grid,Map<Integer,Integer> costs) {
         for(int i=0;i<9;i++)menu.getSlot(i+1).set(grid.get(i).copy());
         var expected=BuiltInRegistries.ITEM.get(ResourceLocation.parse("gt6modern:"+path));
         require(expected!=Items.AIR&&menu.getSlot(0).getItem().is(expected),"actual legal preview missing "+path);
@@ -177,7 +177,7 @@ public final class B03SolidMetalBurningBoxAcquisitionGameTests {
         menu.clicked(0,0,ClickType.PICKUP,player);require(menu.getCarried().isEmpty(),"repeated free take "+path);
         clear(menu);return paid;
     }
-    private static void reject(ServerPlayer player,CraftingMenu menu,List<ItemStack> grid,int wrong,ItemStack replacement,int id) {
+    static void reject(ServerPlayer player,CraftingMenu menu,List<ItemStack> grid,int wrong,ItemStack replacement,int id) {
         var altered=new ArrayList<>(grid);altered.set(wrong,replacement);
         for(int i=0;i<9;i++)menu.getSlot(i+1).set(altered.get(i).copy());
         require(menu.getSlot(0).getItem().isEmpty(),"wrong source shape preview "+id+" slot "+wrong);
@@ -188,10 +188,10 @@ public final class B03SolidMetalBurningBoxAcquisitionGameTests {
     private static void clear(CraftingMenu menu) {
         for(int i=0;i<9;i++)menu.getSlot(i+1).set(ItemStack.EMPTY);
     }
-    private static ItemStack form(String material,String form) { return MaterialFormStacks.create(MaterialId.gt6Modern(material),form,1); }
-    private static ItemStack tool(ServerPlayer player,String name) {
+    static ItemStack form(String material,String form) { return MaterialFormStacks.create(MaterialId.gt6Modern(material),form,1); }
+    static ItemStack tool(ServerPlayer player,String name) {
         var level=player.serverLevel();return level.getRecipeManager().byKey(ResourceLocation.parse("gt6modern:b02/"+name))
             .orElseThrow().value().getResultItem(level.registryAccess()).copy();
     }
-    private static void require(boolean condition,String message) {if(!condition)throw new GameTestAssertException(message);}
+    static void require(boolean condition,String message) {if(!condition)throw new GameTestAssertException(message);}
 }
