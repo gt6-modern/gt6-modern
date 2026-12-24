@@ -1290,3 +1290,14 @@ Separate phase, supplied upstream parts; no B03/MP01 closure.
 | 20332 T2 Laser Welder | Actual workbench TAKE, placement spent the item, top LU size128, 128×16=2048 paid/used, six bronze plates and two long rods → one bronze casing. |
 
 The 3 lower-tier paid controls retained, 7 invalid mixed grids no preview/no debit, all 4 dedicated cases passed with saved markers. Both official datagen passes stable (three new files, then zero). See [exact stage evidence](../evidence/reports/B02-PRESS-MV-CANNER-WELDER-ACQUISITION-2026-12-24.md). Supplied legal parts and energy are fixtures, not entire upstream survival availability, B04 or MP01 completion.
+
+## B03 source-paid liquid burning box runtime — representative actual server acceptance
+
+| Identity | Empty HU | Actual diesel mB | HU delivered above | HU retained | Paid total |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1402 | 0 | 2 | 360 | 120 | 480 |
+| 1404 | 0 | 3 | 480 | 192 | 672 |
+| 1452 | 0 | 7 | 1440 | 240 | 1680 |
+| 1459 | 0 | 55 | 15360 | 2240 | 17600 |
+
+Sixteen natural ticks, all wrong receivers zero; actual fuel capacity and exact simulation/drain, gas/water rejection, front paid ignition, paid CO2 extinguisher, NBT state restoration and no output after extinguishing, source mouth obstruction and carpet/chest fire, and exact reversible tap/funnel payment witnessed. Three native cases saved green on exact combined source, earlier red baseline preserved. See [stage evidence](../evidence/reports/B03-LIQUID-BURNING-BOX-RUNTIME-2026-12-24.md). Runtime stage only; 22 source-bound definitions, not 22 independent native observations or survival acquisition. B03 remains ACTIVE.
