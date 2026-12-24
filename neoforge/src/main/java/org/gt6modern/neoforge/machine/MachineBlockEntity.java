@@ -50,6 +50,7 @@ import org.gt6modern.core.machine.SolarPanelSnapshot;
 import org.gt6modern.core.machine.SolarPanelState;
 import org.gt6modern.core.machine.SolidBurningBox;
 import org.gt6modern.core.machine.LiquidBurningBox;
+import org.gt6modern.core.machine.FluidBedBurningBox;
 import org.gt6modern.core.machine.SteamBoiler;
 import org.gt6modern.core.machine.sensor.SensorReading;
 import org.gt6modern.core.multiblock.BedrockDrillDeposit;
@@ -98,6 +99,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     private SolarPanelState solar;
     private final SurvivalSteamRuntime survivalSteam;
     private final LiquidBurningBoxRuntime liquidBurningBox;
+    private final FluidBedBurningBoxRuntime fluidBedBurningBox;
     // Retain the entire rejected envelope; defaults or stale live state must never overwrite it.
     private Tag survivalSteamUnreadableEnvelope;
 
@@ -208,6 +210,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     private boolean itemCapable() {
         return mechanicalSafe != null || keyLockedSafe != null || chest != null || drawer != null || locker != null || bookshelf != null || bottleCrate != null || hopper != null || massStorage != null || basicProcessing != null || bedrockDrill != null
             || (survivalSteam != null && survivalSteam.box != null)
+            || fluidBedBurningBox != null
             || multiblockInventory != null || portal != null
             || (filter != null && filter.profile().inventory())
             || (extender != null && extender.profile().inventory);
@@ -216,7 +219,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     private boolean fluidCapable() {
         return basicProcessing != null || bedrockDrill != null
             || (survivalSteam != null && survivalSteam.boiler != null)
-            || liquidBurningBox != null
+            || liquidBurningBox != null || fluidBedBurningBox != null
             || portal != null
             || (filter != null && filter.profile().fluid())
             || (extender != null && extender.profile().fluid);
@@ -419,6 +422,8 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
             ? new SurvivalSteamRuntime(entry.legacyId(), this::setChanged, () -> !hasUnreadableSurvivalSteamState()) : null;
         liquidBurningBox = Gt6MachineCapabilities.exposesLiquidBurningBoxFuelCapabilities(entry)
             ? new LiquidBurningBoxRuntime(this,entry.legacyId()) : null;
+        fluidBedBurningBox = Gt6MachineCapabilities.exposesFluidBedBurningBoxCapabilities(entry)
+            ? new FluidBedBurningBoxRuntime(this,entry.legacyId()) : null;
         if (entry.family() == MachineFamily.BASIC_PROCESSING
                 || MultiblockMachineStructures.forEntry(entry).isPresent()) {
             // Final fields are assigned exactly once below; the try/catch works on locals.
@@ -477,7 +482,10 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         // `active` (overlay_active) variants are reachable; processing machines keep the phase
         // projection in computeVisualState(). A solar panel is active while its runtime reports
         // generation, an energy machine while it holds produced energy.
-        if (liquidBurningBox != null) {
+        if (fluidBedBurningBox != null) {
+            setVisualStateSource(() -> !hasUnreadableSurvivalSteamState() && fluidBedBurningBox.box.snapshot().burning()
+                ? MachineVisualState.ACTIVE : MachineVisualState.IDLE);
+        } else if (liquidBurningBox != null) {
             setVisualStateSource(() -> !hasUnreadableSurvivalSteamState() && liquidBurningBox.box.snapshot().burning()
                 ? MachineVisualState.ACTIVE : MachineVisualState.IDLE);
         } else if (solar != null) {
@@ -1039,12 +1047,14 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
 
     @Override
     public FluidFunnelTransactionalTarget openFluidFunnelTarget(Direction side) {
+        if (fluidBedBurningBox != null) return fluidBedBurningBox.transaction(side,false);
         if (liquidBurningBox != null) return liquidBurningBox.transaction(side,false);
         return enderGarbageBin == null ? null : enderGarbageBin.openFluidFunnelTarget(side);
     }
 
     @Override
     public FluidTapTransactionalSource openFluidTapSource(Direction side) {
+        if (fluidBedBurningBox != null) return fluidBedBurningBox.transaction(side,true);
         if (liquidBurningBox != null) return liquidBurningBox.transaction(side,true);
         return enderGarbageDump == null ? null : enderGarbageDump.openFluidTapSource(side);
     }
@@ -1242,6 +1252,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         }
         // P12-E09 S4: legacy unformed multiblocks accept nothing.
         if (multiblockController != null && !multiblockController.formedState().formed()) return null;
+        if (fluidBedBurningBox != null) return fluidBedBurningBox.itemHandler(side);
         if (survivalSteam != null) return survivalSteam.items(side, facing());
         if (basicProcessing == null) {
             // P12-E09 S5: formed controllers without a processing runtime expose the
@@ -1298,6 +1309,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         }
         // P12-E09 S4: legacy unformed multiblocks accept nothing.
         if (multiblockController != null && !multiblockController.formedState().formed()) return null;
+        if (fluidBedBurningBox != null) return fluidBedBurningBox.fluidHandler(side);
         if (liquidBurningBox != null) return liquidBurningBox.fluidHandler(side);
         if (survivalSteam != null) return survivalSteam.fluids(side);
         if (basicProcessing == null) {
@@ -1328,7 +1340,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         if (portalRelayAccess != null) {
             return portalRelayAccess.energy(side);
         }
-        if (liquidBurningBox != null) return null; // paid fuel, not an energy receiver
+        if (liquidBurningBox != null || fluidBedBurningBox != null) return null; // paid fuel, not an energy receiver
         if (survivalSteam != null) return survivalSteam.energy();
         // P12-G03 S4 gap 5: the drill exposes its own RU input guard (capacity
         // 40000, size window 4096, over-size explosion) instead of the shell.
@@ -2358,6 +2370,10 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
             }
             return;
         }
+        if (fluidBedBurningBox != null) {
+            fluidBedBurningBox.tick(level);
+            return;
+        }
         if (liquidBurningBox != null) {
             liquidBurningBox.tick(level);
             return;
@@ -2454,6 +2470,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
 
     SurvivalSteamRuntime survivalSteam() { return survivalSteam; }
     LiquidBurningBoxRuntime liquidBurningBox() { return liquidBurningBox; }
+    FluidBedBurningBoxRuntime fluidBedBurningBox() { return fluidBedBurningBox; }
 
     static boolean isElectricSolarPanel(MachineCatalogEntry entry) {
         return entry.legacyId() == 10050 || entry.legacyId() == 10051;
@@ -2869,7 +2886,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
             SideAttachmentComponent staged =
                 new SideAttachmentComponent(Gt6Attachments.REGISTRY, () -> { });
             try {
-                if (mechanicalSafe != null || survivalSteam != null || liquidBurningBox != null) validateCoverShape(machine.getCompound("covers"));
+                if (mechanicalSafe != null || survivalSteam != null || liquidBurningBox != null || fluidBedBurningBox != null) validateCoverShape(machine.getCompound("covers"));
                 staged.loadPersistent(machine.getCompound("covers"));
             } catch (Exception exception) {
                 LOGGER.warn("Skipping corrupt cover attachments for {}: {}",
@@ -3107,6 +3124,11 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         }
         if (massStorage != null) {
             machine.put("catalog_mass_storage", massStorage.save(registries));
+        }
+        if (fluidBedBurningBox != null) {
+            machine.put("fluid_bed", fluidBedBurningBox.save());
+            tag.put(MACHINE_DATA, machine);
+            return;
         }
         if (liquidBurningBox != null) {
             machine.put("liquid_burning_box", liquidBurningBox.save());
@@ -3358,6 +3380,45 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         // A missing root can be a partial update and retains the historical no-op contract.
         // Present unreadable data is different: never apply it, but retain its exact type and bytes.
         Tag rawMachine = tag.get(MACHINE_DATA);
+        if (fluidBedBurningBox != null) {
+            if (rawMachine == null) return;
+            boolean recovering = hasUnreadableSurvivalSteamState();
+            try {
+                if (!(rawMachine instanceof CompoundTag machine)) throw new IllegalArgumentException("non-compound fluid bed envelope");
+                require(machine,SCHEMA,Tag.TAG_INT);
+                require(machine,MACHINE_ID,Tag.TAG_STRING);
+                if (!machine.getString(MACHINE_ID).equals(entry.id().toString()))
+                    throw new IllegalArgumentException("foreign fluid bed identity");
+                boolean oldShell = !machine.contains("fluid_bed");
+                if (machine.getInt(SCHEMA)!=PERSISTENCE_SCHEMA_VERSION&&!(oldShell&&machine.getInt(SCHEMA)==1))
+                    throw new IllegalArgumentException("unsupported fluid bed schema");
+                FluidBedBurningBox.Snapshot staged;
+                if(oldShell){
+                    require(machine,ENERGY,Tag.TAG_COMPOUND);
+                    PacketEnergySnapshot old=PacketEnergyNbt.read(machine.getCompound(ENERGY));
+                    if(old.schemaVersion()!=PacketEnergySnapshot.CURRENT_SCHEMA_VERSION||!old.energyType().equals(buffer.family().id())
+                        ||old.storedUnits()!=0||!java.util.Set.of(SCHEMA,MACHINE_ID,ENERGY,"covers").containsAll(machine.getAllKeys()))
+                        throw new IllegalArgumentException("nonempty or incompatible generic fluid bed payload");
+                    staged=new FluidBedBurningBox(entry.legacyId()).snapshot();
+                }else{
+                    require(machine,"fluid_bed",Tag.TAG_COMPOUND);
+                    staged=fluidBedBurningBox.read(machine.getCompound("fluid_bed"));
+                }
+                if(recovering&&!machine.contains("covers"))
+                    commitStagedCovers(new SideAttachmentComponent(Gt6Attachments.REGISTRY,()->{}));
+                else if(!readCovers(machine))throw new IllegalArgumentException("unreadable fluid bed covers");
+                fluidBedBurningBox.box.restore(staged);
+                survivalSteamUnreadableEnvelope=null;
+            }catch(IllegalArgumentException exception){
+                survivalSteamUnreadableEnvelope=rawMachine.copy();
+                LOGGER.warn("Preserving unreadable fluid bed burning box state for {} at {}: {}",entry.id(),getBlockPos(),exception.getMessage());
+            }
+            if(recovering!=hasUnreadableSurvivalSteamState()&&level!=null&&!level.isClientSide){
+                level.invalidateCapabilities(getBlockPos());
+                level.updateNeighborsAt(getBlockPos(),getBlockState().getBlock());
+            }
+            return;
+        }
         if (liquidBurningBox != null) {
             if (rawMachine == null) return;
             boolean recovering = hasUnreadableSurvivalSteamState();
