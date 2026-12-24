@@ -42,6 +42,14 @@ as heat. The existing Bronze kind/schema and status text stay unchanged.
   files, identical 26 recipe hashes and Git status. Existing recipe counts
   retain 87 B02 outputs while the aggregate increases from 104 to 130.
 
+- The corrected NeoForge retest ran 260 assertions-level JUnit cases: 259
+  passed, including all 181 boiler host cases, all 66 existing survival-steam
+  cases, HOT and burning-box regressions. The only failure was the historical
+  aggregate provider expectation 74 vs actual 130; the old fixture is now
+  aligned to the current independently registered total 104 + 26 without
+  weakening the per-file byte comparisons, exact B02 subset, or second-run
+  checks. Final provider and migration retest remains required.
+
 ## Acceptance still required
 
 - Repeat the corrected targeted NeoForge tests and pinned migration-source
