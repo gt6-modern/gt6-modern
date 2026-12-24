@@ -351,6 +351,11 @@ public class MachineBlock extends BaseEntityBlock {
             }
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
+        if (level.getBlockEntity(pos) instanceof MachineBlockEntity bedHost && bedHost.fluidBedBurningBox()!=null) {
+            if(hitResult.getDirection()!=bedHost.facing())return InteractionResult.PASS;
+            var result=bedHost.fluidBedBurningBox().use(ItemStack.EMPTY,player,net.minecraft.world.InteractionHand.MAIN_HAND,hitResult);
+            return result==net.minecraft.world.ItemInteractionResult.FAIL?InteractionResult.FAIL:InteractionResult.sidedSuccess(level.isClientSide);
+        }
         if (isSurvivalSteam()) {
             if (!level.isClientSide && player.mayBuild() && level.getBlockEntity(pos) instanceof MachineBlockEntity machine
                 && machine.survivalSteam() != null) {
@@ -603,6 +608,8 @@ public class MachineBlock extends BaseEntityBlock {
             }
             return net.minecraft.world.ItemInteractionResult.SUCCESS;
         }
+        if (level.getBlockEntity(pos) instanceof MachineBlockEntity bedHost && bedHost.fluidBedBurningBox()!=null)
+            return bedHost.fluidBedBurningBox().use(stack,player,hand,hit);
         if (level.getBlockEntity(pos) instanceof MachineBlockEntity liquidHost && liquidHost.liquidBurningBox()!=null)
             return liquidHost.liquidBurningBox().use(stack,player,hand,hit);
         if (!isSurvivalSteam()) return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
@@ -732,6 +739,10 @@ public class MachineBlock extends BaseEntityBlock {
         }
         if(!level.isClientSide&&level.getBlockEntity(pos) instanceof MachineBlockEntity liquidHost&&liquidHost.liquidBurningBox()!=null){
             float damage=liquidHost.liquidBurningBox().contactDamage();
+            if(damage>0)entity.hurt(level.damageSources().hotFloor(),damage);
+        }
+        if(!level.isClientSide&&level.getBlockEntity(pos) instanceof MachineBlockEntity bedHost&&bedHost.fluidBedBurningBox()!=null){
+            float damage=bedHost.fluidBedBurningBox().contactDamage();
             if(damage>0)entity.hurt(level.damageSources().hotFloor(),damage);
         }
         super.entityInside(state, level, pos, entity);
@@ -869,6 +880,12 @@ public class MachineBlock extends BaseEntityBlock {
                 for (ItemStack stack : machine.locker().takeContentsForRemoval()) {
                     Block.popResource(level, pos, stack);
                 }
+            }
+            if (machine.fluidBedBurningBox() != null) {
+                var snapshot=machine.fluidBedBurningBox().box.snapshot();
+                Block.popResource(level,pos,FluidBedBurningBoxRuntime.stack(snapshot.fuel()));
+                Block.popResource(level,pos,FluidBedBurningBoxRuntime.stack(snapshot.ash()));
+                Block.popResource(level,pos,FluidBedBurningBoxRuntime.stack(snapshot.pending()));
             }
             if (machine.survivalSteam() != null && machine.survivalSteam().box != null) {
                 var items = machine.survivalSteam().items(null, net.minecraft.core.Direction.NORTH);

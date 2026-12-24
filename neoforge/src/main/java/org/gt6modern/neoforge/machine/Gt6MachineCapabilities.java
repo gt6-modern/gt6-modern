@@ -34,6 +34,12 @@ public final class Gt6MachineCapabilities {
                     ?"MultiTileEntityGeneratorGas":"MultiTileEntityGeneratorLiquid")).orElse(false);
     }
 
+    public static boolean exposesFluidBedBurningBoxCapabilities(org.gt6modern.core.machine.MachineCatalogEntry entry) {
+        return entry!=null&&entry.family()==org.gt6modern.core.machine.MachineFamily.BURNING_BOX_GENERATOR
+            &&entry.legacyClass().equals("MultiTileEntityGeneratorFluidBed")
+            &&org.gt6modern.core.machine.FluidBedBurningBox.supports(entry.legacyId());
+    }
+
     public static boolean exposesBedrockDrillCapabilities(
         org.gt6modern.core.machine.MachineCatalogEntry entry
     ) {
@@ -102,11 +108,12 @@ public final class Gt6MachineCapabilities {
             Gt6BlockEntities.familyType(org.gt6modern.core.machine.MachineFamily.BURNING_BOX_GENERATOR),
             (entity, side) -> entity instanceof MachineBlockEntity machine
                 ? machine.itemHandler(side) : null);
-        // Only source liquid and gas burning-box identities own a real fluid fuel tank.
+        // Only exact source liquid, gas and fluidized bed burning-box identities own real fuel tanks.
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK,
             Gt6BlockEntities.familyType(org.gt6modern.core.machine.MachineFamily.BURNING_BOX_GENERATOR),
             (entity, side) -> entity instanceof MachineBlockEntity machine
-                && exposesLiquidBurningBoxFuelCapabilities(machine.entry())
+                && (exposesLiquidBurningBoxFuelCapabilities(machine.entry())
+                    || exposesFluidBedBurningBoxCapabilities(machine.entry()))
                 ? machine.fluidHandler(side) : null);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK,
             Gt6BlockEntities.familyType(org.gt6modern.core.machine.MachineFamily.BOILER_TANK),

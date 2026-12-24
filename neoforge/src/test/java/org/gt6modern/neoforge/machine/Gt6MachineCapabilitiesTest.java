@@ -46,4 +46,13 @@ class Gt6MachineCapabilitiesTest {
         }
         assertFalse(Gt6MachineCapabilities.exposesLiquidBurningBoxFuelCapabilities(null));
     }
+    @Test
+    void onlyTwentySixSourceFluidBedHostsPublishPairedFuelCapabilities(){
+        var actual=MachineCatalog.loadDefault().entries().stream().filter(Gt6MachineCapabilities::exposesFluidBedBurningBoxCapabilities)
+            .map(org.gt6modern.core.machine.MachineCatalogEntry::legacyId).collect(java.util.stream.Collectors.toSet());
+        var expected=new java.util.HashSet<Integer>();
+        for(int id=9000;id<=9012;id++){expected.add(id);expected.add(id+50);}
+        org.junit.jupiter.api.Assertions.assertEquals(expected,actual);
+        assertFalse(Gt6MachineCapabilities.exposesFluidBedBurningBoxCapabilities(null));
+    }
 }
