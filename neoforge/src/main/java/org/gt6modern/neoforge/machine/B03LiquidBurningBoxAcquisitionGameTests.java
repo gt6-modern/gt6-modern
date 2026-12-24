@@ -18,6 +18,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.phys.BlockHitResult;
@@ -104,7 +105,11 @@ public final class B03LiquidBurningBoxAcquisitionGameTests {
             hosts.add(new B03LiquidBurningBoxRuntimeGameTests.Host(id,pos,box,above,wrong));
             System.out.println("B03_LIQUID_ACQUIRED_RUNTIME id="+id+" placement=PAID_WORKBENCH");
         }
-        B03LiquidBurningBoxRuntimeGameTests.verifyPaidLiquidHosts(helper,player,hosts);
+        // The workbench ServerPlayer mock reports creative for the spray-item replacement path.
+        // Keep its actual paid placement, then use the same noncreative survival actor as the accepted runtime witness.
+        var actor=helper.makeMockPlayer(GameType.SURVIVAL);
+        require(!actor.isCreative()&&!actor.getAbilities().instabuild,"paid fuel/tool fixture must be noncreative");
+        B03LiquidBurningBoxRuntimeGameTests.verifyPaidLiquidHosts(helper,actor,hosts);
     }
 
     private static List<ItemStack> liquidGrid(ServerPlayer player,Source source,boolean dense){
