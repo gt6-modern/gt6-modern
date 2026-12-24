@@ -1272,3 +1272,11 @@ Independent input fixtures; no complete progression/MP01/B02 signoff.
 | 1102 and 1199, new variant saves | Retain old formats and paid state; only exact empty legacy generic shell migrates; identity/foreign/unreadable retained | Focused persisted-state and native controls in the same report. |
 
 Registered fixtures do not establish normal survival workbench acquisition.
+
+## B03 metal solid burning-box acquisition — 2026-12-24
+
+| Source | Contract | Evidence |
+| --- | --- | --- |
+| 1100–1112 and 1150–1162 | PCP/PwP/BBB, exact registered own plate/quintuple, ANY.Cu double/dense, actual tool and brick-block payment | 26 canonical recipe outputs, official double generation, source/provider, actual paid workbench and obtained runtime receipts in the [stage report](../evidence/reports/B03-SOLID-METAL-BURNING-BOX-ACQUISITION-2026-12-24.md). |
+
+Separate phase, supplied upstream parts; no B03/MP01 closure.

@@ -1593,3 +1593,12 @@ rather than accepting generic unpaid HU. Preserve existing brick/bronze
 format and strictly validate empty historical generic data; retain unreadable
 or nonempty old data. [Actual stage evidence](../evidence/reports/B03-SOLID-METAL-BURNING-BOX-RUNTIME-2026-12-24.md).
 The separate legal workbench acquisition gap remains open, no B03 closure.
+
+## B03 metal solid burning-box acquisition — 2026-12-24
+
+**KEEP_LOGIC** exact legacy PCP/PwP/BBB, own source material forms, ANY.Cu
+thickness and wrench/brick-block payment; **TRANSLATE_MODEL** for modern
+registered material group recipes and the actual native workbench.
+26 metal recipes supplement the existing brick 1199 identity unchanged.
+[Measured acquisition stage](../evidence/reports/B03-SOLID-METAL-BURNING-BOX-ACQUISITION-2026-12-24.md)
+is separately linked to paid runtime evidence; no full B03/MP01 signoff.
