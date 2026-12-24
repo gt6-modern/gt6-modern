@@ -41,6 +41,36 @@ class B02ToolManufacturingSourceParityTest {
         assertTrue(hammer.contains("return 400;"));
         assertTrue(lines("gregapi/item/multiitem/MultiItemTool.java").get(181).contains("mToolDurability"));
     }
+    @Test void steelFormingTierMatchesPinnedSourceFamilyPatternsAndSides() throws Exception {
+        var source = lines("gregtech/loaders/b/Loader_MultiTileEntities.java");
+        assertSteelMachine(source, 1344, 20102, "KU", "SBIT_L", "\"PPR\", \"wMS\"",
+            "'M', OP.casingMachineDouble.dat(aMat)", "'P', OP.plateQuintuple.dat(aMat)",
+            "'S', OP.spring.dat(aMat)", "'R', OP.stick.dat(aMat)");
+        assertSteelMachine(source, 1350, 20112, "RU", "SBIT_B", "\"Gh\", \"M \", \"Gw\"",
+            "'M', OP.casingMachineDouble.dat(aMat)", "'G', OP.gearGt.dat(aMat)");
+        assertSteelMachine(source, 1356, 20122, "RU", "SBIT_B", "\"wS \", \"GMG\", \" Sh\"",
+            "'M', OP.casingMachineDouble.dat(aMat)", "'G', OP.gearGt.dat(aMat)", "'S', OP.gearGtSmall.dat(aMat)");
+        assertSteelMachine(source, 1362, 20132, "RU", "SBIT_B", "\"wG \", \"GMG\", \" Gh\"",
+            "'M', OP.casingMachineDouble.dat(aMat)", "'G', OP.gearGt.dat(aMat)");
+        assertSteelMachine(source, 1368, 20142, "RU", "SBIT_B", "\"SSS\", \"wGh\", \"SMS\"",
+            "'M', OP.casingMachineQuadruple.dat(aMat)", "'G', OP.gearGt.dat(aMat)", "'S', OP.gearGtSmall.dat(aMat)");
+        assertSteelMachine(source, 1374, 20152, "RU", "SBIT_B", "\"SGS\", \"wMh\"",
+            "'M', OP.casingMachine.dat(aMat)", "'G', OP.gearGt.dat(aMat)", "'S', OP.gearGtSmall.dat(aMat)");
+        var members = RuleMaterialProfiles.members("Steel").stream()
+            .map(profile -> profile.materialId().toString()).collect(java.util.stream.Collectors.toSet());
+        assertEquals(java.util.Set.of("gt6modern:steel", "gt6modern:knightmetal", "gt6modern:meteoric_steel"), members);
+        assertTrue(lines("gregapi/data/MT.java").get(3689).contains("ANY.Steel"));
+    }
+
+    private static void assertSteelMachine(List<String> source, int line, int id, String energy, String side,
+            String pattern, String... parts) {
+        var definition = source.get(line - 1);
+        for (String token : List.of("MT.DATA.Kinetic_T[2]", ", " + id + ",", "NBT_INPUT,  128",
+                "NBT_ENERGY_ACCEPTED, TD.Energy." + energy, "NBT_ENERGY_ACCEPTED_SIDES, " + side, pattern))
+            assertTrue(definition.contains(token), id + ": " + token);
+        for (String part : parts) assertTrue(definition.contains(part), id + ": " + part);
+    }
+
     private static List<String> lines(String path) throws Exception {
         return Files.readAllLines(Path.of(System.getProperty("gt6modern.repoRoot"))
             .resolve("legacy-reference/src/main/java/" + path));

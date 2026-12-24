@@ -1,0 +1,102 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "G": {
+      "ingredient": [
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:steel"
+          },
+          "items": "gt6modern:form_gear_gt"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:knightmetal"
+          },
+          "items": "gt6modern:form_gear_gt"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:meteoric_steel"
+          },
+          "items": "gt6modern:form_gear_gt"
+        }
+      ]
+    },
+    "M": {
+      "ingredient": [
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:steel"
+          },
+          "items": "gt6modern:form_casing_machine_double"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:knightmetal"
+          },
+          "items": "gt6modern:form_casing_machine_double"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:meteoric_steel"
+          },
+          "items": "gt6modern:form_casing_machine_double"
+        }
+      ]
+    },
+    "S": {
+      "ingredient": [
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:steel"
+          },
+          "items": "gt6modern:form_gear_gt_small"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:knightmetal"
+          },
+          "items": "gt6modern:form_gear_gt_small"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:meteoric_steel"
+          },
+          "items": "gt6modern:form_gear_gt_small"
+        }
+      ]
+    },
+    "h": {
+      "tool": "craftingToolHardHammer"
+    },
+    "w": {
+      "tool": "craftingToolWrench"
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "wS ",
+    "GMG",
+    " Sh"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:machine/basic_processing/20122"
+  },
+  "source": {
+    "legacyLines": "1356",
+    "legacyPath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
+    "legacySymbol": "MultiTileEntityBasicMachine",
+    "sourceEntryKey": "source/src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java#L1356#MultiTileEntityBasicMachine@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}
