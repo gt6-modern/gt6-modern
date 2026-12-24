@@ -231,6 +231,53 @@ class B02ToolManufacturingRecipeProviderTest {
         assertEquals(line, recipe.getAsJsonObject("source").get("legacyLines").getAsString());
     }
 
+    @Test void steelFormingTierUsesExactSourcePatternsAndSteelFamily(@TempDir Path root) throws Exception {
+        new B02ToolManufacturingRecipeProvider(new PackOutput(root)).run(CachedOutput.NO_CACHE).join();
+        var folder = root.resolve("data/gt6modern/recipe/b02");
+        assertSteelForming(folder, "compressor", 20102, 1344, List.of("PPR", "wMS"),
+            List.of("P:plate_quintuple", "R:stick", "M:casing_machine_double", "S:spring"), false);
+        assertSteelForming(folder, "rolling_mill", 20112, 1350, List.of("Gh", "M ", "Gw"),
+            List.of("G:gear_gt", "M:casing_machine_double"), true);
+        assertSteelForming(folder, "roll_bender", 20122, 1356, List.of("wS ", "GMG", " Sh"),
+            List.of("G:gear_gt", "S:gear_gt_small", "M:casing_machine_double"), true);
+        assertSteelForming(folder, "roll_former", 20132, 1362, List.of("wG ", "GMG", " Gh"),
+            List.of("G:gear_gt", "M:casing_machine_double"), true);
+        assertSteelForming(folder, "cluster_mill", 20142, 1368, List.of("SSS", "wGh", "SMS"),
+            List.of("G:gear_gt", "S:gear_gt_small", "M:casing_machine_quadruple"), true);
+        assertSteelForming(folder, "wiremill", 20152, 1374, List.of("SGS", "wMh"),
+            List.of("S:gear_gt_small", "G:gear_gt", "M:casing_machine"), true);
+    }
+
+    private static void assertSteelForming(Path folder, String machine, int id, int line, List<String> pattern,
+            List<String> parts, boolean hammer) throws Exception {
+        var recipe = read(folder, "steel_" + machine + "_" + id);
+        assertEquals(pattern, rows(recipe));
+        assertFalse(recipe.get("mirrored").getAsBoolean());
+        var keys = recipe.getAsJsonObject("key");
+        assertEquals(parts.size() + (hammer ? 2 : 1), keys.size());
+        assertToolBinding(recipe, "w", "craftingToolWrench");
+        if (hammer) assertToolBinding(recipe, "h", "craftingToolHardHammer");
+        for (String part : parts) {
+            var pair = part.split(":");
+            var variants = keys.getAsJsonObject(pair[0]).getAsJsonArray("ingredient");
+            var actual = new java.util.HashSet<String>();
+            for (var variant : variants) {
+                var ingredient = variant.getAsJsonObject();
+                assertEquals("gt6modern:form_" + pair[1], ingredient.get("items").getAsString());
+                assertTrue(actual.add(ingredient.getAsJsonObject("components").get("gt6modern:material_id").getAsString()));
+            }
+            var expected = org.gt6modern.core.recipe.rule.RuleMaterialProfiles.members("Steel").stream()
+                .filter(member -> org.gt6modern.core.recipe.rule.CatalogRecipeFormResolver
+                    .resolve(member.materialId(), pair[1], 1).isPresent())
+                .map(member -> member.materialId().toString()).collect(java.util.stream.Collectors.toSet());
+            assertEquals(java.util.Set.of("gt6modern:steel", "gt6modern:knightmetal", "gt6modern:meteoric_steel"), expected);
+            assertEquals(expected, actual);
+        }
+        assertEquals("gt6modern:machine/basic_processing/" + id, recipe.getAsJsonObject("result").get("id").getAsString());
+        assertEquals(1, recipe.getAsJsonObject("result").get("count").getAsInt());
+        assertEquals(Integer.toString(line), recipe.getAsJsonObject("source").get("legacyLines").getAsString());
+    }
+
     @Test void lowSteelOvenUsesSourcePlateAndCasingFamilies(@TempDir Path root) throws Exception {
         new B02ToolManufacturingRecipeProvider(new PackOutput(root)).run(CachedOutput.NO_CACHE).join();
         var recipe = read(root.resolve("data/gt6modern/recipe/b02"), "lv_steel_oven_20001");
@@ -652,8 +699,8 @@ class B02ToolManufacturingRecipeProviderTest {
         List<Path> paths;
         try (var files = Files.walk(root)) { paths = files.filter(Files::isRegularFile).sorted().toList(); }
         // Includes the B02 machines, paid casings, source blades, and lenses.
-        assertEquals(98, paths.size());
-        assertEquals(81, paths.stream().filter(p -> p.startsWith(folder)).count());
+        assertEquals(104, paths.size());
+        assertEquals(87, paths.stream().filter(p -> p.startsWith(folder)).count());
         var before = new java.util.ArrayList<String>();
         for (var path : paths) before.add(Files.readString(path));
         var stone = read(folder, "stone_hardhammer");
