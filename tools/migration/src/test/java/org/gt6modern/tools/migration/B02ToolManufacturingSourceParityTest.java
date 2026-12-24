@@ -62,6 +62,25 @@ class B02ToolManufacturingSourceParityTest {
         assertTrue(lines("gregapi/data/MT.java").get(3689).contains("ANY.Steel"));
     }
 
+    @Test void steelOreWoodTierMatchesPinnedSourceFamilyPatternsAndSides() throws Exception {
+        var source = lines("gregtech/loaders/b/Loader_MultiTileEntities.java");
+        assertSteelMachine(source, 1295, 20012, "RU", "SBIT_L|SBIT_R", "\"GDG\", \"hMw\"",
+            "'M', OP.casingMachineDouble.dat(aMat)", "'G', OP.gearGt.dat(aMat)", "'D', OP.plateGem.dat(ANY.Diamond)");
+        assertSteelMachine(source, 1301, 20022, "KU", "SBIT_B", "\"DMD\", \"hSw\"",
+            "'M', OP.casingMachineDouble.dat(aMat)", "'S', OP.spring.dat(aMat)", "'D', OP.gem.dat(ANY.Diamond)",
+            "NBT_PARALLEL, 8", "NBT_PARALLEL_DURATION, T");
+        assertSteelMachine(source, 1307, 20042, "RU", "SBIT_D", "\"TDS\", \"dMG\"",
+            "'M', OP.casingMachineDouble.dat(aMat)", "'T', OP.screw.dat(aMat)", "'G', OP.gearGt.dat(aMat)",
+            "'S', OP.gearGtSmall.dat(aMat)", "'D', OP.plateGemTiny.dat(ANY.Diamond)");
+        assertSteelMachine(source, 1313, 20052, "KU", "SBIT_B", "\"WxW\", \"RMR\", \"SwS\"",
+            "'M', OP.casingMachineDouble.dat(aMat)", "'S', OP.spring.dat(aMat)", "'W', OP.wireFine.dat(aMat)",
+            "'R', OP.stick.dat(aMat)", "NBT_PARALLEL, 8", "NBT_PARALLEL_DURATION, T");
+        assertSteelMachine(source, 1319, 20062, "RU", "SBIT_B", "\"DGS\", \"wMS\"",
+            "'M', OP.casingMachineDouble.dat(aMat)", "'S', OP.gearGtSmall.dat(aMat)",
+            "'D', OP.dust.dat(ANY.Diamond)", "'G', OP.toolHeadBuzzSaw.dat(MT.CobaltBrass)",
+            "NBT_TANK_SIDE_IN, SBIT_U|SBIT_D");
+    }
+
     private static void assertSteelMachine(List<String> source, int line, int id, String energy, String side,
             String pattern, String... parts) {
         var definition = source.get(line - 1);
