@@ -305,6 +305,38 @@ public final class B02SteelFinishingWashAcquisitionGameTests {
                 require(output.getFluid() == juice && output.getAmount() == 900
                     && drain.drain(1000, FluidAction.EXECUTE).isEmpty(), "wrong or repeated sluice fluid payout");
             }
+            if (id == 20292 || id == 20082) {
+                var chances = id == 20292 ? List.of(10000, 300, 300, 300, 300, 300, 300, 300, 300)
+                    : List.of(10000, 1000, 1000, 1000);
+                require(recipe.outputChances().equals(chances)
+                    && ItemStack.matches(primary, adapter.toMinecraftOutput(recipe.itemOutputs().getFirst(), reg)),
+                    "source ore byproduct/primary contract changed " + id);
+                var allowed = recipe.itemOutputs().subList(1, recipe.itemOutputs().size()).stream()
+                    .map(output -> adapter.toMinecraftOutput(output, reg)).toList();
+                var residues = new ArrayList<ItemStack>();
+                for (int slot = 13; slot < 24; slot++) {
+                    var stack = menu.getSlot(slot).getItem();
+                    if (!stack.isEmpty()) residues.add(stack.copy());
+                }
+                for (var actualResidue : residues) {
+                    int maximum = allowed.stream().filter(stack ->
+                        ItemStack.isSameItemSameComponents(stack, actualResidue)).mapToInt(ItemStack::getCount).sum();
+                    int actualCount = residues.stream().filter(stack ->
+                        ItemStack.isSameItemSameComponents(stack, actualResidue)).mapToInt(ItemStack::getCount).sum();
+                    require(maximum > 0 && actualCount <= maximum, "unexpected source ore byproduct " + actualResidue);
+                }
+                var actual = takeOnce(player, menu, 12);
+                for (int slot = 13; slot < 24; slot++) {
+                    var residue = takeOnce(player, menu, slot);
+                    if (!residue.isEmpty()) require(player.getInventory().add(residue), "inventory rejected ore residue");
+                }
+                System.out.println("B02_STEEL_FINISHING_WASH_PROCESS id=" + id + " recipe=" + recipe.id()
+                    + " ticks=" + duration + " rate=" + rate + " paid=" + paid[0] + " used=" + total
+                    + " fluidDebit=" + (water == 0 ? 0 : water - 1) + " primary=" + actual + " residues=" + residues);
+                player.closeContainer();
+                next.accept(actual);
+                return;
+            }
             var actualSecondary = menu.getSlot(13).getItem().copy();
             if (!optionalSecondary) require(ItemStack.matches(secondary, actualSecondary), "wrong secondary output");
             else if (!actualSecondary.isEmpty())
