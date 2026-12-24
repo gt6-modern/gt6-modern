@@ -1280,3 +1280,13 @@ Registered fixtures do not establish normal survival workbench acquisition.
 | 1100–1112 and 1150–1162 | PCP/PwP/BBB, exact registered own plate/quintuple, ANY.Cu double/dense, actual tool and brick-block payment | 26 canonical recipe outputs, official double generation, source/provider, actual paid workbench and obtained runtime receipts in the [stage report](../evidence/reports/B03-SOLID-METAL-BURNING-BOX-ACQUISITION-2026-12-24.md). |
 
 Separate phase, supplied upstream parts; no B03/MP01 closure.
+
+## B02 tier-two paid acquisition and processing stage — 2026-12-24
+
+| Source identity | Verified paid obtained-host route |
+| --- | --- |
+| 20232 Steel Press | Actual workbench TAKE, placement spent the item, top KU size128, 64×16=1024 paid/used, plastic/quartzite → one 30000 substrate. |
+| 20162 MV Canner | Actual workbench TAKE, placement spent the item, rear south EU size128, 128×16=2048 paid/used, component11000 + 1000mB helium-neon → one 11006 laser, 1mB retained from 1001mB. |
+| 20332 T2 Laser Welder | Actual workbench TAKE, placement spent the item, top LU size128, 128×16=2048 paid/used, six bronze plates and two long rods → one bronze casing. |
+
+The 3 lower-tier paid controls retained, 7 invalid mixed grids no preview/no debit, all 4 dedicated cases passed with saved markers. Both official datagen passes stable (three new files, then zero). See [exact stage evidence](../evidence/reports/B02-PRESS-MV-CANNER-WELDER-ACQUISITION-2026-12-24.md). Supplied legal parts and energy are fixtures, not entire upstream survival availability, B04 or MP01 completion.
