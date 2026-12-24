@@ -15874,6 +15874,7 @@
   "message.gt6modern.barrel.normal": "Normal",
   "message.gt6modern.barrel.sealed": "Sealed",
   "message.gt6modern.boiler_bronze.status": "Water: %1$s / 4000 L; Steam: %2$s / 480000 L. For the Crusher, stop the engine to build pressure, then resume near 460000 L. Full pressure explodes!",
+  "message.gt6modern.boiler_family.status": "Water: %1$s / 4000 L; Steam: %2$s / %3$s L. Steam flows above half pressure; full pressure explodes!",
   "message.gt6modern.bootstrap.parameterized": "%1$s processed %2$s.",
   "message.gt6modern.bootstrap.ready": "GT6 Modern language resources are active.",
   "message.gt6modern.builder_wand.tooltip": "Builder's Wand: right-click a block to repair multiblock structures from matching blocks in your inventory",

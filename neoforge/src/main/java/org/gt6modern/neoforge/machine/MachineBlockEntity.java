@@ -48,6 +48,7 @@ import org.gt6modern.core.machine.ProcessingTickEvent;
 import org.gt6modern.core.machine.SolarPanelEnvironment;
 import org.gt6modern.core.machine.SolarPanelSnapshot;
 import org.gt6modern.core.machine.SolarPanelState;
+import org.gt6modern.core.machine.SteamBoiler;
 import org.gt6modern.core.machine.sensor.SensorReading;
 import org.gt6modern.core.multiblock.BedrockDrillDeposit;
 import org.gt6modern.core.registry.NamespacedId;
@@ -410,7 +411,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
             ? new SensorRuntime(entry.legacyClass()) : null;
         this.extender = ExtenderRuntime.supports(entry) ? new ExtenderRuntime(this, entry) : null;
         this.filter = FilterRuntime.supports(entry) ? new FilterRuntime(this, entry, this::storageAutomationAllowed) : null;
-        survivalSteam = entry.legacyId() == 1102 || entry.legacyId() == 1199 || entry.legacyId() == 1202
+        survivalSteam = entry.legacyId() == 1102 || entry.legacyId() == 1199 || SteamBoiler.supports(entry.legacyId())
             ? new SurvivalSteamRuntime(entry.legacyId(), this::setChanged, () -> !hasUnreadableSurvivalSteamState()) : null;
         if (entry.family() == MachineFamily.BASIC_PROCESSING
                 || MultiblockMachineStructures.forEntry(entry).isPresent()) {
@@ -3323,14 +3324,32 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
                 require(machine, MACHINE_ID, Tag.TAG_STRING);
                 if (!machine.getString(MACHINE_ID).equals(entry.id().toString()))
                     throw new IllegalArgumentException("foreign machine identity");
-                if (machine.getInt(SCHEMA) != PERSISTENCE_SCHEMA_VERSION)
+                boolean genericBoiler = survivalSteam.boiler != null && entry.legacyId() != 1202
+                    && !machine.contains("survival_steam");
+                if (machine.getInt(SCHEMA) != PERSISTENCE_SCHEMA_VERSION
+                    && !(genericBoiler && machine.getInt(SCHEMA) == 1))
                     throw new IllegalArgumentException("unsupported machine schema");
-                require(machine, "survival_steam", Tag.TAG_COMPOUND);
-                survivalSteam.load(machine.getCompound("survival_steam"));
+                SteamBoiler.Snapshot stagedBoiler = null;
+                if (genericBoiler) {
+                    require(machine, ENERGY, Tag.TAG_COMPOUND);
+                    PacketEnergySnapshot old = PacketEnergyNbt.read(machine.getCompound(ENERGY));
+                    if (old.schemaVersion() != PacketEnergySnapshot.CURRENT_SCHEMA_VERSION
+                        || !old.energyType().equals(buffer.family().id()) || old.storedUnits() != 0)
+                        throw new IllegalArgumentException("nonempty or incompatible generic boiler energy");
+                    // Generic energy is not HU. Only an explicitly validated empty
+                    // snapshot may become an empty boiler; paid data otherwise stays raw.
+                    stagedBoiler = new SteamBoiler(entry.legacyId()).snapshot();
+                } else {
+                    require(machine, "survival_steam", Tag.TAG_COMPOUND);
+                    if (survivalSteam.boiler != null)
+                        stagedBoiler = survivalSteam.readBoilerState(machine.getCompound("survival_steam"));
+                    else survivalSteam.load(machine.getCompound("survival_steam"));
+                }
                 if (recovering && !machine.contains("covers")) {
                     // Recovery must not revive stale covers. Ordinary omitted-cover loads keep their old contract.
                     commitStagedCovers(new SideAttachmentComponent(Gt6Attachments.REGISTRY, () -> { }));
                 } else if (!readCovers(machine)) throw new IllegalArgumentException("unreadable steam covers");
+                if (stagedBoiler != null) survivalSteam.boiler.restore(stagedBoiler);
                 survivalSteamUnreadableEnvelope = null;
             } catch (IllegalArgumentException exception) {
                 survivalSteamUnreadableEnvelope = rawMachine.copy();
