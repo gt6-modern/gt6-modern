@@ -27,7 +27,7 @@ import org.gt6modern.neoforge.item.MaterialFormItem;
 import org.gt6modern.neoforge.item.MaterialFormStacks;
 import org.gt6modern.neoforge.registration.Gt6DataComponents;
 
-/** Platform adapter for the two reviewed M1 machines; semantic state has a single owner. */
+/** Platform adapter for reviewed solid burning boxes and boilers; semantic state has a single owner. */
 final class SurvivalSteamRuntime {
     private final Runnable changed;
     private final java.util.function.BooleanSupplier operational;
@@ -39,7 +39,7 @@ final class SurvivalSteamRuntime {
         this.operational = operational;
         this.changed = changed;
         this.legacyId = legacyId;
-        box = legacyId == 1102 || legacyId == 1199 ? new SolidBurningBox(legacyId) : null;
+        box = SolidBurningBox.supports(legacyId) ? new SolidBurningBox(legacyId) : null;
         boiler = SteamBoiler.supports(legacyId) ? new SteamBoiler(legacyId) : null;
     }
     IItemHandler items(Direction side, Direction front) { return !operational.getAsBoolean() || box == null || side == front ? null : inventory; }
@@ -59,7 +59,7 @@ final class SurvivalSteamRuntime {
                 Gt6EnergyHandler receiver = level.getCapability(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
                     pos.above(), Direction.DOWN);
                 if (receiver != null) receiver.receive(new EnergyPacket(StarterEnergyTypes.HEAT, 1, result.heat()), false);
-                if (level.random.nextInt(legacyId == 1199 ? 2500 : 7500) == 0) igniteBlock(level,
+                if (level.random.nextInt(box.efficiency()) == 0) igniteBlock(level,
                     pos.offset(level.random.nextInt(7)-3, level.random.nextInt(5)-1, level.random.nextInt(7)-3));
             }
             if (result.burnFront()) {
@@ -106,7 +106,7 @@ final class SurvivalSteamRuntime {
         level.removeBlock(pos, false);
         level.explode(null, pos.getX()+0.5, pos.getY()+0.5, pos.getZ()+0.5, power, Level.ExplosionInteraction.BLOCK);
     }
-    float contactDamage() { if (!operational.getAsBoolean()) return 0; return box != null ? (box.snapshot().burning() ? (legacyId == 1199 ? 1.6f : 2.4f) : 0) : boiler.contactDamage(); }
+    float contactDamage() { if (!operational.getAsBoolean()) return 0; return box != null ? (box.snapshot().burning() ? Math.min(10.0f, box.rate() / 10.0f) : 0) : boiler.contactDamage(); }
     ItemStack playerExtract() {
         if (!operational.getAsBoolean() || box == null) return ItemStack.EMPTY;
         if (box.snapshot().ashCount() > 0) return inventory.extractItem(1, 64, false);
@@ -234,7 +234,8 @@ final class SurvivalSteamRuntime {
         tag.putInt("schema", box != null || legacyId != 1202 ? 3 : 2);
         if (box != null) {
             var s = box.snapshot();
-            tag.putString("kind", legacyId == 1199 ? "solid_brick" : "solid_bronze");
+            tag.putString("kind", solidKind());
+            if (familySolid()) tag.putInt("legacy_id", legacyId);
             tag.putString("fuel", orEmpty(s.fuelMaterial())); tag.putString("fuel_form", orEmpty(s.fuelForm()));
             tag.putInt("fuel_count", s.fuelCount());
             tag.putString("ash_form", orEmpty(s.ashForm()));
@@ -256,12 +257,21 @@ final class SurvivalSteamRuntime {
         require(tag, "schema", Tag.TAG_INT); require(tag, "kind", Tag.TAG_STRING); require(tag, "heat", Tag.TAG_LONG);
         int schema = tag.getInt("schema");
         if (schema != 1 && schema != 2 && !((box != null || legacyId != 1202) && schema == 3)) throw new IllegalArgumentException("unsupported steam schema");
-        if (box != null) {
-            if (!tag.getString("kind").equals(legacyId == 1199 ? "solid_brick" : "solid_bronze")) throw new IllegalArgumentException("foreign solid state");
-            if (schema == 1) loadLegacySolid(tag); else loadSolid(tag, schema);
-        } else {
-            boiler.restore(readBoilerState(tag));
-        }
+        if (box != null) box.restore(readSolidState(tag));
+        else boiler.restore(readBoilerState(tag));
+    }
+    private boolean familySolid() { return box != null && legacyId != 1102 && legacyId != 1199; }
+    private String solidKind() { return familySolid() ? "solid_metal_family" : legacyId == 1199 ? "solid_brick" : "solid_bronze"; }
+    SolidBurningBox.Snapshot readSolidState(CompoundTag tag) {
+        require(tag, "schema", Tag.TAG_INT); require(tag, "kind", Tag.TAG_STRING); require(tag, "heat", Tag.TAG_LONG);
+        int schema = tag.getInt("schema");
+        if (!solidKind().equals(tag.getString("kind"))) throw new IllegalArgumentException("foreign solid state");
+        if (familySolid()) {
+            require(tag, "legacy_id", Tag.TAG_INT);
+            if (schema != 3 || tag.getInt("legacy_id") != legacyId)
+                throw new IllegalArgumentException("foreign solid metal identity");
+        } else if (schema < 1 || schema > 3) throw new IllegalArgumentException("unsupported solid schema");
+        return schema == 1 ? readLegacySolid(tag) : readSolid(tag, schema);
     }
     /** Decode before the host commits covers, so rejection cannot partially replace paid state. */
     SteamBoiler.Snapshot readBoilerState(CompoundTag tag) {
@@ -280,7 +290,7 @@ final class SurvivalSteamRuntime {
         return new SteamBoiler.Snapshot(1, legacyId, tag.getLong("heat"), tag.getInt("water"),
             tag.getBoolean("distilled"), tag.getLong("steam"), tag.getInt("efficiency"), tag.getInt("cooldown"));
     }
-    private void loadSolid(CompoundTag tag, int schema) {
+    private SolidBurningBox.Snapshot readSolid(CompoundTag tag, int schema) {
         for (String key : new String[]{"fuel", "fuel_form", "ash", "pending_type"}) require(tag,key,Tag.TAG_STRING);
         for (String key : new String[]{"fuel_count", "ash_count", "pending_ash"}) require(tag,key,Tag.TAG_INT);
         require(tag,"burning",Tag.TAG_BYTE);
@@ -288,26 +298,26 @@ final class SurvivalSteamRuntime {
             require(tag, "ash_form", Tag.TAG_STRING); require(tag, "pending_form", Tag.TAG_STRING);
         }
         String ash = emptyToNull(tag.getString("ash")), pending = emptyToNull(tag.getString("pending_type"));
-        box.restore(new SolidBurningBox.Snapshot(3, emptyToNull(tag.getString("fuel")),
+        return new SolidBurningBox.Snapshot(3, emptyToNull(tag.getString("fuel")),
             emptyToNull(tag.getString("fuel_form")), tag.getInt("fuel_count"),
             ash, schema == 3 ? emptyToNull(tag.getString("ash_form")) : legacyAshForm(ash), tag.getInt("ash_count"),
             pending, schema == 3 ? emptyToNull(tag.getString("pending_form")) : legacyAshForm(pending), tag.getInt("pending_ash"),
-            tag.getLong("heat"), tag.getBoolean("burning")));
+            tag.getLong("heat"), tag.getBoolean("burning"));
     }
     /** Schema 1 saves carry the M1 Fuel enum names; M1 stacks were vanilla coal/charcoal only. */
-    private void loadLegacySolid(CompoundTag tag) {
+    private SolidBurningBox.Snapshot readLegacySolid(CompoundTag tag) {
         for (String key : new String[]{"fuel", "ash", "pending_type"}) require(tag,key,Tag.TAG_STRING);
         for (String key : new String[]{"fuel_count", "ash_count", "pending_ash"}) require(tag,key,Tag.TAG_INT);
         require(tag,"burning",Tag.TAG_BYTE);
         int fuelCount = tag.getInt("fuel_count");
         String fuel = migrateLegacyFuel(tag.getString("fuel"));
-        box.restore(new SolidBurningBox.Snapshot(3, fuelCount > 0 ? fuel : null,
+        return new SolidBurningBox.Snapshot(3, fuelCount > 0 ? fuel : null,
             fuelCount > 0 ? legacyForm(fuel) : null, fuelCount,
             tag.getInt("ash_count") > 0 ? migrateLegacyAsh(tag.getString("ash")) : null,
             tag.getInt("ash_count") > 0 ? "dust_small" : null, tag.getInt("ash_count"),
             tag.getInt("pending_ash") > 0 ? migrateLegacyAsh(tag.getString("pending_type")) : null,
             tag.getInt("pending_ash") > 0 ? "dust_small" : null,
-            tag.getInt("pending_ash"), tag.getLong("heat"), tag.getBoolean("burning")));
+            tag.getInt("pending_ash"), tag.getLong("heat"), tag.getBoolean("burning"));
     }
     /** Schema 2 lost the originating form. Preserve its old visible output; never guess from current fuel. */
     private static String legacyAshForm(String material) {

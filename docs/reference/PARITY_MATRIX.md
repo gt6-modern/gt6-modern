@@ -1263,3 +1263,12 @@ Eight legal Bronze/Steel controls and six invalid no-preview/no-debit
 controls passed. Full source, generated, named native and integration proof
 in [stage evidence](../evidence/reports/B02-STEEL-FINISHING-WASH-ACQUISITION-2026-12-24.md).
 Independent input fixtures; no complete progression/MP01/B02 signoff.
+
+## B03 metal solid burning-box paid runtime — 2026-12-24
+
+| Source | Scope/contract | Evidence |
+| --- | --- | --- |
+| 1100–1112, 1150–1162 | All 26 source rate/efficiency rows, no unpaid catalog-shell production, valid fuel/ash sides, top HU | Actual native and per-ID focused evidence in the [runtime report](../evidence/reports/B03-SOLID-METAL-BURNING-BOX-RUNTIME-2026-12-24.md). |
+| 1102 and 1199, new variant saves | Retain old formats and paid state; only exact empty legacy generic shell migrates; identity/foreign/unreadable retained | Focused persisted-state and native controls in the same report. |
+
+Registered fixtures do not establish normal survival workbench acquisition.

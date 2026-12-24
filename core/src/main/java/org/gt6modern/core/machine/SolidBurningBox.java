@@ -5,7 +5,7 @@ import java.util.Objects;
 import org.gt6modern.core.fuel.SolidFuels;
 
 /**
- * Bronze 1102 and brick 1199 semantics from MultiTileEntityGeneratorSolid. P12-F06 S3 makes
+ * Metal 1100–1112/1150–1162 and brick 1199 semantics from MultiTileEntityGeneratorSolid. P12-F06 S3 makes
  * the box fuel-map driven: the M1 {@code Fuel} enum collapses into the
  * reviewed solid-fuel rows ({@link SolidFuels}, including the eleven legacy burning
  * materials and the bounded vanilla plank family), and the per-item heat anchors to the
@@ -54,11 +54,48 @@ public final class SolidBurningBox {
     private final int rate;
     private final int efficiency;
     public SolidBurningBox() { this(1102); }
-    public SolidBurningBox(int legacyId) {
-        if (legacyId != 1102 && legacyId != 1199) throw new IllegalArgumentException("unsupported solid box");
-        rate = legacyId == 1199 ? 16 : 24;
-        efficiency = legacyId == 1199 ? 2500 : 7500;
+    public static boolean supports(int legacyId) {
+        return legacyId == 1199 || legacyId >= 1100 && legacyId <= 1112
+            || legacyId >= 1150 && legacyId <= 1162;
     }
+
+    public SolidBurningBox(int legacyId) {
+        if (!supports(legacyId)) throw new IllegalArgumentException("unsupported solid box");
+        if (legacyId == 1199) {
+            rate = 16;
+            efficiency = 2500;
+            return;
+        }
+        // Loader_MultiTileEntities: dense metal boxes share efficiency and have 4x rate.
+        boolean dense = legacyId >= 1150;
+        int ordinary = dense ? legacyId - 50 : legacyId;
+        int ordinaryRate = switch (ordinary) {
+            case 1100, 1103 -> 16;
+            case 1101 -> 20;
+            case 1102, 1111 -> 24;
+            case 1112 -> 28;
+            case 1104 -> 32;
+            case 1105 -> 112;
+            case 1106, 1110 -> 96;
+            case 1107, 1108 -> 128;
+            case 1109 -> 256;
+            default -> throw new IllegalArgumentException("unsupported solid metal box");
+        };
+        rate = ordinaryRate * (dense ? 4 : 1);
+        efficiency = switch (ordinary) {
+            case 1100 -> 5000;
+            case 1101 -> 4500;
+            case 1102 -> 7500;
+            case 1103, 1107, 1109 -> 10000;
+            case 1104 -> 7000;
+            case 1105, 1106 -> 8500;
+            case 1108, 1110, 1112 -> 9000;
+            case 1111 -> 8000;
+            default -> throw new IllegalArgumentException("unsupported solid metal box");
+        };
+    }
+    public int rate() { return rate; }
+    public int efficiency() { return efficiency; }
     private Snapshot state = new Snapshot(3, null, null, 0, null, null, 0, null, null, 0, 0, false);
     public Snapshot snapshot() { return state; }
     public void restore(Snapshot value) { state = Objects.requireNonNull(value); }

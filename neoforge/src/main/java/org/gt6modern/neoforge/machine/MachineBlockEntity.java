@@ -48,6 +48,7 @@ import org.gt6modern.core.machine.ProcessingTickEvent;
 import org.gt6modern.core.machine.SolarPanelEnvironment;
 import org.gt6modern.core.machine.SolarPanelSnapshot;
 import org.gt6modern.core.machine.SolarPanelState;
+import org.gt6modern.core.machine.SolidBurningBox;
 import org.gt6modern.core.machine.SteamBoiler;
 import org.gt6modern.core.machine.sensor.SensorReading;
 import org.gt6modern.core.multiblock.BedrockDrillDeposit;
@@ -411,7 +412,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
             ? new SensorRuntime(entry.legacyClass()) : null;
         this.extender = ExtenderRuntime.supports(entry) ? new ExtenderRuntime(this, entry) : null;
         this.filter = FilterRuntime.supports(entry) ? new FilterRuntime(this, entry, this::storageAutomationAllowed) : null;
-        survivalSteam = entry.legacyId() == 1102 || entry.legacyId() == 1199 || SteamBoiler.supports(entry.legacyId())
+        survivalSteam = SolidBurningBox.supports(entry.legacyId()) || SteamBoiler.supports(entry.legacyId())
             ? new SurvivalSteamRuntime(entry.legacyId(), this::setChanged, () -> !hasUnreadableSurvivalSteamState()) : null;
         if (entry.family() == MachineFamily.BASIC_PROCESSING
                 || MultiblockMachineStructures.forEntry(entry).isPresent()) {
@@ -3338,30 +3339,38 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
                     throw new IllegalArgumentException("foreign machine identity");
                 boolean genericBoiler = survivalSteam.boiler != null && entry.legacyId() != 1202
                     && !machine.contains("survival_steam");
+                boolean genericSolid = survivalSteam.box != null && entry.legacyId() != 1102
+                    && entry.legacyId() != 1199 && !machine.contains("survival_steam");
                 if (machine.getInt(SCHEMA) != PERSISTENCE_SCHEMA_VERSION
-                    && !(genericBoiler && machine.getInt(SCHEMA) == 1))
+                    && !((genericBoiler || genericSolid) && machine.getInt(SCHEMA) == 1))
                     throw new IllegalArgumentException("unsupported machine schema");
                 SteamBoiler.Snapshot stagedBoiler = null;
-                if (genericBoiler) {
+                SolidBurningBox.Snapshot stagedSolid = null;
+                if (genericBoiler || genericSolid) {
                     require(machine, ENERGY, Tag.TAG_COMPOUND);
                     PacketEnergySnapshot old = PacketEnergyNbt.read(machine.getCompound(ENERGY));
                     if (old.schemaVersion() != PacketEnergySnapshot.CURRENT_SCHEMA_VERSION
                         || !old.energyType().equals(buffer.family().id()) || old.storedUnits() != 0)
-                        throw new IllegalArgumentException("nonempty or incompatible generic boiler energy");
-                    // Generic energy is not HU. Only an explicitly validated empty
-                    // snapshot may become an empty boiler; paid data otherwise stays raw.
-                    stagedBoiler = new SteamBoiler(entry.legacyId()).snapshot();
+                        throw new IllegalArgumentException("nonempty or incompatible generic steam energy");
+                    // Catalog-shell energy cannot be interpreted as paid fuel or HU.
+                    // New solid hosts accept only their exact, empty old shell payload.
+                    if (genericSolid) {
+                        if (!java.util.Set.of(SCHEMA, MACHINE_ID, ENERGY, "covers").containsAll(machine.getAllKeys()))
+                            throw new IllegalArgumentException("unsupported generic solid payload");
+                        stagedSolid = new SolidBurningBox(entry.legacyId()).snapshot();
+                    } else stagedBoiler = new SteamBoiler(entry.legacyId()).snapshot();
                 } else {
                     require(machine, "survival_steam", Tag.TAG_COMPOUND);
                     if (survivalSteam.boiler != null)
                         stagedBoiler = survivalSteam.readBoilerState(machine.getCompound("survival_steam"));
-                    else survivalSteam.load(machine.getCompound("survival_steam"));
+                    else stagedSolid = survivalSteam.readSolidState(machine.getCompound("survival_steam"));
                 }
                 if (recovering && !machine.contains("covers")) {
                     // Recovery must not revive stale covers. Ordinary omitted-cover loads keep their old contract.
                     commitStagedCovers(new SideAttachmentComponent(Gt6Attachments.REGISTRY, () -> { }));
                 } else if (!readCovers(machine)) throw new IllegalArgumentException("unreadable steam covers");
                 if (stagedBoiler != null) survivalSteam.boiler.restore(stagedBoiler);
+                if (stagedSolid != null) survivalSteam.box.restore(stagedSolid);
                 survivalSteamUnreadableEnvelope = null;
             } catch (IllegalArgumentException exception) {
                 survivalSteamUnreadableEnvelope = rawMachine.copy();
