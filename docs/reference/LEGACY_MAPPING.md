@@ -1602,3 +1602,7 @@ registered material group recipes and the actual native workbench.
 26 metal recipes supplement the existing brick 1199 identity unchanged.
 [Measured acquisition stage](../evidence/reports/B03-SOLID-METAL-BURNING-BOX-ACQUISITION-2026-12-24.md)
 is separately linked to paid runtime evidence; no full B03/MP01 signoff.
+
+## B02 paid tier-two press / canner / laser welder acquisition — 2026-12-24
+
+Pinned Loader_MultiTileEntities.java lines 1426 (20232), 1380 (20162), 1491 (20332) now map to the exact source-shaped paid machine recipes and registered product identities. No generic machine runtime changes. The earlier actual workbench absence is superseded only for these three routes by the [dedicated paid-acquisition witness](https://github.com/gt6-modern/gt6-modern/pull/896#issuecomment-8034482121): lower/upper controls paid, seven wrong mixed grids rejected, each actual obtained and placed host paid source materials and energy, produced its exact source output. Source supply boundaries and full final-head gates are in the [stage evidence](../evidence/reports/B02-PRESS-MV-CANNER-WELDER-ACQUISITION-2026-12-24.md); B02 remains ACTIVE, no B04 or MP01 claim.

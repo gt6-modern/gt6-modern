@@ -410,6 +410,15 @@ public final class B02ToolManufacturingRecipeProvider implements DataProvider {
         welder.add("key", weldKeys);
         welder.add("result", result("gt6modern:machine/basic_processing/20331"));
         outputs.add(save(cache, "lv_laser_welder_20331", welder));
+        var mvWelder = shaped(machines, 1491, "MultiTileEntityBasicMachine", List.of("TLT", "GPG", "CMC"), false);
+        var mvWeldKeys = weldKeys.deepCopy();
+        mvWeldKeys.add("T", material("aluminium", "screw"));
+        mvWeldKeys.add("G", material("aluminium", "gear_gt_small"));
+        mvWeldKeys.add("C", tag("gt6modern:circuit2"));
+        mvWeldKeys.add("M", material("aluminium", "casing_machine"));
+        mvWelder.add("key", mvWeldKeys);
+        mvWelder.add("result", result("gt6modern:machine/basic_processing/20332"));
+        outputs.add(save(cache, "mv_laser_welder_20332", mvWelder));
         outputs.add(save(cache, "galvanized_steel_machine_casing",
             handMachineCasing("steel_galvanized", "plate", "casing_machine", 152, "casingMachine")));
         return CompletableFuture.allOf(outputs.toArray(CompletableFuture[]::new));
@@ -542,7 +551,17 @@ public final class B02ToolManufacturingRecipeProvider implements DataProvider {
         keys.add("w", tool("craftingToolWrench"));
         recipe.add("key", keys);
         recipe.add("result", result("gt6modern:machine/basic_processing/20231"));
-        return save(cache, "bronze_press_20231", recipe);
+        var steelPress = shaped("src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java", 1426,
+            "MultiTileEntityBasicMachine", List.of("RS", "PM", "Pw"), false);
+        var steelKeys = keys.deepCopy();
+        steelKeys.add("R", sourceMaterialFamily("Steel", "stick"));
+        steelKeys.add("S", sourceMaterialFamily("Steel", "spring"));
+        steelKeys.add("P", sourceMaterialFamily("Steel", "plate_double"));
+        steelKeys.add("M", sourceMaterialFamily("Steel", "casing_machine"));
+        steelPress.add("key", steelKeys);
+        steelPress.add("result", result("gt6modern:machine/basic_processing/20232"));
+        return CompletableFuture.allOf(save(cache, "bronze_press_20231", recipe),
+            save(cache, "steel_press_20232", steelPress));
     }
 
     private CompletableFuture<?> lvLaserEngraverRecipe(CachedOutput cache) {
@@ -900,7 +919,21 @@ public final class B02ToolManufacturingRecipeProvider implements DataProvider {
         keys.add("W", item("gt6modern:transport/electric_cable/28066"));
         recipe.add("key", keys);
         recipe.add("result", result("gt6modern:machine/basic_processing/20161"));
-        return save(cache, "lv_canner_20161", recipe);
+        var mvCanner = shaped("src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java", 1380,
+            "MultiTileEntityBasicMachineElectric", List.of("wPh", "XMX", "CPW"), false);
+        var mvKeys = keys.deepCopy();
+        mvKeys.add("X", item("gt6modern:standalone_multi_item_technological_12022"));
+        mvKeys.add("P", item("gt6modern:transport/fluid_pipe/26161"));
+        mvKeys.add("M", material("aluminium", "casing_machine"));
+        mvKeys.add("C", tag("gt6modern:circuit2"));
+        var copperCables = new JsonArray();
+        copperCables.add(item("gt6modern:transport/electric_cable/28366").get("ingredient"));
+        copperCables.add(item("gt6modern:transport/electric_cable/28416").get("ingredient"));
+        mvKeys.add("W", binding(copperCables));
+        mvCanner.add("key", mvKeys);
+        mvCanner.add("result", result("gt6modern:machine/basic_processing/20162"));
+        return CompletableFuture.allOf(save(cache, "lv_canner_20161", recipe),
+            save(cache, "mv_canner_20162", mvCanner));
     }
     private CompletableFuture<?> electricalRecipes(CachedOutput cache) {
         var meter = shaped("src/main/java/gregtech/items/MultiItemRandomTools.java", 536,
