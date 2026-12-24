@@ -43,9 +43,9 @@ class B03BoilerFamilySourceParityTest {
 
     @Test void pinnedSteelAndTungstenGroupsHaveOnlyTheDeclaredMembers() throws Exception {
         var source=Files.readString(legacy("gregapi/data/ANY.java"));
-        assertTrue(source.lines().filter(l->l.stripLeading().startsWith("Steel ")).findFirst().orElseThrow()
+        assertTrue(source.lines().filter(l->l.stripLeading().startsWith("Steel ") && l.contains(".addReRegistrationToThis(")).findFirst().orElseThrow()
             .contains("addReRegistrationToThis(MT.Steel, MT.Knightmetal, MT.MeteoricSteel)"));
-        assertTrue(source.lines().filter(l->l.stripLeading().startsWith("W ")).findFirst().orElseThrow()
+        assertTrue(source.lines().filter(l->l.stripLeading().startsWith("W ") && l.contains(".addReRegistrationToThis(")).findFirst().orElseThrow()
             .contains("addReRegistrationToThis(MT.W, MT.TungstenSintered)"));
     }
 

@@ -48,12 +48,15 @@ as heat. The existing Bronze kind/schema and status text stay unchanged.
   aggregate provider expectation 74 vs actual 130; the old fixture is now
   aligned to the current independently registered total 104 + 26 without
   weakening the per-file byte comparisons, exact B02 subset, or second-run
-  checks. Final provider and migration retest remains required.
+  checks. Final provider rerun passed all three cases. Pinned source test confirmed all
+  26 loader rows, but its group search selected the earlier declaration
+  instead of the later registration line. The assertion now selects the
+  explicit registration call and retains both exact membership lists.
+  The actual pinned-source retest exited 0, two tests passed; the checked-out legacy revision was the pinned commit above.
 
 ## Acceptance still required
 
-- Repeat the corrected targeted NeoForge tests and pinned migration-source
-  test, then full required regression and build validation.
+- Run the full required regression and build validation. Corrected targeted tests and pinned migration-source tests passed in the staged runs recorded above.
 - Native survival menu: obtain all 26 items with exact five-plate and tool
   payment, no repeated result. Supplied plates, tools, fuel and water are
   inputs, not proof of their upstream acquisition.
