@@ -1250,3 +1250,16 @@ B02 stays ACTIVE. No change to #537 deferral, #519 waiver, B03 or MP01.
 
 This is named native acceptance, not a retest of the entire historical
 weather-batch run or total B03/MP01 closure.
+
+## B02 steel finishing and wash acquisition — 2026-12-24
+
+| Legacy ID | Source acquisition and runtime contract | Actual measured evidence |
+| --- | --- | --- |
+| 20292 → 20082 | Paid Steel workbench → Sluice → Centrifuge, legal side and real loaded recipes | 900 mB water, 2,304 RU each, actual purified copper fed into centrifuge for nine tiny centrifuged copper; permitted random secondary products checked, single collection. |
+| 20512 | Paid Steel sanding machine; sandstone and required parts, legal RU | Copper ingot → copper stick and two small copper dust (one allowed random outcome), 4,096 RU. |
+| 20552 | Paid Steel pressure washer; medium pipe and StainlessSteel rotor, legal RU | Cherry log → beam_2 variant 3 and bark dust, exactly 200 mB water and 1,024 RU. |
+
+Eight legal Bronze/Steel controls and six invalid no-preview/no-debit
+controls passed. Full source, generated, named native and integration proof
+in [stage evidence](../evidence/reports/B02-STEEL-FINISHING-WASH-ACQUISITION-2026-12-24.md).
+Independent input fixtures; no complete progression/MP01/B02 signoff.
