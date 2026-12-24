@@ -15,7 +15,7 @@ import org.gt6modern.core.fuel.StarterFuelMaps;
 
 /** Paid FM.Burn liquid-fuel state, distinct from passive HOT and solid burners. */
 public final class LiquidBurningBox {
-    public record Definition(int legacyId,int rate,int efficiency) {
+    public record Definition(int legacyId,int rate,int efficiency,FluidPhase phase) {
         public int capacity() { return Math.multiplyExact(rate,10); }
     }
     public record Snapshot(int schema,int legacyId,FluidVolume fuel,long energy,boolean burning,int cooldown) {}
@@ -27,8 +27,10 @@ public final class LiquidBurningBox {
         int[] efficiencies={7500,8000,9000,10000,7000,8500,8500,9000,10000,9000,10000};
         var result=new java.util.HashMap<Integer,Definition>();
         for(int i=0;i<ids.length;i++) {
-            result.put(ids[i],new Definition(ids[i],rates[i],efficiencies[i]));
-            result.put(ids[i]+50,new Definition(ids[i]+50,rates[i]*4,efficiencies[i]));
+            result.put(ids[i],new Definition(ids[i],rates[i],efficiencies[i],FluidPhase.LIQUID));
+            result.put(ids[i]+50,new Definition(ids[i]+50,rates[i]*4,efficiencies[i],FluidPhase.LIQUID));
+            result.put(ids[i]+200,new Definition(ids[i]+200,rates[i],efficiencies[i],FluidPhase.GAS));
+            result.put(ids[i]+250,new Definition(ids[i]+250,rates[i]*4,efficiencies[i],FluidPhase.GAS));
         }
         return Map.copyOf(result);
     }
@@ -61,9 +63,14 @@ public final class LiquidBurningBox {
     public void extinguish() {
         state=new Snapshot(1,definition.legacyId(),state.fuel(),state.energy(),false,0);
     }
+    public boolean gas() { return definition.phase()==FluidPhase.GAS; }
+    /** Source gas control: off extinguishes only a presently burning box; on never ignites. */
+    public void setGasOn(boolean on) {
+        if (gas() && !on && state.burning()) extinguish();
+    }
     public boolean canFill(FluidId id) { return identity(id)!=null; }
     private FuelEntry identity(FluidId id) {
-        if(id==null||CompleteFluidCatalog.loadDefault().get(id).map(e->e.phase()!=FluidPhase.LIQUID).orElse(true))return null;
+        if(id==null||CompleteFluidCatalog.loadDefault().get(id).map(e->e.phase()!=definition.phase()).orElse(true))return null;
         return fuels.entries().stream().filter(f->f.inputFluid()!=null&&f.inputItemId()==null&&f.inputMaterial()==null
             &&f.inputFluid().fluidId().equals(id)).findFirst().orElse(null);
     }

@@ -417,7 +417,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         this.filter = FilterRuntime.supports(entry) ? new FilterRuntime(this, entry, this::storageAutomationAllowed) : null;
         survivalSteam = SolidBurningBox.supports(entry.legacyId()) || SteamBoiler.supports(entry.legacyId())
             ? new SurvivalSteamRuntime(entry.legacyId(), this::setChanged, () -> !hasUnreadableSurvivalSteamState()) : null;
-        liquidBurningBox = LiquidBurningBox.supports(entry.legacyId()) && entry.legacyClass().equals("MultiTileEntityGeneratorLiquid")
+        liquidBurningBox = Gt6MachineCapabilities.exposesLiquidBurningBoxFuelCapabilities(entry)
             ? new LiquidBurningBoxRuntime(this,entry.legacyId()) : null;
         if (entry.family() == MachineFamily.BASIC_PROCESSING
                 || MultiblockMachineStructures.forEntry(entry).isPresent()) {
@@ -714,7 +714,8 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     /** B04: true only when this is an ordinary single-block basic-processing machine. */
     @Override
     public boolean supportsMachineControl() {
-        return entry.family() == MachineFamily.BASIC_PROCESSING
+        return liquidBurningBox != null && liquidBurningBox.box.gas()
+            || entry.family() == MachineFamily.BASIC_PROCESSING
             && basicProcessing != null && multiblockController == null
             || UniversalControlPorts.universal(this);
     }
@@ -722,6 +723,14 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     /** B04: applies an on/off command only for a supported host. */
     @Override
     public void setMachineOn(boolean on) {
+        if (liquidBurningBox != null && liquidBurningBox.box.gas()) {
+            if (!hasUnreadableSurvivalSteamState()) {
+                var before=liquidBurningBox.box.snapshot();
+                liquidBurningBox.box.setGasOn(on);
+                if (!before.equals(liquidBurningBox.box.snapshot())) setChanged();
+            }
+            return;
+        }
         if (UniversalControlPorts.universal(this)) {
             var control = UniversalControlPorts.port(this, null);
             if (control != null) control.setOn(on);

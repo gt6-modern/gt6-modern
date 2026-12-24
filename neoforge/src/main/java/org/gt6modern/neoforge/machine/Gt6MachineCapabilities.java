@@ -29,8 +29,9 @@ public final class Gt6MachineCapabilities {
      */
     public static boolean exposesLiquidBurningBoxFuelCapabilities(org.gt6modern.core.machine.MachineCatalogEntry entry) {
         return entry!=null&&entry.family()==org.gt6modern.core.machine.MachineFamily.BURNING_BOX_GENERATOR
-            &&entry.legacyClass().equals("MultiTileEntityGeneratorLiquid")
-            &&org.gt6modern.core.machine.LiquidBurningBox.supports(entry.legacyId());
+            &&org.gt6modern.core.machine.LiquidBurningBox.definition(entry.legacyId())
+                .map(d->entry.legacyClass().equals(d.phase()==org.gt6modern.core.fluid.FluidPhase.GAS
+                    ?"MultiTileEntityGeneratorGas":"MultiTileEntityGeneratorLiquid")).orElse(false);
     }
 
     public static boolean exposesBedrockDrillCapabilities(
