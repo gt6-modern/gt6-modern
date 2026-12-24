@@ -27,6 +27,12 @@ public final class Gt6MachineCapabilities {
      * keeps its previous null handlers (D156). The predicate is entry-based so it
      * can be asserted directly.
      */
+    public static boolean exposesLiquidBurningBoxFuelCapabilities(org.gt6modern.core.machine.MachineCatalogEntry entry) {
+        return entry!=null&&entry.family()==org.gt6modern.core.machine.MachineFamily.BURNING_BOX_GENERATOR
+            &&entry.legacyClass().equals("MultiTileEntityGeneratorLiquid")
+            &&org.gt6modern.core.machine.LiquidBurningBox.supports(entry.legacyId());
+    }
+
     public static boolean exposesBedrockDrillCapabilities(
         org.gt6modern.core.machine.MachineCatalogEntry entry
     ) {
@@ -95,6 +101,12 @@ public final class Gt6MachineCapabilities {
             Gt6BlockEntities.familyType(org.gt6modern.core.machine.MachineFamily.BURNING_BOX_GENERATOR),
             (entity, side) -> entity instanceof MachineBlockEntity machine
                 ? machine.itemHandler(side) : null);
+        // Only the source liquid-burning-box identities own a real liquid fuel tank.
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK,
+            Gt6BlockEntities.familyType(org.gt6modern.core.machine.MachineFamily.BURNING_BOX_GENERATOR),
+            (entity, side) -> entity instanceof MachineBlockEntity machine
+                && exposesLiquidBurningBoxFuelCapabilities(machine.entry())
+                ? machine.fluidHandler(side) : null);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK,
             Gt6BlockEntities.familyType(org.gt6modern.core.machine.MachineFamily.BOILER_TANK),
             (entity, side) -> entity instanceof MachineBlockEntity machine
