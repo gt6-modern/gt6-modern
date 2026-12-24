@@ -1543,3 +1543,16 @@ the actual missing pre-change crafting routes, passing JVM/source/data/build
 gates and five actual dedicated-world cases from remaining full B03 closure.
 Dynamic barometer art, maintenance tools and full material self-supply are
 outside this bounded stage; no legacy behavior is claimed complete by ID alone.
+
+## B02 steel ore and wood machine acquisition — 2026-12-24
+
+[Fixed loader rows 1295–1319](https://github.com/GregTech6/gregtech6/blob/3703e40308c8c030763fd6297dea8b210d2a77b1/src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java#L1295-L1319):
+Steel Shredder 20012, Crusher 20022, Lathe 20042, Sifter 20052 and Buzzsaw 20062.
+**TRANSLATE_MODEL** for the existing source-shaped recipe provider and
+stateful tool crafting menu; **KEEP_LOGIC** for exact patterns, Steel-family
+bindings, the diamond forms and Cobalt Brass blade, input sizes/energy sides
+and actual single paid processing output. Existing Bronze recipes and
+processing runtime are not replaced. The [bounded actual evidence](../evidence/reports/B02-STEEL-ORE-WOOD-ACQUISITION-2026-12-24.md)
+distinguishes missing pre-change workbench routes, no-debit negative controls,
+real acquired-machine processing and supplied parts/energy, not all upstream
+or B02 package closure.
