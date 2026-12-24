@@ -2385,7 +2385,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
             return;
         }
         boolean refreshSky = shouldRefreshSolarSky(observedServerTicks, before.skyKnown());
-        boolean skyVisible = refreshSky ? level.canSeeSky(getBlockPos().above()) : before.skyVisible();
+        boolean skyVisible = refreshSky ? solarSkyVisibleAt(level, getBlockPos().above()) : before.skyVisible();
         SolarPanelEnvironment environment = new SolarPanelEnvironment(
             skyVisible, level.isThundering(),
             level.dimension().location().getNamespace().equals("twilightforest"),
@@ -2430,6 +2430,18 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
 
     static boolean isElectricSolarPanel(MachineCatalogEntry entry) {
         return entry.legacyId() == 10050 || entry.legacyId() == 10051;
+    }
+
+    private static boolean solarSkyVisibleAt(Level level, BlockPos pos) {
+        // The legacy height-based sky query observes column changes immediately.
+        // LevelChunk updates skylight sources before queued light propagation, so
+        // a neighbor invalidation cannot latch an obsolete brightness sample.
+        return solarColumnHasSky(level.dimensionType().hasSkyLight(), pos.getY(), () ->
+            level.getChunkAt(pos).getSkyLightSources().getLowestSourceY(pos.getX() & 15, pos.getZ() & 15));
+    }
+
+    static boolean solarColumnHasSky(boolean hasSkyLight, int y, java.util.function.IntSupplier lowestSourceY) {
+        return hasSkyLight && y >= lowestSourceY.getAsInt();
     }
 
     static boolean shouldRefreshSolarSky(long serverTicks, boolean skyKnown) {
