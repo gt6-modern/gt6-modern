@@ -709,8 +709,9 @@ public class MachineBlock extends BaseEntityBlock {
     @Override
     protected float getDestroyProgress(BlockState state, Player player, net.minecraft.world.level.BlockGetter level, BlockPos pos){
         float progress=super.getDestroyProgress(state,player,level,pos);
-        if(level.getBlockEntity(pos) instanceof MachineBlockEntity host&&host.liquidBurningBox()!=null
-            &&host.liquidBurningBox().box.snapshot().burning())return progress/16f;
+        if(entry!=null&&LiquidBurningBox.supports(entry.legacyId())
+            &&entry.legacyClass().equals("MultiTileEntityGeneratorLiquid")
+            &&state.hasProperty(VISUAL_STATE)&&state.getValue(VISUAL_STATE)==MachineVisualState.ACTIVE)return progress/16f;
         return progress;
     }
 

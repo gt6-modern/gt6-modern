@@ -142,8 +142,14 @@ final class LiquidBurningBoxRuntime {
                     level.setBlockAndUpdate(host.getBlockPos(),host.getBlockState().setValue(HorizontalDirectionalBlock.FACING,direction));
                     level.invalidateCapabilities(host.getBlockPos());
                 }
-                default->player.displayClientMessage(net.minecraft.network.chat.Component.literal(
-                    (box.snapshot().fuel()==null?"0":box.snapshot().fuel().amountMb())+" / "+box.definition().capacity()+" mB"),false);
+                default->{
+                    var fuel=box.snapshot().fuel();
+                    var stack=LiquidBurningBoxFluidAccess.stack(fuel);
+                    player.displayClientMessage(stack.isEmpty()
+                        ? net.minecraft.network.chat.Component.translatable("message.gt6modern.fluid_container.empty")
+                        : net.minecraft.network.chat.Component.translatable("message.gt6modern.fluid_container.contents",
+                            stack.getHoverName(),fuel.amountMb(),box.definition().capacity()),false);
+                }
             }
             ToolItemStateAdapter.write(held,paid.orElseThrow());player.getInventory().setChanged();host.setChanged();
             return ItemInteractionResult.SUCCESS;

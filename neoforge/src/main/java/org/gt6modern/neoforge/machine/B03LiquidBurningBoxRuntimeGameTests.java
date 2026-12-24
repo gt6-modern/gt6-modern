@@ -85,6 +85,8 @@ public final class B03LiquidBurningBoxRuntimeGameTests {
         }).thenIdle(16).thenExecute(()->{
             for(int i=0;i<hosts.size();i++){
                 var h=hosts.get(i);var box=h.box().liquidBurningBox().box;var state=box.snapshot();
+                require(h.box().getBlockState().getValue(MachineBlock.VISUAL_STATE)==MachineVisualState.ACTIVE,
+                    "paid active state was not synchronized "+h.id());
                 long ticks=h.box().observedServerTicks()-before[i];
                 long consumed=box.definition().capacity()-state.fuel().amountMb();
                 long supplied=h.above().survivalSteam().boiler.snapshot().heat();
@@ -118,8 +120,9 @@ public final class B03LiquidBurningBoxRuntimeGameTests {
                 var h=hosts.get(i);
                 var restored=(MachineBlockEntity)level.getBlockEntity(h.pos());
                 var state=restored.liquidBurningBox().box.snapshot();
-                require(!state.burning()&&state.cooldown()==0&&h.above().survivalSteam().boiler.snapshot().heat()==afterHeat[i],
-                    "extinguished box restarted or emitted retained paid heat "+h.id());
+                require(!state.burning()&&state.cooldown()==0&&h.above().survivalSteam().boiler.snapshot().heat()==afterHeat[i]
+                    &&restored.getBlockState().getValue(MachineBlock.VISUAL_STATE)==MachineVisualState.IDLE,
+                    "extinguished box restarted, emitted retained paid heat or kept active visual "+h.id());
                 var handler=level.getCapability(Capabilities.FluidHandler.BLOCK,h.pos(),Direction.SOUTH);
                 require(handler!=null&&handler.drain(1,FluidAction.SIMULATE).getAmount()==1,"cold drain locked after extinguish");
             }
