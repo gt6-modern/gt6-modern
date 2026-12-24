@@ -1240,3 +1240,13 @@ parity. Existing unrelated rows and declared interfaces remain unchanged.
 
 Supplied legal components, tools, stock and external power remain fixtures;
 B02 stays ACTIVE. No change to #537 deferral, #519 waiver, B03 or MP01.
+
+## B03 electric solar sky-source parity — 2026-12-24
+
+| Scope | Pinned behavior / target | Measured evidence |
+| --- | --- | --- |
+| Solar panel top sky, existing first/neighbor/600-tick cache | Legacy MultiTileEntitySolarPanelElectric generateEnergy and TileEntityBase01Root getSky; modern synchronous loaded sky-source column | Pre-change actual stale light was latched after opaque roof invalidation and emitted 16 extra EU. New actual unchanged roof placement/removal test passed; glass direct sky stayed open, stone direct column closed while delayed liveSky was still true, actual sink stopped at 32 EU and emitted 0, immediate restoration resumed. Actual manual Nether test emitted zero. |
+| Existing receiver and control boundaries | Existing front/other face, no receive capability, validated empty-hand toggle | Three original real native controls passed, focused 54 passed. Full final combined gate and exact timestamps are in the [stage evidence](../evidence/reports/B03-SOLAR-SYNCHRONOUS-SKY-SOURCE-2026-12-24.md). |
+
+This is named native acceptance, not a retest of the entire historical
+weather-batch run or total B03/MP01 closure.
