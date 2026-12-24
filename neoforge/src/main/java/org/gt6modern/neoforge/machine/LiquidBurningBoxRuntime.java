@@ -64,7 +64,7 @@ final class LiquidBurningBoxRuntime {
         var current=box.snapshot();
         if((current.burning()||current.cooldown()>0)&&current.energy()-(current.energy()>=box.definition().rate()?box.definition().rate():0)<box.definition().rate()*2L){
             igniteBlock(level,mouth);
-            for(Direction side:Direction.values())if(side!=Direction.DOWN)igniteBlock(level,mouth.relative(side));
+            for(Direction side:Direction.values())igniteBlock(level,mouth.relative(side));
         }
         boolean air=level.hasChunkAt(mouth)&&level.getBlockState(mouth).getCollisionShape(level,mouth).isEmpty()
             &&level.getFluidState(mouth).isEmpty();
@@ -83,11 +83,18 @@ final class LiquidBurningBoxRuntime {
     private static void igniteBlock(Level level,BlockPos pos){
         if(!level.hasChunkAt(pos))return;
         var state=level.getBlockState(pos);
-        if(state.is(Blocks.FIRE)||!state.getFluidState().isEmpty()||!state.getCollisionShape(level,pos).isEmpty())return;
+        if(state.is(Blocks.FIRE)||!state.getFluidState().isEmpty()
+            ||!state.getCollisionShape(level,pos).isEmpty()&&!(state.getBlock() instanceof net.minecraft.world.level.block.CarpetBlock))return;
         for(Direction side:Direction.values()){
             var other=pos.relative(side);
-            if(state.isFlammable(level,pos,side)||level.hasChunkAt(other)&&level.getBlockState(other).isFlammable(level,other,side.getOpposite())){
+            if(state.isFlammable(level,pos,side)){
                 level.setBlockAndUpdate(pos,Blocks.FIRE.defaultBlockState());return;
+            }
+            if(level.hasChunkAt(other)){
+                var neighbor=level.getBlockState(other);
+                if(neighbor.is(Blocks.CHEST)||neighbor.is(Blocks.TRAPPED_CHEST)||neighbor.isFlammable(level,other,side.getOpposite())){
+                    level.setBlockAndUpdate(pos,Blocks.FIRE.defaultBlockState());return;
+                }
             }
         }
     }

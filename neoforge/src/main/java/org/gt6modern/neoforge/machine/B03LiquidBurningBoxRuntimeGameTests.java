@@ -155,6 +155,52 @@ public final class B03LiquidBurningBoxRuntimeGameTests {
         }).thenSucceed();
     }
 
+    @GameTest(template=TEMPLATE,timeoutTicks=120)
+    public void liquidBoxSourceFrontObstructionCarpetAndChestControlNaturalCombustion(GameTestHelper helper){
+        var level=helper.getLevel();var player=helper.makeMockPlayer(GameType.SURVIVAL);
+        var fuel=BuiltInRegistries.FLUID.get(ResourceLocation.parse("gt6modern:diesel"));
+        var posA=helper.absolutePos(new BlockPos(1,1,3));var posB=helper.absolutePos(new BlockPos(5,1,3));
+        var a=place(helper,"burning_box_generator/",1402,posA);
+        var b=place(helper,"burning_box_generator/",1402,posB);
+        for(var pos:List.of(posA,posB)){
+            level.setBlockAndUpdate(pos.north().below(),Blocks.STONE.defaultBlockState());
+            level.setBlockAndUpdate(pos.north(),Blocks.STONE.defaultBlockState());
+        }
+        helper.startSequence().thenIdle(3).thenExecute(()->{
+            for(var host:List.of(a,b)){
+                var handler=level.getCapability(Capabilities.FluidHandler.BLOCK,host.getBlockPos(),Direction.SOUTH);
+                require(handler!=null&&handler.fill(new FluidStack(fuel,10),FluidAction.EXECUTE)==10,"real fixture fill");
+                ignitePaid(helper,player,host);
+            }
+        }).thenIdle(4).thenExecute(()->{
+            for(var host:List.of(a,b)){
+                var s=host.liquidBurningBox().box.snapshot();
+                require(!s.burning()&&s.cooldown()==0&&s.energy()==0&&s.fuel().amountMb()==10,
+                    "blocked mouth consumed fuel or created heat");
+            }
+            level.setBlockAndUpdate(posA.north(),Blocks.WHITE_CARPET.defaultBlockState());
+            level.setBlockAndUpdate(posB.north(),Blocks.AIR.defaultBlockState());
+            level.setBlockAndUpdate(posB.north().west(),Blocks.CHEST.defaultBlockState());
+            ignitePaid(helper,player,a);ignitePaid(helper,player,b);
+        }).thenIdle(4).thenExecute(()->{
+            require(level.getBlockState(posA.north()).is(net.minecraft.tags.BlockTags.FIRE),"source carpet fire did not occur");
+            require(level.getBlockState(posB.north()).is(net.minecraft.tags.BlockTags.FIRE),"source adjacent chest exception did not create fire");
+            for(var host:List.of(a,b)){
+                var s=host.liquidBurningBox().box.snapshot();
+                require(s.fuel().amountMb()<10&&s.energy()>0,"source open mouth did not pay fuel");
+            }
+            System.out.println("B03_LIQUID_MOUTH blockedFuelConsumed=0 carpetFire=true chestFire=true actualOpenPaidFuel=true PASS");
+        }).thenSucceed();
+    }
+
+    private static void ignitePaid(GameTestHelper helper,net.minecraft.world.entity.player.Player player,MachineBlockEntity host){
+        var level=helper.getLevel();var pos=host.getBlockPos();var block=(MachineBlock)host.getBlockState().getBlock();
+        player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.FLINT_AND_STEEL));
+        block.useItemOn(player.getMainHandItem(),host.getBlockState(),level,pos,player,InteractionHand.MAIN_HAND,
+            new BlockHitResult(pos.getCenter(),Direction.NORTH,pos,false));
+        require(player.getMainHandItem().getDamageValue()==1,"actual front ignition did not pay");
+    }
+
     private static MachineBlockEntity place(GameTestHelper h,String family,int id,BlockPos pos){
         var state=Gt6Blocks.machineBlocks().get(ResourceLocation.parse("gt6modern:machine/"+family+id)).get().defaultBlockState()
             .setValue(HorizontalDirectionalBlock.FACING,Direction.NORTH);
