@@ -209,12 +209,14 @@ public final class B02SteelFormingAcquisitionGameTests {
             require(runtime.config().minimumInputUnits() == 64 && runtime.config().recommendedInputUnits() == 128
                 && runtime.config().maximumInputUnits() == 256, "tier two packet contract");
             long[] paidEnergy = {0};
+            String[] selected = {null};
             long total = Math.multiplyExact(duration, 16);
             helper.startSequence().thenWaitUntil(() -> {
                 var state = runtime.state();
                 require(state.phase() == ProcessingPhase.PROCESSING, "no source processing plan");
                 require(state.batchCount() == 1 && state.durationTicks() == duration && state.energyUnitsPerTick() == 16,
                     "unexpected source plan duration or rate: " + state);
+                selected[0] = state.selectedRecipeId().orElseThrow().toString();
                 if (recipePath != null) require(state.selectedRecipeId().orElseThrow().equals(
                     org.gt6modern.core.recipe.RecipeId.gt6Modern(recipePath)), "incorrect source recipe " + state.selectedRecipeId());
             }).thenWaitUntil(() -> {
@@ -235,6 +237,9 @@ public final class B02SteelFormingAcquisitionGameTests {
                 menu.setCarried(ItemStack.EMPTY);
                 menu.clicked(12, 0, ClickType.PICKUP, player);
                 require(menu.getCarried().isEmpty(), "processing repeat payout");
+                System.out.println("B02_STEEL_PROCESSING id=" + id + " recipe=" + selected[0]
+                    + " output=" + output + " paid=" + paidEnergy[0] + " remaining="
+                    + runtime.energyBuffer().storedUnits() + " used=" + total + " result=PASS");
                 player.closeContainer();
             }).thenSucceed();
         });
