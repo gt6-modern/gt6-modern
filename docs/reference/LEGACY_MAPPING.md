@@ -1582,3 +1582,14 @@ paid acquisition/processing, with unchanged Bronze controls, source parity,
 official generated-resource and full integration gates. See
 [measured stage evidence](../evidence/reports/B02-STEEL-FINISHING-WASH-ACQUISITION-2026-12-24.md).
 No new runtime behavior, fabricated source-chain claims, or B02 closure.
+
+## B03 metal solid burning-box paid runtime — 2026-12-24
+
+**KEEP_LOGIC** source solid per-ID rate/efficiency, paid fuel and ash state,
+top heat output, ignition, valid item sides and specific interaction bounds;
+**TRANSLATE_MODEL** the modern registered runtime and identity-bound save.
+Registered shell generation is not paid solid fuel; bind the actual runtime
+rather than accepting generic unpaid HU. Preserve existing brick/bronze
+format and strictly validate empty historical generic data; retain unreadable
+or nonempty old data. [Actual stage evidence](../evidence/reports/B03-SOLID-METAL-BURNING-BOX-RUNTIME-2026-12-24.md).
+The separate legal workbench acquisition gap remains open, no B03 closure.
