@@ -169,8 +169,10 @@ public final class B02SteelFormingAcquisitionGameTests {
             var rem = crafting.getSlot(i + 1).getItem();
             char c = shape.pattern().charAt(i);
             if (c == 'w' || c == 'h') {
-                long cost = c == 'w' ? 100 : 400;
-                require(wear(rem) == wear(grid.get(i)) + cost, "wrong tool wear at slot " + (i + 1));
+                // GT_Tool_Wrench container craft costs 800; hard hammer costs 400.
+                long cost = c == 'w' ? 800 : 400;
+                long actual = wear(rem) - wear(grid.get(i));
+                require(actual == cost, "wrong tool wear at slot " + (i + 1) + " expected=" + cost + " actual=" + actual);
             } else require(rem.isEmpty(), "unpaid slot " + (i + 1));
         }
         crafting.setCarried(ItemStack.EMPTY);
