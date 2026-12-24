@@ -163,7 +163,7 @@ public final class B02TitaniumFinishingWashAcquisitionGameTests {
     }
 
     @GameTest(template = B02ToolManufacturingGameTests.TEMPLATE, timeoutTicks = 600)
-    public void paidTitaniumSluiceFeedsPaidSteelCentrifuge(GameTestHelper helper) {
+    public void paidTitaniumSluiceFeedsPaidTitaniumCentrifuge(GameTestHelper helper) {
         var player = workbenchPlayer(helper);
         var crafting = (CraftingMenu) player.containerMenu;
         var sluice = acquire(helper, player, crafting, 20293);
