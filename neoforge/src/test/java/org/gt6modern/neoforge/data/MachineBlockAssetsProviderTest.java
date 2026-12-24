@@ -975,7 +975,7 @@ class MachineBlockAssetsProviderTest {
     }
 
     /**
-     * D197: the four Crusher catalog shells 20021-20024 (MultiTileEntityBasicMachine, NBT_TEXTURE
+     * D198: the four Crusher catalog shells 20021-20024 (MultiTileEntityBasicMachine, NBT_TEXTURE
      * "crusher") are real placed blocks — B02 #824's survival recipe outputs 20021 — and used to
      * fall through to the cube_all/iron_block placeholder because the T111 kinetic_crusher model
      * was mistaken for their art. They must now draw the imported machine/crusher layers with
@@ -1018,7 +1018,8 @@ class MachineBlockAssetsProviderTest {
                 }
             }
 
-            // Models: cutout_mipped layered cube, tinted by nothing, idle overlay vs active overlay_active.
+            // Models: cutout_mipped layered cube under the vanilla display-transform parent,
+            // tinted by nothing, idle overlay vs active overlay_active.
             for (String mode : new String[] {"idle", "active"}) {
                 String suffix = "idle".equals(mode) ? "" : "_active";
                 String modelPath = "assets/gt6modern/models/block/machine/basic_processing/" + tail + suffix + ".json";
@@ -1026,7 +1027,10 @@ class MachineBlockAssetsProviderTest {
                 assertTrue(!raw.contains("minecraft:block/iron_block"), "no placeholder in " + modelPath);
                 JsonObject model = generatedJson(modelPath);
                 assertEquals("minecraft:cutout_mipped", model.get("render_type").getAsString());
-                assertTrue(!model.has("parent"), "element model of " + modelPath);
+                // An element-only model inherits no display transforms; the crusher shells used
+                // to get them through cube_all -> cube -> block/block and must keep them now.
+                assertEquals("minecraft:block/block", model.get("parent").getAsString(),
+                    "vanilla display-transform parent of " + modelPath);
                 JsonObject textures = model.getAsJsonObject("textures");
                 assertEquals(base + "colored/front", textures.get("particle").getAsString());
                 for (var face : faceForSide.entrySet()) {

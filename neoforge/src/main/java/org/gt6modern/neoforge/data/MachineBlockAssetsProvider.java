@@ -2782,7 +2782,7 @@ public final class MachineBlockAssetsProvider implements DataProvider {
      * Texture root of the legacy basicmachines family {@code texture}. Every other family
      * lives at {@code machine/basicmachines/<name>/}; the four Crusher catalog shells reuse
      * the already imported {@code machine/crusher/} set, which is byte-identical to the
-     * pinned {@code machines/basicmachines/crusher} art (D197; ASSET_PROVENANCE S9).
+     * pinned {@code machines/basicmachines/crusher} art (D198; ASSET_PROVENANCE S9).
      */
     static String basicProcessingDirectory(String texture) {
         return "crusher".equals(texture) ? "gt6modern:block/machine/crusher/" : "gt6modern:block/machine/basicmachines/" + texture + "/";
@@ -2798,6 +2798,16 @@ public final class MachineBlockAssetsProvider implements DataProvider {
     private static JsonObject basicMachineJson(String texture, boolean active) {
         String base = basicProcessingDirectory(texture);
         JsonObject root = new JsonObject();
+        // The four Crusher shells previously inherited the standard item display transforms
+        // from minecraft:block/cube_all. A model made only of `elements` has none of its own,
+        // so the BlockItem that parents the idle model would render untransformed in the
+        // inventory, hand and on the ground (the gap recorded on s7CubeOverlayJson below).
+        // minecraft:block/block supplies the standard display set without contributing an
+        // element, so world rendering is unchanged. Scoped to these four rows: the other
+        // basic_processing families predate this stage and keep their generated shape.
+        if ("crusher".equals(texture)) {
+            root.addProperty("parent", "minecraft:block/block");
+        }
         root.addProperty("render_type", "minecraft:cutout_mipped");
         JsonObject textures = new JsonObject();
         textures.addProperty("particle", base + "colored/front");
