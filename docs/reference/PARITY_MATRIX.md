@@ -1230,3 +1230,13 @@ B02 remains ACTIVE, #537 DEFERRED, #519 native WAIVED and MP01 separate.
 
 This is bounded stage evidence; B03 stays ACTIVE, not all power/steam/maintenance
 parity. Existing unrelated rows and declared interfaces remain unchanged.
+
+## B02 steel ore and wood machine acquisition — 2026-12-24
+
+| Scope | Source / target | Actual evidence and scope boundary |
+| --- | --- | --- |
+| Steel tier-two five early processors 20012/20022/20042/20052/20062 | Loader_MultiTileEntities 1295,1301,1307,1313,1319; existing paid source crafting and BasicProcessingMenu | Pre-change real Bronze controls paid, five legal Steel grids absent without debit. Post-change real ten legal grids paid; six incorrect materials rejected without debit and all five obtained machines physically placed. |
+| Actual processing | Existing Shredder/Crusher/Lathe/Sifting/Cutter routes; lawful side and 128 input packets | Refined copper fraction outputs, crushed copper, oak sticks, copper dust and redstone-alloy plate residues and water debit were actually observed. [Stage evidence](../evidence/reports/B02-STEEL-ORE-WOOD-ACQUISITION-2026-12-24.md) records exact source recipes/timing/energy and latest gates. |
+
+Supplied legal components, tools, stock and external power remain fixtures;
+B02 stays ACTIVE. No change to #537 deferral, #519 waiver, B03 or MP01.
