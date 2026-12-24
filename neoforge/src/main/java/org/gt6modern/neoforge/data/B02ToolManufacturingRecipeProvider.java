@@ -166,7 +166,7 @@ public final class B02ToolManufacturingRecipeProvider implements DataProvider {
         tachometerKeys.add("C", binding(redstone));
         tachometer.add("key", tachometerKeys);
         tachometer.add("result", result("gt6modern:standalone_multi_item_random_tools_10004"));
-        return CompletableFuture.allOf(buzzsawAndLaserWelderRecipes(cache), stainlessMachineCasingRecipe(cache), stainlessBathRecipe(cache), wFamilyCrucibleRecipe(cache), carbonCrucibleRecipe(cache), lvNanofabRecipe(cache), wFamilyMoldRecipe(cache), copperCircuitWiringRecipe(cache), bronzePressRecipe(cache), bronzeCrusherRecipe(cache), lvSteelOvenRecipe(cache), bronzeLatheAndSifterRecipes(cache), bronzeSluiceAndCentrifugeRecipes(cache), bronzeShredderRecipe(cache), formingCompressorRecipe(cache, false), formingRollingVariants(cache, false), steelFormingRecipes(cache), bronzeSandingAndPressureWashingRecipes(cache), formingRollingMillRecipe(cache, false), lvLaserEngraverRecipe(cache), mvLaserEngraverRecipes(cache), mvExtruderRecipes(cache), lvLowHeatExtruderRecipe(cache), formingWiremillRecipe(cache, false), lvCannerRecipe(cache), brickBurningBoxRecipe(cache), hotFluidGeneratorRecipes(cache), liquidMotorRecipes(cache), leadTableRecipes(cache), electricalRecipes(cache), thermometerRecipe(cache), mortarRecipes(cache), save(cache, "handheld_tachometer", tachometer), save(cache, "stone_hardhammer", stone),
+        return CompletableFuture.allOf(buzzsawAndLaserWelderRecipes(cache), stainlessMachineCasingRecipe(cache), stainlessBathRecipe(cache), wFamilyCrucibleRecipe(cache), carbonCrucibleRecipe(cache), lvNanofabRecipe(cache), wFamilyMoldRecipe(cache), copperCircuitWiringRecipe(cache), bronzePressRecipe(cache), bronzeCrusherRecipe(cache), lvSteelOvenRecipe(cache), bronzeLatheAndSifterRecipes(cache), bronzeSluiceAndCentrifugeRecipes(cache), bronzeShredderRecipe(cache), formingCompressorRecipe(cache, false), formingRollingVariants(cache, false), steelFormingRecipes(cache), bronzeSandingAndPressureWashingRecipes(cache), formingRollingMillRecipe(cache, false), lvLaserEngraverRecipe(cache), mvLaserEngraverRecipes(cache), mvExtruderRecipes(cache), lvLowHeatExtruderRecipe(cache), formingWiremillRecipe(cache, false), lvCannerRecipe(cache), boilerRecipes(cache), brickBurningBoxRecipe(cache), hotFluidGeneratorRecipes(cache), liquidMotorRecipes(cache), leadTableRecipes(cache), electricalRecipes(cache), thermometerRecipe(cache), mortarRecipes(cache), save(cache, "handheld_tachometer", tachometer), save(cache, "stone_hardhammer", stone),
             save(cache, "iron_hammer_head", head), save(cache, "iron_hardhammer", iron),
             save(cache, "stone_anvil", anvil), save(cache, "flint_knife", knife),
             save(cache, "iron_file_head", fileHead), save(cache, "iron_file", file),
@@ -174,6 +174,32 @@ public final class B02ToolManufacturingRecipeProvider implements DataProvider {
             save(cache, "iron_screwdriver_head", screwdriverHead), save(cache, "iron_screwdriver", screwdriver),
             save(cache, "iron_saw_head", sawHead), save(cache, "iron_saw", saw),
             save(cache, "iron_bolt", bolt), save(cache, "iron_screw", screw), save(cache, "iron_wirecutter", wirecutter));
+    }
+
+    private CompletableFuture<?> boilerRecipes(CachedOutput cache) {
+        int[] ids = {1200, 1201, 1202, 1210, 1211, 1203, 1204, 1205, 1206, 1209, 1207, 1208, 1212};
+        String[] materials = {"lead", "bismuth", "bronze", "arsenic_copper", "arsenic_bronze",
+            "invar", "steel", "chromium", "titanium", "netherite", "tungsten", "tungstensteel", "ultimet"};
+        var saves = new java.util.ArrayList<CompletableFuture<?>>();
+        for (int strong = 0; strong < 2; strong++) {
+            String form = strong == 0 ? "plate_double" : "plate_dense";
+            for (int i = 0; i < ids.length; i++) {
+                int id = ids[i] + strong * 50;
+                var recipe = shaped("src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
+                    553 + i + strong * 14, "MultiTileEntityBoilerTank", List.of(" P ", "PwP", "PhP"), false);
+                var keys = new JsonObject();
+                if (ids[i] == 1204 || ids[i] == 1207) {
+                    keys.add("P", sourceMaterialFamily(ids[i] == 1204 ? "Steel" : "W", form));
+                } else keys.add("P", material(materials[i], form));
+                keys.add("w", tool("craftingToolWrench"));
+                keys.add("h", tool("craftingToolHardHammer"));
+                recipe.add("key", keys);
+                recipe.add("result", result("gt6modern:machine/boiler_tank/" + id));
+                saves.add(DataProvider.saveStable(cache, recipe, output.getOutputFolder(PackOutput.Target.DATA_PACK)
+                    .resolve("gt6modern/recipe/b03/boiler_" + id + ".json")));
+            }
+        }
+        return CompletableFuture.allOf(saves.toArray(CompletableFuture[]::new));
     }
 
     private CompletableFuture<?> brickBurningBoxRecipe(CachedOutput cache) {

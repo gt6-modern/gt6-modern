@@ -28,6 +28,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.gt6modern.core.machine.MachineCatalogEntry;
 import org.gt6modern.core.machine.MaterialStorageVariant;
+import org.gt6modern.core.machine.SteamBoiler;
 import org.gt6modern.core.registry.NamespacedId;
 import org.gt6modern.neoforge.attachment.SideAttachmentInteractions;
 import org.gt6modern.neoforge.registration.Gt6BlockEntities;
@@ -353,9 +354,7 @@ public class MachineBlock extends BaseEntityBlock {
                 && machine.survivalSteam() != null) {
                 SurvivalSteamRuntime runtime = machine.survivalSteam();
                 if (runtime.boiler != null) {
-                    var boiler = runtime.boiler.snapshot();
-                    player.displayClientMessage(net.minecraft.network.chat.Component.translatable(
-                        "message.gt6modern.boiler_bronze.status", boiler.water(), boiler.steam()), true);
+                    player.displayClientMessage(boilerStatus(runtime.boiler), true);
                     return InteractionResult.SUCCESS;
                 }
                 if (hitResult.getDirection() != state.getValue(HorizontalDirectionalBlock.FACING))
@@ -634,7 +633,7 @@ public class MachineBlock extends BaseEntityBlock {
         if (CatalogBookshelfRuntime.handles(entry)) return bookshelfShape(state);
         if (CatalogBottleCrateRuntime.handles(entry)) return Block.box(0, 0, 0, 16, 10, 16);
         if (entry != null && (entry.legacyId() == 1102 || entry.legacyId() == 1199)) return Block.box(0, 0, 0, 16, 14, 16);
-        if (entry != null && entry.legacyId() == 1202) return Block.box(2, 2, 2, 14, 14, 14);
+        if (entry != null && SteamBoiler.supports(entry.legacyId())) return Block.box(2, 2, 2, 14, 14, 14);
         return super.getCollisionShape(state, level, pos, context);
     }
 
@@ -864,7 +863,16 @@ public class MachineBlock extends BaseEntityBlock {
         super.onRemove(state, level, pos, replacement, moving);
     }
 
-    private boolean isSurvivalSteam() { return entry != null && (entry.legacyId() == 1102 || entry.legacyId() == 1199 || entry.legacyId() == 1202); }
+    static net.minecraft.network.chat.Component boilerStatus(SteamBoiler boiler) {
+        var snapshot = boiler.snapshot();
+        return boiler.legacyId() == 1202
+            ? net.minecraft.network.chat.Component.translatable(
+                "message.gt6modern.boiler_bronze.status", snapshot.water(), snapshot.steam())
+            : net.minecraft.network.chat.Component.translatable(
+                "message.gt6modern.boiler_family.status", snapshot.water(), snapshot.steam(), boiler.capacity());
+    }
+
+    private boolean isSurvivalSteam() { return entry != null && (entry.legacyId() == 1102 || entry.legacyId() == 1199 || SteamBoiler.supports(entry.legacyId())); }
 
     private boolean isChest() {
         return CatalogChestRuntime.handles(entry);

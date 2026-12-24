@@ -1,0 +1,36 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "P": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:tungstensteel"
+        },
+        "items": "gt6modern:form_plate_double"
+      }
+    },
+    "h": {
+      "tool": "craftingToolHardHammer"
+    },
+    "w": {
+      "tool": "craftingToolWrench"
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    " P ",
+    "PwP",
+    "PhP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:machine/boiler_tank/1208"
+  },
+  "source": {
+    "legacyLines": "564",
+    "legacyPath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
+    "legacySymbol": "MultiTileEntityBoilerTank",
+    "sourceEntryKey": "source/src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java#L564#MultiTileEntityBoilerTank@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}

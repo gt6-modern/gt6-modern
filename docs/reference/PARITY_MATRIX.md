@@ -1220,3 +1220,13 @@ into actual B04 sensors, asserting wire/battery/lamp behavior and7 EU/16 LU.
 Refined inputs, T6 and chemistry remain supplied interfaces, not complete
 natural-resource, low-tier-circuit or chemical self-supply. No tests rerun;
 B02 remains ACTIVE, #537 DEFERRED, #519 native WAIVED and MP01 separate.
+
+## B03 boiler family integration — 2026-12-24
+
+| Scope | Source / target | Evidence and boundary |
+| --- | --- | --- |
+| Ordinary and strong single-block boiler 1200–1212, 1250–1262 | Loader_MultiTileEntities 551–579; MultiTileEntityBoilerTank to existing SteamBoiler and SurvivalSteamRuntime | 26 legal paid source patterns absent in actual baseline with paid positive control; candidate source/recipe test, 26 generated recipes, all 181 variant host cases and existing 66 survival-steam cases pass. Full Java regression 6402 passed; corrected complete build and all five dedicated cases passed: 26 real paid TAKEs, restored-pressure removal in ordinary/strong, and actual placed ordinary/strong natural coal/water/steam consumer chains with same-server NBT continuity. |
+| Legacy-modern save transition | Existing Bronze compatible snapshot and NBT; new variant identity-bounded persistence | Invalid/paid raw generic saves remain quarantined, validated empty old state only may migrate; unit tests cover stale handlers/cover retention, and actual ordinary/strong same-server NBT continuity passed; no two-process native restart or external RU output claim. See [stage report](../evidence/reports/B03-BOILER-FAMILY-STAGE.md). |
+
+This is bounded stage evidence; B03 stays ACTIVE, not all power/steam/maintenance
+parity. Existing unrelated rows and declared interfaces remain unchanged.
