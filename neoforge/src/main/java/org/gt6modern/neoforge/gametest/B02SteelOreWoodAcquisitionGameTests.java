@@ -66,12 +66,37 @@ public final class B02SteelOreWoodAcquisitionGameTests {
         for (var shape : SHAPES) {
             String bronze = probe(helper, player, menu, shape, false).status();
             require(bronze.equals("PASS"), "paid Bronze positive control failed " + shape.bronze() + ": " + bronze);
+            rejectWrongSteelPart(helper, player, menu, shape, 'M', form("bronze", "casing_machine_double"));
+            if (shape.bronze() == 20061)
+                rejectWrongSteelPart(helper, player, menu, shape, 'G', form("steel", "tool_head_buzz_saw"));
             String steel = probe(helper, player, menu, shape, true).status();
             if (!steel.equals("PASS")) missing.add((shape.bronze() + 1) + ":" + steel);
         }
         player.closeContainer();
         require(missing.isEmpty(), "legal Steel source workbench route absent or conflicting with paid Bronze controls: " + missing);
         helper.succeed();
+    }
+
+    private static void rejectWrongSteelPart(GameTestHelper helper, ServerPlayer player, CraftingMenu menu,
+            Shape shape, char symbol, ItemStack wrong) {
+        require(!wrong.isEmpty(), "missing wrong-part control fixture");
+        int changed = shape.pattern().indexOf(symbol);
+        require(changed >= 0, "wrong-part control has no target slot");
+        List<ItemStack> before = new ArrayList<>();
+        for (int slot = 0; slot < 9; slot++) {
+            var stack = slot == changed ? wrong.copy() : component(helper, shape, shape.pattern().charAt(slot), "steel");
+            before.add(stack.copy());
+            menu.getSlot(slot + 1).set(stack);
+        }
+        int id = shape.bronze() + 1;
+        require(menu.getSlot(0).getItem().isEmpty(), "wrong source part previewed a machine " + id + " slot " + changed);
+        menu.clicked(0, 0, ClickType.PICKUP, player);
+        require(menu.getCarried().isEmpty(), "wrong source part paid out " + id);
+        for (int slot = 0; slot < 9; slot++) {
+            require(ItemStack.matches(before.get(slot), menu.getSlot(slot + 1).getItem()), "wrong source part debited " + id + " slot " + slot);
+            menu.getSlot(slot + 1).set(ItemStack.EMPTY);
+        }
+        System.out.println("B02_STEEL_ORE_WOOD_REJECT id=" + id + " sourceSlot=" + symbol + " noPreviewNoDebit=true");
     }
 
     private static Payment probe(GameTestHelper helper, ServerPlayer player, CraftingMenu menu, Shape shape, boolean steel) {
