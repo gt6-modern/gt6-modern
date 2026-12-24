@@ -40,7 +40,7 @@ final class SurvivalSteamRuntime {
         this.changed = changed;
         this.legacyId = legacyId;
         box = legacyId == 1102 || legacyId == 1199 ? new SolidBurningBox(legacyId) : null;
-        boiler = legacyId == 1202 ? new SteamBoiler() : null;
+        boiler = SteamBoiler.supports(legacyId) ? new SteamBoiler(legacyId) : null;
     }
     IItemHandler items(Direction side, Direction front) { return !operational.getAsBoolean() || box == null || side == front ? null : inventory; }
     IFluidHandler fluids(Direction side) { return !operational.getAsBoolean() || boiler == null || side == Direction.UP ? null : water; }
@@ -67,7 +67,7 @@ final class SurvivalSteamRuntime {
                 for (Direction side : Direction.values()) igniteBlock(level, mouth.relative(side));
             }
         } else {
-            if (boiler.snapshot().steam() >= 480000) {
+            if (boiler.snapshot().steam() >= boiler.capacity()) {
                 explode(level, pos);
                 return;
             }
@@ -231,7 +231,7 @@ final class SurvivalSteamRuntime {
 
     CompoundTag save() {
         CompoundTag tag = new CompoundTag();
-        tag.putInt("schema", box != null ? 3 : 2);
+        tag.putInt("schema", box != null || legacyId != 1202 ? 3 : 2);
         if (box != null) {
             var s = box.snapshot();
             tag.putString("kind", legacyId == 1199 ? "solid_brick" : "solid_bronze");
@@ -244,7 +244,9 @@ final class SurvivalSteamRuntime {
             tag.putLong("heat", s.heat()); tag.putBoolean("burning", s.burning());
         } else {
             var s = boiler.snapshot();
-            tag.putString("kind", "boiler_bronze"); tag.putLong("heat", s.heat());
+            tag.putString("kind", legacyId == 1202 ? "boiler_bronze" : "boiler_family");
+            if (legacyId != 1202) tag.putInt("legacy_id", legacyId);
+            tag.putLong("heat", s.heat());
             tag.putInt("water", s.water()); tag.putBoolean("distilled", s.distilled());
             tag.putLong("steam", s.steam()); tag.putInt("efficiency", s.efficiency()); tag.putInt("cooldown", s.cooldown());
         }
@@ -253,17 +255,30 @@ final class SurvivalSteamRuntime {
     void load(CompoundTag tag) {
         require(tag, "schema", Tag.TAG_INT); require(tag, "kind", Tag.TAG_STRING); require(tag, "heat", Tag.TAG_LONG);
         int schema = tag.getInt("schema");
-        if (schema != 1 && schema != 2 && !(box != null && schema == 3)) throw new IllegalArgumentException("unsupported steam schema");
+        if (schema != 1 && schema != 2 && !((box != null || legacyId != 1202) && schema == 3)) throw new IllegalArgumentException("unsupported steam schema");
         if (box != null) {
             if (!tag.getString("kind").equals(legacyId == 1199 ? "solid_brick" : "solid_bronze")) throw new IllegalArgumentException("foreign solid state");
             if (schema == 1) loadLegacySolid(tag); else loadSolid(tag, schema);
         } else {
-            if (!tag.getString("kind").equals("boiler_bronze")) throw new IllegalArgumentException("foreign boiler state");
-            for (String key : new String[]{"water", "efficiency", "cooldown"}) require(tag,key,Tag.TAG_INT);
-            require(tag,"distilled",Tag.TAG_BYTE); require(tag,"steam",Tag.TAG_LONG);
-            boiler.restore(new SteamBoiler.Snapshot(1, tag.getLong("heat"), tag.getInt("water"),
-                tag.getBoolean("distilled"), tag.getLong("steam"), tag.getInt("efficiency"), tag.getInt("cooldown")));
+            boiler.restore(readBoilerState(tag));
         }
+    }
+    /** Decode before the host commits covers, so rejection cannot partially replace paid state. */
+    SteamBoiler.Snapshot readBoilerState(CompoundTag tag) {
+        require(tag, "schema", Tag.TAG_INT); require(tag, "kind", Tag.TAG_STRING); require(tag, "heat", Tag.TAG_LONG);
+        int schema = tag.getInt("schema");
+        if (legacyId == 1202) {
+            if ((schema != 1 && schema != 2) || !tag.getString("kind").equals("boiler_bronze"))
+                throw new IllegalArgumentException("foreign boiler state");
+        } else {
+            require(tag, "legacy_id", Tag.TAG_INT);
+            if (schema != 3 || !tag.getString("kind").equals("boiler_family") || tag.getInt("legacy_id") != legacyId)
+                throw new IllegalArgumentException("foreign boiler state");
+        }
+        for (String key : new String[]{"water", "efficiency", "cooldown"}) require(tag, key, Tag.TAG_INT);
+        require(tag, "distilled", Tag.TAG_BYTE); require(tag, "steam", Tag.TAG_LONG);
+        return new SteamBoiler.Snapshot(1, legacyId, tag.getLong("heat"), tag.getInt("water"),
+            tag.getBoolean("distilled"), tag.getLong("steam"), tag.getInt("efficiency"), tag.getInt("cooldown"));
     }
     private void loadSolid(CompoundTag tag, int schema) {
         for (String key : new String[]{"fuel", "fuel_form", "ash", "pending_type"}) require(tag,key,Tag.TAG_STRING);
