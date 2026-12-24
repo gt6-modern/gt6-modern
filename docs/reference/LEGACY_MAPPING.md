@@ -1556,3 +1556,17 @@ processing runtime are not replaced. The [bounded actual evidence](../evidence/r
 distinguishes missing pre-change workbench routes, no-debit negative controls,
 real acquired-machine processing and supplied parts/energy, not all upstream
 or B02 package closure.
+
+## B03 solar immediate sky-source sampling — 2026-12-24
+
+The fixed legacy electric solar generator uses its top height-based sky
+query with first-tick/block-update/600-tick refresh, and the legacy
+world helper declines skylight-absent dimensions. **TRANSLATE_MODEL**:
+the current NeoForge loaded column's synchronously maintained
+ChunkSkyLightSources substitutes for the asynchronously propagated
+brightness query on the same refresh path; **KEEP_LOGIC** for the cadence,
+cache/neighbor invalidation, output/receiver/weather and no-sky semantics.
+The [actual before/after witness](../evidence/reports/B03-SOLAR-SYNCHRONOUS-SKY-SOURCE-2026-12-24.md)
+records the stale-light cache leakage, the unchanged roof test and real
+opaque/glass/restored/no-sky behavior and full bounded gates. No generic
+lighting-engine modification, timer relaxation or B03 closure.

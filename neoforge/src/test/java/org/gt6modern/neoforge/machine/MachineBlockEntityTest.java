@@ -295,6 +295,17 @@ class MachineBlockEntityTest {
     }
 
     @Test
+    void solarColumnRejectsOccludedHeightAndNeverSamplesInNoSkyDimension() {
+        assertFalse(MachineBlockEntity.solarColumnHasSky(true, 63, () -> 64));
+        assertTrue(MachineBlockEntity.solarColumnHasSky(true, 64, () -> 64));
+        assertTrue(MachineBlockEntity.solarColumnHasSky(true, 65, () -> 64));
+        assertTrue(MachineBlockEntity.solarColumnHasSky(true, -60, () -> Integer.MIN_VALUE));
+        assertFalse(MachineBlockEntity.solarColumnHasSky(false, 100, () -> {
+            throw new AssertionError("no-sky dimension must not read a sky source");
+        }));
+    }
+
+    @Test
     void playerToggleStopsThenResumesAndInvalidatesTheSkyCache() {
         MachineBlockEntity panel = entity(MachineCatalog.loadDefault().getByLegacyId(10050).getFirst());
         assertTrue(panel.toggleSolarStoppedByPlayer());

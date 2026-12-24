@@ -176,6 +176,80 @@ public final class SolarPanelGameTests {
         }).thenSucceed();
     }
 
+    @GameTest(template = TEMPLATE, timeoutTicks = 100, skyAccess = true, batch = SOLAR_BATCH)
+    public void actualGlassAndOpaqueRoofChangesUseSynchronousSkyColumn(GameTestHelper helper) {
+        var level = helper.getLevel();
+        BlockPos solarPos = new BlockPos(3, 1, 3);
+        BlockPos front = solarPos.north();
+        BlockPos roof = solarPos.above();
+        level.setDayTime(6_000);
+        level.setWeatherParameters(1200, 0, false, false);
+        level.setRainLevel(0.0F);
+        helper.setBlock(front, Gt6Blocks.machineBlocks().get(RECEIVER).get().defaultBlockState());
+        helper.setBlock(solarPos, Gt6Blocks.machineBlocks().get(SOLAR).get().defaultBlockState());
+        var solar = MachineBlockEntities.machine(helper, solarPos);
+        var sink = (BatteryBoxBlockEntity) helper.getBlockEntity(front);
+        sink.itemHandler(null).insertItem(0, battery(0, 32_000), false);
+        var roofPos = helper.absolutePos(roof);
+        helper.startSequence().thenIdle(2).thenExecute(() -> {
+            assertSolarTransfer(solar, sink, 16, true, "uncovered");
+            helper.setBlock(roof, Blocks.GLASS);
+            assertColumnSource(level, roofPos, solar, true, "glass placed");
+        }).thenIdle(2).thenExecute(() -> {
+            assertSolarTransfer(solar, sink, 32, true, "glass");
+            helper.setBlock(roof, Blocks.STONE);
+            assertColumnSource(level, roofPos, solar, false, "stone placed");
+        }).thenIdle(2).thenExecute(() -> {
+            assertSolarTransfer(solar, sink, 32, false, "stone");
+            helper.setBlock(roof, Blocks.GLASS);
+            assertColumnSource(level, roofPos, solar, true, "stone replaced with glass");
+        }).thenIdle(2).thenExecute(() -> {
+            assertSolarTransfer(solar, sink, 48, true, "restored glass");
+            helper.setBlock(roof, Blocks.AIR);
+            assertColumnSource(level, roofPos, solar, true, "glass removed");
+        }).thenIdle(2).thenExecute(() -> {
+            assertSolarTransfer(solar, sink, 64, true, "restored air");
+        }).thenSucceed();
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 80, manualOnly = true)
+    public void noSkyDimensionNeverOffersSolar(GameTestHelper helper) {
+        if (helper.getLevel().dimensionType().hasSkyLight())
+            throw new GameTestAssertException("run this manual control in a dimension without skylight");
+        BlockPos solarPos = new BlockPos(3, 1, 3);
+        BlockPos front = solarPos.north();
+        helper.setBlock(front, Gt6Blocks.machineBlocks().get(RECEIVER).get().defaultBlockState());
+        helper.setBlock(solarPos, Gt6Blocks.machineBlocks().get(SOLAR).get().defaultBlockState());
+        var solar = MachineBlockEntities.machine(helper, solarPos);
+        var sink = (BatteryBoxBlockEntity) helper.getBlockEntity(front);
+        sink.itemHandler(null).insertItem(0, battery(0, 32_000), false);
+        helper.startSequence().thenIdle(2).thenExecute(() -> {
+            assertSolarTransfer(solar, sink, 0, false, "no skylight dimension");
+        }).thenSucceed();
+    }
+
+    private static void assertColumnSource(ServerLevel level, BlockPos roof, MachineBlockEntity solar,
+            boolean expectedVisible, String phase) {
+        int lowest = level.getChunkAt(roof).getSkyLightSources().getLowestSourceY(roof.getX() & 15, roof.getZ() & 15);
+        boolean visible = roof.getY() >= lowest;
+        System.out.println("B03_SOLAR_COLUMN phase=" + phase + " y=" + roof.getY() + " lowest=" + lowest
+            + " directSky=" + visible + " liveSky=" + level.canSeeSky(roof)
+            + " skyKnown=" + solar.solarState().skyKnown());
+        if (visible != expectedVisible || solar.solarState().skyKnown())
+            throw new GameTestAssertException("immediate column/invalidation mismatch at " + phase);
+    }
+
+    private static void assertSolarTransfer(MachineBlockEntity solar, BatteryBoxBlockEntity sink,
+            long stored, boolean visible, String phase) {
+        var snapshot = solar.solarState();
+        if (!snapshot.skyKnown() || snapshot.skyVisible() != visible || sink.energyStored() != stored
+            || solar.lastEmittedUnits() != (visible ? 8 : 0) || snapshot.storedEnergy() != 0)
+            throw new GameTestAssertException("solar transfer mismatch at " + phase + ": " + snapshot
+                + ", sink=" + sink.energyStored() + ", emitted=" + solar.lastEmittedUnits());
+        System.out.println("B03_SOLAR_TRANSFER phase=" + phase + " observed=" + solar.observedServerTicks()
+            + " visible=" + visible + " sink=" + sink.energyStored() + " emitted=" + solar.lastEmittedUnits());
+    }
+
     @GameTest(template = TEMPLATE)
     public void registeredSolarBlockExposesNoReceiveCapabilityOnAnyLookupPath(GameTestHelper helper) {
         BlockPos solarPos = new BlockPos(3, 1, 3);
