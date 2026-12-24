@@ -80,4 +80,30 @@ class LiquidBurningBoxTest {
         for(int i=0;i<10;i++)assertEquals(0,b.tick(true).offeredHeat());
         b.ignite();assertEquals(1,b.tick(true).paidFuelMb());
     }
+
+    @Test void gasDefinitionsAndPaidHeatUseBurnMapAndOffDoesNotRestart(){
+        var methane=FluidId.parse("gt6modern:methane");
+        for(int i=1602;i<=1612;i++)for(int dense=0;dense<2;dense++){
+            int id=i+50*dense;
+            var b=new LiquidBurningBox(id);
+            var liquid=LiquidBurningBox.definition(id-200).orElseThrow();
+            assertEquals(liquid.rate(),b.definition().rate());
+            assertEquals(liquid.efficiency(),b.definition().efficiency());
+            assertTrue(b.gas());
+            assertEquals(0,b.fill(diesel(10),false));
+            assertEquals(0,b.fill(new FluidVolume(FluidId.parse("minecraft:water"),10),false));
+            assertEquals(b.definition().capacity(),b.fill(new FluidVolume(methane,b.definition().capacity()),false));
+            b.setGasOn(true);assertFalse(b.snapshot().burning());
+            assertEquals(0,b.tick(true).offeredHeat());
+            b.ignite();long paid=0,emitted=0;
+            for(int tick=0;tick<20;tick++){var t=b.tick(true);paid+=t.paidFuelMb();emitted+=t.offeredHeat();}
+            assertTrue(paid>0&&emitted>0&&b.snapshot().burning());
+            assertEquals(paid/5*(1536L*b.definition().efficiency()/10000),emitted+b.snapshot().energy());
+            b.setGasOn(false);var stopped=b.snapshot();
+            assertFalse(stopped.burning());assertEquals(0,stopped.cooldown());
+            var restored=new LiquidBurningBox(id);restored.restore(stopped);
+            restored.setGasOn(true);assertEquals(0,restored.tick(true).offeredHeat());assertEquals(stopped,restored.snapshot());
+        }
+        for(int id:new int[]{1600,1601,1650,1651})assertFalse(LiquidBurningBox.supports(id));
+    }
 }
