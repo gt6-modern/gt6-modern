@@ -166,7 +166,7 @@ public final class B02ToolManufacturingRecipeProvider implements DataProvider {
         tachometerKeys.add("C", binding(redstone));
         tachometer.add("key", tachometerKeys);
         tachometer.add("result", result("gt6modern:standalone_multi_item_random_tools_10004"));
-        return CompletableFuture.allOf(buzzsawAndLaserWelderRecipes(cache), stainlessMachineCasingRecipe(cache), stainlessBathRecipe(cache), wFamilyCrucibleRecipe(cache), carbonCrucibleRecipe(cache), lvNanofabRecipe(cache), wFamilyMoldRecipe(cache), copperCircuitWiringRecipe(cache), bronzePressRecipe(cache), bronzeCrusherRecipe(cache), lvSteelOvenRecipe(cache), bronzeLatheAndSifterRecipes(cache), bronzeSluiceAndCentrifugeRecipes(cache), bronzeShredderRecipe(cache), formingCompressorRecipe(cache, false), formingRollingVariants(cache, false), steelFormingRecipes(cache), bronzeSandingAndPressureWashingRecipes(cache), formingRollingMillRecipe(cache, false), lvLaserEngraverRecipe(cache), mvLaserEngraverRecipes(cache), mvExtruderRecipes(cache), lvLowHeatExtruderRecipe(cache), formingWiremillRecipe(cache, false), lvCannerRecipe(cache), boilerRecipes(cache), brickBurningBoxRecipe(cache), hotFluidGeneratorRecipes(cache), liquidMotorRecipes(cache), leadTableRecipes(cache), electricalRecipes(cache), thermometerRecipe(cache), mortarRecipes(cache), save(cache, "handheld_tachometer", tachometer), save(cache, "stone_hardhammer", stone),
+        return CompletableFuture.allOf(buzzsawAndLaserWelderRecipes(cache), stainlessMachineCasingRecipe(cache), stainlessBathRecipe(cache), wFamilyCrucibleRecipe(cache), carbonCrucibleRecipe(cache), lvNanofabRecipe(cache), wFamilyMoldRecipe(cache), copperCircuitWiringRecipe(cache), bronzePressRecipe(cache), bronzeCrusherRecipe(cache), lvSteelOvenRecipe(cache), bronzeLatheAndSifterRecipes(cache), bronzeSluiceAndCentrifugeRecipes(cache), bronzeShredderRecipe(cache), formingCompressorRecipe(cache, false), formingRollingVariants(cache, false), steelFormingRecipes(cache), steelOreWoodRecipes(cache), bronzeSandingAndPressureWashingRecipes(cache), formingRollingMillRecipe(cache, false), lvLaserEngraverRecipe(cache), mvLaserEngraverRecipes(cache), mvExtruderRecipes(cache), lvLowHeatExtruderRecipe(cache), formingWiremillRecipe(cache, false), lvCannerRecipe(cache), boilerRecipes(cache), brickBurningBoxRecipe(cache), hotFluidGeneratorRecipes(cache), liquidMotorRecipes(cache), leadTableRecipes(cache), electricalRecipes(cache), thermometerRecipe(cache), mortarRecipes(cache), save(cache, "handheld_tachometer", tachometer), save(cache, "stone_hardhammer", stone),
             save(cache, "iron_hammer_head", head), save(cache, "iron_hardhammer", iron),
             save(cache, "stone_anvil", anvil), save(cache, "flint_knife", knife),
             save(cache, "iron_file_head", fileHead), save(cache, "iron_file", file),
@@ -677,6 +677,45 @@ public final class B02ToolManufacturingRecipeProvider implements DataProvider {
         shredder.add("key", keys);
         shredder.add("result", result("gt6modern:machine/basic_processing/20011"));
         return save(cache, "bronze_shredder_20011", shredder);
+    }
+
+    private CompletableFuture<?> steelOreWoodRecipes(CachedOutput cache) {
+        var diamondGems = sourceMaterialFamily("Diamond", "gem").getAsJsonArray("ingredient");
+        diamondGems.add(item("minecraft:diamond").get("ingredient"));
+        return CompletableFuture.allOf(
+            steelOreWoodRecipe(cache, "shredder", 20012, 1295, List.of("GDG", "hMw"),
+                List.of("G:gear_gt", "M:casing_machine_double"), "D", sourceMaterialFamily("Diamond", "plate_gem")),
+            steelOreWoodRecipe(cache, "crusher", 20022, 1301, List.of("DMD", "hSw"),
+                List.of("M:casing_machine_double", "S:spring"), "D", binding(diamondGems)),
+            steelOreWoodRecipe(cache, "lathe", 20042, 1307, List.of("TDS", "dMG"),
+                List.of("T:screw", "S:gear_gt_small", "M:casing_machine_double", "G:gear_gt"),
+                "D", sourceMaterialFamily("Diamond", "plate_gem_tiny")),
+            steelOreWoodRecipe(cache, "sifter", 20052, 1313, List.of("WxW", "RMR", "SwS"),
+                List.of("W:wire_fine", "R:stick", "M:casing_machine_double", "S:spring"), null, null),
+            steelOreWoodRecipe(cache, "buzzsaw", 20062, 1319, List.of("DGS", "wMS"),
+                List.of("S:gear_gt_small", "M:casing_machine_double", "G:tool_head_buzz_saw"),
+                "D", sourceMaterialFamily("Diamond", "dust")));
+    }
+
+    private CompletableFuture<?> steelOreWoodRecipe(CachedOutput cache, String name, int id, int line,
+            List<String> pattern, List<String> parts, String diamondKey, JsonObject diamond) {
+        var recipe = shaped("src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
+            line, "MultiTileEntityBasicMachine", pattern, false);
+        var keys = new JsonObject();
+        for (String part : parts) {
+            var pair = part.split(":");
+            keys.add(pair[0], pair[1].equals("tool_head_buzz_saw")
+                ? material("cobalt_brass", pair[1]) : sourceMaterialFamily("Steel", pair[1]));
+        }
+        if (diamondKey != null) keys.add(diamondKey, diamond);
+        var symbols = String.join("", pattern);
+        if (symbols.contains("w")) keys.add("w", tool("craftingToolWrench"));
+        if (symbols.contains("h")) keys.add("h", tool("craftingToolHardHammer"));
+        if (symbols.contains("d")) keys.add("d", tool("craftingToolScrewdriver"));
+        if (symbols.contains("x")) keys.add("x", tool("craftingToolWireCutter"));
+        recipe.add("key", keys);
+        recipe.add("result", result("gt6modern:machine/basic_processing/" + id));
+        return save(cache, "steel_" + name + "_" + id, recipe);
     }
 
     private static JsonObject formingMaterial(boolean steel, String form) {
