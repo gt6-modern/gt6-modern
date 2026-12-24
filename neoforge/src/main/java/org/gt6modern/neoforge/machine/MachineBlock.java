@@ -28,6 +28,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.gt6modern.core.machine.MachineCatalogEntry;
 import org.gt6modern.core.machine.MaterialStorageVariant;
+import org.gt6modern.core.machine.SolidBurningBox;
 import org.gt6modern.core.machine.SteamBoiler;
 import org.gt6modern.core.registry.NamespacedId;
 import org.gt6modern.neoforge.attachment.SideAttachmentInteractions;
@@ -363,7 +364,7 @@ public class MachineBlock extends BaseEntityBlock {
                 net.minecraft.world.item.ItemStack extracted = runtime.playerExtract();
                 if (!extracted.isEmpty()) {
                     player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, extracted);
-                    if (hotAsh) player.hurt(level.damageSources().hotFloor(), entry.legacyId() == 1199 ? 1.0f : 1.2f);
+                    if (hotAsh) player.hurt(level.damageSources().hotFloor(), Math.max(1.0f, Math.min(5.0f, runtime.box.rate() / 20.0f)));
                 }
             }
             return InteractionResult.sidedSuccess(level.isClientSide);
@@ -632,7 +633,7 @@ public class MachineBlock extends BaseEntityBlock {
         if (isMaterialChest()) return Block.box(1, 0, 1, 15, 14, 15);
         if (CatalogBookshelfRuntime.handles(entry)) return bookshelfShape(state);
         if (CatalogBottleCrateRuntime.handles(entry)) return Block.box(0, 0, 0, 16, 10, 16);
-        if (entry != null && (entry.legacyId() == 1102 || entry.legacyId() == 1199)) return Block.box(0, 0, 0, 16, 14, 16);
+        if (entry != null && (SolidBurningBox.supports(entry.legacyId()))) return Block.box(0, 0, 0, 16, 14, 16);
         if (entry != null && SteamBoiler.supports(entry.legacyId())) return Block.box(2, 2, 2, 14, 14, 14);
         return super.getCollisionShape(state, level, pos, context);
     }
@@ -872,7 +873,7 @@ public class MachineBlock extends BaseEntityBlock {
                 "message.gt6modern.boiler_family.status", snapshot.water(), snapshot.steam(), boiler.capacity());
     }
 
-    private boolean isSurvivalSteam() { return entry != null && (entry.legacyId() == 1102 || entry.legacyId() == 1199 || SteamBoiler.supports(entry.legacyId())); }
+    private boolean isSurvivalSteam() { return entry != null && (SolidBurningBox.supports(entry.legacyId()) || SteamBoiler.supports(entry.legacyId())); }
 
     private boolean isChest() {
         return CatalogChestRuntime.handles(entry);
