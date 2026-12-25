@@ -1347,3 +1347,7 @@ Four fixed source tier4 identities, exact workbench material/shape/tool/pipe, fo
 ## B03 electric heater — obtained source-paid installation
 
 Five exact source workbench identities; six legal grids (both LV copper variants) actual paid, 35 invalid no debit, both real positive controls. [Actual ten native cases](https://github.com/gt6-modern/gt6-modern/pull/946#issuecomment-8062853964), [stage report](../evidence/reports/B03-ELECTRIC-HEATER-ACQUISITION-2026-12-25.md): real acquired items consumed in placement, rated EU32/128/512/2048/8192→front HU16/64/256/1024/4096, wrong HU0/retained EU0, rotated IV and natural acquired LV active contact. Original eight #923 native cases unchanged and passed; full6529/build/CRC verified. Supplied registered components, tools and external legal EU, not whole upstream production/B03/MP01.
+
+## B02 Squeezer — four actual obtained source installations
+
+Four source tiers 20071–20074, exact real workbench payment including three Steel alternative/mixed source grids and 20 rejection controls. [Actual thirteen-case native](https://github.com/gt6-modern/gt6-modern/pull/953#issuecomment-8064482061) and [stage report](../evidence/reports/B02-SQUEEZER-ACQUISITION-2026-12-25.md) document four actually obtained hosts paid 1024/1024/1024/2048 KU, used1024 each and retained0/0/0/1024, one real slimeball→250mB once at bottom only. Four earlier supplied-host cases unchanged, four prior actual paid Compressor processing controls revalidated. Supplied assembly/input/energy fixtures, not complete B02/MP01.
