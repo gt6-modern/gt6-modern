@@ -4292,3 +4292,27 @@ reference the already-imported set recorded in the table above:
   particle `colored/front`. `overlay_running` stays packaged but is not referenced by these rows
   (D145 has two presentation states). Originals are PXL-locked in `neoforge/src/main/pxl/block/machine/crusher/`.
 - The dedicated `kinetic_crusher` models (`MachineStateModelProvider`) and their provenance are unchanged.
+
+## B10 B09 item icons: dungeon keys (PXL import) and arrow models (D202, 2026-12-25)
+
+Trigger: real-client run of `qa/run-visual-qa.sh` on main `5225fea55` reported `Unable to load model` for eight registered B09 items. `StarterItemModelProvider` now emits their item models.
+
+### Dungeon keys — five legacy icons imported through PXL
+
+Legacy icons from pinned `GregTech6/gregtech6@3703e40308c8c030763fd6297dea8b210d2a77b1`: `assets/gregtech/textures/items/gt.multiitem.randomtools/<id>.png` (CC0 1.0, `LICENSE.assets`; legacy `MultiItemRandomTools.java:589-598` maps 30005 Brass Key, 30004 Bronze Key, 30000 Iron Key, 30008 Lead Key, 30003 Tin Key). Each PNG is imported to `neoforge/src/main/pxl/item/dungeon/dungeon_key_<material>.pxl` with `tools/pxl/pxl_import.py`, registered in `neoforge/src/main/pxl/targets.tsv` (+5), and texel-compiled to `neoforge/src/main/resources/assets/gt6modern/textures/item/dungeon/dungeon_key_<material>.png`; pixel-identical per `:neoforge:verifyPxl` and locked in `docs/evidence/data/PXL-PIXEL-LOCK.tsv` (4,872 → 4,877 artifacts).
+
+| Modern item | Legacy file | Legacy PNG SHA-256 | Committed texel PNG SHA-256 |
+|---|---|---|---|
+| `dungeon_key_brass` | `gt.multiitem.randomtools/30005.png` | `5d319262349a172d26a3dcc5b11a29cbc1d92939765083406a58e6ea788be1c8` | `d2f370ceca3c66860c88f13af40959b7a336236ef42504a7a25491ae97406c12` |
+| `dungeon_key_bronze` | `gt.multiitem.randomtools/30004.png` | `2e216da074b675582e8fcf06ae44d51b0fe6ed5d18896648b48b6b0a5712811c` | `c729dc7f7b47429fc26aacd0870f0fb4c4e233597ae60e5b5439b770a00b4cca` |
+| `dungeon_key_iron` | `gt.multiitem.randomtools/30000.png` | `e621ac823925233ad3327127523a4f0472ea8d6fd829799073af9f6fe03f1a95` | `c438ef2957c9c0e04c1143a9889740212b596450713a0db58d4ad200cb400394` |
+| `dungeon_key_lead` | `gt.multiitem.randomtools/30008.png` | `f72ca94e472bf9c0964d52fa7a694a07b037259248f99851e30a957d7601e1b6` | `99ac46aaf44dcc779725ce74b830c04044c73edf4d84085eff0d997785f0db06` |
+| `dungeon_key_tin` | `gt.multiitem.randomtools/30003.png` | `df3e3a75ca2b6c03c9a6f25d6aa88b1a78a57c3bcd01f59ba05b3c821ef53f40` | `2019e8e08f8a8cd35a5ba49c13c4494019ec4e3c3bf8b5a3e3a5594e166ba655` |
+
+The texel PNG bytes differ from the legacy PNG bytes; the contract is pixel identity (D192), same as the #456 iconset import.
+
+### Arrows — existing imported textures reused, one declared placeholder
+
+- `wooden_arrow`: `layer0` = `gt6modern:item/material_family/arrowgtwood_v1` (from legacy `materialicons/BRICK/arrowGtWood.png`, already PXL-locked), `layer1` = `gt6modern:item/material_family/arrowgtwood_overlay_v1` (legacy `arrowGtWood_OVERLAY.png`). No new file.
+- `plastic_arrow`: `layer0` = `arrowgtplastic_v1`, `layer1` = `arrowgtplastic_overlay_v1` (legacy `arrowGtPlastic[_OVERLAY].png`). No new file.
+- `potion_arrow`: `layer0` = `minecraft:item/spectral_arrow` — declared vanilla placeholder; legacy had no standalone potion-arrow item icon. Replacement is a follow-up when dedicated potion-overlay art is approved.
