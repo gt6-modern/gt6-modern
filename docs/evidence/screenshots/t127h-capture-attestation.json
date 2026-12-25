@@ -1,47 +1,9 @@
 {
   "schemaVersion": 1,
   "generatedBy": "qa/run-visual-qa.sh (publish step)",
-  "commit": "d379779c91a49d14199b0bb27cd0e717ec0b8dd4",
+  "commit": "b069aa1e05773563a76eaf9a77cdc38e846ecbe6",
   "note": "One entry per family the lane captured in a PASSING run. Written only after every gate in run-visual-qa.sh passed, so a failed run cannot produce it. derive-visual-families.js marks a family captured only when an entry exists with status=passed, its representative still matches the derivation, and the published PNG still hashes to sha256.",
-  "sha256Contract": "Hash of the published PNG bytes in docs/reports/screenshots/. Re-recording a family means re-running the lane and rewriting this file; it is never hand-edited.",
-  "families": {
-    "liquid-fallback": {
-      "representative": "gas_natural_gas",
-      "status": "passed",
-      "screenshot": "t127h-family-liquid-fallback.png",
-      "sha256": "c80975a340d3af45783d4f3b6b1870d69467f2cb00623c6279690d2050bc9aaa"
-    },
-    "machine-oriented": {
-      "representative": "asphalt_slab",
-      "status": "passed",
-      "screenshot": "t127h-family-machine-oriented.png",
-      "sha256": "4ada647465e9c0f0d57166d951586e56c62e997e8dca0905e316a8df9f4e92bf"
-    },
-    "multi-variant": {
-      "representative": "fluid_spring",
-      "status": "passed",
-      "screenshot": "t127h-family-multi-variant.png",
-      "sha256": "9d887a6b31a0b60bff007b7f2ebb49b277113f658ab55eb637493023470c816b"
-    },
-    "rotatable-pillar": {
-      "representative": "bluemahoe_beam",
-      "status": "passed",
-      "screenshot": "t127h-family-rotatable-pillar.png",
-      "sha256": "73ad11fb9334a5928822d16a1752ddb3d29da6e59a0460284855d3efc55588ca"
-    },
-    "single-variant": {
-      "representative": "machine/boiler_tank/1200",
-      "status": "passed",
-      "screenshot": "t127h-family-single-variant.png",
-      "sha256": "c3886d542f9c2e1089d0d0889485c0afa68adb40e50753e74143aed17248806d"
-    },
-    "top-bottom-side": {
-      "representative": "bumble_hive",
-      "status": "passed",
-      "screenshot": "t127h-family-top-bottom-side.png",
-      "sha256": "b11db31eee7e5783781ea65fa6aa534fba836c7fd9c0c1b9ede9085103e5821a"
-    }
-  },
+  "sha256Contract": "Hash of the published PNG bytes in docs/evidence/screenshots/. Re-recording a family means re-running the lane and rewriting this file; it is never hand-edited.",
   "withdrawn": [
     {
       "family": "cross-plant",
@@ -63,5 +25,55 @@
       "reason": "a bare single-texture cube adds no distinguishing evidence beyond the fallback every other family already shows",
       "by": "coordination ruling"
     }
-  ]
+  ],
+  "families": {
+    "liquid-fallback": {
+      "representative": "gas_natural_gas",
+      "status": "passed",
+      "screenshot": "t127h-family-liquid-fallback.png",
+      "sha256": "8e6c24636d01b97921c5ac50c4c2000d7438335b46e342cfc70f62fd582b267c"
+    },
+    "low-tinted-table": {
+      "representative": "machine/placeable/1850",
+      "status": "passed",
+      "screenshot": "t127h-family-low-tinted-table.png",
+      "sha256": "3202f62eeae8bf6a5589d583592d7093e73905b824623b1d61c0d445b34eec6a"
+    },
+    "machine-oriented": {
+      "representative": "asphalt_slab",
+      "status": "passed",
+      "screenshot": "t127h-family-machine-oriented.png",
+      "sha256": "31e82a0b266bc06083ce3c7c5c3630c57d9feaec0b52b62a9be044285cf94b0e"
+    },
+    "multi-variant": {
+      "representative": "fluid_spring",
+      "status": "passed",
+      "screenshot": "t127h-family-multi-variant.png",
+      "sha256": "864dfd36b9918fb1338e54b9a83c654835b1dc8f86dc0d44eac91e9475600b0f"
+    },
+    "rotatable-pillar": {
+      "representative": "bale_crop",
+      "status": "passed",
+      "screenshot": "t127h-family-rotatable-pillar.png",
+      "sha256": "3671f7a27609f664bb67972835a0c86799237291458383a7f862c7dff4040e87"
+    },
+    "single-variant": {
+      "representative": "machine/boiler_tank/1200",
+      "status": "passed",
+      "screenshot": "t127h-family-single-variant.png",
+      "sha256": "d8cbc39f45f4cb5f00a5323950bb6e21b07b79fec6f369c1ffa1f5007149a872"
+    },
+    "top-bottom-side": {
+      "representative": "fluid_spring_indicator_grass",
+      "status": "passed",
+      "screenshot": "t127h-family-top-bottom-side.png",
+      "sha256": "e561610c0617bdfcb88285449772d83830654d7700c7404f806bf12ec3fee881"
+    },
+    "translucent-elements": {
+      "representative": "machine/portal/32000",
+      "status": "passed",
+      "screenshot": "t127h-family-translucent-elements.png",
+      "sha256": "c7caaccca66b12b76bb1e726e93ee19a579f9d7cbd0460996b5293d03c21b7e5"
+    }
+  }
 }

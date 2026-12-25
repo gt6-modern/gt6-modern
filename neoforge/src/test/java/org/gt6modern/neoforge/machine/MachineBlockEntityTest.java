@@ -152,8 +152,14 @@ class MachineBlockEntityTest {
             assertNotNull(entity.basicProcessing(), entry.id().toString());
             assertNotNull(entity.itemHandler(net.minecraft.core.Direction.UP), entry.id().toString());
             assertNotNull(entity.itemHandler(net.minecraft.core.Direction.DOWN), entry.id().toString());
-            assertNotNull(entity.fluidHandler(net.minecraft.core.Direction.UP), entry.id().toString());
-            assertNotNull(entity.fluidHandler(net.minecraft.core.Direction.DOWN), entry.id().toString());
+            if (entry.legacyId() >= 20311 && entry.legacyId() <= 20314) {
+                org.junit.jupiter.api.Assertions.assertSame(entity.basicProcessing().fluids().outputView(),
+                    entity.fluidHandler(net.minecraft.core.Direction.UP), entry.id().toString());
+                assertNull(entity.fluidHandler(net.minecraft.core.Direction.DOWN), entry.id().toString());
+            } else {
+                assertNotNull(entity.fluidHandler(net.minecraft.core.Direction.UP), entry.id().toString());
+                assertNotNull(entity.fluidHandler(net.minecraft.core.Direction.DOWN), entry.id().toString());
+            }
             assertNotNull(entity.nativeEnergyHandler(null), entry.id().toString());
         }
     }

@@ -6,9 +6,9 @@
   "captureCommand": "bash qa/run-visual-qa.sh   # Linux + Xvfb lane; iterates .families[].representative and captures t127h-family-<family>.png per family",
   "skipped": [],
   "captureAttestation": {
-    "commit": "d379779c91a49d14199b0bb27cd0e717ec0b8dd4",
-    "recordedFamilies": 6,
-    "capturedFamilies": 5
+    "commit": "b069aa1e05773563a76eaf9a77cdc38e846ecbe6",
+    "recordedFamilies": 8,
+    "capturedFamilies": 8
   },
   "families": [
     {
@@ -40,8 +40,8 @@
       "representative": "machine/placeable/1850",
       "blockstate": "assets/gt6modern/blockstates/machine/placeable/1850.json",
       "members": 39,
-      "screenshot": null,
-      "status": "pending-real-client"
+      "screenshot": "t127h-family-low-tinted-table.png",
+      "status": "captured"
     },
     {
       "family": "machine-oriented",
@@ -69,17 +69,17 @@
     },
     {
       "family": "plain-cube",
-      "representative": "bale_crop",
-      "blockstate": "assets/gt6modern/blockstates/bale_crop.json",
-      "members": 399,
+      "representative": "bars_adamantium",
+      "blockstate": "assets/gt6modern/blockstates/bars_adamantium.json",
+      "members": 397,
       "screenshot": null,
       "status": "pending-real-client"
     },
     {
       "family": "rotatable-pillar",
-      "representative": "bluemahoe_beam",
-      "blockstate": "assets/gt6modern/blockstates/bluemahoe_beam.json",
-      "members": 22,
+      "representative": "bale_crop",
+      "blockstate": "assets/gt6modern/blockstates/bale_crop.json",
+      "members": 24,
       "screenshot": "t127h-family-rotatable-pillar.png",
       "status": "captured"
     },
@@ -96,16 +96,16 @@
       "representative": "fluid_spring_indicator_grass",
       "blockstate": "assets/gt6modern/blockstates/fluid_spring_indicator_grass.json",
       "members": 49,
-      "screenshot": null,
-      "status": "pending-real-client"
+      "screenshot": "t127h-family-top-bottom-side.png",
+      "status": "captured"
     },
     {
       "family": "translucent-elements",
       "representative": "machine/portal/32000",
       "blockstate": "assets/gt6modern/blockstates/machine/portal/32000.json",
       "members": 19,
-      "screenshot": null,
-      "status": "pending-real-client"
+      "screenshot": "t127h-family-translucent-elements.png",
+      "status": "captured"
     }
   ]
 }

@@ -158,6 +158,10 @@ public final class StarterBlockStateProvider extends BlockStateProvider {
                 || org.gt6modern.neoforge.block.LegacyColoredMaterialSlabBlock.handles(id.getPath())) {
                 return;
             }
+            if (org.gt6modern.neoforge.block.CatalogBaleBlock.handles(id.getPath())) {
+                baleBlock(id.getPath(), block.get());
+                return;
+            }
             String worldTexture = id.getPath().equals("longdistpipe_01")
                 ? "gt6modern:block/legacy/standalone/iconsets/long_dist_pipe_item"
                 : WorldBlockTextureCatalog.worldTexture(id.getPath());
@@ -365,5 +369,50 @@ public final class StarterBlockStateProvider extends BlockStateProvider {
             .renderType(visual == org.gt6modern.neoforge.worldgen.FluidSpringBlock.Visual.LAVA
                 ? "cutout"
                 : "translucent");
+    }
+
+    /**
+     * The two source bales (legacy {@code BlockBaseBale} + {@code Textures.BlockIcons.BALES_CROP} /
+     * {@code BALES_GRASS}): four varieties, each a pillar (axis x/y/z) whose ends show the
+     * variety's top icon and whose sides show its side icon. The imported iconsets under
+     * {@code legacy/standalone/iconsets} were packaged but never consumed while these blocks
+     * emitted a vanilla-stone {@code cube_all} placeholder with no axis/variant states.
+     */
+    private void baleBlock(String path, net.minecraft.world.level.block.Block block) {
+        if (!(block instanceof net.minecraft.world.level.block.RotatedPillarBlock pillar)) {
+            throw new IllegalStateException("Bale block is not a pillar: " + path);
+        }
+        boolean grass = path.equals("bale_grass");
+        String[] cropTops = {"rye_top", "oat_top", "barley_top", "rice_top"};
+        String[] cropSides = {"rye_side", "oat_side", "barley_side", "rice_side"};
+        String[] grassTops = {"grass_top", "grass_top_dry", "grass_top_moldy", "grass_top_rotten"};
+        String[] grassSides = {"grass_side", "grass_side_dry", "grass_side_moldy", "grass_side_rotten"};
+        ModelFile[] vertical = new ModelFile[4];
+        ModelFile[] horizontal = new ModelFile[4];
+        for (int variety = 0; variety < 4; variety++) {
+            ResourceLocation end = modLoc("block/legacy/standalone/iconsets/"
+                + (grass ? grassTops[variety] : cropTops[variety]));
+            ResourceLocation side = modLoc("block/legacy/standalone/iconsets/"
+                + (grass ? grassSides[variety] : cropSides[variety]));
+            String stem = variety == 0 ? path : path + "_" + variety;
+            vertical[variety] = models().cubeColumn(stem, side, end);
+            horizontal[variety] = models().cubeColumnHorizontal(stem + "_horizontal", side, end);
+        }
+        var states = getVariantBuilder(pillar);
+        for (int variety = 0; variety < 4; variety++) {
+            states.partialState()
+                .with(net.minecraft.world.level.block.RotatedPillarBlock.AXIS, net.minecraft.core.Direction.Axis.Y)
+                .with(org.gt6modern.neoforge.block.CatalogBaleBlock.VARIANT, variety)
+                .modelForState().modelFile(vertical[variety]).addModel();
+            states.partialState()
+                .with(net.minecraft.world.level.block.RotatedPillarBlock.AXIS, net.minecraft.core.Direction.Axis.X)
+                .with(org.gt6modern.neoforge.block.CatalogBaleBlock.VARIANT, variety)
+                .modelForState().modelFile(horizontal[variety]).rotationX(90).rotationY(90).addModel();
+            states.partialState()
+                .with(net.minecraft.world.level.block.RotatedPillarBlock.AXIS, net.minecraft.core.Direction.Axis.Z)
+                .with(org.gt6modern.neoforge.block.CatalogBaleBlock.VARIANT, variety)
+                .modelForState().modelFile(horizontal[variety]).rotationX(90).addModel();
+        }
+        simpleBlockItem(pillar, vertical[0]);
     }
 }
