@@ -17,6 +17,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.neoforge.items.IItemHandler;
 import org.gt6modern.core.attachment.AttachmentInteraction;
@@ -200,5 +201,27 @@ class MachineAttachmentHostTest {
         assertSame(entity.basicProcessing().inventory().outputView(), entity.itemHandler(Direction.DOWN));
         assertSame(entity.basicProcessing().fluids().inputView(), entity.fluidHandler(Direction.UP));
         assertSame(entity.basicProcessing().fluids().outputView(), entity.fluidHandler(Direction.DOWN));
+    }
+    @Test
+    void dryerFluidFacesUseSourceRelativeInletsTopOutletAndCoverGate() {
+        for (int id = 20311; id <= 20314; id++) {
+            for (Direction facing : Direction.Plane.HORIZONTAL) {
+                MachineCatalogEntry entry = MachineCatalog.loadDefault().getByLegacyId(id).getFirst();
+                var entity = new MachineBlockEntity(BlockEntityType.FURNACE, POS,
+                    Blocks.FURNACE.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, facing), entry);
+                var fluids = entity.basicProcessing().fluids();
+                assertSame(fluids.inputView(), entity.fluidHandler(null));
+                assertSame(fluids.inputView(), entity.fluidHandler(facing.getOpposite()));
+                assertSame(fluids.inputView(), entity.fluidHandler(facing.getClockWise()));
+                assertSame(fluids.outputView(), entity.fluidHandler(Direction.UP));
+                assertNull(entity.fluidHandler(Direction.DOWN));
+                assertNull(entity.fluidHandler(facing));
+                assertNull(entity.fluidHandler(facing.getCounterClockWise()));
+                entity.installCover(Direction.UP, blockingShutter());
+                assertNull(entity.fluidHandler(Direction.UP));
+                entity.removeCover(Direction.UP);
+                assertSame(fluids.outputView(), entity.fluidHandler(Direction.UP));
+            }
+        }
     }
 }
