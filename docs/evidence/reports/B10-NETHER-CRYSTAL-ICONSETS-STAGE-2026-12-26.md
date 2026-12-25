@@ -62,9 +62,18 @@ Host Gradle 9.2.1 wrapper main via JDK 21 (`GRADLE_USER_HOME=.gradle-cache`, off
 | `node qa/derive-visual-families.js --check` | `fresh: manifest matches the deterministic derivation` |
 | `:neoforge:test --tests "*NetherCrystalOreAssetsTest" --tests "*VisualFamiliesManifestTest" --tests "*GeneratedTextureReferenceIntegrityTest"` | BUILD SUCCESSFUL in 1m 8s; 2 + 6 + 1 = 9 tests, 0 failures / 0 errors |
 
-### Full gate
+### Full gate (commit `c8d3df775`)
 
-To be filled after the final commit and `test build :migration-tools:verifyGeneratedArtifacts`.
+`./gradlew test build :migration-tools:verifyGeneratedArtifacts --no-daemon --offline` (Gradle 9.2.1 wrapper
+main on JDK 21, `GRADLE_USER_HOME=.gradle-cache`): **BUILD SUCCESSFUL in 12m 24s**, 61 actionable tasks
+(11 executed, 50 up-to-date).
+
+- `:neoforge:test` 598 suites / 3,105 tests, 0 failures / 0 errors (`NetherCrystalOreAssetsTest` 2/2);
+  `:core:test` 512 / 2,980; `:migration-tools:test` 136 / 450; `:localization-tools:test` 2 / 3 — all 0 failures / 0 errors.
+- `:neoforge:validateLocales` passed; `verifyPackagedData: 9610 packaged loot tables match the declared sources.`;
+  `verifyPxl: 4877 committed artifact(s) are pixel-identical to a fresh compile of their .pxl sources.`;
+  `:migration-tools:verifyGeneratedArtifacts` UP-TO-DATE.
+- `python tools/docs/check_markdown_links.py`: 105 live markdown files, 0 broken, 4 pre-existing accepted-baseline stale plain references; `python -m unittest discover -s tools/github -p "test_*.py"`: 23 tests OK.
 
 ## Test reachability
 
