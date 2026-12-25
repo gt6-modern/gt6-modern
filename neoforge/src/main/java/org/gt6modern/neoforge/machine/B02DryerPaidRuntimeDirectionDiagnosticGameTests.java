@@ -13,6 +13,7 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.item.ItemStack;
@@ -75,10 +76,14 @@ public final class B02DryerPaidRuntimeDirectionDiagnosticGameTests {
         var key=ResourceLocation.parse("gt6modern:machine/basic_processing/"+id);
         level.setBlockAndUpdate(pos,Gt6Blocks.machineBlocks().get(key).get().defaultBlockState()
             .setValue(HorizontalDirectionalBlock.FACING,Direction.NORTH));
+        verifyPlacedDryLog(helper,id,packet,parallel,player(helper),pos);
+    }
+
+    static void verifyPlacedDryLog(GameTestHelper helper,int id,int packet,int parallel,ServerPlayer actor,BlockPos pos) {
+        var level=helper.getLevel();
         require(level.getBlockEntity(pos) instanceof MachineBlockEntity,"registered Dryer host missing");
         var host=(MachineBlockEntity)level.getBlockEntity(pos);var runtime=host.basicProcessing();
         require(host.entry().legacyId()==id&&runtime!=null,"registered Dryer runtime missing");
-        var actor=player(helper);
         var log=registeredItem("gt6modern:rubber_log");var dry=registeredItem("gt6modern:log_dry");
         var wrong=new ItemStack(Items.COBBLESTONE);
         var distilled=BuiltInRegistries.FLUID.get(ResourceLocation.parse("gt6modern:distilled_water"));
