@@ -62,7 +62,7 @@ class BaleBlockAssetsTest {
                 assertEquals("gt6modern:block/" + stem + "_horizontal",
                     horizontal.get("model").getAsString());
                 assertEquals(90, horizontal.get("x").getAsInt());
-                assertEquals("z".equals(axis) ? 90 : 0,
+                assertEquals("x".equals(axis) ? 90 : 0,
                     horizontal.has("y") ? horizontal.get("y").getAsInt() : 0);
             }
 

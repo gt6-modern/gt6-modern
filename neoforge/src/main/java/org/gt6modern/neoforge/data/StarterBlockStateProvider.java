@@ -407,11 +407,11 @@ public final class StarterBlockStateProvider extends BlockStateProvider {
             states.partialState()
                 .with(net.minecraft.world.level.block.RotatedPillarBlock.AXIS, net.minecraft.core.Direction.Axis.X)
                 .with(org.gt6modern.neoforge.block.CatalogBaleBlock.VARIANT, variety)
-                .modelForState().modelFile(horizontal[variety]).rotationX(90).addModel();
+                .modelForState().modelFile(horizontal[variety]).rotationX(90).rotationY(90).addModel();
             states.partialState()
                 .with(net.minecraft.world.level.block.RotatedPillarBlock.AXIS, net.minecraft.core.Direction.Axis.Z)
                 .with(org.gt6modern.neoforge.block.CatalogBaleBlock.VARIANT, variety)
-                .modelForState().modelFile(horizontal[variety]).rotationX(90).rotationY(90).addModel();
+                .modelForState().modelFile(horizontal[variety]).rotationX(90).addModel();
         }
         simpleBlockItem(pillar, vertical[0]);
     }

@@ -34,8 +34,8 @@ stone placeholder.
 - `StarterBlockStateProvider`: two bale paths are dispatched before the plain-cube fallback to a new
   `baleBlock(path, block)` helper (about 50 lines). Per block it emits twelve blockstates:
   `variant=0..3 × axis=x|y|z`. Each variety has a vertical `cube_column` model (end = `<name>_top`,
-  side = `<name>_side`) and a `cube_column_horizontal` twin; `axis=x` rotates `x=90`, `axis=z` rotates
-  `x=90,y=90`, `axis=y` is unrotated. Variant names:
+  side = `<name>_side`) and a `cube_column_horizontal` twin; `axis=x` rotates `x=90,y=90`, `axis=z` rotates
+  `x=90`, `axis=y` is unrotated (vanilla pillar convention; an earlier draft had X and Z swapped, corrected after CodeRabbit's review comment and regenerated). Variant names:
   `bale_crop` 0 rye, 1 oat, 2 barley, 3 rice; `bale_grass` 0 fresh (plain `grass_top`/`grass_side`),
   1 dry, 2 moldy, 3 rotten. Base model stems stay `bale_<kind>.json` (variant 0 vertical) and
   `bale_<kind>_horizontal.json`; other varieties append `_1`, `_2`, `_3`.
@@ -79,11 +79,14 @@ Setup: image JDK 21 + Node 20, Xvfb :99 1280×720×24, Mesa llvmpipe (`LIBGL_ALW
 - The new `bale_crop` / `bale_grass` models rendered in the client with no missing model/texture report; the lane also re-rendered the other 11 family frames and the 22 fixed machine/UI frames under the same run, so all tracked PNG hashes were refreshed by the lane. Only the 8 attested families count toward `captured`; the four withdrawn PNGs remain non-attested.
 - Limitation: the lane captures the manifest representative of `rotatable-pillar` only. The new `bale_crop`/`bale_grass` variety and axis variants are pinned by generated-resource tests (`BaleBlockAssetsTest`), not individually photographed in the client.
 
-### Full gate (final tree after committing the lane evidence and merging main `539a4e5e6`)
+### Full gate (commit `1d93a350d`, before the X/Z rotation review fix)
 
 `./gradlew test build :migration-tools:verifyGeneratedArtifacts --no-daemon --offline` (Gradle 9.2.1 wrapper
 main on JDK 21, `GRADLE_USER_HOME=.gradle-cache`): **BUILD SUCCESSFUL in 14m 21s**, 61 actionable tasks
-(11 executed, 50 up-to-date).
+(11 executed, 50 up-to-date). After that run, CodeRabbit's single Minor inline finding on the horizontal
+axis rotations was fixed; on the post-fix tree `:neoforge:runData` wrote only the two corrected blockstates
+(`written: 2`, BUILD SUCCESSFUL 48s) and the targeted test command re-ran green (`BUILD SUCCESSFUL in 7m 17s`,
+`BaleBlockAssetsTest` 2/2).
 
 - `:neoforge:test` 597 suites / 3,103 tests, 0 failures / 0 errors; `BaleBlockAssetsTest` 2/2,
   `VisualFamiliesManifestTest` 6/6, `GeneratedTextureReferenceIntegrityTest` 1/1.
@@ -94,6 +97,15 @@ main on JDK 21, `GRADLE_USER_HOME=.gradle-cache`): **BUILD SUCCESSFUL in 14m 21s
 - `python tools/docs/check_markdown_links.py`: `live markdown files checked: 104`, `live broken references: 0`, 4 pre-existing accepted-baseline stale plain references (B02/B04 windows); exit 0.
 - `python -m unittest discover -s tools/github -p "test_*.py"`: `Ran 23 tests ... OK`.
 - Working tree clean after commit; `git diff origin/main...HEAD` touches 39 files (18 generated under `neoforge/src/generated` + manifest + attestation + 12 refreshed PNGs + provider + new test + 5 docs).
+
+## CodeRabbit review finding on PR #963 (addressed)
+
+The bot's one Minor inline finding was valid: `axis=x` and `axis=z` had their Y rotations swapped, so the
+horizontal bale ends would have pointed along the wrong horizontal axis. Fixed in `StarterBlockStateProvider`
+(`axis=x` → `x=90,y=90`; `axis=z` → `x=90`, matching the existing `bluemahoe_beam.json` vanilla pillar
+convention); the `BaleBlockAssetsTest` assertion now expects `y=90` on `axis=x`, and the two blockstates were
+regenerated. The captured `rotatable-pillar` frame is the default state (`variant=0`, `axis=y`), whose model
+and rendering are unchanged by this fix, so the real-client evidence remains valid for the representative.
 
 ## Test reachability
 
