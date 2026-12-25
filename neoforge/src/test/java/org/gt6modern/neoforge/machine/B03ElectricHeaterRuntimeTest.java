@@ -102,6 +102,31 @@ class B03ElectricHeaterRuntimeTest {
         assertFalse(save(transformer).getCompound(ROOT).contains(HISTORY));
         assertEquals(0F,transformer.heaterContactDamage());
     }
+    @Test void sourceFrontCollisionRecessPreservesAllOtherFacesAndSelection(){
+        var full=new net.minecraft.world.phys.AABB(0,0,0,1,1,1);
+        var empty=net.minecraft.world.level.EmptyBlockGetter.INSTANCE;
+        var facing=net.minecraft.world.level.block.state.properties.BlockStateProperties.FACING;
+        for(int id=10001;id<=10005;id++){
+            for(var dir:net.minecraft.core.Direction.values()){
+                var state=host(id).getBlockState().setValue(facing,dir);
+                var expected=switch(dir){
+                    case DOWN -> new net.minecraft.world.phys.AABB(0,.125,0,1,1,1);
+                    case UP -> new net.minecraft.world.phys.AABB(0,0,0,1,.875,1);
+                    case NORTH -> new net.minecraft.world.phys.AABB(0,0,.125,1,1,1);
+                    case SOUTH -> new net.minecraft.world.phys.AABB(0,0,0,1,1,.875);
+                    case WEST -> new net.minecraft.world.phys.AABB(.125,0,0,1,1,1);
+                    case EAST -> new net.minecraft.world.phys.AABB(0,0,0,.875,1,1);
+                };
+                assertEquals(expected,state.getCollisionShape(empty,BlockPos.ZERO).bounds(),id+" "+dir);
+                assertEquals(full,state.getShape(empty,BlockPos.ZERO).bounds(),id+" "+dir);
+            }
+        }
+        for(var dir:net.minecraft.core.Direction.values()){
+            var state=host(10040).getBlockState().setValue(facing,dir);
+            assertEquals(full,state.getCollisionShape(empty,BlockPos.ZERO).bounds());
+            assertEquals(full,state.getShape(empty,BlockPos.ZERO).bounds());
+        }
+    }
     private static EnergyConverterBlockEntity host(int id){
         var entry=MachineCatalog.loadDefault().getByLegacyId(id).getFirst();
         var block=Gt6Blocks.machineBlocks().get(ResourceLocation.parse(entry.id().toString())).get();

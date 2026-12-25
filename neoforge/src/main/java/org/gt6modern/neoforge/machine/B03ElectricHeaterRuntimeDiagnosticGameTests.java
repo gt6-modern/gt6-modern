@@ -10,6 +10,11 @@ import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MoverType;
+import net.minecraft.world.entity.animal.Pig;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.capabilities.Capabilities;
@@ -120,12 +125,18 @@ public final class B03ElectricHeaterRuntimeDiagnosticGameTests {
         var issues=new ArrayList<String>();
         long[] accepted=new long[hosts.size()];
         helper.startSequence().thenIdle(7).thenExecute(()->{
-            float hotCold=contact(helper,hotPos);
+            float hotCold=contact(helper,hotPos,Direction.UP,.125);
             require(hotCold==0.0F,"HOT cold positive-control fixture mismatch");
-            for(var h:hosts){
+            for(int i=0;i<hosts.size();i++){
+                var h=hosts.get(i);
+                // The real HU sink occupies the open front; remove it only for the
+                // physical collision probe, then replace it before accepting any EU.
+                long coldHeat=heat(h.front());
+                level.setBlockAndUpdate(h.pos().north(),Blocks.AIR.defaultBlockState());
                 float cold=contact(helper,h.pos());
-                if(cold!=0||heat(h.front())!=0||h.heater().storageEnergy()!=0)
+                if(cold!=0||coldHeat!=0||h.heater().storageEnergy()!=0)
                     issues.add(h.source().id()+": cold contact/heat mismatch");
+                hosts.set(i,new Host(h.source(),h.pos(),h.heater(),boiler(helper,h.pos().north()),h.wrong()));
                 System.out.println("B03_ELECTRIC_HEATER_CONTACT_COLD id="+h.source().id()+" damage="+cold);
             }
             var tank=level.getCapability(Capabilities.FluidHandler.BLOCK,hotPos,Direction.DOWN);
@@ -140,7 +151,7 @@ public final class B03ElectricHeaterRuntimeDiagnosticGameTests {
         }).thenIdle(1).thenExecute(()->{
             var hotState=hot.state();
             long consumed=100-(hotState.input()==null?0:hotState.input().amountMb());
-            float hotActive=contact(helper,hotPos);
+            float hotActive=contact(helper,hotPos,Direction.UP,.125);
             require(consumed>0&&(hotState.energy()>0||hotState.active())&&Math.abs(hotActive-1.6F)<0.001F,
                 "HOT positive control did not burn actual contact: mB="+consumed+" energy="+hotState.energy()+" damage="+hotActive);
             System.out.println("B03_ELECTRIC_HEATER_CONTACT_HOT_CONTROL consumedLavaMb="+consumed
@@ -148,6 +159,7 @@ public final class B03ElectricHeaterRuntimeDiagnosticGameTests {
             for(int i=0;i<hosts.size();i++){
                 var h=hosts.get(i);var s=h.source();
                 long received=heat(h.front()),wrong=heat(h.wrong());
+                level.setBlockAndUpdate(h.pos().north(),Blocks.AIR.defaultBlockState());
                 float damage=contact(helper,h.pos()),expected=Math.min(10F,s.output()/10F);
                 // Incoming packets and real received heat establish an active source,
                 // not a fabricated internal activity flag.
@@ -155,10 +167,20 @@ public final class B03ElectricHeaterRuntimeDiagnosticGameTests {
                     &&received==h.heater().totalEmittedUnits()&&wrong==0;
                 if(!actualPaid)issues.add(s.id()+": active contact payment fixture unproven");
                 else if(Math.abs(damage-expected)>0.001F)issues.add(s.id()+": expected active contact "+expected+" actual "+damage);
+                require(contact(helper,h.pos(),Direction.SOUTH,0)==0F
+                    &&contact(helper,h.pos(),Direction.UP,0)==0F
+                    &&contact(helper,h.pos(),Direction.WEST,0)==0F,
+                    "active heater closed faces allowed heat contact "+s.id());
                 System.out.println("B03_ELECTRIC_HEATER_CONTACT_ACTIVE id="+s.id()+" acceptedPackets="+accepted[i]
                     +" acceptedEU="+accepted[i]*s.input()+" frontHU="+received+" wrongHU="+wrong
                     +" retainedEU="+h.heater().storageEnergy()+" damage="+damage+" expectedDamage="+expected+" activeProven="+actualPaid);
             }
+            var rotated=hosts.getLast();
+            level.setBlockAndUpdate(rotated.pos(),rotated.heater().getBlockState().setValue(BlockStateProperties.FACING,Direction.WEST));
+            require(Math.abs(contact(helper,rotated.pos(),Direction.WEST,.125)-10F)<.001F
+                &&contact(helper,rotated.pos(),Direction.NORTH,0)==0F
+                &&contact(helper,rotated.pos(),Direction.UP,0)==0F,
+                "paid rotated front recess or closed original front failed");
             require(issues.isEmpty(),"actual electric heater contact differences: "+issues);
         }).thenSucceed();
     }
@@ -184,18 +206,16 @@ public final class B03ElectricHeaterRuntimeDiagnosticGameTests {
             var h=(EnergyConverterBlockEntity)level.getBlockEntity(pos);
             require(h.storageEnergy()==0&&h.totalEmittedUnits()==0,"LV waste changed without receiver");
             require(Math.abs(contact(helper,pos)-1.6F)<0.001F,"paid neighbourless heater lacks active contact");
-            var firepig=helper.spawn(EntityType.PIG,helper.relativePos(pos).above());
+            var firepig=outsidePig(helper,pos,Direction.NORTH);
             firepig.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE,100));
-            float healthy=firepig.getHealth();h.getBlockState().entityInside(level,pos,firepig);
-            require(firepig.getHealth()==healthy,"fire resistance ignored");firepig.discard();
-            var suited=helper.spawn(EntityType.PIG,helper.relativePos(pos).above());
+            require(enterContact(pos,Direction.NORTH,.125,firepig)==0F,"fire resistance ignored");
+            var suited=outsidePig(helper,pos,Direction.NORTH);
             var slots=new net.minecraft.world.entity.EquipmentSlot[]{net.minecraft.world.entity.EquipmentSlot.HEAD,
                 net.minecraft.world.entity.EquipmentSlot.CHEST,net.minecraft.world.entity.EquipmentSlot.LEGS,net.minecraft.world.entity.EquipmentSlot.FEET};
             var parts=new String[]{"head","chest","legs","boots"};
             for(int i=0;i<slots.length;i++)suited.setItemSlot(slots[i],new net.minecraft.world.item.ItemStack(
                 net.minecraft.core.registries.BuiltInRegistries.ITEM.get(ResourceLocation.parse("gt6modern:standalone_armor_hazmat_heat_"+parts[i]))));
-            healthy=suited.getHealth();h.getBlockState().entityInside(level,pos,suited);
-            require(suited.getHealth()==healthy,"full heat hazmat ignored");suited.discard();
+            require(enterContact(pos,Direction.NORTH,.125,suited)==0F,"full heat hazmat ignored");
             h.setMachineOn(false);
             require(contact(helper,pos)==0F,"stopped contact still hot");
             var rejected=port(helper,pos,Direction.SOUTH).receive(new EnergyPacket(StarterEnergyTypes.ELECTRICITY,32,1),false);
@@ -265,15 +285,47 @@ public final class B03ElectricHeaterRuntimeDiagnosticGameTests {
     }
     private static long heat(MachineBlockEntity host){return host.survivalSteam().boiler.snapshot().heat();}
     private static float contact(GameTestHelper helper,BlockPos pos){
-        var level=helper.getLevel();
-        // Same real block collision callback as the accepted HOT contact witness.
-        // A fresh living entity for each sample avoids damage i-frames.
-        var pig=helper.spawn(EntityType.PIG,helper.relativePos(pos).above());
+        return contact(helper,pos,Direction.NORTH,.125);
+    }
+    private static float contact(GameTestHelper helper,BlockPos pos,Direction side,double depth){
+        return enterContact(pos,side,depth,outsidePig(helper,pos,side));
+    }
+    private static Pig outsidePig(GameTestHelper helper,BlockPos pos,Direction side){
+        Pig pig=EntityType.PIG.create(helper.getLevel());
+        require(pig!=null,"living contact pig missing");
+        pig.setNoAi(true);pig.setNoGravity(true);
+        double offset=.5+pig.getBbWidth()/2+.125;
+        double x=pos.getX()+.5+side.getStepX()*offset,z=pos.getZ()+.5+side.getStepZ()*offset;
+        double y=switch(side){
+            case UP -> pos.getY()+1.125;
+            case DOWN -> pos.getY()-pig.getBbHeight()-.125;
+            default -> pos.getY()+.02;
+        };
+        pig.setPos(x,y,z);
+        require(!pig.getBoundingBox().intersects(new AABB(pos)),"pig starts inside contact cell");
+        require(helper.getLevel().addFreshEntity(pig),"living contact pig not added to world");
+        return pig;
+    }
+    private static float enterContact(BlockPos pos,Direction side,double expectedDepth,Pig pig){
+        var before=pig.getBoundingBox();
         float start=pig.getHealth();
-        level.getBlockState(pos).entityInside(level,pos,pig);
-        float damaged=start-pig.getHealth();
+        pig.move(MoverType.SELF,new Vec3(-side.getStepX(),-side.getStepY(),-side.getStepZ()));
+        var after=pig.getBoundingBox();
+        double depth=switch(side){
+            case NORTH -> after.maxZ-pos.getZ();
+            case SOUTH -> pos.getZ()+1-after.minZ;
+            case WEST -> after.maxX-pos.getX();
+            case EAST -> pos.getX()+1-after.minX;
+            case UP -> pos.getY()+1-after.minY;
+            case DOWN -> after.maxY-pos.getY();
+        };
+        float damage=start-pig.getHealth();
+        System.out.println("B03_ELECTRIC_HEATER_NATURAL_CONTACT pos="+pos+" approach="+side
+            +" before="+before+" after="+after+" depth="+depth+" expectedDepth="+expectedDepth+" damage="+damage);
+        require(Math.abs(depth-expectedDepth)<.001,"engine did not clamp at exact contact face "+side+" depth="+depth);
+        require(expectedDepth==0||after.intersects(new AABB(pos)),"recess did not admit living contact");
         pig.discard();
-        return damaged;
+        return damage;
     }
     private static void require(boolean value,String message){if(!value)throw new GameTestAssertException(message);}
 }

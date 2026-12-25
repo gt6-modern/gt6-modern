@@ -5,6 +5,7 @@ import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
@@ -20,6 +21,9 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
+import org.gt6modern.core.machine.ElectricHeaterActivity;
 import org.gt6modern.core.machine.MachineCatalogEntry;
 import org.gt6modern.neoforge.registration.Gt6BlockEntities;
 
@@ -30,6 +34,12 @@ import org.gt6modern.neoforge.registration.Gt6BlockEntities;
  */
 public final class EnergyConverterBlock extends CoveredEnergyBlock {
     public static final MapCodec<EnergyConverterBlock> CODEC = simpleCodec(properties -> new EnergyConverterBlock(properties, null));
+    private static final VoxelShape HEATER_DOWN = Block.box(0, 2, 0, 16, 16, 16);
+    private static final VoxelShape HEATER_UP = Block.box(0, 0, 0, 16, 14, 16);
+    private static final VoxelShape HEATER_NORTH = Block.box(0, 0, 2, 16, 16, 16);
+    private static final VoxelShape HEATER_SOUTH = Block.box(0, 0, 0, 16, 16, 14);
+    private static final VoxelShape HEATER_WEST = Block.box(2, 0, 0, 16, 16, 16);
+    private static final VoxelShape HEATER_EAST = Block.box(0, 0, 0, 14, 16, 16);
     private final MachineCatalogEntry entry;
 
     public EnergyConverterBlock(BlockBehaviour.Properties properties) {
@@ -77,6 +87,22 @@ public final class EnergyConverterBlock extends CoveredEnergyBlock {
         return level.isClientSide ? null : createTickerHelper(type, Gt6BlockEntities.ENERGY_CONVERTER.get(),
             EnergyConverterBlockEntity::serverTick);
     }
+    @Override
+    protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        if (entry == null || !ElectricHeaterActivity.supports(entry.legacyId(), entry.legacyClass()))
+            return super.getCollisionShape(state, level, pos, context);
+        // The source leaves a two-pixel contact recess only at the front.
+        // Selection and rendering remain full-cube, as in the pinned source.
+        return switch (state.getValue(BlockStateProperties.FACING)) {
+            case DOWN -> HEATER_DOWN;
+            case UP -> HEATER_UP;
+            case NORTH -> HEATER_NORTH;
+            case SOUTH -> HEATER_SOUTH;
+            case WEST -> HEATER_WEST;
+            case EAST -> HEATER_EAST;
+        };
+    }
+
     @Override
     protected void entityInside(BlockState state, Level level, BlockPos pos, net.minecraft.world.entity.Entity entity) {
         if (!level.isClientSide && entity instanceof net.minecraft.world.entity.LivingEntity living

@@ -22,6 +22,16 @@ class B03ElectricHeaterSourceParityTest {
         }
         var heater=Files.readString(source("gregtech/tileentity/energy/converters/MultiTileEntityHeaterElectric.java"));
         assertTrue(heater.contains("if (mActivity.mState>0) UT.Entities.applyHeatDamage(aEntity, Math.min(10.0F, mConverter.mEnergyOUT.mRec / 10.0F))"));
+        assertTrue(heater.contains("return box((mFacing==SIDE_X_NEG?PX_P[2]:0), (mFacing==SIDE_Y_NEG?PX_P[2]:0), (mFacing==SIDE_Z_NEG?PX_P[2]:0), (mFacing==SIDE_X_POS?PX_N[2]:1), (mFacing==SIDE_Y_POS?PX_N[2]:1), (mFacing==SIDE_Z_POS?PX_N[2]:1));"));
+        assertTrue(heater.contains("LH.get(LH.HAZARD_CONTACT) + \" (\" + LH.get(LH.FACE_FRONT)"));
+        assertFalse(heater.contains("getSelectedBoundingBoxFromPool"));
+        var root=Files.readString(source("gregapi/tileentity/base/TileEntityBase01Root.java"));
+        assertTrue(root.contains("if (FORCE_FULL_SELECTION_BOXES) return box(); return box(shrunkBox());"));
+        assertTrue(root.contains("float[] shrunkBox() {return PX_BOX;}"));
+        var constants=Files.readString(source("gregapi/data/CS.java"));
+        assertTrue(constants.contains("PX_BOX = {0,0,0,1,1,1}"));
+        assertTrue(constants.contains("0.0000F, 0.0625F, 0.1250F"));
+        assertTrue(constants.contains("1.0000F, 0.9375F, 0.8750F"));
         var converter=Files.readString(source("gregapi/tileentity/energy/TileEntityBase10EnergyConverter.java"));
         for(String expr:List.of("mActivity.mActive = mConverter.doConversion","mActivity.check(mStopped)",
             "mActivity.save(aNBT)","return aSide != mFacing","return aSide == mFacing"))
