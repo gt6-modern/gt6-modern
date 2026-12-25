@@ -43,17 +43,20 @@ import org.gt6modern.neoforge.registration.Gt6BlockEntities;
  * Motor (EU→RU), Electric Dynamo (RU→EU), Thermoelectric Cooler (EU→CU),
  * Electric Transformer (EU→EU V[i+1]→V[i]), Long Distance Transformer (EU→EU),
  * Rotation Engine (RU→KU V[i]→V[i]/2) and Transformer Gearbox (RU→RU V[i]→V[i-1]).
- * The Electromagnet needs the undefined MU family and the steam turbine / liquid
- * motor take fluid inputs; both stay on the generic shell until their slices.</p>
+ * The electric electromagnet uses the existing supplemental MU receiver identity:
+ * four non-axis input sides, positive front and negative opposite output, with
+ * one source waste drain per conversion pass.</p>
  */
 public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
     private static final String DATA = "gt6modern_energy_converter";
     private static final int SCHEMA_VERSION = 1;
+    private static final EnergyTypeId MAGNETIC = EnergyTypeId.gt6Modern("mu");
     private static final Logger LOGGER = LoggerFactory.getLogger("gt6modern.energy_converter");
 
     private final ConverterParams params;
     private final EnergyConverterLogic logic;
     private final boolean electricHeater;
+    private final boolean bipolarMagnet;
     private long heaterActivityHistory;
     private long storage;
     private int mode;
@@ -74,6 +77,7 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
         MachineCatalogEntry entry = ((EnergyConverterBlock) blockState.getBlock()).entry();
         params = paramsFor(entry);
         electricHeater = ElectricHeaterActivity.supports(entry.legacyId(), entry.legacyClass());
+        bipolarMagnet = isElectricElectromagnet(entry);
         if (params == null) {
             throw new IllegalArgumentException("not a packet-to-packet converter: " + entry.legacyClass()
                 + " " + entry.legacyId());
@@ -98,11 +102,18 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
             wasteEnergy, false);
     }
 
+    private static boolean isElectricElectromagnet(MachineCatalogEntry entry) {
+        return entry.legacyClass().equals("MultiTileEntityMagnetElectric")
+            && entry.legacyId() >= 10031 && entry.legacyId() <= 10035;
+    }
+
     /** Per-legacy registration tables (Loader_MultiTileEntities pinned 3703e403). */
     private static ConverterParams paramsFor(MachineCatalogEntry entry) {
         int legacyId = entry.legacyId();
         return switch (entry.legacyClass()) {
             case "MultiTileEntityHeaterElectric" -> params(entry, StarterEnergyTypes.ELECTRICITY, StarterEnergyTypes.HEAT, true);
+            case "MultiTileEntityMagnetElectric" -> isElectricElectromagnet(entry)
+                ? params(entry, StarterEnergyTypes.ELECTRICITY, MAGNETIC, true) : null;
             case "MultiTileEntityEngineElectric" -> params(entry, StarterEnergyTypes.ELECTRICITY, StarterEnergyTypes.KINETIC_PUSH, true);
             case "MultiTileEntityMotorElectric" -> params(entry, StarterEnergyTypes.ELECTRICITY, StarterEnergyTypes.KINETIC_ROTATION, true);
             case "MultiTileEntityDynamoElectric" -> params(entry, StarterEnergyTypes.KINETIC_ROTATION, StarterEnergyTypes.ELECTRICITY, true);
@@ -197,9 +208,9 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
     }
 
     public boolean emitsEnergyTo(EnergyTypeId type, Direction side) {
-        return side != null
-            && params.outType().equals(type)
-            && side == getBlockState().getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.FACING)
+        Direction facing = getBlockState().getValue(BlockStateProperties.FACING);
+        return side != null && params.outType().equals(type)
+            && (side == facing || bipolarMagnet && side == facing.getOpposite())
             && connectionAllowed(side);
     }
 
@@ -218,6 +229,7 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
     /**
      * Native packet receiver boundary: input family on every side but FRONT
      * (legacy {@code isInput: aSide != mFacing}); FRONT emits only.
+     * Electric bipolar magnets instead emit on both faces of the facing axis.
      */
     public Gt6EnergyHandler nativeEnergyHandler(Direction side) {
         if (side != null && !connectionAllowed(side)) return null;
@@ -231,7 +243,7 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
             public EnergyReception receive(EnergyPacket packet, boolean simulate) {
                 Direction facing = getBlockState().getValue(BlockStateProperties.FACING);
                 if (level == null || level.isClientSide || side == null || side == facing
-                    || !connectionAllowed(side)
+                    || (bipolarMagnet && side == facing.getOpposite()) || !connectionAllowed(side)
                     || !packet.energyType().equals(params.inType())) {
                     return new EnergyReception(0, storage, false);
                 }
@@ -299,21 +311,16 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
         long passEnd = result.storageEnergy();
         if (result.canEmit() && result.outputUnits() > 0) {
             Direction facing = blockState.getValue(BlockStateProperties.FACING);
-            Gt6EnergyHandler receiver = converter.connectionAllowed(facing) ? level.getCapability(
-                Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY, pos.relative(facing), facing.getOpposite()
-            ) : null;
-            if (receiver != null && receiver.acceptsEnergyType(converter.params.outType())) {
-                // Legacy emitEnergyToNetwork(type, tOutput*mFactor, mMultiplier, this).
-                long packets = receiver.receive(
-                    new EnergyPacket(converter.params.outType(), result.outputUnits(), converter.params.multiplier()),
-                    false
-                ).acceptedPackets();
-                if (packets > 0) {
-                    long emitted = packets * result.outputUnits();
-                    converter.totalEmittedUnits += emitted;
-                    if (!converter.params.wasteEnergy()) {
-                        passEnd = Math.max(0, passEnd - converter.logic.storageDeduction(packets, result.outputUnits()));
-                    }
+            long packets = converter.emitPackets(level, pos, facing, result.outputUnits());
+            if (converter.bipolarMagnet) {
+                // Legacy doBipolar: one signed field in each axial direction, from one
+                // conversion calculation. The pass-end waste drain is already applied once.
+                packets += converter.emitPackets(level, pos, facing.getOpposite(), -result.outputUnits());
+            }
+            if (packets > 0) {
+                converter.totalEmittedUnits += packets * result.outputUnits();
+                if (!converter.params.wasteEnergy()) {
+                    passEnd = Math.max(0, passEnd - converter.logic.storageDeduction(packets, result.outputUnits()));
                 }
             }
         }
@@ -321,6 +328,15 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
             converter.storage = passEnd;
             converter.setChanged();
         }
+    }
+
+    private long emitPackets(Level level, BlockPos pos, Direction side, long signedOutput) {
+        Gt6EnergyHandler receiver = connectionAllowed(side) ? level.getCapability(
+            Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY, pos.relative(side), side.getOpposite()
+        ) : null;
+        return receiver != null && receiver.acceptsEnergyType(params.outType())
+            ? receiver.receive(new EnergyPacket(params.outType(), signedOutput, params.multiplier()), false).acceptedPackets()
+            : 0;
     }
 
     private String machineId() {
