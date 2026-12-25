@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "gt6modern:block/legacy/standalone/iconsets/rice_top",
+    "side": "gt6modern:block/legacy/standalone/iconsets/rice_side"
+  }
+}

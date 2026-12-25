@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "generatedBy": "qa/run-visual-qa.sh (publish step)",
-  "commit": "1dd30b9f7102780f96b4945dc270679e1aaff6fe",
+  "commit": "b069aa1e05773563a76eaf9a77cdc38e846ecbe6",
   "note": "One entry per family the lane captured in a PASSING run. Written only after every gate in run-visual-qa.sh passed, so a failed run cannot produce it. derive-visual-families.js marks a family captured only when an entry exists with status=passed, its representative still matches the derivation, and the published PNG still hashes to sha256.",
   "sha256Contract": "Hash of the published PNG bytes in docs/evidence/screenshots/. Re-recording a family means re-running the lane and rewriting this file; it is never hand-edited.",
   "withdrawn": [
@@ -31,49 +31,49 @@
       "representative": "gas_natural_gas",
       "status": "passed",
       "screenshot": "t127h-family-liquid-fallback.png",
-      "sha256": "0c3364bb7ff52ea3828da436aafac82159c3384ddcd51e3629b1c8327741a158"
+      "sha256": "8e6c24636d01b97921c5ac50c4c2000d7438335b46e342cfc70f62fd582b267c"
     },
     "low-tinted-table": {
       "representative": "machine/placeable/1850",
       "status": "passed",
       "screenshot": "t127h-family-low-tinted-table.png",
-      "sha256": "4d7d0fcd1282caaba47d17977e4a0105d88e05cbca74c063c916073830f5d50b"
+      "sha256": "3202f62eeae8bf6a5589d583592d7093e73905b824623b1d61c0d445b34eec6a"
     },
     "machine-oriented": {
       "representative": "asphalt_slab",
       "status": "passed",
       "screenshot": "t127h-family-machine-oriented.png",
-      "sha256": "f737f48e6f7de0863b6da043f75babc335f31e751ade876a494b5bb97fbc522d"
+      "sha256": "31e82a0b266bc06083ce3c7c5c3630c57d9feaec0b52b62a9be044285cf94b0e"
     },
     "multi-variant": {
       "representative": "fluid_spring",
       "status": "passed",
       "screenshot": "t127h-family-multi-variant.png",
-      "sha256": "00c21a039360f4e9f3507548b2ba3ca2713f783810a5dc6962126a1bdf3ef549"
+      "sha256": "864dfd36b9918fb1338e54b9a83c654835b1dc8f86dc0d44eac91e9475600b0f"
     },
     "rotatable-pillar": {
-      "representative": "bluemahoe_beam",
+      "representative": "bale_crop",
       "status": "passed",
       "screenshot": "t127h-family-rotatable-pillar.png",
-      "sha256": "2b8a05f92d3f86be7d4c5d795d457f182536fd86e70e18d90fd744c65c057318"
+      "sha256": "3671f7a27609f664bb67972835a0c86799237291458383a7f862c7dff4040e87"
     },
     "single-variant": {
       "representative": "machine/boiler_tank/1200",
       "status": "passed",
       "screenshot": "t127h-family-single-variant.png",
-      "sha256": "60513578581892c571f4131a2201a15e34bd381d8bd724a841c3d1f0673b227e"
+      "sha256": "d8cbc39f45f4cb5f00a5323950bb6e21b07b79fec6f369c1ffa1f5007149a872"
     },
     "top-bottom-side": {
       "representative": "fluid_spring_indicator_grass",
       "status": "passed",
       "screenshot": "t127h-family-top-bottom-side.png",
-      "sha256": "f9a9038eb4c01a5448c76164739d71fd96270d8b2665fb9c545605e767cf7cc6"
+      "sha256": "e561610c0617bdfcb88285449772d83830654d7700c7404f806bf12ec3fee881"
     },
     "translucent-elements": {
       "representative": "machine/portal/32000",
       "status": "passed",
       "screenshot": "t127h-family-translucent-elements.png",
-      "sha256": "77cd3b5993f2196f23b26d04fa8c6ffe9490440c8f9ca2d929a7e6bfd4f7bfa9"
+      "sha256": "c7caaccca66b12b76bb1e726e93ee19a579f9d7cbd0460996b5293d03c21b7e5"
     }
   }
 }
