@@ -1,0 +1,47 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "C": {
+      "ingredient": {
+        "item": "gt6modern:transport/electric_wire/29365"
+      }
+    },
+    "M": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:titanium"
+        },
+        "items": "gt6modern:form_casing_machine_double"
+      }
+    },
+    "T": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:titanium"
+        },
+        "items": "gt6modern:form_screw"
+      }
+    },
+    "d": {
+      "tool": "craftingToolScrewdriver"
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "TCT",
+    "CMC",
+    "TCd"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:machine/energy_converter/10005"
+  },
+  "source": {
+    "legacyLines": "821",
+    "legacyPath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
+    "legacySymbol": "MultiTileEntityHeaterElectric",
+    "sourceEntryKey": "source/src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java#L821#MultiTileEntityHeaterElectric@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}
