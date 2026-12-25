@@ -1,0 +1,57 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "G": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:tungstensteel"
+        },
+        "items": "gt6modern:form_gear_gt"
+      }
+    },
+    "M": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:tungstensteel"
+        },
+        "items": "gt6modern:form_casing_machine_double"
+      }
+    },
+    "P": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:tungstensteel"
+        },
+        "items": "gt6modern:form_plate_double"
+      }
+    },
+    "R": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:tungstensteel"
+        },
+        "items": "gt6modern:form_rotor"
+      }
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "PPP",
+    "RGR",
+    "GMG"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:machine/basic_processing/20294"
+  },
+  "source": {
+    "legacyLines": "1467",
+    "legacyPath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
+    "legacySymbol": "MultiTileEntityBasicMachine",
+    "sourceEntryKey": "source/src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java#L1467#MultiTileEntityBasicMachine@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}

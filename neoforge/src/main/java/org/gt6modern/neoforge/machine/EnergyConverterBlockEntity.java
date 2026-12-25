@@ -19,6 +19,7 @@ import org.gt6modern.core.energy.EnergyReception;
 import org.gt6modern.core.energy.EnergyTypeId;
 import org.gt6modern.core.energy.StarterEnergyTypes;
 import org.gt6modern.core.machine.EnergyConverterLogic;
+import org.gt6modern.core.machine.ElectricHeaterActivity;
 import org.gt6modern.core.machine.MachineCatalogEntry;
 import org.gt6modern.neoforge.energy.Gt6EnergyCapabilities;
 import org.gt6modern.neoforge.energy.Gt6EnergyHandler;
@@ -52,6 +53,8 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
 
     private final ConverterParams params;
     private final EnergyConverterLogic logic;
+    private final boolean electricHeater;
+    private long heaterActivityHistory;
     private long storage;
     private int mode;
     private boolean stopped;
@@ -70,6 +73,7 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
         super(Gt6BlockEntities.ENERGY_CONVERTER.get(), pos, blockState);
         MachineCatalogEntry entry = ((EnergyConverterBlock) blockState.getBlock()).entry();
         params = paramsFor(entry);
+        electricHeater = ElectricHeaterActivity.supports(entry.legacyId(), entry.legacyClass());
         if (params == null) {
             throw new IllegalArgumentException("not a packet-to-packet converter: " + entry.legacyClass()
                 + " " + entry.legacyId());
@@ -177,6 +181,21 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
         return storage;
     }
 
+    /** Server contact projection, scoped to the exact source electric heaters. */
+    float heaterContactDamage() {
+        return electricHeater && !isRemoved()
+            ? ElectricHeaterActivity.contactDamage(heaterActivityHistory, stopped, params.outRec()) : 0F;
+    }
+
+    private void updateHeaterActivity(boolean canEmit) {
+        if (!electricHeater) return;
+        long next = ElectricHeaterActivity.nextHistory(heaterActivityHistory, canEmit);
+        if (heaterActivityHistory != next) {
+            heaterActivityHistory = next;
+            setChanged();
+        }
+    }
+
     public boolean emitsEnergyTo(EnergyTypeId type, Direction side) {
         return side != null
             && params.outType().equals(type)
@@ -265,6 +284,9 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
         long before = converter.storage;
         EnergyConverterLogic.ConversionResult result =
             converter.logic.convert(converter.storage, converter.mode, level.getGameTime());
+        // Source mActivity.mActive is doConversion's return (mCanEmitEnergy),
+        // not accepted packets: even a neighbourless waste pass can be hot.
+        converter.updateHeaterActivity(result.canEmit());
         if (result.overloaded()) {
             // Base-class doConversion overload path: dump the capacitor (the strike
             // counter in receiveFromNeighbour guards the destructive escalation).
@@ -316,6 +338,7 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
         data.putBoolean("stopped", stopped);
         data.putInt("overload_strikes", overloadStrikes);
         data.putLong("total_emitted", totalEmittedUnits);
+        if (electricHeater) data.putLong("heater_activity_history", heaterActivityHistory);
         tag.put(DATA, data);
     }
 
@@ -351,6 +374,7 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
                 stopped = parsed.stopped;
                 overloadStrikes = parsed.overloadStrikes;
                 totalEmittedUnits = parsed.totalEmitted;
+                if (electricHeater) heaterActivityHistory = parsed.heaterHistory;
                 committed = true;
                 return;
             }
@@ -367,6 +391,7 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
                     stopped = false;
                     overloadStrikes = 0;
                     totalEmittedUnits = 0;
+                    if (electricHeater) heaterActivityHistory = 0;
                     setChanged();
                     committed = true;
                 } else if (legacy.present()) {
@@ -382,7 +407,8 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
             if (committed) refreshMachineControl();
         }
     }
-    private record Parsed(long storage, int mode, boolean stopped, int overloadStrikes, long totalEmitted) {
+    private record Parsed(long storage, int mode, boolean stopped, int overloadStrikes, long totalEmitted,
+                          long heaterHistory) {
     }
 
     /**
@@ -417,7 +443,14 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
         if (overloadStrikes < 0) return null;
         long totalEmitted = raw.getLong("total_emitted");
         if (totalEmitted < 0) return null;
+        // Only current identity-bound heater data can restore a hot history.
+        // Versionless modern v0 accepted extra fields historically; ignore any
+        // unbound history and migrate cold without rejecting its valid storage/stop data.
+        boolean boundHeater = electricHeater && raw.contains("schema_version",Tag.TAG_INT);
+        if (boundHeater && raw.contains("heater_activity_history")
+            && !raw.contains("heater_activity_history", Tag.TAG_LONG)) return null;
+        long heaterHistory = boundHeater ? raw.getLong("heater_activity_history") : 0;
         return new Parsed(storage, mode, raw.getBoolean("stopped"),
-            overloadStrikes, totalEmitted);
+            overloadStrikes, totalEmitted, heaterHistory);
     }
 }

@@ -4277,7 +4277,7 @@ need a tint mask with no colour source. Owner decision 2026-12-19: dedicated art
 Licence: AGPL-3.0-or-later as part of this repository; no third-party pixels. Used only by
 `gt6modern:dungeon_safe` (`DungeonSafeAssetsProvider`, model `gt6modern:block/dungeon_safe`).
 
-## B10 Crusher catalog shells 20021–20024 reuse the imported `machine/crusher` art (D199, 2026-12-22)
+## B10 Crusher catalog shells 20021–20024 reuse the imported `machine/crusher` art (D201, 2026-12-22)
 
 No file is added, copied or modified by this stage. The four `MultiTileEntityBasicMachine` rows
 20021–20024 (`Loader_MultiTileEntities.java:1300-1303`, `NBT_TEXTURE "crusher"`) previously emitted

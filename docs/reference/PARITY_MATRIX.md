@@ -1313,3 +1313,41 @@ Actual native registered 1602/1604/1652/1659 no longer emit unpaid HU when cold;
 ## B02 titanium finishing and washing — source-paid runtime witness
 
 Four Titanium identities 20083/20293/20513/20553 are source-shaped paid acquisition routes, with actual acquired machines used for sluice→centrifuge, copper sanding, cherry debarking. [Native paid evidence](https://github.com/gt6-modern/gt6-modern/pull/909#issuecomment-8045298386), [report](../evidence/reports/B02-TITANIUM-FINISHING-WASH-ACQUISITION-2026-12-25.md). Existing B02 source/behavior classification retains the narrower stage; B02 remains ACTIVE.
+
+## B03 source-paid fluidized-bed runtime — representative actual server acceptance
+
+Exact 26 source definitions consume the reviewed 37 paired FM.FluidBed rows; actual four hosts 9002/9004/9052/9059 have zero cold/incorrect-side HU, six fluid/five non-front item ports, source rate/efficiency, and paid 1 dust+72mB calcite from real stock with 1+72 retained; HU conserved 90000=1440+88560 /84000=1920+82080 /90000=5760+84240 /120000=61440+58560. Actual tiny charcoal pair 1+8mB and once-only front ash retrieval, plus real Petroleum Coke source pair 1+18mB conserved and pending dark ash, verified. Front tools, missing/partial/blocked inputs, actual transaction rollback and paid/ash NBT reconstruction passed; existing Liquid/Gas native controls preserved. [Native and full evidence](../evidence/reports/B03-FLUID-BED-BURNING-BOX-RUNTIME-2026-12-25.md). Four unique source hosts, not 26 individual native proofs or upstream/survival acquisition; B03 remains ACTIVE.
+
+## B03 liquid burning box source-paid assembly and obtained-host operation
+
+22 exact ordinary/dense source identities have survival paid workbench routes, original exact live liquid runtime preserved. [Actual native eight-case PASS](https://github.com/gt6-modern/gt6-modern/pull/917#issuecomment-8049259589) exercises 22 paid, 24 paid controls, 100 wrong grids plus four obtained-host diesel/heat conservation paths, old five tests re-run. [Stage report](../evidence/reports/B03-LIQUID-BURNING-BOX-ACQUISITION-2026-12-25.md) preserves earlier red fixture diagnosis and corrected exact source; not entire B03 or upstream fuel/MP01.
+
+## B02 TungstenSteel tier-four core source-paid stage
+
+All eleven source tier-four machines 20014/20024/20044/20054/20064/20104/20114/20124/20134/20144/20154 restore exact acquisition and real processing from actually obtained paid hosts. [Actual native 26-case result](https://github.com/gt6-modern/gt6-modern/pull/924#issuecomment-8051479256), [stage report](../evidence/reports/B02-TUNGSTENSTEEL-CORE-ACQUISITION-2026-12-25.md). No production runtime changes. Existing 13 Ti cases re-verified, no structural clone; fixture inputs do not prove upstream material, complete B02 or MP01.
+
+## B03 source electric-heater contact — actual native red→green
+
+Five actual paid electric heaters 10001/10002/10003/10004/10005 retain EU→front HU32→16/128→64/512→256/2048→1024/8192→4096, wrong receiver zero and real rotated IV payment. Former active contact all-zero red becomes real damage1.6000004/6.4/10/10/10 after 12 paid EU packets each, cold0 with independently real paid HOT control. Actual LV no receiver paid32 EU, emitted0 but contact1.6, source immediate stopped protection, real same-world history reconstruction/resume and exactly63 remaining natural inactive checks after history2 to cold0. Existing fire resistance/full heat hazmat protections and LV waste/stoppedV0/V1/transformer/HOT native cases pass. Modern typed identity-bound activity persistence differs from pinned non-writing trinary save by [D200](DECISIONS.md#d200--identity-bound-paid-electric-heater-history-survives-modern-savereload); old versionless data loads valid converter fields but not unbound heat history, real V0 regression corrected without changing old tests. [Actual native+full evidence](../evidence/reports/B03-ELECTRIC-HEATER-CONTACT-RUNTIME-2026-12-25.md). Contact runtime stage only, not B03 completion, acquisition or client/geometry parity.
+
+#926 actual dedicated-server movement proof: five paid front depths .125 and source damage1.6/6.4/10/10/10, cold/protected/stopped0, closed back/west/top depth0/damage0, rotated IV new front. [Standalone native8/8](https://github.com/gt6-modern/gt6-modern/pull/923#issuecomment-8052949215); [exact integrated native8/8](https://github.com/gt6-modern/gt6-modern/pull/923#issuecomment-8054025104). [Fresh exact integrated Java 6518 and build/CRC PASS](https://github.com/gt6-modern/gt6-modern/pull/923#issuecomment-8054807574).
+
+## B03 gas burning box — obtained source-paid installation
+
+22 exact ordinary/dense gas source workbench identities, source-specific shape distinct from liquid, source legal two arsenic registered item pipes. [Real native eight-case PASS](https://github.com/gt6-modern/gt6-modern/pull/927#issuecomment-8055232597), [stage report](../evidence/reports/B03-GAS-BURNING-BOX-ACQUISITION-2026-12-25.md) documents 22 paid plus 24 paid controls, 122 wrong controls and four actually acquired gas hosts real fuel/heat conservation. Existing five runtime witnesses revalidated; supplied parts/fuels not complete B03/MP01.
+
+## B03 fluidized-bed burning box — obtained source-paid installation
+
+26 exact ordinary/dense FluidBed workbench identities, source-specific shape distinct from solid/liquid/gas. [Real native thirteen-case PASS](https://github.com/gt6-modern/gt6-modern/pull/931#issuecomment-8057955071), [stage report](../evidence/reports/B03-FLUID-BED-BURNING-BOX-ACQUISITION-2026-12-25.md) documents 26 target and 28 control real payments, 182 wrong controls and four actually obtained and spent representative hosts real item/calcite, upper/retained heat and pending source ash, extra separately obtained tiny ash once. All four old FluidBed runtime and five prior controls revalidated. Supplied assembly/fuel fixtures, not full B03/MP01.
+
+## B02 TungstenSteel finishing and washing — obtained source-paid installation
+
+Four fixed source tier4 identities, exact workbench material/shape/tool/pipe, four Ti paid controls and 12 wrong cases zero debit. [Fourteen actual native combined PASS](https://github.com/gt6-modern/gt6-modern/pull/935#issuecomment-8060912298), [stage evidence](../evidence/reports/B02-TUNGSTENSTEEL-FINISHING-WASH-ACQUISITION-2026-12-25.md) records actual machine placement, source 2048 RU packet/energy conservation, copper chain nine tiny centrifuged, copper stick/residue, cherry beam/bark and exact water; eight older Steel/Ti and two Mixer cases revalidated. Explicit supplied parts/raw material/energy fixtures, not whole B02/MP01.
+
+## B03 electric heater — obtained source-paid installation
+
+Five exact source workbench identities; six legal grids (both LV copper variants) actual paid, 35 invalid no debit, both real positive controls. [Actual ten native cases](https://github.com/gt6-modern/gt6-modern/pull/946#issuecomment-8062853964), [stage report](../evidence/reports/B03-ELECTRIC-HEATER-ACQUISITION-2026-12-25.md): real acquired items consumed in placement, rated EU32/128/512/2048/8192→front HU16/64/256/1024/4096, wrong HU0/retained EU0, rotated IV and natural acquired LV active contact. Original eight #923 native cases unchanged and passed; full6529/build/CRC verified. Supplied registered components, tools and external legal EU, not whole upstream production/B03/MP01.
+
+## B02 Squeezer — four actual obtained source installations
+
+Four source tiers 20071–20074, exact real workbench payment including three Steel alternative/mixed source grids and 20 rejection controls. [Actual thirteen-case native](https://github.com/gt6-modern/gt6-modern/pull/953#issuecomment-8064482061) and [stage report](../evidence/reports/B02-SQUEEZER-ACQUISITION-2026-12-25.md) document four actually obtained hosts paid 1024/1024/1024/2048 KU, used1024 each and retained0/0/0/1024, one real slimeball→250mB once at bottom only. Four earlier supplied-host cases unchanged, four prior actual paid Compressor processing controls revalidated. Supplied assembly/input/energy fixtures, not complete B02/MP01.

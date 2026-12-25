@@ -2782,7 +2782,7 @@ public final class MachineBlockAssetsProvider implements DataProvider {
      * Texture root of the legacy basicmachines family {@code texture}. Every other family
      * lives at {@code machine/basicmachines/<name>/}; the four Crusher catalog shells reuse
      * the already imported {@code machine/crusher/} set, which is byte-identical to the
-     * pinned {@code machines/basicmachines/crusher} art (D199; ASSET_PROVENANCE S9).
+     * pinned {@code machines/basicmachines/crusher} art (D201; ASSET_PROVENANCE S9).
      */
     static String basicProcessingDirectory(String texture) {
         return "crusher".equals(texture) ? "gt6modern:block/machine/crusher/" : "gt6modern:block/machine/basicmachines/" + texture + "/";

@@ -166,7 +166,7 @@ public final class B02ToolManufacturingRecipeProvider implements DataProvider {
         tachometerKeys.add("C", binding(redstone));
         tachometer.add("key", tachometerKeys);
         tachometer.add("result", result("gt6modern:standalone_multi_item_random_tools_10004"));
-        return CompletableFuture.allOf(buzzsawAndLaserWelderRecipes(cache), stainlessMachineCasingRecipe(cache), stainlessBathRecipe(cache), wFamilyCrucibleRecipe(cache), carbonCrucibleRecipe(cache), lvNanofabRecipe(cache), wFamilyMoldRecipe(cache), copperCircuitWiringRecipe(cache), bronzePressRecipe(cache), bronzeCrusherRecipe(cache), lvSteelOvenRecipe(cache), bronzeLatheAndSifterRecipes(cache), sluiceAndCentrifugeRecipes(cache, false), sluiceAndCentrifugeRecipes(cache, true), bronzeShredderRecipe(cache), formingCompressorRecipe(cache, false), formingRollingVariants(cache, false), steelFormingRecipes(cache), steelOreWoodRecipes(cache), titaniumCoreRecipes(cache), titaniumFinishingWashRecipes(cache), sandingAndPressureWashingRecipes(cache, false), sandingAndPressureWashingRecipes(cache, true), formingRollingMillRecipe(cache, false), lvLaserEngraverRecipe(cache), mvLaserEngraverRecipes(cache), mvExtruderRecipes(cache), lvLowHeatExtruderRecipe(cache), formingWiremillRecipe(cache, false), lvCannerRecipe(cache), boilerRecipes(cache), brickBurningBoxRecipe(cache), metalBurningBoxRecipes(cache), hotFluidGeneratorRecipes(cache), liquidMotorRecipes(cache), leadTableRecipes(cache), electricalRecipes(cache), thermometerRecipe(cache), mortarRecipes(cache), save(cache, "handheld_tachometer", tachometer), save(cache, "stone_hardhammer", stone),
+        return CompletableFuture.allOf(buzzsawAndLaserWelderRecipes(cache), stainlessMachineCasingRecipe(cache), stainlessBathRecipe(cache), wFamilyCrucibleRecipe(cache), carbonCrucibleRecipe(cache), lvNanofabRecipe(cache), wFamilyMoldRecipe(cache), copperCircuitWiringRecipe(cache), bronzePressRecipe(cache), bronzeCrusherRecipe(cache), lvSteelOvenRecipe(cache), bronzeLatheAndSifterRecipes(cache), sluiceAndCentrifugeRecipes(cache, false), sluiceAndCentrifugeRecipes(cache, true), bronzeShredderRecipe(cache), formingCompressorRecipe(cache, false), formingRollingVariants(cache, false), steelFormingRecipes(cache), steelOreWoodRecipes(cache), fixedCoreTierRecipes(cache,"titanium",0), fixedCoreTierRecipes(cache,"tungstensteel",1), squeezerRecipes(cache), fixedFinishingWashRecipes(cache,"titanium",0,"pipe_large"), fixedFinishingWashRecipes(cache,"tungstensteel",1,"pipe_huge"), sandingAndPressureWashingRecipes(cache, false), sandingAndPressureWashingRecipes(cache, true), formingRollingMillRecipe(cache, false), lvLaserEngraverRecipe(cache), mvLaserEngraverRecipes(cache), mvExtruderRecipes(cache), lvLowHeatExtruderRecipe(cache), formingWiremillRecipe(cache, false), lvCannerRecipe(cache), boilerRecipes(cache), brickBurningBoxRecipe(cache), metalBurningBoxRecipes(cache), fluidFuelBurningBoxRecipes(cache,false), fluidFuelBurningBoxRecipes(cache,true), fluidBedBurningBoxRecipes(cache), electricHeaterRecipes(cache), hotFluidGeneratorRecipes(cache), liquidMotorRecipes(cache), leadTableRecipes(cache), electricalRecipes(cache), thermometerRecipe(cache), mortarRecipes(cache), save(cache, "handheld_tachometer", tachometer), save(cache, "stone_hardhammer", stone),
             save(cache, "iron_hammer_head", head), save(cache, "iron_hardhammer", iron),
             save(cache, "stone_anvil", anvil), save(cache, "flint_knife", knife),
             save(cache, "iron_file_head", fileHead), save(cache, "iron_file", file),
@@ -241,6 +241,101 @@ public final class B02ToolManufacturingRecipeProvider implements DataProvider {
                 saves.add(DataProvider.saveStable(cache, recipe, output.getOutputFolder(PackOutput.Target.DATA_PACK)
                     .resolve("gt6modern/recipe/b03/solid_metal_burning_box_" + id + ".json")));
             }
+        }
+        return CompletableFuture.allOf(saves.toArray(CompletableFuture[]::new));
+    }
+
+    private CompletableFuture<?> fluidFuelBurningBoxRecipes(CachedOutput cache,boolean gas) {
+        int[] ids = {1402, 1411, 1412, 1403, 1404, 1405, 1406, 1410, 1407, 1408, 1409};
+        String[] materials = {"bronze", "arsenic_copper", "arsenic_bronze", "invar", "steel", "chromium",
+            "titanium", "netherite", "tungsten", "tungstensteel", "tantalum_hafnium_carbide"};
+        int[] pipes = {26123, 25353, 25378, 26403, 26143, 26283, 26183, 26663, 26203, 26223, 26643};
+        var saves = new java.util.ArrayList<CompletableFuture<?>>();
+        for (int dense = 0; dense < 2; dense++) {
+            String ownForm = dense == 0 ? "plate" : "plate_quintuple";
+            String copperForm = dense == 0 ? "plate_double" : "plate_dense";
+            for (int i = 0; i < ids.length; i++) {
+                int id = ids[i] + dense * 50 + (gas ? 200 : 0);
+                String group = ids[i] == 1404 ? "Steel" : ids[i] == 1407 ? "W" : null;
+                var recipe = shaped("src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
+                    (gas ? 649 : 619) + i + dense * 14, gas ? "MultiTileEntityGeneratorGas" : "MultiTileEntityGeneratorLiquid",
+                    gas ? List.of("PCP", "BwB", "BIB") : List.of("PCP", "IwI", "BBB"), false);
+                var keys = new JsonObject();
+                keys.add("P", group == null ? material(materials[i], ownForm) : sourceMaterialFamily(group, ownForm));
+                keys.add("C", sourceMaterialFamily("Cu", copperForm));
+                if (dense == 0) {
+                    keys.add("I", group == null ? material(materials[i], "plate_curved")
+                        : sourceMaterialFamily(group, "plate_curved"));
+                } else {
+                    // Both legacy item and fluid pipe registrations target OP.pipeLarge.
+                    // The registered Steel and W group members have only these exact large pipe identities.
+                    keys.add("I", item("gt6modern:transport/" + (i == 1 || i == 2 ? "item_pipe/" : "fluid_pipe/") + pipes[i]));
+                }
+                keys.add("B", item("minecraft:bricks"));
+                keys.add("w", tool("craftingToolWrench"));
+                recipe.add("key", keys);
+                recipe.add("result", result("gt6modern:machine/burning_box_generator/" + id));
+                saves.add(DataProvider.saveStable(cache, recipe, output.getOutputFolder(PackOutput.Target.DATA_PACK)
+                    .resolve("gt6modern/recipe/b03/" + (gas ? "gas" : "liquid") + "_burning_box_" + id + ".json")));
+            }
+        }
+        return CompletableFuture.allOf(saves.toArray(CompletableFuture[]::new));
+    }
+
+    private CompletableFuture<?> fluidBedBurningBoxRecipes(CachedOutput cache) {
+        int[] ids = {9000, 9001, 9002, 9011, 9012, 9003, 9004, 9005, 9006, 9010, 9007, 9008, 9009};
+        String[] materials = {"lead", "bismuth", "bronze", "arsenic_copper", "arsenic_bronze",
+            "invar", "steel", "chromium", "titanium", "netherite", "tungsten", "tungstensteel", "tantalum_hafnium_carbide"};
+        var saves = new java.util.ArrayList<CompletableFuture<?>>();
+        for (int dense = 0; dense < 2; dense++) {
+            for (int i = 0; i < ids.length; i++) {
+                int id = ids[i] + dense * 50;
+                String group = ids[i] == 9004 ? "Steel" : ids[i] == 9007 ? "W" : null;
+                var recipe = shaped("src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
+                    678 + i + dense * 14, "MultiTileEntityGeneratorFluidBed", List.of("PCP", "UwU", "BXB"), false);
+                var keys = new JsonObject();
+                var forms = List.of(dense == 0 ? "plate" : "plate_quintuple", "plate_curved", "rotor");
+                var symbols = List.of("P", "U", "X");
+                for (int j = 0; j < forms.size(); j++) {
+                    keys.add(symbols.get(j), group == null ? material(materials[i], forms.get(j)) : sourceMaterialFamily(group, forms.get(j)));
+                }
+                keys.add("C", sourceMaterialFamily("Cu", dense == 0 ? "plate_double" : "plate_dense"));
+                keys.add("B", item("minecraft:bricks"));
+                keys.add("w", tool("craftingToolWrench"));
+                recipe.add("key", keys);
+                recipe.add("result", result("gt6modern:machine/burning_box_generator/" + id));
+                saves.add(DataProvider.saveStable(cache, recipe, output.getOutputFolder(PackOutput.Target.DATA_PACK)
+                    .resolve("gt6modern/recipe/b03/fluid_bed_burning_box_" + id + ".json")));
+            }
+        }
+        return CompletableFuture.allOf(saves.toArray(CompletableFuture[]::new));
+    }
+
+    private CompletableFuture<?> electricHeaterRecipes(CachedOutput cache) {
+        String[] materials = {"steel_galvanized", "aluminium", "stainless_steel", "chromium", "titanium"};
+        int[] wires = {28350, 28301, 28603, 28907, 29365};
+        var saves = new java.util.ArrayList<CompletableFuture<?>>();
+        for (int i = 0; i < materials.length; i++) {
+            int id = 10001 + i;
+            var recipe = shaped("src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
+                817 + i, "MultiTileEntityHeaterElectric", List.of("TCT", "CMC", "TCd"), false);
+            var keys = new JsonObject();
+            keys.add("T", material(materials[i], "screw"));
+            keys.add("M", material(materials[i], "casing_machine_double"));
+            if (i == 0) {
+                // Legacy ANY.Cu permits either bare wire identity independently at each slot.
+                var choices = new JsonArray();
+                choices.add(item("gt6modern:transport/electric_wire/28350").get("ingredient"));
+                choices.add(item("gt6modern:transport/electric_wire/28400").get("ingredient"));
+                keys.add("C", binding(choices));
+            } else {
+                keys.add("C", item("gt6modern:transport/electric_wire/" + wires[i]));
+            }
+            keys.add("d", tool("craftingToolScrewdriver"));
+            recipe.add("key", keys);
+            recipe.add("result", result("gt6modern:machine/energy_converter/" + id));
+            saves.add(DataProvider.saveStable(cache, recipe, output.getOutputFolder(PackOutput.Target.DATA_PACK)
+                .resolve("gt6modern/recipe/b03/electric_heater_" + id + ".json")));
         }
         return CompletableFuture.allOf(saves.toArray(CompletableFuture[]::new));
     }
@@ -749,54 +844,64 @@ public final class B02ToolManufacturingRecipeProvider implements DataProvider {
         return coreTierRecipe(cache,"steel",name,id,line,pattern,parts,diamondKey,diamond);
     }
 
-    private CompletableFuture<?> titaniumCoreRecipes(CachedOutput cache) {
+    private CompletableFuture<?> fixedCoreTierRecipes(CachedOutput cache,String tier,int offset) {
         var diamondGems=sourceMaterialFamily("Diamond","gem").getAsJsonArray("ingredient");
         diamondGems.add(item("minecraft:diamond").get("ingredient"));
         return CompletableFuture.allOf(
-            coreTierRecipe(cache,"titanium","shredder",20013,1296,List.of("GDG","hMw"),
+            coreTierRecipe(cache,tier,"shredder",20013+offset,1296+offset,List.of("GDG","hMw"),
                 List.of("G:gear_gt","M:casing_machine_double"),"D",sourceMaterialFamily("Diamond","plate_gem")),
-            coreTierRecipe(cache,"titanium","crusher",20023,1302,List.of("DMD","hSw"),
+            coreTierRecipe(cache,tier,"crusher",20023+offset,1302+offset,List.of("DMD","hSw"),
                 List.of("M:casing_machine_double","S:spring"),"D",binding(diamondGems)),
-            coreTierRecipe(cache,"titanium","lathe",20043,1308,List.of("TDS","dMG"),
+            coreTierRecipe(cache,tier,"lathe",20043+offset,1308+offset,List.of("TDS","dMG"),
                 List.of("T:screw","S:gear_gt_small","M:casing_machine_double","G:gear_gt"),"D",sourceMaterialFamily("Diamond","plate_gem_tiny")),
-            coreTierRecipe(cache,"titanium","sifter",20053,1314,List.of("WxW","RMR","SwS"),
+            coreTierRecipe(cache,tier,"sifter",20053+offset,1314+offset,List.of("WxW","RMR","SwS"),
                 List.of("W:wire_fine","R:stick","M:casing_machine_double","S:spring"),null,null),
-            coreTierRecipe(cache,"titanium","buzzsaw",20063,1320,List.of("DGS","wMS"),
+            coreTierRecipe(cache,tier,"buzzsaw",20063+offset,1320+offset,List.of("DGS","wMS"),
                 List.of("S:gear_gt_small","M:casing_machine_double","G:tool_head_buzz_saw"),"D",sourceMaterialFamily("Diamond","dust")),
-            coreTierRecipe(cache,"titanium","compressor",20103,1345,List.of("PPR","wMS"),
+            coreTierRecipe(cache,tier,"compressor",20103+offset,1345+offset,List.of("PPR","wMS"),
                 List.of("P:plate_quintuple","R:stick","M:casing_machine_double","S:spring"),null,null),
-            coreTierRecipe(cache,"titanium","rolling_mill",20113,1351,List.of("Gh","M ","Gw"),
+            coreTierRecipe(cache,tier,"rolling_mill",20113+offset,1351+offset,List.of("Gh","M ","Gw"),
                 List.of("G:gear_gt","M:casing_machine_double"),null,null),
-            coreTierRecipe(cache,"titanium","roll_bender",20123,1357,List.of("wS ","GMG"," Sh"),
+            coreTierRecipe(cache,tier,"roll_bender",20123+offset,1357+offset,List.of("wS ","GMG"," Sh"),
                 List.of("G:gear_gt","S:gear_gt_small","M:casing_machine_double"),null,null),
-            coreTierRecipe(cache,"titanium","roll_former",20133,1363,List.of("wG ","GMG"," Gh"),
+            coreTierRecipe(cache,tier,"roll_former",20133+offset,1363+offset,List.of("wG ","GMG"," Gh"),
                 List.of("G:gear_gt","M:casing_machine_double"),null,null),
-            coreTierRecipe(cache,"titanium","cluster_mill",20143,1369,List.of("SSS","wGh","SMS"),
+            coreTierRecipe(cache,tier,"cluster_mill",20143+offset,1369+offset,List.of("SSS","wGh","SMS"),
                 List.of("G:gear_gt","S:gear_gt_small","M:casing_machine_quadruple"),null,null),
-            coreTierRecipe(cache,"titanium","wiremill",20153,1375,List.of("SGS","wMh"),
+            coreTierRecipe(cache,tier,"wiremill",20153+offset,1375+offset,List.of("SGS","wMh"),
                 List.of("G:gear_gt","S:gear_gt_small","M:casing_machine"),null,null));
     }
 
-    private CompletableFuture<?> titaniumFinishingWashRecipes(CachedOutput cache) {
-        var washer = shaped("src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java", 1617,
+    private CompletableFuture<?> squeezerRecipes(CachedOutput cache) {
+        var tiers = List.of("bronze", "steel", "titanium", "tungstensteel");
+        var saves = new java.util.ArrayList<CompletableFuture<?>>();
+        for (int i = 0; i < tiers.size(); i++) {
+            saves.add(coreTierRecipe(cache, tiers.get(i), "squeezer", 20071+i, 1324+i,
+                List.of("RS","PM","Pw"), List.of("R:stick","S:spring","P:plate_triple","M:casing_machine_double"), null, null));
+        }
+        return CompletableFuture.allOf(saves.toArray(CompletableFuture[]::new));
+    }
+
+    private CompletableFuture<?> fixedFinishingWashRecipes(CachedOutput cache,String tier,int offset,String pipeForm) {
+        var washer = shaped("src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java", 1617+offset,
             "MultiTileEntityBasicMachine", List.of("RPG", "wMG"), false);
         var keys = new JsonObject();
         keys.add("R", material("stainless_steel", "rotor"));
         keys.add("P", item(CatalogRecipeFormResolver.resolve(MaterialId.gt6Modern("stainless_steel"),
-            "pipe_large", 1).orElseThrow().itemId().toString()));
-        keys.add("G", material("titanium", "gear_gt_small"));
+            pipeForm, 1).orElseThrow().itemId().toString()));
+        keys.add("G", material(tier, "gear_gt_small"));
         keys.add("w", tool("craftingToolWrench"));
-        keys.add("M", material("titanium", "casing_machine"));
+        keys.add("M", material(tier, "casing_machine"));
         washer.add("key", keys);
-        washer.add("result", result("gt6modern:machine/basic_processing/20553"));
+        washer.add("result", result("gt6modern:machine/basic_processing/" + (20553+offset)));
         return CompletableFuture.allOf(
-            coreTierRecipe(cache,"titanium","centrifuge",20083,1332,List.of("Gw","SM","Gh"),
+            coreTierRecipe(cache,tier,"centrifuge",20083+offset,1332+offset,List.of("Gw","SM","Gh"),
                 List.of("M:casing_machine_double","G:gear_gt","S:stick_long"),null,null),
-            coreTierRecipe(cache,"titanium","sluice",20293,1466,List.of("PPP","RGR","GMG"),
+            coreTierRecipe(cache,tier,"sluice",20293+offset,1466+offset,List.of("PPP","RGR","GMG"),
                 List.of("M:casing_machine_double","R:rotor","G:gear_gt","P:plate_double"),null,null),
-            coreTierRecipe(cache,"titanium","sanding_machine",20513,1591,List.of("SGS","XXX","wMh"),
+            coreTierRecipe(cache,tier,"sanding_machine",20513+offset,1591+offset,List.of("SGS","XXX","wMh"),
                 List.of("M:casing_machine_double","S:gear_gt_small","G:gear_gt"),"X",tag("c:sandstone/blocks")),
-            save(cache, "titanium_pressure_washer_20553", washer));
+            save(cache, tier + "_pressure_washer_" + (20553+offset), washer));
     }
 
     private CompletableFuture<?> coreTierRecipe(CachedOutput cache,String tier,String name,int id,int line,

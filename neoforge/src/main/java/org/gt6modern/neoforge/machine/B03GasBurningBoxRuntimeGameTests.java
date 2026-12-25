@@ -32,23 +32,31 @@ import org.gt6modern.neoforge.registration.Gt6Blocks;
 @PrefixGameTestTemplate(false)
 public final class B03GasBurningBoxRuntimeGameTests {
     private static final String TEMPLATE = "transportconnectiongametests.itempipeconnectstoexistingneighbouronplace";
-    private record Source(int id,int rate,int efficiency) {}
-    private record Host(Source source,BlockPos pos,MachineBlockEntity box,MachineBlockEntity above,MachineBlockEntity wrong) {}
+    record Source(int id,int rate,int efficiency) {}
+    record Host(Source source,BlockPos pos,MachineBlockEntity box,MachineBlockEntity above,MachineBlockEntity wrong) {}
     private record Measurement(Host host,long coldHeat,long beforeTicks,int accepted,boolean validPayment,List<String> problems) {}
 
     @GameTest(template=TEMPLATE,timeoutTicks=180)
     public void gasBurningBoxFourHostsRequireActuallyPaidGasHeat(GameTestHelper helper) {
-        var level=helper.getLevel();
         var player=helper.makeMockPlayer(GameType.SURVIVAL);
-        var methane=fluid("gt6modern:methane");
-        var diesel=fluid("gt6modern:diesel");
-        var sources=List.of(new Source(1602,24,7500),new Source(1604,32,7000),
-            new Source(1652,96,7500),new Source(1659,1024,10000));
+        var sources=representativeSources();
         var hosts=new ArrayList<Host>();
         for(int i=0;i<sources.size();i++){
             var pos=helper.absolutePos(new BlockPos(1+4*(i%2),1,1+4*(i/2)));
             hosts.add(host(helper,sources.get(i),pos));
         }
+        verifyPaidGasHosts(helper,player,hosts);
+    }
+
+    static List<Source> representativeSources(){
+        return List.of(new Source(1602,24,7500),new Source(1604,32,7000),
+            new Source(1652,96,7500),new Source(1659,1024,10000));
+    }
+
+    static void verifyPaidGasHosts(GameTestHelper helper,Player player,List<Host> hosts){
+        var level=helper.getLevel();
+        var methane=fluid("gt6modern:methane");
+        var diesel=fluid("gt6modern:diesel");
         var observations=new ArrayList<Measurement>();
         var stoppedHeat=new java.util.HashMap<BlockPos,Long>();
         helper.startSequence().thenIdle(7).thenExecute(()->{
@@ -171,8 +179,11 @@ public final class B03GasBurningBoxRuntimeGameTests {
     }
 
     private static Host host(GameTestHelper helper,Source source,BlockPos pos){
-        var level=helper.getLevel();
         var box=place(helper,"burning_box_generator/",source.id(),pos);
+        return hostWithBox(helper,source,pos,box);
+    }
+    static Host hostWithBox(GameTestHelper helper,Source source,BlockPos pos,MachineBlockEntity box){
+        var level=helper.getLevel();
         level.setBlockAndUpdate(pos.north(),Blocks.AIR.defaultBlockState());
         var above=place(helper,"boiler_tank/",1202,pos.above());
         var wrong=place(helper,"boiler_tank/",1202,pos.east());

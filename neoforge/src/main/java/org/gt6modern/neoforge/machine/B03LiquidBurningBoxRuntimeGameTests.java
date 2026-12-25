@@ -32,14 +32,11 @@ import org.gt6modern.neoforge.registration.Gt6Blocks;
 @PrefixGameTestTemplate(false)
 public final class B03LiquidBurningBoxRuntimeGameTests {
     private static final String TEMPLATE="transportconnectiongametests.itempipeconnectstoexistingneighbouronplace";
-    private record Host(int id,BlockPos pos,MachineBlockEntity box,MachineBlockEntity above,MachineBlockEntity wrong){}
+    record Host(int id,BlockPos pos,MachineBlockEntity box,MachineBlockEntity above,MachineBlockEntity wrong){}
 
     @GameTest(template=TEMPLATE,timeoutTicks=180)
     public void liquidFuelFourTiersPayActualSourceHeatAndColdNeverGenerates(GameTestHelper helper){
         var level=helper.getLevel();var player=helper.makeMockPlayer(GameType.SURVIVAL);
-        var diesel=BuiltInRegistries.FLUID.get(ResourceLocation.parse("gt6modern:diesel"));
-        var gas=BuiltInRegistries.FLUID.get(ResourceLocation.parse("gt6modern:hydrogen"));
-        require(diesel!=Fluids.EMPTY&&gas!=Fluids.EMPTY,"missing real fluid fixtures");
         var hosts=new ArrayList<Host>();
         var ids=List.of(1402,1404,1452,1459);
         for(int i=0;i<ids.size();i++){
@@ -51,6 +48,14 @@ public final class B03LiquidBurningBoxRuntimeGameTests {
             require(box.liquidBurningBox()!=null&&receiver.survivalSteam()!=null&&wrong.survivalSteam()!=null,"missing real runtime");
             hosts.add(new Host(ids.get(i),pos,box,receiver,wrong));
         }
+        verifyPaidLiquidHosts(helper,player,hosts);
+    }
+
+    static void verifyPaidLiquidHosts(GameTestHelper helper,net.minecraft.world.entity.player.Player player,List<Host> hosts){
+        var level=helper.getLevel();
+        var diesel=BuiltInRegistries.FLUID.get(ResourceLocation.parse("gt6modern:diesel"));
+        var gas=BuiltInRegistries.FLUID.get(ResourceLocation.parse("gt6modern:hydrogen"));
+        require(diesel!=Fluids.EMPTY&&gas!=Fluids.EMPTY,"missing real fluid fixtures");
         long[] before=new long[hosts.size()];
         long[] afterHeat=new long[hosts.size()];
         helper.startSequence().thenIdle(7).thenExecute(()->{
@@ -201,7 +206,7 @@ public final class B03LiquidBurningBoxRuntimeGameTests {
         require(player.getMainHandItem().getDamageValue()==1,"actual front ignition did not pay");
     }
 
-    private static MachineBlockEntity place(GameTestHelper h,String family,int id,BlockPos pos){
+    static MachineBlockEntity place(GameTestHelper h,String family,int id,BlockPos pos){
         var state=Gt6Blocks.machineBlocks().get(ResourceLocation.parse("gt6modern:machine/"+family+id)).get().defaultBlockState()
             .setValue(HorizontalDirectionalBlock.FACING,Direction.NORTH);
         h.getLevel().setBlockAndUpdate(pos,state);

@@ -4,10 +4,10 @@
 
 B10 — public material presentation. Stage branch `agent/captain/b10-crusher-rows-20261222`, forked from
 main `9eefa30201e638684e632b8830c884b2d5800121`, merged with `origin/main` `2b1e2387c` (2026-12-24 docs
-restructure) and then `2ab2fc24f` (2026-12-25 B02/B03 work). Decision **D199**: the initial D197 draft
-collided with the B03 boiler decision (#876), and the D198 draft collided with the B02 Titanium witness
-decision (#909/#914) that landed first, so the entry took D199. This is reviewable stage PR #867, not a
-B10 completion claim.
+restructure), `2ab2fc24f` and later `400a113db` (2026-12-25 B02/B03 work). Decision **D201**: the initial
+D197 draft collided with the B03 boiler decision (#876), D198 with the B02 Titanium witness decision
+(#909/#914), and D199 with the B03 FluidBed decision (#918) that landed first, so the entry took D201.
+This is reviewable stage PR #867, not a B10 completion claim.
 
 ## Problem found on main
 
@@ -79,7 +79,7 @@ under the session's approved danger-full-access policy because the restricted to
 | `test build :migration-tools:verifyGeneratedArtifacts` | BUILD SUCCESSFUL in 12m 54s, 61 actionable tasks; `:neoforge:test` 586 suites / 3,062 tests, `:core:test` 509 suites / 2,966 tests, migration-tools 122 suites / 435 tests, localization-tools 2 suites / 3 tests — all 0 failures / 0 errors; `verifyPxl` 4,872 artifacts pixel-identical; `verifyPackagedData` 9,610 loot tables matched; `verifyGeneratedArtifacts` passed |
 | `python tools/docs/check_markdown_links.py` | live markdown files checked: 86; live broken references: 0 |
 | `python -m unittest discover -s tools/github -p "test_*.py"` | 23 tests, OK |
-| after merging `origin/main` `2ab2fc24f` and renumbering D198→D199: `:neoforge:test --tests "*MachineBlockAssetsProviderTest" --tests "*VisualFamiliesManifestTest" --tests "*GeneratedTextureReferenceIntegrityTest"` | BUILD SUCCESSFUL in 9m 37s (30 tests, 0 failures; XMLs refreshed); generated resources unchanged by the merge |
+| after merging `origin/main` `2ab2fc24f` and renumbering D198→D201: `:neoforge:test --tests "*MachineBlockAssetsProviderTest" --tests "*VisualFamiliesManifestTest" --tests "*GeneratedTextureReferenceIntegrityTest"` | BUILD SUCCESSFUL in 9m 37s (30 tests, 0 failures; XMLs refreshed); generated resources unchanged by the merge |
 
 No GameTest, dedicated-server run or real-client capture was executed for this stage; the change is
 data-generation and static resource shape only. Visual evidence for `machine-oriented` and sibling
@@ -95,7 +95,7 @@ inherit from `cube_all → cube → block/block` when they moved to the parentle
 setting `parent: minecraft:block/block` for `crusher` only (no geometry change; world rendering
 unchanged) and asserting that parent for both idle and active models. Existing other basic_processing
 families were already parentless before this PR and are left untouched (recorded as a pre-existing gap
-in D199).
+in D201).
 
 ## Test reachability
 
@@ -113,7 +113,7 @@ in D199).
 ## Risks / limits
 
 - No paint-channel parity (`mRGBa` stays `UNCOLORED` white → no tint), no `overlay_running`, no
-  `OUTPUT_BLOCKED` state on these rows — same as all other `basic_processing` rows (D145/D199).
+  `OUTPUT_BLOCKED` state on these rows — same as all other `basic_processing` rows (D145/D201).
 - `kinetic_crusher` (dedicated id) and the four catalog shells coexist as before; this stage neither
   introduces nor resolves any duplicate-identity question and does not close B10 or issue #416.
 
