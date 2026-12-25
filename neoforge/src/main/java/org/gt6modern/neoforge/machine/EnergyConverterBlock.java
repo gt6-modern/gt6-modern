@@ -77,6 +77,17 @@ public final class EnergyConverterBlock extends CoveredEnergyBlock {
         return level.isClientSide ? null : createTickerHelper(type, Gt6BlockEntities.ENERGY_CONVERTER.get(),
             EnergyConverterBlockEntity::serverTick);
     }
+    @Override
+    protected void entityInside(BlockState state, Level level, BlockPos pos, net.minecraft.world.entity.Entity entity) {
+        if (!level.isClientSide && entity instanceof net.minecraft.world.entity.LivingEntity living
+            && living.isAlive() && level.getBlockEntity(pos) instanceof EnergyConverterBlockEntity heater) {
+            float damage = heater.heaterContactDamage();
+            if (damage > 0F && !ToolThermalProtection.protects(living,321))
+                living.hurt(level.damageSources().hotFloor(),damage);
+        }
+        super.entityInside(state,level,pos,entity);
+    }
+
     @Override protected CoveredEnergyBlockEntity coverHost(Level level, BlockPos pos) {
         return level.getBlockEntity(pos) instanceof EnergyConverterBlockEntity host ? host : null;
     }
