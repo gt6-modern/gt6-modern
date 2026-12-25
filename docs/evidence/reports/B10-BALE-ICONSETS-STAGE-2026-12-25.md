@@ -79,6 +79,44 @@ Setup: image JDK 21 + Node 20, Xvfb :99 1280×720×24, Mesa llvmpipe (`LIBGL_ALW
 - The new `bale_crop` / `bale_grass` models rendered in the client with no missing model/texture report; the lane also re-rendered the other 11 family frames and the 22 fixed machine/UI frames under the same run, so all tracked PNG hashes were refreshed by the lane. Only the 8 attested families count toward `captured`; the four withdrawn PNGs remain non-attested.
 - Limitation: the lane captures the manifest representative of `rotatable-pillar` only. The new `bale_crop`/`bale_grass` variety and axis variants are pinned by generated-resource tests (`BaleBlockAssetsTest`), not individually photographed in the client.
 
-### Full gate
+### Full gate (final tree after committing the lane evidence and merging main `539a4e5e6`)
 
-To be filled after merging `main` and running `test build :migration-tools:verifyGeneratedArtifacts` plus doc/governance checks on the final commit.
+`./gradlew test build :migration-tools:verifyGeneratedArtifacts --no-daemon --offline` (Gradle 9.2.1 wrapper
+main on JDK 21, `GRADLE_USER_HOME=.gradle-cache`): **BUILD SUCCESSFUL in 14m 21s**, 61 actionable tasks
+(11 executed, 50 up-to-date).
+
+- `:neoforge:test` 597 suites / 3,103 tests, 0 failures / 0 errors; `BaleBlockAssetsTest` 2/2,
+  `VisualFamiliesManifestTest` 6/6, `GeneratedTextureReferenceIntegrityTest` 1/1.
+- `:core:test` 512 suites / 2,980 tests; `:migration-tools:test` 136 / 450; `:localization-tools:test` 2 / 3 — all 0 failures / 0 errors.
+- `:neoforge:validateLocales` passed; `verifyPackagedData: 9610 packaged loot tables match the declared sources.`;
+  `verifyPxl: 4877 committed artifact(s) are pixel-identical to a fresh compile of their .pxl sources.`;
+  `:migration-tools:verifyGeneratedArtifacts` UP-TO-DATE (no generated-artifact drift).
+- `python tools/docs/check_markdown_links.py`: `live markdown files checked: 104`, `live broken references: 0`, 4 pre-existing accepted-baseline stale plain references (B02/B04 windows); exit 0.
+- `python -m unittest discover -s tools/github -p "test_*.py"`: `Ran 23 tests ... OK`.
+- Working tree clean after commit; `git diff origin/main...HEAD` touches 39 files (18 generated under `neoforge/src/generated` + manifest + attestation + 12 refreshed PNGs + provider + new test + 5 docs).
+
+## Test reachability
+
+- `StarterBlockStateProvider.baleBlock(String, Block)` (new private helper) and the two bale dispatch branches
+  in `catalogStandaloneBlocks()`: covered by
+  `BaleBlockAssetsTest.cropBaleHasFourVarietiesWithExactImportedRyeOatBarleyRiceIconsets` and
+  `BaleBlockAssetsTest.grassBaleHasFourVarietiesWithExactImportedFreshDryMoldyRottenIconsets`, both driving the
+  shared `assertBale` helper over the generated blockstate, all eight models per block, the packaged PNGs and
+  the item model. Existing standalone blocks are covered by the provider's pre-existing tests passing unchanged.
+- Manifest freshness/derivation: `VisualFamiliesManifestTest` (6 tests). Texture references:
+  `GeneratedTextureReferenceIntegrityTest`. Real lane: `qa/run-visual-qa.sh` PASS on `b069aa1e0`.
+
+## Duplication
+
+No structural clone; no new production class (the provider already had 200+ lines; only a ~50-line stateless helper is added). New test file `BaleBlockAssetsTest` is 110 lines.
+
+## Risks / TODO
+
+- The real lane places only the manifest representative per family; `bale_crop` was photographed as
+  `rotatable-pillar` representative (fresh vertical default). The fresh/dry/moldy/rotten and axis variants are
+  pinned by generated-resource tests plus the four icon-texture families, not each captured in the client.
+- `plain-cube` now has `bars_adamantium` as representative; it and the other standalone stone/iron placeholder
+  blocks are still pending real art wiring. 4 visual families (`cross-plant`, `custom-element-cutout`,
+  `multipart-connection`, `plain-cube`) remain withdrawn pending dedicated evidence scenes.
+- `potion_arrow` still uses the declared `minecraft:item/spectral_arrow` placeholder (D202); transport shells
+  (1,036), 13 `form_*`, and 528 `iron_pickaxe` placeholder item models are untouched. B10 is not complete.
