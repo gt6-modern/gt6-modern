@@ -79,14 +79,13 @@ Setup: image JDK 21 + Node 20, Xvfb :99 1280×720×24, Mesa llvmpipe (`LIBGL_ALW
 - The new `bale_crop` / `bale_grass` models rendered in the client with no missing model/texture report; the lane also re-rendered the other 11 family frames and the 22 fixed machine/UI frames under the same run, so all tracked PNG hashes were refreshed by the lane. Only the 8 attested families count toward `captured`; the four withdrawn PNGs remain non-attested.
 - Limitation: the lane captures the manifest representative of `rotatable-pillar` only. The new `bale_crop`/`bale_grass` variety and axis variants are pinned by generated-resource tests (`BaleBlockAssetsTest`), not individually photographed in the client.
 
-### Full gate (commit `1d93a350d`, before the X/Z rotation review fix)
+### Full gate
 
 `./gradlew test build :migration-tools:verifyGeneratedArtifacts --no-daemon --offline` (Gradle 9.2.1 wrapper
-main on JDK 21, `GRADLE_USER_HOME=.gradle-cache`): **BUILD SUCCESSFUL in 14m 21s**, 61 actionable tasks
-(11 executed, 50 up-to-date). After that run, CodeRabbit's single Minor inline finding on the horizontal
-axis rotations was fixed; on the post-fix tree `:neoforge:runData` wrote only the two corrected blockstates
-(`written: 2`, BUILD SUCCESSFUL 48s) and the targeted test command re-ran green (`BUILD SUCCESSFUL in 7m 17s`,
-`BaleBlockAssetsTest` 2/2).
+main on JDK 21, `GRADLE_USER_HOME=.gradle-cache`):
+
+- pre-review commit `1d93a350d`: **BUILD SUCCESSFUL in 14m 21s**, 61 actionable tasks (11 executed, 50 up-to-date).
+- post-review-fix final tree `af534a5bf`: **BUILD SUCCESSFUL in 12m 42s**, 61 actionable tasks (11 executed, 50 up-to-date). After the rotation fix, `:neoforge:runData` wrote only the two corrected blockstates (`written: 2`, BUILD SUCCESSFUL 48s) and the targeted test command re-ran green (`BUILD SUCCESSFUL in 7m 17s`, `BaleBlockAssetsTest` 2/2) before this full run.
 
 - `:neoforge:test` 597 suites / 3,103 tests, 0 failures / 0 errors; `BaleBlockAssetsTest` 2/2,
   `VisualFamiliesManifestTest` 6/6, `GeneratedTextureReferenceIntegrityTest` 1/1.
