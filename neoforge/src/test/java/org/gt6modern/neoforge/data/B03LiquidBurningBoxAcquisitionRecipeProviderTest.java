@@ -31,7 +31,7 @@ class B03LiquidBurningBoxAcquisitionRecipeProviderTest {
     @Test void exactSourceRecipesAndRealPipeBindingsKeepGeneratedBytes(@TempDir Path root)throws Exception {
         var provider=new B02ToolManufacturingRecipeProvider(new PackOutput(root));provider.run(CachedOutput.NO_CACHE).join();
         var folder=root.resolve("data/gt6modern/recipe/b03");var snapshots=new TreeMap<Path,String>();
-        try(var paths=Files.list(folder)){assertEquals(91,paths.count());}
+        try(var paths=Files.list(folder)){assertEquals(113,paths.count());}
         try(var paths=Files.list(folder)){assertEquals(22,paths.filter(p->p.getFileName().toString().startsWith("liquid_burning_box_")).count());}
         for(int d=0;d<2;d++)for(int i=0;i<IDS.length;i++){
             int id=IDS[i]+d*50;var p=folder.resolve("liquid_burning_box_"+id+".json");snapshots.put(p,Files.readString(p));
