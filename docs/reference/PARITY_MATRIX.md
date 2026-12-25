@@ -1339,3 +1339,7 @@ Five actual paid electric heaters 10001/10002/10003/10004/10005 retain EU→fron
 ## B03 fluidized-bed burning box — obtained source-paid installation
 
 26 exact ordinary/dense FluidBed workbench identities, source-specific shape distinct from solid/liquid/gas. [Real native thirteen-case PASS](https://github.com/gt6-modern/gt6-modern/pull/931#issuecomment-8057955071), [stage report](../evidence/reports/B03-FLUID-BED-BURNING-BOX-ACQUISITION-2026-12-25.md) documents 26 target and 28 control real payments, 182 wrong controls and four actually obtained and spent representative hosts real item/calcite, upper/retained heat and pending source ash, extra separately obtained tiny ash once. All four old FluidBed runtime and five prior controls revalidated. Supplied assembly/fuel fixtures, not full B03/MP01.
+
+## B02 TungstenSteel finishing and washing — obtained source-paid installation
+
+Four fixed source tier4 identities, exact workbench material/shape/tool/pipe, four Ti paid controls and 12 wrong cases zero debit. [Fourteen actual native combined PASS](https://github.com/gt6-modern/gt6-modern/pull/935#issuecomment-8060912298), [stage evidence](../evidence/reports/B02-TUNGSTENSTEEL-FINISHING-WASH-ACQUISITION-2026-12-25.md) records actual machine placement, source 2048 RU packet/energy conservation, copper chain nine tiny centrifuged, copper stick/residue, cherry beam/bark and exact water; eight older Steel/Ti and two Mixer cases revalidated. Explicit supplied parts/raw material/energy fixtures, not whole B02/MP01.
