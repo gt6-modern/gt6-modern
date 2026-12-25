@@ -1,0 +1,61 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "B": {
+      "ingredient": {
+        "item": "minecraft:bricks"
+      }
+    },
+    "C": {
+      "ingredient": [
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:copper"
+          },
+          "items": "gt6modern:form_plate_dense"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:annealed_copper"
+          },
+          "items": "gt6modern:form_plate_dense"
+        }
+      ]
+    },
+    "I": {
+      "ingredient": {
+        "item": "gt6modern:transport/fluid_pipe/26283"
+      }
+    },
+    "P": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:chromium"
+        },
+        "items": "gt6modern:form_plate_quintuple"
+      }
+    },
+    "w": {
+      "tool": "craftingToolWrench"
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "PCP",
+    "IwI",
+    "BBB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:machine/burning_box_generator/1455"
+  },
+  "source": {
+    "legacyLines": "638",
+    "legacyPath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
+    "legacySymbol": "MultiTileEntityGeneratorLiquid",
+    "sourceEntryKey": "source/src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java#L638#MultiTileEntityGeneratorLiquid@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}
