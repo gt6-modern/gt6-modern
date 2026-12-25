@@ -8,7 +8,7 @@
   "captureAttestation": {
     "commit": "1dd30b9f7102780f96b4945dc270679e1aaff6fe",
     "recordedFamilies": 8,
-    "capturedFamilies": 8
+    "capturedFamilies": 7
   },
   "families": [
     {
@@ -69,19 +69,19 @@
     },
     {
       "family": "plain-cube",
-      "representative": "bale_crop",
-      "blockstate": "assets/gt6modern/blockstates/bale_crop.json",
-      "members": 399,
+      "representative": "bars_adamantium",
+      "blockstate": "assets/gt6modern/blockstates/bars_adamantium.json",
+      "members": 397,
       "screenshot": null,
       "status": "pending-real-client"
     },
     {
       "family": "rotatable-pillar",
-      "representative": "bluemahoe_beam",
-      "blockstate": "assets/gt6modern/blockstates/bluemahoe_beam.json",
-      "members": 22,
-      "screenshot": "t127h-family-rotatable-pillar.png",
-      "status": "captured"
+      "representative": "bale_crop",
+      "blockstate": "assets/gt6modern/blockstates/bale_crop.json",
+      "members": 24,
+      "screenshot": null,
+      "status": "pending-real-client"
     },
     {
       "family": "single-variant",

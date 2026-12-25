@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "gt6modern:block/legacy/standalone/iconsets/grass_top_rotten",
+    "side": "gt6modern:block/legacy/standalone/iconsets/grass_side_rotten"
+  }
+}
