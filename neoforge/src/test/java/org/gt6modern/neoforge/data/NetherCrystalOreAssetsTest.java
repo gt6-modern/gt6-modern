@@ -29,7 +29,40 @@ class NetherCrystalOreAssetsTest {
         "arsenopyrite", "chalcopyrite", "cinnabar", "cobaltite", "galena", "kesterite",
         "molybdenite", "pyrite", "sphalerite", "stannite", "stibnite", "tetrahedrite"
     );
+    private static final String PINNED_LEGACY_COMMIT =
+        "3703e40308c8c030763fd6297dea8b210d2a77b1";
     private static Path legacyReferenceRoot;
+
+    private static String legacyHead(Path legacyRoot) throws IOException {
+        Path dotGit = legacyRoot.resolve(".git");
+        Path gitDir;
+        if (Files.isDirectory(dotGit)) {
+            gitDir = dotGit;
+        } else {
+            String first = Files.readString(dotGit, StandardCharsets.UTF_8).lines()
+                .findFirst().orElse("");
+            if (!first.startsWith("gitdir:")) return null;
+            gitDir = legacyRoot.resolve(first.substring("gitdir:".length()).trim()).normalize();
+        }
+        Path headFile = gitDir.resolve("HEAD");
+        if (!Files.isRegularFile(headFile)) return null;
+        String head = Files.readString(headFile, StandardCharsets.UTF_8).trim();
+        if (!head.startsWith("ref:")) return head;
+        String ref = head.substring("ref:".length()).trim();
+        Path refFile = gitDir.resolve(ref);
+        if (Files.isRegularFile(refFile)) {
+            return Files.readString(refFile, StandardCharsets.UTF_8).trim();
+        }
+        Path packed = gitDir.resolve("packed-refs");
+        if (Files.isRegularFile(packed)) {
+            for (String line : Files.readAllLines(packed, StandardCharsets.UTF_8)) {
+                if (line.isBlank() || line.startsWith("#") || line.startsWith("^")) continue;
+                String[] parts = line.split(" ", 2);
+                if (parts.length == 2 && parts[1].trim().equals(ref)) return parts[0].trim();
+            }
+        }
+        return null;
+    }
 
     @BeforeAll
     static void assumePinnedLegacyCheckout() {
@@ -102,6 +135,8 @@ class NetherCrystalOreAssetsTest {
     void crystalIconsetsRemainByteIdenticalToPinnedLegacy() throws IOException {
         org.junit.jupiter.api.Assumptions.assumeTrue(legacyReferenceRoot != null,
             "legacy-reference checkout not present");
+        assertEquals(PINNED_LEGACY_COMMIT, legacyHead(legacyReferenceRoot),
+            "legacy-reference checkout must be at the pinned commit before comparing bytes");
         for (String material : LEGACY_ORDER) {
             byte[] modern = bytes("/assets/gt6modern/textures/block/legacy/standalone/iconsets/crystal_ore_"
                 + material + ".png");

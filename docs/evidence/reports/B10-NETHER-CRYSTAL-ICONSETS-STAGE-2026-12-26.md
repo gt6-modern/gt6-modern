@@ -81,8 +81,14 @@ main on JDK 21, `GRADLE_USER_HOME=.gradle-cache`): **BUILD SUCCESSFUL in 12m 24s
   texture expression): covered by `NetherCrystalOreAssetsTest.allTwelveCrystalBlocksUseTheirImportedLegacyIconsets`
   for every material (blockstate model reference, `cube_all` `all` texture, no amethyst/stone placeholder,
   item parent, packaged PNG) and `NetherCrystalOreAssetsTest.crystalIconsetsRemainByteIdenticalToPinnedLegacy`
-  (the twelve PNGs vs pinned `legacy-reference/`, skipped by assumption only when the read-only checkout is
-  absent). `GeneratedTextureReferenceIntegrityTest` and `VisualFamiliesManifestTest` also pass.
+  (asserts the `legacy-reference` checkout HEAD equals pinned `3703e40308c8c030763fd6297dea8b210d2a77b1`, then compares the twelve PNGs; skipped by assumption only when the read-only checkout is absent). `GeneratedTextureReferenceIntegrityTest` and `VisualFamiliesManifestTest` also pass.
+
+## CodeRabbit review finding on PR #966 (addressed)
+
+CodeRabbit's one Minor finding was valid: the byte-identity test checked only that `legacy-reference/src`
+existed and did not verify the checkout was at the pinned commit. The test now resolves the submodule's
+`HEAD` (git directory or `gitdir:` pointer, ref or packed-ref form) and asserts it equals
+`3703e40308c8c030763fd6297dea8b210d2a77b1` before comparing any PNG bytes. No asset or production change.
 
 ## Duplication
 
