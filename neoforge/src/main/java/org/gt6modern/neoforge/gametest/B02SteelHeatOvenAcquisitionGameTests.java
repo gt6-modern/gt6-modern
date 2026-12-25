@@ -29,6 +29,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import org.gt6modern.core.energy.EnergyPacket;
 import org.gt6modern.core.energy.StarterEnergyTypes;
 import org.gt6modern.core.material.MaterialId;
+import org.gt6modern.core.machine.ProcessingPhase;
+import org.gt6modern.core.recipe.RecipeId;
 import org.gt6modern.core.recipe.StarterRecipeMaps;
 import org.gt6modern.neoforge.recipe.B02OvenSmeltingNativeDomain;
 import org.gt6modern.neoforge.recipe.NativeRecipeEdits;
@@ -94,12 +96,22 @@ public final class B02SteelHeatOvenAcquisitionGameTests {
             && block.place(new BlockPlaceContext(player, InteractionHand.MAIN_HAND, paid, hit)).consumesAction()
             && player.getMainHandItem().isEmpty(), "placement must spend the crafted machine");
 
-        var machineEntity = MachineBlockEntities.machine(helper, new BlockPos(3, 1, 3));
+        verifyPlacedOven(helper,20001,32,player,new BlockPos(3,1,3));
+    }
+
+    public static void verifyPlacedOven(GameTestHelper helper,int id,int nominal,ServerPlayer player,BlockPos relative) {
+        var pos=helper.absolutePos(relative);
+        var machineEntity = MachineBlockEntities.machine(helper, relative);
+        var config=machineEntity.basicProcessing().config();
+        require(machineEntity.entry().legacyId()==id&&!player.getAbilities().instabuild
+            &&config.recipeMapId().equals(StarterRecipeMaps.FURNACE)&&config.acceptedEnergyType().equals(StarterEnergyTypes.HEAT)
+            &&config.minimumInputUnits()==nominal/2&&config.recommendedInputUnits()==nominal&&config.maximumInputUnits()==nominal*2,
+            "actual source Oven tier mismatch "+id);
         // Recipe admission is bound by the machine tick, not by the GameTest clock.
         helper.startSequence().thenWaitUntil(() -> require(machineEntity.observedServerTicks() > 0,
-            "waiting for the Steel Heat Oven's first server tick")).thenExecute(() -> {
+            "waiting for the acquired Oven's first server tick")).thenExecute(() -> {
             use(player, pos);
-            require(player.containerMenu instanceof BasicProcessingMenu, "Steel Heat Oven menu did not open");
+            require(player.containerMenu instanceof BasicProcessingMenu, "actual Heat Oven menu did not open");
             var menu = (BasicProcessingMenu) player.containerMenu;
             runSmelt(helper, player, menu, pos, machineEntity, Items.RAW_IRON, () ->
                 runSmelt(helper, player, menu, pos, machineEntity, Items.RAW_COPPER, () -> {
@@ -122,18 +134,46 @@ public final class B02SteelHeatOvenAcquisitionGameTests {
         require(bottom != null && bottom.energyType().equals(StarterEnergyTypes.HEAT)
             && level.getCapability(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY, pos, Direction.UP) == null,
             "source heat must enter the bottom only");
-        int[] paid = {0};
-        helper.startSequence().thenWaitUntil(() -> {
-            if (paid[0] == 16) return;
+        for(var side:Direction.values())if(side!=Direction.DOWN)
+            require(level.getCapability(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,pos,side)==null,"wrong Oven HU face "+side);
+        var runtime=host.basicProcessing();
+        var key=RecipeId.gt6Modern("b02/oven/ordinary/"+BuiltInRegistries.ITEM.getKey(input).getPath());
+        var adapter=new ItemStackRecipeAdapter();var registry=level.registryAccess();
+        var recipe=UniversalProcessingRecipeManager.instance().index(registry)
+            .findMachineDriven(StarterRecipeMaps.FURNACE,0,List.of(adapter.toRecipeInput(stack,registry).orElseThrow()),List.of(),16)
+            .orElseThrow(()->new GameTestAssertException("native Oven projection missing")).recipe();
+        require(recipe.id().equals(key)&&recipe.durationTicks()==16&&recipe.energy().unitsPerTick()==16
+            &&ItemStack.matches(expected,adapter.toMinecraftOutput(recipe.itemOutputs().getFirst(),registry)),
+            "actual published smelting recipe changed");
+        long[] paid={0},start={0},lastProgress={0},lastTick={0};
+        helper.startSequence().thenWaitUntil(()->{
+            var plan=runtime.state();
+            require(plan.phase()==ProcessingPhase.PROCESSING,"waiting native Oven plan");
+            require(plan.selectedRecipeId().orElseThrow().equals(key)&&plan.durationTicks()==16
+                &&plan.energyUnitsPerTick()==16&&plan.batchCount()==1&&plan.progressTicks()==0
+                &&runtime.energyBuffer().storedUnits()==0,"wrong unpaid Oven plan");
+            start[0]=host.observedServerTicks();lastTick[0]=start[0];
+        }).thenWaitUntil(() -> {
+            if (paid[0] == 256) return;
+            var active=runtime.state();long now=host.observedServerTicks();
+            require(active.phase()==ProcessingPhase.PROCESSING&&active.progressTicks()>=lastProgress[0]
+                &&active.progressTicks()-lastProgress[0]<=now-lastTick[0],"Oven advance exceeded natural ticks");
+            lastProgress[0]=active.progressTicks();lastTick[0]=now;
             // HU packet size is irrelevant: 16 single-unit heat packets pay one processing tick.
-            var received = bottom.receive(new EnergyPacket(StarterEnergyTypes.HEAT, 1, 16), false);
-            require(!received.overcharged() && received.acceptedPackets() == 16, "source heat refused");
-            paid[0]++;
-            require(paid[0] == 16, "paying the 16 source heat ticks");
+            long before=runtime.energyBuffer().storedUnits();
+            var received=bottom.receive(new EnergyPacket(StarterEnergyTypes.HEAT,1,16),false);
+            long units=runtime.energyBuffer().storedUnits()-before;
+            require(!received.overcharged()&&received.acceptedPackets()==16&&units==16,"source heat refused or miscounted");
+            paid[0]+=units;
+            require(paid[0]==256,"paying the 16 source heat ticks");
         }).thenWaitUntil(() -> require(ItemStack.matches(expected, menu.getSlot(12).getItem()),
             "awaiting the live native smelt result")).thenExecute(() -> {
-            require(menu.getSlot(0).getItem().isEmpty() && host.basicProcessing().energyBuffer().storedUnits() == 0,
-                "Oven failed item or heat accounting");
+            long elapsed=host.observedServerTicks()-start[0];
+            require(menu.getSlot(0).getItem().isEmpty()&&runtime.state().phase()==ProcessingPhase.IDLE
+                &&runtime.energyBuffer().storedUnits()==0&&paid[0]==256&&elapsed>=16,
+                "Oven failed item, heat or natural-time accounting");
+            System.out.println("B02_OVEN_ACQUIRED_RUNTIME id="+host.entry().legacyId()+" recipe="+key
+                +" naturalTicks="+elapsed+" rate=16 paidHU="+paid[0]+" retainedHU=0 output="+expected);
             menu.clicked(12, 0, ClickType.PICKUP, player);
             require(ItemStack.matches(expected, menu.getCarried()) && menu.getSlot(12).getItem().isEmpty(),
                 "expected exactly the current native result");

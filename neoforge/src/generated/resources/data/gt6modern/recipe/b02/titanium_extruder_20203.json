@@ -1,0 +1,148 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "D": {
+      "ingredient": [
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:diamond"
+          },
+          "items": "gt6modern:form_dust"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:blue_diamond"
+          },
+          "items": "gt6modern:form_dust"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:green_diamond"
+          },
+          "items": "gt6modern:form_dust"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:purple_diamond"
+          },
+          "items": "gt6modern:form_dust"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:red_diamond"
+          },
+          "items": "gt6modern:form_dust"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:yellow_diamond"
+          },
+          "items": "gt6modern:form_dust"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:pink_diamond"
+          },
+          "items": "gt6modern:form_dust"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:diamond_industrial"
+          },
+          "items": "gt6modern:form_dust"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:mana_diamond"
+          },
+          "items": "gt6modern:form_dust"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:elven_dragonstone"
+          },
+          "items": "gt6modern:form_dust"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:gravitite"
+          },
+          "items": "gt6modern:form_dust"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:diamantine"
+          },
+          "items": "gt6modern:form_dust"
+        }
+      ]
+    },
+    "G": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:titanium"
+        },
+        "items": "gt6modern:form_gear_gt"
+      }
+    },
+    "M": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:titanium"
+        },
+        "items": "gt6modern:form_casing_machine_double"
+      }
+    },
+    "P": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:tungsten_carbide"
+        },
+        "items": "gt6modern:form_plate_triple"
+      }
+    },
+    "S": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:tungsten_carbide"
+        },
+        "items": "gt6modern:form_tool_head_buzz_saw"
+      }
+    },
+    "w": {
+      "tool": "craftingToolWrench"
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "GPw",
+    "PMS",
+    "GPD"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:machine/basic_processing/20203"
+  },
+  "source": {
+    "legacyLines": "1408",
+    "legacyPath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
+    "legacySymbol": "MultiTileEntityBasicMachine",
+    "sourceEntryKey": "source/src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java#L1408#MultiTileEntityBasicMachine@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}

@@ -1103,6 +1103,123 @@ class B02ToolManufacturingRecipeProviderTest {
         assertEquals(12,legal);assertEquals(24,negative);
     }
 
+    @Test void threeHigherOvensKeepExactSixLegalTwentyOneWrongAndSteelControl(@TempDir Path root) throws Exception {
+        new B02ToolManufacturingRecipeProvider(new PackOutput(root)).run(CachedOutput.NO_CACHE).join();
+        var folder=root.resolve("data/gt6modern/recipe/b02");
+        var registry=RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY);
+        var tiers=List.of("invar","titanium","tungsten_carbide");
+        var copper=List.of("copper","annealed_copper");
+        var control=decodeAcquisition(read(folder,"lv_steel_oven_20001"),registry);
+        assertSourceGridPaid(control,registry,20001,3,2,ovenGrid("steel","copper"),java.util.Map.of(0,800,2,400));
+        int legal=0,wrongCount=0;
+        for(int i=0;i<tiers.size();i++){
+            String tier=tiers.get(i);int id=20002+i;
+            var j=read(folder,tier+"_oven_"+id);
+            assertEightRowHeader(j,id,1289+i,List.of("wMh","BCB"));
+            var keys=j.getAsJsonObject("key");
+            assertEquals(java.util.Set.of("w","M","h","B","C"),keys.keySet());
+            assertEightRowMembers(keys,"M","casing_machine",List.of(tier));
+            assertEightRowMembers(keys,"C","plate_double",copper);
+            assertEquals("minecraft:bricks",keys.getAsJsonObject("B").getAsJsonObject("ingredient").get("item").getAsString());
+            assertEquals("craftingToolWrench",keys.getAsJsonObject("w").get("tool").getAsString());
+            assertEquals("craftingToolHardHammer",keys.getAsJsonObject("h").get("tool").getAsString());
+            var recipe=decodeAcquisition(j,registry);
+            for(String cu:copper){assertSourceGridPaid(recipe,registry,id,3,2,ovenGrid(tier,cu),java.util.Map.of(0,800,2,400));legal++;}
+            var grid=ovenGrid(tier,"copper");
+            var wrongs=List.of(new EightRowWrong(1,squeezerForm("bronze","casing_machine")),
+                new EightRowWrong(1,squeezerForm(tier,"casing_machine_double")),new EightRowWrong(4,squeezerForm("copper","plate")),
+                new EightRowWrong(4,squeezerForm("bronze","plate_double")),new EightRowWrong(3,new ItemStack(Items.STONE)),
+                new EightRowWrong(0,eightRowTool("screwdriver")),new EightRowWrong(2,eightRowTool("screwdriver")));
+            for(var wrong:wrongs){assertSourceGridRejected(recipe,registry,3,2,grid,wrong);wrongCount++;}
+        }
+        assertEquals(6,legal);assertEquals(21,wrongCount);
+    }
+
+    @Test void twoHigherPressesKeepExactTwoLegalFourteenWrongAndBronzeControl(@TempDir Path root) throws Exception {
+        new B02ToolManufacturingRecipeProvider(new PackOutput(root)).run(CachedOutput.NO_CACHE).join();
+        var folder=root.resolve("data/gt6modern/recipe/b02");
+        var registry=RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY);
+        var tiers=List.of("titanium","tungstensteel");
+        var control=decodeAcquisition(read(folder,"bronze_press_20231"),registry);
+        assertSourceGridPaid(control,registry,20231,2,3,pressGrid("bronze"),java.util.Map.of(5,800));
+        int legal=0,wrongCount=0;
+        for(int i=0;i<tiers.size();i++){
+            String tier=tiers.get(i);int id=20233+i;
+            var j=read(folder,tier+"_press_"+id);
+            assertEightRowHeader(j,id,1427+i,List.of("RS","PM","Pw"));
+            var keys=j.getAsJsonObject("key");
+            assertEquals(java.util.Set.of("R","S","P","M","w"),keys.keySet());
+            for(var entry:java.util.Map.of("R","stick","S","spring","P","plate_double","M","casing_machine").entrySet())
+                assertEightRowMembers(keys,entry.getKey(),entry.getValue(),List.of(tier));
+            assertEquals("craftingToolWrench",keys.getAsJsonObject("w").get("tool").getAsString());
+            var recipe=decodeAcquisition(j,registry);var grid=pressGrid(tier);
+            assertSourceGridPaid(recipe,registry,id,2,3,grid,java.util.Map.of(5,800));legal++;
+            var wrongs=List.of(new EightRowWrong(0,squeezerForm("bronze","stick")),new EightRowWrong(1,squeezerForm("bronze","spring")),
+                new EightRowWrong(3,squeezerForm("bronze","casing_machine")),new EightRowWrong(2,squeezerForm("bronze","plate_double")),
+                new EightRowWrong(2,squeezerForm(tier,"plate")),new EightRowWrong(3,squeezerForm(tier,"casing_machine_double")),
+                new EightRowWrong(5,eightRowTool("screwdriver")));
+            for(var wrong:wrongs){assertSourceGridRejected(recipe,registry,2,3,grid,wrong);wrongCount++;}
+        }
+        assertEquals(2,legal);assertEquals(14,wrongCount);
+    }
+
+    @Test void twoHigherExtrudersKeepExactTwentyFourLegalSixteenWrongAndMvControl(@TempDir Path root) throws Exception {
+        new B02ToolManufacturingRecipeProvider(new PackOutput(root)).run(CachedOutput.NO_CACHE).join();
+        var folder=root.resolve("data/gt6modern/recipe/b02");
+        var registry=RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY);
+        var tiers=List.of("titanium","tungsten_carbide");
+        var plates=List.of("plate_triple","plate_quadruple");
+        var diamonds=List.of("diamond","blue_diamond","green_diamond","purple_diamond","red_diamond","yellow_diamond","pink_diamond",
+            "diamond_industrial","mana_diamond","elven_dragonstone","gravitite","diamantine");
+        var control=decodeAcquisition(read(folder,"mv_extruder_20202"),registry);
+        assertEightRowPaid(control,registry,20202,extruderGrid("invar","plate_double","diamond"),java.util.Map.of(2,800));
+        int legal=0,wrongCount=0;
+        for(int i=0;i<tiers.size();i++){
+            String tier=tiers.get(i),plate=plates.get(i);int id=20203+i;
+            var j=read(folder,tier+"_extruder_"+id);
+            assertEightRowHeader(j,id,1408+i,List.of("GPw","PMS","GPD"));
+            var keys=j.getAsJsonObject("key");
+            assertEquals(java.util.Set.of("G","P","w","M","S","D"),keys.keySet());
+            assertEightRowMembers(keys,"G","gear_gt",List.of(tier));
+            assertEightRowMembers(keys,"M","casing_machine_double",List.of(tier));
+            assertEightRowMembers(keys,"P",plate,List.of("tungsten_carbide"));
+            assertEightRowMembers(keys,"S","tool_head_buzz_saw",List.of("tungsten_carbide"));
+            assertEightRowMembers(keys,"D","dust",diamonds);
+            assertEquals("craftingToolWrench",keys.getAsJsonObject("w").get("tool").getAsString());
+            var recipe=decodeAcquisition(j,registry);
+            for(String diamond:diamonds){assertEightRowPaid(recipe,registry,id,extruderGrid(tier,plate,diamond),java.util.Map.of(2,800));legal++;}
+            var grid=extruderGrid(tier,plate,"diamond");
+            var wrongs=List.of(new EightRowWrong(0,squeezerForm("bronze","gear_gt")),
+                new EightRowWrong(4,squeezerForm("bronze","casing_machine_double")),new EightRowWrong(4,squeezerForm(tier,"casing_machine")),
+                new EightRowWrong(1,squeezerForm("tungsten_carbide","plate_double")),new EightRowWrong(1,squeezerForm("steel",plate)),
+                new EightRowWrong(5,squeezerForm("steel","tool_head_buzz_saw")),new EightRowWrong(8,squeezerForm("quartzite","dust")),
+                new EightRowWrong(2,eightRowTool("screwdriver")));
+            for(var wrong:wrongs){assertEightRowRejected(recipe,registry,grid,wrong);wrongCount++;}
+        }
+        assertEquals(24,legal);assertEquals(16,wrongCount);
+    }
+
+    private static SourceCraftingRecipe decodeAcquisition(JsonObject j,RegistryAccess registry) {
+        return new SourceCraftingRecipe.Serializer().codec().codec().parse(registry.createSerializationContext(JsonOps.INSTANCE),j).getOrThrow();
+    }
+
+    private static List<ItemStack> ovenGrid(String tier,String copper) {
+        return List.of(eightRowTool("wrench"),squeezerForm(tier,"casing_machine"),eightRowTool("hardhammer"),
+            new ItemStack(Items.BRICKS),squeezerForm(copper,"plate_double"),new ItemStack(Items.BRICKS));
+    }
+
+    private static List<ItemStack> pressGrid(String tier) {
+        return List.of(squeezerForm(tier,"stick"),squeezerForm(tier,"spring"),squeezerForm(tier,"plate_double"),
+            squeezerForm(tier,"casing_machine"),squeezerForm(tier,"plate_double"),eightRowTool("wrench"));
+    }
+
+    private static List<ItemStack> extruderGrid(String tier,String plate,String diamond) {
+        return List.of(squeezerForm(tier,"gear_gt"),squeezerForm("tungsten_carbide",plate),eightRowTool("wrench"),
+            squeezerForm("tungsten_carbide",plate),squeezerForm(tier,"casing_machine_double"),
+            squeezerForm("tungsten_carbide","tool_head_buzz_saw"),squeezerForm(tier,"gear_gt"),
+            squeezerForm("tungsten_carbide",plate),squeezerForm(diamond,"dust"));
+    }
+
     private record EightRowWrong(int slot,ItemStack replacement) {}
 
     private static void assertEightRowHeader(JsonObject j,int id,int line,List<String> pattern) {
@@ -1156,15 +1273,21 @@ class B02ToolManufacturingRecipeProviderTest {
 
     private static void assertEightRowPaid(SourceCraftingRecipe recipe,RegistryAccess registry,int id,
             List<ItemStack> grid,java.util.Map<Integer,Integer> costs) {
+        assertSourceGridPaid(recipe,registry,id,3,3,grid,costs);
+    }
+
+    private static void assertSourceGridPaid(SourceCraftingRecipe recipe,RegistryAccess registry,int id,int width,int height,
+            List<ItemStack> grid,java.util.Map<Integer,Integer> costs) {
+        assertEquals(width*height,grid.size());
         assertTrue(grid.stream().allMatch(s->!s.isEmpty()&&s.getCount()==1));
         var snapshots=grid.stream().map(ItemStack::copy).toList();
-        var input=CraftingInput.of(3,3,grid);
+        var input=CraftingInput.of(width,height,grid);
         assertTrue(recipe.matches(input,null),"lawful source grid "+id);
         var output=recipe.assemble(input,registry);
         assertEquals("gt6modern:machine/basic_processing/"+id,BuiltInRegistries.ITEM.getKey(output.getItem()).toString());
         assertEquals(1,output.getCount());
         var remainders=recipe.getRemainingItems(input);
-        for(int slot=0;slot<9;slot++){
+        for(int slot=0;slot<grid.size();slot++){
             assertTrue(ItemStack.matches(snapshots.get(slot),grid.get(slot)));
             if(costs.containsKey(slot)) {
                 var before=ToolItemStateAdapter.read(grid.get(slot)).orElseThrow();
@@ -1178,14 +1301,20 @@ class B02ToolManufacturingRecipeProviderTest {
 
     private static void assertEightRowRejected(SourceCraftingRecipe recipe,RegistryAccess registry,
             List<ItemStack> canonical,EightRowWrong wrong) {
+        assertSourceGridRejected(recipe,registry,3,3,canonical,wrong);
+    }
+
+    private static void assertSourceGridRejected(SourceCraftingRecipe recipe,RegistryAccess registry,int width,int height,
+            List<ItemStack> canonical,EightRowWrong wrong) {
+        assertEquals(width*height,canonical.size());
         assertFalse(wrong.replacement().isEmpty());
         var changed=new java.util.ArrayList<>(canonical);changed.set(wrong.slot(),wrong.replacement());
         var snapshots=changed.stream().map(ItemStack::copy).toList();
-        var input=CraftingInput.of(3,3,changed);
+        var input=CraftingInput.of(width,height,changed);
         assertFalse(recipe.matches(input,null),"invalid source slot "+wrong.slot());
         assertTrue(recipe.assemble(input,registry).isEmpty());
         assertTrue(recipe.getRemainingItems(input).stream().allMatch(ItemStack::isEmpty));
-        for(int slot=0;slot<9;slot++)assertTrue(ItemStack.matches(snapshots.get(slot),changed.get(slot)));
+        for(int slot=0;slot<changed.size();slot++)assertTrue(ItemStack.matches(snapshots.get(slot),changed.get(slot)));
     }
 
     private static ItemStack squeezerForm(String material,String form){
@@ -1199,8 +1328,8 @@ class B02ToolManufacturingRecipeProviderTest {
         List<Path> paths;
         try (var files = Files.walk(root)) { paths = files.filter(Files::isRegularFile).sorted().toList(); }
         // Includes the B02 machines, paid casings, source blades, and lenses.
-        assertEquals(290, paths.size());
-        assertEquals(141, paths.stream().filter(p -> p.startsWith(folder)).count());
+        assertEquals(297, paths.size());
+        assertEquals(148, paths.stream().filter(p -> p.startsWith(folder)).count());
         var before = new java.util.ArrayList<String>();
         for (var path : paths) before.add(Files.readString(path));
         var stone = read(folder, "stone_hardhammer");
