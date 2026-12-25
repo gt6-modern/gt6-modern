@@ -81,10 +81,20 @@ public final class B02DryerPaidRuntimeDirectionDiagnosticGameTests {
         require(port!=null&&port.energyType().equals(heat),"actual source bottom HU absent");
         for(var side:Direction.values())if(side!=Direction.DOWN)
             require(level.getCapability(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,pos,side)==null,"wrong HU face "+side);
-        require(port.receive(new EnergyPacket(StarterEnergyTypes.ELECTRICITY,32,1),false).acceptedPackets()==0
-            &&port.receive(new EnergyPacket(StarterEnergyTypes.KINETIC_ROTATION,32,1),false).acceptedPackets()==0
-            &&port.receive(new EnergyPacket(heat,15,1),false).acceptedPackets()==0
-            &&runtime.energyBuffer().storedUnits()==0,"wrong source family/undersized packet debited");
+        var wrongEu=port.receive(new EnergyPacket(StarterEnergyTypes.ELECTRICITY,32,1),false);
+        long afterEu=runtime.energyBuffer().storedUnits();
+        var wrongRu=port.receive(new EnergyPacket(StarterEnergyTypes.KINETIC_ROTATION,32,1),false);
+        long afterRu=runtime.energyBuffer().storedUnits();
+        // Pinned TD.java ALL_SIZE_IRRELEVANT includes HU: count denotes units, not packet size.
+        var heatSizeProbe=port.receive(new EnergyPacket(heat,15,1),true);
+        long afterHeatProbe=runtime.energyBuffer().storedUnits();
+        System.out.println("B02_DRYER_RUNTIME_ENERGY_PROBES id=20311 wrongEuPackets="+wrongEu.acceptedPackets()
+            +" afterEu="+afterEu+" wrongRuPackets="+wrongRu.acceptedPackets()+" afterRu="+afterRu
+            +" huSize15Count1SimAccepted="+heatSizeProbe.acceptedPackets()+" afterSim="+afterHeatProbe);
+        require(wrongEu.acceptedPackets()==0&&afterEu==0,"wrong EU source family debited");
+        require(wrongRu.acceptedPackets()==0&&afterRu==0,"wrong RU source family debited");
+        require(heatSizeProbe.acceptedPackets()==1&&!heatSizeProbe.overcharged()&&afterHeatProbe==0,
+            "source size-irrelevant HU simulation failed or debited");
 
         var internal=runtime.fluids().outputView();
         var menu=new BasicProcessingMenu[1];var wrongAdmitted=new boolean[1];
@@ -115,7 +125,7 @@ public final class B02DryerPaidRuntimeDirectionDiagnosticGameTests {
             }
             for(int i=0;i<BasicProcessingMenu.ITEMS;i++)require(menu[0].getSlot(i).getItem().isEmpty(),"unpaid fixture output");
             System.out.println("B02_DRYER_RUNTIME_NEGATIVE id=20311 missingNoOutput=true wrongInputAdmitted="+wrongAdmitted[0]
-                +" wrongInputNoDebit=true wrongEuPackets=0 wrongRuPackets=0 undersizedPackets=0 wrongEnergyFaces=0");
+                +" wrongInputNoDebit=true wrongEuPackets=0 wrongRuPackets=0 huSize15Count1SimulationAccepted=1 simulationDebit=0 wrongEnergyFaces=0");
             menu[0].setCarried(log.copy());menu[0].clicked(0,0,ClickType.PICKUP,actor);
             require(menu[0].getCarried().isEmpty()&&ItemStack.matches(menu[0].getSlot(0).getItem(),log),"real rubber log input rejected");
         }).thenWaitUntil(()->{
@@ -133,9 +143,12 @@ public final class B02DryerPaidRuntimeDirectionDiagnosticGameTests {
                 &&active.progressTicks()-lastProgress[0]<=now-lastTick[0],"source Dryer progression exceeded natural ticks");
             lastProgress[0]=active.progressTicks();lastTick[0]=now;
             if(paid[0]<2048&&runtime.energyBuffer().storedUnits()<16){
-                var result=port.receive(new EnergyPacket(heat,32,1),false);
-                require(result.acceptedPackets()==1&&!result.overcharged(),"actual legal HU packet rejected");
-                paid[0]+=32;
+                long before=runtime.energyBuffer().storedUnits();
+                var result=port.receive(new EnergyPacket(heat,1,32),false);
+                long actualDebit=runtime.energyBuffer().storedUnits()-before;
+                require(result.acceptedPackets()==32&&!result.overcharged()&&actualDebit==32
+                    &&result.storedUnits()==runtime.energyBuffer().storedUnits(),"actual legal 32 HU units rejected or miscounted");
+                paid[0]+=actualDebit;
             }
             require(false,"waiting actual source Dryer paid outputs");
         }).thenExecute(()->{

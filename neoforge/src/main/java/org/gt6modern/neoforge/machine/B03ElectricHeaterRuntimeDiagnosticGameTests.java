@@ -9,6 +9,12 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.animal.Pig;
@@ -40,8 +46,39 @@ public final class B03ElectricHeaterRuntimeDiagnosticGameTests {
 
     @GameTest(template=TEMPLATE,timeoutTicks=100)
     public void electricHeaterFiveTiersPaySourceHeatToRealFrontReceivers(GameTestHelper helper){
+        verifySourceHeat(helper,hosts(helper),false);
+    }
+
+    static void verifyAcquiredHeatersPaySourceHeat(GameTestHelper helper,ServerPlayer player,List<ItemStack> acquired) {
+        require(acquired.size()==SOURCES.size(),"paid acquisition count");
         var level=helper.getLevel();
-        List<Host> hosts=hosts(helper);
+        var hosts=new ArrayList<Host>();
+        for(int i=0;i<SOURCES.size();i++) {
+            var source=SOURCES.get(i);var item=acquired.get(i);
+            var pos=helper.absolutePos(new BlockPos(1+4*(i%3),1,2+4*(i/3)));
+            level.setBlockAndUpdate(pos,Blocks.AIR.defaultBlockState());
+            var front=boiler(helper,pos.north());
+            var wrong=boiler(helper,pos.east());
+            player.setPos(pos.getCenter().add(0,0,2));player.setYRot(0);
+            player.setItemInHand(InteractionHand.MAIN_HAND,item);
+            var hit=new BlockHitResult(pos.north().getCenter().add(0,0,.5),Direction.SOUTH,pos.north(),false);
+            require(item.getItem() instanceof BlockItem block
+                &&block.place(new BlockPlaceContext(player,InteractionHand.MAIN_HAND,item,hit)).consumesAction()
+                &&player.getMainHandItem().isEmpty(),"placement did not spend acquired heater "+source.id());
+            require(level.getBlockEntity(pos) instanceof EnergyConverterBlockEntity,"placed acquired heater missing "+source.id());
+            var heater=(EnergyConverterBlockEntity)level.getBlockEntity(pos);
+            require(heater.getBlockState().getBlock()==Gt6Blocks.machineBlocks().get(
+                    ResourceLocation.parse("gt6modern:machine/energy_converter/"+source.id())).get()
+                &&heater.getBlockState().getValue(BlockStateProperties.FACING)==Direction.NORTH,
+                "placed heater identity/facing mismatch "+source.id());
+            hosts.add(new Host(source,pos,heater,front,wrong));
+            System.out.println("B03_ELECTRIC_HEATER_ACQUIRED_RUNTIME id="+source.id()+" placement=PAID_WORKBENCH");
+        }
+        verifySourceHeat(helper,hosts,true);
+    }
+
+    private static void verifySourceHeat(GameTestHelper helper,List<Host> hosts,boolean acquired) {
+        var level=helper.getLevel();
         var issues=new ArrayList<String>();
         helper.startSequence().thenIdle(7).thenExecute(()->{
             for(var h:hosts){
@@ -80,6 +117,13 @@ public final class B03ElectricHeaterRuntimeDiagnosticGameTests {
                 System.out.println("B03_ELECTRIC_HEATER_PAID id="+s.id()+" expectedEU="+s.input()+" expectedHU="+s.output()
                     +" actualFrontHU="+upper+" wrongHU="+wrong+" retainedEU="+state.storageEnergy()
                     +" countedHU="+state.totalEmittedUnits());
+            }
+            if(acquired) {
+                var lv=hosts.getFirst();
+                level.setBlockAndUpdate(lv.pos().north(),Blocks.AIR.defaultBlockState());
+                float damage=contact(helper,lv.pos());
+                require(Math.abs(damage-1.6F)<.001F,"actual acquired LV heater contact was not paid-active");
+                System.out.println("B03_ELECTRIC_HEATER_ACQUIRED_CONTACT id=10001 actualDamage="+damage);
             }
             var high=hosts.getLast();var heater=high.heater();
             // Existing east-side wrong receiver becomes the real front sink on rotation.

@@ -4,6 +4,18 @@ package org.gt6modern.neoforge.data;
 import static org.junit.jupiter.api.Assertions.*;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import com.mojang.serialization.JsonOps;
+import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.CraftingInput;
+import org.gt6modern.core.machine.tool.ToolItemState;
+import org.gt6modern.core.material.MaterialId;
+import org.gt6modern.neoforge.item.MaterialFormStacks;
+import org.gt6modern.neoforge.machine.tool.ToolItemStateAdapter;
+import org.gt6modern.neoforge.recipe.SourceCraftingRecipe;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
@@ -962,6 +974,70 @@ class B02ToolManufacturingRecipeProviderTest {
         }
     }
 
+    @Test void fourSqueezerTiersKeepExactSourceBindingsAndWrenchPayment(@TempDir Path root) throws Exception {
+        new B02ToolManufacturingRecipeProvider(new PackOutput(root)).run(CachedOutput.NO_CACHE).join();
+        var folder=root.resolve("data/gt6modern/recipe/b02");
+        var tiers=List.of("bronze","steel","titanium","tungstensteel");
+        var forms=java.util.Map.of("R","stick","S","spring","P","plate_triple","M","casing_machine_double");
+        var registry=RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY);
+        for(int i=0;i<tiers.size();i++){
+            String tier=tiers.get(i);int id=20071+i;
+            var j=read(folder,tier+"_squeezer_"+id);
+            assertEquals(List.of("RS","PM","Pw"),rows(j));
+            assertFalse(j.get("mirrored").getAsBoolean());
+            assertEquals(Integer.toString(1324+i),j.getAsJsonObject("source").get("legacyLines").getAsString());
+            assertEquals("gt6modern:machine/basic_processing/"+id,j.getAsJsonObject("result").get("id").getAsString());
+            assertEquals(1,j.getAsJsonObject("result").get("count").getAsInt());
+            var keys=j.getAsJsonObject("key");
+            assertEquals(java.util.Set.of("R","S","P","M","w"),keys.keySet());
+            assertEquals("craftingToolWrench",keys.getAsJsonObject("w").get("tool").getAsString());
+            var members=i==1?java.util.Set.of("steel","knightmetal","meteoric_steel"):java.util.Set.of(tier);
+            for(var f:forms.entrySet()){
+                var binding=keys.getAsJsonObject(f.getKey()).get("ingredient");
+                var entries=binding.isJsonArray()?binding.getAsJsonArray().asList():List.of(binding);
+                assertEquals(members,entries.stream().map(e->e.getAsJsonObject().getAsJsonObject("components")
+                    .get("gt6modern:material_id").getAsString().substring("gt6modern:".length()))
+                    .collect(java.util.stream.Collectors.toSet()));
+                for(var e:entries)assertEquals("gt6modern:form_"+f.getValue(),e.getAsJsonObject().get("items").getAsString());
+            }
+            var recipe=new SourceCraftingRecipe.Serializer().codec().codec().parse(registry.createSerializationContext(JsonOps.INSTANCE),j).getOrThrow();
+            var examples=new java.util.ArrayList<List<String>>();
+            for(String member:members)examples.add(java.util.Collections.nCopies(5,member));
+            if(i==1)examples.add(List.of("steel","knightmetal","meteoric_steel","knightmetal","steel"));
+            for(var material:examples){
+                var wrench=new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse("gt6modern:standalone_tool_wrench")));
+                var state=new ToolItemState(1,MaterialId.gt6Modern("steel"),MaterialId.gt6Modern("steel"),100000,5000,0,0,0,"wrench");
+                ToolItemStateAdapter.write(wrench,state);
+                var grid=List.of(squeezerForm(material.get(0),"stick"),squeezerForm(material.get(1),"spring"),
+                    squeezerForm(material.get(2),"plate_triple"),squeezerForm(material.get(3),"casing_machine_double"),
+                    squeezerForm(material.get(4),"plate_triple"),wrench);
+                assertTrue(grid.stream().noneMatch(ItemStack::isEmpty),"physical registered source grid "+id);
+                var snapshots=grid.stream().map(ItemStack::copy).toList();
+                var input=CraftingInput.of(2,3,grid);
+                assertTrue(recipe.matches(input,null),"source legal tier/group "+id+" "+material);
+                assertEquals("gt6modern:machine/basic_processing/"+id,BuiltInRegistries.ITEM.getKey(recipe.assemble(input,registry).getItem()).toString());
+                var remainders=recipe.getRemainingItems(input);
+                assertEquals(state.use(800,true).orElseThrow(),ToolItemStateAdapter.read(remainders.get(5)).orElseThrow());
+                for(int k=0;k<6;k++){assertTrue(ItemStack.matches(snapshots.get(k),grid.get(k)));if(k!=5)assertTrue(remainders.get(k).isEmpty());}
+                String wrongTier=i==0?"steel":"bronze";
+                var wrongs=java.util.Map.of(0,squeezerForm(wrongTier,"stick"),1,squeezerForm(wrongTier,"spring"),
+                    2,squeezerForm(tier,"plate_double"),3,squeezerForm(wrongTier,"casing_machine_double"),
+                    5,new ItemStack(Items.STICK));
+                for(var wrong:wrongs.entrySet()){
+                    var altered=new java.util.ArrayList<>(grid);altered.set(wrong.getKey(),wrong.getValue());
+                    var invalid=CraftingInput.of(2,3,altered);
+                    assertFalse(recipe.matches(invalid,null),"wrong source component "+id+" "+wrong.getKey());
+                    assertTrue(recipe.assemble(invalid,registry).isEmpty());
+                    assertTrue(recipe.getRemainingItems(invalid).stream().allMatch(ItemStack::isEmpty));
+                }
+            }
+        }
+    }
+
+    private static ItemStack squeezerForm(String material,String form){
+        return MaterialFormStacks.create(MaterialId.gt6Modern(material),form,1);
+    }
+
     @Test void generatesExactSourceBackedChainAndStableSecondRun(@TempDir Path root) throws Exception {
         var provider = new B02ToolManufacturingRecipeProvider(new PackOutput(root));
         provider.run(CachedOutput.NO_CACHE).join();
@@ -969,8 +1045,8 @@ class B02ToolManufacturingRecipeProviderTest {
         List<Path> paths;
         try (var files = Files.walk(root)) { paths = files.filter(Files::isRegularFile).sorted().toList(); }
         // Includes the B02 machines, paid casings, source blades, and lenses.
-        assertEquals(268, paths.size());
-        assertEquals(129, paths.stream().filter(p -> p.startsWith(folder)).count());
+        assertEquals(277, paths.size());
+        assertEquals(133, paths.stream().filter(p -> p.startsWith(folder)).count());
         var before = new java.util.ArrayList<String>();
         for (var path : paths) before.add(Files.readString(path));
         var stone = read(folder, "stone_hardhammer");
