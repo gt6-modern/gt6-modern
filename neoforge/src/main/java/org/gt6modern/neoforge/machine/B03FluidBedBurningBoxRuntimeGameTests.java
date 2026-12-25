@@ -34,23 +34,33 @@ import org.gt6modern.neoforge.registration.Gt6Blocks;
 @PrefixGameTestTemplate(false)
 public final class B03FluidBedBurningBoxRuntimeGameTests {
     private static final String TEMPLATE="transportconnectiongametests.itempipeconnectstoexistingneighbouronplace";
-    private record Source(int id,int rate,int efficiency) {}
-    private record Host(Source source,BlockPos pos,MachineBlockEntity box,MachineBlockEntity above,MachineBlockEntity wrong) {}
+    record Source(int id,int rate,int efficiency) {}
+    record Host(Source source,BlockPos pos,MachineBlockEntity box,MachineBlockEntity above,MachineBlockEntity wrong) {}
     private record Measurement(Host host,long coldHeat,long ticks,int itemPaid,int fluidPaid,boolean payment,List<String> problems) {}
 
     @GameTest(template=TEMPLATE,timeoutTicks=180)
     public void fluidBedFourHostsRequireActualItemAndCalcitePayment(GameTestHelper helper){
-        var level=helper.getLevel();var player=helper.makeMockPlayer(GameType.SURVIVAL);
-        var calcite=fluid("gt6modern:molten_calcite");
-        var fuel=MaterialFormStacks.create(MaterialId.gt6Modern("charcoal"),"dust",1);
-        require(!fuel.isEmpty(),"registered charcoal dust fixture absent");
-        var sources=List.of(new Source(9002,96,7500),new Source(9004,128,7000),
-            new Source(9052,384,7500),new Source(9059,4096,10000));
-        var hosts=new ArrayList<Host>();var observations=new ArrayList<Measurement>();
+        var player=helper.makeMockPlayer(GameType.SURVIVAL);
+        var sources=representativeSources();
+        var hosts=new ArrayList<Host>();
         for(int i=0;i<sources.size();i++){
             var pos=helper.absolutePos(new BlockPos(1+4*(i%2),1,1+4*(i/2)));
             hosts.add(host(helper,sources.get(i),pos));
         }
+        verifyPaidFluidBedHosts(helper,player,hosts);
+    }
+
+    static List<Source> representativeSources(){
+        return List.of(new Source(9002,96,7500),new Source(9004,128,7000),
+            new Source(9052,384,7500),new Source(9059,4096,10000));
+    }
+
+    static void verifyPaidFluidBedHosts(GameTestHelper helper,Player player,List<Host> hosts){
+        var level=helper.getLevel();
+        var calcite=fluid("gt6modern:molten_calcite");
+        var fuel=MaterialFormStacks.create(MaterialId.gt6Modern("charcoal"),"dust",1);
+        require(!fuel.isEmpty(),"registered charcoal dust fixture absent");
+        var observations=new ArrayList<Measurement>();
         helper.startSequence().thenIdle(7).thenExecute(()->{
             for(var h:hosts){
                 var tank=level.getCapability(Capabilities.FluidHandler.BLOCK,h.pos(),Direction.SOUTH);
@@ -228,8 +238,13 @@ public final class B03FluidBedBurningBoxRuntimeGameTests {
 
     @GameTest(template=TEMPLATE,timeoutTicks=120)
     public void fluidBedTinyDustPaidAshRetrievedOnce(GameTestHelper helper) {
-        var level=helper.getLevel();var player=helper.makeMockPlayer(GameType.SURVIVAL);
+        var player=helper.makeMockPlayer(GameType.SURVIVAL);
         var h=host(helper,new Source(9059,4096,10000),helper.absolutePos(new BlockPos(1,1,1)));
+        verifyTinyDustPaidAsh(helper,player,h);
+    }
+
+    static void verifyTinyDustPaidAsh(GameTestHelper helper,Player player,Host h){
+        var level=helper.getLevel();
         var calcite=fluid("gt6modern:molten_calcite");
         var fuel=MaterialFormStacks.create(MaterialId.gt6Modern("charcoal"),"tiny_dust",1);
         var ash=MaterialFormStacks.create(MaterialId.gt6Modern("ashes"),"dust_div72",1);
@@ -311,7 +326,11 @@ public final class B03FluidBedBurningBoxRuntimeGameTests {
         }).thenSucceed();
     }
     private static Host host(GameTestHelper helper,Source source,BlockPos pos){
-        var level=helper.getLevel();var box=place(helper,"burning_box_generator/",source.id(),pos);
+        var box=place(helper,"burning_box_generator/",source.id(),pos);
+        return hostFromPlacedBox(helper,source,pos,box);
+    }
+    static Host hostFromPlacedBox(GameTestHelper helper,Source source,BlockPos pos,MachineBlockEntity box){
+        var level=helper.getLevel();
         level.setBlockAndUpdate(pos.north(),Blocks.AIR.defaultBlockState());
         var above=place(helper,"boiler_tank/",1202,pos.above());var wrong=place(helper,"boiler_tank/",1202,pos.east());
         require(above.survivalSteam()!=null&&wrong.survivalSteam()!=null,"actual boiler receiver missing");
