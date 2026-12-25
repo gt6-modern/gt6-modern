@@ -1335,3 +1335,7 @@ Five actual paid electric heaters 10001/10002/10003/10004/10005 retain EU→fron
 ## B03 gas burning box — obtained source-paid installation
 
 22 exact ordinary/dense gas source workbench identities, source-specific shape distinct from liquid, source legal two arsenic registered item pipes. [Real native eight-case PASS](https://github.com/gt6-modern/gt6-modern/pull/927#issuecomment-8055232597), [stage report](../evidence/reports/B03-GAS-BURNING-BOX-ACQUISITION-2026-12-25.md) documents 22 paid plus 24 paid controls, 122 wrong controls and four actually acquired gas hosts real fuel/heat conservation. Existing five runtime witnesses revalidated; supplied parts/fuels not complete B03/MP01.
+
+## B03 fluidized-bed burning box — obtained source-paid installation
+
+26 exact ordinary/dense FluidBed workbench identities, source-specific shape distinct from solid/liquid/gas. [Real native thirteen-case PASS](https://github.com/gt6-modern/gt6-modern/pull/931#issuecomment-8057955071), [stage report](../evidence/reports/B03-FLUID-BED-BURNING-BOX-ACQUISITION-2026-12-25.md) documents 26 target and 28 control real payments, 182 wrong controls and four actually obtained and spent representative hosts real item/calcite, upper/retained heat and pending source ash, extra separately obtained tiny ash once. All four old FluidBed runtime and five prior controls revalidated. Supplied assembly/fuel fixtures, not full B03/MP01.

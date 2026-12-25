@@ -1,0 +1,122 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "B": {
+      "ingredient": {
+        "item": "minecraft:bricks"
+      }
+    },
+    "C": {
+      "ingredient": [
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:copper"
+          },
+          "items": "gt6modern:form_plate_dense"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:annealed_copper"
+          },
+          "items": "gt6modern:form_plate_dense"
+        }
+      ]
+    },
+    "P": {
+      "ingredient": [
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:steel"
+          },
+          "items": "gt6modern:form_plate_quintuple"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:knightmetal"
+          },
+          "items": "gt6modern:form_plate_quintuple"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:meteoric_steel"
+          },
+          "items": "gt6modern:form_plate_quintuple"
+        }
+      ]
+    },
+    "U": {
+      "ingredient": [
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:steel"
+          },
+          "items": "gt6modern:form_plate_curved"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:knightmetal"
+          },
+          "items": "gt6modern:form_plate_curved"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:meteoric_steel"
+          },
+          "items": "gt6modern:form_plate_curved"
+        }
+      ]
+    },
+    "X": {
+      "ingredient": [
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:steel"
+          },
+          "items": "gt6modern:form_rotor"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:knightmetal"
+          },
+          "items": "gt6modern:form_rotor"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:meteoric_steel"
+          },
+          "items": "gt6modern:form_rotor"
+        }
+      ]
+    },
+    "w": {
+      "tool": "craftingToolWrench"
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "PCP",
+    "UwU",
+    "BXB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:machine/burning_box_generator/9054"
+  },
+  "source": {
+    "legacyLines": "698",
+    "legacyPath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
+    "legacySymbol": "MultiTileEntityGeneratorFluidBed",
+    "sourceEntryKey": "source/src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java#L698#MultiTileEntityGeneratorFluidBed@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}

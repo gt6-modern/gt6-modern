@@ -166,7 +166,7 @@ public final class B02ToolManufacturingRecipeProvider implements DataProvider {
         tachometerKeys.add("C", binding(redstone));
         tachometer.add("key", tachometerKeys);
         tachometer.add("result", result("gt6modern:standalone_multi_item_random_tools_10004"));
-        return CompletableFuture.allOf(buzzsawAndLaserWelderRecipes(cache), stainlessMachineCasingRecipe(cache), stainlessBathRecipe(cache), wFamilyCrucibleRecipe(cache), carbonCrucibleRecipe(cache), lvNanofabRecipe(cache), wFamilyMoldRecipe(cache), copperCircuitWiringRecipe(cache), bronzePressRecipe(cache), bronzeCrusherRecipe(cache), lvSteelOvenRecipe(cache), bronzeLatheAndSifterRecipes(cache), sluiceAndCentrifugeRecipes(cache, false), sluiceAndCentrifugeRecipes(cache, true), bronzeShredderRecipe(cache), formingCompressorRecipe(cache, false), formingRollingVariants(cache, false), steelFormingRecipes(cache), steelOreWoodRecipes(cache), fixedCoreTierRecipes(cache,"titanium",0), fixedCoreTierRecipes(cache,"tungstensteel",1), titaniumFinishingWashRecipes(cache), sandingAndPressureWashingRecipes(cache, false), sandingAndPressureWashingRecipes(cache, true), formingRollingMillRecipe(cache, false), lvLaserEngraverRecipe(cache), mvLaserEngraverRecipes(cache), mvExtruderRecipes(cache), lvLowHeatExtruderRecipe(cache), formingWiremillRecipe(cache, false), lvCannerRecipe(cache), boilerRecipes(cache), brickBurningBoxRecipe(cache), metalBurningBoxRecipes(cache), fluidFuelBurningBoxRecipes(cache,false), fluidFuelBurningBoxRecipes(cache,true), hotFluidGeneratorRecipes(cache), liquidMotorRecipes(cache), leadTableRecipes(cache), electricalRecipes(cache), thermometerRecipe(cache), mortarRecipes(cache), save(cache, "handheld_tachometer", tachometer), save(cache, "stone_hardhammer", stone),
+        return CompletableFuture.allOf(buzzsawAndLaserWelderRecipes(cache), stainlessMachineCasingRecipe(cache), stainlessBathRecipe(cache), wFamilyCrucibleRecipe(cache), carbonCrucibleRecipe(cache), lvNanofabRecipe(cache), wFamilyMoldRecipe(cache), copperCircuitWiringRecipe(cache), bronzePressRecipe(cache), bronzeCrusherRecipe(cache), lvSteelOvenRecipe(cache), bronzeLatheAndSifterRecipes(cache), sluiceAndCentrifugeRecipes(cache, false), sluiceAndCentrifugeRecipes(cache, true), bronzeShredderRecipe(cache), formingCompressorRecipe(cache, false), formingRollingVariants(cache, false), steelFormingRecipes(cache), steelOreWoodRecipes(cache), fixedCoreTierRecipes(cache,"titanium",0), fixedCoreTierRecipes(cache,"tungstensteel",1), titaniumFinishingWashRecipes(cache), sandingAndPressureWashingRecipes(cache, false), sandingAndPressureWashingRecipes(cache, true), formingRollingMillRecipe(cache, false), lvLaserEngraverRecipe(cache), mvLaserEngraverRecipes(cache), mvExtruderRecipes(cache), lvLowHeatExtruderRecipe(cache), formingWiremillRecipe(cache, false), lvCannerRecipe(cache), boilerRecipes(cache), brickBurningBoxRecipe(cache), metalBurningBoxRecipes(cache), fluidFuelBurningBoxRecipes(cache,false), fluidFuelBurningBoxRecipes(cache,true), fluidBedBurningBoxRecipes(cache), hotFluidGeneratorRecipes(cache), liquidMotorRecipes(cache), leadTableRecipes(cache), electricalRecipes(cache), thermometerRecipe(cache), mortarRecipes(cache), save(cache, "handheld_tachometer", tachometer), save(cache, "stone_hardhammer", stone),
             save(cache, "iron_hammer_head", head), save(cache, "iron_hardhammer", iron),
             save(cache, "stone_anvil", anvil), save(cache, "flint_knife", knife),
             save(cache, "iron_file_head", fileHead), save(cache, "iron_file", file),
@@ -277,6 +277,35 @@ public final class B02ToolManufacturingRecipeProvider implements DataProvider {
                 recipe.add("result", result("gt6modern:machine/burning_box_generator/" + id));
                 saves.add(DataProvider.saveStable(cache, recipe, output.getOutputFolder(PackOutput.Target.DATA_PACK)
                     .resolve("gt6modern/recipe/b03/" + (gas ? "gas" : "liquid") + "_burning_box_" + id + ".json")));
+            }
+        }
+        return CompletableFuture.allOf(saves.toArray(CompletableFuture[]::new));
+    }
+
+    private CompletableFuture<?> fluidBedBurningBoxRecipes(CachedOutput cache) {
+        int[] ids = {9000, 9001, 9002, 9011, 9012, 9003, 9004, 9005, 9006, 9010, 9007, 9008, 9009};
+        String[] materials = {"lead", "bismuth", "bronze", "arsenic_copper", "arsenic_bronze",
+            "invar", "steel", "chromium", "titanium", "netherite", "tungsten", "tungstensteel", "tantalum_hafnium_carbide"};
+        var saves = new java.util.ArrayList<CompletableFuture<?>>();
+        for (int dense = 0; dense < 2; dense++) {
+            for (int i = 0; i < ids.length; i++) {
+                int id = ids[i] + dense * 50;
+                String group = ids[i] == 9004 ? "Steel" : ids[i] == 9007 ? "W" : null;
+                var recipe = shaped("src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
+                    678 + i + dense * 14, "MultiTileEntityGeneratorFluidBed", List.of("PCP", "UwU", "BXB"), false);
+                var keys = new JsonObject();
+                var forms = List.of(dense == 0 ? "plate" : "plate_quintuple", "plate_curved", "rotor");
+                var symbols = List.of("P", "U", "X");
+                for (int j = 0; j < forms.size(); j++) {
+                    keys.add(symbols.get(j), group == null ? material(materials[i], forms.get(j)) : sourceMaterialFamily(group, forms.get(j)));
+                }
+                keys.add("C", sourceMaterialFamily("Cu", dense == 0 ? "plate_double" : "plate_dense"));
+                keys.add("B", item("minecraft:bricks"));
+                keys.add("w", tool("craftingToolWrench"));
+                recipe.add("key", keys);
+                recipe.add("result", result("gt6modern:machine/burning_box_generator/" + id));
+                saves.add(DataProvider.saveStable(cache, recipe, output.getOutputFolder(PackOutput.Target.DATA_PACK)
+                    .resolve("gt6modern/recipe/b03/fluid_bed_burning_box_" + id + ".json")));
             }
         }
         return CompletableFuture.allOf(saves.toArray(CompletableFuture[]::new));
