@@ -218,7 +218,7 @@ public final class B02PressMvCannerWelderAcquisitionGameTests {
 
     private static void processObtained(GameTestHelper helper,int id,String map,List<ItemStack> inputs,List<FluidVolume> fluids,
             ItemStack expected,EnergyTypeId type,boolean backside) {
-        var level=helper.getLevel();var reg=level.registryAccess();
+        var level=helper.getLevel();
         var pos=helper.absolutePos(new BlockPos(3,1,3));
         var player=B02CraftingResultSelectionGameTests.realPlayer(helper);
         player.setGameMode(GameType.SURVIVAL);
@@ -242,29 +242,51 @@ public final class B02PressMvCannerWelderAcquisitionGameTests {
         var expectedBlock=Gt6Blocks.machineBlocks().get(ResourceLocation.parse("gt6modern:machine/basic_processing/"+id)).get();
         require(level.getBlockState(pos).is(expectedBlock)&&level.getBlockEntity(pos) instanceof MachineBlockEntity,
             "missing actual obtained placed host "+id);
-        var host=(MachineBlockEntity)level.getBlockEntity(pos);
+        verifyPlaced(helper,(MachineBlockEntity)level.getBlockEntity(pos),player,id,map,inputs,fluids,expected,type,backside,128,0);
+    }
+
+    public static void verifyPlacedHigherPress(GameTestHelper helper,int id,int nominal,int parallel,ServerPlayer actor,BlockPos relative) {
+        var host=MachineBlockEntities.machine(helper,relative);
+        verifyPlaced(helper,host,actor,id,"press",List.of(form("plastic","plate",1),form("quartzite","dust",1)),
+            List.of(),item("standalone_multi_item_technological_30000"),StarterEnergyTypes.KINETIC_PUSH,false,nominal,parallel);
+    }
+
+    private static void verifyPlaced(GameTestHelper helper,MachineBlockEntity host,ServerPlayer player,int id,String map,
+            List<ItemStack> inputs,List<FluidVolume> fluids,ItemStack expected,EnergyTypeId type,boolean backside,int nominal,int parallel) {
+        var reg=helper.getLevel().registryAccess();
+        require(host.entry().legacyId()==id&&!player.getAbilities().instabuild,"actual placed source host mismatch "+id);
         var adapter=new ItemStackRecipeAdapter();
         var matched=UniversalProcessingRecipeManager.instance().index(reg).findMachineDriven(
             RecipeMapId.gt6Modern(map),0,inputs.stream().map(s->adapter.toRecipeInput(s,reg).orElseThrow()).toList(),
-            fluids,256).orElseThrow(()->new GameTestAssertException("actual source recipe missing "+id+" "+map)).recipe();
+            fluids,nominal*2L).orElseThrow(()->new GameTestAssertException("actual source recipe missing "+id+" "+map)).recipe();
         long duration=matched.durationTicks(),rate=matched.energy().unitsPerTick(),total=Math.multiplyExact(duration,rate);
         require(duration>0&&rate>0&&ItemStack.matches(expected,adapter.toMinecraftOutput(matched.itemOutputs().getFirst(),reg)),
             "actual recipe output or energy mismatch "+id);
+        if(parallel>0)require(matched.id().value().path().contains("source_0551/")&&duration==64&&rate==16,
+            "actual source Press substrate plan changed");
         helper.startSequence().thenWaitUntil(()->require(host.observedServerTicks()>0,"waiting for real host binding"))
-            .thenExecute(()->start(helper,host,player,id,inputs,fluids,expected,type,backside,matched.id(),duration,rate,total));
+            .thenExecute(()->start(helper,host,player,id,inputs,fluids,expected,type,backside,matched.id(),duration,rate,total,nominal,parallel));
     }
 
     private static void start(GameTestHelper helper,MachineBlockEntity host,ServerPlayer player,int id,
             List<ItemStack> inputs,List<FluidVolume> fluids,ItemStack expected,EnergyTypeId type,boolean backside,
-            org.gt6modern.core.recipe.RecipeId recipe,long duration,long rate,long total) {
+            org.gt6modern.core.recipe.RecipeId recipe,long duration,long rate,long total,int nominal,int parallel) {
         var level=helper.getLevel();var pos=host.getBlockPos();var runtime=host.basicProcessing();
-        require(runtime!=null&&runtime.config().minimumInputUnits()==64&&runtime.config().recommendedInputUnits()==128
-            &&runtime.config().maximumInputUnits()==256,"wrong actual source tier "+id);
+        require(runtime!=null&&runtime.config().minimumInputUnits()==nominal/2&&runtime.config().recommendedInputUnits()==nominal
+            &&runtime.config().maximumInputUnits()==nominal*2,"wrong actual source tier "+id);
         var side=backside?host.facing().getOpposite():Direction.UP;
         var port=level.getCapability(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,pos,side);
         require(port!=null&&port.energyType().equals(type)
             &&level.getCapability(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,pos,side.getOpposite())==null,
             "incorrect real energy capability side "+id);
+        if(parallel>0) {
+            require(runtime.config().parallelLimit()==parallel&&runtime.config().parallelDuration(),"source Press parallel contract "+id);
+            for(var direction:Direction.values())if(direction!=side)
+                require(level.getCapability(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,pos,direction)==null,"wrong Press KU face "+direction);
+            require(port.receive(new EnergyPacket(StarterEnergyTypes.ELECTRICITY,nominal,1),false).acceptedPackets()==0
+                &&port.receive(new EnergyPacket(type,1,1),false).acceptedPackets()==0&&runtime.energyBuffer().storedUnits()==0,
+                "wrong Press energy configuration debited");
+        }
         player.setItemInHand(InteractionHand.MAIN_HAND,ItemStack.EMPTY);
         player.setPos(pos.getCenter().add(2,0,0));
         player.gameMode.useItemOn(player,level,ItemStack.EMPTY,InteractionHand.MAIN_HAND,
@@ -285,25 +307,34 @@ public final class B02PressMvCannerWelderAcquisitionGameTests {
                 "real source fluid inlet refused "+id);
         }
         boolean irrelevant=runtime.energyBuffer().family().sizeIrrelevant();
-        long packetSize=irrelevant?1:128,packetCount=irrelevant?128:1;
-        long[] paid={0};
+        long packetSize=irrelevant?1:nominal,packetCount=irrelevant?nominal:1;
+        long[] paid={0},startTick={0},lastTick={0},lastProgress={0};
         helper.startSequence().thenWaitUntil(()->{
             var state=runtime.state();
             require(state.phase()==ProcessingPhase.PROCESSING,"no actual recipe plan "+id);
             require(state.batchCount()==1&&state.durationTicks()==duration&&state.energyUnitsPerTick()==rate
                 &&state.selectedRecipeId().orElseThrow().equals(recipe),"wrong actual source plan "+state);
+            startTick[0]=host.observedServerTicks();lastTick[0]=startTick[0];
         }).thenWaitUntil(()->{
             if(ItemStack.matches(expected,menu.getSlot(12).getItem()))return;
+            var active=runtime.state();long now=host.observedServerTicks();
+            require(active.phase()==ProcessingPhase.PROCESSING&&active.progressTicks()>=lastProgress[0]
+                &&active.progressTicks()-lastProgress[0]<=now-lastTick[0],"source progression exceeded natural ticks "+id);
+            lastProgress[0]=active.progressTicks();lastTick[0]=now;
             if(paid[0]<total&&runtime.energyBuffer().storedUnits()<rate) {
+                long before=runtime.energyBuffer().storedUnits();
                 var receipt=port.receive(new EnergyPacket(type,packetSize,packetCount),false);
-                require(receipt.acceptedPackets()>0&&!receipt.overcharged(),"legal source packet rejected "+id);
-                paid[0]+=receipt.acceptedPackets()*packetSize;
+                long actual=runtime.energyBuffer().storedUnits()-before;
+                require(receipt.acceptedPackets()>0&&!receipt.overcharged()&&actual==receipt.acceptedPackets()*packetSize,"legal source packet rejected "+id);
+                paid[0]+=actual;
             }
             require(false,"waiting for actual obtained host output "+id);
         }).thenExecute(()->{
             require(runtime.state().phase()==ProcessingPhase.IDLE,"actual processing did not settle");
             for(int slot=0;slot<inputs.size();slot++)require(menu.getSlot(slot).getItem().isEmpty(),"unpaid material "+id);
-            require(paid[0]-runtime.energyBuffer().storedUnits()==total,"actual paid energy changed "+id);
+            long retained=runtime.energyBuffer().storedUnits(),elapsed=host.observedServerTicks()-startTick[0];
+            require(paid[0]-retained==total&&elapsed>=duration,"actual paid energy or natural ticks changed "+id);
+            if(parallel>0)require(paid[0]==((total+nominal-1)/nominal)*nominal,"actual rated Press packet payment changed");
             if(!fluids.isEmpty()) {
                 var tank=runtime.fluids().inputView();int remaining=0;
                 for(int i=0;i<tank.getTanks();i++)remaining+=tank.getFluidInTank(i).getAmount();
@@ -316,7 +347,7 @@ public final class B02PressMvCannerWelderAcquisitionGameTests {
             menu.clicked(12,0,ClickType.PICKUP,player);require(menu.getCarried().isEmpty(),"repeat payout "+id);
             for(int slot=13;slot<24;slot++)require(menu.getSlot(slot).getItem().isEmpty(),"unplanned secondary output "+id);
             System.out.println("B02_TIER2_ACQUIRED_RUNTIME id="+id+" placement=PAID_WORKBENCH recipe="+recipe
-                +" side="+side+" ticks="+duration+" rate="+rate+" paid="+paid[0]+" used="+total
+                +" side="+side+" ticks="+duration+" naturalTicks="+elapsed+" rate="+rate+" paid="+paid[0]+" retained="+retained+" used="+total
                 +" packetSize="+packetSize+" packetCount="+packetCount+" fluidDebit="+(fluids.isEmpty()?0:fluids.getFirst().amountMb())
                 +" output="+result+" result=PASS");
             player.closeContainer();
