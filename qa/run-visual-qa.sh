@@ -640,8 +640,12 @@ captured_families="$(wc -l < "$families_report")"
 stop_client_gracefully
 
 
+# Scope the gate to this mod's real resource namespace. `gt6modern_test:*` is the
+# test-only fixture namespace (e.g. the GameTest hand-crank receiver registered when
+# the dev client enables GameTest hooks); its deliberately model-less block exists
+# only inside a GameTest-enabled dev run and is not a shipped visual.
 if grep -Eqi \
-    'missing (model|texture).*gt6modern|unable to load model.*gt6modern|using missing texture.*gt6modern' \
+    'missing (model|texture).*gt6modern[:/]|unable to load model.*gt6modern[:/]|using missing texture.*gt6modern[:/]' \
     "$report_directory/client.log"
 then
     fail 'Client reported a missing GT6 Modern model or texture'

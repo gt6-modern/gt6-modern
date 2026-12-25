@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "gt6modern:item/material_family/arrowgtwood_v1",
+    "layer1": "gt6modern:item/material_family/arrowgtwood_overlay_v1"
+  }
+}

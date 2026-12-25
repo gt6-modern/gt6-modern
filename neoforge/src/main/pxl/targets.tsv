@@ -4872,3 +4872,8 @@ block_transport_iconsets_logistics_wire_overlay	block/transport/iconsets/logisti
 block_transport_iconsets_insulation_full	block/transport/iconsets/insulation_full.pxl	assets/gt6modern/textures/block/transport/iconsets/insulation_full.png	-
 block_transport_iconsets_cfoam_fresh	block/transport/iconsets/cfoam_fresh.pxl	assets/gt6modern/textures/block/transport/iconsets/cfoam_fresh.png	-
 block_transport_iconsets_cfoam_hardened	block/transport/iconsets/cfoam_hardened.pxl	assets/gt6modern/textures/block/transport/iconsets/cfoam_hardened.png	-
+item_dungeon_dungeon_key_brass	item/dungeon/dungeon_key_brass.pxl	assets/gt6modern/textures/item/dungeon/dungeon_key_brass.png	-
+item_dungeon_dungeon_key_bronze	item/dungeon/dungeon_key_bronze.pxl	assets/gt6modern/textures/item/dungeon/dungeon_key_bronze.png	-
+item_dungeon_dungeon_key_iron	item/dungeon/dungeon_key_iron.pxl	assets/gt6modern/textures/item/dungeon/dungeon_key_iron.png	-
+item_dungeon_dungeon_key_lead	item/dungeon/dungeon_key_lead.pxl	assets/gt6modern/textures/item/dungeon/dungeon_key_lead.png	-
+item_dungeon_dungeon_key_tin	item/dungeon/dungeon_key_tin.pxl	assets/gt6modern/textures/item/dungeon/dungeon_key_tin.png	-
