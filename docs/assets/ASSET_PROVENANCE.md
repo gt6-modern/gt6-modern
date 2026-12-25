@@ -4331,3 +4331,17 @@ picks the top icon for the two pillar ends and the side icon for the four sides,
 `cube_column` / `cube_column_horizontal` models reproduce. All files were already imported unmodified from
 `GregTech6/gregtech6@3703e40308c8c030763fd6297dea8b210d2a77b1` `assets/gregtech/textures/blocks/iconsets/`
 (CC0 1.0 `LICENSE.assets`) and are PXL-locked; the material `arrowgtwood`/`arrowgtplastic` textures are unrelated.
+
+## B10 Nether crystal ore blocks consume the P12-H02 CrystalOres iconsets (D204, 2026-12-26)
+
+No file is added, copied or modified by this stage. The twelve `nether_crystal_<material>` blocks now
+use `textures/block/legacy/standalone/iconsets/crystal_ore_<material>.png` in place of `amethyst_block`:
+
+- materials (pinned legacy `Textures.java:620-633` and `BlockCrystalOres.java:42-46` order): arsenopyrite,
+  chalcopyrite, cinnabar, cobaltite, galena, kesterite, molybdenite, pyrite, sphalerite, stannite, stibnite,
+  tetrahedrite.
+- Sources: pinned `GregTech6/gregtech6@3703e40308c8c030763fd6297dea8b210d2a77b1`
+  `assets/gregtech/textures/blocks/iconsets/CRYSTAL_ORE_<MATERIAL>.png` (CC0 1.0 `LICENSE.assets`),
+  imported byte-identically during P12-H02 (`docs/archive/reports/data/P12-H02-ASSET-SHA256.tsv`
+  rows 582–593, `IDENTICAL`; this stage re-checked the twelve committed PNGs byte-for-byte against
+  `legacy-reference/`). They are covered by the existing iconset row above and were not modified.
