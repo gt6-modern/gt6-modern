@@ -1,0 +1,64 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "B": {
+      "ingredient": {
+        "item": "minecraft:bricks"
+      }
+    },
+    "C": {
+      "ingredient": [
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:copper"
+          },
+          "items": "gt6modern:form_plate_double"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:annealed_copper"
+          },
+          "items": "gt6modern:form_plate_double"
+        }
+      ]
+    },
+    "M": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:tungsten_carbide"
+        },
+        "items": "gt6modern:form_casing_machine"
+      }
+    },
+    "P": {
+      "ingredient": {
+        "item": "gt6modern:transport/fluid_pipe/26242"
+      }
+    },
+    "h": {
+      "tool": "craftingToolHardHammer"
+    },
+    "w": {
+      "tool": "craftingToolWrench"
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "wPh",
+    "BMB",
+    "BCB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:machine/basic_processing/20314"
+  },
+  "source": {
+    "legacyLines": "1480",
+    "legacyPath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
+    "legacySymbol": "MultiTileEntityBasicMachine",
+    "sourceEntryKey": "source/src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java#L1480#MultiTileEntityBasicMachine@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}

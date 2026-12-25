@@ -8,6 +8,7 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.item.ItemStack;
@@ -56,12 +57,24 @@ public final class B02MixerPaidRuntimeDiagnosticGameTests {
         var state=Gt6Blocks.machineBlocks().get(key).get().defaultBlockState()
             .setValue(HorizontalDirectionalBlock.FACING,Direction.NORTH);
         level.setBlockAndUpdate(pos,state);
-        var host=MachineBlockEntities.machine(helper,relative);
-        var runtime=host.basicProcessing();
-        require(runtime!=null,"registered source Mixer runtime missing "+source.id());
         var player=B02CraftingResultSelectionGameTests.realPlayer(helper);
         player.setGameMode(GameType.SURVIVAL);
         player.getAbilities().instabuild=false;
+        verifyPlaced(helper,source,32,4,player,relative);
+    }
+
+    public static void verifyPlacedMechanicalMixer(GameTestHelper helper,int id,int nominal,int parallel,
+            ServerPlayer player,BlockPos relative) {
+        verifyPlaced(helper,new Source(id,StarterEnergyTypes.KINETIC_ROTATION,10000),nominal,parallel,player,relative);
+    }
+
+    private static void verifyPlaced(GameTestHelper helper,Source source,int nominal,int parallel,
+            ServerPlayer player,BlockPos relative) {
+        var level=helper.getLevel();var pos=helper.absolutePos(relative);
+        var host=MachineBlockEntities.machine(helper,relative);
+        var runtime=host.basicProcessing();
+        require(host.entry().legacyId()==source.id()&&runtime!=null&&!player.getAbilities().instabuild,
+            "registered source Mixer runtime missing "+source.id());
         var pearl=MaterialFormStacks.create(MaterialId.gt6Modern("ender_pearl"),"dust",1);
         var blaze=new ItemStack(Items.BLAZE_POWDER);
         var output=MaterialFormStacks.create(MaterialId.gt6Modern("ender_eye"),"dust",1);
@@ -71,22 +84,22 @@ public final class B02MixerPaidRuntimeDiagnosticGameTests {
         var recipe=UniversalProcessingRecipeManager.instance().index(reg)
             .findMachineDriven(RecipeMapId.gt6Modern("mixer"),0,
                 List.of(adapter.toRecipeInput(pearl,reg).orElseThrow(),adapter.toRecipeInput(blaze,reg).orElseThrow()),
-                List.of(),64).orElseThrow(()->new GameTestAssertException("actual source L889 recipe missing")).recipe();
+                List.of(),nominal*2L).orElseThrow(()->new GameTestAssertException("actual source L889 recipe missing")).recipe();
         require(recipe.id().equals(RECIPE)&&recipe.durationTicks()==16&&recipe.energy().unitsPerTick()==16
             &&recipe.itemInputs().size()==2&&recipe.itemOutputs().size()==1
             &&recipe.outputChances().equals(List.of(10000))&&ItemStack.matches(output,adapter.toMinecraftOutput(recipe.itemOutputs().getFirst(),reg)),
             "actual loaded source L889 contract changed");
-        // Source MultiTileEntityBasicMachine L767-768: min energy equals the source rate,
-        // max progress scales one recipe's raw energy by 10000/efficiency. No overclock
-        // applies here because the source 16 RU/EU rate equals the 32-tier input minimum.
+        // Current D130 raw plan scales one recipe's work by 10000/efficiency.
+        // For 32-tier the source rate also equals the input minimum; higher-tier
+        // witnesses do not claim the legacy implicit overclock behavior.
         long raw=Math.multiplyExact(recipe.durationTicks(),recipe.energy().unitsPerTick());
         long expectedWork=Math.floorDiv(Math.addExact(Math.multiplyExact(raw,10000L),source.efficiency()-1),source.efficiency());
         long expectedDuration=expectedWork/recipe.energy().unitsPerTick();
         require(expectedWork%recipe.energy().unitsPerTick()==0,"source exact efficiency fixture");
         var config=runtime.config();
         require(config.recipeMapId().equals(RecipeMapId.gt6Modern("mixer"))&&config.acceptedEnergyType().equals(source.energy())
-            &&config.minimumInputUnits()==16&&config.recommendedInputUnits()==32&&config.maximumInputUnits()==64
-            &&config.efficiencyBasisPoints()==source.efficiency()&&config.parallelLimit()==4&&config.parallelDuration(),
+            &&config.minimumInputUnits()==nominal/2&&config.recommendedInputUnits()==nominal&&config.maximumInputUnits()==nominal*2
+            &&config.efficiencyBasisPoints()==source.efficiency()&&config.parallelLimit()==parallel&&config.parallelDuration(),
             "source Mixer hardware contract changed "+source.id());
 
         var port=level.getCapability(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,pos,Direction.DOWN);
@@ -95,7 +108,7 @@ public final class B02MixerPaidRuntimeDiagnosticGameTests {
             require(level.getCapability(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,pos,side)==null,"wrong energy face "+side);
         var wrongEnergy=source.energy().equals(StarterEnergyTypes.ELECTRICITY)
             ? StarterEnergyTypes.KINETIC_ROTATION : StarterEnergyTypes.ELECTRICITY;
-        require(port.receive(new EnergyPacket(wrongEnergy,32,1),false).acceptedPackets()==0
+        require(port.receive(new EnergyPacket(wrongEnergy,nominal,1),false).acceptedPackets()==0
             &&port.receive(new EnergyPacket(source.energy(),1,1),false).acceptedPackets()==0
             &&runtime.energyBuffer().storedUnits()==0,"wrong family/undersized actual packet debited");
 
@@ -147,9 +160,9 @@ public final class B02MixerPaidRuntimeDiagnosticGameTests {
                 &&active.progressTicks()-lastProgress[0]<=now-lastTick[0],"source progression exceeded natural host ticks");
             lastProgress[0]=active.progressTicks();lastTick[0]=now;
             if(paid[0]<expectedWork&&runtime.energyBuffer().storedUnits()<recipe.energy().unitsPerTick()){
-                var accepted=port.receive(new EnergyPacket(source.energy(),32,1),false);
+                var accepted=port.receive(new EnergyPacket(source.energy(),nominal,1),false);
                 require(accepted.acceptedPackets()==1&&!accepted.overcharged(),"legitimate actual source packet rejected");
-                paid[0]+=32;
+                paid[0]+=nominal;
             }
             require(false,"waiting actual source Mixer output");
         }).thenExecute(()->{
