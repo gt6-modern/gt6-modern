@@ -20,6 +20,7 @@ import org.gt6modern.core.energy.EnergyTypeId;
 import org.gt6modern.core.energy.StarterEnergyTypes;
 import org.gt6modern.core.machine.EnergyConverterLogic;
 import org.gt6modern.core.machine.ElectricHeaterActivity;
+import org.gt6modern.core.machine.ElectricEngineLogic;
 import org.gt6modern.core.machine.MachineCatalogEntry;
 import org.gt6modern.neoforge.energy.Gt6EnergyCapabilities;
 import org.gt6modern.neoforge.energy.Gt6EnergyHandler;
@@ -45,7 +46,8 @@ import org.gt6modern.neoforge.registration.Gt6BlockEntities;
  * Rotation Engine (RU→KU V[i]→V[i]/2) and Transformer Gearbox (RU→RU V[i]→V[i-1]).
  * The electric electromagnet uses the existing supplemental MU receiver identity:
  * four non-axis input sides, positive front and negative opposite output, with
- * one source waste drain per conversion pass.</p>
+ * one source waste drain per conversion pass. Electric engines use their own
+ * rear-only paid single-pulse piston cycle instead of the generic conversion.</p>
  */
 public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
     private static final String DATA = "gt6modern_energy_converter";
@@ -57,6 +59,10 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
     private final EnergyConverterLogic logic;
     private final boolean electricHeater;
     private final boolean bipolarMagnet;
+    private final boolean electricEngine;
+    private ElectricEngineLogic.State engineState = ElectricEngineLogic.initial();
+    private boolean engineEmitting;
+    private long engineTimer;
     private long heaterActivityHistory;
     private long storage;
     private int mode;
@@ -78,6 +84,7 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
         params = paramsFor(entry);
         electricHeater = ElectricHeaterActivity.supports(entry.legacyId(), entry.legacyClass());
         bipolarMagnet = isElectricElectromagnet(entry);
+        electricEngine = isElectricEngine(entry);
         if (params == null) {
             throw new IllegalArgumentException("not a packet-to-packet converter: " + entry.legacyClass()
                 + " " + entry.legacyId());
@@ -105,6 +112,11 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
     private static boolean isElectricElectromagnet(MachineCatalogEntry entry) {
         return entry.legacyClass().equals("MultiTileEntityMagnetElectric")
             && entry.legacyId() >= 10031 && entry.legacyId() <= 10035;
+    }
+
+    private static boolean isElectricEngine(MachineCatalogEntry entry) {
+        return entry.legacyClass().equals("MultiTileEntityEngineElectric")
+            && entry.legacyId() >= 10011 && entry.legacyId() <= 10015;
     }
 
     /** Per-legacy registration tables (Loader_MultiTileEntities pinned 3703e403). */
@@ -230,8 +242,10 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
      * Native packet receiver boundary: input family on every side but FRONT
      * (legacy {@code isInput: aSide != mFacing}); FRONT emits only.
      * Electric bipolar magnets instead emit on both faces of the facing axis.
+     * Electric engines accept from the rear only.
      */
     public Gt6EnergyHandler nativeEnergyHandler(Direction side) {
+        if (electricEngine && side != getBlockState().getValue(BlockStateProperties.FACING).getOpposite()) return null;
         if (side != null && !connectionAllowed(side)) return null;
         return new Gt6EnergyHandler() {
             @Override
@@ -243,6 +257,7 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
             public EnergyReception receive(EnergyPacket packet, boolean simulate) {
                 Direction facing = getBlockState().getValue(BlockStateProperties.FACING);
                 if (level == null || level.isClientSide || side == null || side == facing
+                    || (electricEngine && side != facing.getOpposite())
                     || (bipolarMagnet && side == facing.getOpposite()) || !connectionAllowed(side)
                     || !packet.energyType().equals(params.inType())) {
                     return new EnergyReception(0, storage, false);
@@ -262,6 +277,9 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
         if (stopped) return new EnergyReception(0, storage, false);
         long size = packet.absoluteSize();
         long amount = packet.packetCount();
+        // Electric Engine inherits TileEntityBase01Root.doEnergyInjection:
+        // a legal rear subminimum offer reports consumed without storing charge.
+        if (electricEngine && size < params.inRec() / 2) return new EnergyReception(amount, storage, false);
         if (size > params.inRec() * 2) {
             // TileEntityBase10EnergyConverter.overload: 100 tolerated strikes dump the
             // capacitor; afterwards the machine breaks. The probe reports the offer consumed.
@@ -293,6 +311,10 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
         if (level.isClientSide) return;
         converter.refreshAttachmentHostState(level, pos);
         converter.refreshMachineControl();
+        if (converter.electricEngine) {
+            converter.tickElectricEngine(level, pos, blockState.getValue(BlockStateProperties.FACING));
+            return;
+        }
         long before = converter.storage;
         EnergyConverterLogic.ConversionResult result =
             converter.logic.convert(converter.storage, converter.mode, level.getGameTime());
@@ -330,6 +352,22 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
         }
     }
 
+    private void tickElectricEngine(Level level, BlockPos pos, Direction facing) {
+        // Source TileEntityBase02AdjacentTEBuffer timer starts at zero on creation/load
+        // and increments before the natural engine pass; it is not persisted.
+        var pulse = ElectricEngineLogic.tick(engineState, storage, params.inRec(), params.outRec(), ++engineTimer);
+        long delivered = pulse.signedOutput() != 0
+            ? emitPackets(level, pos, facing, pulse.signedOutput()) : 0;
+        boolean emitting = delivered > 0;
+        boolean changed = !engineState.equals(pulse.state()) || storage != pulse.remainingEnergy()
+            || engineEmitting != emitting;
+        engineState = pulse.state();
+        storage = pulse.remainingEnergy();
+        engineEmitting = emitting;
+        if (emitting) totalEmittedUnits += delivered * Math.abs(pulse.signedOutput());
+        if (changed || emitting) setChanged();
+    }
+
     private long emitPackets(Level level, BlockPos pos, Direction side, long signedOutput) {
         Gt6EnergyHandler receiver = connectionAllowed(side) ? level.getCapability(
             Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY, pos.relative(side), side.getOpposite()
@@ -355,6 +393,12 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
         data.putInt("overload_strikes", overloadStrikes);
         data.putLong("total_emitted", totalEmittedUnits);
         if (electricHeater) data.putLong("heater_activity_history", heaterActivityHistory);
+        if (electricEngine) {
+            data.putInt("engine_source_state", engineState.sourceMode());
+            data.putInt("engine_piston", engineState.piston());
+            data.putBoolean("engine_active", engineState.active());
+            data.putBoolean("engine_emitting", engineEmitting);
+        }
         tag.put(DATA, data);
     }
 
@@ -391,6 +435,11 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
                 overloadStrikes = parsed.overloadStrikes;
                 totalEmittedUnits = parsed.totalEmitted;
                 if (electricHeater) heaterActivityHistory = parsed.heaterHistory;
+                if (electricEngine) {
+                    engineState = parsed.engineState;
+                    engineEmitting = parsed.engineEmitting;
+                    engineTimer = 0;
+                }
                 committed = true;
                 return;
             }
@@ -408,6 +457,11 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
                     overloadStrikes = 0;
                     totalEmittedUnits = 0;
                     if (electricHeater) heaterActivityHistory = 0;
+                    if (electricEngine) {
+                        engineState = ElectricEngineLogic.initial();
+                        engineEmitting = false;
+                        engineTimer = 0;
+                    }
                     setChanged();
                     committed = true;
                 } else if (legacy.present()) {
@@ -424,7 +478,7 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
         }
     }
     private record Parsed(long storage, int mode, boolean stopped, int overloadStrikes, long totalEmitted,
-                          long heaterHistory) {
+                          long heaterHistory, ElectricEngineLogic.State engineState, boolean engineEmitting) {
     }
 
     /**
@@ -466,7 +520,23 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
         if (boundHeater && raw.contains("heater_activity_history")
             && !raw.contains("heater_activity_history", Tag.TAG_LONG)) return null;
         long heaterHistory = boundHeater ? raw.getLong("heater_activity_history") : 0;
+        // Engine state belongs only to a complete, current identity-bound payload.
+        // Old generic mode is preserved but is not the source engine's 0–31 state.
+        var engine = ElectricEngineLogic.initial();
+        boolean emitting = false;
+        boolean boundEngine = electricEngine && raw.contains("schema_version", Tag.TAG_INT);
+        if (boundEngine && (raw.contains("engine_source_state") || raw.contains("engine_piston")
+            || raw.contains("engine_active") || raw.contains("engine_emitting"))) {
+            if (!raw.contains("engine_source_state", Tag.TAG_INT) || !raw.contains("engine_piston", Tag.TAG_INT)
+                || !raw.contains("engine_active", Tag.TAG_BYTE) || !raw.contains("engine_emitting", Tag.TAG_BYTE)) return null;
+            int sourceState = raw.getInt("engine_source_state"), piston = raw.getInt("engine_piston");
+            byte active = raw.getByte("engine_active"), emitted = raw.getByte("engine_emitting");
+            if (sourceState < 0 || sourceState > 31 || piston < 0 || piston > 3
+                || (active != 0 && active != 1) || (emitted != 0 && emitted != 1)) return null;
+            engine = new ElectricEngineLogic.State(sourceState, piston, active == 1);
+            emitting = emitted == 1;
+        }
         return new Parsed(storage, mode, raw.getBoolean("stopped"),
-            overloadStrikes, totalEmitted, heaterHistory);
+            overloadStrikes, totalEmitted, heaterHistory, engine, emitting);
     }
 }
