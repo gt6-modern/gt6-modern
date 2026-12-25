@@ -4316,3 +4316,18 @@ The texel PNG bytes differ from the legacy PNG bytes; the contract is pixel iden
 - `wooden_arrow`: `layer0` = `gt6modern:item/material_family/arrowgtwood_v1` (from legacy `materialicons/BRICK/arrowGtWood.png`, already PXL-locked), `layer1` = `gt6modern:item/material_family/arrowgtwood_overlay_v1` (legacy `arrowGtWood_OVERLAY.png`). No new file.
 - `plastic_arrow`: `layer0` = `arrowgtplastic_v1`, `layer1` = `arrowgtplastic_overlay_v1` (legacy `arrowGtPlastic[_OVERLAY].png`). No new file.
 - `potion_arrow`: `layer0` = `minecraft:item/spectral_arrow` — declared vanilla placeholder; legacy had no standalone potion-arrow item icon. Replacement is a follow-up when dedicated potion-overlay art is approved.
+
+## B10 bale iconsets consume the already-imported standalone crop/grass art (D203, 2026-12-25)
+
+No file is added, copied or modified by this stage. `bale_crop` and `bale_grass` previously drew
+`minecraft:block/stone`; their generated models now reference the already-imported set under
+`neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/standalone/iconsets/`:
+
+- `bale_crop` (`BlockBaleCrop.java:32`, `Textures.BlockIcons.BALES_CROP`): `rye_top|side.png`, `oat_top|side.png`, `barley_top|side.png`, `rice_top|side.png`.
+- `bale_grass` (`BlockBaleGrass.java:43`, `Textures.BlockIcons.BALES_GRASS`): `grass_top|side.png` (fresh, variant 0), `grass_top|side_dry.png` (1), `grass_top|side_moldy.png` (2), `grass_top|side_rotten.png` (3).
+
+The variant → `(top, side)` order is the legacy `Textures.java:190-208` array order; `BlockBaseBale.java:53,60`
+picks the top icon for the two pillar ends and the side icon for the four sides, which the generated
+`cube_column` / `cube_column_horizontal` models reproduce. All files were already imported unmodified from
+`GregTech6/gregtech6@3703e40308c8c030763fd6297dea8b210d2a77b1` `assets/gregtech/textures/blocks/iconsets/`
+(CC0 1.0 `LICENSE.assets`) and are PXL-locked; the material `arrowgtwood`/`arrowgtplastic` textures are unrelated.

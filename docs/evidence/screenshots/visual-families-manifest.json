@@ -6,9 +6,9 @@
   "captureCommand": "bash qa/run-visual-qa.sh   # Linux + Xvfb lane; iterates .families[].representative and captures t127h-family-<family>.png per family",
   "skipped": [],
   "captureAttestation": {
-    "commit": "1dd30b9f7102780f96b4945dc270679e1aaff6fe",
+    "commit": "b069aa1e05773563a76eaf9a77cdc38e846ecbe6",
     "recordedFamilies": 8,
-    "capturedFamilies": 7
+    "capturedFamilies": 8
   },
   "families": [
     {
@@ -80,8 +80,8 @@
       "representative": "bale_crop",
       "blockstate": "assets/gt6modern/blockstates/bale_crop.json",
       "members": 24,
-      "screenshot": null,
-      "status": "pending-real-client"
+      "screenshot": "t127h-family-rotatable-pillar.png",
+      "status": "captured"
     },
     {
       "family": "single-variant",
