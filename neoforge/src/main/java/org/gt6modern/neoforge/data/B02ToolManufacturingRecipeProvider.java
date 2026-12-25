@@ -166,7 +166,7 @@ public final class B02ToolManufacturingRecipeProvider implements DataProvider {
         tachometerKeys.add("C", binding(redstone));
         tachometer.add("key", tachometerKeys);
         tachometer.add("result", result("gt6modern:standalone_multi_item_random_tools_10004"));
-        return CompletableFuture.allOf(buzzsawAndLaserWelderRecipes(cache), stainlessMachineCasingRecipe(cache), stainlessBathRecipe(cache), wFamilyCrucibleRecipe(cache), carbonCrucibleRecipe(cache), lvNanofabRecipe(cache), wFamilyMoldRecipe(cache), copperCircuitWiringRecipe(cache), bronzePressRecipe(cache), bronzeCrusherRecipe(cache), lvSteelOvenRecipe(cache), bronzeLatheAndSifterRecipes(cache), sluiceAndCentrifugeRecipes(cache, false), sluiceAndCentrifugeRecipes(cache, true), bronzeShredderRecipe(cache), formingCompressorRecipe(cache, false), formingRollingVariants(cache, false), steelFormingRecipes(cache), steelOreWoodRecipes(cache), titaniumCoreRecipes(cache), titaniumFinishingWashRecipes(cache), sandingAndPressureWashingRecipes(cache, false), sandingAndPressureWashingRecipes(cache, true), formingRollingMillRecipe(cache, false), lvLaserEngraverRecipe(cache), mvLaserEngraverRecipes(cache), mvExtruderRecipes(cache), lvLowHeatExtruderRecipe(cache), formingWiremillRecipe(cache, false), lvCannerRecipe(cache), boilerRecipes(cache), brickBurningBoxRecipe(cache), metalBurningBoxRecipes(cache), liquidBurningBoxRecipes(cache), hotFluidGeneratorRecipes(cache), liquidMotorRecipes(cache), leadTableRecipes(cache), electricalRecipes(cache), thermometerRecipe(cache), mortarRecipes(cache), save(cache, "handheld_tachometer", tachometer), save(cache, "stone_hardhammer", stone),
+        return CompletableFuture.allOf(buzzsawAndLaserWelderRecipes(cache), stainlessMachineCasingRecipe(cache), stainlessBathRecipe(cache), wFamilyCrucibleRecipe(cache), carbonCrucibleRecipe(cache), lvNanofabRecipe(cache), wFamilyMoldRecipe(cache), copperCircuitWiringRecipe(cache), bronzePressRecipe(cache), bronzeCrusherRecipe(cache), lvSteelOvenRecipe(cache), bronzeLatheAndSifterRecipes(cache), sluiceAndCentrifugeRecipes(cache, false), sluiceAndCentrifugeRecipes(cache, true), bronzeShredderRecipe(cache), formingCompressorRecipe(cache, false), formingRollingVariants(cache, false), steelFormingRecipes(cache), steelOreWoodRecipes(cache), fixedCoreTierRecipes(cache,"titanium",0), fixedCoreTierRecipes(cache,"tungstensteel",1), titaniumFinishingWashRecipes(cache), sandingAndPressureWashingRecipes(cache, false), sandingAndPressureWashingRecipes(cache, true), formingRollingMillRecipe(cache, false), lvLaserEngraverRecipe(cache), mvLaserEngraverRecipes(cache), mvExtruderRecipes(cache), lvLowHeatExtruderRecipe(cache), formingWiremillRecipe(cache, false), lvCannerRecipe(cache), boilerRecipes(cache), brickBurningBoxRecipe(cache), metalBurningBoxRecipes(cache), liquidBurningBoxRecipes(cache), hotFluidGeneratorRecipes(cache), liquidMotorRecipes(cache), leadTableRecipes(cache), electricalRecipes(cache), thermometerRecipe(cache), mortarRecipes(cache), save(cache, "handheld_tachometer", tachometer), save(cache, "stone_hardhammer", stone),
             save(cache, "iron_hammer_head", head), save(cache, "iron_hardhammer", iron),
             save(cache, "stone_anvil", anvil), save(cache, "flint_knife", knife),
             save(cache, "iron_file_head", fileHead), save(cache, "iron_file", file),
@@ -785,31 +785,31 @@ public final class B02ToolManufacturingRecipeProvider implements DataProvider {
         return coreTierRecipe(cache,"steel",name,id,line,pattern,parts,diamondKey,diamond);
     }
 
-    private CompletableFuture<?> titaniumCoreRecipes(CachedOutput cache) {
+    private CompletableFuture<?> fixedCoreTierRecipes(CachedOutput cache,String tier,int offset) {
         var diamondGems=sourceMaterialFamily("Diamond","gem").getAsJsonArray("ingredient");
         diamondGems.add(item("minecraft:diamond").get("ingredient"));
         return CompletableFuture.allOf(
-            coreTierRecipe(cache,"titanium","shredder",20013,1296,List.of("GDG","hMw"),
+            coreTierRecipe(cache,tier,"shredder",20013+offset,1296+offset,List.of("GDG","hMw"),
                 List.of("G:gear_gt","M:casing_machine_double"),"D",sourceMaterialFamily("Diamond","plate_gem")),
-            coreTierRecipe(cache,"titanium","crusher",20023,1302,List.of("DMD","hSw"),
+            coreTierRecipe(cache,tier,"crusher",20023+offset,1302+offset,List.of("DMD","hSw"),
                 List.of("M:casing_machine_double","S:spring"),"D",binding(diamondGems)),
-            coreTierRecipe(cache,"titanium","lathe",20043,1308,List.of("TDS","dMG"),
+            coreTierRecipe(cache,tier,"lathe",20043+offset,1308+offset,List.of("TDS","dMG"),
                 List.of("T:screw","S:gear_gt_small","M:casing_machine_double","G:gear_gt"),"D",sourceMaterialFamily("Diamond","plate_gem_tiny")),
-            coreTierRecipe(cache,"titanium","sifter",20053,1314,List.of("WxW","RMR","SwS"),
+            coreTierRecipe(cache,tier,"sifter",20053+offset,1314+offset,List.of("WxW","RMR","SwS"),
                 List.of("W:wire_fine","R:stick","M:casing_machine_double","S:spring"),null,null),
-            coreTierRecipe(cache,"titanium","buzzsaw",20063,1320,List.of("DGS","wMS"),
+            coreTierRecipe(cache,tier,"buzzsaw",20063+offset,1320+offset,List.of("DGS","wMS"),
                 List.of("S:gear_gt_small","M:casing_machine_double","G:tool_head_buzz_saw"),"D",sourceMaterialFamily("Diamond","dust")),
-            coreTierRecipe(cache,"titanium","compressor",20103,1345,List.of("PPR","wMS"),
+            coreTierRecipe(cache,tier,"compressor",20103+offset,1345+offset,List.of("PPR","wMS"),
                 List.of("P:plate_quintuple","R:stick","M:casing_machine_double","S:spring"),null,null),
-            coreTierRecipe(cache,"titanium","rolling_mill",20113,1351,List.of("Gh","M ","Gw"),
+            coreTierRecipe(cache,tier,"rolling_mill",20113+offset,1351+offset,List.of("Gh","M ","Gw"),
                 List.of("G:gear_gt","M:casing_machine_double"),null,null),
-            coreTierRecipe(cache,"titanium","roll_bender",20123,1357,List.of("wS ","GMG"," Sh"),
+            coreTierRecipe(cache,tier,"roll_bender",20123+offset,1357+offset,List.of("wS ","GMG"," Sh"),
                 List.of("G:gear_gt","S:gear_gt_small","M:casing_machine_double"),null,null),
-            coreTierRecipe(cache,"titanium","roll_former",20133,1363,List.of("wG ","GMG"," Gh"),
+            coreTierRecipe(cache,tier,"roll_former",20133+offset,1363+offset,List.of("wG ","GMG"," Gh"),
                 List.of("G:gear_gt","M:casing_machine_double"),null,null),
-            coreTierRecipe(cache,"titanium","cluster_mill",20143,1369,List.of("SSS","wGh","SMS"),
+            coreTierRecipe(cache,tier,"cluster_mill",20143+offset,1369+offset,List.of("SSS","wGh","SMS"),
                 List.of("G:gear_gt","S:gear_gt_small","M:casing_machine_quadruple"),null,null),
-            coreTierRecipe(cache,"titanium","wiremill",20153,1375,List.of("SGS","wMh"),
+            coreTierRecipe(cache,tier,"wiremill",20153+offset,1375+offset,List.of("SGS","wMh"),
                 List.of("G:gear_gt","S:gear_gt_small","M:casing_machine"),null,null));
     }
 
