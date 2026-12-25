@@ -50,7 +50,7 @@ The advanced-manufacturing scope draft prepared on branch `agent/dot/b02-advance
 | B07 多方块工业 | GATED | — | — | 尚未认领；拥有公共形成/part API | B02/B03/B04 接口及所需 B05 共享化学 map | 2026-10-03 |
 | B08 核反应堆 | GATED | — | — | 尚未认领；核心/棒/中子/热/冷却/蒸汽同包 | B03/B04 热与流体端点；仅复用 B07 适用结构，不借通用壳宣告实现 | 2026-10-03 |
 | B09 实体战利品与地牢 | GATED | — | — | 尚未认领；保留 #360 新成果 | B01/B02 世界获取和交互接口；具体房间按所用 B03/B04/B07 机器解锁 | 2026-10-03 |
-| B10 公共材质呈现与文本 | ACTIVE | huangsijun17 (dsh-captain) | `agent/captain/b10-asset-naming` / `8ee71ec23a19d7d2668d702bf823a1ae2e50884f` | 当前允许写入范围与共享入口占用已迁出：[看板行单元格原文](windows/B10-board-cell.md)；阶段窗口与精确路径见 [windows/B10.md](windows/B10-board-cell.md) *(窗口全文未单独登记，见 board-cell 与第 37 行说明)* | 全面呈现待 B00 注册/资源合同稳定；#368 随本包闭合，不另开任务；先提交本认领并同步 main 再写代码 | 2026-10-03 |
+| B10 公共材质呈现与文本 | ACTIVE | huangsijun17 (dsh-captain) | `agent/captain/b10-asset-naming` / `8ee71ec23a19d7d2668d702bf823a1ae2e50884f` | 当前允许写入范围与共享入口占用已迁出：[看板行单元格原文](windows/B10-board-cell.md)；阶段窗口与精确路径见 [windows/B10.md](windows/B10.md)。最新阶段（2026-12-22，D201）：青铜粉碎机 20021–20024 壳族接入已导入的 `machine/crusher` 美术并保留物品显示变换，精确写入范围与验收见 [windows/B10.md](windows/B10.md)；不改注册/运行时时序/其他行与整包状态。 | 全面呈现待 B00 注册/资源合同稳定；#368 随本包闭合（已 CLOSED/COMPLETED），不另开任务；#367/#369 已闭合；最新阶段为接线增量，不声明 B10 整包完成 | 2026-12-22 |
 | B11 本体集成和 Phase 12 完成 | GATED | — | — | 尚未认领；聚合账本在显式交接前由 B00 暂管；真实多人验收独立归 MP01 | B00–B10 全部 COMPLETE_ON_MAIN；同一候选适用集成验收，不以 MP01 完成为前置 | 2026-10-18 |
 | B12 可选模组兼容 | GATED | — | — | 尚未认领；只做明确选定的外部兼容 | B11 完成并确认本次兼容集合；不是本体必做分母 | 2026-10-03 |
 | B13 1.0 发布加固 | GATED | — | — | 尚未认领 | B11 完成；若发布含 B12，所选兼容同时通过；最终发布消费适用 MP01 证据，非多人加固可先开展 | 2026-10-18 |

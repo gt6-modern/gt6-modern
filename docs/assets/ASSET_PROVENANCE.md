@@ -4276,3 +4276,19 @@ need a tint mask with no colour source. Owner decision 2026-12-19: dedicated art
 
 Licence: AGPL-3.0-or-later as part of this repository; no third-party pixels. Used only by
 `gt6modern:dungeon_safe` (`DungeonSafeAssetsProvider`, model `gt6modern:block/dungeon_safe`).
+
+## B10 Crusher catalog shells 20021–20024 reuse the imported `machine/crusher` art (D201, 2026-12-22)
+
+No file is added, copied or modified by this stage. The four `MultiTileEntityBasicMachine` rows
+20021–20024 (`Loader_MultiTileEntities.java:1300-1303`, `NBT_TEXTURE "crusher"`) previously emitted
+the `minecraft:block/iron_block` placeholder because the art was attributed only to the dedicated
+T111 `kinetic_crusher` block. The generated block models and blockstates for these four rows now
+reference the already-imported set recorded in the table above:
+
+- `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/crusher/{colored,overlay,overlay_active,overlay_running}/{back,bottom,front,left,right,top}.png` and both `.png.mcmeta` sidecars (24 PNGs + 2 sidecars), byte-identical to
+  `legacy-reference/src/main/resources/assets/gregtech/textures/blocks/machines/basicmachines/crusher/…` at the pinned commit `3703e40308c8c030763fd6297dea8b210d2a77b1` (re-verified by SHA-256 for this stage), CC0 1.0 (`LICENSE.assets`).
+- Consumed by `gt6modern:machine/basic_processing/20021`–`20024`: idle model `colored/*` + `overlay/*`,
+  active model `colored/*` + `overlay_active/*` (animated front strip via the existing `.mcmeta`),
+  particle `colored/front`. `overlay_running` stays packaged but is not referenced by these rows
+  (D145 has two presentation states). Originals are PXL-locked in `neoforge/src/main/pxl/block/machine/crusher/`.
+- The dedicated `kinetic_crusher` models (`MachineStateModelProvider`) and their provenance are unchanged.
