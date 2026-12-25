@@ -37,9 +37,6 @@ class DedicatedEnergyBlockAssetsTest {
     private static final List<String> FACINGS =
         List.of("north", "south", "west", "east", "up", "down");
 
-    private static final List<String> GENERIC_CLASSES = List.of(
-        "MultiTileEntityMagnetElectric");
-
     private JsonObject readState(String namespace, String path) throws Exception {
         Path file = output.resolve("assets").resolve(namespace).resolve("blockstates").resolve(path + ".json");
         assertTrue(Files.exists(file), "Missing generated blockstate " + file);
@@ -167,27 +164,27 @@ class DedicatedEnergyBlockAssetsTest {
         assertEquals(39, passiveCount, "passive battery/cell catalog identity count");
     }
 
-    @Test void genericAndBasicOutputsUnchanged() throws Exception {
+    @Test void electromagnetUsesSixFacingsAndBasicOutputUnchanged() throws Exception {
         new MachineBlockAssetsProvider(new PackOutput(output)).run(CachedOutput.NO_CACHE).join();
 
-        int genericCount = 0;
+        int magnetCount = 0;
         for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
             if (Gt6Blocks.isTreeHole(entry) || Gt6Blocks.isSapBag(entry)) continue;
             if (!Gt6Blocks.ownsItsCatalogShell(entry)) continue; // D188 / #496, #485
-            if (!GENERIC_CLASSES.contains(entry.legacyClass())) continue;
-            genericCount++;
+            if (!entry.legacyClass().equals("MultiTileEntityMagnetElectric")) continue;
+            magnetCount++;
+            assertTrue(entry.legacyId() >= 10031 && entry.legacyId() <= 10035);
             String path = entry.id().path();
-            JsonObject generated = readState(entry.id().namespace(), path);
-            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(entry.id().namespace(), path);
-            assertEquals(MachineBlockAssetsProvider.facingMachineStateBlockstateJson(id), generated,
-                path + " generic facing+machine_state shape drift");
-            JsonObject variants = generated.getAsJsonObject("variants");
-            assertEquals(8, variants.size(), path + " should keep four facings x idle/active");
-            for (String key : variants.keySet()) {
-                assertModelResolves(path, variants.getAsJsonObject(key).get("model").getAsString());
-            }
+            var host = registeredBlock(entry);
+            var state = readState(entry.id().namespace(), path);
+            assertInstanceOf(EnergyConverterBlock.class, host);
+            assertHostFacingOnly(host);
+            assertSixFacingOnly(path, state);
+            assertHostMatchesVariants(host, state);
+            // Existing source activity artwork remains generated for future presentation.
+            assertModelResolves(path, "gt6modern:block/" + path + "_active");
         }
-        assertEquals(5, genericCount, "generic electromagnet catalog identity count");
+        assertEquals(5, magnetCount, "dedicated electromagnet catalog identity count");
 
         MachineCatalogEntry basic = null;
         for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
