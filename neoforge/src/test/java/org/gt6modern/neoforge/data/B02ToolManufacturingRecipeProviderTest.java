@@ -907,10 +907,18 @@ class B02ToolManufacturingRecipeProviderTest {
     }
 
     @Test void fourTitaniumFinishingWashMachinesKeepExactSourceShapesAndPaidBindings(@TempDir Path root) throws Exception {
+        verifyFinishingWashMachines(root,"titanium","steel",0,26163);
+    }
+
+    @Test void fourTungstensteelFinishingWashMachinesKeepExactSourceShapesAndPaidBindings(@TempDir Path root) throws Exception {
+        verifyFinishingWashMachines(root,"tungstensteel","titanium",1,26164);
+    }
+
+    private static void verifyFinishingWashMachines(Path root,String tier,String previous,int offset,int pipeId) throws Exception {
         new B02ToolManufacturingRecipeProvider(new PackOutput(root)).run(CachedOutput.NO_CACHE).join();
         var folder=root.resolve("data/gt6modern/recipe/b02");
-        int[] ids={20083,20293,20513,20553};
-        int[] lines={1332,1466,1591,1617};
+        int[] ids={20083+offset,20293+offset,20513+offset,20553+offset};
+        int[] lines={1332+offset,1466+offset,1591+offset,1617+offset};
         String[] names={"centrifuge","sluice","sanding_machine","pressure_washer"};
         var shapes=List.of(List.of("Gw","SM","Gh"),List.of("PPP","RGR","GMG"),
             List.of("SGS","XXX","wMh"),List.of("RPG","wMG"));
@@ -920,24 +928,36 @@ class B02ToolManufacturingRecipeProviderTest {
             java.util.Map.of("S","gear_gt_small","G","gear_gt","M","casing_machine_double"),
             java.util.Map.of("G","gear_gt_small","M","casing_machine"));
         for(int i=0;i<ids.length;i++){
-            var j=read(folder,"titanium_"+names[i]+"_"+ids[i]);
-            var steel=read(folder,"steel_"+names[i]+"_"+(ids[i]-1));
+            var j=read(folder,tier+"_"+names[i]+"_"+ids[i]);
+            var lower=read(folder,previous+"_"+names[i]+"_"+(ids[i]-1));
             assertEquals(shapes.get(i),rows(j));
             assertFalse(j.get("mirrored").getAsBoolean());
             assertEquals(Integer.toString(lines[i]),j.getAsJsonObject("source").get("legacyLines").getAsString());
             assertEquals("gt6modern:machine/basic_processing/"+ids[i],j.getAsJsonObject("result").get("id").getAsString());
             assertEquals(1,j.getAsJsonObject("result").get("count").getAsInt());
-            var keys=j.getAsJsonObject("key");var prior=steel.getAsJsonObject("key");
+            var keys=j.getAsJsonObject("key");var prior=lower.getAsJsonObject("key");
             assertEquals(prior.keySet(),keys.keySet());
             for(var key:keys.keySet()){
                 if(expected.get(i).containsKey(key)){
                     var part=keys.getAsJsonObject(key).getAsJsonObject("ingredient");
                     assertEquals("gt6modern:form_"+expected.get(i).get(key),part.get("items").getAsString());
-                    assertEquals("gt6modern:titanium",part.getAsJsonObject("components").get("gt6modern:material_id").getAsString());
-                }else if(ids[i]==20553 && key.equals("P")) {
-                    assertEquals("gt6modern:transport/fluid_pipe/26163",
+                    assertEquals("gt6modern:"+tier,part.getAsJsonObject("components").get("gt6modern:material_id").getAsString());
+                    if(offset==1)assertNotEquals(prior.get(key),keys.get(key),"wrong Ti component "+ids[i]+" "+key);
+                }else if(i==3 && key.equals("P")) {
+                    assertEquals("gt6modern:transport/fluid_pipe/"+pipeId,
                         keys.getAsJsonObject("P").getAsJsonObject("ingredient").get("item").getAsString());
-                }else assertEquals(prior.get(key),keys.get(key),"source tool/sandstone/StainlessSteel rotor changed "+ids[i]+" "+key);
+                    if(offset==1){
+                        assertNotEquals(prior.get(key),keys.get(key),"wrong Ti large pipe");
+                        assertNotEquals("gt6modern:transport/fluid_pipe/26144",
+                            keys.getAsJsonObject("P").getAsJsonObject("ingredient").get("item").getAsString());
+                    }
+                }else {
+                    assertEquals(prior.get(key),keys.get(key),"source tool/sandstone/StainlessSteel rotor changed "+ids[i]+" "+key);
+                    if(offset==1&&i==3&&key.equals("R")){
+                        var rotor=keys.getAsJsonObject("R").getAsJsonObject("ingredient");
+                        assertEquals("gt6modern:stainless_steel",rotor.getAsJsonObject("components").get("gt6modern:material_id").getAsString());
+                    }
+                }
             }
         }
     }
@@ -949,8 +969,8 @@ class B02ToolManufacturingRecipeProviderTest {
         List<Path> paths;
         try (var files = Files.walk(root)) { paths = files.filter(Files::isRegularFile).sorted().toList(); }
         // Includes the B02 machines, paid casings, source blades, and lenses.
-        assertEquals(264, paths.size());
-        assertEquals(125, paths.stream().filter(p -> p.startsWith(folder)).count());
+        assertEquals(268, paths.size());
+        assertEquals(129, paths.stream().filter(p -> p.startsWith(folder)).count());
         var before = new java.util.ArrayList<String>();
         for (var path : paths) before.add(Files.readString(path));
         var stone = read(folder, "stone_hardhammer");

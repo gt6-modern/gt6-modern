@@ -166,7 +166,7 @@ public final class B02ToolManufacturingRecipeProvider implements DataProvider {
         tachometerKeys.add("C", binding(redstone));
         tachometer.add("key", tachometerKeys);
         tachometer.add("result", result("gt6modern:standalone_multi_item_random_tools_10004"));
-        return CompletableFuture.allOf(buzzsawAndLaserWelderRecipes(cache), stainlessMachineCasingRecipe(cache), stainlessBathRecipe(cache), wFamilyCrucibleRecipe(cache), carbonCrucibleRecipe(cache), lvNanofabRecipe(cache), wFamilyMoldRecipe(cache), copperCircuitWiringRecipe(cache), bronzePressRecipe(cache), bronzeCrusherRecipe(cache), lvSteelOvenRecipe(cache), bronzeLatheAndSifterRecipes(cache), sluiceAndCentrifugeRecipes(cache, false), sluiceAndCentrifugeRecipes(cache, true), bronzeShredderRecipe(cache), formingCompressorRecipe(cache, false), formingRollingVariants(cache, false), steelFormingRecipes(cache), steelOreWoodRecipes(cache), fixedCoreTierRecipes(cache,"titanium",0), fixedCoreTierRecipes(cache,"tungstensteel",1), titaniumFinishingWashRecipes(cache), sandingAndPressureWashingRecipes(cache, false), sandingAndPressureWashingRecipes(cache, true), formingRollingMillRecipe(cache, false), lvLaserEngraverRecipe(cache), mvLaserEngraverRecipes(cache), mvExtruderRecipes(cache), lvLowHeatExtruderRecipe(cache), formingWiremillRecipe(cache, false), lvCannerRecipe(cache), boilerRecipes(cache), brickBurningBoxRecipe(cache), metalBurningBoxRecipes(cache), fluidFuelBurningBoxRecipes(cache,false), fluidFuelBurningBoxRecipes(cache,true), fluidBedBurningBoxRecipes(cache), hotFluidGeneratorRecipes(cache), liquidMotorRecipes(cache), leadTableRecipes(cache), electricalRecipes(cache), thermometerRecipe(cache), mortarRecipes(cache), save(cache, "handheld_tachometer", tachometer), save(cache, "stone_hardhammer", stone),
+        return CompletableFuture.allOf(buzzsawAndLaserWelderRecipes(cache), stainlessMachineCasingRecipe(cache), stainlessBathRecipe(cache), wFamilyCrucibleRecipe(cache), carbonCrucibleRecipe(cache), lvNanofabRecipe(cache), wFamilyMoldRecipe(cache), copperCircuitWiringRecipe(cache), bronzePressRecipe(cache), bronzeCrusherRecipe(cache), lvSteelOvenRecipe(cache), bronzeLatheAndSifterRecipes(cache), sluiceAndCentrifugeRecipes(cache, false), sluiceAndCentrifugeRecipes(cache, true), bronzeShredderRecipe(cache), formingCompressorRecipe(cache, false), formingRollingVariants(cache, false), steelFormingRecipes(cache), steelOreWoodRecipes(cache), fixedCoreTierRecipes(cache,"titanium",0), fixedCoreTierRecipes(cache,"tungstensteel",1), fixedFinishingWashRecipes(cache,"titanium",0,"pipe_large"), fixedFinishingWashRecipes(cache,"tungstensteel",1,"pipe_huge"), sandingAndPressureWashingRecipes(cache, false), sandingAndPressureWashingRecipes(cache, true), formingRollingMillRecipe(cache, false), lvLaserEngraverRecipe(cache), mvLaserEngraverRecipes(cache), mvExtruderRecipes(cache), lvLowHeatExtruderRecipe(cache), formingWiremillRecipe(cache, false), lvCannerRecipe(cache), boilerRecipes(cache), brickBurningBoxRecipe(cache), metalBurningBoxRecipes(cache), fluidFuelBurningBoxRecipes(cache,false), fluidFuelBurningBoxRecipes(cache,true), fluidBedBurningBoxRecipes(cache), hotFluidGeneratorRecipes(cache), liquidMotorRecipes(cache), leadTableRecipes(cache), electricalRecipes(cache), thermometerRecipe(cache), mortarRecipes(cache), save(cache, "handheld_tachometer", tachometer), save(cache, "stone_hardhammer", stone),
             save(cache, "iron_hammer_head", head), save(cache, "iron_hardhammer", iron),
             save(cache, "stone_anvil", anvil), save(cache, "flint_knife", knife),
             save(cache, "iron_file_head", fileHead), save(cache, "iron_file", file),
@@ -843,26 +843,26 @@ public final class B02ToolManufacturingRecipeProvider implements DataProvider {
                 List.of("G:gear_gt","S:gear_gt_small","M:casing_machine"),null,null));
     }
 
-    private CompletableFuture<?> titaniumFinishingWashRecipes(CachedOutput cache) {
-        var washer = shaped("src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java", 1617,
+    private CompletableFuture<?> fixedFinishingWashRecipes(CachedOutput cache,String tier,int offset,String pipeForm) {
+        var washer = shaped("src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java", 1617+offset,
             "MultiTileEntityBasicMachine", List.of("RPG", "wMG"), false);
         var keys = new JsonObject();
         keys.add("R", material("stainless_steel", "rotor"));
         keys.add("P", item(CatalogRecipeFormResolver.resolve(MaterialId.gt6Modern("stainless_steel"),
-            "pipe_large", 1).orElseThrow().itemId().toString()));
-        keys.add("G", material("titanium", "gear_gt_small"));
+            pipeForm, 1).orElseThrow().itemId().toString()));
+        keys.add("G", material(tier, "gear_gt_small"));
         keys.add("w", tool("craftingToolWrench"));
-        keys.add("M", material("titanium", "casing_machine"));
+        keys.add("M", material(tier, "casing_machine"));
         washer.add("key", keys);
-        washer.add("result", result("gt6modern:machine/basic_processing/20553"));
+        washer.add("result", result("gt6modern:machine/basic_processing/" + (20553+offset)));
         return CompletableFuture.allOf(
-            coreTierRecipe(cache,"titanium","centrifuge",20083,1332,List.of("Gw","SM","Gh"),
+            coreTierRecipe(cache,tier,"centrifuge",20083+offset,1332+offset,List.of("Gw","SM","Gh"),
                 List.of("M:casing_machine_double","G:gear_gt","S:stick_long"),null,null),
-            coreTierRecipe(cache,"titanium","sluice",20293,1466,List.of("PPP","RGR","GMG"),
+            coreTierRecipe(cache,tier,"sluice",20293+offset,1466+offset,List.of("PPP","RGR","GMG"),
                 List.of("M:casing_machine_double","R:rotor","G:gear_gt","P:plate_double"),null,null),
-            coreTierRecipe(cache,"titanium","sanding_machine",20513,1591,List.of("SGS","XXX","wMh"),
+            coreTierRecipe(cache,tier,"sanding_machine",20513+offset,1591+offset,List.of("SGS","XXX","wMh"),
                 List.of("M:casing_machine_double","S:gear_gt_small","G:gear_gt"),"X",tag("c:sandstone/blocks")),
-            save(cache, "titanium_pressure_washer_20553", washer));
+            save(cache, tier + "_pressure_washer_" + (20553+offset), washer));
     }
 
     private CompletableFuture<?> coreTierRecipe(CachedOutput cache,String tier,String name,int id,int line,
