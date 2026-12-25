@@ -141,7 +141,7 @@ public final class StarterItemModelProvider extends ItemModelProvider {
 
         // B10 / #416 follow-up: B09's five KEYS_CHEAP dungeon keys and three standalone
         // arrows were registered without any item model, so the real client logged
-        // "Unable to load model" for all eight (found by qa/run-visual-qa.sh on 2025-12-25).
+        // "Unable to load model" for all eight (found by qa/run-visual-qa.sh on 2026-12-25).
         // The keys use the exact legacy randomtools icons imported through PXL; the wooden
         // and plastic arrows use the already-imported material_family mask + overlay pair
         // for their shaft type. The potion arrow has no standalone item icon in legacy (legacy
