@@ -1321,3 +1321,7 @@ Exact 26 source definitions consume the reviewed 37 paired FM.FluidBed rows; act
 ## B03 liquid burning box source-paid assembly and obtained-host operation
 
 22 exact ordinary/dense source identities have survival paid workbench routes, original exact live liquid runtime preserved. [Actual native eight-case PASS](https://github.com/gt6-modern/gt6-modern/pull/917#issuecomment-8049259589) exercises 22 paid, 24 paid controls, 100 wrong grids plus four obtained-host diesel/heat conservation paths, old five tests re-run. [Stage report](../evidence/reports/B03-LIQUID-BURNING-BOX-ACQUISITION-2026-12-25.md) preserves earlier red fixture diagnosis and corrected exact source; not entire B03 or upstream fuel/MP01.
+
+## B02 TungstenSteel tier-four core source-paid stage
+
+All eleven source tier-four machines 20014/20024/20044/20054/20064/20104/20114/20124/20134/20144/20154 restore exact acquisition and real processing from actually obtained paid hosts. [Actual native 26-case result](https://github.com/gt6-modern/gt6-modern/pull/924#issuecomment-8051479256), [stage report](../evidence/reports/B02-TUNGSTENSTEEL-CORE-ACQUISITION-2026-12-25.md). No production runtime changes. Existing 13 Ti cases re-verified, no structural clone; fixture inputs do not prove upstream material, complete B02 or MP01.

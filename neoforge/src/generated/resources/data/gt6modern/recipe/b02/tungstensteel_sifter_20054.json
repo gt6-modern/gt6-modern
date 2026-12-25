@@ -1,0 +1,63 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "M": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:tungstensteel"
+        },
+        "items": "gt6modern:form_casing_machine_double"
+      }
+    },
+    "R": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:tungstensteel"
+        },
+        "items": "gt6modern:form_stick"
+      }
+    },
+    "S": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:tungstensteel"
+        },
+        "items": "gt6modern:form_spring"
+      }
+    },
+    "W": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:tungstensteel"
+        },
+        "items": "gt6modern:form_wire_fine"
+      }
+    },
+    "w": {
+      "tool": "craftingToolWrench"
+    },
+    "x": {
+      "tool": "craftingToolWireCutter"
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "WxW",
+    "RMR",
+    "SwS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:machine/basic_processing/20054"
+  },
+  "source": {
+    "legacyLines": "1315",
+    "legacyPath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
+    "legacySymbol": "MultiTileEntityBasicMachine",
+    "sourceEntryKey": "source/src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java#L1315#MultiTileEntityBasicMachine@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}

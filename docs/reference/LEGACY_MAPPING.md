@@ -1630,3 +1630,7 @@ Pinned `MultiTileEntityGeneratorFluidBed` (Loader 678–690, 692–704) and revi
 ## B03 liquid burning box acquisition — source-paid stage
 
 Pinned Loader 619–629/633–643 restores 22 ordinary/dense liquid identities. Actual workbench 22 paid, 22 solid +2 boiler controls, 100 wrong grids rejected; distinct item pipe OP.pipeLarge 25353/25378 accepted. Acquired 1402/1404/1452/1459 spent in placement and actually paid diesel/top HU conservation, cold/wrong sides zero. Existing solid/liquid witnesses reused under #915, not cloned; no runtime/transport change. [Native evidence](https://github.com/gt6-modern/gt6-modern/pull/917#issuecomment-8049259589) and [stage report](../evidence/reports/B03-LIQUID-BURNING-BOX-ACQUISITION-2026-12-25.md). Stage delivery, not overall B03/B04/MP01 completion.
+
+## B02 TungstenSteel tier-four core machine source acquisition
+
+Pinned Loader 1297/1303/1309/1315/1321/1346/1352/1358/1364/1370/1376, exact Kinetic_T[4]=TungstenSteel. Eleven tier-four source-shaped assemblies restored, with source CobaltBrass saw blade and Diamond binding. [Actual native evidence](https://github.com/gt6-modern/gt6-modern/pull/924#issuecomment-8051479256) verifies 11 Ti positive controls, 13 wrong grids rejected, 11 WSteel paid/placed/operated with 2048 nominal RU/KU source sides, exact energy/input/output and one-time take; all 13 prior Ti cases re-run through single shared #919 test-only support. [Stage report](../evidence/reports/B02-TUNGSTENSTEEL-CORE-ACQUISITION-2026-12-25.md). Not overall B02 or upstream alloy/MP01 completion.
