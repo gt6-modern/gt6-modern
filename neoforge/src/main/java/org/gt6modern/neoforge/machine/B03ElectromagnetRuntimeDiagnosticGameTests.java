@@ -10,6 +10,7 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
@@ -43,6 +44,19 @@ public final class B03ElectromagnetRuntimeDiagnosticGameTests {
 
     @GameTest(template=TEMPLATE,timeoutTicks=200)
     public void electricMagnetsPlaceAndPayBipolarMuWithActualControls(GameTestHelper helper) {
+        var player=B03SolidMetalBurningBoxAcquisitionGameTests.player(helper);
+        var supplied=new ArrayList<ItemStack>();
+        for(var s:SOURCES) {
+            var key=ResourceLocation.parse("gt6modern:machine/energy_converter/"+s.id());
+            var item=BuiltInRegistries.ITEM.get(key);
+            require(BuiltInRegistries.ITEM.getKey(item).equals(key)&&item instanceof BlockItem,"actual registered magnet item missing "+s.id());
+            supplied.add(new ItemStack(item));
+        }
+        verifyPaidBipolarMuWithActualControls(helper,player,supplied);
+    }
+
+    static void verifyPaidBipolarMuWithActualControls(GameTestHelper helper,ServerPlayer player,List<ItemStack> stacks) {
+        require(stacks.size()==SOURCES.size(),"exact five magnet input stacks required");
         var level=helper.getLevel();
         var heaterPos=helper.absolutePos(new BlockPos(2,1,3));
         level.setBlockAndUpdate(heaterPos,block("energy_converter",10001).setValue(BlockStateProperties.FACING,Direction.NORTH));
@@ -55,7 +69,6 @@ public final class B03ElectromagnetRuntimeDiagnosticGameTests {
             helper.absolutePos(new BlockPos(1+2*i,1,10)),SOURCES.get(i).receiver()));
         var issues=new ArrayList<String>();
         var placed=new ArrayList<Host>();
-        var player=B03SolidMetalBurningBoxAcquisitionGameTests.player(helper);
         helper.startSequence().thenIdle(5).thenExecute(()->{
             require(heat(heat)==0&&heat(wrongHeat)==0&&heater.storageEnergy()==0,"unpaid heater control emitted or stored energy");
             var packet=new EnergyPacket(StarterEnergyTypes.ELECTRICITY,32,1);
@@ -98,7 +111,8 @@ public final class B03ElectromagnetRuntimeDiagnosticGameTests {
                 var key=ResourceLocation.parse("gt6modern:machine/energy_converter/"+s.id());
                 var item=BuiltInRegistries.ITEM.get(key);
                 require(BuiltInRegistries.ITEM.getKey(item).equals(key)&&item instanceof BlockItem,"actual registered magnet item missing "+s.id());
-                var stack=new ItemStack(item);
+                var stack=stacks.get(i);
+                require(stack.is(item)&&stack.getCount()==1,"incorrect actual magnet input stack "+s.id());
                 player.setPos(pos.getCenter().add(0,0,2));player.setYRot(0);
                 player.setItemInHand(InteractionHand.MAIN_HAND,stack);
                 var hit=new BlockHitResult(pos.below().getCenter().add(0,.5,0),Direction.UP,pos.below(),false);
