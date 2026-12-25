@@ -1315,6 +1315,14 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         if (basicProcessing == null) {
             return null;
         }
+        // Dryer (Loader_MultiTileEntities 1477–1480): top fluid outlet, back/left inlet.
+        if (entry.family() == MachineFamily.BASIC_PROCESSING
+                && entry.legacyId() >= 20311 && entry.legacyId() <= 20314) {
+            if (side == null) return basicProcessing.fluids().inputView();
+            if (side == Direction.UP) return basicProcessing.fluids().outputView();
+            return org.gt6modern.core.machine.MachineEnergySides.sideAllowed(
+                32 | 4, facing().ordinal(), side.ordinal()) ? basicProcessing.fluids().inputView() : null;
+        }
         return side == Direction.DOWN
             ? basicProcessing.fluids().outputView()
             : basicProcessing.fluids().inputView();
