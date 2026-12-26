@@ -1309,6 +1309,133 @@ class B02ToolManufacturingRecipeProviderTest {
         assertEquals(5,legal);assertEquals(40,negative);
     }
 
+    @Test void higherTierLaserEngraverKeepsFiftyEightLegalAndThirtySixWrong(@TempDir Path root) throws Exception {
+        assertHigherTierLaserGrids(root, true);
+    }
+
+    @Test void higherTierLaserWelderKeepsSixHundredNinetySixLegalAndThirtySixWrong(@TempDir Path root) throws Exception {
+        assertHigherTierLaserGrids(root, false);
+    }
+
+    private static void assertHigherTierLaserGrids(Path root, boolean engraver) throws Exception {
+        new B02ToolManufacturingRecipeProvider(new PackOutput(root)).run(CachedOutput.NO_CACHE).join();
+        var folder = root.resolve("data/gt6modern/recipe/b02");
+        var registry = RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY);
+        var tiers = List.of("stainless_steel", "chromium", "titanium");
+        var lenses = List.of("yellow_diamond", "diamond_industrial", "heliodor", "yellow_sapphire", "andradite",
+            "rainforest_jasper", "yellow_jasper", "tiger_eye", "tiger_iron", "yellow_aventurine", "golden_amber", "infused_air");
+        // Unit fixture binds only the two named P representatives and source circuit membership.
+        // The actual loaded datapack tags are independently exercised by native149.
+        java.util.Map<net.minecraft.tags.TagKey<net.minecraft.world.item.Item>, List<net.minecraft.core.Holder<net.minecraft.world.item.Item>>> before =
+            new java.util.HashMap<>();
+        BuiltInRegistries.ITEM.getTags().forEach(pair -> before.put(pair.getFirst(), pair.getSecond().stream().toList()));
+        var bound = new java.util.HashMap<>(before);
+        var clayTag = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, ResourceLocation.parse("minecraft:terracotta"));
+        bound.put(clayTag, List.of(BuiltInRegistries.ITEM.wrapAsHolder(Items.TERRACOTTA)));
+        var tagPath = Path.of(System.getProperty("gt6modern.repoRoot"))
+            .resolve("neoforge/src/generated/resources/data/gt6modern/tags/item");
+        for (int tier = 3; tier <= 8; tier++) {
+            var members = laserCircuitMembers(tagPath, tier);
+            var expected = new java.util.ArrayList<String>();
+            for (int circuit = 30300 + tier; circuit <= 30306; circuit++) {
+                expected.add("gt6modern:standalone_multi_item_technological_" + circuit);
+            }
+            assertEquals(expected, members);
+            var tag = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM,
+                ResourceLocation.parse("gt6modern:circuit" + tier));
+            bound.put(tag, members.stream().map(id -> BuiltInRegistries.ITEM.wrapAsHolder(laserRegistered(id).getItem())).toList());
+        }
+        try {
+            BuiltInRegistries.ITEM.bindTags(bound);
+            int legal = 0, negative = 0;
+            for (int i = 0; i < tiers.size(); i++) {
+                String tier = tiers.get(i);
+                int id = (engraver ? 20323 : 20333) + i, min = 30303 + i;
+                var j = read(folder, tier + (engraver ? "_laser_engraver_" : "_laser_welder_") + id);
+                assertEightRowHeader(j, id, (engraver ? 1485 : 1492) + i,
+                    engraver ? List.of("TdT", "GPG", "CMC") : List.of("TLT", "GPG", "CMC"));
+                var keys = j.getAsJsonObject("key");
+                assertEquals(engraver ? java.util.Set.of("T", "G", "M", "P", "C", "d")
+                    : java.util.Set.of("T", "G", "M", "P", "C", "L"), keys.keySet());
+                assertEightRowMembers(keys, "T", "screw", List.of(tier));
+                assertEightRowMembers(keys, "G", "gear_gt_small", List.of(tier));
+                assertEightRowMembers(keys, "M", "casing_machine", List.of(tier));
+                assertEquals("gt6modern:circuit" + (i + 3), keys.getAsJsonObject("C").getAsJsonObject("ingredient").get("tag").getAsString());
+                var clay = keys.getAsJsonObject("P").getAsJsonArray("ingredient");
+                assertEquals(2, clay.size());
+                assertEquals("minecraft:terracotta", clay.get(0).getAsJsonObject().get("tag").getAsString());
+                assertEquals("gt6modern:form_plate", clay.get(1).getAsJsonObject().get("items").getAsString());
+                assertEquals("gt6modern:ceramic", clay.get(1).getAsJsonObject().getAsJsonObject("components").get("gt6modern:material_id").getAsString());
+                if (engraver) assertEquals("craftingToolScrewdriver", keys.getAsJsonObject("d").get("tool").getAsString());
+                else assertEightRowMembers(keys, "L", "lens", lenses);
+                var recipe = decodeAcquisition(j, registry);
+                for (int left = min; left <= 30306; left++) {
+                    for (int right = min; right <= 30306; right++) {
+                        for (boolean ceramic : new boolean[]{false, true}) {
+                            for (String lens : engraver ? List.of(lenses.getFirst()) : lenses) {
+                                assertEightRowPaid(recipe, registry, id, laserGrid(tier, engraver, left, right, ceramic, lens),
+                                    engraver ? java.util.Map.of(1, 400) : java.util.Map.of());
+                                legal++;
+                            }
+                        }
+                    }
+                }
+                var canonical = laserGrid(tier, engraver, min, min, false, lenses.getFirst());
+                var lower = laserCircuit(min - 1);
+                var wrong = List.of(new EightRowWrong(0, squeezerForm("aluminium", "screw")),
+                    new EightRowWrong(2, squeezerForm("aluminium", "screw")), new EightRowWrong(0, squeezerForm(tier, "bolt")),
+                    new EightRowWrong(3, squeezerForm("aluminium", "gear_gt_small")), new EightRowWrong(5, squeezerForm("aluminium", "gear_gt_small")),
+                    new EightRowWrong(3, squeezerForm(tier, "gear_gt")), new EightRowWrong(7, squeezerForm("aluminium", "casing_machine")),
+                    new EightRowWrong(7, squeezerForm(tier, "casing_machine_double")), new EightRowWrong(6, lower),
+                    new EightRowWrong(8, lower), new EightRowWrong(4, new ItemStack(Items.CLAY)),
+                    new EightRowWrong(1, engraver ? eightRowTool("hardhammer") : squeezerForm("ruby", "lens")));
+                for (var bad : wrong) {
+                    assertEightRowRejected(recipe, registry, canonical, bad);
+                    negative++;
+                }
+            }
+            assertEquals(engraver ? 58 : 696, legal);
+            assertEquals(36, negative);
+        } finally {
+            BuiltInRegistries.ITEM.bindTags(before);
+        }
+    }
+
+    private static List<String> laserCircuitMembers(Path folder, int tier) throws Exception {
+        var members = new java.util.ArrayList<String>();
+        var json = JsonParser.parseString(Files.readString(folder.resolve("circuit" + tier + ".json"))).getAsJsonObject();
+        assertFalse(json.get("replace").getAsBoolean());
+        for (var value : json.getAsJsonArray("values")) {
+            String id = value.getAsString();
+            if (id.startsWith("#")) {
+                assertEquals("#gt6modern:circuit" + (tier + 1), id);
+                assertTrue(tier < 8);
+                members.addAll(laserCircuitMembers(folder, tier + 1));
+            } else members.add(id);
+        }
+        return List.copyOf(members);
+    }
+
+    private static ItemStack laserRegistered(String path) {
+        var id = ResourceLocation.parse(path);
+        var item = BuiltInRegistries.ITEM.get(id);
+        assertNotSame(Items.AIR, item);
+        assertEquals(id, BuiltInRegistries.ITEM.getKey(item));
+        return new ItemStack(item);
+    }
+
+    private static ItemStack laserCircuit(int id) {
+        return laserRegistered("gt6modern:standalone_multi_item_technological_" + id);
+    }
+
+    private static List<ItemStack> laserGrid(String tier, boolean engraver, int left, int right, boolean ceramic, String lens) {
+        var screw = squeezerForm(tier, "screw");
+        var gear = squeezerForm(tier, "gear_gt_small");
+        return List.of(screw, engraver ? eightRowTool("screwdriver") : squeezerForm(lens, "lens"), screw,
+            gear, ceramic ? squeezerForm("ceramic", "plate") : new ItemStack(Items.TERRACOTTA), gear,
+            laserCircuit(left), squeezerForm(tier, "casing_machine"), laserCircuit(right));
+    }
+
     private static SourceCraftingRecipe decodeAcquisition(JsonObject j,RegistryAccess registry) {
         return new SourceCraftingRecipe.Serializer().codec().codec().parse(registry.createSerializationContext(JsonOps.INSTANCE),j).getOrThrow();
     }
@@ -1438,8 +1565,8 @@ class B02ToolManufacturingRecipeProviderTest {
         List<Path> paths;
         try (var files = Files.walk(root)) { paths = files.filter(Files::isRegularFile).sorted().toList(); }
         // Includes the B02 machines, paid casings, source blades, and lenses.
-        assertEquals(320, paths.size());
-        assertEquals(166, paths.stream().filter(p -> p.startsWith(folder)).count());
+        assertEquals(326, paths.size());
+        assertEquals(172, paths.stream().filter(p -> p.startsWith(folder)).count());
         var before = new java.util.ArrayList<String>();
         for (var path : paths) before.add(Files.readString(path));
         var stone = read(folder, "stone_hardhammer");
