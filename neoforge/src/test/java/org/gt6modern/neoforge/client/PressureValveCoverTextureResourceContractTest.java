@@ -77,7 +77,22 @@ class PressureValveCoverTextureResourceContractTest {
     @Test void fourUnresolvedTooltipKeysHaveBothLocalesAndNoInventedModeControls() throws Exception {
         var lines = PressureValveCoverTooltips.lines(ResourceLocation.parse("gt6modern:standalone_multi_item_technological_2000"));
         assertEquals(4, lines.size());
-        String translations = Files.readString(root().resolve("neoforge/src/main/java/org/gt6modern/neoforge/data/StarterTranslations.java"));
+        // D211 (#393 phase 1): the translation data was split by domain out of StarterTranslations
+        // into Starter*Translations.java sibling classes; scan all of them so the contract follows
+        // the moved text instead of one hard-coded file.
+        Path dataDir = root().resolve("neoforge/src/main/java/org/gt6modern/neoforge/data");
+        StringBuilder joined = new StringBuilder();
+        try (var files = Files.list(dataDir)) {
+            for (Path file : files.sorted().toList()) {
+                String name = file.getFileName().toString();
+                if (name.startsWith("Starter") && name.endsWith("Translations.java")) {
+                    joined.append(Files.readString(file)).append('\n');
+                }
+            }
+        }
+        String translations = joined.toString();
+        assertTrue(translations.contains("pressure_valve.full_only"),
+            "translation sources were not found next to StarterTranslations.java");
         List<String> suffixes = List.of("full_only", "tank_priority", "gas_exhaust", "controller");
         for (int i = 0; i < lines.size(); i++) {
             var contents = assertInstanceOf(TranslatableContents.class, lines.get(i).getContents());
