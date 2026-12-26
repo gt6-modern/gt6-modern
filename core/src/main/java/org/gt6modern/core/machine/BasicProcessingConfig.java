@@ -77,6 +77,8 @@ public record BasicProcessingConfig(
             recipeMapPath = "rolling_mill";
         } else if (recipeMapPath.equals("crystallisationcrucible")) {
             recipeMapPath = "crystallisation_crucible";
+        } else if (recipeMapPath.equals("magneticseparator")) {
+            recipeMapPath = "magnetic_separator";
         }
         RecipeMapId recipeMapId = new RecipeMapId(catalogMap.namespace(), recipeMapPath);
         String acceptedSymbol = entry.energyAccepted().trim();
