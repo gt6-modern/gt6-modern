@@ -3,8 +3,9 @@
 ## Task
 
 B10 — public material presentation (placeholder sweep). Stage branch
-`agent/captain/b10-plain-rail-iconsets-20261226`, base `main` `22225557b`.
-Decision **D210**. Not a B10 completion claim.
+`agent/captain/b10-plain-rail-iconsets-20261226`, base `main` `22225557b`;
+**merged to main as `957087362` via PR #1046** (squash). Decision **D210**.
+Not a B10 completion claim.
 
 ## Problem found on main
 
