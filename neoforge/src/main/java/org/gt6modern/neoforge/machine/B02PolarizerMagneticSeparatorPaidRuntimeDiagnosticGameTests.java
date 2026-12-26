@@ -57,7 +57,7 @@ public final class B02PolarizerMagneticSeparatorPaidRuntimeDiagnosticGameTests {
         verify(helper,20301,false);
     }
 
-    private static Fixture supplied(GameTestHelper helper,int id,boolean polarizer){
+    private static void verify(GameTestHelper helper,int id,boolean polarizer){
         var actor=player(helper);var level=helper.getLevel();var pos=helper.absolutePos(new BlockPos(3,1,3));
         var key=ResourceLocation.parse("gt6modern:machine/basic_processing/"+id);
         var block=Gt6Blocks.machineBlocks().get(key).get();var stack=new ItemStack(block);
@@ -67,12 +67,17 @@ public final class B02PolarizerMagneticSeparatorPaidRuntimeDiagnosticGameTests {
         require(stack.getItem() instanceof BlockItem item
             &&item.place(new BlockPlaceContext(actor,InteractionHand.MAIN_HAND,stack,hit)).consumesAction()
             &&actor.getMainHandItem().isEmpty()&&level.getBlockState(pos).is(block),"actual supplied host placement did not spend item "+id);
+        verifyPlaced(helper,id,32,polarizer,actor,pos);
+    }
+
+    private static Fixture fixture(GameTestHelper helper,int id,int nominal,boolean polarizer,ServerPlayer actor,BlockPos pos){
+        var level=helper.getLevel();
         require(level.getBlockEntity(pos) instanceof MachineBlockEntity,"placed source host missing "+id);
         var host=(MachineBlockEntity)level.getBlockEntity(pos);var runtime=host.basicProcessing();
         require(host.entry().legacyId()==id&&runtime!=null&&!actor.getAbilities().instabuild,"source runtime identity missing "+id);
         var config=runtime.config();
-        require(config.acceptedEnergyType().equals(MU)&&runtime.recipeSelector()==0&&config.minimumInputUnits()==16
-            &&config.recommendedInputUnits()==32&&config.maximumInputUnits()==64&&config.efficiencyBasisPoints()==10000,"source MU host config changed");
+        require(config.acceptedEnergyType().equals(MU)&&runtime.recipeSelector()==0&&config.minimumInputUnits()==nominal/2
+            &&config.recommendedInputUnits()==nominal&&config.maximumInputUnits()==nominal*2L&&config.efficiencyBasisPoints()==10000,"source MU host config changed");
         var port=level.getCapability(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,pos,Direction.UP);
         require(port!=null&&port.acceptsEnergyType(MU),"actual source top MU absent");
         for(var side:Direction.values()){
@@ -80,11 +85,11 @@ public final class B02PolarizerMagneticSeparatorPaidRuntimeDiagnosticGameTests {
             var other=level.getCapability(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,pos,side);
             if(polarizer&&side==Direction.DOWN){
                 require(other!=null&&other.acceptsEnergyType(MU)
-                    &&other.receive(new EnergyPacket(MU,-32,1),true).acceptedPackets()==1,"actual source bottom MU simulation failed");
+                    &&other.receive(new EnergyPacket(MU,-nominal,1),true).acceptedPackets()==1,"actual source bottom MU simulation failed");
             }else require(other==null,"unexpected source MU face "+side);
         }
-        require(port.receive(new EnergyPacket(MU,32,1),true).acceptedPackets()==1
-            &&port.receive(new EnergyPacket(StarterEnergyTypes.ELECTRICITY,32,1),false).acceptedPackets()==0
+        require(port.receive(new EnergyPacket(MU,nominal,1),true).acceptedPackets()==1
+            &&port.receive(new EnergyPacket(StarterEnergyTypes.ELECTRICITY,nominal,1),false).acceptedPackets()==0
             &&port.receive(new EnergyPacket(MU,1,1),false).acceptedPackets()==0
             &&runtime.energyBuffer().storedUnits()==0&&runtime.energyBuffer().lastSign()==0,"wrong energy or simulation mutated input");
         System.out.println(MARKER+"_HOST id="+id+" actualPlacementSpent=true map="+config.recipeMapId()
@@ -92,8 +97,8 @@ public final class B02PolarizerMagneticSeparatorPaidRuntimeDiagnosticGameTests {
         return new Fixture(host,actor,pos,port);
     }
 
-    private static void verify(GameTestHelper helper,int id,boolean polarizer){
-        var f=supplied(helper,id,polarizer);var runtime=f.host().basicProcessing();var level=helper.getLevel();
+    static void verifyPlaced(GameTestHelper helper,int id,int nominal,boolean polarizer,ServerPlayer sourceActor,BlockPos pos){
+        var f=fixture(helper,id,nominal,polarizer,sourceActor,pos);var runtime=f.host().basicProcessing();var level=helper.getLevel();
         var reg=level.registryAccess();var adapter=new ItemStackRecipeAdapter();
         var input=polarizer?form("iron","plate"):form("sluice_sand","dust_tiny");
         var candidateOutputs=polarizer?List.of(form("iron_magnetic","plate")):
@@ -105,8 +110,8 @@ public final class B02PolarizerMagneticSeparatorPaidRuntimeDiagnosticGameTests {
         var manager=UniversalProcessingRecipeManager.instance();var index=manager.index(reg);
         var map=runtime.config().recipeMapId();
         var expectedMap=RecipeMapId.gt6Modern(polarizer?"polarizer":"magnetic_separator");
-        var actual=index.findMachineDriven(map,0,List.of(stack),List.of(),64);
-        var canonical=index.findMachineDriven(expectedMap,0,List.of(stack),List.of(),64);
+        var actual=index.findMachineDriven(map,0,List.of(stack),List.of(),nominal*2L);
+        var canonical=index.findMachineDriven(expectedMap,0,List.of(stack),List.of(),nominal*2L);
         System.out.println(MARKER+"_LOOKUP id="+id+" actualMap="+map+" actualMatched="+actual.map(m->m.recipe().id().toString()).orElse("NONE")
             +" canonicalMap="+expectedMap+" canonicalMatched="+canonical.map(m->m.recipe().id().toString()).orElse("NONE")
             +" actualContainsInput="+index.containsInput(map,stack)+" canonicalContainsInput="+index.containsInput(expectedMap,stack)
@@ -115,11 +120,12 @@ public final class B02PolarizerMagneticSeparatorPaidRuntimeDiagnosticGameTests {
         var wrong=new ItemStack(Items.COBBLESTONE);
         var wrongForm=polarizer?ItemStack.EMPTY:form("sluice_sand","dust_small");
         if(!polarizer)require(!wrongForm.isEmpty()&&index.findMachineDriven(map,0,
-            List.of(adapter.toRecipeInput(wrongForm,reg).orElseThrow()),List.of(),64).isEmpty(),"excluded SluiceSand size unexpectedly has source route");
-        require(index.findMachineDriven(map,0,List.of(adapter.toRecipeInput(wrong,reg).orElseThrow()),List.of(),64).isEmpty(),"wrong fixture has a source recipe");
+            List.of(adapter.toRecipeInput(wrongForm,reg).orElseThrow()),List.of(),nominal*2L).isEmpty(),"excluded SluiceSand size unexpectedly has source route");
+        require(index.findMachineDriven(map,0,List.of(adapter.toRecipeInput(wrong,reg).orElseThrow()),List.of(),nominal*2L).isEmpty(),"wrong fixture has a source recipe");
         boolean sourcePresent=actual.isPresent();
         UniversalProcessingRecipe recipe=actual.map(m->m.recipe()).orElse(null);
         int duration=polarizer?144:16;long rate=16,work=duration*rate;
+        long expectedPaid=((work+nominal-1)/nominal)*nominal;
         if(sourcePresent){
             require(recipe.id().equals(polarizer?POLARIZER:SEPARATOR)&&recipe.durationTicks()==duration&&recipe.energy().unitsPerTick()==rate
                 &&recipe.itemInputs().size()==1&&recipe.itemOutputs().size()==candidateOutputs.size()
@@ -184,12 +190,12 @@ public final class B02PolarizerMagneticSeparatorPaidRuntimeDiagnosticGameTests {
             sequence.thenIdle(4).thenExecute(()->{
                 require(runtime.state().phase()==ProcessingPhase.IDLE&&runtime.state().selectedRecipeId().isEmpty()
                     &&runtime.energyBuffer().storedUnits()==0&&outputsEmpty(menu[0]),"unexpected active plan despite missing live match");
-                var result=f.port().receive(new EnergyPacket(MU,32,1),false);
+                var result=f.port().receive(new EnergyPacket(MU,nominal,1),false);
                 paid[0]=runtime.energyBuffer().storedUnits();sign[0]=runtime.energyBuffer().lastSign();
-                System.out.println(MARKER+"_ABSENT_OFFER id="+id+" offered=32 acceptedPackets="+result.acceptedPackets()
+                System.out.println(MARKER+"_ABSENT_OFFER id="+id+" offered="+nominal+" acceptedPackets="+result.acceptedPackets()
                     +" stored="+paid[0]+" actualSign="+sign[0]+" overcharged="+result.overcharged());
                 require(!result.overcharged()&&(result.acceptedPackets()==0||result.acceptedPackets()==1)
-                    &&paid[0]==32*result.acceptedPackets(),"unexpected actual admission/debit");
+                    &&paid[0]==(long)nominal*result.acceptedPackets(),"unexpected actual admission/debit");
             }).thenIdle(20).thenExecute(()->{
                 var state=runtime.state();long retained=runtime.energyBuffer().storedUnits();
                 require(state.phase()==ProcessingPhase.IDLE&&state.selectedRecipeId().isEmpty()&&retained==paid[0]&&outputsEmpty(menu[0]),
@@ -220,7 +226,7 @@ public final class B02PolarizerMagneticSeparatorPaidRuntimeDiagnosticGameTests {
                         "actual planned chance output is outside source bounds "+result);
                     actualPlannedOutputs.add(result.copy());
                 }
-                System.out.println(MARKER+"_CHANCE_PLAN id="+id+" actualNaturalPending="+actualPlannedOutputs);
+                System.out.println(MARKER+"_CHANCE_PLAN id="+id+" actualNaturalPending="+actualPlannedOutputs.stream().map(item->adapter.toRecipeInput(item,reg).orElseThrow()).toList());
             }
             start[0]=f.host().observedServerTicks();lastTick[0]=start[0];
             System.out.println(MARKER+"_PLAN id="+id+" recipe="+recipe.id()+" catalogueFamily="+recipe.energy().energyType()
@@ -233,17 +239,17 @@ public final class B02PolarizerMagneticSeparatorPaidRuntimeDiagnosticGameTests {
                 &&active.progressTicks()-lastProgress[0]<=now-lastTick[0],"source progression exceeded natural ticks");
             lastProgress[0]=active.progressTicks();lastTick[0]=now;
             if(paid[0]<work&&runtime.energyBuffer().storedUnits()<rate){
-                long size=(paid[0]/32)%2==0?32:-32;long before=runtime.energyBuffer().storedUnits();
+                long size=(paid[0]/nominal)%2==0?nominal:-nominal;long before=runtime.energyBuffer().storedUnits();
                 var reception=f.port().receive(new EnergyPacket(MU,size,1),false);
                 long debit=runtime.energyBuffer().storedUnits()-before;
-                require(reception.acceptedPackets()==1&&!reception.overcharged()&&debit==32
+                require(reception.acceptedPackets()==1&&!reception.overcharged()&&debit==nominal
                     &&runtime.energyBuffer().lastSign()==Long.signum(size),"lawful signed source MU rejected or miscounted");
                 paid[0]+=debit;sign[0]=runtime.energyBuffer().lastSign();
             }
             require(false,"waiting real natural source output");
         }).thenExecute(()->{
             var actor=f.actor();long elapsed=f.host().observedServerTicks()-start[0],retained=runtime.energyBuffer().storedUnits();
-            require(runtime.state().phase()==ProcessingPhase.IDLE&&elapsed>=duration&&paid[0]==work&&retained==0,"source MU/time not conserved");
+            require(runtime.state().phase()==ProcessingPhase.IDLE&&elapsed>=duration&&paid[0]==expectedPaid&&paid[0]-retained==work,"source MU/time not conserved");
             for(int slot=0;slot<12;slot++)require(menu[0].getSlot(slot).getItem().isEmpty(),"unpaid ingredient remained "+slot);
             var paidOutputs=new ArrayList<ItemStack>();
             for(int slot=12;slot<24;slot++){
@@ -269,7 +275,7 @@ public final class B02PolarizerMagneticSeparatorPaidRuntimeDiagnosticGameTests {
             require(!polarizer||paidOutputs.size()==1,"deterministic magnetic iron payout absent");
             if(!polarizer)require(paidOutputs.size()==actualPlannedOutputs.size(),"actual chance payouts missing from real persisted plan");
             System.out.println(MARKER+"_PAID id="+id+" recipe="+recipe.id()+" elapsed="+elapsed+" paidMU="+paid[0]
-                +" retainedMU="+retained+" usedMU="+(paid[0]-retained)+" lastSign="+sign[0]+" consumedInput=1 actualOutputs="+paidOutputs+" duplicate=0 PASS");
+                +" retainedMU="+retained+" usedMU="+(paid[0]-retained)+" lastSign="+sign[0]+" consumedInput=1 actualOutputs="+paidOutputs.stream().map(item->adapter.toRecipeInput(item,reg).orElseThrow()).toList()+" duplicate=0 PASS");
         }).thenIdle(5).thenExecute(()->{
             require(runtime.state().phase()==ProcessingPhase.IDLE&&outputsEmpty(menu[0]),"source output repeated");
             f.actor().closeContainer();
