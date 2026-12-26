@@ -33,7 +33,7 @@ class B03ElectromagnetAcquisitionRecipeProviderTest {
         var provider=new B02ToolManufacturingRecipeProvider(new PackOutput(root));
         provider.run(CachedOutput.NO_CACHE).join();
         var folder=root.resolve("data/gt6modern/recipe/b03");
-        try(var paths=Files.list(folder)){assertEquals(154,paths.count());}
+        try(var paths=Files.list(folder)){assertEquals(159,paths.count());}
         try(var paths=Files.list(folder)){assertEquals(5,paths.filter(p->p.getFileName().toString().startsWith("electromagnet_")).count());}
         var before=new TreeMap<Path,String>();
         for(int i=0;i<MATERIALS.length;i++){
