@@ -57,13 +57,15 @@ public final class BumbliaryAssetsProvider implements DataProvider {
             writes.add(DataProvider.saveStable(cache, defaultBlockstateJson(path), blockstatePath(path)));
             // D184: the two Bumbliary variants use the pinned legacy art imported by
             // the bumbliary/bumblehive batch, so blockModelJson(path) resolves their directory.
-            writes.add(DataProvider.saveStable(cache, blockModelJson(path), blockModelPath(path)));
-            writes.add(DataProvider.saveStable(cache, itemModelJson(path), itemModelPath(path)));
+            JsonObject variantModel = blockModelJson(path);
+            writes.add(DataProvider.saveStable(cache, variantModel, blockModelPath(path)));
+            writes.add(DataProvider.saveStable(cache, itemModelJson(path, variantModel), itemModelPath(path)));
         }
         for (String path : BUMBLELYZER_TIERS) {
+            JsonObject tierModel = bumblelyzerBlockModelJson();
             writes.add(DataProvider.saveStable(cache, blockstateJson(path), blockstatePath(path)));
-            writes.add(DataProvider.saveStable(cache, bumblelyzerBlockModelJson(), blockModelPath(path)));
-            writes.add(DataProvider.saveStable(cache, itemModelJson(path), itemModelPath(path)));
+            writes.add(DataProvider.saveStable(cache, tierModel, blockModelPath(path)));
+            writes.add(DataProvider.saveStable(cache, itemModelJson(path, tierModel), itemModelPath(path)));
         }
         return CompletableFuture.allOf(writes.toArray(CompletableFuture[]::new));
     }
@@ -200,9 +202,18 @@ public final class BumbliaryAssetsProvider implements DataProvider {
         return element;
     }
 
-    private static JsonObject itemModelJson(String path) {
+    /**
+     * D209: the five Bumblelyzer tiers point at a parentless layered element model and used to
+     * inherit no display transforms; their item model carries the standard block display set.
+     * The two Bumbliary variants already inherit it through BeeCubeModel's
+     * {@code minecraft:block/block} parent and keep a parent-only item model.
+     */
+    static JsonObject itemModelJson(String path, JsonObject blockModel) {
         JsonObject root = new JsonObject();
         root.addProperty("parent", Gt6ModernCore.MOD_ID + ":block/" + path);
+        if (blockModel.has("elements") && !blockModel.has("parent") && !blockModel.has("display")) {
+            root.add("display", StandardItemDisplay.display());
+        }
         return root;
     }
 
