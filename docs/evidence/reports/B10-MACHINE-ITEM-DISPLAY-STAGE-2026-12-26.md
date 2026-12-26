@@ -3,7 +3,8 @@
 ## Task
 
 B10 — public material presentation. Stage branch `agent/captain/b10-machine-item-display-20261226`,
-base `main` `f64869eed`. Decision **D209**. Not a B10 completion claim.
+base `main` `f64869eed`; **merged to main as `52d9fd5b9` via PR #1038** (squash). Decision **D209**.
+Not a B10 completion claim.
 
 ## Problem found on main
 
