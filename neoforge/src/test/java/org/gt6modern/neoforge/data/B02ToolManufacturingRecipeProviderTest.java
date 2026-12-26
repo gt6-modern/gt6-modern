@@ -1199,6 +1199,72 @@ class B02ToolManufacturingRecipeProviderTest {
         assertEquals(24,legal);assertEquals(16,wrongCount);
     }
 
+    @Test void fourLoomsMatchAll2190IndependentSourceGridsAndReject32Wrong(@TempDir Path root) throws Exception {
+        assertLoomLaminatorGrids(root,true);
+    }
+
+    @Test void fourLaminatorsMatchAll4380IndependentSourceGridsAndReject36Wrong(@TempDir Path root) throws Exception {
+        assertLoomLaminatorGrids(root,false);
+    }
+
+    private static void assertLoomLaminatorGrids(Path root,boolean loom) throws Exception {
+        new B02ToolManufacturingRecipeProvider(new PackOutput(root)).run(CachedOutput.NO_CACHE).join();
+        var folder=root.resolve("data/gt6modern/recipe/b02");
+        var registry=RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY);
+        var tiers=loom?List.of("bronze","steel","titanium","tungstensteel"):List.of("steel","invar","titanium","tungsten_carbide");
+        var steel=List.of("steel","knightmetal","meteoric_steel");
+        var copper=loom?List.of("not_applicable"):List.of("copper","annealed_copper");
+        String rod=loom?"stick_long":"stick",gear=loom?"gear_gt":"gear_gt_small";
+        int legal=0,negative=0;
+        for(int i=0;i<tiers.size();i++){
+            String tier=tiers.get(i);int id=(loom?20211:20391)+i;
+            var members=tier.equals("steel")?steel:List.of(tier);
+            var j=read(folder,tier+(loom?"_loom_":"_laminator_")+id);
+            assertEightRowHeader(j,id,(loom?1412:1532)+i,loom?List.of("ShS","GMG","SwS"):List.of("SwS","GMG","SCS"));
+            var keys=j.getAsJsonObject("key");
+            assertEquals(loom?java.util.Set.of("S","G","M","h","w"):java.util.Set.of("S","G","M","w","C"),keys.keySet());
+            assertEightRowMembers(keys,"S",rod,members);
+            assertEightRowMembers(keys,"G",gear,members);
+            assertEightRowMembers(keys,"M","casing_machine",members);
+            assertEquals("craftingToolWrench",keys.getAsJsonObject("w").get("tool").getAsString());
+            if(loom)assertEquals("craftingToolHardHammer",keys.getAsJsonObject("h").get("tool").getAsString());
+            else assertEightRowMembers(keys,"C","plate_double",copper);
+            var recipe=decodeAcquisition(j,registry);
+            int combinations=tier.equals("steel")?2187:1;
+            for(String cu:copper)for(int n=0;n<combinations;n++){
+                int value=n;var own=new java.util.ArrayList<String>();
+                for(int slot=0;slot<7;slot++){own.add(members.get(value%members.size()));value/=members.size();}
+                assertEightRowPaid(recipe,registry,id,loomLaminatorGrid(loom,own,cu),loom?java.util.Map.of(1,400,7,800):java.util.Map.of(1,800));
+                legal++;
+            }
+            var grid=loomLaminatorGrid(loom,java.util.Collections.nCopies(7,tier),copper.getFirst());
+            String wrong=tier.equals("bronze")?"steel":"bronze";
+            var wrongs=new java.util.ArrayList<>(List.of(
+                new EightRowWrong(0,squeezerForm(wrong,rod)),
+                new EightRowWrong(0,squeezerForm(tier,loom?"stick":"stick_long")),
+                new EightRowWrong(3,squeezerForm(wrong,gear)),
+                new EightRowWrong(3,squeezerForm(tier,loom?"gear_gt_small":"gear_gt")),
+                new EightRowWrong(4,squeezerForm(wrong,"casing_machine")),
+                new EightRowWrong(4,squeezerForm(tier,"casing_machine_double")),
+                new EightRowWrong(1,eightRowTool("screwdriver"))));
+            if(loom)wrongs.add(new EightRowWrong(7,eightRowTool("screwdriver")));
+            else {
+                wrongs.add(new EightRowWrong(7,squeezerForm("copper","plate")));
+                wrongs.add(new EightRowWrong(7,squeezerForm("bronze","plate_double")));
+            }
+            for(var bad:wrongs){assertEightRowRejected(recipe,registry,grid,bad);negative++;}
+        }
+        assertEquals(loom?2190:4380,legal);
+        assertEquals(loom?32:36,negative);
+    }
+
+    private static List<ItemStack> loomLaminatorGrid(boolean loom,List<String> own,String copper) {
+        String rod=loom?"stick_long":"stick",gear=loom?"gear_gt":"gear_gt_small";
+        return List.of(squeezerForm(own.get(0),rod),eightRowTool(loom?"hardhammer":"wrench"),squeezerForm(own.get(1),rod),
+            squeezerForm(own.get(2),gear),squeezerForm(own.get(3),"casing_machine"),squeezerForm(own.get(4),gear),
+            squeezerForm(own.get(5),rod),loom?eightRowTool("wrench"):squeezerForm(copper,"plate_double"),squeezerForm(own.get(6),rod));
+    }
+
     private static SourceCraftingRecipe decodeAcquisition(JsonObject j,RegistryAccess registry) {
         return new SourceCraftingRecipe.Serializer().codec().codec().parse(registry.createSerializationContext(JsonOps.INSTANCE),j).getOrThrow();
     }
@@ -1328,8 +1394,8 @@ class B02ToolManufacturingRecipeProviderTest {
         List<Path> paths;
         try (var files = Files.walk(root)) { paths = files.filter(Files::isRegularFile).sorted().toList(); }
         // Includes the B02 machines, paid casings, source blades, and lenses.
-        assertEquals(297, paths.size());
-        assertEquals(148, paths.stream().filter(p -> p.startsWith(folder)).count());
+        assertEquals(305, paths.size());
+        assertEquals(156, paths.stream().filter(p -> p.startsWith(folder)).count());
         var before = new java.util.ArrayList<String>();
         for (var path : paths) before.add(Files.readString(path));
         var stone = read(folder, "stone_hardhammer");
