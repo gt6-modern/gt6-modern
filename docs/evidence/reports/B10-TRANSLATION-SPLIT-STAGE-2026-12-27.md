@@ -44,7 +44,8 @@ files filter).
   It was the only such reader (`git grep StarterTranslations.java neoforge/src/test`). Fixed in this stage to
   concatenate every `Starter*Translations.java` in the data package (sorted) and run the same assertions, with one
   extra guard that the sources were actually found. No production change; `PressureValveCoverTextureResourceContractTest`
-  4/4 after the fix.
+  4/4 after the fix; rewritten in the review round to assert the live `catalog(EN_US)` / `catalog(ZH_CN)` values of the
+  four pressure-valve keys (English and Chinese) instead of source text, per CodeRabbit.
 
 ## Generated impact
 
@@ -60,14 +61,16 @@ Host Gradle 9.2.1 wrapper main via JDK 21 (`GRADLE_USER_HOME=.gradle-cache`, off
 | `:neoforge:runData` | BUILD SUCCESSFUL in 47s; `written: 0` (HashCache `written: 0`), no generated file changed |
 | Generated lang SHA-256 | `en_us.json` `7956ced8…338d1b`, `zh_cn.json` `1d3030f4…62b` — identical to `git show HEAD:` on main `e53a02123` |
 | Targeted tests (translation) | `BumbleBeeItemKeyTest` 4, `FilterScreenResourcesTest` 5, `StarterMachineVariantTranslationTest` 11, `FormTemplateTerminologyTest` 2, `FoodCannedNameLocalizationTest` 1, `B00EnergyMachineTranslationTest` 2, `GeneratedStarterResourcesTest` 28 — all 0 failures / 0 errors |
-| `TranslationSplitGovernanceTest` | 4/4, 0 failures / 0 errors |
+| `TranslationSplitGovernanceTest` | 5/5, 0 failures / 0 errors (after the review fix) |
 | First full gate (before the source-reader test fix) | BUILD FAILED in 15m 16s: one pre-existing test read `StarterTranslations.java` source text directly (`PressureValveCoverTextureResourceContractTest.fourUnresolvedTooltipKeysHaveBothLocalesAndNoInventedModeControls`) |
 | `PressureValveCoverTextureResourceContractTest` after fix | BUILD SUCCESSFUL in 1m 18s; 4/4 |
-| Full gate (after fix) | BUILD SUCCESSFUL in 14m 34s, 61 actionable tasks (9 executed, 52 up-to-date) |
+| Full gate (after source-reader fix) | BUILD SUCCESSFUL in 14m 34s, 61 actionable tasks (9 executed, 52 up-to-date) |
+| Full gate (after review-round test improvements: live catalog comparison + live pressure-valve values) | BUILD SUCCESSFUL in 12m 53s, 61 actionable tasks (9 executed, 52 up-to-date) |
 
-Full gate after the fix (`test build :migration-tools:verifyGeneratedArtifacts`):
+Full gate after the review round (`test build :migration-tools:verifyGeneratedArtifacts`):
 
-- `:neoforge:test` 612 suites / 3,165 tests, 0 failures / 0 errors; `:core:test` 514 / 2,986;
+- `:neoforge:test` 612 suites / 3,166 tests, 0 failures / 0 errors (`TranslationSplitGovernanceTest`
+  5/5; `PressureValveCoverTextureResourceContractTest` 4/4); `:core:test` 514 / 2,986;
   `:migration-tools:test` 153 / 467; `:localization-tools:test` 2 / 3 — all 0 failures / 0 errors.
 - `:neoforge:validateLocales`, `:neoforge:verifyPackagedData` (9,610 packaged loot tables match),
   `:neoforge:verifyPxl` (4,877 committed artifacts pixel-identical),
@@ -75,23 +78,23 @@ Full gate after the fix (`test build :migration-tools:verifyGeneratedArtifacts`)
 
 ## Test reachability
 
-`TranslationSplitGovernanceTest` has 4 test methods / 14 assertion calls.
+`TranslationSplitGovernanceTest` has 5 test methods / 16 assertion calls; the pressure-valve test
+was rewritten to assert live catalog values (15 assertion calls in that method).
 
-- `StarterTranslations.catalog(String)` public delegating shell: `publicCatalogClassIsASmallDelegatingShell`
-  (file line count < 500, public entry point present, delegates to the bootstrap class) and
-  `splitKeepsBothLocalesAndDistinctTranslations` (both catalogs non-trivial, equal key sets, distinct
-  values, `itemGroup.gt6modern` in both locales).
-- Every split class existence/construction: `everyDomainClassExistsAsItsOwnSourceFile` (7 classes).
-- Generated language byte-identity: `generatedCatalogsAreByteIdenticalToThePreSplitOutputs`
-  (SHA-256 of `lang/en_us.json` and `lang/zh_cn.json`).
-- The moved code itself is covered by the existing translation tests, which all passed unchanged:
-  `StarterMachineVariantTranslationTest` (11), `BumbleBeeItemKeyTest` (4), `FilterScreenResourcesTest`
-  (5), `GeneratedStarterResourcesTest` (28), `FormTemplateTerminologyTest` (2),
-  `FoodCannedNameLocalizationTest` (1), `B00EnergyMachineTranslationTest` (2), plus
-  `LocalizationResourcesTest` and the generated-resource language checks in the full gate.
-- The seven split classes are pure data-and-delegation moves of the public class's existing
-  behaviour; each is covered through `StarterTranslations.catalog` by the tests above (no new public
-  API was added).
+Mapping each new production class to the test class and test method that actually executes it:
+
+| Production class | Covering test class.method |
+| --- | --- |
+| `StarterTranslations` (public delegating shell; `catalog`, `machineVariant*`, `translationKey`, `put`) | `TranslationSplitGovernanceTest.publicCatalogClassIsASmallDelegatingShell`, `TranslationSplitGovernanceTest.liveCatalogMatchesTheCommittedLanguageFilesEntryForEntry` (calls `StarterTranslations.catalog(EN_US)` / `catalog(ZH_CN)` and compares every entry), `TranslationSplitGovernanceTest.splitKeepsBothLocalesAndDistinctTranslations`, `StarterMachineVariantTranslationTest.*`, `BumbleBeeItemKeyTest.*` |
+| `StarterInterfaceTranslations` | `TranslationSplitGovernanceTest.liveCatalogMatchesTheCommittedLanguageFilesEntryForEntry` (every interface key reaches the returned map through its method), `PressureValveCoverTextureResourceContractTest.fourUnresolvedTooltipKeysHaveBothLocalesAndNoInventedModeControls` (cover tooltip keys and English/Chinese values through `catalog`), `FilterScreenResourcesTest.*`, `CustomGearboxTranslationsTest.*`, `FoodCannedNameLocalizationTest.*` |
+| `StarterBootstrapTranslations` | `TranslationSplitGovernanceTest.liveCatalogMatchesTheCommittedLanguageFilesEntryForEntry`, `LocalizationResourcesTest.*`, `SteamBoilerFamilyRuntimeTest.*`, `SteamTurbineAssetsTest.*` |
+| `StarterWorldTranslations` | `TranslationSplitGovernanceTest.liveCatalogMatchesTheCommittedLanguageFilesEntryForEntry`, `GeneratedStarterResourcesTest.*` (ore/stone-layer/decor block display names through `catalog`), `FormTemplateTerminologyTest.*` |
+| `StarterCatalogTranslations` | `TranslationSplitGovernanceTest.liveCatalogMatchesTheCommittedLanguageFilesEntryForEntry`, `GeneratedStarterResourcesTest.*`, `ItemPipelineEndpointAssetsTest.*`, `FormTemplateTerminologyTest.*` |
+| `StarterMachineNameTranslations` | `StarterMachineVariantTranslationTest.*` (11 methods: key/name replay, family names, legacy symbols), `NativeWoodStorageAssetsTest.*` (`replayParameterizedMachineName`), `BasicProcessingMenuTest.*` (`hasMachineVariantKey` / `machineVariantTranslationKey`), `GeneratedStarterResourcesTest.*` |
+| `StarterMaterialTerms` | `TranslationSplitGovernanceTest.liveCatalogMatchesTheCommittedLanguageFilesEntryForEntry` (material/form item names), `FormTemplateTerminologyTest.*`, `B00EnergyMachineTranslationTest.*`, `StarterMachineVariantTranslationTest.*`, `GeneratedStarterResourcesTest.*` |
+
+All the listed existing test classes passed unchanged in the full gate. `everyDomainClassExistsAsItsOwnSourceFile`
+only checks that the seven source files exist, so it is not counted as behavioural coverage above.
 
 ## Duplication
 
@@ -104,8 +107,13 @@ second implementation. `StarterTranslations` keeps one delegation wrapper per pu
   visibility on a moved helper, caught at compile time.
 - Issue #393 phase 2 (move translations to datagen TSV inputs, add the key-deletion whitelist
   guard, fail-closed duplicate/column checks) is not in this stage; the issue stays OPEN.
-- `StarterMaterialTerms` is still 2,200 lines and `StarterMachineNameTranslations` 1,331 lines:
-  phase 1 required only the main class below 500 lines; further splitting of these two data tables
-  is phase-2 work.
+- Two of the new production classes exceed the 800-line guideline in `docs/workflow/CONVENTIONS.md`
+  §9.4: `StarterMaterialTerms` is 2,200 lines (material/form terminology tables) and
+  `StarterMachineNameTranslations` is 1,331 lines (machine variant name tables and legacy symbol
+  tables). They are the original single-class data bodies moved verbatim, not new handwritten
+  logic, and phase 1's acceptance only bounded the public main class (<500 lines). They are
+  scheduled for issue #393 phase 2, which moves this translation data out of Java into datagen TSV
+  inputs (the tables become TSV rows, and the two classes reduce to the pure name-composition code).
+  Both are tracked in the CLAIMS B10 row and the window file.
 - B10 remains open for real-client evidence of the 4 withdrawn visual families, remaining
   placeholder rows and final closeout.

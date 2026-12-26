@@ -69,6 +69,34 @@ class TranslationSplitGovernanceTest {
             "zh_cn.json drifted after the translation split");
     }
 
+    /**
+     * The committed JSON hashes only catch a regenerated-file change. This compares the live
+     * {@link StarterTranslations#catalog(String)} output with the committed language files entry
+     * by entry, so a missed delegation or a changed value fails even when {@code runData} was
+     * not re-run (the compiled catalog is what the client actually serves).
+     */
+    @Test
+    void liveCatalogMatchesTheCommittedLanguageFilesEntryForEntry() throws IOException {
+        for (String locale : new String[] {StarterTranslations.EN_US, StarterTranslations.ZH_CN}) {
+            Path lang = repoRoot().resolve("neoforge/src/generated/resources/assets/gt6modern/lang")
+                .resolve(locale + ".json");
+            Map<String, String> live = StarterTranslations.catalog(locale);
+            Map<String, String> committed;
+            try (var reader = Files.newBufferedReader(lang, StandardCharsets.UTF_8)) {
+                com.google.gson.JsonObject object = com.google.gson.JsonParser.parseReader(reader)
+                    .getAsJsonObject();
+                committed = new java.util.TreeMap<>();
+                for (var entry : object.entrySet()) {
+                    committed.put(entry.getKey(), entry.getValue().getAsString());
+                }
+            }
+            assertEquals(committed.size(), live.size(),
+                locale + ": live catalog and committed language file have different key counts");
+            assertEquals(committed, live,
+                locale + ": live catalog differs from the committed language file (missed delegation or changed value)");
+        }
+    }
+
     @Test
     void splitKeepsBothLocalesAndDistinctTranslations() {
         Map<String, String> english = StarterTranslations.catalog(StarterTranslations.EN_US);

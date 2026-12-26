@@ -15,6 +15,7 @@ import net.minecraft.resources.ResourceLocation;
 import org.gt6modern.core.attachment.AttachmentFields;
 import org.gt6modern.core.attachment.AttachmentId;
 import org.gt6modern.core.attachment.AttachmentVisual;
+import org.gt6modern.neoforge.data.StarterTranslations;
 import org.junit.jupiter.api.Test;
 
 class PressureValveCoverTextureResourceContractTest {
@@ -77,32 +78,34 @@ class PressureValveCoverTextureResourceContractTest {
     @Test void fourUnresolvedTooltipKeysHaveBothLocalesAndNoInventedModeControls() throws Exception {
         var lines = PressureValveCoverTooltips.lines(ResourceLocation.parse("gt6modern:standalone_multi_item_technological_2000"));
         assertEquals(4, lines.size());
-        // D211 (#393 phase 1): the translation data was split by domain out of StarterTranslations
-        // into Starter*Translations.java sibling classes; scan all of them so the contract follows
-        // the moved text instead of one hard-coded file.
-        Path dataDir = root().resolve("neoforge/src/main/java/org/gt6modern/neoforge/data");
-        StringBuilder joined = new StringBuilder();
-        try (var files = Files.list(dataDir)) {
-            for (Path file : files.sorted().toList()) {
-                String name = file.getFileName().toString();
-                if (name.startsWith("Starter") && name.endsWith("Translations.java")) {
-                    joined.append(Files.readString(file)).append('\n');
-                }
-            }
-        }
-        String translations = joined.toString();
-        assertTrue(translations.contains("pressure_valve.full_only"),
-            "translation sources were not found next to StarterTranslations.java");
+        // D211 (#393 phase 1): the translation data was split by domain out of StarterTranslations.
+        // Assert against the live catalogs rather than source text: a missed delegation or a
+        // changed value would fail here even before the language files are regenerated.
+        Map<String, String> english = StarterTranslations.catalog(StarterTranslations.EN_US);
+        Map<String, String> chinese = StarterTranslations.catalog(StarterTranslations.ZH_CN);
         List<String> suffixes = List.of("full_only", "tank_priority", "gas_exhaust", "controller");
         for (int i = 0; i < lines.size(); i++) {
             var contents = assertInstanceOf(TranslatableContents.class, lines.get(i).getContents());
             String key = "tooltip.gt6modern.cover.pressure_valve." + suffixes.get(i);
             assertEquals(key, contents.getKey());
             assertEquals(0, contents.getArgs().length);
-            assertTrue(translations.contains("translations.put(\"" + key + "\", locale.equals(ZH_CN)"));
+            assertTrue(english.containsKey(key), "en_us is missing " + key);
+            assertTrue(chinese.containsKey(key), "zh_cn is missing " + key);
+            assertFalse(english.get(key).isBlank(), "en_us value is blank for " + key);
+            assertFalse(chinese.get(key).isBlank(), "zh_cn value is blank for " + key);
         }
-        assertTrue(translations.contains("refusal never falls back to exhaust"));
-        assertTrue(translations.contains("loaded space without a tank or collision"));
+        assertEquals("Releases fluid only when the single-tank fluid pipe is full",
+            english.get("tooltip.gt6modern.cover.pressure_valve.full_only"));
+        assertEquals("仅在单储罐流体管道装满时释放流体",
+            chinese.get("tooltip.gt6modern.cover.pressure_valve.full_only"));
+        assertEquals("The tank in front takes priority; refusal never falls back to exhaust. Liquids require a tank",
+            english.get("tooltip.gt6modern.cover.pressure_valve.tank_priority"));
+        assertEquals("优先向前方储罐输出；储罐拒收时不会改为排气，液体必须有储罐接收",
+            chinese.get("tooltip.gt6modern.cover.pressure_valve.tank_priority"));
+        assertTrue(english.get("tooltip.gt6modern.cover.pressure_valve.gas_exhaust")
+            .contains("loaded space without a tank or collision"));
+        assertTrue(chinese.get("tooltip.gt6modern.cover.pressure_valve.controller")
+            .contains("撬棍"));
         for (String item : List.of("minecraft:stone", "gt6modern:standalone_multi_item_technological_1022", "gt6modern:standalone_multi_item_technological_2001")) {
             assertTrue(PressureValveCoverTooltips.lines(ResourceLocation.parse(item)).isEmpty());
         }
