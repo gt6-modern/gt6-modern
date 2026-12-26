@@ -71,14 +71,17 @@ public final class MachineBlockAssetsProvider implements DataProvider {
                 }
                 writes.add(DataProvider.saveStable(cache, AdvancedButtonAssets.model(net.minecraft.core.Direction.NORTH),
                     assets.resolve("models/block/" + path + ".json")));
-                writes.add(DataProvider.saveStable(cache, itemJson(id), assets.resolve("models/item/" + path + ".json")));
+                writes.add(DataProvider.saveStable(cache,
+                    itemJson(id, AdvancedButtonAssets.model(net.minecraft.core.Direction.NORTH)),
+                    assets.resolve("models/item/" + path + ".json")));
                 continue;
             }
             if (UsbSwitchAssets.handles(entry)) {
                 Path assets = output.getOutputFolder(PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID);
                 writes.add(DataProvider.saveStable(cache, UsbSwitchAssets.blockstate(id), assets.resolve("blockstates/" + path + ".json")));
-                writes.add(DataProvider.saveStable(cache, UsbSwitchAssets.model(entry), assets.resolve("models/block/" + path + ".json")));
-                writes.add(DataProvider.saveStable(cache, itemJson(id), assets.resolve("models/item/" + path + ".json")));
+                JsonObject usbModel = UsbSwitchAssets.model(entry);
+                writes.add(DataProvider.saveStable(cache, usbModel, assets.resolve("models/block/" + path + ".json")));
+                writes.add(DataProvider.saveStable(cache, itemJson(id, usbModel), assets.resolve("models/item/" + path + ".json")));
                 continue;
             }
             if (org.gt6modern.neoforge.machine.CatalogChestRuntime.isLootChest(entry)) {
@@ -96,9 +99,11 @@ public final class MachineBlockAssetsProvider implements DataProvider {
                 boolean chest = chestLocker.orElseThrow().chest();
                 writes.add(DataProvider.saveStable(cache, chest ? bookshelfBlockstateJson(id) : materialLockerBlockstate(id),
                     assets.resolve("blockstates/" + path + ".json")));
-                writes.add(DataProvider.saveStable(cache, chest ? materialChestWorldModel(chestLocker.orElseThrow().woodChest()) : materialLockerModel(false),
+                JsonObject chestLockerModel = chest ? materialChestWorldModel(chestLocker.orElseThrow().woodChest()) : materialLockerModel(false);
+                writes.add(DataProvider.saveStable(cache, chestLockerModel,
                     assets.resolve("models/block/" + path + ".json")));
-                writes.add(DataProvider.saveStable(cache, chest ? materialChestItemModel(chestLocker.orElseThrow().woodChest()) : itemJson(id),
+                writes.add(DataProvider.saveStable(cache, chest ? materialChestItemModel(chestLocker.orElseThrow().woodChest())
+                        : itemJson(id, chestLockerModel),
                     assets.resolve("models/item/" + path + ".json")));
                 continue;
             }
@@ -108,34 +113,38 @@ public final class MachineBlockAssetsProvider implements DataProvider {
                 Path assets = output.getOutputFolder(PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID);
                 writes.add(DataProvider.saveStable(cache, drawer ? materialDrawerBlockstate(id) : bookshelfBlockstateJson(id),
                     assets.resolve("blockstates/" + path + ".json")));
-                writes.add(DataProvider.saveStable(cache, drawer ? materialDrawerModel(false)
-                    : s9FacingJson("massstorage/standard", true, true), assets.resolve("models/block/" + path + ".json")));
-                writes.add(DataProvider.saveStable(cache, itemJson(id), assets.resolve("models/item/" + path + ".json")));
+                JsonObject drawerModel = drawer ? materialDrawerModel(false)
+                    : s9FacingJson("massstorage/standard", true, true);
+                writes.add(DataProvider.saveStable(cache, drawerModel, assets.resolve("models/block/" + path + ".json")));
+                writes.add(DataProvider.saveStable(cache, itemJson(id, drawerModel), assets.resolve("models/item/" + path + ".json")));
                 continue;
             }
             var materialStorage = org.gt6modern.core.machine.MaterialStorageVariant.forEntry(entry);
             if (materialStorage.isPresent()) {
                 Path assets = output.getOutputFolder(PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID);
                 writes.add(DataProvider.saveStable(cache, bookshelfBlockstateJson(id), assets.resolve("blockstates/" + path + ".json")));
-                writes.add(DataProvider.saveStable(cache, materialStorageModel(materialStorage.orElseThrow()), assets.resolve("models/block/" + path + ".json")));
-                writes.add(DataProvider.saveStable(cache, itemJson(id), assets.resolve("models/item/" + path + ".json")));
+                JsonObject storageModel = materialStorageModel(materialStorage.orElseThrow());
+                writes.add(DataProvider.saveStable(cache, storageModel, assets.resolve("models/block/" + path + ".json")));
+                writes.add(DataProvider.saveStable(cache, itemJson(id, storageModel), assets.resolve("models/item/" + path + ".json")));
                 continue;
             }
             var nativeWood = org.gt6modern.core.machine.NativeWoodStorageVariant.forEntry(entry);
             if (nativeWood.isPresent()) {
                 Path assets = output.getOutputFolder(PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID);
                 writes.add(DataProvider.saveStable(cache, bookshelfBlockstateJson(id), assets.resolve("blockstates/" + path + ".json")));
-                writes.add(DataProvider.saveStable(cache, nativeWoodStorageModel(nativeWood.orElseThrow(),
-                    nativeWood.orElseThrow().bookshelf(entry)), assets.resolve("models/block/" + path + ".json")));
-                writes.add(DataProvider.saveStable(cache, itemJson(id), assets.resolve("models/item/" + path + ".json")));
+                JsonObject woodModel = nativeWoodStorageModel(nativeWood.orElseThrow(),
+                    nativeWood.orElseThrow().bookshelf(entry));
+                writes.add(DataProvider.saveStable(cache, woodModel, assets.resolve("models/block/" + path + ".json")));
+                writes.add(DataProvider.saveStable(cache, itemJson(id, woodModel), assets.resolve("models/item/" + path + ".json")));
                 continue;
             }
             var bookshelf = org.gt6modern.core.machine.BookshelfVariant.forEntry(entry);
             if (bookshelf.isPresent()) {
                 Path assets = output.getOutputFolder(PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID);
                 writes.add(DataProvider.saveStable(cache, bookshelfBlockstateJson(id), assets.resolve("blockstates/" + path + ".json")));
-                writes.add(DataProvider.saveStable(cache, bookshelfModelJson(bookshelf.get().woodName()), assets.resolve("models/block/" + path + ".json")));
-                writes.add(DataProvider.saveStable(cache, itemJson(id), assets.resolve("models/item/" + path + ".json")));
+                JsonObject shelfModel = bookshelfModelJson(bookshelf.get().woodName());
+                writes.add(DataProvider.saveStable(cache, shelfModel, assets.resolve("models/block/" + path + ".json")));
+                writes.add(DataProvider.saveStable(cache, itemJson(id, shelfModel), assets.resolve("models/item/" + path + ".json")));
                 continue;
             }
             var bottleWood = org.gt6modern.core.machine.BottleCrateState.variant(entry);
@@ -145,9 +154,10 @@ public final class MachineBlockAssetsProvider implements DataProvider {
                 states.getAsJsonObject("variants").remove("facing=up");
                 states.getAsJsonObject("variants").remove("facing=down");
                 writes.add(DataProvider.saveStable(cache, states, assets.resolve("blockstates").resolve(path + ".json")));
-                writes.add(DataProvider.saveStable(cache, bottleCrateModel(bottleWood.get().name()),
+                JsonObject crateModel = bottleCrateModel(bottleWood.get().name());
+                writes.add(DataProvider.saveStable(cache, crateModel,
                     assets.resolve("models/block").resolve(path + ".json")));
-                writes.add(DataProvider.saveStable(cache, itemJson(id), assets.resolve("models/item").resolve(path + ".json")));
+                writes.add(DataProvider.saveStable(cache, itemJson(id, crateModel), assets.resolve("models/item").resolve(path + ".json")));
                 continue;
             }
             if (org.gt6modern.neoforge.machine.CatalogKeyLockedSafeRuntime.handles(entry)) {
@@ -155,7 +165,8 @@ public final class MachineBlockAssetsProvider implements DataProvider {
                 writes.add(DataProvider.saveStable(cache, keyLockedSafeBlockstateJson(id), assets.resolve("blockstates/" + path + ".json")));
                 writes.add(DataProvider.saveStable(cache, keyLockedSafeModel(false), assets.resolve("models/block/" + path + ".json")));
                 writes.add(DataProvider.saveStable(cache, keyLockedSafeModel(true), assets.resolve("models/block/" + path + "_open.json")));
-                writes.add(DataProvider.saveStable(cache, itemJson(id), assets.resolve("models/item/" + path + ".json")));
+                writes.add(DataProvider.saveStable(cache, itemJson(id, keyLockedSafeModel(false)),
+                    assets.resolve("models/item/" + path + ".json")));
                 continue;
             }
             String hopperDirectory = hopperTextureDirectory(entry);
@@ -166,7 +177,8 @@ public final class MachineBlockAssetsProvider implements DataProvider {
                     String suffix = side.equals("down") ? "" : "_" + side;
                     writes.add(DataProvider.saveStable(cache, hopperModelJson(hopperDirectory, side), assets.resolve("models").resolve("block").resolve(path + suffix + ".json")));
                 }
-                writes.add(DataProvider.saveStable(cache, itemJson(id), assets.resolve("models").resolve("item").resolve(path + ".json")));
+                writes.add(DataProvider.saveStable(cache, itemJson(id, hopperModelJson(hopperDirectory, "down")),
+                    assets.resolve("models").resolve("item").resolve(path + ".json")));
                 continue;
             }
             S4Family s4 = s4Family(id);
@@ -191,117 +203,55 @@ public final class MachineBlockAssetsProvider implements DataProvider {
                 output.getOutputFolder(net.minecraft.data.PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID)
                     .resolve("blockstates").resolve(path + ".json")
             ));
+            Path blockModels = output.getOutputFolder(net.minecraft.data.PackOutput.Target.RESOURCE_PACK)
+                .resolve(Gt6ModernCore.MOD_ID).resolve("models/block");
+            // D209: the idle world model is kept in hand so the BlockItem model below can add
+            // the standard block display transforms only when this world model is a parentless
+            // element model (it would otherwise inherit none).
+            JsonObject worldModel;
             if (basicProcessingTexture(id) != null) {
                 String tex = basicProcessingTexture(id);
-                writes.add(DataProvider.saveStable(
-                    cache,
-                    basicMachineJson(tex, false),
+                worldModel = basicMachineJson(tex, false);
+                writes.add(DataProvider.saveStable(cache, basicMachineJson(tex, true),
                     output.getOutputFolder(net.minecraft.data.PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID)
-                        .resolve("models/block").resolve(path + ".json")
-                ));
-                writes.add(DataProvider.saveStable(
-                    cache,
-                    basicMachineJson(tex, true),
-                    output.getOutputFolder(net.minecraft.data.PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID)
-                        .resolve("models/block").resolve(path + "_active.json")
-                ));
+                        .resolve("models/block").resolve(path + "_active.json")));
             } else if (s4 != null) {
-                writes.add(DataProvider.saveStable(
-                    cache,
-                    s4MachineJson(s4, false),
+                worldModel = s4MachineJson(s4, false);
+                writes.add(DataProvider.saveStable(cache, s4MachineJson(s4, true),
                     output.getOutputFolder(net.minecraft.data.PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID)
-                        .resolve("models/block").resolve(path + ".json")
-                ));
-                writes.add(DataProvider.saveStable(
-                    cache,
-                    s4MachineJson(s4, true),
-                    output.getOutputFolder(net.minecraft.data.PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID)
-                        .resolve("models/block").resolve(path + "_active.json")
-                ));
+                        .resolve("models/block").resolve(path + "_active.json")));
             } else if (s7 != null) {
-                writes.add(DataProvider.saveStable(
-                    cache,
-                    s7Facing ? s7FacingJson(s7) : s7CubeOverlayJson(s7),
-                    output.getOutputFolder(net.minecraft.data.PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID)
-                        .resolve("models/block").resolve(path + ".json")
-                ));
+                worldModel = s7Facing ? s7FacingJson(s7) : s7CubeOverlayJson(s7);
             } else if (s7Material) {
-                writes.add(DataProvider.saveStable(
-                    cache,
-                    materialMachineJson(),
-                    output.getOutputFolder(net.minecraft.data.PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID)
-                        .resolve("models/block").resolve(path + ".json")
-                ));
+                worldModel = materialMachineJson();
             } else if (s6Gen != null) {
-                writes.add(DataProvider.saveStable(
-                    cache,
-                    s6GeneratorJson(s6Gen, false),
+                worldModel = s6GeneratorJson(s6Gen, false);
+                writes.add(DataProvider.saveStable(cache, s6GeneratorJson(s6Gen, true),
                     output.getOutputFolder(net.minecraft.data.PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID)
-                        .resolve("models/block").resolve(path + ".json")
-                ));
-                writes.add(DataProvider.saveStable(
-                    cache,
-                    s6GeneratorJson(s6Gen, true),
-                    output.getOutputFolder(net.minecraft.data.PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID)
-                        .resolve("models/block").resolve(path + "_active.json")
-                ));
+                        .resolve("models/block").resolve(path + "_active.json")));
             } else if (s6Solar != null) {
-                writes.add(DataProvider.saveStable(
-                    cache,
-                    s6SolarJson(s6Solar, false),
+                worldModel = s6SolarJson(s6Solar, false);
+                writes.add(DataProvider.saveStable(cache, s6SolarJson(s6Solar, true),
                     output.getOutputFolder(net.minecraft.data.PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID)
-                        .resolve("models/block").resolve(path + ".json")
-                ));
-                writes.add(DataProvider.saveStable(
-                    cache,
-                    s6SolarJson(s6Solar, true),
-                    output.getOutputFolder(net.minecraft.data.PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID)
-                        .resolve("models/block").resolve(path + "_active.json")
-                ));
+                        .resolve("models/block").resolve(path + "_active.json")));
             } else if (s6Steam) {
-                writes.add(DataProvider.saveStable(
-                    cache,
-                    s6EngineJson(),
-                    output.getOutputFolder(net.minecraft.data.PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID)
-                        .resolve("models/block").resolve(path + ".json")
-                ));
+                worldModel = s6EngineJson();
             } else if (s5 != null) {
-                writes.add(DataProvider.saveStable(
-                    cache,
-                    s5TankJson(s5),
-                    output.getOutputFolder(net.minecraft.data.PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID)
-                        .resolve("models/block").resolve(path + ".json")
-                ));
+                worldModel = s5TankJson(s5);
             } else if (s4Battery != null) {
-                writes.add(DataProvider.saveStable(
-                    cache,
-                    s4BatteryJson(s4Battery),
-                    output.getOutputFolder(net.minecraft.data.PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID)
-                        .resolve("models/block").resolve(path + ".json")
-                ));
+                worldModel = s4BatteryJson(s4Battery);
             } else if (s9 != null) {
-                writes.add(DataProvider.saveStable(
-                    cache,
-                    s9.json(),
-                    output.getOutputFolder(net.minecraft.data.PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID)
-                        .resolve("models/block").resolve(path + ".json")
-                ));
-            } else
-            writes.add(DataProvider.saveStable(
-                cache,
-                entry.family() == MachineFamily.FLUID_PUMP ? fluidPumpJson()
+                worldModel = s9.json();
+            } else {
+                worldModel = entry.family() == MachineFamily.FLUID_PUMP ? fluidPumpJson()
                     : entry.legacyClass().equals("MultiTileEntityCell") ? cellJson()
                     : entry.legacyId() == 10061 ? pipelineEndpointJson()
-                    : Gt6Blocks.isMeasuringPot(entry) ? measuringPotJson() : cubeAllJson(),
+                    : Gt6Blocks.isMeasuringPot(entry) ? measuringPotJson() : cubeAllJson();
+            }
+            writes.add(DataProvider.saveStable(cache, worldModel, blockModels.resolve(path + ".json")));
+            writes.add(DataProvider.saveStable(cache, itemJson(id, worldModel),
                 output.getOutputFolder(net.minecraft.data.PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID)
-                    .resolve("models/block").resolve(path + ".json")
-            ));
-            writes.add(DataProvider.saveStable(
-                cache,
-                itemJson(id),
-                output.getOutputFolder(net.minecraft.data.PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID)
-                    .resolve("models/item").resolve(path + ".json")
-            ));
+                    .resolve("models/item").resolve(path + ".json")));
         }
         for (var id : Gt6Blocks.LONG_DISTANCE_FLUID_SEGMENTS.keySet().stream().sorted().toList()) {
             Path assets = output.getOutputFolder(PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID);
@@ -2917,10 +2867,25 @@ public final class MachineBlockAssetsProvider implements DataProvider {
     }
 
     private static JsonObject itemJson(ResourceLocation id) {
+        return itemJson(id, null);
+    }
+
+    /**
+     * D209: an item model pointing at a world model made only of {@code elements} (no parent)
+     * inherits no display transforms and rendered untransformed in the inventory, hand and on
+     * the ground. When {@code worldModel} is such a shape, the item model carries the standard
+     * block display set itself; a world model that already reaches {@code minecraft:block/block}
+     * (or a palette cube) keeps inheriting it and the item model stays parent-only.
+     */
+    private static JsonObject itemJson(ResourceLocation id, JsonObject worldModel) {
         JsonObject root = new JsonObject();
         root.add("parent", new com.google.gson.JsonPrimitive(
             Gt6ModernCore.MOD_ID + ":block/" + id.getPath()
         ));
+        if (worldModel != null && worldModel.has("elements") && !worldModel.has("parent")
+            && !worldModel.has("display")) {
+            root.add("display", StandardItemDisplay.display());
+        }
         return root;
     }
 

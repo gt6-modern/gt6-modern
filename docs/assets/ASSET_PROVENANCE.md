@@ -4345,3 +4345,10 @@ use `textures/block/legacy/standalone/iconsets/crystal_ore_<material>.png` in pl
   imported byte-identically during P12-H02 (`docs/archive/reports/data/P12-H02-ASSET-SHA256.tsv`
   rows 582–593, `IDENTICAL`; this stage re-checked the twelve committed PNGs byte-for-byte against
   `legacy-reference/`). They are covered by the existing iconset row above and were not modified.
+
+## B10 machine BlockItem display transforms (D209, 2026-12-26)
+
+No texture, PXL source, PXL target or pixel lock is added, copied or modified by this stage. Only
+generated item model JSON gains the standard `minecraft:block/block` display set (`gui`, `ground`,
+`fixed`, `thirdperson_righthand`, `firstperson_righthand`, `firstperson_lefthand`); every model still
+references the same imported textures as before.
