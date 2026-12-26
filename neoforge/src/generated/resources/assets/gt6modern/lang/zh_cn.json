@@ -15945,6 +15945,8 @@
   "message.gt6modern.custom_gearbox.valid": "齿轮啮合正确。",
   "message.gt6modern.drawer.access_anywhere": "自动化访问：任意面",
   "message.gt6modern.drawer.access_sided": "自动化访问：分面",
+  "message.gt6modern.electric_motor.clockwise": "顺时针",
+  "message.gt6modern.electric_motor.counterclockwise": "逆时针",
   "message.gt6modern.filter.cleared": "已清空过滤器",
   "message.gt6modern.fluid_container.contents": "内容：%1$s，%2$s / %3$s mB",
   "message.gt6modern.fluid_container.empty": "空",
