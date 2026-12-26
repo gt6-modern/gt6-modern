@@ -63,7 +63,7 @@ class B03SolidMetalBurningBoxRecipeProviderTest {
                     Files.readAllBytes(path),path.toString());
             }
         }
-        assertEquals(315,before.size());
+        assertEquals(320,before.size());
         assertEquals(166,before.keySet().stream().filter(p->p.startsWith(generated.resolve("b02"))).count());
         provider.run(CachedOutput.NO_CACHE).join();
         for(var entry:before.entrySet()) assertArrayEquals(entry.getValue(),Files.readAllBytes(entry.getKey()));

@@ -32,7 +32,7 @@ class B03GasBurningBoxAcquisitionRecipeProviderTest {
         var provider=new B02ToolManufacturingRecipeProvider(new PackOutput(root));
         provider.run(CachedOutput.NO_CACHE).join();
         var folder=root.resolve("data/gt6modern/recipe/b03");var bytes=new TreeMap<Path,String>();
-        try(var paths=Files.list(folder)){assertEquals(149,paths.count());}
+        try(var paths=Files.list(folder)){assertEquals(154,paths.count());}
         try(var paths=Files.list(folder)){assertEquals(22,paths.filter(p->p.getFileName().toString().startsWith("gas_burning_box_")).count());}
         for(int d=0;d<2;d++)for(int i=0;i<IDS.length;i++){
             int id=IDS[i]+d*50;
