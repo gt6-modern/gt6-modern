@@ -72,6 +72,36 @@ public final class B02AdvancedManufacturingRecipeProvider implements DataProvide
             drill.getAsJsonObject("result").add("components", components);
             recipes.put("tungstensteel_drill_tip_" + (gem ? "gem_plate" : "plate"), drill);
         }
+        var tiers = List.of("steel_galvanized", "aluminium", "stainless_steel", "chromium", "titanium");
+        var magnetic = List.of("iron_magnetic", "steel_magnetic", "steel_magnetic", "neodymium_magnetic");
+        int[][] cables = {{28066}, {28366, 28416}, {28716}, {29016}};
+        int[][] wires = {{28350, 28400}, {28351, 28401}, {28352, 28402}, {28403}};
+        for (int tier = 0; tier < 4; tier++) {
+            var sources = tier == 0 ? List.of("iron_magnetic", "steel_magnetic") : List.of(magnetic.get(tier));
+            for (int variant = 0; variant < sources.size(); variant++) {
+                var compact = shaped(TECHNOLOGICAL, tier == 0 ? 407 + variant : 408 + tier,
+                    List.of("CWR", "WIW", "PWC"), technological(12001 + tier));
+                keys = compact.getAsJsonObject("key");
+                keys.add("C", binding(conductors(cables[tier])));
+                keys.add("W", binding(conductors(wires[tier])));
+                keys.add("I", binding(material(sources.get(variant), "stick")));
+                keys.add("P", binding(material(tiers.get(tier), "plate_curved")));
+                keys.add("R", binding(material(tiers.get(tier), "stick")));
+                recipes.put("tier" + (tier + 1) + "_motor" + (tier == 0 ? "_" + sources.get(variant) : ""), compact);
+            }
+        }
+        for (int tier = 0; tier < tiers.size(); tier++) {
+            String material = tiers.get(tier);
+            var piston = shaped(TECHNOLOGICAL, 421, List.of("TPP", "dSS", "TMG"), technological(12061 + tier));
+            keys = piston.getAsJsonObject("key");
+            keys.add("T", binding(material(material, "screw")));
+            keys.add("P", binding(material(material, "plate")));
+            keys.add("d", tool("craftingToolScrewdriver"));
+            keys.add("S", binding(material(material, "stick")));
+            keys.add("M", binding(item(technological(12001 + tier))));
+            keys.add("G", binding(material(material, "gear_gt_small")));
+            recipes.put("tier" + (tier + 1) + "_piston", piston);
+        }
         return Map.copyOf(recipes);
     }
 
