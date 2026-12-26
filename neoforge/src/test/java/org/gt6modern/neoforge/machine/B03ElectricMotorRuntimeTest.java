@@ -84,7 +84,8 @@ class B03ElectricMotorRuntimeTest {
             AttachmentInteraction.use(0,0,false)).attachment();
         original.attachments().install(AttachmentSide.DOWN,shutter);
         var saved=original.saveWithFullMetadata(registries());var raw=saved.getCompound(ROOT);
-        assertEquals(7,raw.getAllKeys().size()); // schema, identity and five existing numeric/control fields.
+        assertEquals(8,raw.getAllKeys().size()); // Existing seven fields plus identity-bound reversal.
+        assertTrue(raw.contains("motor_reversed",net.minecraft.nbt.Tag.TAG_BYTE));assertFalse(raw.getBoolean("motor_reversed"));
         raw.putLong("storage",32);raw.putInt("mode",8);raw.putBoolean("stopped",true);
         raw.putLong("total_emitted",32);raw.putInt("overload_strikes",3);
         assertFalse(raw.contains("signed_negative_input"));assertFalse(raw.contains("motor_negative_input"));

@@ -220,7 +220,8 @@ public final class B03ElectricMotorPaidRuntimeDiagnosticGameTests {
             motor.attachments().install(motor.attachmentSide(Direction.WEST),shutter);
             var saved=motor.saveWithoutMetadata(level.registryAccess());var raw=saved.getCompound("gt6modern_energy_converter");
             require(raw.getLong("storage")==32&&raw.getLong("total_emitted")==32&&raw.getBoolean("stopped")
-                &&raw.getInt("mode")==8&&raw.getAllKeys().size()==7,"paid Motor persisted unexpected state");
+                &&raw.getInt("mode")==8&&raw.getAllKeys().size()==8
+                &&raw.contains("motor_reversed",net.minecraft.nbt.Tag.TAG_BYTE)&&!raw.getBoolean("motor_reversed"),"paid Motor persisted unexpected state");
             var state=motor.getBlockState();level.removeBlockEntity(h[0].pos());
             var restored=new EnergyConverterBlockEntity(h[0].pos(),state);
             restored.loadAdditional(saved,level.registryAccess());level.setBlockEntity(restored);
