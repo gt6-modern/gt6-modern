@@ -18,7 +18,7 @@ class B03LiquidMotorManufacturingRecipeProviderTest {
         int[] ids={9147,9146,9145,9148,9149,9197,9198,9199};
         String[] materials={"bronze","arsenic_copper","arsenic_bronze","steel","invar","titanium","tungstensteel","iridium"};
         var bytes=new TreeMap<Path,String>();
-        try(var files=Files.list(folder)){assertEquals(154,files.count());}
+        try(var files=Files.list(folder)){assertEquals(159,files.count());}
         for(int hot:new int[]{9103,9107,9108,9109,9153,9157,9158,9159}) assertTrue(Files.isRegularFile(folder.resolve("hot_fluid_generator_"+hot+".json")));
         for(int i=0;i<ids.length;i++) {
             var path=folder.resolve("liquid_motor_"+ids[i]+".json");bytes.put(path,Files.readString(path));
