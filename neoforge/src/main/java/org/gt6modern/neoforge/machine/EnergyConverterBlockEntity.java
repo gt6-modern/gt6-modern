@@ -60,6 +60,7 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
     private final boolean electricHeater;
     private final boolean bipolarMagnet;
     private final boolean electricEngine;
+    private final boolean thermoelectricCooler;
     private ElectricEngineLogic.State engineState = ElectricEngineLogic.initial();
     private boolean engineEmitting;
     private long engineTimer;
@@ -85,6 +86,7 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
         electricHeater = ElectricHeaterActivity.supports(entry.legacyId(), entry.legacyClass());
         bipolarMagnet = isElectricElectromagnet(entry);
         electricEngine = isElectricEngine(entry);
+        thermoelectricCooler = isThermoelectricCooler(entry);
         if (params == null) {
             throw new IllegalArgumentException("not a packet-to-packet converter: " + entry.legacyClass()
                 + " " + entry.legacyId());
@@ -117,6 +119,11 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
     private static boolean isElectricEngine(MachineCatalogEntry entry) {
         return entry.legacyClass().equals("MultiTileEntityEngineElectric")
             && entry.legacyId() >= 10011 && entry.legacyId() <= 10015;
+    }
+
+    private static boolean isThermoelectricCooler(MachineCatalogEntry entry) {
+        return entry.legacyClass().equals("MultiTileEntityCoolerElectric")
+            && entry.legacyId() >= 10161 && entry.legacyId() <= 10165;
     }
 
     /** Per-legacy registration tables (Loader_MultiTileEntities pinned 3703e403). */
@@ -221,6 +228,11 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
 
     public boolean emitsEnergyTo(EnergyTypeId type, Direction side) {
         Direction facing = getBlockState().getValue(BlockStateProperties.FACING);
+        if (thermoelectricCooler) {
+            return side != null && connectionAllowed(side)
+                && (side == facing && StarterEnergyTypes.CRYO.equals(type)
+                    || side == facing.getOpposite() && StarterEnergyTypes.HEAT.equals(type));
+        }
         return side != null && params.outType().equals(type)
             && (side == facing || bipolarMagnet && side == facing.getOpposite())
             && connectionAllowed(side);
@@ -242,10 +254,13 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
      * Native packet receiver boundary: input family on every side but FRONT
      * (legacy {@code isInput: aSide != mFacing}); FRONT emits only.
      * Electric bipolar magnets instead emit on both faces of the facing axis.
-     * Electric engines accept from the rear only.
+     * Electric engines accept from the rear only; Thermoelectric Coolers accept
+     * lateral EU and emit CU at the front, HU at the rear.
      */
     public Gt6EnergyHandler nativeEnergyHandler(Direction side) {
-        if (electricEngine && side != getBlockState().getValue(BlockStateProperties.FACING).getOpposite()) return null;
+        Direction facing = getBlockState().getValue(BlockStateProperties.FACING);
+        if (electricEngine && side != facing.getOpposite()) return null;
+        if (thermoelectricCooler && (side == null || side.getAxis() == facing.getAxis())) return null;
         if (side != null && !connectionAllowed(side)) return null;
         return new Gt6EnergyHandler() {
             @Override
@@ -255,10 +270,11 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
 
             @Override
             public EnergyReception receive(EnergyPacket packet, boolean simulate) {
-                Direction facing = getBlockState().getValue(BlockStateProperties.FACING);
-                if (level == null || level.isClientSide || side == null || side == facing
-                    || (electricEngine && side != facing.getOpposite())
-                    || (bipolarMagnet && side == facing.getOpposite()) || !connectionAllowed(side)
+                Direction currentFacing = getBlockState().getValue(BlockStateProperties.FACING);
+                if (level == null || level.isClientSide || side == null || side == currentFacing
+                    || (electricEngine && side != currentFacing.getOpposite())
+                    || (bipolarMagnet && side == currentFacing.getOpposite())
+                    || (thermoelectricCooler && side.getAxis() == currentFacing.getAxis()) || !connectionAllowed(side)
                     || !packet.energyType().equals(params.inType())) {
                     return new EnergyReception(0, storage, false);
                 }
@@ -333,16 +349,27 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
         long passEnd = result.storageEnergy();
         if (result.canEmit() && result.outputUnits() > 0) {
             Direction facing = blockState.getValue(BlockStateProperties.FACING);
-            long packets = converter.emitPackets(level, pos, facing, result.outputUnits());
-            if (converter.bipolarMagnet) {
-                // Legacy doBipolar: one signed field in each axial direction, from one
-                // conversion calculation. The pass-end waste drain is already applied once.
-                packets += converter.emitPackets(level, pos, facing.getOpposite(), -result.outputUnits());
-            }
-            if (packets > 0) {
-                converter.totalEmittedUnits += packets * result.outputUnits();
-                if (!converter.params.wasteEnergy()) {
-                    passEnd = Math.max(0, passEnd - converter.logic.storageDeduction(packets, result.outputUnits()));
+            if (converter.thermoelectricCooler) {
+                // Source doTwinType: both thermal families use unit-sized packets.
+                // The single conversion pass has already applied the source waste debit.
+                long count = result.outputUnits() * converter.params.multiplier();
+                long cold = converter.emitPacket(level, pos, facing,
+                    new EnergyPacket(StarterEnergyTypes.CRYO, 1, count));
+                long heat = converter.emitPacket(level, pos, facing.getOpposite(),
+                    new EnergyPacket(StarterEnergyTypes.HEAT, 1, count));
+                converter.totalEmittedUnits += cold + heat;
+            } else {
+                long packets = converter.emitPackets(level, pos, facing, result.outputUnits());
+                if (converter.bipolarMagnet) {
+                    // Legacy doBipolar: one signed field in each axial direction, from one
+                    // conversion calculation. The pass-end waste drain is already applied once.
+                    packets += converter.emitPackets(level, pos, facing.getOpposite(), -result.outputUnits());
+                }
+                if (packets > 0) {
+                    converter.totalEmittedUnits += packets * result.outputUnits();
+                    if (!converter.params.wasteEnergy()) {
+                        passEnd = Math.max(0, passEnd - converter.logic.storageDeduction(packets, result.outputUnits()));
+                    }
                 }
             }
         }
@@ -369,11 +396,15 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
     }
 
     private long emitPackets(Level level, BlockPos pos, Direction side, long signedOutput) {
+        return emitPacket(level, pos, side, new EnergyPacket(params.outType(), signedOutput, params.multiplier()));
+    }
+
+    private long emitPacket(Level level, BlockPos pos, Direction side, EnergyPacket packet) {
         Gt6EnergyHandler receiver = connectionAllowed(side) ? level.getCapability(
             Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY, pos.relative(side), side.getOpposite()
         ) : null;
-        return receiver != null && receiver.acceptsEnergyType(params.outType())
-            ? receiver.receive(new EnergyPacket(params.outType(), signedOutput, params.multiplier()), false).acceptedPackets()
+        return receiver != null && receiver.acceptsEnergyType(packet.energyType())
+            ? receiver.receive(packet, false).acceptedPackets()
             : 0;
     }
 
