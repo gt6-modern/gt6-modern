@@ -9,6 +9,9 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.gametest.framework.GameTestInfo;
+import net.minecraft.gametest.framework.GameTestListener;
+import net.minecraft.gametest.framework.GameTestRunner;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -29,6 +32,7 @@ import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.neoforge.energy.Gt6EnergyCapabilities;
 import org.gt6modern.neoforge.energy.Gt6EnergyHandler;
 import org.gt6modern.neoforge.machine.tool.ToolItemStateAdapter;
+import org.gt6modern.neoforge.gametest.GameTestPlayers;
 
 /** Actual LV Motor reversal via held paid tools, not acquisition, UI or other machine families. */
 @GameTestHolder("gt6modern")
@@ -40,7 +44,7 @@ public final class B03ElectricMotorReversalDiagnosticGameTests {
 
     @GameTest(template=TEMPLATE,timeoutTicks=180)
     public void lvElectricMotorSurvivalReversalClearsPaidEnergyAndInvertsSignedRu(GameTestHelper helper) {
-        var level=helper.getLevel();var player=B03SolidMetalBurningBoxAcquisitionGameTests.player(helper);
+        var level=helper.getLevel();var player=ordinarySurvivalPlayer(helper,at(helper,6,3,4));
         var control=receiver(helper,player,at(helper,2,4,4));
         var front=receiver(helper,player,at(helper,6,4,4));
         var pos=at(helper,6,3,4);
@@ -104,6 +108,23 @@ public final class B03ElectricMotorReversalDiagnosticGameTests {
                 +" retained="+h[0].motor().storageEnergy()+" issues="+issues+" result="+(issues.isEmpty()?"PASS":"RED"));
             require(issues.isEmpty(),"actual LV Motor reversal discrepancies: "+issues);
         }).thenSucceed();
+    }
+
+    private static ServerPlayer ordinarySurvivalPlayer(GameTestHelper helper,BlockPos pos){
+        // NeoForge's makeMockServerPlayerInLevel hardcodes isCreative() true; actual held
+        // reversal requires an ordinary connected survival player, not that mock subclass.
+        var player=B04FilterTestSupport.player(helper,pos);
+        require(player.getClass()==ServerPlayer.class&&!player.isCreative()&&!player.isSpectator()&&player.mayBuild(),
+            "plain connected survival actor");
+        helper.testInfo.addListener(new GameTestListener() {
+            private ServerPlayer owned=player;
+            private void release(){if(owned!=null){GameTestPlayers.release(owned);owned=null;}}
+            @Override public void testStructureLoaded(GameTestInfo info) {}
+            @Override public void testPassed(GameTestInfo info,GameTestRunner runner){release();}
+            @Override public void testFailed(GameTestInfo info,GameTestRunner runner){release();}
+            @Override public void testAddedForRerun(GameTestInfo oldInfo,GameTestInfo newInfo,GameTestRunner runner){release();}
+        });
+        return player;
     }
 
     private static void rejectTool(GameTestHelper helper,ServerPlayer player,Host h,ItemStack stack,String label,List<String> issues) {
