@@ -3,9 +3,10 @@
 ## Task
 
 B10 — public material presentation and text. Stage branch
-`agent/captain/b10-translations-split-20261227`, base `main` `e53a02123`.
-Decision **D211**. Issue **#393 phase 1 only** (domain split; the TSV data source and the
-key-deletion whitelist guard are phase 2 and not in this stage). Not a B10 completion claim.
+`agent/captain/b10-translations-split-20261227`, base `main` `e53a02123`;
+**merged to main as `19313be42` via PR #1047** (squash). Decision **D211**. Issue **#393 phase 1
+only** (domain split; the TSV data source and the key-deletion whitelist guard are phase 2 and
+not in this stage). Not a B10 completion claim.
 
 ## Problem found on main
 
