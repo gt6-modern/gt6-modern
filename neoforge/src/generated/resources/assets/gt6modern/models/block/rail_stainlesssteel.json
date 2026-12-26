@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:block/cube_all",
+  "render_type": "minecraft:cutout",
   "textures": {
-    "all": "minecraft:block/stone"
+    "all": "gt6modern:block/legacy/standalone/iconsets/rail_straight_stainlesssteel"
   }
 }

@@ -162,6 +162,18 @@ public final class StarterBlockStateProvider extends BlockStateProvider {
                 baleBlock(id.getPath(), block.get());
                 return;
             }
+            // D210: the ten plain metal rails draw the already-imported RAIL_STRAIGHT iconsets
+            // (P12-H02 deferred-A-candidate rows). The rail sprites carry transparent gaps, so
+            // the cube is cutout; the carrier stays a plain cube with no runtime rail state.
+            String railTexture = PlainRailAssets.texture(id.getPath());
+            if (railTexture != null) {
+                simpleBlockWithItem(
+                    block.get(),
+                    models().cubeAll(id.getPath(),
+                        net.minecraft.resources.ResourceLocation.parse(railTexture)).renderType("cutout")
+                );
+                return;
+            }
             String worldTexture = id.getPath().equals("longdistpipe_01")
                 ? "gt6modern:block/legacy/standalone/iconsets/long_dist_pipe_item"
                 : WorldBlockTextureCatalog.worldTexture(id.getPath());
