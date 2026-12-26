@@ -1,0 +1,69 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "C": {
+      "ingredient": [
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:copper"
+          },
+          "items": "gt6modern:form_plate_double"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:annealed_copper"
+          },
+          "items": "gt6modern:form_plate_double"
+        }
+      ]
+    },
+    "G": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:tungsten_carbide"
+        },
+        "items": "gt6modern:form_gear_gt_small"
+      }
+    },
+    "M": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:tungsten_carbide"
+        },
+        "items": "gt6modern:form_casing_machine"
+      }
+    },
+    "S": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:tungsten_carbide"
+        },
+        "items": "gt6modern:form_stick"
+      }
+    },
+    "w": {
+      "tool": "craftingToolWrench"
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "SwS",
+    "GMG",
+    "SCS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:machine/basic_processing/20394"
+  },
+  "source": {
+    "legacyLines": "1535",
+    "legacyPath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
+    "legacySymbol": "MultiTileEntityBasicMachine",
+    "sourceEntryKey": "source/src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java#L1535#MultiTileEntityBasicMachine@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}
