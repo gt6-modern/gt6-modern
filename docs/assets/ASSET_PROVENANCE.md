@@ -189,6 +189,8 @@ The pinned GT6 license files are available under `legacy-reference/`:
 | sand_magnetite.png | iconsets/SAND_MAGNETITE.png | | | SHA-256 F682445F0738B43321976D746A94F674D6CF96495B490B9D8AD0BE9FBE9BC0CB | P12-H02 C1-second |
 | sand_basaltic_mineral.png | iconsets/SAND_BASALT_MAGNETITE.png | | | SHA-256 14BEDCC3D38D5B9DF981995566F1832A1522B6BE1D6B970ADEA848659EF86965 | P12-H02 C1-second |
 | sand_granitic_mineral.png | iconsets/SAND_GRANITE_MAGNETITE.png | | | SHA-256 544D1A1C03DF7663BBED35CC22878EA4150B8C61DCD60097FB680CA5E9F30C0F | P12-H02 C1-second |
+| turf.png | iconsets/TURF.png | | | SHA-256 2B4ED678459D45EFC6FBA7A18DD14C0FAAC5A3FF931C272F7A77BA451B42F17B | P12-H02/E04 import; B10 D212 |
+| clay_red.png | iconsets/CLAY_RED.png | | | SHA-256 D7E398F3050B93678554AA39B66DC0ADEDF42B3C48CE69F7A63953CA4E027435 | P12-H02/E04 import; B10 D212 |
 | rail_booster_adamantium.png | iconsets/RAIL_BOOSTER_ADAMANTIUM.png | | | SHA-256 8DF8B469394ACABF569AC656DBECBE2014CAD33E2BE3670A26BE1498CF087CB1 | P12-H02 C1-second |
 | rail_detector_adamantium.png | iconsets/RAIL_DETECTOR_ADAMANTIUM.png | | | SHA-256 E679F38A3A33D699F8CB6197D632B0DCFA34A1480EB2F464D62AE0CFFB392618 | P12-H02 C1-second |
 | rail_booster_aluminium.png | iconsets/RAIL_BOOSTER_ALUMINIUM.png | | | SHA-256 B7C39AC4E8051DA1FFEB77435BFBCE821D07B30DA69E5E8DD9C096EA928F7D9F | P12-H02 C1-second |
@@ -4378,3 +4380,22 @@ instead of `minecraft:block/stone`:
   `legacy-reference/`). Per-file SHA-256 rows were added to the P12-H02 C1-second table above.
 - `rail_road` is not covered: its `deferred` census row names two legacy variants
   (`RAIL_ROAD_STRIPE.png`, `RAIL_ROAD_REFLECTOR.png`) and stays a placeholder until that mapping is settled.
+
+## B10 BlockDiggable decoration carriers consume the already-imported TURF / CLAY_RED iconsets (D212, 2026-12-27)
+
+No file is added, copied or modified by this stage. The decoration blocks `peat` (English "Turf") and
+`red_clay` now use the already-imported `textures/block/legacy/standalone/iconsets/turf.png` and
+`clay_red.png` instead of `minecraft:block/stone`:
+
+- `peat` = legacy `BlockDiggable` meta 2, `Textures.BlockIcons.DIGGABLES` entry `TURF`
+  (`BlockDiggable.java` L53 meta 2 "Turf", L61 `MT.Peat.mTextureSolid` meta 2; `Textures.java`
+  L512-L519 `DIGGABLES` order MUD, CLAY_BROWN, TURF, CLAY_RED, CLAY_YELLOW, CLAY_BLUE, CLAY_WHITE).
+- `red_clay` = legacy `BlockDiggable` meta 3, `CLAY_RED` (`BlockDiggable.java` L54 "Red Clay",
+  L62 `MT.ClayRed.mTextureSolid` meta 3).
+- Sources: pinned `GregTech6/gregtech6@3703e40308c8c030763fd6297dea8b210d2a77b1`
+  `assets/gregtech/textures/blocks/iconsets/{TURF,CLAY_RED}.png` (CC0 1.0 `LICENSE.assets`),
+  already packaged byte-identically (the E04 tool-mold import used the same files; this stage
+  re-checked both committed PNGs byte-for-byte against `legacy-reference/`). Per-file SHA-256 rows were
+  added to the P12-H02 C1-second table above.
+- `prismarine_dark` / `prismarine_light` and the other decor placeholders are not covered: no imported
+  iconset exists for them.
