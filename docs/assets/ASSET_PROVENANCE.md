@@ -209,6 +209,16 @@ The pinned GT6 license files are available under `legacy-reference/`:
 | rail_detector_tungstencarbide.png | iconsets/RAIL_DETECTOR_TUNGSTENCARBIDE.png | | | SHA-256 B0F0B4793C88025C49EB8727C5FEEF91A2D9654A5CC3E5885279F272D5773075 | P12-H02 C1-second |
 | rail_booster_tungstensteel.png | iconsets/RAIL_BOOSTER_TUNGSTENSTEEL.png | | | SHA-256 586E4647895B9992B2FD5D20ECFD61B7D6C49DA644832B16EDC5C21DBF5BC8E8 | P12-H02 C1-second |
 | rail_detector_tungstensteel.png | iconsets/RAIL_DETECTOR_TUNGSTENSTEEL.png | | | SHA-256 0C74F27F80D3521DB815185528DF237BCA008A6781B421ED7B5534F56ED064BC | P12-H02 C1-second |
+| rail_straight_adamantium.png | iconsets/RAIL_STRAIGHT_ADAMANTIUM.png | | | SHA-256 35B8EFCE537C3795D33D58C49FE87F7B472538733C6A96B6B31869E989BB0D67 | P12-H02 import; B10 D210 |
+| rail_straight_aluminium.png | iconsets/RAIL_STRAIGHT_ALUMINIUM.png | | | SHA-256 33A97416EAFE590B43FFAFE78AA0AE7123EDBED2206E21D37ED3B2FD5C556748 | P12-H02 import; B10 D210 |
+| rail_straight_bronze.png | iconsets/RAIL_STRAIGHT_BRONZE.png | | | SHA-256 3A4279AB11802C3D72F03AC6C47B5B3EE4A57F7D685CD3046334ED3CF3C86DDE | P12-H02 import; B10 D210 |
+| rail_straight_magnalium.png | iconsets/RAIL_STRAIGHT_MAGNALIUM.png | | | SHA-256 747F2F3D383EA076429F6BE6728D146B5C0C558B098A59332DB582F6BA73D3CD | P12-H02 import; B10 D210 |
+| rail_straight_stainlesssteel.png | iconsets/RAIL_STRAIGHT_STAINLESSSTEEL.png | | | SHA-256 9737929E255F64E847ABF61A008D444F2352C2E9C1EFA7C5881E5DD2BB2A3C9E | P12-H02 import; B10 D210 |
+| rail_straight_steel.png | iconsets/RAIL_STRAIGHT_STEEL.png | | | SHA-256 2330A6D58D3ACC14A50B14D0C97BA5C8718C3FAC85D3391E5ED1A80F01ABFFC7 | P12-H02 import; B10 D210 |
+| rail_straight_titanium.png | iconsets/RAIL_STRAIGHT_TITANIUM.png | | | SHA-256 5D99C1527B30102A3CFEBD3BA4CD419411C645874E6908E4B75B6071C283ADB5 | P12-H02 import; B10 D210 |
+| rail_straight_tungsten.png | iconsets/RAIL_STRAIGHT_TUNGSTEN.png | | | SHA-256 E42F9BFC4CC65D5DE8CB9B14634A371661F85DAF3656614FD9F7C26CA2498B58 | P12-H02 import; B10 D210 |
+| rail_straight_tungstencarbide.png | iconsets/RAIL_STRAIGHT_TUNGSTENCARBIDE.png | | | SHA-256 4AE5B3AD167DC844429A02DBEA4F0B827DD2966001D50569ADFA7BE2489397AE | P12-H02 import; B10 D210 |
+| rail_straight_tungstensteel.png | iconsets/RAIL_STRAIGHT_TUNGSTENSTEEL.png | | | SHA-256 60FB2BF52F8CC92732D5C2DA339973E805BC617F4A414A3DC3BAACC882984262 | P12-H02 import; B10 D210 |
 
 ## P12-H02 complete material/standalone/fluid import — directory aggregation (2026-09-11 follow-up)
 
@@ -4352,3 +4362,19 @@ No texture, PXL source, PXL target or pixel lock is added, copied or modified by
 generated item model JSON gains the standard `minecraft:block/block` display set (`gui`, `ground`,
 `fixed`, `thirdperson_righthand`, `firstperson_righthand`, `firstperson_lefthand`); every model still
 references the same imported textures as before.
+
+## B10 plain metal rails consume the P12-H02 RAIL_STRAIGHT iconsets (D210, 2026-12-26)
+
+No file is added, copied or modified by this stage. The ten plain metal rails `rail_<metal>` now use the
+already-imported, PXL-locked `textures/block/legacy/standalone/iconsets/rail_straight_<metal>.png`
+instead of `minecraft:block/stone`:
+
+- metals: adamantium, aluminium, bronze, magnalium, stainlesssteel, steel, titanium, tungsten,
+  tungstencarbide, tungstensteel.
+- Sources: pinned `GregTech6/gregtech6@3703e40308c8c030763fd6297dea8b210d2a77b1`
+  `assets/gregtech/textures/blocks/iconsets/RAIL_STRAIGHT_<METAL>.png` (CC0 1.0 `LICENSE.assets`),
+  imported byte-identically during P12-H02 (`docs/archive/reports/data/P12-H02-ASSET-SHA256.tsv`
+  `rail_straight_*` rows 798–808, `IDENTICAL`; this stage re-checked the ten committed PNGs byte-for-byte against
+  `legacy-reference/`). Per-file SHA-256 rows were added to the P12-H02 C1-second table above.
+- `rail_road` is not covered: its `deferred` census row names two legacy variants
+  (`RAIL_ROAD_STRIPE.png`, `RAIL_ROAD_REFLECTOR.png`) and stays a placeholder until that mapping is settled.

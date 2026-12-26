@@ -1119,6 +1119,15 @@ public final class Gt6Blocks {
                 : org.gt6modern.neoforge.block.LegacyColoredMaterialBlock.handles(id.getPath())
                     ? Gt6Registries.BLOCKS.register(id.getPath(),
                         () -> org.gt6modern.neoforge.block.LegacyColoredMaterialBlock.create(id.getPath()))
+                // D210: the ten plain metal rails draw a cutout sprite with transparent gaps; a
+                // full-cube occlusion shape would cull the facing surfaces of adjacent opaque
+                // blocks. Only these ten are non-occluding; rail_road and every other standalone
+                // block keep the default. The carrier stays a plain cube with no runtime rail state.
+                : org.gt6modern.neoforge.data.PlainRailAssets.isPlainRail(id.getPath())
+                    ? Gt6Registries.BLOCKS.registerSimpleBlock(
+                        id.getPath(),
+                        BlockBehaviour.Properties.of().strength(2.0F, 6.0F).sound(SoundType.STONE)
+                            .noOcclusion())
                 : Gt6Registries.BLOCKS.registerSimpleBlock(
                     id.getPath(),
                     BlockBehaviour.Properties.of().strength(2.0F, 6.0F).sound(SoundType.STONE)

@@ -1610,8 +1610,8 @@ planks2_fireproof	stone	B-review		stone-host family; confirm by-design host lane
 planks2	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
 prismarine_dark	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
 prismarine_light	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
-rail_adamantium	stone	deferred-A-candidate	iconsets/RAIL_STRAIGHT_ADAMANTIUM.png	C1-second defer: plain rail maps to RAIL_STRAIGHT_ADAMANTIUM.png (verified in pinned iconsets); import with SHA provenance at next batch
-rail_aluminium	stone	deferred-A-candidate	iconsets/RAIL_STRAIGHT_ALUMINIUM.png	C1-second defer: plain rail maps to RAIL_STRAIGHT_ALUMINIUM.png (verified in pinned iconsets); import with SHA provenance at next batch
+rail_adamantium	stone	A-legacy-imported	iconsets/RAIL_STRAIGHT_ADAMANTIUM.png	B10 D210 consumed the P12-H02 deferred RAIL_STRAIGHT iconset (byte-identical import; SHA-256 in ASSET_PROVENANCE)
+rail_aluminium	stone	A-legacy-imported	iconsets/RAIL_STRAIGHT_ALUMINIUM.png	B10 D210 consumed the P12-H02 deferred RAIL_STRAIGHT iconset (byte-identical import; SHA-256 in ASSET_PROVENANCE)
 rail_booster_adamantium	stone	A-legacy-imported	iconsets/RAIL_BOOSTER_ADAMANTIUM.png	C1-second imported (byte-identical, SHA in ASSET_PROVENANCE)
 rail_booster_aluminium	stone	A-legacy-imported	iconsets/RAIL_BOOSTER_ALUMINIUM.png	C1-second imported (byte-identical, SHA in ASSET_PROVENANCE)
 rail_booster_bronze	stone	A-legacy-imported	iconsets/RAIL_BOOSTER_BRONZE.png	C1-second imported (byte-identical, SHA in ASSET_PROVENANCE)
@@ -1622,7 +1622,7 @@ rail_booster_titanium	stone	A-legacy-imported	iconsets/RAIL_BOOSTER_TITANIUM.png
 rail_booster_tungsten	stone	A-legacy-imported	iconsets/RAIL_BOOSTER_TUNGSTEN.png	C1-second imported (byte-identical, SHA in ASSET_PROVENANCE)
 rail_booster_tungstencarbide	stone	A-legacy-imported	iconsets/RAIL_BOOSTER_TUNGSTENCARBIDE.png	C1-second imported (byte-identical, SHA in ASSET_PROVENANCE)
 rail_booster_tungstensteel	stone	A-legacy-imported	iconsets/RAIL_BOOSTER_TUNGSTENSTEEL.png	C1-second imported (byte-identical, SHA in ASSET_PROVENANCE)
-rail_bronze	stone	deferred-A-candidate	iconsets/RAIL_STRAIGHT_BRONZE.png	C1-second defer: plain rail maps to RAIL_STRAIGHT_BRONZE.png (verified in pinned iconsets); import with SHA provenance at next batch
+rail_bronze	stone	A-legacy-imported	iconsets/RAIL_STRAIGHT_BRONZE.png	B10 D210 consumed the P12-H02 deferred RAIL_STRAIGHT iconset (byte-identical import; SHA-256 in ASSET_PROVENANCE)
 rail_detector_adamantium	stone	A-legacy-imported	iconsets/RAIL_DETECTOR_ADAMANTIUM.png	C1-second imported (byte-identical, SHA in ASSET_PROVENANCE)
 rail_detector_aluminium	stone	A-legacy-imported	iconsets/RAIL_DETECTOR_ALUMINIUM.png	C1-second imported (byte-identical, SHA in ASSET_PROVENANCE)
 rail_detector_bronze	stone	A-legacy-imported	iconsets/RAIL_DETECTOR_BRONZE.png	C1-second imported (byte-identical, SHA in ASSET_PROVENANCE)
@@ -1633,14 +1633,14 @@ rail_detector_titanium	stone	A-legacy-imported	iconsets/RAIL_DETECTOR_TITANIUM.p
 rail_detector_tungsten	stone	A-legacy-imported	iconsets/RAIL_DETECTOR_TUNGSTEN.png	C1-second imported (byte-identical, SHA in ASSET_PROVENANCE)
 rail_detector_tungstencarbide	stone	A-legacy-imported	iconsets/RAIL_DETECTOR_TUNGSTENCARBIDE.png	C1-second imported (byte-identical, SHA in ASSET_PROVENANCE)
 rail_detector_tungstensteel	stone	A-legacy-imported	iconsets/RAIL_DETECTOR_TUNGSTENSTEEL.png	C1-second imported (byte-identical, SHA in ASSET_PROVENANCE)
-rail_magnalium	stone	deferred-A-candidate	iconsets/RAIL_STRAIGHT_MAGNALIUM.png	C1-second defer: plain rail maps to RAIL_STRAIGHT_MAGNALIUM.png (verified in pinned iconsets); import with SHA provenance at next batch
+rail_magnalium	stone	A-legacy-imported	iconsets/RAIL_STRAIGHT_MAGNALIUM.png	B10 D210 consumed the P12-H02 deferred RAIL_STRAIGHT iconset (byte-identical import; SHA-256 in ASSET_PROVENANCE)
 rail_road	stone	deferred	iconsets/RAIL_ROAD_STRIPE.png | iconsets/RAIL_ROAD_REFLECTOR.png	C1-second defer: two legacy variants (stripe/reflector) - variant mapping needs block-state semantics check at next batch
-rail_stainlesssteel	stone	deferred-A-candidate	iconsets/RAIL_STRAIGHT_STAINLESSSTEEL.png	C1-second defer: plain rail maps to RAIL_STRAIGHT_STAINLESSSTEEL.png (verified in pinned iconsets); import with SHA provenance at next batch
-rail_steel	stone	deferred-A-candidate	iconsets/RAIL_STRAIGHT_STEEL.png	C1-second defer: plain rail maps to RAIL_STRAIGHT_STEEL.png (verified in pinned iconsets); import with SHA provenance at next batch
-rail_titanium	stone	deferred-A-candidate	iconsets/RAIL_STRAIGHT_TITANIUM.png	C1-second defer: plain rail maps to RAIL_STRAIGHT_TITANIUM.png (verified in pinned iconsets); import with SHA provenance at next batch
-rail_tungsten	stone	deferred-A-candidate	iconsets/RAIL_STRAIGHT_TUNGSTEN.png	C1-second defer: plain rail maps to RAIL_STRAIGHT_TUNGSTEN.png (verified in pinned iconsets); import with SHA provenance at next batch
-rail_tungstencarbide	stone	deferred-A-candidate	iconsets/RAIL_STRAIGHT_TUNGSTENCARBIDE.png	C1-second defer: plain rail maps to RAIL_STRAIGHT_TUNGSTENCARBIDE.png (verified in pinned iconsets); import with SHA provenance at next batch
-rail_tungstensteel	stone	deferred-A-candidate	iconsets/RAIL_STRAIGHT_TUNGSTENSTEEL.png	C1-second defer: plain rail maps to RAIL_STRAIGHT_TUNGSTENSTEEL.png (verified in pinned iconsets); import with SHA provenance at next batch
+rail_stainlesssteel	stone	A-legacy-imported	iconsets/RAIL_STRAIGHT_STAINLESSSTEEL.png	B10 D210 consumed the P12-H02 deferred RAIL_STRAIGHT iconset (byte-identical import; SHA-256 in ASSET_PROVENANCE)
+rail_steel	stone	A-legacy-imported	iconsets/RAIL_STRAIGHT_STEEL.png	B10 D210 consumed the P12-H02 deferred RAIL_STRAIGHT iconset (byte-identical import; SHA-256 in ASSET_PROVENANCE)
+rail_titanium	stone	A-legacy-imported	iconsets/RAIL_STRAIGHT_TITANIUM.png	B10 D210 consumed the P12-H02 deferred RAIL_STRAIGHT iconset (byte-identical import; SHA-256 in ASSET_PROVENANCE)
+rail_tungsten	stone	A-legacy-imported	iconsets/RAIL_STRAIGHT_TUNGSTEN.png	B10 D210 consumed the P12-H02 deferred RAIL_STRAIGHT iconset (byte-identical import; SHA-256 in ASSET_PROVENANCE)
+rail_tungstencarbide	stone	A-legacy-imported	iconsets/RAIL_STRAIGHT_TUNGSTENCARBIDE.png	B10 D210 consumed the P12-H02 deferred RAIL_STRAIGHT iconset (byte-identical import; SHA-256 in ASSET_PROVENANCE)
+rail_tungstensteel	stone	A-legacy-imported	iconsets/RAIL_STRAIGHT_TUNGSTENSTEEL.png	B10 D210 consumed the P12-H02 deferred RAIL_STRAIGHT iconset (byte-identical import; SHA-256 in ASSET_PROVENANCE)
 rainbowood_leaves	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
 rainbowood_log_top	oak_log_top	by-design		G06-accepted - G06 merged presentation (D140); final tree art owned by P12-H04
 rainbowood_log	oak_log	by-design		G06-accepted - G06 merged presentation (D140); final tree art owned by P12-H04
