@@ -62,7 +62,8 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
     private final boolean electricEngine;
     private final boolean thermoelectricCooler;
     private final boolean electricDynamo;
-    private boolean dynamoNegativeInput;
+    private final boolean electricMotor;
+    private boolean signedNegativeInput;
     private ElectricEngineLogic.State engineState = ElectricEngineLogic.initial();
     private boolean engineEmitting;
     private long engineTimer;
@@ -90,6 +91,7 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
         electricEngine = isElectricEngine(entry);
         thermoelectricCooler = isThermoelectricCooler(entry);
         electricDynamo = isElectricDynamo(entry);
+        electricMotor = isElectricMotor(entry);
         if (params == null) {
             throw new IllegalArgumentException("not a packet-to-packet converter: " + entry.legacyClass()
                 + " " + entry.legacyId());
@@ -127,6 +129,15 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
     private static boolean isElectricDynamo(MachineCatalogEntry entry) {
         return entry.legacyClass().equals("MultiTileEntityDynamoElectric")
             && entry.legacyId() >= 10111 && entry.legacyId() <= 10115;
+    }
+
+    private static boolean isElectricMotor(MachineCatalogEntry entry) {
+        return entry.legacyClass().equals("MultiTileEntityMotorElectric")
+            && entry.legacyId() >= 10021 && entry.legacyId() <= 10025;
+    }
+
+    private boolean preservesPaidInputSign() {
+        return electricDynamo || electricMotor;
     }
 
     private static boolean isThermoelectricCooler(MachineCatalogEntry entry) {
@@ -325,9 +336,9 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
         long consumed = Math.min(amount, tInput / size + (tInput % size != 0 ? 1 : 0));
         if (!simulate && consumed > 0) {
             storage += consumed * size;
-            // Source Dynamo sign is transient. Unlike the legacy pre-admission
+            // Source Dynamo/default Motor sign is transient. Unlike the legacy pre-admission
             // flag, a rejected or non-stored offer must not change paid output.
-            if (electricDynamo) dynamoNegativeInput = packet.signedSize() < 0;
+            if (preservesPaidInputSign()) signedNegativeInput = packet.signedSize() < 0;
             setChanged();
         }
         return new EnergyReception(consumed, storage, false);
@@ -370,7 +381,7 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
                     new EnergyPacket(StarterEnergyTypes.HEAT, 1, count));
                 converter.totalEmittedUnits += cold + heat;
             } else {
-                long signedOutput = converter.electricDynamo && converter.dynamoNegativeInput
+                long signedOutput = converter.preservesPaidInputSign() && converter.signedNegativeInput
                     ? -result.outputUnits() : result.outputUnits();
                 long packets = converter.emitPackets(level, pos, facing, signedOutput);
                 if (converter.bipolarMagnet) {
@@ -479,7 +490,7 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
                 overloadStrikes = parsed.overloadStrikes;
                 totalEmittedUnits = parsed.totalEmitted;
                 // Source sign is not saved. Reset only on a validated load commit.
-                if (electricDynamo) dynamoNegativeInput = false;
+                if (preservesPaidInputSign()) signedNegativeInput = false;
                 if (electricHeater) heaterActivityHistory = parsed.heaterHistory;
                 if (electricEngine) {
                     engineState = parsed.engineState;
@@ -502,7 +513,7 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
                     stopped = false;
                     overloadStrikes = 0;
                     totalEmittedUnits = 0;
-                    if (electricDynamo) dynamoNegativeInput = false;
+                    if (preservesPaidInputSign()) signedNegativeInput = false;
                     if (electricHeater) heaterActivityHistory = 0;
                     if (electricEngine) {
                         engineState = ElectricEngineLogic.initial();
