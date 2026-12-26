@@ -58,7 +58,7 @@ The other 630 generated machine item models already inherit through `minecraft:b
 - World block models, blockstates, textures, PXL sources/locks, registration, runtime and the
   visual-family manifest are unchanged. An item model's own `display` takes precedence over its
   parent's, and `minecraft:block/block` contributes no element, so world rendering is unchanged.
-- New `MachineItemDisplayAssetsTest` (3 test methods).
+- New `MachineItemDisplayAssetsTest` (6 test methods).
 
 ## Generated impact (`runData`: written: 1,354 item models; world/shape output 0 changes)
 
@@ -82,13 +82,14 @@ Host Gradle 9.2.1 wrapper main via JDK 21 (`GRADLE_USER_HOME=.gradle-cache`, off
 | `:neoforge:runData` | BUILD SUCCESSFUL; after clearing the two ignored datagen hash caches (`neoforge/src/generated/resources/.cache`, `neoforge/build/resources/main/.cache`) it wrote all 1,354 item models; `git status` 1,354 modified generated files, 0 other generated changes |
 | `node qa/derive-visual-families.js --check` | fresh (exit 0), same 12 families |
 | Targeted `:neoforge:test` | 12 classes, 62 tests, 0 failures / 0 errors |
-| Full gate | BUILD SUCCESSFUL in 13m 42s, 61 actionable tasks (36 executed, 25 up-to-date) |
+| Updated `MachineItemDisplayAssetsTest` after review | BUILD SUCCESSFUL in 1m 18s; 6 tests, 0 failures / 0 errors |
+| Full gate after review fixes | BUILD SUCCESSFUL in 15m 36s, 61 actionable tasks (11 executed, 50 up-to-date) |
 
-### Full gate (working tree)
+### Full gate (working tree, after review fixes)
 
-`:neoforge:test build :migration-tools:verifyGeneratedArtifacts`:
+`test build :migration-tools:verifyGeneratedArtifacts`:
 
-- `:neoforge:test` 608 suites / 3,150 tests, 0 failures / 0 errors (`MachineItemDisplayAssetsTest` 3/3);
+- `:neoforge:test` 608 suites / 3,153 tests, 0 failures / 0 errors (`MachineItemDisplayAssetsTest` 6/6);
   `:core:test` 514 / 2,986; `:migration-tools:test` 151 / 465; `:localization-tools:test` 2 / 3 — all 0 failures / 0 errors.
 - `:neoforge:validateLocales`, `:neoforge:verifyPackagedData` (9,610 packaged loot tables match),
   `:neoforge:verifyPxl` (4,877 committed artifacts pixel-identical), `:migration-tools:verifyGeneratedArtifacts`
@@ -96,14 +97,28 @@ Host Gradle 9.2.1 wrapper main via JDK 21 (`GRADLE_USER_HOME=.gradle-cache`, off
 
 ## Test reachability
 
-- `MachineBlockAssetsProvider.itemJson(ResourceLocation, JsonObject)` and `run()`'s idle-world-model
-  reuse: `MachineItemDisplayAssetsTest.everyItemModelFacingAParentlessElementModelCarriesTheStandardBlockDisplay`
-  (full scan of generated item models), `machineItemModelsKeepTheirWorldParentAndWorldModelsStayParentless`
-  and `representativeFlaggedItemsCarryTheSixContextsAndAStockParent` (10 representative items).
-- `BumbliaryAssetsProvider.itemModelJson(String, JsonObject)`: covered by the same full scan plus the
-  `bumblelyzer` / `bumblelyzer_tier_5` pins in `representativeFlaggedItemsCarryTheSixContextsAndAStockParent`;
-  `bumblelyzer_tier_2..4` are covered by the full scan.
-- `StandardItemDisplay.display()`: covered by every assertion on the six context values in the three tests.
+`MachineItemDisplayAssetsTest` has 6 test methods / 23 assertion calls; the methods below are the
+ones that call the production code directly or the artifact assertions that cover its output.
+
+- `MachineBlockAssetsProvider.itemJson(ResourceLocation, JsonObject)` (changed to package-private):
+  called directly by `MachineItemDisplayAssetsTest.itemJsonAddsStandardDisplayOnlyForAParentlessElementWorldModel`
+  (parentless element → display added; `minecraft:block/block` parent → none; cube palette → none;
+  world model with own display → none) and through `run()` by
+  `providerRunsEmitDisplayOnFlaggedItemsAndLeaveInheritingItemsParentOnly`.
+- `MachineBlockAssetsProvider.run()` idle-world-model reuse (the generated artifact path): the two
+  direct-run tests above plus `everyItemModelFacingAParentlessElementModelCarriesTheStandardBlockDisplay`
+  (full scan of generated `models/item/**`; dangling gt6modern chains now fail the test instead of
+  being skipped), `machineItemModelsKeepTheirWorldParentAndWorldModelsStayParentless`,
+  `representativeFlaggedItemsCarryTheSixContextsAndAStockParent` (10 pinned items).
+- `BumbliaryAssetsProvider.itemModelJson(String, JsonObject)` (package-private): called directly by
+  `bumbliaryItemModelJsonAddsDisplayOnlyForTheParentlessBumblelyzerTierModel` and through `run()` by
+  `providerRunsEmitDisplayOnFlaggedItemsAndLeaveInheritingItemsParentOnly`; the five generated tiers
+  are also covered by the full scan and the `bumblelyzer` / `bumblelyzer_tier_5` pins.
+- `StandardItemDisplay.display()`: called by `itemJson`, `itemModelJson` and every direct assertion
+  in the methods above (`itemJsonAddsStandardDisplayOnlyForAParentlessElementWorldModel`,
+  `bumbliaryItemModelJsonAddsDisplayOnlyForTheParentlessBumblelyzerTierModel`,
+  `providerRunsEmitDisplayOnFlaggedItemsAndLeaveInheritingItemsParentOnly`, and the six-context value
+  assertions in `representativeFlaggedItemsCarryTheSixContextsAndAStockParent`).
 - Existing `MachineBlockAssetsProviderTest`, `BeeBlockAssetsTest`, `DrawerMassAssetsTest`,
   `ChestLockerAssetsTest`, `MaterialStorageAssetsTest`, `B04HopperAssetsTest`, `ItemBarrelBoxAssetsTest`,
   `LootChestAssetsTest`, `FluidStorageAssetsTest`, `BaleBlockAssetsTest` and `VisualFamiliesManifestTest`

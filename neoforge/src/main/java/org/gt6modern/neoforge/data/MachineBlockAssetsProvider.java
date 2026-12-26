@@ -2877,7 +2877,7 @@ public final class MachineBlockAssetsProvider implements DataProvider {
      * block display set itself; a world model that already reaches {@code minecraft:block/block}
      * (or a palette cube) keeps inheriting it and the item model stays parent-only.
      */
-    private static JsonObject itemJson(ResourceLocation id, JsonObject worldModel) {
+    static JsonObject itemJson(ResourceLocation id, JsonObject worldModel) {
         JsonObject root = new JsonObject();
         root.add("parent", new com.google.gson.JsonPrimitive(
             Gt6ModernCore.MOD_ID + ":block/" + id.getPath()

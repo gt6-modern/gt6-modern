@@ -208,7 +208,7 @@ public final class BumbliaryAssetsProvider implements DataProvider {
      * The two Bumbliary variants already inherit it through BeeCubeModel's
      * {@code minecraft:block/block} parent and keep a parent-only item model.
      */
-    private static JsonObject itemModelJson(String path, JsonObject blockModel) {
+    static JsonObject itemModelJson(String path, JsonObject blockModel) {
         JsonObject root = new JsonObject();
         root.addProperty("parent", Gt6ModernCore.MOD_ID + ":block/" + path);
         if (blockModel.has("elements") && !blockModel.has("parent") && !blockModel.has("display")) {

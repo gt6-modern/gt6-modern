@@ -18,7 +18,11 @@ import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
 import java.util.stream.Stream;
+import net.minecraft.data.CachedOutput;
+import net.minecraft.data.PackOutput;
+import net.minecraft.resources.ResourceLocation;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 /**
  * D209: every generated {@code models/item} model whose parent chain ends at a parentless
@@ -125,6 +129,64 @@ class MachineItemDisplayAssetsTest {
         }
     }
 
+    @Test
+    void itemJsonAddsStandardDisplayOnlyForAParentlessElementWorldModel() {
+        JsonObject elementModel = new JsonObject();
+        elementModel.add("elements", new com.google.gson.JsonArray());
+        JsonObject elementItem = MachineBlockAssetsProvider.itemJson(
+            ResourceLocation.parse("gt6modern:machine/demo/1"), elementModel);
+        assertEquals("gt6modern:block/machine/demo/1", elementItem.get("parent").getAsString());
+        assertEquals(StandardItemDisplay.display(), elementItem.get("display"),
+            "a parentless element world model must give the item the standard display set");
+
+        JsonObject inheritingModel = new JsonObject();
+        inheritingModel.addProperty("parent", "minecraft:block/block");
+        inheritingModel.add("elements", new com.google.gson.JsonArray());
+        assertFalse(MachineBlockAssetsProvider.itemJson(
+            ResourceLocation.parse("gt6modern:machine/demo/2"), inheritingModel).has("display"),
+            "a world model with a parent already inherits the display set");
+
+        JsonObject paletteModel = new JsonObject();
+        paletteModel.addProperty("parent", "minecraft:block/cube_all");
+        assertFalse(MachineBlockAssetsProvider.itemJson(
+            ResourceLocation.parse("gt6modern:machine/demo/3"), paletteModel).has("display"));
+
+        JsonObject ownDisplay = new JsonObject();
+        ownDisplay.add("display", new JsonObject());
+        ownDisplay.add("elements", new com.google.gson.JsonArray());
+        assertFalse(MachineBlockAssetsProvider.itemJson(
+            ResourceLocation.parse("gt6modern:machine/demo/4"), ownDisplay).has("display"),
+            "a world model that defines its own display is left alone");
+    }
+
+    @Test
+    void bumbliaryItemModelJsonAddsDisplayOnlyForTheParentlessBumblelyzerTierModel() {
+        JsonObject tierItem = BumbliaryAssetsProvider.itemModelJson(
+            "bumblelyzer", BumbliaryAssetsProvider.layeredBlockModelJson("basicmachines/bumblelyzer"));
+        assertEquals("gt6modern:block/bumblelyzer", tierItem.get("parent").getAsString());
+        assertEquals(StandardItemDisplay.display(), tierItem.get("display"));
+
+        JsonObject parented = new JsonObject();
+        parented.addProperty("parent", "minecraft:block/block");
+        assertFalse(BumbliaryAssetsProvider.itemModelJson("bumbliary", parented).has("display"),
+            "bumbliary inherits the display set through BeeCubeModel");
+    }
+
+    @Test
+    void providerRunsEmitDisplayOnFlaggedItemsAndLeaveInheritingItemsParentOnly(@TempDir Path output) throws IOException {
+        new MachineBlockAssetsProvider(new PackOutput(output)).run(CachedOutput.NO_CACHE).join();
+        new BumbliaryAssetsProvider(new PackOutput(output)).run(CachedOutput.NO_CACHE).join();
+        JsonObject flagged = read(output.resolve("assets/gt6modern/models/item/machine/energy_converter/10001.json"));
+        assertEquals(StandardItemDisplay.display(), flagged.get("display"),
+            "provider run must emit the standard display on a flagged item model");
+        assertFalse(read(output.resolve(
+            "assets/gt6modern/models/item/machine/tool_machine/32025.json")).has("display"),
+            "provider run leaves a palette-cube item parent-only");
+        assertEquals(StandardItemDisplay.display(),
+            read(output.resolve("assets/gt6modern/models/item/bumblelyzer.json")).get("display"));
+        assertFalse(read(output.resolve("assets/gt6modern/models/item/bumbliary.json")).has("display"));
+    }
+
     /** {@code rot|trans|scale} of one display context, for readable failure messages. */
     private static String transform(JsonObject display, String context) {
         JsonObject entry = display.getAsJsonObject(context);
@@ -145,7 +207,8 @@ class MachineItemDisplayAssetsTest {
             }
             Path file = generatedRoot().resolve("models/" + current.substring("gt6modern:".length()) + ".json");
             if (!Files.isRegularFile(file)) {
-                return null;
+                throw new AssertionError("dangling gt6modern parent chain from " + parent
+                    + ": missing models/" + current.substring("gt6modern:".length()) + ".json");
             }
             JsonObject model = read(file);
             if (!model.has("parent")) {
