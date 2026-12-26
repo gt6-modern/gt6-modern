@@ -6,6 +6,12 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.Level;
@@ -25,6 +31,7 @@ import org.gt6modern.core.machine.MachineCatalogEntry;
 import org.gt6modern.neoforge.energy.Gt6EnergyCapabilities;
 import org.gt6modern.neoforge.energy.Gt6EnergyHandler;
 import org.gt6modern.neoforge.registration.Gt6BlockEntities;
+import org.gt6modern.neoforge.machine.tool.ToolItemStateAdapter;
 
 /**
  * P12-E06 S4: world endpoint for the packet-to-packet energy converters
@@ -64,6 +71,7 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
     private final boolean electricDynamo;
     private final boolean electricMotor;
     private boolean signedNegativeInput;
+    private boolean motorReversed;
     private ElectricEngineLogic.State engineState = ElectricEngineLogic.initial();
     private boolean engineEmitting;
     private long engineTimer;
@@ -138,6 +146,54 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
 
     private boolean preservesPaidInputSign() {
         return electricDynamo || electricMotor;
+    }
+
+    /** Legacy Base11Motor: a successful paid direction change discards the old capacitor. */
+    ItemInteractionResult useMotorTool(ItemStack held, Player player, InteractionHand hand, BlockHitResult hit) {
+        if (!electricMotor) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        String action = ToolItemStateAdapter.supportsAction(held, "monkeywrench") ? "monkeywrench"
+            : ToolItemStateAdapter.supportsAction(held, "magnifyingglass") ? "magnifyingglass" : null;
+        if (action == null) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        if (level == null) return ItemInteractionResult.FAIL;
+        if (level.isClientSide) return ItemInteractionResult.SUCCESS;
+        if (!motorToolAuthorized(player, held, hand, hit)) return ItemInteractionResult.FAIL;
+        ItemStack original = held.copy();
+        var before = motorToolSnapshot();
+        boolean reverse = action.equals("monkeywrench");
+        var prepared = ToolItemStateAdapter.prepareUse(held, action, reverse ? 10000 : 1, level.random);
+        if (prepared.isEmpty() || !motorToolAuthorized(player, held, hand, hit)
+            || !ItemStack.matches(original, held) || !before.equals(motorToolSnapshot())) {
+            return ItemInteractionResult.FAIL;
+        }
+        if (reverse) {
+            storage = 0;
+            motorReversed = !motorReversed;
+            setChanged();
+            level.invalidateCapabilities(worldPosition);
+        }
+        ToolItemStateAdapter.write(held, prepared.orElseThrow());
+        player.getInventory().setChanged();
+        player.displayClientMessage(Component.translatable(
+            "message.gt6modern.electric_motor." + (motorReversed ? "counterclockwise" : "clockwise")), false);
+        return ItemInteractionResult.SUCCESS;
+    }
+
+    private boolean motorToolAuthorized(Player player, ItemStack held, InteractionHand hand, BlockHitResult hit) {
+        return !isRemoved() && level.getBlockEntity(worldPosition) == this && player.level() == level
+            && !player.isSpectator() && player.mayBuild() && hit.getBlockPos().equals(worldPosition)
+            && level.mayInteract(player, worldPosition) && player.mayUseItemAt(worldPosition, hit.getDirection(), held)
+            && player.getItemInHand(hand) == held;
+    }
+
+    private record MotorToolSnapshot(BlockState state, long storage, int mode, boolean stopped,
+        int overloadStrikes, long totalEmitted, boolean negativeInput, boolean reversed) {}
+    private MotorToolSnapshot motorToolSnapshot() {
+        return new MotorToolSnapshot(getBlockState(), storage, mode, stopped, overloadStrikes, totalEmittedUnits,
+            signedNegativeInput, motorReversed);
+    }
+
+    static long motorSignedOutput(long output, boolean negativeInput, boolean reversed) {
+        return negativeInput ^ reversed ? -output : output;
     }
 
     private static boolean isThermoelectricCooler(MachineCatalogEntry entry) {
@@ -381,8 +437,9 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
                     new EnergyPacket(StarterEnergyTypes.HEAT, 1, count));
                 converter.totalEmittedUnits += cold + heat;
             } else {
-                long signedOutput = converter.preservesPaidInputSign() && converter.signedNegativeInput
-                    ? -result.outputUnits() : result.outputUnits();
+                long signedOutput = converter.electricMotor
+                    ? motorSignedOutput(result.outputUnits(), converter.signedNegativeInput, converter.motorReversed)
+                    : converter.electricDynamo && converter.signedNegativeInput ? -result.outputUnits() : result.outputUnits();
                 long packets = converter.emitPackets(level, pos, facing, signedOutput);
                 if (converter.bipolarMagnet) {
                     // Legacy doBipolar: one signed field in each axial direction, from one
@@ -447,6 +504,7 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
         data.putBoolean("stopped", stopped);
         data.putInt("overload_strikes", overloadStrikes);
         data.putLong("total_emitted", totalEmittedUnits);
+        if (electricMotor) data.putBoolean("motor_reversed", motorReversed);
         if (electricHeater) data.putLong("heater_activity_history", heaterActivityHistory);
         if (electricEngine) {
             data.putInt("engine_source_state", engineState.sourceMode());
@@ -491,6 +549,7 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
                 totalEmittedUnits = parsed.totalEmitted;
                 // Source sign is not saved. Reset only on a validated load commit.
                 if (preservesPaidInputSign()) signedNegativeInput = false;
+                if (electricMotor) motorReversed = parsed.motorReversed;
                 if (electricHeater) heaterActivityHistory = parsed.heaterHistory;
                 if (electricEngine) {
                     engineState = parsed.engineState;
@@ -514,6 +573,7 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
                     overloadStrikes = 0;
                     totalEmittedUnits = 0;
                     if (preservesPaidInputSign()) signedNegativeInput = false;
+                    if (electricMotor) motorReversed = false;
                     if (electricHeater) heaterActivityHistory = 0;
                     if (electricEngine) {
                         engineState = ElectricEngineLogic.initial();
@@ -536,7 +596,7 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
         }
     }
     private record Parsed(long storage, int mode, boolean stopped, int overloadStrikes, long totalEmitted,
-                          long heaterHistory, ElectricEngineLogic.State engineState, boolean engineEmitting) {
+                          long heaterHistory, ElectricEngineLogic.State engineState, boolean engineEmitting, boolean motorReversed) {
     }
 
     /**
@@ -594,7 +654,16 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
             engine = new ElectricEngineLogic.State(sourceState, piston, active == 1);
             emitting = emitted == 1;
         }
+        // Reversal is a source persistent bit, not the transient accepted input sign.
+        // An old typed payload with no reversal and any valid unbound v0 default clockwise.
+        boolean reversed = false;
+        if (electricMotor && raw.contains("schema_version", Tag.TAG_INT) && raw.contains("motor_reversed")) {
+            if (!raw.contains("motor_reversed", Tag.TAG_BYTE)) return null;
+            byte value = raw.getByte("motor_reversed");
+            if (value != 0 && value != 1) return null;
+            reversed = value == 1;
+        }
         return new Parsed(storage, mode, raw.getBoolean("stopped"),
-            overloadStrikes, totalEmitted, heaterHistory, engine, emitting);
+            overloadStrikes, totalEmitted, heaterHistory, engine, emitting, reversed);
     }
 }

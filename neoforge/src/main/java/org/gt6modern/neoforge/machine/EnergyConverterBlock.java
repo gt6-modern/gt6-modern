@@ -20,6 +20,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -112,6 +113,12 @@ public final class EnergyConverterBlock extends CoveredEnergyBlock {
                 living.hurt(level.damageSources().hotFloor(),damage);
         }
         super.entityInside(state,level,pos,entity);
+    }
+
+    @Override protected ItemInteractionResult useHostTool(ItemStack stack, Level level, BlockPos pos,
+        Player player, InteractionHand hand, BlockHitResult hit) {
+        return coverHost(level, pos) instanceof EnergyConverterBlockEntity host
+            ? host.useMotorTool(stack, player, hand, hit) : ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
 
     @Override protected CoveredEnergyBlockEntity coverHost(Level level, BlockPos pos) {

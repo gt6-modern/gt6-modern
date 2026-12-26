@@ -15945,6 +15945,8 @@
   "message.gt6modern.custom_gearbox.valid": "Gears are interlocked properly.",
   "message.gt6modern.drawer.access_anywhere": "Automation access: Anywhere",
   "message.gt6modern.drawer.access_sided": "Automation access: Sided",
+  "message.gt6modern.electric_motor.clockwise": "Clockwise",
+  "message.gt6modern.electric_motor.counterclockwise": "Counterclockwise",
   "message.gt6modern.filter.cleared": "Cleared the filter",
   "message.gt6modern.fluid_container.contents": "Contents: %1$s, %2$s / %3$s mB",
   "message.gt6modern.fluid_container.empty": "Empty",
