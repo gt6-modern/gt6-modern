@@ -1265,6 +1265,50 @@ class B02ToolManufacturingRecipeProviderTest {
             squeezerForm(own.get(5),rod),loom?eightRowTool("wrench"):squeezerForm(copper,"plate_double"),squeezerForm(own.get(6),rod));
     }
 
+    @Test void fivePolarizersKeepExactFixedLegalGridsAndFortyWrong(@TempDir Path root) throws Exception {
+        assertMagneticMachineGrids(root,true);
+    }
+
+    @Test void fiveMagneticSeparatorsKeepExactFixedLegalGridsAndFortyWrong(@TempDir Path root) throws Exception {
+        assertMagneticMachineGrids(root,false);
+    }
+
+    private static void assertMagneticMachineGrids(Path root,boolean polarizer) throws Exception {
+        new B02ToolManufacturingRecipeProvider(new PackOutput(root)).run(CachedOutput.NO_CACHE).join();
+        var folder=root.resolve("data/gt6modern/recipe/b02");
+        var registry=RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY);
+        var tiers=List.of("steel_galvanized","aluminium","stainless_steel","chromium","titanium");
+        int legal=0,negative=0;
+        for(int i=0;i<tiers.size();i++){
+            String tier=tiers.get(i);int id=(polarizer?20221:20301)+i;
+            var j=read(folder,tier+(polarizer?"_polarizer_":"_magnetic_separator_")+id);
+            assertEightRowHeader(j,id,(polarizer?1418:1470)+i,polarizer?List.of("TwT","PMP","TdT"):List.of("TwT","TdT","PMP"));
+            var keys=j.getAsJsonObject("key");
+            assertEquals(java.util.Set.of("T","P","M","w","d"),keys.keySet());
+            assertEightRowMembers(keys,"T","screw",List.of(tier));
+            assertEightRowMembers(keys,"P","plate",List.of(tier));
+            assertEightRowMembers(keys,"M","casing_machine",List.of(tier));
+            assertEquals("craftingToolWrench",keys.getAsJsonObject("w").get("tool").getAsString());
+            assertEquals("craftingToolScrewdriver",keys.getAsJsonObject("d").get("tool").getAsString());
+            var recipe=decodeAcquisition(j,registry);
+            var screw=squeezerForm(tier,"screw");var plate=squeezerForm(tier,"plate");var casing=squeezerForm(tier,"casing_machine");
+            var wrench=eightRowTool("wrench");var driver=eightRowTool("screwdriver");
+            var grid=polarizer?List.of(screw,wrench,screw,plate,casing,plate,screw,driver,screw)
+                :List.of(screw,wrench,screw,screw,driver,screw,plate,casing,plate);
+            int d=polarizer?7:4,p=polarizer?3:6,m=polarizer?4:7;
+            assertEightRowPaid(recipe,registry,id,grid,java.util.Map.of(1,800,d,400));legal++;
+            var wrongs=List.of(new EightRowWrong(0,squeezerForm("bronze","screw")),
+                new EightRowWrong(0,squeezerForm(tier,"bolt")),
+                new EightRowWrong(p,squeezerForm("bronze","plate")),
+                new EightRowWrong(p,squeezerForm(tier,"plate_double")),
+                new EightRowWrong(m,squeezerForm("bronze","casing_machine")),
+                new EightRowWrong(m,squeezerForm(tier,"casing_machine_double")),
+                new EightRowWrong(1,eightRowTool("hardhammer")),new EightRowWrong(d,eightRowTool("hardhammer")));
+            for(var bad:wrongs){assertEightRowRejected(recipe,registry,grid,bad);negative++;}
+        }
+        assertEquals(5,legal);assertEquals(40,negative);
+    }
+
     private static SourceCraftingRecipe decodeAcquisition(JsonObject j,RegistryAccess registry) {
         return new SourceCraftingRecipe.Serializer().codec().codec().parse(registry.createSerializationContext(JsonOps.INSTANCE),j).getOrThrow();
     }
@@ -1394,8 +1438,8 @@ class B02ToolManufacturingRecipeProviderTest {
         List<Path> paths;
         try (var files = Files.walk(root)) { paths = files.filter(Files::isRegularFile).sorted().toList(); }
         // Includes the B02 machines, paid casings, source blades, and lenses.
-        assertEquals(305, paths.size());
-        assertEquals(156, paths.stream().filter(p -> p.startsWith(folder)).count());
+        assertEquals(315, paths.size());
+        assertEquals(166, paths.stream().filter(p -> p.startsWith(folder)).count());
         var before = new java.util.ArrayList<String>();
         for (var path : paths) before.add(Files.readString(path));
         var stone = read(folder, "stone_hardhammer");
