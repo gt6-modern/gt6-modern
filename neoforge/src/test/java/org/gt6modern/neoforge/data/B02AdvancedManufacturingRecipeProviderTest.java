@@ -14,7 +14,7 @@ import org.junit.jupiter.api.io.TempDir;
 class B02AdvancedManufacturingRecipeProviderTest {
     @Test void preservesSourcePatternsToolsAndMaterialIdentity() {
         var recipes = B02AdvancedManufacturingRecipeProvider.recipes();
-        assertEquals(5, recipes.size());
+        assertEquals(15, recipes.size());
         var empty = recipes.get("empty_gas_laser");
         assertPattern(empty, "CWM", "WGx", "MTd");
         assertEquals("craftingToolWireCutter", empty.getAsJsonObject("key").getAsJsonObject("x").get("tool").getAsString());
@@ -50,7 +50,7 @@ class B02AdvancedManufacturingRecipeProviderTest {
         provider.run(CachedOutput.NO_CACHE).join();
         List<Path> paths;
         try (var stream = Files.walk(root)) { paths = stream.filter(Files::isRegularFile).sorted().toList(); }
-        assertEquals(5, paths.size());
+        assertEquals(15, paths.size());
         var first = new java.util.ArrayList<String>();
         for (var path : paths) first.add(Files.readString(path));
         provider.run(CachedOutput.NO_CACHE).join();
