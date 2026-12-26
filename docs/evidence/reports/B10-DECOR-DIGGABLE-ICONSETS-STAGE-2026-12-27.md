@@ -89,11 +89,16 @@ tasks (11 executed, 50 up-to-date).
 
 - `DecorDiggableAssets.texture(String)` and the two-entry map: called directly by
   `DecorDiggableAssetsTest.theMappingIsLimitedToTheTwoDiggableDecorCarriers` (both mapped;
-  `prismarine_dark`, `prismarine_light`, `diggable`, `rail_road`, null unmapped) and through the
-  provider by `turfAndRedClayUseTheirImportedDiggableIconsets` (generated model artifacts).
-- `StarterBlockStateProvider` decor `BlockDiggable` branch: covered through the generated artifacts by
-  `turfAndRedClayUseTheirImportedDiggableIconsets` for both blocks (blockstate single variant, model
-  reference, `cube_all` parent, iconset `all` texture, no stone placeholder, item parent, packaged PNG).
+  `prismarine_dark`, `prismarine_light`, `diggable`, `rail_road`, null unmapped).
+- `turfAndRedClayUseTheirImportedDiggableIconsets` verifies the **committed generated artifacts**
+  (blockstate single variant, model reference, `cube_all` parent, iconset `all` texture, no stone
+  placeholder, item parent, packaged PNG) read from the classpath; it does not call
+  `StarterBlockStateProvider` and is not provider-execution coverage.
+- `StarterBlockStateProvider` decor `BlockDiggable` branch: a pure datagen provider branch — the
+  accepted exemption for datagen providers is the double-run zero-diff check recorded in Validation
+  (`:neoforge:runData` wrote exactly `models/block/peat.json` and `models/block/red_clay.json` on the
+  first run and `written: 0` on the second). `DecorDiggableAssets.texture` is the only production
+  method this branch calls, and it is also called directly by the test method above.
 - `diggableIconsetsRemainByteIdenticalToPinnedLegacy`: asserts the `legacy-reference` checkout HEAD
   equals `3703e40308c8c030763fd6297dea8b210d2a77b1` before comparing the two PNGs; skipped by
   assumption only when the read-only checkout is absent.
