@@ -16,9 +16,9 @@ import java.util.List;
  * settled. The modern carrier stays a plain cube (no direction state, no minecart or
  * redstone behaviour); only the surface texture changes.</p>
  */
-final class PlainRailAssets {
+public final class PlainRailAssets {
     /** The ten metal suffixes, matching {@code RAIL_STRAIGHT_<METAL>.png} in lower case. */
-    static final List<String> METALS = List.of(
+    public static final List<String> METALS = List.of(
         "adamantium", "aluminium", "bronze", "magnalium", "stainlesssteel",
         "steel", "titanium", "tungsten", "tungstencarbide", "tungstensteel"
     );
@@ -32,11 +32,20 @@ final class PlainRailAssets {
      * Imported iconset texture reference for a plain metal rail block path, or {@code null}
      * for every other block and for the deferred {@code rail_road}.
      */
-    static String texture(String blockPath) {
+    public static String texture(String blockPath) {
         if (blockPath == null || !blockPath.startsWith(PREFIX)) {
             return null;
         }
         String metal = blockPath.substring(PREFIX.length());
         return METALS.contains(metal) ? ICONSETS + metal : null;
+    }
+
+    /**
+     * Whether the block is one of the ten plain metal rails. The registration uses this to give
+     * only these blocks {@code noOcclusion()}: their cutout sprites have transparent gaps, so a
+     * full-cube occlusion shape would cull the facing surfaces of adjacent opaque blocks.
+     */
+    public static boolean isPlainRail(String blockPath) {
+        return texture(blockPath) != null;
     }
 }

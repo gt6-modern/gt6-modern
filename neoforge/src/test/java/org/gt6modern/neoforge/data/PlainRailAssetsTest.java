@@ -152,6 +152,27 @@ class PlainRailAssetsTest {
     }
 
     @Test
+    void onlyTheTenPlainRailsAreRegisteredNonOccluding() {
+        for (String metal : METALS) {
+            String path = "rail_" + metal;
+            assertTrue(PlainRailAssets.isPlainRail(path), "isPlainRail(" + path + ")");
+            var block = org.gt6modern.neoforge.registration.Gt6Blocks.catalogStandaloneBlocks()
+                .get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("gt6modern", path));
+            assertNotNull(block, path + " is registered");
+            assertFalse(block.get().defaultBlockState().canOcclude(),
+                path + " draws a cutout sprite with transparent gaps and must not cull neighbours");
+        }
+        assertFalse(PlainRailAssets.isPlainRail("rail_road"));
+        for (String stillOccluding : new String[] {"rail_road", "bars_adamantium", "asphalt"}) {
+            var block = org.gt6modern.neoforge.registration.Gt6Blocks.catalogStandaloneBlocks()
+                .get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("gt6modern", stillOccluding));
+            assertNotNull(block, stillOccluding + " is registered");
+            assertTrue(block.get().defaultBlockState().canOcclude(),
+                stillOccluding + " keeps its existing occlusion behaviour");
+        }
+    }
+
+    @Test
     void railIconsetsRemainByteIdenticalToPinnedLegacy() throws IOException {
         org.junit.jupiter.api.Assumptions.assumeTrue(legacyReferenceRoot != null,
             "legacy-reference checkout not present");
