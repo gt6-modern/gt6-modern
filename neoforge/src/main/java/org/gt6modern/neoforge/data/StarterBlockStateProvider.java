@@ -307,6 +307,17 @@ public final class StarterBlockStateProvider extends BlockStateProvider {
             } else if (block.get() instanceof org.gt6modern.neoforge.block.BushBlock bush) {
                 // TreePlantAssetsProvider owns every berry/age/attachment variant and item.
             } else {
+                // D212: the legacy BlockDiggable decoration carriers (peat = TURF,
+                // red_clay = CLAY_RED) draw the already-imported DIGGABLES iconsets.
+                String diggableTexture = DecorDiggableAssets.texture(path);
+                if (diggableTexture != null) {
+                    simpleBlockWithItem(
+                        block.get(),
+                        models().cubeAll(path,
+                            net.minecraft.resources.ResourceLocation.parse(diggableTexture))
+                    );
+                    return;
+                }
                 // P12-H02 C1-second (T-H02-20): covered decor blocks use
                 // exact imported legacy iconsets textures.
                 String worldTexture = WorldBlockTextureCatalog.worldTexture(path);

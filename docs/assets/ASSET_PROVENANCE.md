@@ -4378,3 +4378,28 @@ instead of `minecraft:block/stone`:
   `legacy-reference/`). Per-file SHA-256 rows were added to the P12-H02 C1-second table above.
 - `rail_road` is not covered: its `deferred` census row names two legacy variants
   (`RAIL_ROAD_STRIPE.png`, `RAIL_ROAD_REFLECTOR.png`) and stays a placeholder until that mapping is settled.
+
+## B10 BlockDiggable decoration carriers consume the already-imported TURF / CLAY_RED iconsets (D212, 2026-12-27)
+
+No file is added, copied or modified by this stage. The decoration blocks `peat` (English "Turf") and
+`red_clay` now use the already-imported `textures/block/legacy/standalone/iconsets/turf.png` and
+`clay_red.png` instead of `minecraft:block/stone`:
+
+- `peat` = legacy `BlockDiggable` meta 2, `Textures.BlockIcons.DIGGABLES` entry `TURF`
+  (`BlockDiggable.java` L53 meta 2 "Turf", L61 `MT.Peat.mTextureSolid` meta 2; `Textures.java`
+  L512-L519 `DIGGABLES` order MUD, CLAY_BROWN, TURF, CLAY_RED, CLAY_YELLOW, CLAY_BLUE, CLAY_WHITE).
+- `red_clay` = legacy `BlockDiggable` meta 3, `CLAY_RED` (`BlockDiggable.java` L54 "Red Clay",
+  L62 `MT.ClayRed.mTextureSolid` meta 3).
+- Sources: pinned `GregTech6/gregtech6@3703e40308c8c030763fd6297dea8b210d2a77b1`
+  `assets/gregtech/textures/blocks/iconsets/{TURF,CLAY_RED}.png` (CC0 1.0 `LICENSE.assets`),
+  already packaged byte-identically (the E04 tool-mold import used the same files; this stage
+  re-checked both committed PNGs byte-for-byte against `legacy-reference/`).
+- Exact modern paths (they are NOT under `textures/block/world/`):
+  `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/standalone/iconsets/turf.png`
+  and `.../legacy/standalone/iconsets/clay_red.png`.
+
+| `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/standalone/iconsets/<block>.png` (2 files) | `GregTech6/gregtech6`, `assets/gregtech/textures/blocks/iconsets/<LEGACY>.png` | `3703e40308c8c030763fd6297dea8b210d2a77b1` |
+| turf.png | iconsets/TURF.png | | | SHA-256 2B4ED678459D45EFC6FBA7A18DD14C0FAAC5A3FF931C272F7A77BA451B42F17B | P12-H02/E04 import; B10 D212 consumer |
+| clay_red.png | iconsets/CLAY_RED.png | | | SHA-256 D7E398F3050B93678554AA39B66DC0ADEDF42B3C48CE69F7A63953CA4E027435 | P12-H02/E04 import; B10 D212 consumer |
+- `prismarine_dark` / `prismarine_light` and the other decor placeholders are not covered: no imported
+  iconset exists for them.

@@ -1603,7 +1603,7 @@ nether_rock_indicator_nether_quartz_gem	nether_quartz_ore+nether_quartz_ore	by-d
 nether_rock_indicator_obsidian_rock	obsidian+obsidian	by-design		by-design - the vanilla texture IS the semantic; no legacy CC0 counterpart exists in pinned iconsets/nature
 ocean	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
 paths	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
-peat	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
+peat	stone	A-legacy-imported	iconsets/TURF.png	B10 D212 consumed the already-imported BlockDiggable iconset (byte-identical import; SHA-256 in ASSET_PROVENANCE)
 planks_fireproof	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
 planks	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
 planks2_fireproof	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
@@ -1645,7 +1645,7 @@ rainbowood_leaves	stone	B-review		stone-host family; confirm by-design host lane
 rainbowood_log_top	oak_log_top	by-design		G06-accepted - G06 merged presentation (D140); final tree art owned by P12-H04
 rainbowood_log	oak_log	by-design		G06-accepted - G06 merged presentation (D140); final tree art owned by P12-H04
 rainbowood_sapling	oak_sapling	by-design		G06-accepted - G06 merged presentation (D140); final tree art owned by P12-H04
-red_clay	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
+red_clay	stone	A-legacy-imported	iconsets/CLAY_RED.png	B10 D212 consumed the already-imported BlockDiggable iconset (byte-identical import; SHA-256 in ASSET_PROVENANCE)
 river_adv	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
 river	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
 rockores	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
