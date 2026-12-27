@@ -3,8 +3,8 @@
 ## Task
 
 B10 — public material presentation (placeholder sweep). Stage branch
-`agent/captain/b10-decor-diggable-iconsets-20261227`, base `main` `024378a86`.
-Decision **D212**. Not a B10 completion claim.
+`agent/captain/b10-decor-diggable-iconsets-20261227`, base `main` `024378a86`;
+**merged to main as `db041a972` via PR #1048** (squash). Decision **D212**. Not a B10 completion claim.
 
 ## Problem found on main
 
@@ -49,8 +49,9 @@ pixels below alpha 255), so no cutout/occlusion change is needed.
 - No texture, PXL source, target table or pixel lock change. `docs/archive/reports/data/P12-H02-B3-VANILLA-CENSUS.tsv`:
   the `peat` and `red_clay` rows move `B-review` -> `A-legacy-imported` with candidates
   `iconsets/TURF.png` / `iconsets/CLAY_RED.png`. `docs/assets/ASSET_PROVENANCE.md`: per-file SHA-256
-  rows for `turf.png` (`2B4ED678...B42F17B`) and `clay_red.png` (`D7E398F3...4E027435`) added to the
-  P12-H02 C1-second table plus a D212 section.
+  rows for `turf.png` (`2B4ED678...B42F17B`) and `clay_red.png` (`D7E398F3...4E027435`) in a D212
+  table whose header names the real directory `textures/block/legacy/standalone/iconsets/<block>.png`
+  (review fix: they are not under `textures/block/world/`), plus a D212 section.
 - New `DecorDiggableAssetsTest` (3 test methods / 18 assertion calls).
 
 ## Generated impact (first `runData`: `written: 2`; second: `written: 0`)
