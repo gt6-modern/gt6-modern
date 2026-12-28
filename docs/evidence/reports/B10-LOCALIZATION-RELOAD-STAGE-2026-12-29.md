@@ -68,6 +68,12 @@ locale=zh_cn resource_reload=passed reload_count=2
 status=passed
 ```
 
+Review-round re-run after the five CodeRabbit fixes (executable bit, whole-line `[CHAT]`
+comparison, Xvfb startup guard, recursive client process-tree stop, duplication record): the
+lane passed again end to end in the same container with the same 14 summary lines ending
+`status=passed` and `EXIT=0`; `[CHAT]` counts now compare the complete message text after the
+`[CHAT] ` marker.
+
 `reload-lines.txt` (two `Reloading ResourceManager` lines per locale, startup + F3+T):
 
 ```
@@ -99,8 +105,18 @@ tasks (9 executed, 52 up-to-date).
 
 ## Duplication
 
-None. The script reuses `qa/visual/options.txt`, `qa/rcon.pl` and the existing
-`:neoforge:runVisualQaClient` Gradle task instead of duplicating client launch code.
+The client launch/close state machine (`stop_client` / `cleanup`: Alt+F4 key, 30 s poll, forced
+stop, `client_pid` / `window_id` reset) exists in both `qa/run-visual-qa.sh` and
+`qa/run-localization-qa.sh`. This stateful lifecycle duplication is recorded in D216 with its
+convergence condition: both lanes stay standalone for this stage because the visual lane is an
+evidence-attested lane (editing it requires a fresh capture) and this lane is a separate
+acceptance harness; when a third lane needs the same lifecycle, or when the visual lane is next
+modified for its own reasons, extract the launch/close helper into `qa/lib/` and have both lanes
+source it. The localization lane adds logic that the visual lane does not have
+(`kill_process_tree` for the Gradle client's descendant tree, the Xvfb startup guard and the
+whole-line chat counter). The reusable pieces `qa/visual/options.txt`, `qa/rcon.pl` and the
+`:neoforge:runVisualQaClient` Gradle task are shared rather than duplicated; no Java or
+production code is duplicated.
 
 ## Risks / TODO
 

@@ -35,6 +35,17 @@ fail() {
     exit 1
 }
 
+kill_process_tree() {
+    # The Gradle client runs in a subshell; its Java/Gradle children are not
+    # children of this script after the subshell exits, so terminate the whole
+    # tree from the leaves up instead of only the subshell PID.
+    local pid="$1" child
+    for child in $(pgrep -P "$pid" 2>/dev/null || true); do
+        kill_process_tree "$child"
+    done
+    kill "$pid" 2>/dev/null || true
+}
+
 stop_client() {
     [[ -n $client_pid ]] || return 0
     if [[ -n $window_id ]]; then
@@ -50,7 +61,7 @@ stop_client() {
         fi
         sleep 1
     done
-    kill "$client_pid" 2>/dev/null || true
+    kill_process_tree "$client_pid"
     wait "$client_pid" 2>/dev/null || true
     client_pid=''
     window_id=''
@@ -103,14 +114,28 @@ PYEXP
 Xvfb "$display_number" -screen 0 1280x720x24 -ac +extension GLX +render -noreset \
     > "$report_directory/xvfb.log" 2>&1 &
 xvfb_pid=$!
-export DISPLAY="$display_number"
 sleep 2
+if ! kill -0 "$xvfb_pid" 2>/dev/null; then
+    fail "Xvfb failed to start on display $display_number (see report/xvfb.log); refusing to reuse an existing X server"
+fi
+export DISPLAY="$display_number"
 openbox > "$report_directory/openbox.log" 2>&1 &
 openbox_pid=$!
 
 chat_count() {
-    # Count exact client-chat occurrences of one resolved string in the client log.
-    grep -Fc -- "[CHAT] $2" "$1" 2>/dev/null || true
+    # Count client-chat messages whose complete text after the "[CHAT] " marker
+    # equals the expected resolved string. A substring/prefix match would accept a
+    # translation that merely contains the expected text plus extra suffix.
+    awk -v expected="$2" '
+        {
+            marker = index($0, "[CHAT] ")
+            if (marker == 0) next
+            message = substr($0, marker + 7)
+            sub(/\r$/, "", message)
+            if (message == expected) count++
+        }
+        END { print count + 0 }
+    ' "$1"
 }
 
 wait_for_translation() {
