@@ -61,8 +61,9 @@ terrain. The frame difference stays 3,721 px on both worlds (wide crop; backgrou
 ## Test reachability
 
 - `qa/run-visual-qa.sh` custom-element-cutout branch — locked by
-  `VisualFamiliesManifestTest.captureLaneConsumesTheManifest`; exercised by the evidence run on
-  merged main (12/12 captured) recorded in the evidence report.
+  `VisualFamiliesManifestTest.captureLaneConsumesTheManifest` (existing static test coverage).
+  The real-client mainline run after this fix merges is **pending** (see Validation and
+  Risks / TODO); its commit and evidence report will be added once it completes.
 
 ## Duplication / size
 
