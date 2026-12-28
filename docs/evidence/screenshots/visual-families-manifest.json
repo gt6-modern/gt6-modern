@@ -69,8 +69,8 @@
     },
     {
       "family": "plain-cube",
-      "representative": "bars_adamantium",
-      "blockstate": "assets/gt6modern/blockstates/bars_adamantium.json",
+      "representative": "basalt_bricks",
+      "blockstate": "assets/gt6modern/blockstates/basalt_bricks.json",
       "members": 397,
       "screenshot": null,
       "status": "pending-real-client"

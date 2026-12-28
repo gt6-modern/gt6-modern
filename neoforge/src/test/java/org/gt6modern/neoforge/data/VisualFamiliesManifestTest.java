@@ -2,6 +2,7 @@
 package org.gt6modern.neoforge.data;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -119,6 +120,44 @@ class VisualFamiliesManifestTest {
         );
     }
 
+    /**
+     * D214: the plain-cube representative must exercise a real textured cube. Its
+     * alphabetical first member was bars_adamantium, still on the vanilla stone
+     * placeholder (a material-driven/geometry row owned elsewhere), so the capture only
+     * showed the fallback cube. The derivation now picks the first plain-cube member
+     * whose cube_all model uses a non-vanilla {@code all} texture.
+     */
+    @Test
+    void plainCubeRepresentativeIsARealTexturedCube() throws IOException {
+        JsonObject manifest = loadManifest();
+        JsonObject family = null;
+        for (var element : manifest.getAsJsonArray("families")) {
+            if (element.getAsJsonObject().get("family").getAsString().equals("plain-cube")) {
+                family = element.getAsJsonObject();
+            }
+        }
+        assertNotNull(family, "plain-cube family present");
+        String representative = family.get("representative").getAsString();
+        JsonObject variants = resourceJson(
+            "assets/gt6modern/blockstates/" + representative + ".json"
+        ).getAsJsonObject("variants");
+        var value = variants.entrySet().iterator().next().getValue();
+        String modelRef = (value.isJsonArray()
+            ? value.getAsJsonArray().get(0).getAsJsonObject()
+            : value.getAsJsonObject()).get("model").getAsString();
+        assertTrue(modelRef.startsWith("gt6modern:block/"),
+            "plain-cube representative is a generated mod model: " + modelRef);
+        JsonObject model = resourceJson(
+            "assets/gt6modern/models/block/" + modelRef.substring("gt6modern:block/".length()) + ".json");
+        assertEquals("minecraft:block/cube_all", model.get("parent").getAsString(),
+            "plain-cube representative is a cube_all model");
+        String all = model.getAsJsonObject("textures").get("all").getAsString();
+        assertTrue(all.startsWith("gt6modern:"),
+            "plain-cube representative renders a non-vanilla texture: " + all);
+        assertFalse(all.startsWith("minecraft:block/"),
+            "plain-cube representative is not a vanilla placeholder: " + all);
+    }
+
     @Test
     void derivationScriptStaysWiredToTheManifest() throws IOException {
         Path script = repoRoot().resolve("qa/derive-visual-families.js");
@@ -189,6 +228,20 @@ class VisualFamiliesManifestTest {
             source.contains("assert_family_screenshot_has_content"),
             "capture lane verifies family screenshots contain rendered pixels, not mere existence"
         );
+        // D214: the four families withdrawn under the earlier coordination ruling have
+        // dedicated scenes with server-state and pixel assertions, not only the default
+        // single-block capture.
+        for (String family : List.of("cross-plant", "custom-element-cutout",
+                "multipart-connection", "plain-cube")) {
+            assertTrue(source.contains(family + ")"),
+                "capture lane has a dedicated scene branch for " + family);
+        }
+        assertTrue(source.contains("assert_block_state"),
+            "dedicated scenes assert the placed server block state");
+        assertTrue(source.contains("assert_scene_differs_from_control"),
+            "dedicated scenes compare the capture against a same-camera control");
+        assertTrue(source.contains("t127h-control-"),
+            "dedicated scenes capture their controls under non-published names");
     }
 
     /**
@@ -274,5 +327,13 @@ class VisualFamiliesManifestTest {
         boolean nonEmpty = stream.readAllBytes().length > 0;
         stream.close();
         return nonEmpty;
+    }
+
+    private static JsonObject resourceJson(String path) throws IOException {
+        try (InputStream stream = VisualFamiliesManifestTest.class.getResourceAsStream("/" + path)) {
+            assertNotNull(stream, "missing classpath resource " + path);
+            return JsonParser.parseReader(new InputStreamReader(stream, StandardCharsets.UTF_8))
+                .getAsJsonObject();
+        }
     }
 }
