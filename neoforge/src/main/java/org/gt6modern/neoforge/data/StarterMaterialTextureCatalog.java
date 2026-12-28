@@ -34,6 +34,20 @@ public final class StarterMaterialTextureCatalog {
             // strip the newer documentation's optional 0x prefix.
             return String.format(Locale.ROOT, "%08X", argb);
         }
+
+        /**
+         * D213: colour for a model tint ({@code neoforge_data.color} on faces and
+         * item-layer {@code layers.<n>.color}). Legacy renderers ignored the alpha
+         * stored on {@code MT.mRGBa}/{@code RgbaColor} (RenderHelper.color forces
+         * alpha 1.0, ITexture.Util.prepareRender* uses 255 unless aAllowAlpha is
+         * set), while the modern cutout shaders discard fragments below alpha 0.5
+         * and blend item layers by vertex alpha. The legacy RGBA value stays in
+         * {@link #colorHex()} for core/material audits; the rendered tint is its
+         * RGB with an opaque alpha.
+         */
+        public String renderColorHex() {
+            return String.format(Locale.ROOT, "%08X", argb | 0xFF000000);
+        }
     }
 
     private static final Map<MaterialId, StaticMaterialTextureSet> TEXTURE_SETS =
@@ -132,7 +146,7 @@ public final class StarterMaterialTextureCatalog {
         try {
             MaterialId id = MaterialId.gt6Modern(materialName.toLowerCase(Locale.ROOT));
             Profile profile = PROFILES.get(id);
-            return java.util.Optional.ofNullable(profile).map(Profile::colorHex);
+            return java.util.Optional.ofNullable(profile).map(Profile::renderColorHex);
         } catch (RuntimeException ignored) {
             return java.util.Optional.empty();
         }

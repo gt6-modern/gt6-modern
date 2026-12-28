@@ -108,7 +108,7 @@ public final class StarterBlockStateProvider extends BlockStateProvider {
                     models().cross(
                         id.getPath(),
                         modLoc("block/bedrock_indicator/" + texture)
-                    )
+                    ).renderType("cutout")
                 );
             });
         // P12-H02 C1-second (T-H02-20): form_ore_<host> blocks keep their
