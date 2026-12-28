@@ -43,7 +43,7 @@ intended presentation:
   (`neoforge_data.color`), e.g. `andesite`, `cobble_*`, `deepslate_*`, `mossy_*`. The vanilla
   host is the tint base by design (D185).
 - **16 named-pipe models** (`TransportConnectionModelProvider`): `brass_item_pipe*` using
-  `yellow_terracotta` and `bronze_fluid_pipe*` using `cut_copper`, tinted — census
+  `yellow_terracotta` and `bronze_fluid_pipe*` using plain `cut_copper` (no tint) — census
   `P12-H02-B3-VANILLA-CENSUS.tsv` L33–L48 `by-design` (T085).
 - **10 `nether_rock_indicator_*` and 4 `surface_rock_*`** — census L1594–L1603 `by-design`: the
   vanilla texture is the semantic (no legacy CC0 counterpart exists in the pinned iconsets).
@@ -151,7 +151,7 @@ before the passing run.
 
 ## Duplication / size
 
-None; the test is 203 lines. No production class exceeds 800 lines.
+None; the test is 222 lines. No production class exceeds 800 lines.
 
 ## Risks / TODO
 
