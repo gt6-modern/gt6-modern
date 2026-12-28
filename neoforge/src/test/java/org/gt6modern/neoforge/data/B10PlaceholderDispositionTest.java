@@ -170,13 +170,18 @@ class B10PlaceholderDispositionTest {
                     ? json.getAsJsonObject("textures") : new JsonObject();
                 if (isBlock) {
                     if (rel.contains("/models/block/transport/_shell/")) {
+                        Set<String> vanilla = new TreeSet<>();
                         for (var entry : textures.entrySet()) {
                             if (entry.getValue().isJsonPrimitive()
                                 && entry.getValue().getAsString().startsWith("minecraft:block/")) {
-                                out.put(rel, new Scanned(
-                                    "transport_shell", entry.getValue().getAsString()));
-                                break;
+                                vanilla.add(entry.getValue().getAsString());
                             }
+                        }
+                        if (!vanilla.isEmpty()) {
+                            assertEquals(1, vanilla.size(),
+                                rel + " mixes distinct vanilla shell textures: " + vanilla);
+                            out.put(rel, new Scanned(
+                                "transport_shell", vanilla.iterator().next()));
                         }
                         continue;
                     }
@@ -194,7 +199,10 @@ class B10PlaceholderDispositionTest {
                 }
                 if (!values.isEmpty()
                     && values.stream().allMatch(v -> v.startsWith("minecraft:item/"))) {
-                    out.put(rel, new Scanned("item", values.get(0)));
+                    Set<String> distinct = new TreeSet<>(values);
+                    assertEquals(1, distinct.size(),
+                        rel + " mixes distinct vanilla item textures: " + distinct);
+                    out.put(rel, new Scanned("item", distinct.iterator().next()));
                 }
             }
         }

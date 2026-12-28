@@ -115,12 +115,12 @@ shells. 1,036 blockstates reference the neutral shells, 60 use iconset shells.
 ## Guard
 
 `neoforge/src/test/java/org/gt6modern/neoforge/data/B10PlaceholderDispositionTest.java`
-(2 tests / 20 assertion calls):
+(2 tests / 22 assertion calls):
 
 - `everyRemainingVanillaPlaceholderIsDeclaredWithADisposition` scans the three placeholder
   classes in the generated resources, requires exact ledger coverage (no missing, no stale
-  rows), validates the kind **and the actual vanilla texture reference** for every row and pins
-  1,504 scanned artifacts.
+  rows), rejects shell/item models that mix distinct vanilla texture values, validates the kind
+  **and the actual vanilla texture reference** for every row and pins 1,504 scanned artifacts.
 - `dispositionsReasonsAndCountsAreComplete` validates the 6-column schema, `minecraft:` texture
   form, non-blank groups, disposition vocabulary, a **kind → allowed-disposition** map (so a
   disposition cannot be moved to an unrelated kind while preserving marginal counts), substantive
@@ -133,7 +133,7 @@ ledger or a model invalidates the test task instead of leaving it UP-TO-DATE. Th
 the repository from the existing `gt6modern.repoRoot` system property (falling back to walking up
 from `user.dir`).
 
-Targeted `:neoforge:test --tests "*B10PlaceholderDispositionTest"`: 2/2 pass (20 assertion
+Targeted `:neoforge:test --tests "*B10PlaceholderDispositionTest"`: 2/2 pass (22 assertion
 calls). The test initially had a field-index mismatch and a missing JUnit import; both were fixed
 before the passing run.
 
@@ -151,7 +151,7 @@ before the passing run.
 
 ## Duplication / size
 
-None; the test is 222 lines. No production class exceeds 800 lines.
+None; the test is 230 lines. No production class exceeds 800 lines.
 
 ## Risks / TODO
 
