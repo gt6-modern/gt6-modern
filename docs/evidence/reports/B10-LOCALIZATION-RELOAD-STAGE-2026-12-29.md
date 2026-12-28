@@ -3,8 +3,8 @@
 ## Task
 
 B10 — public material presentation and text. Stage branch
-`agent/captain/b10-localization-reload-20261229`, base `main` `41be0c869`. Decision **D216**.
-Not a B10 completion claim.
+`agent/captain/b10-localization-reload-20261229`, base `main` `41be0c869`; **merged to main as
+`bf45b0e38` via PR #1052** (squash). Decision **D216**. Not a B10 completion claim.
 
 ## Problem
 
