@@ -2054,7 +2054,7 @@ rule only asks the second one to move).
 
 ### D214 — B10: dedicated, assertion-gated visual-family scenes restore all twelve families
 
-- **Status:** Implemented on branch `agent/captain/b10-visual-evidence-scenes-20261228` (base main `146c28f69`); independent review and merge pending.
+- **Status:** Merged on main `de71de095` (squash of PR #1050, base `146c28f69`). CodeRabbit approved and raised review findings fixed in `6fc7ebfa5` (multipart arm-gap pixel assertions, per-branch scene checks in `VisualFamiliesManifestTest`, and full PNG+JSON publication rollback on failure/interrupt); CI CLEAN after the fix; re-review quota was exhausted, so the admin squash merge followed the addressed-findings reply.
 - **Date / package:** 2026-12-28 / B10 (visual evidence). Stage PR, not a B10 completion claim.
 - **Context:** The tracked `visual-families-manifest.json` had 8 of 12 families captured; `cross-plant`, `custom-element-cutout`, `multipart-connection` and `plain-cube` were withdrawn under an earlier coordination ruling because the lane's generic scene (clear a small area, place the representative alone, capture from one camera) could not establish each family's defining behaviour, and the plain-cube representative `bars_adamantium` was itself still a `minecraft:block/stone` placeholder. D213 fixed the two rendering defects behind the first two families (opaque material tints, cross cutout).
 - **Decision:** The visual lane now has dedicated, assertion-gated scenes for those four families:

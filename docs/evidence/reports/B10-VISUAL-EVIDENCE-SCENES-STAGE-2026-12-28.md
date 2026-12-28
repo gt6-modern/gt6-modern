@@ -3,8 +3,9 @@
 ## Task
 
 B10 — public material presentation / visual-family evidence. Stage branch
-`agent/captain/b10-visual-evidence-scenes-20261228`, base `main` `146c28f69`.
-Decision **D214**. Not a B10 completion claim.
+`agent/captain/b10-visual-evidence-scenes-20261228`, base `main` `146c28f69`;
+**merged to main as `de71de095` via PR #1050** (squash). Decision **D214**. Not a B10
+completion claim.
 
 ## Problem on main
 
