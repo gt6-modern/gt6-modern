@@ -265,6 +265,15 @@ class VisualFamiliesManifestTest {
             "multipart-connection binds arm-gap crops on both sides of the middle pipe");
         assertTrue(multipartBranch.contains("pipe-yellow"),
             "multipart-connection asserts yellow connection-arm pixels in the gap crops");
+        // D215: the cutout family's green tint count is bound to the ore face interior,
+        // not to a background-containing crop whose foliage varies by world seed.
+        int cutoutStart = source.indexOf("\n        custom-element-cutout)\n", caseStart);
+        int cutoutEnd = source.indexOf("\n        multipart-connection)", cutoutStart);
+        String cutoutBranch = source.substring(cutoutStart, cutoutEnd);
+        assertTrue(cutoutBranch.contains("'240x150+520+275'"),
+            "custom-element-cutout scopes its green-dominant assertion to the front-face crop");
+        assertTrue(cutoutBranch.contains("green-dominant"),
+            "custom-element-cutout asserts green-dominant overlay pixels");
     }
 
     /**
