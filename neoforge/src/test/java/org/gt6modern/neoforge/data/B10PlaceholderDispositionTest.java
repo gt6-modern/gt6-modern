@@ -54,26 +54,39 @@ class B10PlaceholderDispositionTest {
         "declared-placeholder"
     );
     private static final int EXPECTED_ROWS = 1504;
+    private static final Map<String, Set<String>> ALLOWED_DISPOSITIONS = Map.of(
+        "block", Set.of(
+            "by-design", "material-custom-geometry", "deferred-variants",
+            "generic-form-carrier", "metadata-carrier"),
+        "transport_shell", Set.of("transport-neutral-shell"),
+        "item", Set.of("item-deferred-standalone", "generic-form-carrier", "declared-placeholder")
+    );
+
+    private record Scanned(String kind, String texture) {
+    }
 
     @Test
     void everyRemainingVanillaPlaceholderIsDeclaredWithADisposition() throws IOException {
-        Map<String, String> expectedKindByPath = scanPlaceholders();
+        Map<String, Scanned> scanned = scanPlaceholders();
         Map<String, String[]> declared = readLedger();
-        Set<String> missing = new TreeSet<>(expectedKindByPath.keySet());
+        Set<String> missing = new TreeSet<>(scanned.keySet());
         missing.removeAll(declared.keySet());
         Set<String> stale = new TreeSet<>(declared.keySet());
-        stale.removeAll(expectedKindByPath.keySet());
+        stale.removeAll(scanned.keySet());
         assertTrue(missing.isEmpty(),
             () -> "undeclared vanilla placeholder(s) (declare them in the ledger or replace the art):\n"
                 + String.join("\n", missing));
         assertTrue(stale.isEmpty(),
             () -> "declared placeholder(s) no longer present in the generated resources; update the ledger:\n"
                 + String.join("\n", stale));
-        assertEquals(EXPECTED_ROWS, expectedKindByPath.size(),
+        assertEquals(EXPECTED_ROWS, scanned.size(),
             "vanilla placeholder census changed; review the affected artifacts and update the ledger");
         for (var entry : declared.entrySet()) {
-            assertEquals(expectedKindByPath.get(entry.getKey()), entry.getValue()[0],
+            Scanned found = scanned.get(entry.getKey());
+            assertEquals(found.kind(), entry.getValue()[0],
                 "kind drift for " + entry.getKey());
+            assertEquals(found.texture(), entry.getValue()[2],
+                "texture column drift for " + entry.getKey());
         }
     }
 
@@ -94,6 +107,8 @@ class B10PlaceholderDispositionTest {
             assertFalse(fields[3].isBlank(), path + ": missing group");
             assertTrue(DISPOSITIONS.contains(fields[4]),
                 path + ": unknown disposition " + fields[4]);
+            assertTrue(ALLOWED_DISPOSITIONS.getOrDefault(fields[0], Set.of()).contains(fields[4]),
+                path + ": disposition " + fields[4] + " is not allowed for kind " + fields[0]);
             assertTrue(fields[5].length() >= 20,
                 path + ": missing a substantive disposition reason");
             byKind.merge(fields[0], 1, Integer::sum);
@@ -137,8 +152,8 @@ class B10PlaceholderDispositionTest {
         return rows;
     }
 
-    private static Map<String, String> scanPlaceholders() throws IOException {
-        Map<String, String> out = new TreeMap<>();
+    private static Map<String, Scanned> scanPlaceholders() throws IOException {
+        Map<String, Scanned> out = new TreeMap<>();
         try (var paths = Files.walk(ASSETS.resolve("models"))) {
             for (Path path : paths.filter(p -> p.toString().endsWith(".json")).sorted().toList()) {
                 String rel = ROOT.relativize(path).toString().replace('\\', '/');
@@ -158,7 +173,8 @@ class B10PlaceholderDispositionTest {
                         for (var entry : textures.entrySet()) {
                             if (entry.getValue().isJsonPrimitive()
                                 && entry.getValue().getAsString().startsWith("minecraft:block/")) {
-                                out.put(rel, "transport_shell");
+                                out.put(rel, new Scanned(
+                                    "transport_shell", entry.getValue().getAsString()));
                                 break;
                             }
                         }
@@ -166,7 +182,7 @@ class B10PlaceholderDispositionTest {
                     }
                     if ("minecraft:block/cube_all".equals(text(json, "parent"))
                         && text(textures, "all").startsWith("minecraft:block/")) {
-                        out.put(rel, "block");
+                        out.put(rel, new Scanned("block", text(textures, "all")));
                     }
                     continue;
                 }
@@ -178,7 +194,7 @@ class B10PlaceholderDispositionTest {
                 }
                 if (!values.isEmpty()
                     && values.stream().allMatch(v -> v.startsWith("minecraft:item/"))) {
-                    out.put(rel, "item");
+                    out.put(rel, new Scanned("item", values.get(0)));
                 }
             }
         }
@@ -191,13 +207,16 @@ class B10PlaceholderDispositionTest {
     }
 
     private static Path repoRoot() {
-        Path dir = Path.of(System.getProperty("user.dir")).toAbsolutePath();
+        String configured = System.getProperty("gt6modern.repoRoot");
+        Path dir = configured != null && !configured.isBlank()
+            ? Path.of(configured).toAbsolutePath()
+            : Path.of(System.getProperty("user.dir")).toAbsolutePath();
         while (dir != null) {
             if (Files.exists(dir.resolve("settings.gradle"))) {
                 return dir;
             }
             dir = dir.getParent();
         }
-        throw new IllegalStateException("repository root not found above " + System.getProperty("user.dir"));
+        throw new IllegalStateException("repository root not found above " + configured);
     }
 }

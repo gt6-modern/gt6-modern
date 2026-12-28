@@ -3,7 +3,7 @@
 ## Task
 
 B10 — public material presentation (placeholder sweep ruling). Stage branch
-`agent/captain/b10-placeholder-disposition-20261229`, base `main` `41be0c869`. Decision
+`agent/captain/b10-placeholder-disposition-20261229`, base `main` `cc95b2a1a`. Decision
 **D217**. Not a B10 completion claim.
 
 ## Problem
@@ -31,6 +31,30 @@ Scanned `neoforge/src/generated/resources/assets/gt6modern/models/` on the D216/
 
 Every matching artifact is listed in `docs/evidence/data/B10-PLACEHOLDER-DISPOSITION.tsv`
 (columns `kind`, `path`, `texture`, `group`, `disposition`, `reason`).
+
+### Intentional exclusions from the ledger (111 block models)
+
+The three scanned classes deliberately exclude 111 other generated block models whose every
+texture is `minecraft:block/*` but which are not placeholders — their vanilla texture is the
+intended presentation:
+
+- **60 material-tinted stone-host models** (`StaticMaterialModelProvider.stoneModel`): a full-cube
+  `minecraft:block/block` element using the vanilla stone/deepslate host under the material colour
+  (`neoforge_data.color`), e.g. `andesite`, `cobble_*`, `deepslate_*`, `mossy_*`. The vanilla
+  host is the tint base by design (D185).
+- **16 named-pipe models** (`TransportConnectionModelProvider`): `brass_item_pipe*` using
+  `yellow_terracotta` and `bronze_fluid_pipe*` using `cut_copper`, tinted — census
+  `P12-H02-B3-VANILLA-CENSUS.tsv` L33–L48 `by-design` (T085).
+- **10 `nether_rock_indicator_*` and 4 `surface_rock_*`** — census L1594–L1603 `by-design`: the
+  vanilla texture is the semantic (no legacy CC0 counterpart exists in the pinned iconsets).
+- **3 `fluid_spring_indicator_grass_*`** — census L71–L73 `by-design`: shared fluid fallback
+  infrastructure (dirt/grass/sandstone indicator, not a missing iconset).
+- **18 `machine/portal/*` models** — intentional `nether_portal` (and
+  `end_portal_frame_top`/`nether_portal`) textures for the animated portals.
+
+None of these are whole-model `cube_all` placeholders or transport neutral shells; they are
+excluded from the 1,504-row ledger by rule and recorded here so the boundary of the
+"no undeclared placeholder" claim is auditable.
 
 ## Census
 
@@ -63,12 +87,16 @@ Every matching artifact is listed in `docs/evidence/data/B10-PLACEHOLDER-DISPOSI
 
 ### Item groups
 
-- `item-deferred-standalone` (1,243, 94%): catalog `standaloneItems` rows whose obtainability is
-  `DEFERRED_RECIPE` (1,122) or `HIDDEN` (121) — they are not survival delivery targets under
-  #497 until recipes/catalog migration land. Their provisional icons come from
-  `StarterItemModelProvider.standaloneTexture` (`iron_pickaxe`, `bread`, `book`, `glass_bottle`,
-  `bucket`, `iron_nugget`, `leather_*` armor). Breakdown by catalog family: RANDOM_TOOL 412,
-  TECH_COMPONENT 320, FOOD 266, TOOL 67, BOTTLE 66, CAN 57, BOOK 31, ARMOR 24.
+- `item-deferred-standalone` (1,243, 94%): of the 1,397 standalone catalog items (`DEFERRED_RECIPE`
+  1,263 + `HIDDEN` 134), these are the 1,243 whose generated model is all-vanilla:
+  `DEFERRED_RECIPE` 1,122 + `HIDDEN` 121 among the placeholder-model subset. They are not survival
+  delivery targets under #497 until recipes/catalog migration land. Their provisional icons come
+  from `StarterItemModelProvider.standaloneTexture` (`iron_pickaxe`, `bread`, `book`,
+  `glass_bottle`, `bucket`, `iron_nugget`, `leather_*` armor). The other 154 standalone items use
+  non-placeholder models (152 fixed-container `BOTTLE` items with mod shape textures from
+  `FluidContainerIconProvider` + 2 real-icon `TECH_COMPONENT` items 1001/1020) and are not
+  placeholders. Placeholder-model breakdown by catalog family: RANDOM_TOOL 412, TECH_COMPONENT
+  320, FOOD 266, TOOL 67, BOTTLE 66, CAN 57, BOOK 31, ARMOR 24.
 - `generic-form-carrier` (54): material-less generic `form_tool*`/`form_arrow*`/`form_bullet*`
   (49, `iron_pickaxe` placeholder) and `form_armor` (5, `iron_chestplate`); material tool/armor
   form items are generated per material.
@@ -87,24 +115,33 @@ shells. 1,036 blockstates reference the neutral shells, 60 use iconset shells.
 ## Guard
 
 `neoforge/src/test/java/org/gt6modern/neoforge/data/B10PlaceholderDispositionTest.java`
-(2 tests / 18 assertion calls):
+(2 tests / 20 assertion calls):
 
 - `everyRemainingVanillaPlaceholderIsDeclaredWithADisposition` scans the three placeholder
   classes in the generated resources, requires exact ledger coverage (no missing, no stale
-  rows), validates the kind per row and pins 1,504 scanned artifacts.
+  rows), validates the kind **and the actual vanilla texture reference** for every row and pins
+  1,504 scanned artifacts.
 - `dispositionsReasonsAndCountsAreComplete` validates the 6-column schema, `minecraft:` texture
-  form, non-blank groups, disposition vocabulary, substantive reason length (>= 20) and pins
-  the per-kind counts (block 83, item 1,323, transport_shell 98) and per-disposition counts.
+  form, non-blank groups, disposition vocabulary, a **kind → allowed-disposition** map (so a
+  disposition cannot be moved to an unrelated kind while preserving marginal counts), substantive
+  reason length (>= 20) and pins the per-kind counts (block 83, item 1,323, transport_shell 98)
+  and per-disposition counts.
 
-Targeted `:neoforge:test --tests "*B10PlaceholderDispositionTest"`: 2/2 pass.
-(The test initially had a field-index mismatch and a missing JUnit import; both were fixed
-before the passing run.)
+`neoforge/build.gradle` (test task) declares `docs/evidence/data/B10-PLACEHOLDER-DISPOSITION.tsv`
+and `neoforge/src/generated/resources/assets/gt6modern/models` as inputs, so editing only the
+ledger or a model invalidates the test task instead of leaving it UP-TO-DATE. The test resolves
+the repository from the existing `gt6modern.repoRoot` system property (falling back to walking up
+from `user.dir`).
+
+Targeted `:neoforge:test --tests "*B10PlaceholderDispositionTest"`: 2/2 pass (20 assertion
+calls). The test initially had a field-index mismatch and a missing JUnit import; both were fixed
+before the passing run.
 
 ## Impact
 
 - No production code, resource, generated artifact, manifest or registry change.
 - New evidence data `docs/evidence/data/B10-PLACEHOLDER-DISPOSITION.tsv` (1,504 rows + 3
-  header lines); new test; docs.
+  header lines); new test; `neoforge/build.gradle` test-task inputs; docs.
 
 ## Test reachability
 
@@ -124,8 +161,9 @@ None; the test is 203 lines. No production class exceeds 800 lines.
   catalog/recipe migration. Fixing any of them must update the ledger (the guard fails on stale
   rows).
 - Full gate `test build :migration-tools:verifyGeneratedArtifacts`: BUILD SUCCESSFUL in
-  13m 33s, 61 actionable tasks; `:neoforge:test` 615 suites / 3,175 tests, 0 failures / 0 errors
+  13m 33s at the first review state, and BUILD SUCCESSFUL in 13m 27s on the final review-fixed
+  tree. Final counts: `:neoforge:test` 615 suites / 3,175 tests, 0 failures / 0 errors
   (including `B10PlaceholderDispositionTest` 2/2); `:core:test` 514 / 2,986;
   `:migration-tools:test` 153 / 467; `:localization-tools:test` 2 / 3; `:neoforge:verifyPxl`
   4,877 committed artifacts pixel-identical; `:migration-tools:verifyGeneratedArtifacts` passed.
-- Remaining B10: D216 merge + locale/reload evidence, #393 phase 2 / closeout.
+- Remaining B10: #393 phase 2 (TSV data-source externalisation, deferred to an independent evaluation by the maintainer comment on the issue) / final closeout. D216 is merged (`bf45b0e38`) and its official locale/reload evidence is committed on main (`cc95b2a1a`).

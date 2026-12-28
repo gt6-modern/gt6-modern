@@ -1,5 +1,5 @@
 # B10 remaining vanilla-placeholder disposition ledger (D217)
-# generated from generated/resources on main 41be0c869; every row is an explicitly declared placeholder with a disposition
+# generated from generated/resources on main cc95b2a1a; every row is an explicitly declared placeholder with a disposition
 kind	path	texture	group	disposition	reason
 block	neoforge/src/generated/resources/assets/gt6modern/models/block/bars_adamantium.json	minecraft:block/stone	legacy-material-custom-geometry	material-custom-geometry	legacy BlockBaseBars/BlockBaseSpike/BlockStonesGT render material-smooth colour with custom geometry; no static iconset to import (#416 class)
 block	neoforge/src/generated/resources/assets/gt6modern/models/block/bars_brass.json	minecraft:block/stone	legacy-material-custom-geometry	material-custom-geometry	legacy BlockBaseBars/BlockBaseSpike/BlockStonesGT render material-smooth colour with custom geometry; no static iconset to import (#416 class)
