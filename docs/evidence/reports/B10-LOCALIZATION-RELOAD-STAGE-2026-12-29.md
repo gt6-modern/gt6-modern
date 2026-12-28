@@ -42,6 +42,15 @@ New `qa/run-localization-qa.sh`:
 
 ## Validation
 
+### Official evidence on main `58eea4b5b` (merged D216)
+
+PASS, `EXIT=0`, `status=passed`, `./qa/run-localization-qa.sh` executed directly (mode 100755
+exercised): en_us + zh_cn three keys before/after F3+T, `Reloading ResourceManager` 1→2 per
+locale, no missing gt6modern resource. Raw summary and reload lines:
+`docs/evidence/data/B10-LOCALIZATION-RELOAD-SUMMARY-2026-12-29.txt` and
+`docs/evidence/data/B10-LOCALIZATION-RELOAD-LINES-2026-12-29.txt`. Report:
+`docs/evidence/reports/B10-LOCALIZATION-RELOAD-EVIDENCE-2026-12-29.md`.
+
 ### Probe on main `41be0c869` tree + the new script
 
 Environment: wslc container `gt6-locale-d216` (`gt6-builder:21-jdk-node`), Xvfb `:99`,
@@ -95,8 +104,9 @@ tasks (9 executed, 52 up-to-date).
 
 ## Test reachability
 
-- `qa/run-localization-qa.sh` — exercised end-to-end by the probe above (both locales, before and
-  after F3+T, 3 keys each); static checks: `bash -n`.
+- `qa/run-localization-qa.sh` — exercised end-to-end by the probe and by the official run on
+  merged main `58eea4b5b` (both locales, before and after F3+T, 3 keys each; direct `./`
+  execution exercises the executable mode); static checks: `bash -n`.
 - No Java production class changed. Existing static coverage retained:
   `LocalizationResourcesTest` (`retrieverStaticGuidanceAndSampleFeedbackAreRealBilingualCatalogKeys`,
   `bootstrapLocalesArePackagedAndDistinct`, `thirdLocaleCanBeAddedAsResourcesOnly`,
@@ -122,7 +132,10 @@ production code is duplicated.
 
 - The script assumes a running dedicated server and the same Gradle cache environment as the
   visual lane (documented in its header).
-- Official real-client evidence on merged main still to be captured and committed.
+- Official real-client evidence was captured on merged main `58eea4b5b` (PASS, en_us + zh_cn,
+  F3+T reload 1→2 each) and committed in
+  `docs/evidence/reports/B10-LOCALIZATION-RELOAD-EVIDENCE-2026-12-29.md` with raw
+  `docs/evidence/data/B10-LOCALIZATION-RELOAD-SUMMARY-2026-12-29.txt`.
 - Remaining placeholder rows (#416-class), #393 phase 2 and closeout remain open.
 
 ## Files
