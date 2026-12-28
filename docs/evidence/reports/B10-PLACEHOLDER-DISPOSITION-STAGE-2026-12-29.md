@@ -3,8 +3,8 @@
 ## Task
 
 B10 — public material presentation (placeholder sweep ruling). Stage branch
-`agent/captain/b10-placeholder-disposition-20261229`, base `main` `cc95b2a1a`. Decision
-**D217**. Not a B10 completion claim.
+`agent/captain/b10-placeholder-disposition-20261229`, base `main` `cc95b2a1a`; **merged to main
+as `6e5b0ec50` via PR #1053** (squash). Decision **D217**. Not a B10 completion claim.
 
 ## Problem
 

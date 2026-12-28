@@ -2094,7 +2094,7 @@ rule only asks the second one to move).
 
 ### D217 — B10: declared disposition of every remaining vanilla placeholder (no undeclared placeholders)
 
-- **Status:** Implemented on branch `agent/captain/b10-placeholder-disposition-20261229` (base main `cc95b2a1a`); independent review and merge pending.
+- **Status:** Merged on main `6e5b0ec50` (squash of PR #1053, base `cc95b2a1a`). Independent review: subagent `reviewer-d217` reproduced the census and approved after fixes (`ef2dde840`, docs nits `56f202c46`); CodeRabbit reviewed and its findings (all vanilla texture values compared, CLAIMS row slimmed, PR cost synced, line counts) were fixed in `4f9b84d6e`; CI CLEAN then admin squash merge.
 - **Date / package:** 2026-12-29 / B10 (placeholder sweep ruling). Stage PR, not a B10 completion claim.
 - **Context:** B10 acceptance requires that existing content no longer carries *undeclared* placeholders. After D201–D215 (crusher shells, B09 models, bale/nether-crystal/rail/decor iconsets, machine item display, opaque material tints, cutout crosses, visual scenes) the remaining vanilla-textured generated artifacts were re-inventoried on `main`. Earlier #416 comments addressed only the machine-catalogue rows; no ledger covered the rest of the generated surface, so the remaining placeholders were still undeclared.
 - **Decision:** a generated ledger `docs/evidence/data/B10-PLACEHOLDER-DISPOSITION.tsv` declares all 1,504 remaining whole-placeholder artifacts with `kind`, `path`, `texture`, `group`, `disposition` and `reason`, and a new fail-closed test `B10PlaceholderDispositionTest` requires every scanned placeholder to have a ledger row with a known disposition and a substantive reason (and rejects stale rows). Dispositions:
