@@ -257,14 +257,43 @@ class VisualFamiliesManifestTest {
             assertTrue(branch.contains("t127h-control-"),
                 family + " scene captures an unpublished control frame");
         }
+        // Compare calls in a single-line normal form so a check binds the whole call
+        // (file, crop, mode, range), not one crop string and one mode string somewhere
+        // in the branch.
+        String normalized = source.replace("\\\n", " ").replaceAll("\\s+", " ");
         int multipartStart = source.indexOf("\n        multipart-connection)\n", caseStart);
         int multipartEnd = source.indexOf("\n        plain-cube)", multipartStart);
         String multipartBranch = source.substring(multipartStart, multipartEnd);
-        assertTrue(multipartBranch.contains("'31x34+737+273'")
-                && multipartBranch.contains("'31x34+807+273'"),
-            "multipart-connection binds arm-gap crops on both sides of the middle pipe");
-        assertTrue(multipartBranch.contains("pipe-yellow"),
-            "multipart-connection asserts yellow connection-arm pixels in the gap crops");
+        String multipartFlat = multipartBranch.replace("\\\n", " ").replaceAll("\\s+", " ");
+        for (String arm : List.of("737", "807")) {
+            assertTrue(multipartFlat.contains(
+                    "assert_family_pixel_range \"$family\" \"t127h-family-$family.png\" '31x34+"
+                        + arm + "+273' pipe-yellow 900 4000"),
+                "multipart-connection binds connected-frame arm gap " + arm
+                    + " to crop, mode and range");
+            assertTrue(multipartFlat.contains(
+                    "assert_family_pixel_range \"$family\" 't127h-control-multipart-connection-isolated.png' '31x34+"
+                        + arm + "+273' pipe-yellow 0 60"),
+                "multipart-connection binds isolated-control arm gap " + arm
+                    + " to crop, mode and range");
+        }
+        // D215: the cutout family's green tint count is bound to the ore face interior,
+        // not to a background-containing crop whose foliage varies by world seed. Both
+        // the family and the stone-control calls must carry the full face-crop arguments.
+        int cutoutStart = source.indexOf("\n        custom-element-cutout)\n", caseStart);
+        int cutoutEnd = source.indexOf("\n        multipart-connection)", cutoutStart);
+        String cutoutBranch = source.substring(cutoutStart, cutoutEnd);
+        String cutoutFlat = cutoutBranch.replace("\\\n", " ").replaceAll("\\s+", " ");
+        assertTrue(cutoutFlat.contains(
+                "assert_family_pixel_range \"$family\" \"t127h-family-$family.png\" '240x150+520+275' green-dominant 500 100000"),
+            "custom-element-cutout binds the family frame to the face crop, green-dominant mode and range");
+        assertTrue(cutoutFlat.contains(
+                "assert_family_pixel_range \"$family\" 't127h-control-custom-element-cutout-stone.png' '240x150+520+275' green-dominant 0 50"),
+            "custom-element-cutout binds the stone control to the face crop, green-dominant mode and range");
+        assertFalse(cutoutFlat.contains("420x360+430+150' green-dominant"),
+            "custom-element-cutout does not pair the wide background crop with green-dominant mode");
+        assertTrue(normalized.contains("assert_scene_differs_from_control \"$family\" '420x360+430+150'"),
+            "custom-element-cutout keeps the wide background-cancelling frame difference");
     }
 
     /**

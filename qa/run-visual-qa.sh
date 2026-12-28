@@ -730,10 +730,17 @@ while IFS=$'\t' read -r family representative; do
             capture "t127h-family-$family.png"
             assert_scene_differs_from_control "$family" '420x360+430+150' \
                 't127h-control-custom-element-cutout-stone.png' 200
+            # D215: the green-dominant tint assertion is scoped to the front-face interior
+            # (x 520..760, y 275..425). The wider 420x360 crop also contains background
+            # terrain whose foliage can be green on some fresh worlds (the stone control
+            # measured 4,583 green pixels on the 2026-12-29 run), while the face crop is
+            # world-independent: 4,502 green pixels for the ore face, 0 for the stone
+            # control on two different worlds. The image difference above still uses the
+            # wider crop because the control and the family frame share the same background.
             assert_family_pixel_range "$family" "t127h-family-$family.png" \
-                '420x360+430+150' green-dominant 100 100000
+                '240x150+520+275' green-dominant 500 100000
             assert_family_pixel_range "$family" 't127h-control-custom-element-cutout-stone.png' \
-                '420x360+430+150' green-dominant 0 20
+                '240x150+520+275' green-dominant 0 50
             ;;
         multipart-connection)
             # A multipart blockstate is only evidenced connected. One isolated pipe is
