@@ -124,7 +124,7 @@ None; the test is 203 lines. No production class exceeds 800 lines.
   catalog/recipe migration. Fixing any of them must update the ledger (the guard fails on stale
   rows).
 - Full gate `test build :migration-tools:verifyGeneratedArtifacts`: BUILD SUCCESSFUL in
-  13m 33s, 61 actionable tasks; `:neoforge:test` 614 suites / 3,175 tests, 0 failures / 0 errors
+  13m 33s, 61 actionable tasks; `:neoforge:test` 615 suites / 3,175 tests, 0 failures / 0 errors
   (including `B10PlaceholderDispositionTest` 2/2); `:core:test` 514 / 2,986;
   `:migration-tools:test` 153 / 467; `:localization-tools:test` 2 / 3; `:neoforge:verifyPxl`
   4,877 committed artifacts pixel-identical; `:migration-tools:verifyGeneratedArtifacts` passed.
