@@ -80,16 +80,35 @@ tasks (11 executed, 50 up-to-date).
 - `:neoforge:verifyPackagedData` 9,610 packaged loot tables match the declared sources;
   `:neoforge:verifyPxl` 4,877 committed artifacts pixel-identical to a fresh compile;
   `:migration-tools:verifyGeneratedArtifacts` passed.
+- Review round: only this report, `DECISIONS.md`, `windows/B10.md`, the new
+  `docs/evidence/data/B10-D213-MODEL-CHANGES.tsv` path manifest and `FormIconAssetsTest`
+  changed after that gate (the test now asserts the template `layer0` / `layer1` paths through
+  `templateBaseTexture` / `templateOverlayTexture`). Targeted re-run: `FormIconAssetsTest` 3/3.
 
 ## Test reachability
 
-- `StarterMaterialTextureCatalog.Profile.renderColorHex` — `MaterialRenderTintContractTest.legacyRgbaIsPreservedWhileTheRenderedTintIsOpaque`, `alexandriteOreOverlayAndDustUseTheOpaqueTint`, `everyGeneratedModelTintClearsTheCutoutThreshold`; `GeneratedStarterResourcesTest`; `AventurineBGeneratedResourcesTest`.
-- `StaticMaterialModelProvider` tint sites — generated-model assertions in
-  `MaterialRenderTintContractTest.everyGeneratedModelTintClearsTheCutoutThreshold` (all 7,980
-  tints), `alexandriteOreOverlayAndDustUseTheOpaqueTint`, `AventurineBGeneratedResourcesTest`.
-- `StarterBlockStateProvider` flower branch — `BedrockIndicatorFlowerResourcesTest` asserts all
-  26 generated cutout/indicator models carry `render_type: minecraft:cutout`.
-- `MachineStateModelProvider` — pure datagen provider, double-run zero-diff exemption.
+`StarterMaterialTextureCatalog` (473 lines) — every public method:
+
+| Public method | Covering test method(s) |
+| --- | --- |
+| `Profile.colorHex()` | `StarterMaterialTextureCatalogTest.starterMaterialsUseReviewedLegacyTextureFamiliesAndCoreColors`; `MaterialRenderTintContractTest.legacyRgbaIsPreservedWhileTheRenderedTintIsOpaque` |
+| `Profile.renderColorHex()` | `MaterialRenderTintContractTest.legacyRgbaIsPreservedWhileTheRenderedTintIsOpaque`, `.alexandriteOreOverlayAndDustUseTheOpaqueTint`, `.everyGeneratedModelTintClearsTheCutoutThreshold`; `GeneratedStarterResourcesTest.assertStarterOreResources`, `.everyNonOreMaterialFormUsesStaticTintedLegacyLayers` |
+| `profiles()` | `StarterMaterialTextureCatalogTest.starterMaterialsUseReviewedLegacyTextureFamiliesAndCoreColors`; `MaterialRenderTintContractTest.legacyRgbaIsPreservedWhileTheRenderedTintIsOpaque` |
+| `profile(Material)` | `StarterMaterialTextureCatalogTest.starterMaterialsUseReviewedLegacyTextureFamiliesAndCoreColors`, `.unsupportedMaterialAndOreItemFormFailClosed`; `GeneratedStarterResourcesTest.assertStarterOreResources`, `.everyNonOreMaterialFormUsesStaticTintedLegacyLayers`; `MaterialRenderTintContractTest.legacyRgbaIsPreservedWhileTheRenderedTintIsOpaque` |
+| `itemTexture(Material, MaterialForm)` | `StarterMaterialTextureCatalogTest.itemAndOrePathsAreStableLowercaseResourceLocations`; `GeneratedStarterResourcesTest.everyNonOreMaterialFormUsesStaticTintedLegacyLayers`; `T128AssetMaterialCrushedTinyTest.crushedTinyFormAndGeneratedModelsSelectOnlyTheSixLockedTargets` |
+| `itemOverlayTexture(Material, MaterialForm)` | `StarterMaterialTextureCatalogTest.itemAndOrePathsAreStableLowercaseResourceLocations`; `GeneratedStarterResourcesTest.everyNonOreMaterialFormUsesStaticTintedLegacyLayers` |
+| `oreTexture(Material)` | `StarterMaterialTextureCatalogTest.itemAndOrePathsAreStableLowercaseResourceLocations`; `GeneratedStarterResourcesTest.assertStarterOreResources` |
+| `formTextureName(MaterialForm)` | `StarterMaterialTextureCatalogTest.unsupportedMaterialAndOreItemFormFailClosed`, and through `itemTexture` in `.itemAndOrePathsAreStableLowercaseResourceLocations` |
+| `isStaticFormTextureName(String)` | `FormIconAssetsTest.everyItemFormIsOwnedByTheRuleSet` |
+| `templateBaseTexture(String)` | `FormIconAssetsTest.generatedFormModelsUseNoVanillaPlaceholder` (asserts the generated template-form model's `layer0`) |
+| `templateOverlayTexture(String)` | `FormIconAssetsTest.generatedFormModelsUseNoVanillaPlaceholder` (asserts the generated template-form model's `layer1`) |
+| `tintForMaterialName(String)` | `MaterialRenderTintContractTest.legacyRgbaIsPreservedWhileTheRenderedTintIsOpaque` |
+
+Other changed production classes:
+
+- `StaticMaterialModelProvider` tint sites — `MaterialRenderTintContractTest.everyGeneratedModelTintClearsTheCutoutThreshold` (scans all 69,550 tint occurrences in the 24,229 generated block/item models; 7,980 of those occurrences changed in this stage), `.alexandriteOreOverlayAndDustUseTheOpaqueTint`; `AventurineBGeneratedResourcesTest.resolution041OwnsExactlyTheSixReviewedD087AssetKeys`.
+- `StarterBlockStateProvider` flower branch — `BedrockIndicatorFlowerResourcesTest.resourcesLockAllModelsTranslationsAndExactLegacyTextures` asserts the generated flower model carries `render_type: minecraft:cutout`; the other providers' test reachability is unchanged.
+- `MachineStateModelProvider` — pure datagen provider, double-run zero-diff exemption (`written: 1502` then `written: 0`); `BRONZE_COLOR` keeps the same value before and after (`FFD2823C`).
 
 ## Duplication
 
