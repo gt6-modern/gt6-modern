@@ -4,7 +4,8 @@
 
 B10 — public material presentation / visual-family evidence. Stage branch
 `agent/captain/b10-visual-evidence-scenes-20261228`, base `main` `146c28f69`;
-**merged to main as `de71de095` via PR #1050** (squash). Decision **D214**. Not a B10
+**merged to main as `de71de095` via PR #1050** (squash); final mainline evidence captured
+at `369d576a9` (see `B10-VISUAL-EVIDENCE-2026-12-29.md`). Decision **D214**. Not a B10
 completion claim.
 
 ## Problem on main
@@ -173,8 +174,13 @@ None. No production class exceeds 800 lines.
 
 ## Risks / TODO
 
-- Committed evidence (12 PNGs, `t127h-capture-attestation.json`,
-  `visual-families-manifest.json`, evidence report) still has to be regenerated on merged main.
+- Committed evidence was regenerated on merged main `369d576a9` and committed: 12 published
+  PNGs, `t127h-capture-attestation.json` (commit `369d576a9`, 12 passed, `withdrawn: []`),
+  `visual-families-manifest.json` (`capturedFamilies: 12`) and
+  `docs/evidence/reports/B10-VISUAL-EVIDENCE-2026-12-29.md`. Official measurements: cross-plant
+  diff 6,799 / magenta 3,089 / near-white 0; custom-element-cutout diff 3,861 / green 4,502
+  vs 0; multipart-connection diff 12,854 + arm-gap `pipe-yellow` 1,054/1,054 vs 4/0; plain-cube
+  diff 46,402.
 - Remaining placeholder rows (#416-class), #393 phase 2 and final closeout remain open.
 
 ## Files

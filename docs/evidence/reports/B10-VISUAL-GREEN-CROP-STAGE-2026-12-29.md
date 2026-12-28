@@ -4,7 +4,8 @@
 
 B10 — public material presentation / visual-family evidence. Stage branch
 `agent/captain/b10-visual-green-crop-20261229`, base `main` `1d8b02008`; **merged to main as
-`803aa9c28` via PR #1051** (squash). Decision **D215**. Not a B10 completion claim.
+`803aa9c28` via PR #1051** (squash); official evidence captured at main `369d576a9` (see
+`B10-VISUAL-EVIDENCE-2026-12-29.md`). Decision **D215**. Not a B10 completion claim.
 
 ## Problem
 
@@ -55,15 +56,18 @@ terrain. The frame difference stays 3,721 px on both worlds (wide crop; backgrou
   `:core:test` 514 / 2,986; `:migration-tools:test` 153 / 467; `:localization-tools:test`
   2 / 3; `:neoforge:verifyPxl` 4,877 committed artifacts pixel-identical;
   `:migration-tools:verifyGeneratedArtifacts` passed.
-- Final real-client evidence on merged main: TBD (recorded in the evidence report after the
-  run completes).
+- Final real-client evidence on merged main `369d576a9`: PASS, 12/12 families captured,
+  attestation commit `369d576a9`; `custom-element-cutout` face-crop green-dominant **4,502** for
+  the family frame and **0** for the stone control; frame difference 3,861 px. Recorded in
+  `docs/evidence/reports/B10-VISUAL-EVIDENCE-2026-12-29.md`.
 
 ## Test reachability
 
 - `qa/run-visual-qa.sh` custom-element-cutout branch — locked by
-  `VisualFamiliesManifestTest.captureLaneConsumesTheManifest` (existing static test coverage).
-  The real-client mainline run after this fix merges is **pending** (see Validation and
-  Risks / TODO); its commit and evidence report will be added once it completes.
+  `VisualFamiliesManifestTest.captureLaneConsumesTheManifest` (static coverage) and executed by
+  the real-client mainline run on merged main `369d576a9` (PASS, 12/12 captured, face-crop
+  green-dominant 4,502 vs stone control 0), recorded in
+  `docs/evidence/reports/B10-VISUAL-EVIDENCE-2026-12-29.md`.
 
 ## Duplication / size
 
@@ -71,5 +75,6 @@ None. No production class changed.
 
 ## Risks / TODO
 
-- The official 12-family evidence still has to be regenerated on merged main and committed.
+- Official 12-family evidence was regenerated on merged main `369d576a9` and committed in
+  `docs/evidence/reports/B10-VISUAL-EVIDENCE-2026-12-29.md` (12/12 captured).
 - Remaining placeholder rows (#416-class), #393 phase 2 and closeout remain open.
