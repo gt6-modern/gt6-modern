@@ -3,7 +3,8 @@
 ## Task
 
 B10 — public material presentation. Stage branch `agent/captain/b10-visual-render-fixes-20261228`,
-base `main` `2be06671a`. Decision **D213**. Not a B10 completion claim.
+base `main` `2be06671a`; **merged to main as `cf2aba348` via PR #1049** (squash). Decision **D213**. Not
+a B10 completion claim.
 
 ## Problem found on main
 
