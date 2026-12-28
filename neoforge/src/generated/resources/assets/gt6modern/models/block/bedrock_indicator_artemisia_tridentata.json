@@ -1,5 +1,6 @@
 {
   "parent": "minecraft:block/cross",
+  "render_type": "minecraft:cutout",
   "textures": {
     "cross": "gt6modern:block/bedrock_indicator/artemisia_tridentata"
   }
