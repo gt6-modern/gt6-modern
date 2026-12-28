@@ -3,8 +3,8 @@
 ## Task
 
 B10 — public material presentation / visual-family evidence. Stage branch
-`agent/captain/b10-visual-green-crop-20261229`, base `main` `1d8b02008`. Decision **D215**.
-Not a B10 completion claim.
+`agent/captain/b10-visual-green-crop-20261229`, base `main` `1d8b02008`; **merged to main as
+`803aa9c28` via PR #1051** (squash). Decision **D215**. Not a B10 completion claim.
 
 ## Problem
 

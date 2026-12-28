@@ -2071,7 +2071,7 @@ rule only asks the second one to move).
 
 ### D215 — B10: scope the custom-element-cutout green-tint assertion to the ore face
 
-- **Status:** Implemented on branch `agent/captain/b10-visual-green-crop-20261229` (base main `1d8b02008`); independent review and merge pending.
+- **Status:** Merged on main `803aa9c28` (squash of PR #1051, base `1d8b02008`); CodeRabbit approved and raised two Minor findings fixed in `758a40b30` (whole-call pixel assertion checks; mainline evidence marked pending in the stage report); CI CLEAN then admin squash merge.
 - **Date / package:** 2026-12-29 / B10 (visual evidence). Stage PR, not a B10 completion claim.
 - **Context:** The first post-D214 evidence run on a fresh main world failed the `custom-element-cutout` control assertion: the stone control frame had 4,583 green-dominant pixels in the wide `420x360+430+150` crop, outside the `0–20` control range. The crop also contains background terrain, and the new world's foliage is green. The pixel count of the ore face itself is world-independent: on the face-interior crop `240x150+520+275` the family frame has 4,502 green-dominant pixels and the stone control 0 on both the probe world and the failing official world; the wide frame difference (family vs control, same background) stayed 3,721 px.
 - **Decision:** `custom-element-cutout` keeps the wide `420x360+430+150` frame-difference assertion but measures green-dominant pixels on the front-face interior `240x150+520+275`: family 500–100,000, stone control 0–50. `VisualFamiliesManifestTest.captureLaneConsumesTheManifest` additionally extracts the `custom-element-cutout` branch and requires the `'240x150+520+275'` crop and `green-dominant` mode so a future edit cannot widen it back to background-containing regions.
