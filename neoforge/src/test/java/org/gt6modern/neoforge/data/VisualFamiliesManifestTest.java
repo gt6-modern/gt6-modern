@@ -228,20 +228,43 @@ class VisualFamiliesManifestTest {
             source.contains("assert_family_screenshot_has_content"),
             "capture lane verifies family screenshots contain rendered pixels, not mere existence"
         );
-        // D214: the four families withdrawn under the earlier coordination ruling have
-        // dedicated scenes with server-state and pixel assertions, not only the default
-        // single-block capture.
-        for (String family : List.of("cross-plant", "custom-element-cutout",
-                "multipart-connection", "plain-cube")) {
-            assertTrue(source.contains(family + ")"),
+        // D214: each of the four families withdrawn under the earlier coordination ruling
+        // has its own case branch, and each branch itself must call the state, control
+        // difference and unpublished-control gates (a file-wide substring check would
+        // accept a branch whose assertions were deleted).
+        List<String> sceneFamilies = List.of(
+            "cross-plant", "custom-element-cutout", "multipart-connection", "plain-cube"
+        );
+        int caseStart = source.indexOf("    case \"$family\" in");
+        int caseEnd = source.indexOf("\n    esac", caseStart);
+        assertTrue(caseStart > 0 && caseEnd > caseStart, "family scene case block present");
+        for (String family : sceneFamilies) {
+            int branchStart = source.indexOf("\n        " + family + ")\n", caseStart);
+            assertTrue(branchStart > caseStart && branchStart < caseEnd,
                 "capture lane has a dedicated scene branch for " + family);
+            int branchEnd = caseEnd;
+            for (String other : sceneFamilies) {
+                int otherStart = source.indexOf("\n        " + other + ")\n", caseStart);
+                if (otherStart > branchStart && otherStart < branchEnd) {
+                    branchEnd = otherStart;
+                }
+            }
+            String branch = source.substring(branchStart, branchEnd);
+            assertTrue(branch.contains("assert_block_state"),
+                family + " scene asserts its placed server block state");
+            assertTrue(branch.contains("assert_scene_differs_from_control"),
+                family + " scene compares the capture against its same-camera control");
+            assertTrue(branch.contains("t127h-control-"),
+                family + " scene captures an unpublished control frame");
         }
-        assertTrue(source.contains("assert_block_state"),
-            "dedicated scenes assert the placed server block state");
-        assertTrue(source.contains("assert_scene_differs_from_control"),
-            "dedicated scenes compare the capture against a same-camera control");
-        assertTrue(source.contains("t127h-control-"),
-            "dedicated scenes capture their controls under non-published names");
+        int multipartStart = source.indexOf("\n        multipart-connection)\n", caseStart);
+        int multipartEnd = source.indexOf("\n        plain-cube)", multipartStart);
+        String multipartBranch = source.substring(multipartStart, multipartEnd);
+        assertTrue(multipartBranch.contains("'31x34+737+273'")
+                && multipartBranch.contains("'31x34+807+273'"),
+            "multipart-connection binds arm-gap crops on both sides of the middle pipe");
+        assertTrue(multipartBranch.contains("pipe-yellow"),
+            "multipart-connection asserts yellow connection-arm pixels in the gap crops");
     }
 
     /**

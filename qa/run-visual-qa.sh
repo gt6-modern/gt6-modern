@@ -16,6 +16,7 @@ display_number=:99
 client_pid=''
 xvfb_pid=''
 openbox_pid=''
+publication_active=0
 
 rcon() {
     perl "$script_directory/rcon.pl" \
@@ -29,12 +30,19 @@ fail() {
 
 cleanup() {
     set +e
+    # D214 review: an interrupt/failure between the first publish write and the final
+    # status=passed line must leave the previously committed evidence set untouched.
+    if [[ ${publication_active:-0} == 1 ]]; then
+        restore_publication || true
+    fi
     [[ -z $client_pid ]] || kill "$client_pid" 2>/dev/null || true
     [[ -z $client_pid ]] || wait "$client_pid" 2>/dev/null || true
     [[ -z $openbox_pid ]] || kill "$openbox_pid" 2>/dev/null || true
     [[ -z $xvfb_pid ]] || kill "$xvfb_pid" 2>/dev/null || true
 }
 trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
 
 case "$visual_root" in
     "$repository_root"/neoforge/build/visual-qa) ;;
@@ -628,7 +636,8 @@ count_pixels() {
                 red = $3; green = $4; blue = $5
                 if ((mode == "green-dominant" && green > red + 8 && green > blue + 8) ||
                     (mode == "magenta-dominant" && red > green + 20 && blue > green + 10) ||
-                    (mode == "near-white" && red > 225 && green > 225 && blue > 225)) {
+                    (mode == "near-white" && red > 225 && green > 225 && blue > 225) ||
+                    (mode == "pipe-yellow" && red > 140 && green > 95 && blue < 110 && red > blue + 60)) {
                     count++
                 }
             }
@@ -746,6 +755,22 @@ while IFS=$'\t' read -r family representative; do
             capture "t127h-family-$family.png"
             assert_scene_differs_from_control "$family" '640x360+640+170' \
                 't127h-control-multipart-connection-isolated.png' 800
+            # D214 review: the overall difference alone is not enough (the extra pipe
+            # bodies and chest would also differ if the client omitted the arms). Bind
+            # the pixel assertion to the two arm gaps around the middle pipe: its body
+            # projects to x 768..806 / rows 273..306, while the neighbour bodies lie
+            # outside these 31x34 gap crops. The connected frame must be almost fully
+            # pipe-yellow there; the isolated core-only control frame must not be.
+            assert_family_pixel_range "$family" "t127h-family-$family.png" \
+                '31x34+737+273' pipe-yellow 900 4000
+            assert_family_pixel_range "$family" "t127h-family-$family.png" \
+                '31x34+807+273' pipe-yellow 900 4000
+            assert_family_pixel_range "$family" \
+                't127h-control-multipart-connection-isolated.png' \
+                '31x34+737+273' pipe-yellow 0 60
+            assert_family_pixel_range "$family" \
+                't127h-control-multipart-connection-isolated.png' \
+                '31x34+807+273' pipe-yellow 0 60
             ;;
         plain-cube)
             # D214 plain-cube representative is the first member whose cube_all model uses
@@ -934,30 +959,52 @@ printf 'captured_families=%s\n' "$published" >> "$report_directory/summary.txt"
 # report PASS while some family's evidence was never published: the derivation would
 # simply mark that family pending, --check would validate the new state, and the
 # summary would still claim a pass.
+# The derivation reads the tracked directory, so publishing and validating cannot be
+# split. Back up the complete published evidence set (attestation, manifest and every
+# family PNG) before the first tracked write. publication_active makes cleanup() roll
+# the tracked directory back on any non-PASS exit between here and status=passed.
+manifest_path="$publish_dir/visual-families-manifest.json"
+publish_backup="$report_directory/publish-backup"
+mkdir -p "$publish_backup/pngs"
+for published_png in "$publish_dir"/t127h-family-*.png; do
+    [[ -e $published_png ]] || continue
+    cp "$published_png" "$publish_backup/pngs/$(basename -- "$published_png")" \
+        || fail "Could not back up $(basename -- "$published_png")"
+done
+[[ -f $attestation ]]   && cp "$attestation"   "$publish_backup/attestation.json"
+[[ -f $manifest_path ]] && cp "$manifest_path" "$publish_backup/manifest.json"
+
+restore_publication() {
+    publication_active=0
+    if [[ -f $publish_backup/attestation.json ]]; then
+        cp "$publish_backup/attestation.json" "$attestation"
+    else
+        rm -f "$attestation"
+    fi
+    if [[ -f $publish_backup/manifest.json ]]; then
+        cp "$publish_backup/manifest.json" "$manifest_path"
+    else
+        rm -f "$manifest_path"
+    fi
+    for restored_png in "$publish_dir"/t127h-family-*.png; do
+        [[ -e $restored_png ]] || continue
+        local backup_png="$publish_backup/pngs/$(basename -- "$restored_png")"
+        if [[ -f $backup_png ]]; then
+            cp "$backup_png" "$restored_png"
+        else
+            rm -f "$restored_png"
+        fi
+    done
+}
+
+publication_active=1
 for staged_png in "$staged_dir"/t127h-family-*.png; do
     [[ -e $staged_png ]] || continue
     cp "$staged_png" "$publish_dir/" \
         || fail "Could not publish $(basename "$staged_png") into $publish_dir"
 done
-# The derivation reads the tracked directory, so publishing and validating cannot be
-# split. Back up what is there first and restore it on any failure, so a lane that does
-# not reach PASS leaves the tracked evidence exactly as it found it.
-manifest_path="$publish_dir/visual-families-manifest.json"
-restore_publication() {
-    if [[ -f $report_directory/publish-backup/attestation.json ]]; then
-        cp "$report_directory/publish-backup/attestation.json" "$attestation"
-    else
-        rm -f "$attestation"
-    fi
-    if [[ -f $report_directory/publish-backup/manifest.json ]]; then
-        cp "$report_directory/publish-backup/manifest.json" "$manifest_path"
-    fi
-}
-mkdir -p "$report_directory/publish-backup"
-[[ -f $attestation ]]   && cp "$attestation"   "$report_directory/publish-backup/attestation.json"
-[[ -f $manifest_path ]] && cp "$manifest_path" "$report_directory/publish-backup/manifest.json"
-
-cp "$staged_dir/t127h-capture-attestation.json" "$attestation"
+cp "$staged_dir/t127h-capture-attestation.json" "$attestation" \
+    || fail "Could not publish the capture attestation"
 if ! node "$repository_root/qa/derive-visual-families.js" >> "$report_directory/derive.log" 2>&1; then
     restore_publication
     fail 'Could not regenerate the visual-family manifest after publishing the capture attestation'
@@ -970,5 +1017,7 @@ fi
 # Written last: everything above must have succeeded for the run to claim a pass.
 # Appended, not truncated - the fields accumulated above are the run's evidence.
 printf 'status=passed\n' >> "$report_directory/summary.txt"
+printf 'publication_committed=1\n' >> "$report_directory/summary.txt"
+publication_active=0
 
 printf '[GT6 visual QA] PASS: %s\n' "$screenshot_directory"

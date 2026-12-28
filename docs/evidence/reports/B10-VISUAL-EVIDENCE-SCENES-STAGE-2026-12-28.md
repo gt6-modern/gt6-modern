@@ -53,12 +53,29 @@ opaque white cube).
     `tp VisualQA 0.5 72 8.5 180 18` (same geometry as the earlier phase-8 item-pipe capture).
     Asserts middle `[east=true,west=true]`, west end `[east=true]`, east pipe
     `[east=true,west=true]`; diff ≥ 800.
+    Review round: the overall difference is also produced by the added pipes/chest if the
+    client omits the arms, so the pixel proof is bound to the arms themselves. The middle
+    pipe body projects to x 768..806 at rows 273..306 and the neighbour bodies lie outside
+    the two 31×34 crops `31x34+737+273` (west arm gap) and `31x34+807+273` (east arm gap).
+    New `pipe-yellow` mode counts `R>140, G>95, B<110, R>B+60`: the connected family frame
+    must have 900–4,000 such pixels in each gap crop, while the isolated core-only control
+    frame must have 0–60. Probe measurements: connected 1,054 / 1,054 yellow pixels;
+    isolated control 4 / 0. A client that rendered only the pipe cores would fail these
+    assertions even though the scene difference and server states would both pass.
   - `plain-cube`: control `minecraft:stone` at `(0,70,0)`, standard camera; replaces with the
     representative; asserts the block; diff ≥ 800.
 - Control frames are written as `t127h-control-<family>-*.png` in the run's own screenshot
   directory; they never match the `t127h-family-*.png` publication glob, so they stay out of
   `staged_dir` and the tracked tree. Measurements are appended to
   `neoforge/build/visual-qa/report/t127h-family-scene-assertions.txt`.
+- Publication rollback (review round): before the first tracked write the lane backs up the
+  attestation, the manifest and every published `t127h-family-*.png` into
+  `report/publish-backup/` (including previously published PNGs). `publication_active=1`
+  makes the EXIT trap call `restore_publication` on any non-PASS exit until the final
+  `status=passed` / `publication_committed=1` lines are written; `restore_publication`
+  restores or removes the attestation and manifest and restores/removes every published
+  family PNG, so a failure or interrupt cannot leave a partially published set behind.
+  INT/TERM exit through traps 130/143 into the same cleanup.
 
 ### Attestation writer and verification
 
@@ -82,10 +99,11 @@ opaque white cube).
   the `plain-cube` representative line changes; captured remains 8/12 until the evidence run.
 - `VisualFamiliesManifestTest`: new `plainCubeRepresentativeIsARealTexturedCube` asserts the
   plain-cube representative resolves to a `minecraft:block/cube_all` model whose `all` texture
-  is `gt6modern:*` and not `minecraft:block/*`; `captureLaneConsumesTheManifest` additionally
-  requires a dedicated scene branch for each of `cross-plant`, `custom-element-cutout`,
-  `multipart-connection`, `plain-cube`, the `assert_block_state` and
-  `assert_scene_differs_from_control` helpers and the `t127h-control-` naming. 7 tests.
+  is `gt6modern:*` and not `minecraft:block/*`; `captureLaneConsumesTheManifest` extracts each
+  dedicated case branch separately and requires, inside every branch,
+  `assert_block_state`, `assert_scene_differs_from_control` and an unpublished
+  `t127h-control-` frame; the multipart branch must also contain both arm-gap crop strings
+  and `pipe-yellow`. 7 tests.
 
 ## Legacy references
 
@@ -97,7 +115,8 @@ opaque white cube).
 - `node qa/verify-attestation.js` — all twelve families attested, `withdrawn: []`, sha256
   bindings match; PASS.
 - `node qa/derive-visual-families.js --check` — fresh; 12 families, 9,767 blocks, 0 skipped.
-- `:neoforge:test --tests "*VisualFamiliesManifestTest"` — 7/7 pass.
+- `:neoforge:test --tests "*VisualFamiliesManifestTest"` — 7/7 pass (before and after the
+  review-round branch-extraction/multipart changes).
 - Pre-merge real lane probe in wslc container `gt6-visual-d214` (Ubuntu 26.04,
   `gt6-builder:21-jdk-node`, Xvfb :99 + llvmpipe software GL, `:neoforge:runAcceptanceServer`
   RCON 25596 / port 25576, `qa/run-visual-qa.sh` with `GT6_VISUAL_SERVER_LOG=/root/server.log`),
@@ -106,12 +125,20 @@ opaque white cube).
   - manifest `captureAttestation`: `recordedFamilies: 12`, `capturedFamilies: 12`; all twelve
     families `status: captured`; `withdrawn: []`
   - `t127h-family-scene-assertions.txt`:
-    - cross-plant diff 7,291 px / magenta-dominant 3,089 / near-white 0
+    - cross-plant diff 6,240 px / magenta-dominant 3,089 / near-white 0
     - custom-element-cutout diff 3,721 px / green-dominant 6,477 (stone control 0)
-    - multipart-connection diff 12,699 px
-    - plain-cube diff 46,197 px
+    - multipart-connection diff 12,548 px
+    - plain-cube diff 46,165 px
   - all other pre-existing lane gates (`missing model/texture`, server stack-trace scan,
     T110/T111/T112/T127 checks, phase 8/9 checks) passed in the same run.
+- Review-round re-validation on a fresh server world (an earlier re-run reused a world that
+  still held machinery from the prior pass and failed the pre-existing T112 blue-colour
+  check; restarting the dedicated server restored the fresh-world precondition):
+  `[GT6 visual QA] PASS`, `status=passed`, `publication_committed=1`, `captured_families=12`;
+  cross-plant diff 6,240 / magenta 3,089 / near-white 0 (centre grass restored);
+  custom-element-cutout diff 3,721 / green 6,477 vs stone control 0; multipart-connection
+  diff 12,548 with arm-gap `pipe-yellow` 1,054 + 1,054 (connected) vs 4 + 0 (isolated
+  core-only control); plain-cube diff 46,165.
 - The probe is not committed evidence: its attestation cites the branch tree. The evidence run on
   the merged main commit in the same container follows in its own evidence commit.
 
