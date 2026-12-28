@@ -16,6 +16,7 @@ display_number=:99
 client_pid=''
 xvfb_pid=''
 openbox_pid=''
+publication_active=0
 
 rcon() {
     perl "$script_directory/rcon.pl" \
@@ -29,12 +30,19 @@ fail() {
 
 cleanup() {
     set +e
+    # D214 review: an interrupt/failure between the first publish write and the final
+    # status=passed line must leave the previously committed evidence set untouched.
+    if [[ ${publication_active:-0} == 1 ]]; then
+        restore_publication || true
+    fi
     [[ -z $client_pid ]] || kill "$client_pid" 2>/dev/null || true
     [[ -z $client_pid ]] || wait "$client_pid" 2>/dev/null || true
     [[ -z $openbox_pid ]] || kill "$openbox_pid" 2>/dev/null || true
     [[ -z $xvfb_pid ]] || kill "$xvfb_pid" 2>/dev/null || true
 }
 trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
 
 case "$visual_root" in
     "$repository_root"/neoforge/build/visual-qa) ;;
@@ -593,6 +601,9 @@ manifest_path="$repository_root/docs/evidence/screenshots/visual-families-manife
 [[ -f $manifest_path ]] || fail "Missing visual-family manifest: $manifest_path"
 families_report="$report_directory/t127h-visual-families.txt"
 : > "$families_report"
+# D214: per-family dedicated-scene measurements (control differences and pixel counts).
+scene_assertions_report="$report_directory/t127h-family-scene-assertions.txt"
+: > "$scene_assertions_report"
 
 assert_family_screenshot_has_content() {
     # R3: a family capture must contain rendered pixels, not merely exist:
@@ -606,17 +617,183 @@ assert_family_screenshot_has_content() {
         || fail "Family screenshot centre is an empty flat frame (mean=$mean): $filename"
 }
 
+assert_block_state() {
+    # Asserts a placed representative (and any scene neighbours) through the server:
+    # `execute if block` answers "Test passed" only when the block/state predicate holds.
+    local label="$1" position="$2" expected="$3"
+    local result=''
+    result="$(rcon "execute if block ${position} ${expected}" 2>&1 || true)"
+    [[ $result == *'Test passed'* ]] \
+        || fail "Family scene block state not satisfied (${label}): ${position} ${expected}: ${result}"
+}
+
+count_pixels() {
+    # Counts pixels of one visual class in a screenshot crop (ImageMagick txt output).
+    local filename="$1" geometry="$2" mode="$3"
+    convert "$screenshot_directory/$filename" -crop "$geometry" txt:- \
+        | awk -F'[(),]' -v mode="$mode" '
+            NR > 1 {
+                red = $3; green = $4; blue = $5
+                if ((mode == "green-dominant" && green > red + 8 && green > blue + 8) ||
+                    (mode == "magenta-dominant" && red > green + 20 && blue > green + 10) ||
+                    (mode == "near-white" && red > 225 && green > 225 && blue > 225) ||
+                    (mode == "pipe-yellow" && red > 140 && green > 95 && blue < 110 && red > blue + 60)) {
+                    count++
+                }
+            }
+            END { print count + 0 }
+        '
+}
+
+assert_scene_differs_from_control() {
+    # D214: a dedicated scene must render differently from its same-camera control:
+    # at least min_pixels pixels of the cropped block area change by more than 8%.
+    local family="$1" geometry="$2" control="$3" min_pixels="$4"
+    local count=''
+    count="$(convert "$screenshot_directory/t127h-family-$family.png" \
+        "$screenshot_directory/$control" -compose difference -composite \
+        -crop "$geometry" +repage -colorspace gray -threshold 8% \
+        -format '%[fx:int(mean*w*h+0.5)]' info:-)"
+    [[ $count =~ ^[0-9]+$ ]] \
+        || fail "Could not measure the $family scene difference against $control: $count"
+    (( count >= min_pixels )) \
+        || fail "Family $family rendered no dedicated-scene difference over $control: $count < $min_pixels pixels"
+    printf '%s\tdiff_over_control=%s\tgeometry=%s\tpixels=%s\n' \
+        "$family" "$control" "$geometry" "$count" >> "$scene_assertions_report"
+}
+
+assert_family_pixel_range() {
+    local family="$1" filename="$2" geometry="$3" mode="$4" min_pixels="$5" max_pixels="$6"
+    local count=''
+    count="$(count_pixels "$filename" "$geometry" "$mode")"
+    [[ $count =~ ^[0-9]+$ ]] || fail "Could not count $mode pixels for $family in $filename: $count"
+    (( count >= min_pixels && count <= max_pixels )) \
+        || fail "Family $family scene $mode pixel count $count is outside [$min_pixels, $max_pixels] in $filename ($geometry)"
+    printf '%s\t%s=%s\tgeometry=%s\tfile=%s\n' \
+        "$family" "$mode" "$count" "$geometry" "$filename" >> "$scene_assertions_report"
+}
+
 while IFS=$'\t' read -r family representative; do
     [[ -n $family ]] || continue
-    rcon 'fill -2 70 -2 2 76 2 minecraft:air' >/dev/null
-    if ! rcon "setblock 0 70 0 gt6modern:$representative" >/dev/null 2>&1; then
-        fail "Family representative did not place: $family -> gt6modern:$representative"
-    fi
-    # R3: the player stands at (2.5, 71, 2.5) and must look at the block at
-    # (0, 70, 0): facing (-x, -z) is yaw 135 (MC yaw: 0=south, 90=west,
-    # 180=north), pitch ~30 down.
-    rcon 'tp VisualQA 2.5 71 2.5 135 30' >/dev/null
-    capture "t127h-family-$family.png"
+    # D214: every family gets a clean raised stage; the four dedicated scenes below add
+    # neighbours/controls on top of the base placement. The default scene keeps the R3
+    # camera: player at (2.5, 71, 2.5) looking at (0, 70, 0) -> yaw 135, pitch 30.
+    rcon 'fill -8 70 -3 8 76 3 minecraft:air' >/dev/null
+    rcon 'fill 0 70 4 0 73 4 minecraft:air' >/dev/null
+    case "$family" in
+        cross-plant)
+            # D213 gives the cross model render_type cutout; this D214 scene places a
+            # plus-shaped cluster of five plants. The control replaces the centre plant
+            # with a solid stone cube from the same camera, so the difference proves the
+            # alpha-tested cross silhouette (not the pre-D213 opaque cube) is rendered.
+            # BushBlock survival: the rock host of the bedrock-indicator flower has to be a
+            # valid ground (alpine_catchfly is a PLAINS flower -> grass_block); on the plain
+            # smooth_stone stage every plant would pop off on the placement update.
+            rcon 'fill -1 69 -1 1 69 1 minecraft:grass_block' >/dev/null
+            for position in '1 70 0' '-1 70 0' '0 70 1' '0 70 -1'; do
+                rcon "setblock $position gt6modern:$representative" >/dev/null 2>&1 \
+                    || fail "cross-plant neighbour did not place: $position"
+            done
+            rcon 'setblock 0 70 0 minecraft:stone' >/dev/null
+            rcon 'fill 0 70 4 0 73 4 minecraft:smooth_stone' >/dev/null
+            rcon 'tp VisualQA 0.5 74 4.5 180 45' >/dev/null
+            capture 't127h-control-cross-plant-solid.png'
+            # The opaque control cube covers the centre grass long enough for it to turn to
+            # dirt; restore the grass under the centre plant before the family frame.
+            rcon 'setblock 0 69 0 minecraft:grass_block' >/dev/null
+            rcon "setblock 0 70 0 gt6modern:$representative" >/dev/null 2>&1 \
+                || fail "Family representative did not place: $family -> gt6modern:$representative"
+            for position in '0 70 0' '1 70 0' '-1 70 0' '0 70 1' '0 70 -1'; do
+                assert_block_state "$family" "$position" "gt6modern:$representative"
+            done
+            capture "t127h-family-$family.png"
+            assert_scene_differs_from_control "$family" '620x420+330+110' \
+                't127h-control-cross-plant-solid.png' 4000
+            assert_family_pixel_range "$family" "t127h-family-$family.png" \
+                '620x420+330+110' magenta-dominant 150 100000
+            assert_family_pixel_range "$family" "t127h-family-$family.png" \
+                '620x420+330+110' near-white 0 4000
+            rcon 'fill 0 70 4 0 73 4 minecraft:air' >/dev/null
+            rcon 'fill -1 69 -1 1 69 1 minecraft:smooth_stone' >/dev/null
+            ;;
+        custom-element-cutout)
+            # The model is a stone host cube plus a cutout_mipped ore overlay. The control
+            # is the same camera with minecraft:stone at the block position; the D213
+            # opaque tint makes the alexandrite overlay visible as green-dominant pixels,
+            # while pre-D213 the 7F alpha dropped the overlay and produced no difference.
+            rcon 'setblock 0 70 0 minecraft:stone' >/dev/null
+            rcon 'tp VisualQA 2.5 71 2.5 135 30' >/dev/null
+            capture 't127h-control-custom-element-cutout-stone.png'
+            rcon "setblock 0 70 0 gt6modern:$representative" >/dev/null 2>&1 \
+                || fail "Family representative did not place: $family -> gt6modern:$representative"
+            assert_block_state "$family" '0 70 0' "gt6modern:$representative"
+            capture "t127h-family-$family.png"
+            assert_scene_differs_from_control "$family" '420x360+430+150' \
+                't127h-control-custom-element-cutout-stone.png' 200
+            assert_family_pixel_range "$family" "t127h-family-$family.png" \
+                '420x360+430+150' green-dominant 100 100000
+            assert_family_pixel_range "$family" 't127h-control-custom-element-cutout-stone.png' \
+                '420x360+430+150' green-dominant 0 20
+            ;;
+        multipart-connection)
+            # A multipart blockstate is only evidenced connected. One isolated pipe is
+            # captured as the control, then the same pipe joins neighbours on both
+            # horizontal axes; the server blockstate is asserted reciprocal and the frame
+            # must differ from the isolated control.
+            rcon "setblock 2 70 1 gt6modern:$representative" >/dev/null 2>&1 \
+                || fail "Family representative did not place: $family -> gt6modern:$representative"
+            rcon 'tp VisualQA 0.5 72 8.5 180 18' >/dev/null
+            capture 't127h-control-multipart-connection-isolated.png'
+            rcon "setblock 1 70 1 gt6modern:$representative" >/dev/null 2>&1 \
+                || fail "multipart-connection neighbour did not place: 1 70 1"
+            rcon "setblock 3 70 1 gt6modern:$representative" >/dev/null 2>&1 \
+                || fail "multipart-connection neighbour did not place: 3 70 1"
+            rcon 'setblock 4 70 1 minecraft:chest[facing=south]' >/dev/null
+            assert_block_state "$family" '2 70 1' "gt6modern:$representative[east=true,west=true]"
+            assert_block_state "$family" '1 70 1' "gt6modern:$representative[east=true]"
+            assert_block_state "$family" '3 70 1' "gt6modern:$representative[east=true,west=true]"
+            capture "t127h-family-$family.png"
+            assert_scene_differs_from_control "$family" '640x360+640+170' \
+                't127h-control-multipart-connection-isolated.png' 800
+            # D214 review: the overall difference alone is not enough (the extra pipe
+            # bodies and chest would also differ if the client omitted the arms). Bind
+            # the pixel assertion to the two arm gaps around the middle pipe: its body
+            # projects to x 768..806 / rows 273..306, while the neighbour bodies lie
+            # outside these 31x34 gap crops. The connected frame must be almost fully
+            # pipe-yellow there; the isolated core-only control frame must not be.
+            assert_family_pixel_range "$family" "t127h-family-$family.png" \
+                '31x34+737+273' pipe-yellow 900 4000
+            assert_family_pixel_range "$family" "t127h-family-$family.png" \
+                '31x34+807+273' pipe-yellow 900 4000
+            assert_family_pixel_range "$family" \
+                't127h-control-multipart-connection-isolated.png' \
+                '31x34+737+273' pipe-yellow 0 60
+            assert_family_pixel_range "$family" \
+                't127h-control-multipart-connection-isolated.png' \
+                '31x34+807+273' pipe-yellow 0 60
+            ;;
+        plain-cube)
+            # D214 plain-cube representative is the first member whose cube_all model uses
+            # a real non-vanilla texture (the manifest test locks that). Control = the same
+            # cube slot with minecraft:stone; the frame must differ, so the evidence shows
+            # the real texture rather than a vanilla placeholder cube.
+            rcon 'setblock 0 70 0 minecraft:stone' >/dev/null
+            rcon 'tp VisualQA 2.5 71 2.5 135 30' >/dev/null
+            capture 't127h-control-plain-cube-stone.png'
+            rcon "setblock 0 70 0 gt6modern:$representative" >/dev/null 2>&1 \
+                || fail "Family representative did not place: $family -> gt6modern:$representative"
+            assert_block_state "$family" '0 70 0' "gt6modern:$representative"
+            capture "t127h-family-$family.png"
+            assert_scene_differs_from_control "$family" '420x360+430+150' \
+                't127h-control-plain-cube-stone.png' 800
+            ;;
+        *)
+            rcon "setblock 0 70 0 gt6modern:$representative" >/dev/null 2>&1 \
+                || fail "Family representative did not place: $family -> gt6modern:$representative"
+            rcon 'tp VisualQA 2.5 71 2.5 135 30' >/dev/null
+            capture "t127h-family-$family.png"
+            ;;
+    esac
     assert_family_screenshot_has_content "t127h-family-$family.png"
     printf '%s\t%s\tt127h-family-%s.png\n' "$family" "$representative" "$family" \
         >> "$families_report"
@@ -729,37 +906,19 @@ const path = require('path');
 
 const [attPath, report, publishDir, commit] = process.argv.slice(2);
 const families = {};
-// Strip a possible CR so a CRLF families report cannot smuggle a trailing \r into
-// the PNG filename (the failure would be an ENOENT at publish time).
-// Families the lane cannot actually evidence yet. The loop clears the area and places
-// one block, so a conditional multipart block is only captured disconnected - that
-// proves the fallback appearance, not the family's defining behaviour. Attesting them
-// would make the next run restore a claim that was deliberately withdrawn.
-//
-// Coordination ruled that the three below stay pending for the same reason: the
-// screenshot the loop produces does not establish the family's defining behaviour, so
-// attesting them would upgrade "a PNG exists" into "the family was verified".
-//   - plain-cube: the bare single-texture case, which the loop's cleared area already
-//     exercises for every other family, so the capture adds no distinguishing evidence.
-//   - cross-plant: needs cross-shaped neighbour placement to be shown at all; one
-//     placed block renders the fallback, exactly like multipart-connection.
-//   - custom-element-cutout: the discriminating property is the cutout alpha of a
-//     custom element, which a single frame cannot distinguish from a solid cube.
-// Keeping this list in one place means the withdrawal cannot drift from the run that
-// writes the attestation: anything listed here is never attested, so the derivation
-// reports it pending-real-client and no run can silently restore the claim.
+// D214: all twelve families now have dedicated, assertion-gated scenes in the
+// capture loop above (cross-plant, custom-element-cutout, multipart-connection and
+// plain-cube were withdrawn under the earlier coordination ruling and are promoted
+// here), so no family is withheld from the attestation. The mechanism stays for a
+// future family that cannot be evidenced: add it to NOT_ATTESTABLE with a reason
+// and the writer refuses to attest it, so derive marks it pending-real-client and
+// no re-run can silently restore the claim.
 const NOT_ATTESTABLE = new Set([
-  'multipart-connection',
-  'plain-cube',
-  'cross-plant',
-  'custom-element-cutout',
 ]);
 const WITHDRAWAL_REASONS = {
-  'multipart-connection': 'a conditional multipart block is only captured disconnected, so the screenshot proves the fallback appearance rather than the connection behaviour',
-  'plain-cube': 'a bare single-texture cube adds no distinguishing evidence beyond the fallback every other family already shows',
-  'cross-plant': 'a single placed block renders the cross-plant fallback; the cross-shaped neighbour placement that defines the family is not evidenced',
-  'custom-element-cutout': 'a single frame cannot distinguish the cutout alpha of a custom element from a solid cube',
 };
+// Strip a possible CR so a CRLF families report cannot smuggle a trailing \r into
+// the PNG filename (the failure would be an ENOENT at publish time).
 for (const row of fs.readFileSync(report, 'utf8').split(/\r?\n/)) {
   if (!row) continue;
   const [family, representative, png] = row.split('\t');
@@ -800,30 +959,52 @@ printf 'captured_families=%s\n' "$published" >> "$report_directory/summary.txt"
 # report PASS while some family's evidence was never published: the derivation would
 # simply mark that family pending, --check would validate the new state, and the
 # summary would still claim a pass.
+# The derivation reads the tracked directory, so publishing and validating cannot be
+# split. Back up the complete published evidence set (attestation, manifest and every
+# family PNG) before the first tracked write. publication_active makes cleanup() roll
+# the tracked directory back on any non-PASS exit between here and status=passed.
+manifest_path="$publish_dir/visual-families-manifest.json"
+publish_backup="$report_directory/publish-backup"
+mkdir -p "$publish_backup/pngs"
+for published_png in "$publish_dir"/t127h-family-*.png; do
+    [[ -e $published_png ]] || continue
+    cp "$published_png" "$publish_backup/pngs/$(basename -- "$published_png")" \
+        || fail "Could not back up $(basename -- "$published_png")"
+done
+[[ -f $attestation ]]   && cp "$attestation"   "$publish_backup/attestation.json"
+[[ -f $manifest_path ]] && cp "$manifest_path" "$publish_backup/manifest.json"
+
+restore_publication() {
+    publication_active=0
+    if [[ -f $publish_backup/attestation.json ]]; then
+        cp "$publish_backup/attestation.json" "$attestation"
+    else
+        rm -f "$attestation"
+    fi
+    if [[ -f $publish_backup/manifest.json ]]; then
+        cp "$publish_backup/manifest.json" "$manifest_path"
+    else
+        rm -f "$manifest_path"
+    fi
+    for restored_png in "$publish_dir"/t127h-family-*.png; do
+        [[ -e $restored_png ]] || continue
+        local backup_png="$publish_backup/pngs/$(basename -- "$restored_png")"
+        if [[ -f $backup_png ]]; then
+            cp "$backup_png" "$restored_png"
+        else
+            rm -f "$restored_png"
+        fi
+    done
+}
+
+publication_active=1
 for staged_png in "$staged_dir"/t127h-family-*.png; do
     [[ -e $staged_png ]] || continue
     cp "$staged_png" "$publish_dir/" \
         || fail "Could not publish $(basename "$staged_png") into $publish_dir"
 done
-# The derivation reads the tracked directory, so publishing and validating cannot be
-# split. Back up what is there first and restore it on any failure, so a lane that does
-# not reach PASS leaves the tracked evidence exactly as it found it.
-manifest_path="$publish_dir/visual-families-manifest.json"
-restore_publication() {
-    if [[ -f $report_directory/publish-backup/attestation.json ]]; then
-        cp "$report_directory/publish-backup/attestation.json" "$attestation"
-    else
-        rm -f "$attestation"
-    fi
-    if [[ -f $report_directory/publish-backup/manifest.json ]]; then
-        cp "$report_directory/publish-backup/manifest.json" "$manifest_path"
-    fi
-}
-mkdir -p "$report_directory/publish-backup"
-[[ -f $attestation ]]   && cp "$attestation"   "$report_directory/publish-backup/attestation.json"
-[[ -f $manifest_path ]] && cp "$manifest_path" "$report_directory/publish-backup/manifest.json"
-
-cp "$staged_dir/t127h-capture-attestation.json" "$attestation"
+cp "$staged_dir/t127h-capture-attestation.json" "$attestation" \
+    || fail "Could not publish the capture attestation"
 if ! node "$repository_root/qa/derive-visual-families.js" >> "$report_directory/derive.log" 2>&1; then
     restore_publication
     fail 'Could not regenerate the visual-family manifest after publishing the capture attestation'
@@ -836,5 +1017,7 @@ fi
 # Written last: everything above must have succeeded for the run to claim a pass.
 # Appended, not truncated - the fields accumulated above are the run's evidence.
 printf 'status=passed\n' >> "$report_directory/summary.txt"
+printf 'publication_committed=1\n' >> "$report_directory/summary.txt"
+publication_active=0
 
 printf '[GT6 visual QA] PASS: %s\n' "$screenshot_directory"

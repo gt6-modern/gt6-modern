@@ -115,6 +115,37 @@ function walk(dir, prefix) {
 walk(bsDir, '');
 
 const sorted = name => families.get(name).slice().sort();
+
+// D214: plain-cube's first-by-name member was bars_adamantium, whose generated model is
+// still the vanilla stone placeholder (a material-driven/geometry row owned elsewhere),
+// so its capture showed a bare stone cube like the fallback every other family already
+// renders. A representative has to exercise the family's real resource stream: for
+// plain-cube pick the first member whose cube_all model names a non-vanilla `all`
+// texture. The member count and every other family's first-by-name representative stay
+// unchanged.
+function representativeOf(name) {
+  const members = sorted(name);
+  if (name !== 'plain-cube') return members[0];
+  return members.find(isRealPlainCube) || members[0];
+}
+
+function firstVariantModel(id) {
+  const state = readJson(path.join(bsDir, id + '.json'));
+  const value = Object.values(state.variants || {})[0];
+  const first = Array.isArray(value) ? value[0] : value;
+  return first && typeof first.model === 'string' ? first.model : null;
+}
+
+function isRealPlainCube(id) {
+  const ref = firstVariantModel(id);
+  if (!ref || !ref.startsWith('gt6modern:block/')) return false;
+  const modelPath = path.join(modelDir, ref.slice('gt6modern:block/'.length) + '.json');
+  if (!fs.existsSync(modelPath)) return false;
+  const model = readJson(modelPath);
+  const all = model.textures && model.textures.all;
+  return typeof all === 'string' && all.startsWith('gt6modern:');
+}
+
 const out = path.join(repo, 'docs/evidence/screenshots');
 const screenshotFile = name => 't127h-family-' + name + '.png';
 const attestationFile = path.join(out, 't127h-capture-attestation.json');
@@ -180,10 +211,10 @@ const manifest = {
     commit: capturedAt,
     recordedFamilies: Object.keys(attestation.families || {}).length,
     capturedFamilies: [...families.keys()].filter(
-      name => captureStatus(name, sorted(name)[0]).status === 'captured').length,
+      name => captureStatus(name, representativeOf(name)).status === 'captured').length,
   },
   families: [...families.keys()].sort((a, b) => a.localeCompare(b)).map(name => {
-    const representative = sorted(name)[0];
+    const representative = representativeOf(name);
     return {
       family: name,
       representative,
