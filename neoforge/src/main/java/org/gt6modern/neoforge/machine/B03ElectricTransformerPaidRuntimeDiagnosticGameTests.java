@@ -511,8 +511,16 @@ public final class B03ElectricTransformerPaidRuntimeDiagnosticGameTests {
         var block=(EnergyConverterBlock)machineBlock("energy_converter/"+(10040+tier));
         var stack=new ItemStack(block);
         var support=pos.relative(front);
+        // The vanilla embedded test structure can occupy this chosen fixture cell.
+        // Clear only the test space, then require a real paid BlockItem placement below;
+        // never substitute a Transformer via setBlock or pre-seed its state.
+        var prior=h.getLevel().getBlockState(pos);
+        if(!prior.isAir()) {
+            System.out.println("B03_TRANSFORMER_CLEAR_TEST_CELL id="+(10040+tier)+" pos="+pos+" prior="+prior);
+            placeFixture(h,pos,Blocks.AIR.defaultBlockState());
+        }
         placeFixture(h,support,Blocks.STONE.defaultBlockState());
-        requireFixture(h.getLevel().getBlockState(pos).isAir(),"target fixture space");
+        requireFixture(h.getLevel().getBlockState(pos).isAir(),"cleared target fixture space");
         player.setPos(pos.getCenter().add(0,0,2));player.setYRot(0);
         player.setItemInHand(InteractionHand.MAIN_HAND,stack);
         Direction clicked=front.getOpposite();
