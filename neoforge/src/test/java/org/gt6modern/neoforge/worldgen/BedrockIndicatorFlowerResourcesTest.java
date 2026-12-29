@@ -105,6 +105,7 @@ class BedrockIndicatorFlowerResourcesTest {
                 "/assets/gt6modern/models/block/" + blockPath + ".json"
             );
             assertEquals("minecraft:block/cross", model.get("parent").getAsString());
+            assertEquals("minecraft:cutout", model.get("render_type").getAsString());
             assertEquals(
                 "gt6modern:block/bedrock_indicator/" + texturePath,
                 model.getAsJsonObject("textures").get("cross").getAsString()

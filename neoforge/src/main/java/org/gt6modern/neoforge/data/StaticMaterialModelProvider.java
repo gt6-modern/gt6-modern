@@ -172,7 +172,8 @@ public final class StaticMaterialModelProvider implements DataProvider {
             String hostPath = entry.host().path().replaceFirst("^deepslate_", "");
             String hostColor = entry.host().namespace().equals("minecraft") ? null
                 : StarterMaterialTextureCatalog.profile(registry.require(
-                    org.gt6modern.core.material.MaterialId.gt6Modern(hostPath))).colorHex();
+                    org.gt6modern.core.material.MaterialId.gt6Modern(hostPath)))
+                    .renderColorHex();
             writes.add(DataProvider.saveStable(cache,
                 oreModel(registry.require(entry.material()), hostTexture, hostColor),
                 blockModelPath(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
@@ -207,7 +208,7 @@ public final class StaticMaterialModelProvider implements DataProvider {
         );
 
         JsonObject layerZero = new JsonObject();
-        layerZero.addProperty("color", profile.colorHex());
+        layerZero.addProperty("color", profile.renderColorHex());
         JsonObject layers = new JsonObject();
         layers.add("0", layerZero);
         JsonObject neoForgeData = new JsonObject();
@@ -236,7 +237,7 @@ public final class StaticMaterialModelProvider implements DataProvider {
         textures.addProperty("host", host);
 
         JsonArray elements = new JsonArray();
-        elements.add(cubeElement("#host", profile.colorHex()));
+        elements.add(cubeElement("#host", profile.renderColorHex()));
 
         JsonObject model = new JsonObject();
         model.addProperty("parent", "minecraft:block/block");
@@ -300,7 +301,7 @@ public final class StaticMaterialModelProvider implements DataProvider {
 
         JsonArray elements = new JsonArray();
         elements.add(cubeElement("#host", hostColor));
-        elements.add(cubeElement("#ore", profile.colorHex()));
+        elements.add(cubeElement("#ore", profile.renderColorHex()));
 
         JsonObject model = new JsonObject();
         model.addProperty("parent", "minecraft:block/block");

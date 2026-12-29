@@ -22,7 +22,7 @@ import org.gt6modern.neoforge.machine.SteamEngineVisualState;
 public final class MachineStateModelProvider implements DataProvider {
     private static final String BRONZE_COLOR = StarterMaterialTextureCatalog
         .profile(StarterMaterials.BRONZE)
-        .colorHex();
+        .renderColorHex();
 
     private final PackOutput output;
 

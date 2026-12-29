@@ -1,0 +1,15 @@
+locale=en_us key=block.gt6modern.bronze_steam_engine before_reload=passed resolved=Bronze Steam Engine
+locale=en_us key=item.gt6modern.bronze_ingot before_reload=passed resolved=Bronze Ingot
+locale=en_us key=block.gt6modern.brass_item_pipe before_reload=passed resolved=Brass Item Pipe
+locale=en_us key=block.gt6modern.bronze_steam_engine after_reload=passed resolved=Bronze Steam Engine
+locale=en_us key=item.gt6modern.bronze_ingot after_reload=passed resolved=Bronze Ingot
+locale=en_us key=block.gt6modern.brass_item_pipe after_reload=passed resolved=Brass Item Pipe
+locale=en_us resource_reload=passed reload_count=2
+locale=zh_cn key=block.gt6modern.bronze_steam_engine before_reload=passed resolved=青铜蒸汽机
+locale=zh_cn key=item.gt6modern.bronze_ingot before_reload=passed resolved=青铜锭
+locale=zh_cn key=block.gt6modern.brass_item_pipe before_reload=passed resolved=黄铜物品管道
+locale=zh_cn key=block.gt6modern.bronze_steam_engine after_reload=passed resolved=青铜蒸汽机
+locale=zh_cn key=item.gt6modern.bronze_ingot after_reload=passed resolved=青铜锭
+locale=zh_cn key=block.gt6modern.brass_item_pipe after_reload=passed resolved=黄铜物品管道
+locale=zh_cn resource_reload=passed reload_count=2
+status=passed
