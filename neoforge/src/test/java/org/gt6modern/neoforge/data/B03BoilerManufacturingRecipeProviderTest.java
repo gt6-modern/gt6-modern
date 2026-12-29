@@ -63,7 +63,7 @@ class B03BoilerManufacturingRecipeProviderTest {
                     Files.readAllBytes(path),path.toString());
             }
         }
-        assertEquals(331,before.size());
+        assertEquals(336,before.size());
         provider.run(CachedOutput.NO_CACHE).join();
         for(var entry:before.entrySet()) assertArrayEquals(entry.getValue(),Files.readAllBytes(entry.getKey()));
         try(var files=Files.walk(generated)) { assertEquals(before.keySet(),files.filter(Files::isRegularFile).collect(Collectors.toSet())); }
