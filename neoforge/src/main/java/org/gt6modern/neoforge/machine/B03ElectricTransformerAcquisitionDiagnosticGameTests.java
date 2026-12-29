@@ -6,6 +6,7 @@ import static org.gt6modern.neoforge.machine.B03SolidMetalBurningBoxAcquisitionG
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestAssertException;
@@ -46,9 +47,19 @@ public final class B03ElectricTransformerAcquisitionDiagnosticGameTests {
     }
 
     private static void diagnose(GameTestHelper helper,int start,int end,int expectedLegal,int expectedWrong) {
-        var worker=player(helper);
-        fixture(worker.getClass()==ServerPlayer.class&&!worker.isCreative()&&!worker.isSpectator()&&worker.mayBuild(),
-            "ordinary noncreative survival player");
+        var worker=B04FilterTestSupport.player(helper,helper.absolutePos(new BlockPos(1,1,1)));
+        try {
+            diagnoseWithPlayer(helper,worker,start,end,expectedLegal,expectedWrong);
+        } finally {
+            B04FilterTestSupport.closePlayer(worker);
+        }
+    }
+
+    private static void diagnoseWithPlayer(GameTestHelper helper,ServerPlayer worker,int start,int end,
+                                           int expectedLegal,int expectedWrong) {
+        fixture(worker.getClass()==ServerPlayer.class&&!worker.isCreative()&&!worker.isSpectator()
+                &&worker.mayBuild()&&worker.connection!=null,
+            "ordinary connected noncreative survival player");
         var menu=bench(helper,worker);
         var issues=new ArrayList<String>();
         var counts=new Counts();
@@ -129,7 +140,6 @@ public final class B03ElectricTransformerAcquisitionDiagnosticGameTests {
             }
         } finally {
             reset(menu);
-            worker.closeContainer();
         }
         boolean complete=counts.observed==expectedLegal&&counts.negatives==expectedWrong;
         boolean green=complete&&counts.paid==expectedLegal&&counts.rejected==expectedWrong&&issues.isEmpty();
