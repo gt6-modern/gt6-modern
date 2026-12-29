@@ -103,9 +103,18 @@ public final class B03ElectricTransformerPaidRuntimeDiagnosticGameTests {
         }
         var issues=new ArrayList<String>();
         var blocked=new ArrayList<String>();
-        long[] start={0}; boolean[] countSeen={false};
+        long[] start={0}; boolean[] countSeen={false},outputReady={true};
         h.startSequence().thenIdle(25).thenExecute(()->{
-            calibrateRoute(h,control,4);
+            outputReady[0]=calibrateOrBlock(h,control,4,blocked);
+        }).thenIdle(2).thenExecute(()->{
+            if(outputReady[0])outputReady[0]=retentionControl(control,4,blocked);
+            if(outputReady[0]) {
+                try { verifyEmptyRoute(h,route,4); }
+                catch(GameTestAssertException e) { blocked.add(e.getMessage());outputReady[0]=false; }
+            }
+            // A failed receiver fixture must not contaminate the independent actual
+            // source-facing admission observation or be called a target-output RED.
+            if(!outputReady[0])h.getLevel().setBlockAndUpdate(route.root(),Blocks.AIR.defaultBlockState());
             verifyOutputFaces(host,false,issues);
             for(int i=0;i<wrongSides.size();i++) {
                 var wrong=wrongHosts.get(i);var side=wrongSides.get(i);
@@ -124,7 +133,6 @@ public final class B03ElectricTransformerPaidRuntimeDiagnosticGameTests {
             System.out.println("B03_TRANSFORMER_NORMAL_OTHER id="+(10040+tier)+" wrongFamily="+wrongFamily
                 +" unsided="+unsided+" retained="+host.storageEnergy());
             observe(issues,wrongFamily==0&&unsided==0&&host.storageEnergy()==0,"wrong family/unsided");
-            verifyEmptyRoute(h,route,4);
             long sim=receive(h,pos,Direction.UP,eu(V[tier+1],1),true);
             boolean noSimDebit=host.storageEnergy()==0;
             long actual=receive(h,pos,Direction.UP,eu(V[tier+1],1),false);
@@ -133,14 +141,19 @@ public final class B03ElectricTransformerPaidRuntimeDiagnosticGameTests {
             observe(issues,sim==1&&noSimDebit&&actual==1&&host.storageEnergy()==V[tier+1],"source front high payment");
             start[0]=h.getLevel().getGameTime();
         }).thenIdle(1).thenExecute(()->{
-            countSeen[0]=sample(h,route,4,start[0],"normal-first");
-            observe(issues,host.totalEmittedUnits()==V[tier+1]&&host.storageEnergy()==0
-                &&route.units()==4*(V[tier]-route.loss()),"normal source low output/debit");
+            if(outputReady[0]) {
+                countSeen[0]=sample(h,route,4,start[0],"normal-first");
+                observe(issues,host.totalEmittedUnits()==V[tier+1]&&host.storageEnergy()==0
+                    &&route.units()==4*(V[tier]-route.loss()),"normal source low output/debit");
+            }
         }).thenIdle(1).thenExecute(()->{
-            countSeen[0]|=sample(h,route,4,start[0],"normal-second");
-            if(host.totalEmittedUnits()==V[tier+1]&&!countSeen[0]) blocked.add("actual root packet shape was not observed");
-            observe(issues,host.totalEmittedUnits()==V[tier+1]&&route.units()==4*(V[tier]-route.loss())
-                &&host.storageEnergy()==0,"no repeated unpaid emission");
+            if(outputReady[0]) {
+                countSeen[0]|=sample(h,route,4,start[0],"normal-second");
+                if(host.totalEmittedUnits()==V[tier+1]&&!countSeen[0])blocked.add("actual root packet shape was not observed");
+                observe(issues,host.totalEmittedUnits()==V[tier+1]&&route.units()==4*(V[tier]-route.loss())
+                    &&host.storageEnergy()==0,"no repeated unpaid emission");
+            } else System.out.println("B03_TRANSFORMER_OUTPUT_COVERAGE_BLOCKED id="+(10040+tier)
+                +" isolatedAfterPayment="+host.storageEnergy()+" counted="+host.totalEmittedUnits());
             finish(10040+tier,"NORMAL",issues,blocked);
         }).thenSucceed();
     }
@@ -160,7 +173,6 @@ public final class B03ElectricTransformerPaidRuntimeDiagnosticGameTests {
         long[] start={0}; long[] count={0};
         h.startSequence().thenIdle(25).thenExecute(()->{
             calibrateRoute(h,eastControl,4);calibrateRoute(h,westControl,4);
-            verifyEmptyRoute(h,east,4);verifyEmptyRoute(h,west,4);
             var signPort=port(h,signControl.getBlockPos(),Direction.DOWN);
             requireFixture(signPort!=null,"real sign control port");
             var b=signControl.basicProcessing().energyBuffer();
@@ -170,6 +182,11 @@ public final class B03ElectricTransformerPaidRuntimeDiagnosticGameTests {
                 "signed receiver positive");
             requireFixture(signPort.receive(eu(-32,1),false).acceptedPackets()==1&&b.storedUnits()==64&&b.lastSign()==-1,
                 "signed receiver negative");
+        }).thenIdle(2).thenExecute(()->{
+            requireFixture(retentionControl(eastControl,4,blocked)&&retentionControl(westControl,4,blocked),"global direct route natural retention");
+            requireFixture(signControl.basicProcessing().energyBuffer().storedUnits()==64
+                &&signControl.basicProcessing().energyBuffer().lastSign()==-1,"signed receiver natural retention");
+            verifyEmptyRoute(h,east,4);verifyEmptyRoute(h,west,4);
             long paid=receive(h,host.getBlockPos(),Direction.UP,eu(V[tier+1],1),false);
             long signed=receive(h,signHost.getBlockPos(),Direction.DOWN,eu(V[tier+1],1),false);
             observe(issues,paid==1&&host.storageEnergy()==V[tier+1],"global front payment");
@@ -218,9 +235,13 @@ public final class B03ElectricTransformerPaidRuntimeDiagnosticGameTests {
         var wrench=tool("monkey_wrench",0);var lens=tool("magnifying_glass",0);
         var wrongWrench=tool("monkey_wrench",0);
         long[] start={0};boolean[] proceed={false};boolean[] countSeen={false};long[] beforeSecond={0};
-        boolean[] normalRestored={false};long[] priorReverseReceived={0};
+        boolean[] normalRestored={false},normalRouteReady={true},reverseRouteReady={true};long[] priorReverseReceived={0};
         h.startSequence().thenIdle(25).thenExecute(()->{
-            calibrateRoute(h,control,1);calibrateRoute(h,normalControl,4);
+            reverseRouteReady[0]=calibrateOrBlock(h,control,1,blocked);
+            normalRouteReady[0]=calibrateOrBlock(h,normalControl,4,blocked);
+        }).thenIdle(2).thenExecute(()->{
+            if(reverseRouteReady[0])reverseRouteReady[0]=retentionControl(control,1,blocked);
+            if(normalRouteReady[0])normalRouteReady[0]=retentionControl(normalControl,4,blocked);
             verifyOutputFaces(host[0],false,issues);
             // Source default is front high input; if rejected, an observed modern-only
             // alternate admission can establish a paid-store tool control, not source parity.
@@ -253,10 +274,15 @@ public final class B03ElectricTransformerPaidRuntimeDiagnosticGameTests {
                 long accepted=receive(h,pos,d,eu(V[tier],1),true);
                 observe(issues,accepted==1&&host[0].storageEnergy()==0,"reversed nonfront eligible "+d);
             }
+            if(!reverseRouteReady[0]) {
+                blocked.add("reverse output coverage: independent natural receiver retention unavailable");
+                proceed[0]=false;return;
+            }
             target[0]=route(h,pos.above(),Direction.DOWN,tier+1,true);
         }).thenIdle(25).thenExecute(()->{
             if(!proceed[0])return;
-            verifyEmptyRoute(h,target[0],1);
+            try { verifyEmptyRoute(h,target[0],1); }
+            catch(GameTestAssertException e) { blocked.add(e.getMessage());proceed[0]=false;return; }
             payReverse(h,host[0],tier,issues);
             start[0]=h.getLevel().getGameTime();
         }).thenIdle(1).thenExecute(()->{
@@ -275,14 +301,24 @@ public final class B03ElectricTransformerPaidRuntimeDiagnosticGameTests {
             var saved=current.saveWithoutMetadata(h.getLevel().registryAccess());
             h.getLevel().removeBlockEntity(pos);
             var restored=new EnergyConverterBlockEntity(pos,state);
-            restored.loadAdditional(saved,h.getLevel().registryAccess());
+            try {
+                restored.loadAdditional(saved,h.getLevel().registryAccess());
+            } catch(RuntimeException e) {
+                issues.add("actual observed source reversal snapshot failed to load: "+e.getClass().getSimpleName());
+                System.out.println("B03_TRANSFORMER_REVERSE_RELOAD id="+(10040+tier)+" loadFailed="+e);
+                proceed[0]=false;return;
+            }
             h.getLevel().setBlockEntity(restored);
-            requireFixture(h.getLevel().getBlockEntity(pos)==restored
-                &&restored.saveWithoutMetadata(h.getLevel().registryAccess()).equals(saved),"actual observed same-identity reconstruction");
+            requireFixture(h.getLevel().getBlockEntity(pos)==restored,"actual same-identity installed reconstruction");
             host[0]=restored;
+            boolean same=restored.saveWithoutMetadata(h.getLevel().registryAccess()).equals(saved);
+            observe(issues,same,"actual observed reversal snapshot mismatch after source reload");
             verifyOutputFaces(restored,true,issues);
-            observe(issues,restored.storageEnergy()==0&&restored.totalEmittedUnits()==V[tier+1],"reload paid accounting");
-            System.out.println("B03_TRANSFORMER_REVERSE_RELOAD id="+(10040+tier)+" sameObservedSnapshot=true");
+            boolean accounting=restored.storageEnergy()==0&&restored.totalEmittedUnits()==V[tier+1];
+            observe(issues,accounting,"reload paid accounting");
+            System.out.println("B03_TRANSFORMER_REVERSE_RELOAD id="+(10040+tier)+" sameObservedSnapshot="+same
+                +" actualStored="+restored.storageEnergy()+" actualCounted="+restored.totalEmittedUnits());
+            if(!accounting) {proceed[0]=false;return;} // do not mix a new payment with a failed persisted balance.
             beforeSecond[0]=target[0].units();
             payReverse(h,restored,tier,issues);
             start[0]=h.getLevel().getGameTime();countSeen[0]=false;
@@ -303,7 +339,7 @@ public final class B03ElectricTransformerPaidRuntimeDiagnosticGameTests {
                 observe(issues,normal==1&&wrongNormal==0&&latter.storageEnergy()==0&&latter.totalEmittedUnits()==total
                     &&target[0].units()==received,"second toggle restores source-facing simulation without debit");
                 normalRestored[0]=restored&&normal==1&&wrongNormal==0&&latter.storageEnergy()==0
-                    &&total==2*V[tier+1];
+                    &&total==2*V[tier+1]&&normalRouteReady[0];
                 if(normalRestored[0]) {
                     priorReverseReceived[0]=received;
                     normalAfter[0]=route(h,pos.east(),Direction.WEST,tier,false);
@@ -311,7 +347,8 @@ public final class B03ElectricTransformerPaidRuntimeDiagnosticGameTests {
             }
         }).thenIdle(25).thenExecute(()->{
             if(!normalRestored[0])return;
-            verifyEmptyRoute(h,normalAfter[0],4);
+            try { verifyEmptyRoute(h,normalAfter[0],4); }
+            catch(GameTestAssertException e) { blocked.add(e.getMessage());normalRestored[0]=false;return; }
             long paid=receive(h,pos,Direction.UP,eu(V[tier+1],1),false);
             observe(issues,paid==1&&host[0].storageEnergy()==V[tier+1],"restored normal actual source payment");
             start[0]=h.getLevel().getGameTime();countSeen[0]=false;
@@ -437,6 +474,20 @@ public final class B03ElectricTransformerPaidRuntimeDiagnosticGameTests {
         requireFixture(accepted==count&&control.packets()==count&&control.watts()==count*(control.voltage()-control.loss())
             &&control.units()==control.watts()&&control.cable().energyRuntime().state().burnCounter()==0,
             "actual registered route direct payment/count/conservation");
+    }
+
+    private static boolean calibrateOrBlock(GameTestHelper h,Route control,long count,List<String> blocked) {
+        try { calibrateRoute(h,control,count);return true; }
+        catch(GameTestAssertException e) { blocked.add(e.getMessage());return false; }
+    }
+
+    private static boolean retentionControl(Route control,long count,List<String> blocked) {
+        long expected=count*(control.voltage()-control.loss()),actual=control.units();
+        boolean okay=actual==expected&&control.cable().energyRuntime().state().burnCounter()==0;
+        System.out.println("B03_TRANSFORMER_NATURAL_RECEIVER_CONTROL voltage="+control.voltage()
+            +" expected="+expected+" retained="+actual+" receiverStable="+okay);
+        if(!okay)blocked.add("independent physical receiver failed natural retention at "+control.voltage());
+        return okay;
     }
 
     private static boolean sample(GameTestHelper h,Route route,long count,long start,String label) {
