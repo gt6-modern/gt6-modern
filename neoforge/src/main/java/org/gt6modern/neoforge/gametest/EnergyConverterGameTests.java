@@ -62,24 +62,26 @@ public final class EnergyConverterGameTests {
         BatteryBoxBlockEntity control = (BatteryBoxBlockEntity) helper.getBlockEntity(controlPos);
         control.itemHandler(null).insertItem(0, battery(0, 32_000), false);
         control.itemHandler(null).insertItem(1, battery(0, 32_000), false);
-        var lowPackets = new EnergyPacket(StarterEnergyTypes.ELECTRICITY, 8, 4);
-        var controlInput = sideHandler(helper, controlPos, Direction.NORTH);
-        if (controlInput.receive(lowPackets, true).acceptedPackets() != 4 || control.energyStored() != 0
-            || controlInput.receive(lowPackets, false).acceptedPackets() != 4 || control.energyStored() != 32
-            || sideHandler(helper, output, Direction.NORTH).receive(lowPackets, true).acceptedPackets() != 4
-            || sink.energyStored() != 0) {
-            throw new GameTestAssertException("independent north receiving BatteryBox fixture could not accept four 8-EU packets");
-        }
-        System.out.println("B03_TRANSFORMER_OLD_CONTROL independentReceiverPaid=32 targetSimulation=4 targetStored=0");
-        // One 32-EU packet into the front face: within the [16, 64] window, below the 64 cap.
-        Gt6EnergyHandler front = sideHandler(helper, converterPos, Direction.NORTH);
-        if (front.receive(new EnergyPacket(StarterEnergyTypes.ELECTRICITY, 32, 1), false).acceptedPackets() != 1) {
-            throw new GameTestAssertException("transformer rejected a legal input packet");
-        }
-        if (transformer.storageEnergy() != 32) {
-            throw new GameTestAssertException("storage holds " + transformer.storageEnergy() + " instead of 32");
-        }
+        // The real BatteryBoxes establish receivableBudget on their server ticks.
         helper.startSequence().thenIdle(2).thenExecute(() -> {
+            var lowPackets = new EnergyPacket(StarterEnergyTypes.ELECTRICITY, 8, 4);
+            var controlInput = sideHandler(helper, controlPos, Direction.NORTH);
+            if (controlInput.receive(lowPackets, true).acceptedPackets() != 4 || control.energyStored() != 0
+                || controlInput.receive(lowPackets, false).acceptedPackets() != 4 || control.energyStored() != 32
+                || sideHandler(helper, output, Direction.NORTH).receive(lowPackets, true).acceptedPackets() != 4
+                || sink.energyStored() != 0) {
+                throw new GameTestAssertException("independent north receiving BatteryBox fixture could not accept four 8-EU packets");
+            }
+            System.out.println("B03_TRANSFORMER_OLD_CONTROL independentReceiverPaid=32 targetSimulation=4 targetStored=0");
+            // One 32-EU packet into the front face: within the [16, 64] window, below the 64 cap.
+            Gt6EnergyHandler front = sideHandler(helper, converterPos, Direction.NORTH);
+            if (front.receive(new EnergyPacket(StarterEnergyTypes.ELECTRICITY, 32, 1), false).acceptedPackets() != 1) {
+                throw new GameTestAssertException("transformer rejected a legal input packet");
+            }
+            if (transformer.storageEnergy() != 32) {
+                throw new GameTestAssertException("storage holds " + transformer.storageEnergy() + " instead of 32");
+            }
+        }).thenIdle(2).thenExecute(() -> {
             // V[1]→V[0] at multiplier 4: 32 EU becomes one pass of 4×8-EU packets, all
             // deducted (unitsCeil(4*8, 32, 32) = 32) — lossless by construction.
             if (sink.energyStored() != 32) {
