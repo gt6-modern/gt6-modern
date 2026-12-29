@@ -9,6 +9,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import org.gt6modern.core.energy.EnergyPacket;
@@ -47,11 +48,29 @@ public final class EnergyConverterGameTests {
         BlockPos converterPos = new BlockPos(3, 1, 3);
         BlockPos output = converterPos.south();
         helper.setBlock(converterPos, Gt6Blocks.machineBlocks().get(TRANSFORMER).get().defaultBlockState());
-        helper.setBlock(output, Gt6Blocks.machineBlocks().get(BOX).get().defaultBlockState());
+        var receiverState = Gt6Blocks.machineBlocks().get(BOX).get().defaultBlockState()
+            .setValue(BlockStateProperties.FACING, Direction.SOUTH);
+        helper.setBlock(output, receiverState);
         EnergyConverterBlockEntity transformer = (EnergyConverterBlockEntity) helper.getBlockEntity(converterPos);
         BatteryBoxBlockEntity sink = (BatteryBoxBlockEntity) helper.getBlockEntity(output);
         sink.itemHandler(null).insertItem(0, battery(0, 32_000), false);
         sink.itemHandler(null).insertItem(1, battery(0, 32_000), false);
+        // A separate real, identically oriented BatteryBox independently admits four 8-EU packets.
+        // Its NORTH receiving face is now toward the Transformer, not its SOUTH output face.
+        BlockPos controlPos = new BlockPos(1, 1, 6);
+        helper.setBlock(controlPos, receiverState);
+        BatteryBoxBlockEntity control = (BatteryBoxBlockEntity) helper.getBlockEntity(controlPos);
+        control.itemHandler(null).insertItem(0, battery(0, 32_000), false);
+        control.itemHandler(null).insertItem(1, battery(0, 32_000), false);
+        var lowPackets = new EnergyPacket(StarterEnergyTypes.ELECTRICITY, 8, 4);
+        var controlInput = sideHandler(helper, controlPos, Direction.NORTH);
+        if (controlInput.receive(lowPackets, true).acceptedPackets() != 4 || control.energyStored() != 0
+            || controlInput.receive(lowPackets, false).acceptedPackets() != 4 || control.energyStored() != 32
+            || sideHandler(helper, output, Direction.NORTH).receive(lowPackets, true).acceptedPackets() != 4
+            || sink.energyStored() != 0) {
+            throw new GameTestAssertException("independent north receiving BatteryBox fixture could not accept four 8-EU packets");
+        }
+        System.out.println("B03_TRANSFORMER_OLD_CONTROL independentReceiverPaid=32 targetSimulation=4 targetStored=0");
         // One 32-EU packet into the front face: within the [16, 64] window, below the 64 cap.
         Gt6EnergyHandler front = sideHandler(helper, converterPos, Direction.NORTH);
         if (front.receive(new EnergyPacket(StarterEnergyTypes.ELECTRICITY, 32, 1), false).acceptedPackets() != 1) {
