@@ -64,14 +64,17 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
 
     private final ConverterParams params;
     private final EnergyConverterLogic logic;
+    private final EnergyConverterLogic reverseTransformerLogic;
     private final boolean electricHeater;
     private final boolean bipolarMagnet;
     private final boolean electricEngine;
     private final boolean thermoelectricCooler;
     private final boolean electricDynamo;
     private final boolean electricMotor;
+    private final boolean electricTransformer;
     private boolean signedNegativeInput;
     private boolean motorReversed;
+    private boolean transformerReversed;
     private ElectricEngineLogic.State engineState = ElectricEngineLogic.initial();
     private boolean engineEmitting;
     private long engineTimer;
@@ -100,12 +103,15 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
         thermoelectricCooler = isThermoelectricCooler(entry);
         electricDynamo = isElectricDynamo(entry);
         electricMotor = isElectricMotor(entry);
+        electricTransformer = isElectricTransformer(entry);
         if (params == null) {
             throw new IllegalArgumentException("not a packet-to-packet converter: " + entry.legacyClass()
                 + " " + entry.legacyId());
         }
         logic = new EnergyConverterLogic(params.inRec(), params.outRec(), params.outRec() / 2,
             params.outRec() * 2, params.multiplier(), params.limitConsumption(), params.wasteEnergy());
+        reverseTransformerLogic = electricTransformer ? new EnergyConverterLogic(params.inRec(), params.inRec(),
+            params.inRec() * 3 / 4, params.inRec() * 2, 1, true, false) : null;
     }
 
     /** Whether this catalog identity routes to the dedicated packet-to-packet converter BE. */
@@ -144,13 +150,37 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
             && entry.legacyId() >= 10021 && entry.legacyId() <= 10025;
     }
 
+    private static boolean isElectricTransformer(MachineCatalogEntry entry) {
+        return entry.legacyClass().equals("MultiTileEntityTransformerElectric")
+            && entry.legacyId() >= 10040 && entry.legacyId() <= 10048;
+    }
+
+    public boolean isElectricTransformer() {
+        return electricTransformer;
+    }
+
+    public boolean transformerAcceptsFrom(Direction side) {
+        if (!electricTransformer || side == null || !connectionAllowed(side)) return false;
+        Direction front = getBlockState().getValue(BlockStateProperties.FACING);
+        return transformerReversed ? side != front : side == front;
+    }
+
+    long transformerMinimumInput() {
+        long normalOutputMin = params.outRec() / 2;
+        return transformerReversed ? (normalOutputMin <= 8 ? 1 : normalOutputMin) : params.inRec() / 2;
+    }
+
     private boolean preservesPaidInputSign() {
-        return electricDynamo || electricMotor;
+        return electricDynamo || electricMotor || electricTransformer;
     }
 
     /** Legacy Base11Motor: a successful paid direction change discards the old capacitor. */
     ItemInteractionResult useMotorTool(ItemStack held, Player player, InteractionHand hand, BlockHitResult hit) {
-        if (!electricMotor) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        return electricMotor ? useDirectionTool(held, player, hand, hit) : ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+    }
+
+    ItemInteractionResult useDirectionTool(ItemStack held, Player player, InteractionHand hand, BlockHitResult hit) {
+        if (!electricMotor && !electricTransformer) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         String action = ToolItemStateAdapter.supportsAction(held, "monkeywrench") ? "monkeywrench"
             : ToolItemStateAdapter.supportsAction(held, "magnifyingglass") ? "magnifyingglass" : null;
         if (action == null) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
@@ -167,14 +197,20 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
         }
         if (reverse) {
             storage = 0;
-            motorReversed = !motorReversed;
+            if (electricTransformer) transformerReversed = !transformerReversed;
+            else motorReversed = !motorReversed;
             setChanged();
             level.invalidateCapabilities(worldPosition);
+            if (electricTransformer) {
+                level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
+                level.updateNeighborsAt(worldPosition, getBlockState().getBlock());
+            }
         }
         ToolItemStateAdapter.write(held, prepared.orElseThrow());
         player.getInventory().setChanged();
         player.displayClientMessage(Component.translatable(
-            "message.gt6modern.electric_motor." + (motorReversed ? "counterclockwise" : "clockwise")), false);
+            electricTransformer ? "message.gt6modern.electric_transformer." + (transformerReversed ? "reversed" : "normal")
+                : "message.gt6modern.electric_motor." + (motorReversed ? "counterclockwise" : "clockwise")), false);
         return ItemInteractionResult.SUCCESS;
     }
 
@@ -189,7 +225,7 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
         int overloadStrikes, long totalEmitted, boolean negativeInput, boolean reversed) {}
     private MotorToolSnapshot motorToolSnapshot() {
         return new MotorToolSnapshot(getBlockState(), storage, mode, stopped, overloadStrikes, totalEmittedUnits,
-            signedNegativeInput, motorReversed);
+            signedNegativeInput, electricTransformer ? transformerReversed : motorReversed);
     }
 
     static long motorSignedOutput(long output, boolean negativeInput, boolean reversed) {
@@ -222,7 +258,7 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
                 if (tier < 0 || tier > 8) yield null;
                 yield new ConverterParams(StarterEnergyTypes.ELECTRICITY, StarterEnergyTypes.ELECTRICITY,
                     LegacyVoltages.V[tier + 1], LegacyVoltages.V[tier], LegacyVoltages.V[tier + 1] / LegacyVoltages.V[tier],
-                    false, false);
+                    false, true);
             }
             // Long Distance Transformer L905-909: 10064+k is the symmetric V[4+k] endpoint.
             case "MultiTileEntityLongDistanceTransformer" -> {
@@ -303,6 +339,10 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
 
     public boolean emitsEnergyTo(EnergyTypeId type, Direction side) {
         Direction facing = getBlockState().getValue(BlockStateProperties.FACING);
+        if (electricTransformer) {
+            return side != null && StarterEnergyTypes.ELECTRICITY.equals(type) && connectionAllowed(side)
+                && (transformerReversed ? side == facing : side != facing);
+        }
         if (thermoelectricCooler) {
             return side != null && connectionAllowed(side)
                 && (side == facing && StarterEnergyTypes.CRYO.equals(type)
@@ -346,7 +386,8 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
             @Override
             public EnergyReception receive(EnergyPacket packet, boolean simulate) {
                 Direction currentFacing = getBlockState().getValue(BlockStateProperties.FACING);
-                if (level == null || level.isClientSide || side == null || side == currentFacing
+                if (level == null || level.isClientSide || side == null
+                    || (electricTransformer ? !transformerAcceptsFrom(side) : side == currentFacing)
                     || ((electricEngine || electricDynamo) && side != currentFacing.getOpposite())
                     || (bipolarMagnet && side == currentFacing.getOpposite())
                     || (thermoelectricCooler && side.getAxis() == currentFacing.getAxis()) || !connectionAllowed(side)
@@ -371,6 +412,8 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
         // Electric Engine inherits TileEntityBase01Root.doEnergyInjection:
         // a legal rear subminimum offer reports consumed without storing charge.
         if (electricEngine && size < params.inRec() / 2) return new EnergyReception(amount, storage, false);
+        // Source Base01Root consumes subminimum offers on a legal side without storing energy.
+        if (electricTransformer && size < transformerMinimumInput()) return new EnergyReception(amount, storage, false);
         if (size > params.inRec() * 2) {
             // TileEntityBase10EnergyConverter.overload: 100 tolerated strikes dump the
             // capacitor; afterwards the machine breaks. The probe reports the offer consumed.
@@ -410,8 +453,10 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
             return;
         }
         long before = converter.storage;
+        EnergyConverterLogic activeLogic = converter.electricTransformer && converter.transformerReversed
+            ? converter.reverseTransformerLogic : converter.logic;
         EnergyConverterLogic.ConversionResult result =
-            converter.logic.convert(converter.storage, converter.mode, level.getGameTime());
+            activeLogic.convert(converter.storage, converter.mode, level.getGameTime());
         // Source mActivity.mActive is doConversion's return (mCanEmitEnergy),
         // not accepted packets: even a neighbourless waste pass can be hot.
         converter.updateHeaterActivity(result.canEmit());
@@ -439,8 +484,20 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
             } else {
                 long signedOutput = converter.electricMotor
                     ? motorSignedOutput(result.outputUnits(), converter.signedNegativeInput, converter.motorReversed)
-                    : converter.electricDynamo && converter.signedNegativeInput ? -result.outputUnits() : result.outputUnits();
-                long packets = converter.emitPackets(level, pos, facing, signedOutput);
+                    : (converter.electricDynamo || converter.electricTransformer) && converter.signedNegativeInput
+                        ? -result.outputUnits() : result.outputUnits();
+                long packets;
+                if (converter.electricTransformer) {
+                    packets = 0;
+                    for (Direction side : Direction.values()) {
+                        long remaining = activeLogic.multiplier() - packets;
+                        if (remaining == 0) break;
+                        if (converter.emitsEnergyTo(StarterEnergyTypes.ELECTRICITY, side)) {
+                            packets += converter.emitPacket(level, pos, side,
+                                new EnergyPacket(StarterEnergyTypes.ELECTRICITY, signedOutput, remaining));
+                        }
+                    }
+                } else packets = converter.emitPackets(level, pos, facing, signedOutput);
                 if (converter.bipolarMagnet) {
                     // Legacy doBipolar: one signed field in each axial direction, from one
                     // conversion calculation. The pass-end waste drain is already applied once.
@@ -449,7 +506,7 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
                 if (packets > 0) {
                     converter.totalEmittedUnits += packets * result.outputUnits();
                     if (!converter.params.wasteEnergy()) {
-                        passEnd = Math.max(0, passEnd - converter.logic.storageDeduction(packets, result.outputUnits()));
+                        passEnd = Math.max(0, passEnd - activeLogic.storageDeduction(packets, result.outputUnits()));
                     }
                 }
             }
@@ -505,6 +562,7 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
         data.putInt("overload_strikes", overloadStrikes);
         data.putLong("total_emitted", totalEmittedUnits);
         if (electricMotor) data.putBoolean("motor_reversed", motorReversed);
+        if (electricTransformer) data.putBoolean("transformer_reversed", transformerReversed);
         if (electricHeater) data.putLong("heater_activity_history", heaterActivityHistory);
         if (electricEngine) {
             data.putInt("engine_source_state", engineState.sourceMode());
@@ -550,6 +608,7 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
                 // Source sign is not saved. Reset only on a validated load commit.
                 if (preservesPaidInputSign()) signedNegativeInput = false;
                 if (electricMotor) motorReversed = parsed.motorReversed;
+                if (electricTransformer) transformerReversed = parsed.transformerReversed;
                 if (electricHeater) heaterActivityHistory = parsed.heaterHistory;
                 if (electricEngine) {
                     engineState = parsed.engineState;
@@ -574,6 +633,7 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
                     totalEmittedUnits = 0;
                     if (preservesPaidInputSign()) signedNegativeInput = false;
                     if (electricMotor) motorReversed = false;
+                    if (electricTransformer) transformerReversed = false;
                     if (electricHeater) heaterActivityHistory = 0;
                     if (electricEngine) {
                         engineState = ElectricEngineLogic.initial();
@@ -596,7 +656,8 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
         }
     }
     private record Parsed(long storage, int mode, boolean stopped, int overloadStrikes, long totalEmitted,
-                          long heaterHistory, ElectricEngineLogic.State engineState, boolean engineEmitting, boolean motorReversed) {
+                          long heaterHistory, ElectricEngineLogic.State engineState, boolean engineEmitting, boolean motorReversed,
+                          boolean transformerReversed) {
     }
 
     /**
@@ -663,7 +724,14 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
             if (value != 0 && value != 1) return null;
             reversed = value == 1;
         }
+        boolean transformerDirection = false;
+        if (electricTransformer && raw.contains("schema_version", Tag.TAG_INT) && raw.contains("transformer_reversed")) {
+            if (!raw.contains("transformer_reversed", Tag.TAG_BYTE)) return null;
+            byte value = raw.getByte("transformer_reversed");
+            if (value != 0 && value != 1) return null;
+            transformerDirection = value == 1;
+        }
         return new Parsed(storage, mode, raw.getBoolean("stopped"),
-            overloadStrikes, totalEmitted, heaterHistory, engine, emitting, reversed);
+            overloadStrikes, totalEmitted, heaterHistory, engine, emitting, reversed, transformerDirection);
     }
 }

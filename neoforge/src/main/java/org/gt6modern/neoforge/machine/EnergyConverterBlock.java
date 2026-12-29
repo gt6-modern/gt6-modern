@@ -118,7 +118,7 @@ public final class EnergyConverterBlock extends CoveredEnergyBlock {
     @Override protected ItemInteractionResult useHostTool(ItemStack stack, Level level, BlockPos pos,
         Player player, InteractionHand hand, BlockHitResult hit) {
         return coverHost(level, pos) instanceof EnergyConverterBlockEntity host
-            ? host.useMotorTool(stack, player, hand, hit) : ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            ? host.useDirectionTool(stack, player, hand, hit) : ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
 
     @Override protected CoveredEnergyBlockEntity coverHost(Level level, BlockPos pos) {

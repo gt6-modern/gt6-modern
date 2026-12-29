@@ -20,14 +20,14 @@ import org.junit.jupiter.api.Test;
  * package-private classes and now only delegates. This guard pins the phase-one acceptance:
  * the public class stays a small delegating shell (&lt; 500 lines), every domain class exists
  * as its own source file, and the generated {@code en_us} / {@code zh_cn} catalogs are
- * byte-identical to the pre-split outputs (their SHA-256 is recorded here).
+ * byte-identical to the reviewed outputs, including authorized additions (their SHA-256 is recorded here).
  */
 class TranslationSplitGovernanceTest {
-    /** SHA-256 of the generated lang files on main 957087362 before the D211 split. */
+    /** SHA-256 of reviewed catalogs including the two authorized B03 Transformer direction keys. */
     private static final String EN_US_SHA256 =
-        "7956ced88723676f25243c97e8380d38f033a90a8abb05801a22c36af1338d1b";
+        "de3c7a75063cc11aecdd807a9835d7882309c7cdfa5ae747758f1d0f14c7485c";
     private static final String ZH_CN_SHA256 =
-        "1d3030f4f1312974a3f8e2ce551d1e87e6a65d47464398fe0435ab7d756d062b";
+        "73e9256ad588865e17ba5c9de4fdf40e05c3629e24c80d1388f96370b05f0b6c";
     private static final String[] DOMAIN_CLASSES = {
         "StarterInterfaceTranslations", "StarterBumbleTranslations", "StarterWorldTranslations",
         "StarterCatalogTranslations", "StarterMachineNameTranslations", "StarterMaterialTerms",

@@ -9,6 +9,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import org.gt6modern.core.energy.EnergyPacket;
@@ -45,22 +46,42 @@ public final class EnergyConverterGameTests {
     @GameTest(template = TEMPLATE, timeoutTicks = 60)
     public void transformerConvertsVoltageLosslesslyIntoNeighbour(GameTestHelper helper) {
         BlockPos converterPos = new BlockPos(3, 1, 3);
-        BlockPos front = converterPos.north();
+        BlockPos output = converterPos.south();
         helper.setBlock(converterPos, Gt6Blocks.machineBlocks().get(TRANSFORMER).get().defaultBlockState());
-        helper.setBlock(front, Gt6Blocks.machineBlocks().get(BOX).get().defaultBlockState());
+        var receiverState = Gt6Blocks.machineBlocks().get(BOX).get().defaultBlockState()
+            .setValue(BlockStateProperties.FACING, Direction.SOUTH);
+        helper.setBlock(output, receiverState);
         EnergyConverterBlockEntity transformer = (EnergyConverterBlockEntity) helper.getBlockEntity(converterPos);
-        BatteryBoxBlockEntity sink = (BatteryBoxBlockEntity) helper.getBlockEntity(front);
+        BatteryBoxBlockEntity sink = (BatteryBoxBlockEntity) helper.getBlockEntity(output);
         sink.itemHandler(null).insertItem(0, battery(0, 32_000), false);
         sink.itemHandler(null).insertItem(1, battery(0, 32_000), false);
-        // One 32-EU packet into the rear face: within the [16, 64] window, below the 64 cap.
-        Gt6EnergyHandler rear = sideHandler(helper, converterPos, Direction.SOUTH);
-        if (rear.receive(new EnergyPacket(StarterEnergyTypes.ELECTRICITY, 32, 1), false).acceptedPackets() != 1) {
-            throw new GameTestAssertException("transformer rejected a legal input packet");
-        }
-        if (transformer.storageEnergy() != 32) {
-            throw new GameTestAssertException("storage holds " + transformer.storageEnergy() + " instead of 32");
-        }
+        // A separate real, identically oriented BatteryBox independently admits four 8-EU packets.
+        // Its NORTH receiving face is now toward the Transformer, not its SOUTH output face.
+        BlockPos controlPos = new BlockPos(1, 1, 6);
+        helper.setBlock(controlPos, receiverState);
+        BatteryBoxBlockEntity control = (BatteryBoxBlockEntity) helper.getBlockEntity(controlPos);
+        control.itemHandler(null).insertItem(0, battery(0, 32_000), false);
+        control.itemHandler(null).insertItem(1, battery(0, 32_000), false);
+        // The real BatteryBoxes establish receivableBudget on their server ticks.
         helper.startSequence().thenIdle(2).thenExecute(() -> {
+            var lowPackets = new EnergyPacket(StarterEnergyTypes.ELECTRICITY, 8, 4);
+            var controlInput = sideHandler(helper, controlPos, Direction.NORTH);
+            if (controlInput.receive(lowPackets, true).acceptedPackets() != 4 || control.energyStored() != 0
+                || controlInput.receive(lowPackets, false).acceptedPackets() != 4 || control.energyStored() != 32
+                || sideHandler(helper, output, Direction.NORTH).receive(lowPackets, true).acceptedPackets() != 4
+                || sink.energyStored() != 0) {
+                throw new GameTestAssertException("independent north receiving BatteryBox fixture could not accept four 8-EU packets");
+            }
+            System.out.println("B03_TRANSFORMER_OLD_CONTROL independentReceiverPaid=32 targetSimulation=4 targetStored=0");
+            // One 32-EU packet into the front face: within the [16, 64] window, below the 64 cap.
+            Gt6EnergyHandler front = sideHandler(helper, converterPos, Direction.NORTH);
+            if (front.receive(new EnergyPacket(StarterEnergyTypes.ELECTRICITY, 32, 1), false).acceptedPackets() != 1) {
+                throw new GameTestAssertException("transformer rejected a legal input packet");
+            }
+            if (transformer.storageEnergy() != 32) {
+                throw new GameTestAssertException("storage holds " + transformer.storageEnergy() + " instead of 32");
+            }
+        }).thenIdle(2).thenExecute(() -> {
             // V[1]→V[0] at multiplier 4: 32 EU becomes one pass of 4×8-EU packets, all
             // deducted (unitsCeil(4*8, 32, 32) = 32) — lossless by construction.
             if (sink.energyStored() != 32) {
@@ -104,21 +125,21 @@ public final class EnergyConverterGameTests {
         BlockPos converterPos = new BlockPos(3, 1, 3);
         helper.setBlock(converterPos, Gt6Blocks.machineBlocks().get(TRANSFORMER).get().defaultBlockState());
         EnergyConverterBlockEntity transformer = (EnergyConverterBlockEntity) helper.getBlockEntity(converterPos);
-        Gt6EnergyHandler rear = sideHandler(helper, converterPos, Direction.SOUTH);
+        Gt6EnergyHandler front = sideHandler(helper, converterPos, Direction.NORTH);
         // 128 > inMax 64: the probe reports the offer consumed with the overload flag...
-        EnergyReception probe = rear.receive(new EnergyPacket(StarterEnergyTypes.ELECTRICITY, 128, 1), true);
+        EnergyReception probe = front.receive(new EnergyPacket(StarterEnergyTypes.ELECTRICITY, 128, 1), true);
         if (!probe.overcharged() || probe.acceptedPackets() != 1) {
             throw new GameTestAssertException("over-voltage probe did not report the legacy overload");
         }
         // ...and the real strike dumps the capacitor but spares the machine (strike 1 of 100).
-        EnergyReception strike = rear.receive(new EnergyPacket(StarterEnergyTypes.ELECTRICITY, 128, 1), false);
+        EnergyReception strike = front.receive(new EnergyPacket(StarterEnergyTypes.ELECTRICITY, 128, 1), false);
         if (!strike.overcharged() || transformer.storageEnergy() != 0) {
             throw new GameTestAssertException("over-voltage strike did not dump the storage");
         }
         if (helper.getBlockEntity(converterPos) == null) {
             throw new GameTestAssertException("machine broke before the 100-strike limit");
         }
-        if (rear.receive(new EnergyPacket(StarterEnergyTypes.ELECTRICITY, 32, 1), false).acceptedPackets() != 1) {
+        if (front.receive(new EnergyPacket(StarterEnergyTypes.ELECTRICITY, 32, 1), false).acceptedPackets() != 1) {
             throw new GameTestAssertException("machine stopped accepting legal packets after the strike");
         }
         helper.succeed();

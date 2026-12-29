@@ -132,7 +132,15 @@ public final class CatalogEnergyWireRuntime {
                 && next.owner.canConnectTransport(intoTarget, runtime.owner);
         }
         BlockEntity targetEntity = loadedBlockEntity(level, target);
-        if (targetEntity instanceof org.gt6modern.neoforge.machine.EnergyConverterBlockEntity converter && intoTarget == converter.getBlockState().getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.FACING)) return converter.emitsEnergyTo(StarterEnergyTypes.ELECTRICITY, intoTarget);
+        if (targetEntity instanceof org.gt6modern.neoforge.machine.EnergyConverterBlockEntity converter) {
+            if (converter.isElectricTransformer()) {
+                return converter.transformerAcceptsFrom(intoTarget)
+                    || converter.emitsEnergyTo(StarterEnergyTypes.ELECTRICITY, intoTarget);
+            }
+            if (intoTarget == converter.getBlockState().getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.FACING)) {
+                return converter.emitsEnergyTo(StarterEnergyTypes.ELECTRICITY, intoTarget);
+            }
+        }
         return loadedEnergyEndpoint(level, target, intoTarget) != null;
     }
 

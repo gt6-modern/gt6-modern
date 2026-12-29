@@ -53,11 +53,11 @@ public final class EnergyConverterStoppedGameTests {
                            Gt6EnergyHandler rear, BlockPos pos) {
     }
 
-    private static Gt6EnergyHandler rearAt(GameTestHelper helper, BlockPos pos) {
+    private static Gt6EnergyHandler inputAt(GameTestHelper helper, BlockPos pos, Direction side) {
         Gt6EnergyHandler handler = helper.getLevel().getCapability(
-            Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY, helper.absolutePos(pos), Direction.SOUTH);
+            Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY, helper.absolutePos(pos), side);
         if (handler == null) {
-            throw new GameTestAssertException("converter exposed no rear handler");
+            throw new GameTestAssertException("converter exposed no expected input handler");
         }
         return handler;
     }
@@ -68,11 +68,11 @@ public final class EnergyConverterStoppedGameTests {
         BlockPos pos = new BlockPos(3, 1, 3);
         helper.setBlock(pos, Gt6Blocks.machineBlocks().get(converterId).get().defaultBlockState());
         EnergyConverterBlockEntity converter = (EnergyConverterBlockEntity) helper.getBlockEntity(pos);
-        Gt6EnergyHandler rear = rearAt(helper, pos);
+        Gt6EnergyHandler rear = inputAt(helper, pos, converterId.equals(TRANSFORMER) ? Direction.NORTH : Direction.SOUTH);
 
         PassiveBatteryBlockEntity sink = null;
         if (sinkId != null) {
-            BlockPos front = pos.north();
+            BlockPos front = converterId.equals(TRANSFORMER) ? pos.south() : pos.north();
             helper.setBlock(front, Gt6Blocks.machineBlocks().get(sinkId).get().defaultBlockState());
             sink = (PassiveBatteryBlockEntity) helper.getBlockEntity(front);
         }

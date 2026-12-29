@@ -259,6 +259,10 @@ final class StarterInterfaceTranslations {
             ? "顺时针" : "Clockwise");
         translations.put("message.gt6modern.electric_motor.counterclockwise", locale.equals(ZH_CN)
             ? "逆时针" : "Counterclockwise");
+        translations.put("message.gt6modern.electric_transformer.normal", locale.equals(ZH_CN)
+            ? "正向" : "Normal");
+        translations.put("message.gt6modern.electric_transformer.reversed", locale.equals(ZH_CN)
+            ? "反向" : "Reversed");
         translations.put("message.gt6modern.thermal.temperature", locale.equals(ZH_CN)
             ? "温度：%1$s K" : "Temperature: %1$s K");
         translations.put("gui.gt6modern.sensor.averaging", locale.equals(ZH_CN)
