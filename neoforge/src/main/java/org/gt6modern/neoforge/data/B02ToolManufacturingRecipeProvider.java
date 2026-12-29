@@ -166,7 +166,7 @@ public final class B02ToolManufacturingRecipeProvider implements DataProvider {
         tachometerKeys.add("C", binding(redstone));
         tachometer.add("key", tachometerKeys);
         tachometer.add("result", result("gt6modern:standalone_multi_item_random_tools_10004"));
-        return CompletableFuture.allOf(buzzsawAndLaserWelderRecipes(cache), stainlessMachineCasingRecipe(cache), stainlessBathRecipe(cache), wFamilyCrucibleRecipe(cache), carbonCrucibleRecipe(cache), lvNanofabRecipe(cache), wFamilyMoldRecipe(cache), copperCircuitWiringRecipe(cache), bronzePressRecipe(cache), bronzeCrusherRecipe(cache), lvSteelOvenRecipe(cache), higherTierOvenRecipes(cache), higherTierPressRecipes(cache), higherTierExtruderRecipes(cache), bronzeLatheAndSifterRecipes(cache), sluiceAndCentrifugeRecipes(cache, false), sluiceAndCentrifugeRecipes(cache, true), bronzeShredderRecipe(cache), formingCompressorRecipe(cache, false), formingRollingVariants(cache, false), steelFormingRecipes(cache), steelOreWoodRecipes(cache), fixedCoreTierRecipes(cache,"titanium",0), fixedCoreTierRecipes(cache,"tungstensteel",1), squeezerRecipes(cache), dryerRecipes(cache), mechanicalMixerRecipes(cache), mechanicalLoomRecipes(cache), electricLoomRecipes(cache), laminatorRecipes(cache), magneticMachineRecipes(cache), fixedFinishingWashRecipes(cache,"titanium",0,"pipe_large"), fixedFinishingWashRecipes(cache,"tungstensteel",1,"pipe_huge"), sandingAndPressureWashingRecipes(cache, false), sandingAndPressureWashingRecipes(cache, true), formingRollingMillRecipe(cache, false), lvLaserEngraverRecipe(cache), mvLaserEngraverRecipes(cache), higherTierLaserRecipes(cache), mvExtruderRecipes(cache), lvLowHeatExtruderRecipe(cache), formingWiremillRecipe(cache, false), lvCannerRecipe(cache), boilerRecipes(cache), brickBurningBoxRecipe(cache), metalBurningBoxRecipes(cache), fluidFuelBurningBoxRecipes(cache,false), fluidFuelBurningBoxRecipes(cache,true), fluidBedBurningBoxRecipes(cache), electricHeaterRecipes(cache), electromagnetRecipes(cache), electricMotorRecipes(cache), electricDynamoRecipes(cache), hotFluidGeneratorRecipes(cache), liquidMotorRecipes(cache), leadTableRecipes(cache), electricalRecipes(cache), thermometerRecipe(cache), mortarRecipes(cache), save(cache, "handheld_tachometer", tachometer), save(cache, "stone_hardhammer", stone),
+        return CompletableFuture.allOf(buzzsawAndLaserWelderRecipes(cache), stainlessMachineCasingRecipe(cache), stainlessBathRecipe(cache), wFamilyCrucibleRecipe(cache), carbonCrucibleRecipe(cache), lvNanofabRecipe(cache), wFamilyMoldRecipe(cache), copperCircuitWiringRecipe(cache), bronzePressRecipe(cache), bronzeCrusherRecipe(cache), lvSteelOvenRecipe(cache), higherTierOvenRecipes(cache), higherTierPressRecipes(cache), higherTierExtruderRecipes(cache), bronzeLatheAndSifterRecipes(cache), sluiceAndCentrifugeRecipes(cache, false), sluiceAndCentrifugeRecipes(cache, true), bronzeShredderRecipe(cache), formingCompressorRecipe(cache, false), formingRollingVariants(cache, false), steelFormingRecipes(cache), steelOreWoodRecipes(cache), fixedCoreTierRecipes(cache,"titanium",0), fixedCoreTierRecipes(cache,"tungstensteel",1), squeezerRecipes(cache), dryerRecipes(cache), mechanicalMixerRecipes(cache), mechanicalLoomRecipes(cache), electricLoomRecipes(cache), laminatorRecipes(cache), magneticMachineRecipes(cache), fixedFinishingWashRecipes(cache,"titanium",0,"pipe_large"), fixedFinishingWashRecipes(cache,"tungstensteel",1,"pipe_huge"), sandingAndPressureWashingRecipes(cache, false), sandingAndPressureWashingRecipes(cache, true), formingRollingMillRecipe(cache, false), lvLaserEngraverRecipe(cache), mvLaserEngraverRecipes(cache), higherTierLaserRecipes(cache), mvExtruderRecipes(cache), lvLowHeatExtruderRecipe(cache), formingWiremillRecipe(cache, false), lvCannerRecipe(cache), boilerRecipes(cache), brickBurningBoxRecipe(cache), metalBurningBoxRecipes(cache), fluidFuelBurningBoxRecipes(cache,false), fluidFuelBurningBoxRecipes(cache,true), fluidBedBurningBoxRecipes(cache), electricHeaterRecipes(cache), electromagnetRecipes(cache), electricMotorRecipes(cache), electricDynamoRecipes(cache), electricEngineRecipes(cache), thermoelectricCoolerRecipes(cache), hotFluidGeneratorRecipes(cache), liquidMotorRecipes(cache), leadTableRecipes(cache), electricalRecipes(cache), thermometerRecipe(cache), mortarRecipes(cache), save(cache, "handheld_tachometer", tachometer), save(cache, "stone_hardhammer", stone),
             save(cache, "iron_hammer_head", head), save(cache, "iron_hardhammer", iron),
             save(cache, "stone_anvil", anvil), save(cache, "flint_knife", knife),
             save(cache, "iron_file_head", fileHead), save(cache, "iron_file", file),
@@ -429,6 +429,70 @@ public final class B02ToolManufacturingRecipeProvider implements DataProvider {
             recipe.add("result", result("gt6modern:machine/energy_converter/" + id));
             saves.add(DataProvider.saveStable(cache, recipe, output.getOutputFolder(PackOutput.Target.DATA_PACK)
                 .resolve("gt6modern/recipe/b03/electric_dynamo_" + id + ".json")));
+        }
+        return CompletableFuture.allOf(saves.toArray(CompletableFuture[]::new));
+    }
+
+    private CompletableFuture<?> electricEngineRecipes(CachedOutput cache) {
+        String[] materials = {"steel_galvanized", "aluminium", "stainless_steel", "chromium", "titanium"};
+        String[] magnetic = {"iron_magnetic", "steel_magnetic", "steel_magnetic", "neodymium_magnetic", "neodymium_magnetic"};
+        int[] wires = {28350, 28351, 28403, 28407, 28415};
+        var saves = new java.util.ArrayList<CompletableFuture<?>>();
+        for (int i = 0; i < materials.length; i++) {
+            int id = 10011 + i;
+            var recipe = shaped("src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
+                833 + i, "MultiTileEntityEngineElectric", List.of("PhP", "CIC", "PwP"), false);
+            var keys = new JsonObject();
+            keys.add("P", material(materials[i], "plate_triple"));
+            keys.add("I", material(magnetic[i], "stick_long"));
+            if (i < 2) {
+                var choices = new JsonArray();
+                choices.add(item("gt6modern:transport/electric_wire/" + wires[i]).get("ingredient"));
+                choices.add(item("gt6modern:transport/electric_wire/" + (28400 + i)).get("ingredient"));
+                keys.add("C", binding(choices));
+            } else {
+                keys.add("C", item("gt6modern:transport/electric_wire/" + wires[i]));
+            }
+            keys.add("h", tool("craftingToolHardHammer"));
+            keys.add("w", tool("craftingToolWrench"));
+            recipe.add("key", keys);
+            recipe.add("result", result("gt6modern:machine/energy_converter/" + id));
+            saves.add(DataProvider.saveStable(cache, recipe, output.getOutputFolder(PackOutput.Target.DATA_PACK)
+                .resolve("gt6modern/recipe/b03/electric_engine_" + id + ".json")));
+        }
+        return CompletableFuture.allOf(saves.toArray(CompletableFuture[]::new));
+    }
+
+    private CompletableFuture<?> thermoelectricCoolerRecipes(CachedOutput cache) {
+        String[] materials = {"steel_galvanized", "aluminium", "stainless_steel", "chromium", "titanium"};
+        String[] plates = {"plate", "plate_double", "plate_triple", "plate_quadruple", "plate_quintuple"};
+        int[] cables = {28066, 28366, 28716, 29016, 29266};
+        var saves = new java.util.ArrayList<CompletableFuture<?>>();
+        for (int i = 0; i < materials.length; i++) {
+            int id = 10161 + i;
+            var recipe = shaped("src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
+                985 + i, "MultiTileEntityCoolerElectric", List.of("WPw", "CMC", "xPW"), false);
+            var keys = new JsonObject();
+            keys.add("P", material("silicon", plates[i]));
+            keys.add("M", material(materials[i], "casing_machine"));
+            var copper = new JsonArray();
+            copper.add(material("copper", plates[i]).get("ingredient"));
+            copper.add(material("annealed_copper", plates[i]).get("ingredient"));
+            keys.add("C", binding(copper));
+            if (i == 1) {
+                var choices = new JsonArray();
+                choices.add(item("gt6modern:transport/electric_cable/28366").get("ingredient"));
+                choices.add(item("gt6modern:transport/electric_cable/28416").get("ingredient"));
+                keys.add("W", binding(choices));
+            } else {
+                keys.add("W", item("gt6modern:transport/electric_cable/" + cables[i]));
+            }
+            keys.add("w", tool("craftingToolWrench"));
+            keys.add("x", tool("craftingToolWireCutter"));
+            recipe.add("key", keys);
+            recipe.add("result", result("gt6modern:machine/energy_converter/" + id));
+            saves.add(DataProvider.saveStable(cache, recipe, output.getOutputFolder(PackOutput.Target.DATA_PACK)
+                .resolve("gt6modern/recipe/b03/thermoelectric_cooler_" + id + ".json")));
         }
         return CompletableFuture.allOf(saves.toArray(CompletableFuture[]::new));
     }
