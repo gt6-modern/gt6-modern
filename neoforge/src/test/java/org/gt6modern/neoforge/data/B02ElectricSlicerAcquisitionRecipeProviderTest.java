@@ -109,8 +109,12 @@ class B02ElectricSlicerAcquisitionRecipeProviderTest {
                     assertTrue(recipe.matches(input,null),id+" circuit "+circuit);
                     assertTrue(ItemStack.matches(registered("gt6modern:machine/basic_processing/"+id),recipe.assemble(input,REG)));
                     var remainder=recipe.getRemainingItems(input);
-                    for(int slot=0;slot<9;slot++) {
-                        assertTrue(ItemStack.matches(snapshots.get(slot),grid.get(slot)));
+                    // CraftingInput trims the empty third row; the live workbench still owns all nine slots.
+                    assertEquals(3,input.width());
+                    assertEquals(2,input.height());
+                    assertEquals(6,remainder.size());
+                    for(int slot=0;slot<9;slot++)assertTrue(ItemStack.matches(snapshots.get(slot),grid.get(slot)));
+                    for(int slot=0;slot<remainder.size();slot++) {
                         if(COSTS.containsKey(slot)) {
                             var initial=ToolItemStateAdapter.read(grid.get(slot)).orElseThrow();
                             assertTrue(remainder.get(slot).is(grid.get(slot).getItem()));
