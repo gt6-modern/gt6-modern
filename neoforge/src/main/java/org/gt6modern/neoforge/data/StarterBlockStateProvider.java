@@ -108,7 +108,7 @@ public final class StarterBlockStateProvider extends BlockStateProvider {
                     models().cross(
                         id.getPath(),
                         modLoc("block/bedrock_indicator/" + texture)
-                    )
+                    ).renderType("cutout")
                 );
             });
         // P12-H02 C1-second (T-H02-20): form_ore_<host> blocks keep their
@@ -160,6 +160,18 @@ public final class StarterBlockStateProvider extends BlockStateProvider {
             }
             if (org.gt6modern.neoforge.block.CatalogBaleBlock.handles(id.getPath())) {
                 baleBlock(id.getPath(), block.get());
+                return;
+            }
+            // D210: the ten plain metal rails draw the already-imported RAIL_STRAIGHT iconsets
+            // (P12-H02 deferred-A-candidate rows). The rail sprites carry transparent gaps, so
+            // the cube is cutout; the carrier stays a plain cube with no runtime rail state.
+            String railTexture = PlainRailAssets.texture(id.getPath());
+            if (railTexture != null) {
+                simpleBlockWithItem(
+                    block.get(),
+                    models().cubeAll(id.getPath(),
+                        net.minecraft.resources.ResourceLocation.parse(railTexture)).renderType("cutout")
+                );
                 return;
             }
             String worldTexture = id.getPath().equals("longdistpipe_01")
@@ -295,6 +307,17 @@ public final class StarterBlockStateProvider extends BlockStateProvider {
             } else if (block.get() instanceof org.gt6modern.neoforge.block.BushBlock bush) {
                 // TreePlantAssetsProvider owns every berry/age/attachment variant and item.
             } else {
+                // D212: the legacy BlockDiggable decoration carriers (peat = TURF,
+                // red_clay = CLAY_RED) draw the already-imported DIGGABLES iconsets.
+                String diggableTexture = DecorDiggableAssets.texture(path);
+                if (diggableTexture != null) {
+                    simpleBlockWithItem(
+                        block.get(),
+                        models().cubeAll(path,
+                            net.minecraft.resources.ResourceLocation.parse(diggableTexture))
+                    );
+                    return;
+                }
                 // P12-H02 C1-second (T-H02-20): covered decor blocks use
                 // exact imported legacy iconsets textures.
                 String worldTexture = WorldBlockTextureCatalog.worldTexture(path);

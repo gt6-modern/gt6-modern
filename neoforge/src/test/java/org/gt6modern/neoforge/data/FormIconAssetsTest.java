@@ -5,6 +5,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
@@ -72,8 +74,16 @@ class FormIconAssetsTest {
             assertTrue(Files.exists(model), "missing generated model for " + form.path());
             String json = Files.readString(model);
             if (FormIconRules.hasTemplateTexture(form.path())) {
-                assertTrue(json.contains("item/material/metallic/" + form.path()),
-                    "template reuse lost for " + form.path());
+                JsonObject textures = JsonParser.parseString(json).getAsJsonObject()
+                    .getAsJsonObject("textures");
+                assertEquals(
+                    StarterMaterialTextureCatalog.templateBaseTexture(form.path()).toString(),
+                    textures.get("layer0").getAsString(),
+                    "template base texture lost for " + form.path());
+                assertEquals(
+                    StarterMaterialTextureCatalog.templateOverlayTexture(form.path()).toString(),
+                    textures.get("layer1").getAsString(),
+                    "template overlay texture lost for " + form.path());
             } else {
                 assertTrue(json.contains("item/form_shape/"),
                     "shape texture lost for " + form.path());

@@ -6,9 +6,9 @@
   "captureCommand": "bash qa/run-visual-qa.sh   # Linux + Xvfb lane; iterates .families[].representative and captures t127h-family-<family>.png per family",
   "skipped": [],
   "captureAttestation": {
-    "commit": "b069aa1e05773563a76eaf9a77cdc38e846ecbe6",
-    "recordedFamilies": 8,
-    "capturedFamilies": 8
+    "commit": "369d576a902675a2c11f7a4d0ab9bfb9e48db558",
+    "recordedFamilies": 12,
+    "capturedFamilies": 12
   },
   "families": [
     {
@@ -16,16 +16,16 @@
       "representative": "bedrock_indicator_alpine_catchfly",
       "blockstate": "assets/gt6modern/blockstates/bedrock_indicator_alpine_catchfly.json",
       "members": 26,
-      "screenshot": null,
-      "status": "pending-real-client"
+      "screenshot": "t127h-family-cross-plant.png",
+      "status": "captured"
     },
     {
       "family": "custom-element-cutout",
       "representative": "alexandrite_ore",
       "blockstate": "assets/gt6modern/blockstates/alexandrite_ore.json",
       "members": 6587,
-      "screenshot": null,
-      "status": "pending-real-client"
+      "screenshot": "t127h-family-custom-element-cutout.png",
+      "status": "captured"
     },
     {
       "family": "liquid-fallback",
@@ -64,16 +64,16 @@
       "representative": "brass_item_pipe",
       "blockstate": "assets/gt6modern/blockstates/brass_item_pipe.json",
       "members": 1098,
-      "screenshot": null,
-      "status": "pending-real-client"
+      "screenshot": "t127h-family-multipart-connection.png",
+      "status": "captured"
     },
     {
       "family": "plain-cube",
-      "representative": "bars_adamantium",
-      "blockstate": "assets/gt6modern/blockstates/bars_adamantium.json",
+      "representative": "basalt_bricks",
+      "blockstate": "assets/gt6modern/blockstates/basalt_bricks.json",
       "members": 397,
-      "screenshot": null,
-      "status": "pending-real-client"
+      "screenshot": "t127h-family-plain-cube.png",
+      "status": "captured"
     },
     {
       "family": "rotatable-pillar",

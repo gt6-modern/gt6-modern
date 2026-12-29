@@ -62,42 +62,42 @@
         "down": {
           "cullface": "down",
           "neoforge_data": {
-            "color": "969C8027"
+            "color": "FF9C8027"
           },
           "texture": "#ore"
         },
         "east": {
           "cullface": "east",
           "neoforge_data": {
-            "color": "969C8027"
+            "color": "FF9C8027"
           },
           "texture": "#ore"
         },
         "north": {
           "cullface": "north",
           "neoforge_data": {
-            "color": "969C8027"
+            "color": "FF9C8027"
           },
           "texture": "#ore"
         },
         "south": {
           "cullface": "south",
           "neoforge_data": {
-            "color": "969C8027"
+            "color": "FF9C8027"
           },
           "texture": "#ore"
         },
         "up": {
           "cullface": "up",
           "neoforge_data": {
-            "color": "969C8027"
+            "color": "FF9C8027"
           },
           "texture": "#ore"
         },
         "west": {
           "cullface": "west",
           "neoforge_data": {
-            "color": "969C8027"
+            "color": "FF9C8027"
           },
           "texture": "#ore"
         }

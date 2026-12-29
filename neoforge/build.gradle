@@ -998,6 +998,11 @@ def verifyPackagedData = tasks.register('verifyPackagedData') {
 tasks.named('test', Test) {
     useJUnitPlatform()
     systemProperty 'gt6modern.repoRoot', rootProject.layout.projectDirectory.asFile.absolutePath
+    // B10 D217: B10PlaceholderDispositionTest reads the declaration ledger and the
+    // generated model tree directly; declare both as inputs so editing only the ledger
+    // or a generated model cannot leave :neoforge:test UP-TO-DATE.
+    inputs.file rootProject.layout.projectDirectory.file('docs/evidence/data/B10-PLACEHOLDER-DISPOSITION.tsv')
+    inputs.dir rootProject.layout.projectDirectory.dir('neoforge/src/generated/resources/assets/gt6modern/models')
     // Same material-rule expansion as :core (FormingRuleCatalog static
     // snapshot, ~455k recipes / ~1 GiB retained) is loaded inside the
     // NeoForge test JVM; the default 512 MiB heap OOM-kills the executor

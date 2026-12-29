@@ -1,0 +1,65 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "C": {
+      "ingredient": {
+        "item": "gt6modern:transport/electric_wire/28407"
+      }
+    },
+    "G": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:chromium"
+        },
+        "items": "gt6modern:form_gear_gt"
+      }
+    },
+    "I": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:neodymium_magnetic"
+        },
+        "items": "gt6modern:form_stick_long"
+      }
+    },
+    "M": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:chromium"
+        },
+        "items": "gt6modern:form_casing_machine_double"
+      }
+    },
+    "T": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:chromium"
+        },
+        "items": "gt6modern:form_screw"
+      }
+    },
+    "d": {
+      "tool": "craftingToolScrewdriver"
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "TGT",
+    "CMC",
+    "TId"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:machine/energy_converter/10114"
+  },
+  "source": {
+    "legacyLines": "949",
+    "legacyPath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
+    "legacySymbol": "MultiTileEntityDynamoElectric",
+    "sourceEntryKey": "source/src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java#L949#MultiTileEntityDynamoElectric@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}

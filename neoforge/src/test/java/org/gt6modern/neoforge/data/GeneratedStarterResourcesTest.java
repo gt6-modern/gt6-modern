@@ -215,7 +215,7 @@ class GeneratedStarterResourcesTest {
                 model.getAsJsonObject("textures").get("layer1").getAsString()
             );
             assertEquals(
-                profile.colorHex(),
+                profile.renderColorHex(),
                 model.getAsJsonObject("neoforge_data")
                     .getAsJsonObject("layers")
                     .getAsJsonObject("0")
@@ -841,7 +841,7 @@ class GeneratedStarterResourcesTest {
         );
         assertEquals(2, model.getAsJsonArray("elements").size());
         assertEquals(
-            StarterMaterialTextureCatalog.profile(family.material()).colorHex(),
+            StarterMaterialTextureCatalog.profile(family.material()).renderColorHex(),
             model.getAsJsonArray("elements")
                 .get(1).getAsJsonObject()
                 .getAsJsonObject("faces")

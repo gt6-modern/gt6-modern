@@ -34,10 +34,12 @@ class AventurineBGeneratedResourcesTest {
         "blue_aventurine", "蓝砂金石",
         "red_aventurine", "红砂金石"
     );
-    private static final Map<String, String> COLORS = Map.of(
-        "black_aventurine", "C8323232",
-        "blue_aventurine", "C843678A",
-        "red_aventurine", "C8742E21"
+    // D213: the legacy RGBA keeps its C8 data alpha in StarterMaterialTextureCatalogTest;
+    // the rendered model tint is the opaque RGB the legacy renderer used.
+    private static final Map<String, String> RENDER_COLORS = Map.of(
+        "black_aventurine", "FF323232",
+        "blue_aventurine", "FF43678A",
+        "red_aventurine", "FF742E21"
     );
 
     @Test
@@ -85,7 +87,7 @@ class AventurineBGeneratedResourcesTest {
                 gravelModel.getAsJsonObject("textures").get("host").getAsString()
             );
             assertEquals(
-                COLORS.get(path),
+                RENDER_COLORS.get(path),
                 gravelModel.getAsJsonArray("elements").get(1).getAsJsonObject()
                     .getAsJsonObject("faces").getAsJsonObject("north")
                     .getAsJsonObject("neoforge_data").get("color").getAsString()

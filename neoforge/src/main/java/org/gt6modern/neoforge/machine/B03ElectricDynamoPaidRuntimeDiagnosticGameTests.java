@@ -42,12 +42,21 @@ public final class B03ElectricDynamoPaidRuntimeDiagnosticGameTests {
     @GameTest(template=TEMPLATE,timeoutTicks=200)
     public void electricDynamosFiveTiersPaySignedEuAndRearOnly(GameTestHelper helper) {
         var player=B03SolidMetalBurningBoxAcquisitionGameTests.player(helper);
+        verifyFiveDynamosPaySignedEu(helper,player,List.of());
+    }
+
+    static void verifyAcquiredDynamosPaySignedEu(GameTestHelper helper,ServerPlayer player,List<ItemStack> acquired) {
+        require(acquired.size()==SOURCES.size(),"five actually earned Dynamo stacks");
+        verifyFiveDynamosPaySignedEu(helper,player,acquired);
+    }
+
+    private static void verifyFiveDynamosPaySignedEu(GameTestHelper helper,ServerPlayer player,List<ItemStack> acquired) {
         var paid=new ArrayList<Host>();var wrong=new ArrayList<Host>();var controls=new ArrayList<MachineBlockEntity>();
         var issues=new ArrayList<String>();long[] paidAt={0};
         for(int i=0;i<SOURCES.size();i++){
             var source=SOURCES.get(i);int z=2+3*i;
             controls.add(receiver(helper,player,at(helper,2,3,z),source));
-            paid.add(host(helper,player,at(helper,6,3,z),source,true,true));
+            paid.add(host(helper,player,at(helper,6,3,z),source,true,true,acquired.isEmpty()?null:acquired.get(i)));
             wrong.add(host(helper,player,at(helper,12,3,z),source,false,false));
         }
         helper.startSequence().thenIdle(4).thenExecute(()->{
@@ -259,13 +268,17 @@ public final class B03ElectricDynamoPaidRuntimeDiagnosticGameTests {
         return new Host(h.source(),h.pos(),restored,h.front(),h.wrong());
     }
     private static Host host(GameTestHelper h,ServerPlayer p,BlockPos pos,Source s,boolean front,boolean wrong){
+        return host(h,p,pos,s,front,wrong,null);
+    }
+    private static Host host(GameTestHelper h,ServerPlayer p,BlockPos pos,Source s,boolean front,boolean wrong,ItemStack acquired){
         MachineBlockEntity sink=front?receiver(h,p,pos.above(),s):null;
         if(!front)h.getLevel().setBlockAndUpdate(pos.above(),Blocks.STONE.defaultBlockState());
         MachineBlockEntity other=wrong?lateralReceiver(h,p,pos.east(),s):null;
-        place(h,p,pos,"energy_converter/"+s.id(),pos.above(),Direction.DOWN);
+        place(h,p,pos,"energy_converter/"+s.id(),pos.above(),Direction.DOWN,0,acquired);
         require(h.getLevel().getBlockEntity(pos) instanceof EnergyConverterBlockEntity,"actual registered Dynamo "+s.id());
         var dyn=(EnergyConverterBlockEntity)h.getLevel().getBlockEntity(pos);
-        require(dyn.getBlockState().getValue(BlockStateProperties.FACING)==Direction.UP&&dyn.inputRecommended()==s.input(),
+        require(dyn.getBlockState().getValue(BlockStateProperties.FACING)==Direction.UP&&dyn.inputRecommended()==s.input()
+            &&((EnergyConverterBlock)dyn.getBlockState().getBlock()).entry().legacyId()==s.id(),
             "actual Dynamo placement/rate "+s.id());
         return new Host(s,pos,dyn,sink,other);
     }
@@ -301,16 +314,21 @@ public final class B03ElectricDynamoPaidRuntimeDiagnosticGameTests {
         place(h,p,pos,path,support,clicked,0);
     }
     private static void place(GameTestHelper h,ServerPlayer p,BlockPos pos,String path,BlockPos support,Direction clicked,float yaw){
+        place(h,p,pos,path,support,clicked,yaw,null);
+    }
+    private static void place(GameTestHelper h,ServerPlayer p,BlockPos pos,String path,BlockPos support,Direction clicked,float yaw,ItemStack acquired){
         var key=ResourceLocation.parse("gt6modern:machine/"+path);var item=BuiltInRegistries.ITEM.get(key);
         require(item instanceof BlockItem&&BuiltInRegistries.ITEM.getKey(item).equals(key),"actual supplied registered item "+key);
-        var block=(BlockItem)item;var stack=new ItemStack(item);
+        var block=(BlockItem)item;var stack=acquired==null?new ItemStack(item):acquired;
+        require(stack.is(item)&&stack.getCount()==1,"actual earned/supplied stack identity "+key);
         h.getLevel().setBlockAndUpdate(pos,Blocks.AIR.defaultBlockState());
         p.setPos(pos.getCenter().add(0,0,2));p.setYRot(yaw);p.setItemInHand(InteractionHand.MAIN_HAND,stack);
         var point=Vec3.atCenterOf(support).add(clicked.getStepX()*.5,clicked.getStepY()*.5,clicked.getStepZ()*.5);
         var hit=new BlockHitResult(point,clicked,support,false);
         require(block.place(new BlockPlaceContext(p,InteractionHand.MAIN_HAND,stack,hit)).consumesAction()
             &&p.getMainHandItem().isEmpty()&&h.getLevel().getBlockState(pos).is(block.getBlock()),"actual supplied survival placement "+key);
-        System.out.println("B03_DYNAMO_PLACEMENT path="+path+" before=1 remaining="+p.getMainHandItem().getCount());
+        if(acquired!=null)require(acquired.isEmpty(),"actual earned item not spent "+key);
+        System.out.println("B03_DYNAMO_PLACEMENT path="+path+" earned="+(acquired!=null)+" before=1 remaining="+p.getMainHandItem().getCount());
     }
     private static void pay(GameTestHelper h,Host host,long signed,List<String> issues){
         long before=host.dynamo().storageEnergy();long actual=receive(h,host,Direction.DOWN,new EnergyPacket(StarterEnergyTypes.KINETIC_ROTATION,signed,1),false);
