@@ -41,6 +41,15 @@ public final class B03ElectricEnginePaidRuntimeDiagnosticGameTests {
     @GameTest(template=TEMPLATE,timeoutTicks=200)
     public void electricEnginesFiveTiersPayExactKineticOutputAndRearOnly(GameTestHelper helper) {
         var player=B03SolidMetalBurningBoxAcquisitionGameTests.player(helper);
+        verifyFiveEnginesPayKineticOutput(helper,player,List.of());
+    }
+
+    static void verifyAcquiredEnginesPayKineticOutput(GameTestHelper helper,ServerPlayer player,List<ItemStack> acquired) {
+        require(acquired.size()==SOURCES.size(),"five actually earned Engine stacks");
+        verifyFiveEnginesPayKineticOutput(helper,player,acquired);
+    }
+
+    private static void verifyFiveEnginesPayKineticOutput(GameTestHelper helper,ServerPlayer player,List<ItemStack> acquired) {
         var controls=new ArrayList<MachineBlockEntity>();
         var paid=new ArrayList<Host>();
         var wrongHosts=new ArrayList<Host>();
@@ -48,7 +57,7 @@ public final class B03ElectricEnginePaidRuntimeDiagnosticGameTests {
         for(int i=0;i<SOURCES.size();i++) {
             var source=SOURCES.get(i);
             controls.add(receiver(helper,player,at(helper,1+3*i,1,2),source));
-            paid.add(host(helper,player,at(helper,1+3*i,4,6),source,true,true));
+            paid.add(host(helper,player,at(helper,1+3*i,4,6),source,true,true,acquired.isEmpty()?null:acquired.get(i)));
             wrongHosts.add(host(helper,player,at(helper,1+3*i,4,10),source,false,false));
         }
         helper.startSequence().thenIdle(4).thenExecute(()->{
@@ -305,14 +314,20 @@ public final class B03ElectricEnginePaidRuntimeDiagnosticGameTests {
     }
 
     private static Host host(GameTestHelper helper,ServerPlayer player,BlockPos pos,Source s,boolean front,boolean wrong) {
+        return host(helper,player,pos,s,front,wrong,null);
+    }
+
+    private static Host host(GameTestHelper helper,ServerPlayer player,BlockPos pos,Source s,boolean front,boolean wrong,ItemStack acquired) {
         MachineBlockEntity sink=front?receiver(helper,player,pos.below(),s):null;
         if(!front)helper.getLevel().setBlockAndUpdate(pos.below(),Blocks.STONE.defaultBlockState());
         MachineBlockEntity other=wrong?receiver(helper,player,pos.east(),s):null;
-        place(helper,player,pos,"energy_converter/"+s.id());
+        place(helper,player,pos,"energy_converter/"+s.id(),acquired);
         require(helper.getLevel().getBlockEntity(pos) instanceof EnergyConverterBlockEntity,"registered actual engine missing "+s.id());
         var engine=(EnergyConverterBlockEntity)helper.getLevel().getBlockEntity(pos);
         require(engine.getBlockState().getValue(BlockStateProperties.FACING)==Direction.DOWN
-            &&engine.inputRecommended()==s.input(),"actual engine orientation/rate incorrect "+s.id());
+            &&engine.inputRecommended()==s.input()
+            &&((EnergyConverterBlock)engine.getBlockState().getBlock()).entry().legacyId()==s.id(),
+            "actual engine orientation/rate/identity incorrect "+s.id());
         return new Host(s,pos,engine,sink,other);
     }
 
@@ -333,9 +348,14 @@ public final class B03ElectricEnginePaidRuntimeDiagnosticGameTests {
     }
 
     private static void place(GameTestHelper helper,ServerPlayer player,BlockPos pos,String path) {
+        place(helper,player,pos,path,null);
+    }
+
+    private static void place(GameTestHelper helper,ServerPlayer player,BlockPos pos,String path,ItemStack acquired) {
         var key=ResourceLocation.parse("gt6modern:machine/"+path);var item=BuiltInRegistries.ITEM.get(key);
         require(item instanceof BlockItem&&BuiltInRegistries.ITEM.getKey(item).equals(key),"registered supplied item missing "+key);
-        var block=(BlockItem)item;var stack=new ItemStack(item);
+        var block=(BlockItem)item;var stack=acquired==null?new ItemStack(item):acquired;
+        require(stack.is(item)&&stack.getCount()==1,"actual earned/supplied stack identity "+key);
         helper.getLevel().setBlockAndUpdate(pos,Blocks.AIR.defaultBlockState());
         player.setPos(pos.getCenter().add(0,0,2));player.setYRot(0);
         player.setItemInHand(InteractionHand.MAIN_HAND,stack);
@@ -343,7 +363,9 @@ public final class B03ElectricEnginePaidRuntimeDiagnosticGameTests {
         var context=new BlockPlaceContext(player,InteractionHand.MAIN_HAND,stack,hit);
         require(block.place(context).consumesAction()&&player.getMainHandItem().isEmpty()
             &&helper.getLevel().getBlockState(pos).is(block.getBlock()),"actual supplied survival item did not place/spend "+key);
-        System.out.println("B03_ENGINE_PLACEMENT path="+path+" itemBefore=1 itemAfter="+player.getMainHandItem().getCount());
+        if(acquired!=null)require(acquired.isEmpty(),"actual earned item not spent "+key);
+        System.out.println("B03_ENGINE_PLACEMENT path="+path+" earned="+(acquired!=null)
+            +" itemBefore=1 itemAfter="+player.getMainHandItem().getCount());
     }
 
     private static void pay(GameTestHelper helper,Host h,long size,List<String> issues) {

@@ -1,0 +1,55 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "C": {
+      "ingredient": [
+        {
+          "item": "gt6modern:transport/electric_wire/28351"
+        },
+        {
+          "item": "gt6modern:transport/electric_wire/28401"
+        }
+      ]
+    },
+    "I": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:steel_magnetic"
+        },
+        "items": "gt6modern:form_stick_long"
+      }
+    },
+    "P": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:aluminium"
+        },
+        "items": "gt6modern:form_plate_triple"
+      }
+    },
+    "h": {
+      "tool": "craftingToolHardHammer"
+    },
+    "w": {
+      "tool": "craftingToolWrench"
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "PhP",
+    "CIC",
+    "PwP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:machine/energy_converter/10012"
+  },
+  "source": {
+    "legacyLines": "834",
+    "legacyPath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
+    "legacySymbol": "MultiTileEntityEngineElectric",
+    "sourceEntryKey": "source/src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java#L834#MultiTileEntityEngineElectric@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}

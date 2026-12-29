@@ -43,6 +43,15 @@ public final class B03ThermoelectricCoolerPaidRuntimeDiagnosticGameTests {
     @GameTest(template=TEMPLATE,timeoutTicks=200)
     public void thermoelectricCoolersFiveTiersPayTwinThermalPacketCountsAndSides(GameTestHelper helper) {
         var player=B03SolidMetalBurningBoxAcquisitionGameTests.player(helper);
+        verifyFiveCoolersPayTwinThermalOutputs(helper,player,List.of());
+    }
+
+    static void verifyAcquiredCoolersPayTwinThermalOutputs(GameTestHelper helper,ServerPlayer player,List<ItemStack> acquired) {
+        require(acquired.size()==SOURCES.size(),"five actually earned Cooler stacks");
+        verifyFiveCoolersPayTwinThermalOutputs(helper,player,acquired);
+    }
+
+    private static void verifyFiveCoolersPayTwinThermalOutputs(GameTestHelper helper,ServerPlayer player,List<ItemStack> acquired) {
         var paid=new ArrayList<Host>();var wrong=new ArrayList<Host>();
         var coldControls=new ArrayList<MachineBlockEntity>();var heatControls=new ArrayList<MachineBlockEntity>();
         var issues=new ArrayList<String>();
@@ -50,7 +59,7 @@ public final class B03ThermoelectricCoolerPaidRuntimeDiagnosticGameTests {
             var source=SOURCES.get(i);int z=2+i*3;
             coldControls.add(freezer(helper,player,at(helper,1,3,z),source));
             heatControls.add(boiler(helper,player,at(helper,3,3,z)));
-            paid.add(horizontal(helper,player,at(helper,7,3,z),source,true,true));
+            paid.add(horizontal(helper,player,at(helper,7,3,z),source,true,true,acquired.isEmpty()?null:acquired.get(i)));
             wrong.add(horizontal(helper,player,at(helper,12,3,z),source,false,false));
         }
         helper.startSequence().thenIdle(4).thenExecute(()->{
@@ -267,17 +276,21 @@ public final class B03ThermoelectricCoolerPaidRuntimeDiagnosticGameTests {
         return new Host(h.source(),h.pos(),placed,h.front(),h.back());
     }
     private static Host horizontal(GameTestHelper helper,ServerPlayer player,BlockPos p,Source s,boolean front,boolean back){
+        return horizontal(helper,player,p,s,front,back,null);
+    }
+    private static Host horizontal(GameTestHelper helper,ServerPlayer player,BlockPos p,Source s,boolean front,boolean back,ItemStack acquired){
         MachineBlockEntity freezer=front?freezer(helper,player,p.east(),s):null;
         if(!front)helper.getLevel().setBlockAndUpdate(p.east(),Blocks.STONE.defaultBlockState());
         MachineBlockEntity boiler=back?boiler(helper,player,p.west()):null;
-        place(helper,player,p,"energy_converter/"+s.id(),p.east(),Direction.WEST,90);
+        place(helper,player,p,"energy_converter/"+s.id(),p.east(),Direction.WEST,90,acquired);
         return converter(helper,p,s,Direction.EAST,freezer,boiler);
     }
     private static Host converter(GameTestHelper helper,BlockPos p,Source s,Direction facing,MachineBlockEntity front,MachineBlockEntity back){
         require(helper.getLevel().getBlockEntity(p) instanceof EnergyConverterBlockEntity,"actual registered cooler "+s.id());
         var cooler=(EnergyConverterBlockEntity)helper.getLevel().getBlockEntity(p);
-        require(cooler.getBlockState().getValue(BlockStateProperties.FACING)==facing&&cooler.inputRecommended()==s.input(),
-            "actual cooler direction/rate "+s.id());
+        require(cooler.getBlockState().getValue(BlockStateProperties.FACING)==facing&&cooler.inputRecommended()==s.input()
+            &&((EnergyConverterBlock)cooler.getBlockState().getBlock()).entry().legacyId()==s.id(),
+            "actual cooler direction/rate/identity "+s.id());
         return new Host(s,p,cooler,front,back);
     }
     private static MachineBlockEntity freezer(GameTestHelper h,ServerPlayer p,BlockPos pos,Source s){
@@ -304,16 +317,21 @@ public final class B03ThermoelectricCoolerPaidRuntimeDiagnosticGameTests {
         require(host.entry().legacyId()==1202&&host.survivalSteam()!=null&&host.survivalSteam().boiler!=null,"actual boiler identity");return host;
     }
     private static void place(GameTestHelper h,ServerPlayer p,BlockPos pos,String path,BlockPos support,Direction clicked,float yaw){
+        place(h,p,pos,path,support,clicked,yaw,null);
+    }
+    private static void place(GameTestHelper h,ServerPlayer p,BlockPos pos,String path,BlockPos support,Direction clicked,float yaw,ItemStack acquired){
         var key=ResourceLocation.parse("gt6modern:machine/"+path);var item=BuiltInRegistries.ITEM.get(key);
         require(item instanceof BlockItem&&BuiltInRegistries.ITEM.getKey(item).equals(key),"actual supplied registered item "+key);
-        var block=(BlockItem)item;var stack=new ItemStack(item);
+        var block=(BlockItem)item;var stack=acquired==null?new ItemStack(item):acquired;
+        require(stack.is(item)&&stack.getCount()==1,"actual earned/supplied stack identity "+key);
         h.getLevel().setBlockAndUpdate(pos,Blocks.AIR.defaultBlockState());
         p.setPos(pos.getCenter().add(0,0,2));p.setYRot(yaw);p.setItemInHand(InteractionHand.MAIN_HAND,stack);
         var point=Vec3.atCenterOf(support).add(clicked.getStepX()*.5,clicked.getStepY()*.5,clicked.getStepZ()*.5);
         var hit=new BlockHitResult(point,clicked,support,false);
         require(block.place(new BlockPlaceContext(p,InteractionHand.MAIN_HAND,stack,hit)).consumesAction()
             &&p.getMainHandItem().isEmpty()&&h.getLevel().getBlockState(pos).is(block.getBlock()),"actual supplied item place/spend "+key);
-        System.out.println("B03_COOLER_PLACEMENT "+path+" before=1 remaining="+p.getMainHandItem().getCount());
+        if(acquired!=null)require(acquired.isEmpty(),"actual earned item not spent "+key);
+        System.out.println("B03_COOLER_PLACEMENT "+path+" earned="+(acquired!=null)+" before=1 remaining="+p.getMainHandItem().getCount());
     }
     private static void pay(GameTestHelper h,Host host,long size,Direction side,List<String> issues){
         long before=host.cooler().storageEnergy();long actual=receive(h,host,side,new EnergyPacket(StarterEnergyTypes.ELECTRICITY,size,1),false);
