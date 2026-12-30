@@ -5,7 +5,9 @@ labels: ["bug"]
 body:
   - type: markdown
     attributes:
-      value: "Please search existing issues first. Do not include secrets, tokens or private server addresses."
+      value: |
+        Search existing issues first. Share a minimal reproduction. Redact tokens, player IDs, private paths and server addresses in logs and screenshots. Report vulnerabilities privately.
+        [Contributing](https://github.com/gt6-modern/gt6-modern/blob/main/CONTRIBUTING.md) · [Support](https://github.com/gt6-modern/gt6-modern/blob/main/SUPPORT.md)
 
   - type: textarea
     id: reproduction

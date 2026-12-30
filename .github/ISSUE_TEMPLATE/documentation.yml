@@ -5,7 +5,9 @@ labels: ["documentation"]
 body:
   - type: markdown
     attributes:
-      value: "Please search existing issues first. Documentation lives under docs/; see docs/README.md."
+      value: |
+        Search existing issues and check docs/README.md first. Link the relevant version and evidence. Redact screenshots and examples before posting.
+        [Contributing](https://github.com/gt6-modern/gt6-modern/blob/main/CONTRIBUTING.md) · [Support](https://github.com/gt6-modern/gt6-modern/blob/main/SUPPORT.md)
 
   - type: input
     id: location
