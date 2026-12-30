@@ -1,0 +1,34 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "M": {
+      "ingredient": {
+        "item": "gt6modern:machine/energy_converter/10047"
+      }
+    },
+    "W": {
+      "ingredient": {
+        "item": "gt6modern:transport/electric_cable/28419"
+      }
+    },
+    "x": {
+      "tool": "craftingToolWireCutter"
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "WMW",
+    "MxM",
+    "WMW"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:machine/energy_converter/10067"
+  },
+  "source": {
+    "legacyLines": "912",
+    "legacyPath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
+    "legacySymbol": "MultiTileEntityLongDistanceTransformer",
+    "sourceEntryKey": "source/src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java#L912#MultiTileEntityLongDistanceTransformer@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}
