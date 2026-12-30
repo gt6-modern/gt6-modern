@@ -30,7 +30,7 @@ class B02SmelterFluidBoundarySourceParityTest {
         }
         var rotations=compact(Files.readString(legacy("gregapi/data/CS.java")));
         assertTrue(rotations.contains("FACING_ROTATIONS={{0,1,2,3,4,5,6,6},{0,1,2,3,4,5,6,6},"
-            +"{0,1,3,5,4,2,6,6},{0,1,5,3,2,4,6,6},{0,1,2,4,3,5,6,6},{0,1,4,2,5,3,6,6}}"));
+            +"{0,1,3,5,4,2,6,6},{0,1,5,3,2,4,6,6},{0,1,2,4,3,5,6,6},{0,1,4,2,5,3,6,6},{0,1,2,3,4,5,6,6},{0,1,2,3,4,5,6,6}}"));
         var rm=Files.readAllLines(legacy("gregapi/data/RM.java")).stream()
             .map(B02SmelterFluidBoundarySourceParityTest::compact).filter(s->s.startsWith(",Smelter=newRecipeMap")).findFirst().orElseThrow();
         assertTrue(rm.contains("/*IN-OUT-MIN-FLUID=*/1,1,0"),"one source fluid input and output shape");
@@ -41,9 +41,9 @@ class B02SmelterFluidBoundarySourceParityTest {
         assertTrue(host.contains("checkRecipe(!mStopped,T)==FOUND_AND_SUCCESSFULLY_USED_RECIPE"));
         var td=Files.readAllLines(legacy("gregapi/data/TD.java"));
         assertTrue(td.stream().map(B02SmelterFluidBoundarySourceParityTest::compact)
-            .anyMatch(s->s.contains("ALL_SIZE_IRRELEVANT=newArrayListNoNulls")&&s.contains(",HU,")));
+            .anyMatch(s->s.contains("ALL_SIZE_IRRELEVANT=newArrayListNoNulls<>")&&s.contains(",HU,")));
         assertTrue(td.stream().map(B02SmelterFluidBoundarySourceParityTest::compact)
-            .anyMatch(s->s.contains("ALL_NEGATIVE_ALLOWED=newArrayListNoNulls")&&!s.contains(",HU,")));
+            .anyMatch(s->s.contains("ALL_NEGATIVE_ALLOWED=newArrayListNoNulls<>")&&!s.contains(",HU,")));
         var root=compact(Files.readString(legacy("gregapi/tileentity/base/TileEntityBase01Root.java")));
         assertTrue(root.contains("TD.Energy.ALL_SIZE_IRRELEVANT.contains(aEnergyType)||Math.abs(aSize)>=getEnergySizeInputMin(aEnergyType,aSide)"));
     }
