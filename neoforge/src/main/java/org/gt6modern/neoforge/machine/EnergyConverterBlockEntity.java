@@ -72,6 +72,8 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
     private final boolean electricDynamo;
     private final boolean electricMotor;
     private final boolean electricTransformer;
+    private final boolean longDistanceEndpoint;
+    private LongDistanceEndpointLegacyEscrow longDistanceLegacyEscrow;
     private boolean signedNegativeInput;
     private boolean motorReversed;
     private boolean transformerReversed;
@@ -104,6 +106,8 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
         electricDynamo = isElectricDynamo(entry);
         electricMotor = isElectricMotor(entry);
         electricTransformer = isElectricTransformer(entry);
+        longDistanceEndpoint = isLongDistanceEndpoint(entry);
+        longDistanceLegacyEscrow = longDistanceEndpoint ? LongDistanceEndpointLegacyEscrow.empty(machineId()) : null;
         if (params == null) {
             throw new IllegalArgumentException("not a packet-to-packet converter: " + entry.legacyClass()
                 + " " + entry.legacyId());
@@ -148,6 +152,11 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
     private static boolean isElectricMotor(MachineCatalogEntry entry) {
         return entry.legacyClass().equals("MultiTileEntityMotorElectric")
             && entry.legacyId() >= 10021 && entry.legacyId() <= 10025;
+    }
+
+    private static boolean isLongDistanceEndpoint(MachineCatalogEntry entry) {
+        return entry.legacyId() >= 10064 && entry.legacyId() <= 10068
+            && entry.legacyClass().equals("MultiTileEntityLongDistanceTransformer");
     }
 
     private static boolean isElectricTransformer(MachineCatalogEntry entry) {
@@ -348,6 +357,11 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
                 && (side == facing && StarterEnergyTypes.CRYO.equals(type)
                     || side == facing.getOpposite() && StarterEnergyTypes.HEAT.equals(type));
         }
+        if (longDistanceEndpoint) {
+            // Pinned LongDistance isOutput: source BACK alone advertises EU.
+            return side == facing.getOpposite() && StarterEnergyTypes.ELECTRICITY.equals(type)
+                && connectionAllowed(side);
+        }
         return side != null && params.outType().equals(type)
             && (side == facing || bipolarMagnet && side == facing.getOpposite())
             && connectionAllowed(side);
@@ -362,7 +376,9 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
     }
 
     public long storageCapacity() {
-        return params.inRec() * 2;
+        // LongDistance is a relay, not a local capacitor. The inert old-world
+        // compatibility payload is deliberately not exposed as active EU.
+        return longDistanceEndpoint ? 0 : params.inRec() * 2;
     }
 
     /**
@@ -374,6 +390,24 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
      */
     public Gt6EnergyHandler nativeEnergyHandler(Direction side) {
         Direction facing = getBlockState().getValue(BlockStateProperties.FACING);
+        if (longDistanceEndpoint) {
+            // Theoretical source FRONT only. No validated linked graph exists
+            // in this scoped endpoint implementation, so even a previously
+            // obtained legal handler cannot accept or store a local packet.
+            if (side != facing || !connectionAllowed(side)) return null;
+            return new Gt6EnergyHandler() {
+                @Override public EnergyTypeId energyType() {
+                    return StarterEnergyTypes.ELECTRICITY;
+                }
+
+                @Override public EnergyReception receive(EnergyPacket packet, boolean simulate) {
+                    // A future true relay must revalidate the current face,
+                    // stopped state and loaded matching target before forwarding.
+                    // There is deliberately no fallback to generic converter storage.
+                    return new EnergyReception(0, 0, false);
+                }
+            };
+        }
         if ((electricEngine || electricDynamo) && side != facing.getOpposite()) return null;
         if (thermoelectricCooler && (side == null || side.getAxis() == facing.getAxis())) return null;
         if (side != null && !connectionAllowed(side)) return null;
@@ -448,6 +482,9 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
         if (level.isClientSide) return;
         converter.refreshAttachmentHostState(level, pos);
         converter.refreshMachineControl();
+        // LongDistance has no local conversion pass. The old paid escrow
+        // remains inert, and the separate linked graph is not implemented here.
+        if (converter.longDistanceEndpoint) return;
         if (converter.electricEngine) {
             converter.tickElectricEngine(level, pos, blockState.getValue(BlockStateProperties.FACING));
             return;
@@ -561,6 +598,7 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
         data.putBoolean("stopped", stopped);
         data.putInt("overload_strikes", overloadStrikes);
         data.putLong("total_emitted", totalEmittedUnits);
+        if (longDistanceEndpoint) data.put(LongDistanceEndpointLegacyEscrow.KEY,longDistanceLegacyEscrow.save());
         if (electricMotor) data.putBoolean("motor_reversed", motorReversed);
         if (electricTransformer) data.putBoolean("transformer_reversed", transformerReversed);
         if (electricHeater) data.putLong("heater_activity_history", heaterActivityHistory);
@@ -597,10 +635,26 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
                     LOGGER.warn("Discarding unrecognised energy converter payload at {} for {}", worldPosition, machineId());
                     return;
                 }
+                LongDistanceEndpointLegacyEscrow checkedEscrow = null;
+                if (longDistanceEndpoint) {
+                    checkedEscrow = LongDistanceEndpointLegacyEscrow.fromConverter(raw,machineId()).orElse(null);
+                    if (checkedEscrow == null) {
+                        LOGGER.warn("Rejecting malformed Long Distance endpoint escrow at {} for {}",worldPosition,machineId());
+                        return;
+                    }
+                }
                 // Validated own payload: only now may super's cover load commit.
                 super.loadAdditional(tag, registries);
                 // Stage validated locals, then commit atomically.
-                storage = Math.min(parsed.storage, storageCapacity());
+                if (longDistanceEndpoint) {
+                    storage = 0;
+                    longDistanceLegacyEscrow = checkedEscrow;
+                    if (!raw.contains(LongDistanceEndpointLegacyEscrow.KEY) && checkedEscrow.magnitude() != 0) {
+                        LOGGER.info("Preserved inert Long Distance old-world data at {} for {}: {} EU (not spendable)",
+                            worldPosition,machineId(),checkedEscrow.magnitude());
+                        setChanged();
+                    }
+                } else storage = Math.min(parsed.storage, storageCapacity());
                 mode = parsed.mode;
                 stopped = parsed.stopped;
                 overloadStrikes = parsed.overloadStrikes;
@@ -620,13 +674,20 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
             }
             if (tag.contains(LegacyMachineEnergyData.ROOT)) {
                 LegacyMachineEnergyData legacy = LegacyMachineEnergyData.parse(
-                    tag, machineId(), params.inType(), storageCapacity());
+                    tag, machineId(), params.inType(), longDistanceEndpoint ? Long.MAX_VALUE : storageCapacity());
                 if (legacy.valid()) {
                     super.loadAdditional(tag, registries);
                     if (legacy.machine() != null) {
                         loadLegacyCovers(legacy.machine());
                     }
-                    storage = legacy.energy();
+                    if (longDistanceEndpoint) {
+                        storage = 0;
+                        longDistanceLegacyEscrow = LongDistanceEndpointLegacyEscrow.fromValidatedGeneric(machineId(),legacy.energy());
+                        if (longDistanceLegacyEscrow.magnitude() != 0) {
+                            LOGGER.info("Preserved inert Long Distance imported machine data at {} for {}: {} EU (not spendable)",
+                                worldPosition,machineId(),longDistanceLegacyEscrow.magnitude());
+                        }
+                    } else storage = legacy.energy();
                     mode = 0;
                     stopped = false;
                     overloadStrikes = 0;
