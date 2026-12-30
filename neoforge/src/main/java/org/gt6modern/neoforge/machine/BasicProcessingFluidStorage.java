@@ -8,6 +8,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.function.Function;
+import java.util.function.ToLongFunction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -33,6 +34,8 @@ public final class BasicProcessingFluidStorage {
     private static final String AMOUNT = "amount_mb";
 
     private final int tankCapacity;
+    private final int adjustableInputBase;
+    private final ToLongFunction<FluidId> maxInputAmount;
     private final Function<FluidStack, Optional<FluidVolume>> inputAdapter;
     private final Function<FluidVolume, FluidStack> outputAdapter;
     private final Runnable changeListener;
@@ -59,13 +62,37 @@ public final class BasicProcessingFluidStorage {
         Function<FluidVolume, FluidStack> outputAdapter,
         Runnable changeListener
     ) {
+        this(tankCapacity, inputAdapter, outputAdapter, changeListener, 0, ignored -> 0L);
+    }
+
+    // Canner only: inputs adjust to source map capacity; outputs and valid old saves keep int-max.
+    BasicProcessingFluidStorage(
+        int tankCapacity,
+        Function<FluidStack, Optional<FluidVolume>> inputAdapter,
+        Function<FluidVolume, FluidStack> outputAdapter,
+        Runnable changeListener,
+        int adjustableInputBase,
+        ToLongFunction<FluidId> maxInputAmount
+    ) {
         if (tankCapacity <= 0) {
             throw new IllegalArgumentException("Tank capacity must be positive");
         }
+        if (adjustableInputBase < 0 || adjustableInputBase > tankCapacity) {
+            throw new IllegalArgumentException("Invalid adjustable fluid input capacity");
+        }
         this.tankCapacity = tankCapacity;
+        this.adjustableInputBase = adjustableInputBase;
+        this.maxInputAmount = Objects.requireNonNull(maxInputAmount, "maxInputAmount");
         this.inputAdapter = Objects.requireNonNull(inputAdapter, "inputAdapter");
         this.outputAdapter = Objects.requireNonNull(outputAdapter, "outputAdapter");
         this.changeListener = Objects.requireNonNull(changeListener, "changeListener");
+    }
+
+    private int adjustableCapacity(FluidStack tank, long individualMapAmount) {
+        if (adjustableInputBase == 0) return tankCapacity;
+        int doubled = individualMapAmount > Integer.MAX_VALUE / 2L
+            ? Integer.MAX_VALUE : (int) (Math.max(0L, individualMapAmount) * 2L);
+        return Math.max(Math.max(adjustableInputBase, tank.getAmount()), doubled);
     }
 
     public IFluidHandler inputView() {
@@ -400,8 +427,12 @@ public final class BasicProcessingFluidStorage {
 
         @Override
         public int getTankCapacity(int tank) {
-            requireTank(tank);
-            return tankCapacity;
+            FluidStack stored = tanks[requireTank(tank)];
+            if (!allowFill || adjustableInputBase == 0) return tankCapacity;
+            if (stored.isEmpty()) return adjustableInputBase;
+            long amount = inputAdapter.apply(stored)
+                .map(volume -> maxInputAmount.applyAsLong(volume.fluidId())).orElse(0L);
+            return adjustableCapacity(stored, amount);
         }
 
         @Override
@@ -412,16 +443,17 @@ public final class BasicProcessingFluidStorage {
 
         @Override
         public int fill(FluidStack resource, FluidAction action) {
-            if (!allowFill || resource.isEmpty() || inputAdapter.apply(resource).isEmpty()) {
-                return 0;
-            }
+            if (!allowFill || resource.isEmpty()) return 0;
+            var offered = inputAdapter.apply(resource);
+            if (offered.isEmpty()) return 0;
+            long amount = adjustableInputBase == 0 ? 0L : maxInputAmount.applyAsLong(offered.orElseThrow().fluidId());
             FluidStack[] planned = copyTanks(tanks);
             int remaining = resource.getAmount();
             for (FluidStack tank : planned) {
                 if (tank.isEmpty() || !FluidStack.isSameFluidSameComponents(tank, resource)) {
                     continue;
                 }
-                int inserted = Math.min(remaining, tankCapacity - tank.getAmount());
+                int inserted = Math.min(remaining, adjustableCapacity(tank, amount) - tank.getAmount());
                 tank.grow(inserted);
                 remaining -= inserted;
             }
@@ -429,7 +461,7 @@ public final class BasicProcessingFluidStorage {
                 if (!planned[index].isEmpty()) {
                     continue;
                 }
-                int inserted = Math.min(remaining, tankCapacity);
+                int inserted = Math.min(remaining, adjustableCapacity(planned[index], amount));
                 planned[index] = resource.copyWithAmount(inserted);
                 remaining -= inserted;
             }
