@@ -855,8 +855,17 @@ public final class B02ToolManufacturingRecipeProvider implements DataProvider {
         iridiumKeys.add("w", tool("craftingToolWrench"));
         iridium.add("key", iridiumKeys);
         iridium.add("result", result("gt6modern:machine/tool_machine/1039"));
+        var tahfc = shaped("src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java", 288,
+            "MultiTileEntitySmeltery", List.of("PhP", "PwP", "PPP"), false);
+        var tahfcKeys = new JsonObject();
+        tahfcKeys.add("P", material("tantalum_hafnium_carbide", "plate"));
+        tahfcKeys.add("h", tool("craftingToolHardHammer"));
+        tahfcKeys.add("w", tool("craftingToolWrench"));
+        tahfc.add("key", tahfcKeys);
+        tahfc.add("result", result("gt6modern:machine/tool_machine/1043"));
         return CompletableFuture.allOf(save(cache, "quartz_inner_crucible_1018", quartz),
-            save(cache, "iridium_inner_crucible_1039", iridium));
+            save(cache, "iridium_inner_crucible_1039", iridium),
+            save(cache, "tantalum_hafnium_carbide_inner_crucible_1043", tahfc));
     }
 
     private CompletableFuture<?> lvNanofabRecipe(CachedOutput cache) {
