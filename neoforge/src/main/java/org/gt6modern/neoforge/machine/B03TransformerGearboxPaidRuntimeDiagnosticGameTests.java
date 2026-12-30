@@ -54,7 +54,7 @@ public final class B03TransformerGearboxPaidRuntimeDiagnosticGameTests {
         int sign(){return host.basicProcessing().energyBuffer().lastSign();}
         long capacity(){return host.basicProcessing().energyBuffer().capacity();}
     }
-    private record Route(EnergyConverterBlockEntity host,Receiver sink,Receiver opposite,int sign,boolean reverse,boolean partial) {}
+    private record Route(EnergyConverterBlockEntity host,Receiver sink,Receiver opposite,Direction front,int sign,boolean reverse,boolean partial) {}
     private record Observation(long simulated,long simulationStored,long actual,long held) {}
     private static final class Run {
         final List<String> issues=new ArrayList<>(),blocked=new ArrayList<>(),modernIssues=new ArrayList<>();
@@ -99,23 +99,25 @@ public final class B03TransformerGearboxPaidRuntimeDiagnosticGameTests {
         probes.add(new Probe(host(h,actor,grid(h,n,4),row),null,ru(row.high(),1),false,"modern-unsided"));
         var toolHost=host(h,actor,at(h,6,28,6),row);
         var knownTransformer=converter(h,actor,at(h,10,28,6),10040);
-        var normalRoutes=new ArrayList<Route>();var reverseRoutes=new ArrayList<Route>();
+        var normalRoutes=new ArrayList<Route>();var reverseRoutes=new ArrayList<Route>();var modernRoutes=new ArrayList<Route>();
         Receiver forwardControl=null,reverseControl=null,forwardPartialControl=null,reversePartialControl=null;
         try {
             if(mixerId(row.low())!=0) {
-                forwardControl=receiver(h,actor,at(h,10,16,10),FRONT,row.low());
-                forwardPartialControl=receiver(h,actor,at(h,14,16,10),FRONT,row.low());
+                forwardControl=receiver(h,actor,at(h,10,16,10),BACK,row.low());
+                forwardPartialControl=receiver(h,actor,at(h,14,16,10),BACK,row.low());
                 normalRoutes.add(route(h,actor,at(h,2,16,2),row,1,false,false));
                 normalRoutes.add(route(h,actor,at(h,6,16,2),row,-1,false,false));
                 normalRoutes.add(route(h,actor,at(h,2,16,10),row,1,false,true));
+                modernRoutes.add(modernWrongRoute(h,actor,at(h,2,16,6),row,1));
+                modernRoutes.add(modernWrongRoute(h,actor,at(h,6,16,6),row,-1));
             } else r.block("normal signed four-packet receiver not independently registered/calibrated for Q="+row.low());
         } catch(GameTestAssertException e) {
-            r.block("normal independent receiver fixture: "+e.getMessage());normalRoutes.clear();forwardControl=null;forwardPartialControl=null;
+            r.block("normal independent receiver fixture: "+e.getMessage());normalRoutes.clear();modernRoutes.clear();forwardControl=null;forwardPartialControl=null;
         }
         try {
             if(mixerId(row.high())!=0) {
-                reverseControl=receiver(h,actor,at(h,10,28,10),FRONT,row.high());
-                reversePartialControl=receiver(h,actor,at(h,14,28,10),FRONT,row.high());
+                reverseControl=receiver(h,actor,at(h,10,28,10),BACK,row.high());
+                reversePartialControl=receiver(h,actor,at(h,14,28,10),BACK,row.high());
                 reverseRoutes.add(route(h,actor,at(h,2,28,2),row,1,true,false));
                 reverseRoutes.add(route(h,actor,at(h,6,28,2),row,-1,true,false));
                 reverseRoutes.add(route(h,actor,at(h,2,28,10),row,1,true,true));
@@ -179,13 +181,18 @@ public final class B03TransformerGearboxPaidRuntimeDiagnosticGameTests {
             if(normalReady[0])for(var route:normalRoutes){
                 long initial=route.partial()?route.sink().capacity()-row.low():0;
                 if(route.sink().units()!=initial||route.opposite().units()!=0){r.block("normal target baseline not retained "+route.sign()+"/"+route.partial());continue;}
-                var x=offer(h,route.host(),FRONT,ru(route.sign()*row.high(),1));
+                verifyFaces(route.host(),false,r,"normal-output");
+                var x=offer(h,route.host(),route.front(),ru(route.sign()*row.high(),1));
                 r.observe(x.simulated()==1&&x.simulationStored()==0&&x.actual()==1&&x.held()==row.high(),"normal output route source FRONT payment");
                 if(x.actual()==1&&x.held()==row.high())normalPaidRoutes.add(route);
-                else if(!route.partial()){
-                    // Source-invalid old BACK payment is an explicitly different observation. It
-                    // can expose current erroneous output, never establish a source-correct path.
-                    var alt=offer(h,route.host(),BACK,ru(route.sign()*row.high(),1));
+            }
+            if(normalReady[0])for(var route:modernRoutes){
+                // This separate target faces UP so its actual modern wrong FRONT emission can reach
+                // the independently calibrated Mixer DOWN port. This is never a source-normal route.
+                var legal=port(h,route.host().getBlockPos(),route.front());
+                long probe=legal==null?0:legal.receive(ru(route.sign()*row.high(),1),true).acceptedPackets();
+                if(probe==0&&route.host().storageEnergy()==0&&route.sink().units()==0) {
+                    var alt=offer(h,route.host(),route.front().getOpposite(),ru(route.sign()*row.high(),1));
                     if(alt.actual()==1&&alt.held()==row.high())modernPaidRoutes.add(route);
                 }
             }
@@ -196,7 +203,7 @@ public final class B03TransformerGearboxPaidRuntimeDiagnosticGameTests {
                 if(route.sink().units()!=initial||route.opposite().units()!=0){r.block("reverse target baseline not retained");continue;}
                 if(!toggle(h,actor,route.host(),row,r,"reverse-route")){r.block("reverse target route unavailable after real tool");continue;}
                 verifyFaces(route.host(),true,r,"reverse");
-                var x=offer(h,route.host(),BACK,ru(route.sign()*row.low(),4));
+                var x=offer(h,route.host(),route.front().getOpposite(),ru(route.sign()*row.low(),4));
                 r.observe(x.simulated()==4&&x.simulationStored()==0&&x.actual()==4&&x.held()==row.high(),"reverse four Q same pre-conversion callback");
                 if(x.actual()==4&&x.held()==row.high())reversePaidRoutes.add(route);
             }
@@ -205,8 +212,8 @@ public final class B03TransformerGearboxPaidRuntimeDiagnosticGameTests {
             for(var route:normalPaidRoutes)verifyOutput(row,route,r);
             for(var route:reversePaidRoutes)verifyOutput(row,route,r);
             for(var route:modernPaidRoutes)System.out.println("B03_GEARBOX_MODERN_ILLEGAL_BACK id="+row.id()+" inputSign="+route.sign()
-                +" actualSourceBackReceiver="+route.sink().units()+" actualWrongFrontReceiver="+route.opposite().units()
-                +" wrongFrontSign="+route.opposite().sign()+" stored="+route.host().storageEnergy()+" emitted="+route.host().totalEmittedUnits());
+                +" actualSourceBackIneligibleReceiver="+route.opposite().units()+" actualWrongFrontEligibleReceiver="+route.sink().units()
+                +" wrongFrontSign="+route.sink().sign()+" stored="+route.host().storageEnergy()+" emitted="+route.host().totalEmittedUnits());
         }).thenIdle(2).thenExecute(()->{
             for(var p:paidProbes)r.observe(p.host().storageEnergy()==0&&p.host().totalEmittedUnits()==0,"later no-receiver repeat "+p.label());
             for(var route:normalPaidRoutes)verifyNoRepeat(row,route,r);
@@ -228,7 +235,8 @@ public final class B03TransformerGearboxPaidRuntimeDiagnosticGameTests {
     }
 
     private static void verifyFaces(EnergyConverterBlockEntity host,boolean reversed,Run r,String label) {
-        Direction output=reversed?FRONT:BACK;
+        Direction front=host.getBlockState().getValue(BlockStateProperties.FACING);
+        Direction output=reversed?front:front.getOpposite();
         for(var side:Direction.values()){
             boolean actual=host.emitsEnergyTo(StarterEnergyTypes.KINETIC_ROTATION,side);
             r.observe(actual==(side==output),label+" source output face "+side);
@@ -246,7 +254,7 @@ public final class B03TransformerGearboxPaidRuntimeDiagnosticGameTests {
         if(correct&&!route.partial()){if(route.reverse())r.reverseSignedMagnitudeObserved++;else r.normalSignedMagnitudeObserved++;}
         System.out.println("B03_GEARBOX_OUTPUT id="+row.id()+" reversed="+route.reverse()+" partial="+route.partial()+" sign="+route.sign()
             +" baseline="+baseline+" actualReceiverDelta="+(route.sink().units()-baseline)+" actualSign="+route.sink().sign()
-            +" oppositeStored="+route.opposite().units()+" actualEmitted="+route.host().totalEmittedUnits()+" sourceStored="+route.host().storageEnergy());
+            +" oppositeIneligibleStored="+route.opposite().units()+" actualEmitted="+route.host().totalEmittedUnits()+" sourceStored="+route.host().storageEnergy());
     }
     private static void verifyNoRepeat(Row row,Route route,Run r){
         long baseline=route.partial()?route.sink().capacity()-(route.reverse()?row.high()/2:row.low()):0;
@@ -344,12 +352,13 @@ public final class B03TransformerGearboxPaidRuntimeDiagnosticGameTests {
     }
     private static boolean toggle(GameTestHelper h,ServerPlayer actor,EnergyConverterBlockEntity host,Row row,Run r,String label){
         var wrench=tool("monkey_wrench");long before=host.storageEnergy(),emitted=host.totalEmittedUnits();
-        boolean oldFront=host.emitsEnergyTo(StarterEnergyTypes.KINETIC_ROTATION,FRONT),oldBack=host.emitsEnergyTo(StarterEnergyTypes.KINETIC_ROTATION,BACK);
+        Direction front=host.getBlockState().getValue(BlockStateProperties.FACING);
+        boolean oldFront=host.emitsEnergyTo(StarterEnergyTypes.KINETIC_ROTATION,front),oldBack=host.emitsEnergyTo(StarterEnergyTypes.KINETIC_ROTATION,front.getOpposite());
         var action=use(h,actor,host,wrench);
         boolean paid=action.consumesAction()&&damage(wrench)==100&&host.storageEnergy()==0&&host.totalEmittedUnits()==emitted
-            &&host.getBlockState().getValue(BlockStateProperties.FACING)==FRONT;
-        boolean switched=paid&&!oldFront&&oldBack&&host.emitsEnergyTo(StarterEnergyTypes.KINETIC_ROTATION,FRONT)
-            &&!host.emitsEnergyTo(StarterEnergyTypes.KINETIC_ROTATION,BACK);
+            &&host.getBlockState().getValue(BlockStateProperties.FACING)==front;
+        boolean switched=paid&&!oldFront&&oldBack&&host.emitsEnergyTo(StarterEnergyTypes.KINETIC_ROTATION,front)
+            &&!host.emitsEnergyTo(StarterEnergyTypes.KINETIC_ROTATION,front.getOpposite());
         r.observe(switched,"actual paid monkeywrench direction/clear "+label);
         System.out.println("B03_GEARBOX_TOOL id="+row.id()+" label="+label+" result="+action+" wear="+damage(wrench)
             +" priorStored="+before+" actualStored="+host.storageEnergy()+" oldFront="+oldFront+" oldBack="+oldBack+" toolPaid="+paid+" switched="+switched);
@@ -370,33 +379,49 @@ public final class B03TransformerGearboxPaidRuntimeDiagnosticGameTests {
     }
     private static long damage(ItemStack stack){return ToolItemStateAdapter.read(stack).map(ToolItemState::damage).orElse(-1L);}
     private static Route route(GameTestHelper h,ServerPlayer actor,BlockPos pos,Row row,int sign,boolean reverse,boolean partial){
-        var host=host(h,actor,pos,row);Direction output=reverse?FRONT:BACK;
+        // Mixer source energy mask is SBIT_D. Orient normal source FRONT DOWN (BACK UP),
+        // reversed source FRONT UP, so legal output in either mode reaches a real DOWN port.
+        Direction front=reverse?FRONT:BACK;
+        var host=host(h,actor,pos,row,front);
         long rating=reverse?row.high():row.low();
-        var sink=receiver(h,actor,pos.relative(output),output,rating);
-        var wrong=receiver(h,actor,pos.relative(output.getOpposite()),output.getOpposite(),rating);
-        return new Route(host,sink,wrong,sign,reverse,partial);
+        var sink=receiver(h,actor,pos.above(),BACK,rating);
+        var wrong=receiver(h,actor,pos.below(),FRONT,rating);
+        return new Route(host,sink,wrong,front,sign,reverse,partial);
+    }
+    private static Route modernWrongRoute(GameTestHelper h,ServerPlayer actor,BlockPos pos,Row row,int sign){
+        var host=host(h,actor,pos,row,FRONT);
+        var wrongFrontEligible=receiver(h,actor,pos.above(),BACK,row.low());
+        var sourceBackIneligible=receiver(h,actor,pos.below(),FRONT,row.low());
+        return new Route(host,wrongFrontEligible,sourceBackIneligible,FRONT,sign,false,false);
     }
     private static int mixerId(long rating){return rating==32?20181:rating==128?20182:rating==512?20183:rating==2048?20184:0;}
-    private static Receiver receiver(GameTestHelper h,ServerPlayer actor,BlockPos pos,Direction front,long rating){
+    private static Receiver receiver(GameTestHelper h,ServerPlayer actor,BlockPos pos,Direction input,long rating){
         int id=mixerId(rating);fixture(id!=0,"actual registered calibrated RU receiver rating");
-        var block=machine("basic_processing",id);place(h,actor,pos,front,block);
+        var block=machine("basic_processing",id);place(h,actor,pos,input.getOpposite(),block);
         fixture(h.getLevel().getBlockEntity(pos) instanceof MachineBlockEntity,"real receiver block entity");
         var host=(MachineBlockEntity)h.getLevel().getBlockEntity(pos);
         fixture(host.entry().legacyId()==id&&host.basicProcessing()!=null
             &&host.basicProcessing().config().acceptedEnergyType().equals(StarterEnergyTypes.KINETIC_ROTATION)
             &&host.basicProcessing().config().recommendedInputUnits()==rating
             &&host.basicProcessing().energyBuffer().storedUnits()==0,"actual receiver identity/rating/empty buffer");
-        Direction rear=front.getOpposite();fixture(port(h,pos,rear)!=null,"actual physical receiver rear capability");
-        return new Receiver(host,rear,rating);
+        fixture(host.getBlockState().getValue(BlockStateProperties.HORIZONTAL_FACING)==Direction.NORTH,"actual horizontal Mixer facing");
+        fixture((port(h,pos,input)!=null)==(input==BACK),"actual physical Mixer DOWN-only receiver capability "+input);
+        return new Receiver(host,input,rating);
     }
     private static EnergyConverterBlockEntity host(GameTestHelper h,ServerPlayer actor,BlockPos pos,Row row){
-        var host=converter(h,actor,pos,row.id());
+        return host(h,actor,pos,row,FRONT);
+    }
+    private static EnergyConverterBlockEntity host(GameTestHelper h,ServerPlayer actor,BlockPos pos,Row row,Direction front){
+        var host=converter(h,actor,pos,row.id(),front);
         fixture(((EnergyConverterBlock)host.getBlockState().getBlock()).entry().legacyClass().equals("MultiTileEntityTransformerRotation")
             &&host.inputRecommended()==row.high()&&host.storageCapacity()==2*row.high(),"actual source Transformer Gearbox rating/identity");
         return host;
     }
     private static EnergyConverterBlockEntity converter(GameTestHelper h,ServerPlayer actor,BlockPos pos,int id){
-        var block=machine("energy_converter",id);place(h,actor,pos,FRONT,block);
+        return converter(h,actor,pos,id,FRONT);
+    }
+    private static EnergyConverterBlockEntity converter(GameTestHelper h,ServerPlayer actor,BlockPos pos,int id,Direction front){
+        var block=machine("energy_converter",id);place(h,actor,pos,front,block);
         fixture(h.getLevel().getBlockEntity(pos) instanceof EnergyConverterBlockEntity
             &&block instanceof EnergyConverterBlock cb&&cb.entry().legacyId()==id,"actual converter physical ID "+id);
         return (EnergyConverterBlockEntity)h.getLevel().getBlockEntity(pos);
@@ -417,7 +442,10 @@ public final class B03TransformerGearboxPaidRuntimeDiagnosticGameTests {
         fixture(stack.getItem() instanceof BlockItem&&((BlockItem)stack.getItem()).place(new BlockPlaceContext(actor,
             InteractionHand.MAIN_HAND,stack,hit)).consumesAction()&&stack.isEmpty()&&actor.getMainHandItem().isEmpty(),"actual survival placement 1 to 0");
         h.getLevel().setBlockAndUpdate(support,Blocks.AIR.defaultBlockState());var state=h.getLevel().getBlockState(pos);
-        fixture(state.getBlock()==block&&state.getValue(BlockStateProperties.FACING)==front,"actual physical block/orientation");
+        fixture(state.getBlock()==block,"actual physical registered block");
+        if(block instanceof EnergyConverterBlock)fixture(state.getValue(BlockStateProperties.FACING)==front,"actual six-way converter orientation");
+        else if(block instanceof MachineBlock)fixture(state.getValue(BlockStateProperties.HORIZONTAL_FACING)==Direction.NORTH,"actual horizontal Mixer orientation");
+        else fixture(false,"unsupported physical placement family");
     }
     private static ServerPlayer actor(GameTestHelper h){
         var actor=B04FilterTestSupport.player(h,at(h,1,1,1));
