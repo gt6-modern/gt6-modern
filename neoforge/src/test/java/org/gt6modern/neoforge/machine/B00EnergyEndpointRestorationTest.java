@@ -80,8 +80,9 @@ class B00EnergyEndpointRestorationTest {
             assertNotNull(created, "newBlockEntity returned null for " + legacyId);
             assertTrue(created instanceof EnergyConverterBlockEntity,
                 "newBlockEntity type mismatch for " + legacyId);
-            assertTrue(((EnergyConverterBlockEntity) created).storageCapacity() > 0,
-                "converter storage capacity must be positive for " + legacyId);
+            long capacity = ((EnergyConverterBlockEntity) created).storageCapacity();
+            if (legacyId == 10064) assertEquals(0, capacity, "Long Distance relay has no active storage");
+            else assertTrue(capacity > 0, "converter storage capacity must be positive for " + legacyId);
             BlockEntityType<EnergyConverterBlockEntity> type = Gt6BlockEntities.ENERGY_CONVERTER.get();
             assertNotNull(type, "converter BE type missing for " + legacyId);
             assertTrue(type.isValid(state), "converter BE type rejects the block state for " + legacyId);

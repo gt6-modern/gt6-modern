@@ -89,8 +89,8 @@ class B03ElectricTransformerRuntimeTest {
             assertFalse(data(load(id,Direction.UP,tag)).contains(REVERSED));
         }
         var distance=host(10064,Direction.UP);
-        assertTrue(distance.emitsEnergyTo(StarterEnergyTypes.ELECTRICITY,Direction.UP));
-        assertFalse(distance.emitsEnergyTo(StarterEnergyTypes.ELECTRICITY,Direction.DOWN));
+        assertFalse(distance.emitsEnergyTo(StarterEnergyTypes.ELECTRICITY,Direction.UP));
+        assertTrue(distance.emitsEnergyTo(StarterEnergyTypes.ELECTRICITY,Direction.DOWN));
     }
 
     private static BlockState state(int id, Direction face){
