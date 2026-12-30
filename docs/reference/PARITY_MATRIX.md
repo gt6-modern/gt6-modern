@@ -1476,3 +1476,13 @@ Actual supplied Motor10021–25 with real independent signed Mixer20181–84/84 
 | Unsupported material forms, other families, raw supply and package closure | No invented Si/Ge tiny gem form, no B04/B05 or general runtime/change to other alternatives | NOT CLAIMED |
 
 [Detailed evidence](../evidence/reports/B02-MIDDLE-FINISHED-CIRCUIT-PRODUCTION-2026-12-30.md). Final latest review/CI and actual merge pending on scope receipt; B02 remains ACTIVE.
+
+## B02 four Crystallisation Crucible source acquisition — 2026-12-30
+
+| Contract | Observed evidence | Status |
+| --- | --- | --- |
+| Exact source20251–54, physically supported variants | [#1128 actual diagnostic](https://github.com/gt6-modern/gt6-modern/pull/1128#issuecomment-8217258906):12 absent/no debit,44 wrong and one true paid control. [#1133 native5](https://github.com/gt6-modern/gt6-modern/pull/1133#issuecomment-8218847736):12 actual paid,44 wrong no debit,adjacent1 paid, four actual returned machine placements exact ID/material/map | PASS bounded source and placement |
+| Current official generated/source/codec and grouped regression | 4 exact added, second written0; focus63; [full6697/build/dualCRC](https://github.com/gt6-modern/gt6-modern/pull/1133#issuecomment-8219519198) all groups/build exit0, packaging-only wrapper97 retained and separate independent recovered archive0 | PASS actual tested inputs; wrapper distinction retained |
+| Own supplied Quartz/Iridium, processing and broader package | Supplied actual inner tool machines/parts only, prior 20251 L685 distinct two-process receipt, no upper runtime rerun or proof | NOT CLAIMED |
+
+[Detail](../evidence/reports/B02-CRYSTALLISATION-CRUCIBLE-ACQUISITION-2026-12-30.md). Final latest exact review/CI and actual merge pending; B02 remains ACTIVE.
