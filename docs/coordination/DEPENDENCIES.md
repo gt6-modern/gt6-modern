@@ -2,8 +2,8 @@
 
 > 本文件是交付包依赖的只读视图，供认领与开工时核对「谁等谁」。范围、验收与解锁规则以[正式交付计划](../plans/PROJECT-DELIVERY-2026-10-03.md)为准；实时状态、owner 与解锁证据以 [CLAIMS.md](CLAIMS.md) 当前看板为准。本文件不构成新的认领、写入授权或完成声明。
 
-更新时间：2026-12-31（基于 main `b0749d925` 的看板快照）。
-状态：`COMPLETE_ON_MAIN` = B00、B01、B10；`ACTIVE` = B02、B03、B04、B06；其余均为 `GATED`、无 owner。
+更新时间：2026-12-31（基于 main `8efedce0` 的看板快照及本次 B04 认领归还；实际状态以 CLAIMS 为准）。
+状态：`COMPLETE_ON_MAIN` = B00、B01、B10；`ACTIVE` = B02、B03、B06；`OPEN` = B04（无 owner）；其余均为 `GATED`、无 owner。
 
 ## 依赖类型
 
@@ -18,7 +18,7 @@
 | B01 世界资源与勘探开采 | COMPLETE_ON_MAIN | B00 | — |
 | B02 基础工业与工具制造 | ACTIVE（GPTdot） | B00；B01 资源输入约定；B03 供能接口 | 接口依赖；流体装卸端口归 B04 |
 | B03 完整动力与储能 | ACTIVE（GPTdot） | B00；B02 零件/配方接口；B04 流体端口契约 | 接口依赖 |
-| B04 储存运输与自动控制 | ACTIVE（GPTdot） | B00；与 B03 共用的已固定能量/流体端口契约 | 接口依赖 |
+| B04 储存运输与自动控制 | OPEN（无 owner） | B00；与 B03 共用的已固定能量/流体端口契约 | 接口依赖；[已归还认领及交接](windows/B04-handoff-2026-12-31.md)，未完成整包验收 |
 | B05 化学和流体加工 | GATED | B02、B03、B04 | 等三包的加工、能源、物品/流体端点接口验收 |
 | B06 树木农业食物与蜂类 | ACTIVE（huangsijun17 / lead） | B00；B02、B04 加工/流体接口；neoforge 编译链 | 已满足，见下 |
 | B07 多方块工业 | GATED | B02、B03、B04；B05 | 等三包接口；共享化学 map 用 B05 已稳定部分 |
@@ -48,9 +48,9 @@
 
 ## 当前认领状态（2026-12-31）
 
-- 看板没有 `OPEN` 行；B05–B09 都是 `GATED`，需先在看板填写所需接口的已合并证据、转 `OPEN` 后才能认领。
+- `OPEN` 行为 B04，可依认领规则重新领取。B05、B07、B08、B09 仍为 `GATED`，B06 已由原 owner 认领；需保留各自的解锁与写入边界。
 - B11 及之后的包是完成依赖，现阶段不具备认领条件。
-- `ACTIVE` 包各有 owner，不得覆盖：B02/B03/B04 归 GPTdot，B06 归 huangsijun17（lead）。
+- `ACTIVE` 包各有 owner，不得覆盖：B02/B03 归 GPTdot，B06 归 huangsijun17（lead）；B04 已释放，无 owner。
 
 ## 相关入口
 
