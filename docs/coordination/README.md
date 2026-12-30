@@ -7,6 +7,7 @@
 | 页面 | 负责内容（Owns） |
 | --- | --- |
 | [`CLAIMS.md`](CLAIMS.md) | 认领规则与当前交付看板（唯一实时状态来源） |
+| [`DEPENDENCIES.md`](DEPENDENCIES.md) | 交付包依赖关系视图（接口依赖/完成依赖；非授权来源） |
 | [`PER-PR-TEAM-PLAYBOOK.md`](PER-PR-TEAM-PLAYBOOK.md) | 多角色 PR 协作手册 |
 | [`windows/README.md`](windows/README.md) | 各包阶段窗口与精确写入路径清单 |
 

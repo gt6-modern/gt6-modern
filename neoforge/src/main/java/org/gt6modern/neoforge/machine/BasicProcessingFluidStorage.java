@@ -36,6 +36,7 @@ public final class BasicProcessingFluidStorage {
     private final int tankCapacity;
     private final int adjustableInputBase;
     private final ToLongFunction<FluidId> maxInputAmount;
+    private final boolean smelterLogicalInlet;
     private final Function<FluidStack, Optional<FluidVolume>> inputAdapter;
     private final Function<FluidVolume, FluidStack> outputAdapter;
     private final Runnable changeListener;
@@ -74,6 +75,19 @@ public final class BasicProcessingFluidStorage {
         int adjustableInputBase,
         ToLongFunction<FluidId> maxInputAmount
     ) {
+        this(tankCapacity, inputAdapter, outputAdapter, changeListener, adjustableInputBase, maxInputAmount, false);
+    }
+
+    // Smelter only: one fresh logical legal inlet over the retained six physical save slots.
+    BasicProcessingFluidStorage(
+        int tankCapacity,
+        Function<FluidStack, Optional<FluidVolume>> inputAdapter,
+        Function<FluidVolume, FluidStack> outputAdapter,
+        Runnable changeListener,
+        int adjustableInputBase,
+        ToLongFunction<FluidId> maxInputAmount,
+        boolean smelterLogicalInlet
+    ) {
         if (tankCapacity <= 0) {
             throw new IllegalArgumentException("Tank capacity must be positive");
         }
@@ -83,6 +97,7 @@ public final class BasicProcessingFluidStorage {
         this.tankCapacity = tankCapacity;
         this.adjustableInputBase = adjustableInputBase;
         this.maxInputAmount = Objects.requireNonNull(maxInputAmount, "maxInputAmount");
+        this.smelterLogicalInlet = smelterLogicalInlet;
         this.inputAdapter = Objects.requireNonNull(inputAdapter, "inputAdapter");
         this.outputAdapter = Objects.requireNonNull(outputAdapter, "outputAdapter");
         this.changeListener = Objects.requireNonNull(changeListener, "changeListener");
@@ -93,6 +108,52 @@ public final class BasicProcessingFluidStorage {
         int doubled = individualMapAmount > Integer.MAX_VALUE / 2L
             ? Integer.MAX_VALUE : (int) (Math.max(0L, individualMapAmount) * 2L);
         return Math.max(Math.max(adjustableInputBase, tank.getAmount()), doubled);
+    }
+
+    private long recipeRequirement(FluidStack stack) {
+        return inputAdapter.apply(stack).map(volume -> maxInputAmount.applyAsLong(volume.fluidId())).orElse(0L);
+    }
+
+    private int smelterCapacity(long stored, long requirement) {
+        long multiplied = requirement > Integer.MAX_VALUE / 2000L
+            ? Integer.MAX_VALUE : Math.max(0L, requirement) * 2000L;
+        return (int) Math.min(tankCapacity, Math.max(adjustableInputBase, Math.max(stored, multiplied)));
+    }
+
+    private long matchingInputAmount(FluidStack stack) {
+        long amount = 0L;
+        for (FluidStack input : inputs) {
+            if (!input.isEmpty() && FluidStack.isSameFluidSameComponents(input, stack)) amount += input.getAmount();
+        }
+        return amount;
+    }
+
+    private int fillSmelterInlet(FluidStack resource, long requirement, IFluidHandler.FluidAction action) {
+        if (requirement <= 0) return 0;
+        int matching = -1, empty = -1;
+        long amount = 0L;
+        for (int i = 0; i < inputs.length; i++) {
+            FluidStack stack = inputs[i];
+            if (stack.isEmpty()) {
+                if (empty < 0) empty = i;
+            } else if (FluidStack.isSameFluidSameComponents(stack, resource)) {
+                if (matching < 0) matching = i;
+                amount += stack.getAmount();
+            } else if (recipeRequirement(stack) > 0) {
+                // All old slots remain where persisted. A competing legal identity prevents fresh fill.
+                return 0;
+            }
+        }
+        int slot = matching >= 0 ? matching : empty;
+        if (slot < 0) return 0;
+        long headroom = smelterCapacity(amount, requirement) - amount;
+        if (headroom <= 0) return 0;
+        int accepted = (int) Math.min(resource.getAmount(), headroom);
+        if (action.execute() && accepted > 0) {
+            inputs[slot] = resource.copyWithAmount(inputs[slot].getAmount() + accepted);
+            changeListener.run();
+        }
+        return accepted;
     }
 
     public IFluidHandler inputView() {
@@ -432,13 +493,15 @@ public final class BasicProcessingFluidStorage {
             if (stored.isEmpty()) return adjustableInputBase;
             long amount = inputAdapter.apply(stored)
                 .map(volume -> maxInputAmount.applyAsLong(volume.fluidId())).orElse(0L);
+            if (smelterLogicalInlet) return smelterCapacity(matchingInputAmount(stored), amount);
             return adjustableCapacity(stored, amount);
         }
 
         @Override
         public boolean isFluidValid(int tank, FluidStack stack) {
             requireTank(tank);
-            return allowFill && inputAdapter.apply(stack).isPresent();
+            return allowFill && (smelterLogicalInlet ? recipeRequirement(stack) > 0
+                : inputAdapter.apply(stack).isPresent());
         }
 
         @Override
@@ -447,6 +510,7 @@ public final class BasicProcessingFluidStorage {
             var offered = inputAdapter.apply(resource);
             if (offered.isEmpty()) return 0;
             long amount = adjustableInputBase == 0 ? 0L : maxInputAmount.applyAsLong(offered.orElseThrow().fluidId());
+            if (smelterLogicalInlet) return fillSmelterInlet(resource, amount, action);
             FluidStack[] planned = copyTanks(tanks);
             int remaining = resource.getAmount();
             for (FluidStack tank : planned) {
