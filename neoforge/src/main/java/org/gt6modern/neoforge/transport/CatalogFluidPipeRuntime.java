@@ -258,6 +258,7 @@ final class CatalogFluidPipeRuntime {
     /** Contact uses the last admitted thermal observation, never a new flow/temperature tick. */
     void entityInside(CatalogTransportBlockEntity owner, net.minecraft.world.entity.Entity entity) {
         if (!isAvailable() || owner.isRemoved() || owner.fluidPipeRuntime() != this
+                || owner.foam() != null && owner.foam().state().dried()
                 || !definition.hasFlag("CONTACT_DAMAGE")
                 || !(entity instanceof net.minecraft.world.entity.LivingEntity living)
                 || !living.isAlive()

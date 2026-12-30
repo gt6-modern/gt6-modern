@@ -76,6 +76,8 @@ public final class SideAttachmentInteractions {
                     || safeHost.keyLockedSafe() != null && !safeHost.keyLockedSafe().allowInteraction(player))) {
             return ItemInteractionResult.FAIL;
         }
+        if (blockEntity instanceof CatalogTransportBlockEntity pipe && pipe.foam() != null && !pipe.foam().allows(player))
+            return ItemInteractionResult.FAIL;
         if (unreadableRetriever(blockEntity) || PressureValveCoverHosts.unreadable(blockEntity)) return ItemInteractionResult.FAIL;
         var valveWrench = pressureValveWrench(stack, level, pos, player, hit, blockEntity);
         if (valveWrench != ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION) return valveWrench;
@@ -944,6 +946,8 @@ public final class SideAttachmentInteractions {
                     || safeHost.keyLockedSafe() != null && !safeHost.keyLockedSafe().allowInteraction(player))) {
             return InteractionResult.FAIL;
         }
+        if (host instanceof CatalogTransportBlockEntity pipe && pipe.foam() != null && !pipe.foam().allows(player))
+            return InteractionResult.FAIL;
         if (unreadableRetriever(host) || PressureValveCoverHosts.unreadable(host)) return InteractionResult.FAIL;
         Direction direction = hit.getDirection();
         AttachmentSide side = AttachmentDirections.attachmentSide(direction);

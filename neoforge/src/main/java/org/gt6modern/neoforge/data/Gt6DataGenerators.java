@@ -197,6 +197,8 @@ public final class Gt6DataGenerators {
         event.getGenerator().addProvider(event.includeServer(),
             new PressureValveCoverCraftingRecipeProvider(event.getGenerator().getPackOutput()));
         event.getGenerator().addProvider(event.includeServer(),
+            new ConstructionFoamSprayRecipeProvider(event.getGenerator().getPackOutput()));
+        event.getGenerator().addProvider(event.includeServer(),
             new B04CoverCircuitTagProvider(event.getGenerator().getPackOutput()));
         event.getGenerator().addProvider(event.includeServer(),
             new RobotArmCoverCraftingRecipeProvider(event.getGenerator().getPackOutput()));

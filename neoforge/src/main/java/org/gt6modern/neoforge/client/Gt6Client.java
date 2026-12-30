@@ -42,10 +42,13 @@ public final class Gt6Client {
         MaterialBookshelfModels::install,
         MaterialLockerModels::install,
         AdvancedButtonModels::install,
-        CrossingModels::install);
+        CrossingModels::install,
+        ConstructionFoamModels::install);
 
     public static void bootstrap(IEventBus modEventBus) {
         TreePlantColors.bootstrap(modEventBus);
+        modEventBus.addListener(ConstructionFoamModels::registerBlockColors);
+        modEventBus.addListener(ConstructionFoamModels::registerItemColors);
         AdvancedButtonColors.bootstrap(modEventBus);
         modEventBus.addListener(Gt6Client::registerScreens);
         modEventBus.addListener(Gt6Client::registerBlockEntityRenderers);

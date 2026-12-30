@@ -315,6 +315,9 @@ public final class Gt6Items {
     }
 
     private static Item standaloneItem(StandaloneItemCatalogEntry entry) {
+        if (org.gt6modern.neoforge.item.ConstructionFoamSprayState.profile(
+                ResourceLocation.fromNamespaceAndPath(Gt6ModernCore.MOD_ID, entry.registryPath())).isPresent())
+            return new org.gt6modern.neoforge.item.ConstructionFoamSprayItem(new Item.Properties().stacksTo(entry.stackSize()));
         if (entry.family().equals("ARMOR")) {
             return new ArmorItem(
                 ArmorMaterials.LEATHER,

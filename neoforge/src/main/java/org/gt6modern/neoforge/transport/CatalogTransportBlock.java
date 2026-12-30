@@ -38,7 +38,8 @@ public final class CatalogTransportBlock extends BaseEntityBlock {
     private final MapCodec<CatalogTransportBlock> codec;
 
     public CatalogTransportBlock(TransportCatalogEntry definition, BlockBehaviour.Properties properties) {
-        super(properties);
+        super(definition.kind() == org.gt6modern.core.transport.TransportKind.FLUID_PIPE && definition.diameterPixels() < 16
+            ? properties.dynamicShape() : properties);
         this.definition = Objects.requireNonNull(definition, "definition");
         this.codec = MapCodec.unit(this);
         registerDefaultState(TransportConnectionGeometry.withoutConnections(stateDefinition.any()));
@@ -53,18 +54,23 @@ public final class CatalogTransportBlock extends BaseEntityBlock {
             net.minecraft.world.level.storage.loot.LootParams.Builder builder) {
         if (builder.getOptionalParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.BLOCK_ENTITY)
                 instanceof CatalogTransportBlockEntity owner && (owner.hasUnreadableAxleState() || owner.hasUnreadableRetrieverSnapshot() || owner.hasUnreadablePressureValveState())) return java.util.List.of();
-        return super.getDrops(state, builder);
+        var drops = super.getDrops(state, builder);
+        if (builder.getOptionalParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.BLOCK_ENTITY)
+                instanceof CatalogTransportBlockEntity owner && owner.foam() != null) {
+            for (ItemStack stack : drops) if (stack.is(asItem())) owner.foam().writeItem(stack);
+        }
+        return drops;
     }
     @Override
     public boolean onDestroyedByPlayer(BlockState state, Level level, BlockPos pos,
             net.minecraft.world.entity.player.Player player, boolean willHarvest,
             net.minecraft.world.level.material.FluidState fluid) {
-        return !unreadableRetriever(level, pos) && super.onDestroyedByPlayer(state, level, pos, player, willHarvest, fluid);
+        return foamAllows(level, pos, player) && !unreadableRetriever(level, pos) && super.onDestroyedByPlayer(state, level, pos, player, willHarvest, fluid);
     }
     @Override
     public boolean canHarvestBlock(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos,
             net.minecraft.world.entity.player.Player player) {
-        return !unreadableRetriever(level, pos) && super.canHarvestBlock(state, level, pos, player);
+        return foamAllows(level, pos, player) && !unreadableRetriever(level, pos) && super.canHarvestBlock(state, level, pos, player);
     }
     @Override
     protected void onExplosionHit(BlockState state, Level level, BlockPos pos,
@@ -101,6 +107,8 @@ public final class CatalogTransportBlock extends BaseEntityBlock {
     public void setPlacedBy(Level level, BlockPos pos, BlockState state,
             net.minecraft.world.entity.LivingEntity placer, ItemStack stack) {
         super.setPlacedBy(level, pos, state, placer, stack);
+        if (!level.isClientSide && level.getBlockEntity(pos) instanceof CatalogTransportBlockEntity pipe && pipe.foam() != null)
+            pipe.foam().place(stack, placer instanceof Player player ? player : null);
         if (!level.isClientSide && level.getBlockEntity(pos) instanceof CatalogTransportBlockEntity owner
                 && owner.axleRuntime() != null) owner.axleRuntime().placed(placer instanceof Player player ? player : null, stack);
     }
@@ -114,6 +122,8 @@ public final class CatalogTransportBlock extends BaseEntityBlock {
     protected VoxelShape getShape(
         BlockState state, BlockGetter level, BlockPos pos, CollisionContext context
     ) {
+        CatalogFluidPipeFoam foam = foam(level, pos);
+        if (foam != null && foam.state().foamed()) return Shapes.block();
         return TransportAttachmentGeometry.shape(
             level,
             pos,
@@ -122,11 +132,14 @@ public final class CatalogTransportBlock extends BaseEntityBlock {
     }
 
     @Override protected VoxelShape getOcclusionShape(BlockState state, BlockGetter level, BlockPos pos) {
-        return Shapes.empty();
+        CatalogFluidPipeFoam foam = foam(level, pos);
+        return foam != null && foam.state().dried() ? Shapes.block() : Shapes.empty();
     }
 
     @Override
     protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        CatalogFluidPipeFoam foam = foam(level, pos);
+        if (foam != null && foam.state().dried()) return Shapes.block();
         return TransportAttachmentGeometry.collisionShape(
             level,
             pos,
@@ -139,6 +152,7 @@ public final class CatalogTransportBlock extends BaseEntityBlock {
         ItemStack stack, BlockState state, Level level, BlockPos pos,
         Player player, InteractionHand hand, BlockHitResult hit
     ) {
+        if (!foamAllows(level, pos, player)) return ItemInteractionResult.FAIL;
         if (level.getBlockEntity(pos) instanceof CatalogTransportBlockEntity axleOwner
                 && axleOwner.axleRuntime() != null && axleOwner.hasUnreadableAxleState())
             return ItemInteractionResult.FAIL;
@@ -153,6 +167,7 @@ public final class CatalogTransportBlock extends BaseEntityBlock {
     protected InteractionResult useWithoutItem(
         BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit
     ) {
+        if (!foamAllows(level, pos, player)) return InteractionResult.FAIL;
         if (level.getBlockEntity(pos) instanceof CatalogTransportBlockEntity axleOwner
                 && axleOwner.axleRuntime() != null && axleOwner.hasUnreadableAxleState())
             return InteractionResult.FAIL;
@@ -193,6 +208,48 @@ public final class CatalogTransportBlock extends BaseEntityBlock {
                 fluid.entityInside(transport, entity);
             }
         }
+    }
+
+    private static CatalogFluidPipeFoam foam(BlockGetter level, BlockPos pos) {
+        return level.getBlockEntity(pos) instanceof CatalogTransportBlockEntity pipe ? pipe.foam() : null;
+    }
+    private static boolean foamAllows(BlockGetter level, BlockPos pos, Player player) {
+        CatalogFluidPipeFoam foam = foam(level, pos);
+        return foam == null || foam.allows(player);
+    }
+    @Override protected float getDestroyProgress(BlockState state, Player player, BlockGetter level, BlockPos pos) {
+        return foamAllows(level, pos, player) ? super.getDestroyProgress(state, player, level, pos) : 0F;
+    }
+    @Override public ItemStack getCloneItemStack(net.minecraft.world.level.LevelReader level, BlockPos pos, BlockState state) {
+        ItemStack stack = super.getCloneItemStack(level, pos, state);
+        CatalogFluidPipeFoam foam = foam(level, pos);
+        if (foam != null) foam.writeItem(stack);
+        return stack;
+    }
+    @Override public int getLightBlock(BlockState state, BlockGetter level, BlockPos pos) {
+        CatalogFluidPipeFoam foam = foam(level, pos);
+        return foam != null && foam.state().dried() ? 15 : super.getLightBlock(state, level, pos);
+    }
+    @Override protected VoxelShape getBlockSupportShape(BlockState state, BlockGetter level, BlockPos pos) {
+        CatalogFluidPipeFoam foam = foam(level, pos);
+        return foam != null && foam.state().dried() ? Shapes.block() : super.getBlockSupportShape(state, level, pos);
+    }
+    @Override public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction face) {
+        CatalogFluidPipeFoam foam = foam(level, pos);
+        return foam != null && foam.state().foamed() ? 0 : super.getFlammability(state, level, pos, face);
+    }
+    @Override public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction face) {
+        CatalogFluidPipeFoam foam = foam(level, pos);
+        return foam != null && foam.state().foamed() ? 0 : super.getFireSpreadSpeed(state, level, pos, face);
+    }
+    @Override public float getExplosionResistance(BlockState state, BlockGetter level, BlockPos pos,
+            net.minecraft.world.level.Explosion explosion) {
+        float bare = super.getExplosionResistance(state, level, pos, explosion);
+        CatalogFluidPipeFoam foam = foam(level, pos);
+        if (foam == null || !foam.state().foamed()) return bare;
+        Block coating = net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("gt6modern", foam.state().dried() ? "cfoam" : "cfoam_fresh"));
+        return Math.max(bare, coating.getExplosionResistance());
     }
 
     @Override protected boolean isSignalSource(BlockState state) { return true; }

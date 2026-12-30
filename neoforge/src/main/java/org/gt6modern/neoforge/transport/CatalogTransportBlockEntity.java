@@ -84,6 +84,8 @@ public final class CatalogTransportBlockEntity extends BlockEntity
     );
     private final CatalogItemPipeRuntime itemPipe;
     private final CatalogFluidPipeRuntime fluidPipe;
+    private final CatalogFluidPipeFoam foam;
+    public CatalogFluidPipeFoam foam() { return foam; }
     private final CatalogAxleRuntime axle;
     private final CatalogEnergyWireRuntime energyWire;
     private final CatalogLaserWireRuntime laserWire;
@@ -96,6 +98,7 @@ public final class CatalogTransportBlockEntity extends BlockEntity
         }
         definition = block.definition();
         runtime = new NativeTransportRuntime(definition);
+        foam = definition.kind() == TransportKind.FLUID_PIPE ? new CatalogFluidPipeFoam(this) : null;
         transportType = new TransportType(
             definition.id(), family(definition.kind()), definition.materialId()
         );
@@ -307,6 +310,7 @@ public final class CatalogTransportBlockEntity extends BlockEntity
     ) {
         if (entity.hasUnreadableAxleState() || entity.hasUnreadableRetrieverSnapshot() || entity.hasUnreadablePressureValveState()) return;
         entity.observedServerTicks++;
+        if (entity.foam != null) entity.foam.tick();
         if (entity.axle != null) entity.axle.tick();
         // beginTick() resets the compatibility reserve/energy layer only; it is not real
         // item accounting for the item pipe runtime.
@@ -515,6 +519,7 @@ public final class CatalogTransportBlockEntity extends BlockEntity
         data.putInt(REDSTONE_SIGNAL, redstoneSignal());
         tag.put(TRANSPORT_DATA, data);
         tag.put(ATTACHMENTS, attachments.savePersistent());
+        if (foam != null) tag.put(CatalogFluidPipeFoam.KEY, foam.save());
         if (axle != null) tag.put(AXLE_DATA, axle.save());
         if (itemPipe != null) {
             tag.put(ITEM_PIPE_DATA, itemPipe.save(registries));
@@ -571,6 +576,7 @@ public final class CatalogTransportBlockEntity extends BlockEntity
 
     private void loadReadable(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
+        if (foam != null) foam.load(tag.get(CatalogFluidPipeFoam.KEY));
         if (tag.contains(TRANSPORT_DATA) && !tag.contains(TRANSPORT_DATA, Tag.TAG_COMPOUND))
             throw new IllegalArgumentException("Transport envelope must be a compound");
         if (tag.contains(TRANSPORT_DATA, Tag.TAG_COMPOUND)) {
@@ -717,6 +723,7 @@ public final class CatalogTransportBlockEntity extends BlockEntity
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
         CompoundTag tag = new CompoundTag();
         tag.put(ATTACHMENT_VISUALS, attachments.createVisualUpdateTag());
+        if (foam != null) tag.put(CatalogFluidPipeFoam.KEY, foam.save());
         if (axle != null && !hasUnreadableAxleState()) tag.put(AXLE_DATA, axle.save());
         if (itemPipe != null) {
             org.gt6modern.core.transport.CatalogItemPipeState.Snapshot snapshot =
@@ -745,6 +752,14 @@ public final class CatalogTransportBlockEntity extends BlockEntity
     }
 
     @Override public void handleUpdateTag(CompoundTag tag, HolderLookup.Provider registries) {
+        if (foam != null && tag.contains(CatalogFluidPipeFoam.KEY)) {
+            foam.load(tag.get(CatalogFluidPipeFoam.KEY));
+            requestModelDataUpdate();
+            if (level != null) {
+                level.getChunkSource().getLightEngine().checkBlock(getBlockPos());
+                level.sendBlockUpdated(getBlockPos(), getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
+            }
+        }
         if (axle != null && level != null && level.isClientSide && tag.contains(AXLE_DATA, Tag.TAG_COMPOUND)) {
             try { axle.load(tag.getCompound(AXLE_DATA)); } catch (IllegalArgumentException invalid) { return; }
         }

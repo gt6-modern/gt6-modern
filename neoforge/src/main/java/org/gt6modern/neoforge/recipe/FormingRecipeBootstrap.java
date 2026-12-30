@@ -5,6 +5,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import org.gt6modern.core.recipe.rule.FormingRuleCatalog;
+import org.gt6modern.core.recipe.rule.ConstructionFoamSprayRecipes;
 import org.gt6modern.core.recipe.rule.OtherCokeOvenRuleDefinitions;
 import org.gt6modern.core.recipe.rule.OtherEarlyMachineRuleDefinitions;
 import org.gt6modern.core.recipe.rule.B02AdvancedManufacturingRecipes;
@@ -38,6 +39,7 @@ public final class FormingRecipeBootstrap {
     public static void onCommonSetup(FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {
             UniversalProcessingRecipeManager.registerDomain("forming", FormingRuleCatalog::all);
+            UniversalProcessingRecipeManager.registerDomain("b04_foam_spray", ConstructionFoamSprayRecipes::all);
             UniversalProcessingRecipeManager.registerDomain("f04_vanilla_fixed_machine",
                 VanillaFixedMachineRuleDefinitions::all);
             UniversalProcessingRecipeManager.registerDomain("f04_coke_oven_additional",
