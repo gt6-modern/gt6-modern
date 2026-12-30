@@ -14,6 +14,8 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -27,11 +29,11 @@ import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
-import org.gt6modern.core.attachment.AttachmentFields;
-import org.gt6modern.core.attachment.AttachmentInteraction;
 import org.gt6modern.core.attachment.AttachmentSide;
 import org.gt6modern.core.energy.EnergyPacket;
 import org.gt6modern.neoforge.attachment.Gt6Attachments;
+import org.gt6modern.neoforge.attachment.AttachmentDirections;
+import org.gt6modern.neoforge.registration.Gt6Items;
 import org.gt6modern.core.energy.StarterEnergyTypes;
 import org.gt6modern.core.machine.CatalogSteamEngine;
 import org.gt6modern.core.machine.tool.ToolItemState;
@@ -155,13 +157,12 @@ public final class B03CatalogSteamEnginePaidPhaseAndSavedGameTests {
             &&drum.getFluidInTank(0).isEmpty(),"real independent condensate recipient payment and recovery");
         var coveredRear=rear(h,coverHost);
         require(coveredRear!=null,"actual cached live rear before attachment");
-        var filter=Gt6Attachments.FLUID_FILTER.defaultAttachment().withConfiguration(AttachmentFields.of("filter","minecraft:lava"));
-        coverHost.attachments().install(AttachmentSide.SOUTH,filter);
+        installRejectingFilter(h,coverHost,actor,REAR);
         require(!coveredRear.isFluidValid(0,steam(200))
             &&coveredRear.fill(steam(200),IFluidHandler.FluidAction.SIMULATE)==0
             &&coveredRear.fill(steam(200),IFluidHandler.FluidAction.EXECUTE)==0
             &&coverHost.catalogSteamEngine().snapshot().steamMb()==0,"actual cached rear resource filter prevents payment");
-        coverHost.attachments().remove(AttachmentSide.SOUTH);
+        removePaidCover(h,coverHost,actor,REAR,Gt6Items.FLUID_FILTER_COVER.get());
         require(coveredRear.fill(steam(200),IFluidHandler.FluidAction.EXECUTE)==200,"real open rear payment after filter removal");
         var cached=rear(h,host);
         require(cached!=null&&cached.fill(steam(3200),IFluidHandler.FluidAction.EXECUTE)==3200,"actual paid complete Steam tank");
@@ -170,9 +171,10 @@ public final class B03CatalogSteamEnginePaidPhaseAndSavedGameTests {
             require(host.catalogSteamEngine().snapshot().storedKu()==480,"paid warm subthreshold storage");
             require(drum.drain(distilled(1),IFluidHandler.FluidAction.EXECUTE).getAmount()==1
                 &&drum.getFluidInTank(0).isEmpty()&&coverHost.catalogSteamEngine().snapshot().storedKu()==30,"actual open source condensate delivery");
-            var shutter=Gt6Attachments.SHUTTER.interact(AttachmentSide.EAST,Gt6Attachments.SHUTTER.defaultAttachment(),
-                AttachmentInteraction.use(0,0,false)).attachment();
-            coverHost.attachments().install(AttachmentSide.EAST,shutter);
+            installPaidCover(h,coverHost,actor,Direction.EAST,Gt6Items.SHUTTER_COVER.get(),Gt6Attachments.SHUTTER.id());
+            actor.setItemInHand(InteractionHand.MAIN_HAND,ItemStack.EMPTY);
+            require(((MachineBlock)coverHost.getBlockState().getBlock()).useWithoutItem(coverHost.getBlockState(),h.getLevel(),
+                coverHost.getBlockPos(),actor,coverHit(coverHost,Direction.EAST)).consumesAction(),"actual empty-hand shutter inversion");
             require(!coverHost.attachments().accessPolicy(AttachmentSide.EAST).allowsConnection(),"actual closed source shutter");
             require(coveredRear.fill(steam(200),IFluidHandler.FluidAction.EXECUTE)==200,"actual new source payment under shutter");
             require(toolClick(h,host,actor,tool),"paid real soft-hammer stop");
@@ -185,8 +187,8 @@ public final class B03CatalogSteamEnginePaidPhaseAndSavedGameTests {
             require(host.catalogSteamEngine().snapshot().storedKu()==0,"actual stopped drain to zero");
             require(drum.getFluidInTank(0).isEmpty()&&coverHost.catalogSteamEngine().snapshot().storedKu()==60
                 &&coverHost.catalogSteamEngine().snapshot().steamMb()==0,"closed source shutter discards paid condensate");
-            coverHost.attachments().remove(AttachmentSide.EAST);
-            coverHost.attachments().install(AttachmentSide.EAST,filter);
+            removePaidCover(h,coverHost,actor,Direction.EAST,Gt6Items.SHUTTER_COVER.get());
+            installRejectingFilter(h,coverHost,actor,Direction.EAST);
             require(!coverHost.attachments().allowsFluidDrain(AttachmentSide.EAST,distilled(1)),"actual source filter excludes distilled");
             require(coveredRear.fill(steam(200),IFluidHandler.FluidAction.EXECUTE)==200,"actual source payment under output filter");
             require(toolClick(h,host,actor,tool),"paid real soft-hammer restart");
@@ -197,7 +199,7 @@ public final class B03CatalogSteamEnginePaidPhaseAndSavedGameTests {
             require(host.catalogSteamEngine().snapshot().storedKu()==30&&host.lastEmittedUnits()==0,"actual post-restart paid conversion only");
             require(drum.getFluidInTank(0).isEmpty()&&coverHost.catalogSteamEngine().snapshot().storedKu()==90
                 &&coverHost.catalogSteamEngine().snapshot().steamMb()==0,"source resource filter discards paid condensate");
-            coverHost.attachments().remove(AttachmentSide.EAST);
+            removePaidCover(h,coverHost,actor,Direction.EAST,Gt6Items.FLUID_FILTER_COVER.get());
         }).thenIdle(5).thenExecute(()->{
             require(drum.getFluidInTank(0).isEmpty(),"discarded condensate not retried after cover removal");
             require(coveredRear.fill(steam(200),IFluidHandler.FluidAction.EXECUTE)==200,"actual fresh open payment");
@@ -209,8 +211,45 @@ public final class B03CatalogSteamEnginePaidPhaseAndSavedGameTests {
         }).thenSucceed();
     }
 
+    private static BlockHitResult coverHit(MachineBlockEntity host,Direction side) {
+        var pos=host.getBlockPos();return new BlockHitResult(Vec3.atCenterOf(pos).add(side.getStepX()*.5,side.getStepY()*.5,
+            side.getStepZ()*.5),side,pos,false);
+    }
+    private static void faceActor(MachineBlockEntity host,ServerPlayer actor,Direction side) {
+        actor.setPos(host.getBlockPos().getCenter().add(side.getStepX()*2,0,side.getStepZ()*2));
+    }
+    private static void installPaidCover(GameTestHelper h,MachineBlockEntity host,ServerPlayer actor,Direction face,Item item,
+                                         org.gt6modern.core.attachment.AttachmentId expected) {
+        faceActor(host,actor,face);
+        var stack=new ItemStack(item);actor.setItemInHand(InteractionHand.MAIN_HAND,stack);
+        var state=host.getBlockState();
+        var result=((MachineBlock)state.getBlock()).useItemOn(stack,state,h.getLevel(),host.getBlockPos(),actor,
+            InteractionHand.MAIN_HAND,coverHit(host,face));
+        require(result.consumesAction()&&stack.isEmpty()&&actor.getMainHandItem().isEmpty()
+            &&host.attachments().attachment(AttachmentDirections.attachmentSide(face)).orElseThrow().id().equals(expected),
+            "actual survival cover item consumed and installed through normal machine interaction");
+    }
+    private static void installRejectingFilter(GameTestHelper h,MachineBlockEntity host,ServerPlayer actor,Direction face) {
+        installPaidCover(h,host,actor,face,Gt6Items.FLUID_FILTER_COVER.get(),Gt6Attachments.FLUID_FILTER.id());
+        var bucket=new ItemStack(Items.LAVA_BUCKET);actor.setItemInHand(InteractionHand.MAIN_HAND,bucket);
+        var state=host.getBlockState();
+        require(((MachineBlock)state.getBlock()).useItemOn(bucket,state,h.getLevel(),host.getBlockPos(),actor,InteractionHand.MAIN_HAND,
+            coverHit(host,face)).consumesAction()&&bucket.is(Items.LAVA_BUCKET)&&bucket.getCount()==1
+            &&Gt6Attachments.FLUID_FILTER.filterId(host.attachments().attachment(AttachmentDirections.attachmentSide(face)).orElseThrow())
+                .orElseThrow().toString().equals("minecraft:lava"),"actual normal player fluid sample config without consuming bucket");
+    }
+    private static void removePaidCover(GameTestHelper h,MachineBlockEntity host,ServerPlayer actor,Direction face,Item item) {
+        faceActor(host,actor,face);actor.setItemInHand(InteractionHand.MAIN_HAND,ItemStack.EMPTY);
+        int before=actor.getInventory().countItem(item);actor.setShiftKeyDown(true);
+        try {
+            var state=host.getBlockState();
+            require(((MachineBlock)state.getBlock()).useWithoutItem(state,h.getLevel(),host.getBlockPos(),actor,coverHit(host,face)).consumesAction()
+                &&host.attachments().attachment(AttachmentDirections.attachmentSide(face)).isEmpty()
+                &&actor.getInventory().countItem(item)==before+1,"actual normal removal returns exactly one paid cover");
+        } finally {actor.setShiftKeyDown(false);}
+    }
     private static boolean toolClick(GameTestHelper h,MachineBlockEntity host,ServerPlayer actor,ItemStack tool) {
-        var pos=host.getBlockPos();actor.setPos(pos.getCenter().add(0,0,2));
+        var pos=host.getBlockPos();actor.setPos(pos.getCenter().add(0,0,2));actor.setItemInHand(InteractionHand.MAIN_HAND,tool);
         long previous=ToolItemStateAdapter.read(tool).orElseThrow().damage();
         var state=host.getBlockState();var hit=new BlockHitResult(Vec3.atCenterOf(pos).add(0,0,-.5),FRONT,pos,false);
         var result=((MachineBlock)state.getBlock()).useItemOn(tool,state,h.getLevel(),pos,actor,InteractionHand.MAIN_HAND,hit);

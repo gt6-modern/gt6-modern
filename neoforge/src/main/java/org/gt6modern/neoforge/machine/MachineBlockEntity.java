@@ -219,7 +219,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     }
 
     private boolean fluidCapable() {
-        return basicProcessing != null || bedrockDrill != null
+        return catalogSteamEngine != null || basicProcessing != null || bedrockDrill != null
             || (survivalSteam != null && survivalSteam.boiler != null)
             || liquidBurningBox != null || fluidBedBurningBox != null
             || portal != null
