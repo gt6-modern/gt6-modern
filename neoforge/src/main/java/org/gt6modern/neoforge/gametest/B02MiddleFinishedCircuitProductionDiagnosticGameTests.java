@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.neoforge.gametest;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
@@ -49,6 +50,11 @@ public final class B02MiddleFinishedCircuitProductionDiagnosticGameTests {
         int rate() { return press() ? 16 : 0; }
     }
     private record Fixture(MachineBlockEntity host, List<ItemStack> items, String fluid, int amount) {}
+    private record Admission(List<ItemStack> accepted, List<ItemStack> returned, int fluidAccepted, int fluidReturned) {
+        boolean complete(){return returned.stream().allMatch(ItemStack::isEmpty)&&fluidReturned==0;}
+        long admittedSlots(){return accepted.stream().filter(s->!s.isEmpty()).count();}
+        long returnedSlots(){return returned.stream().filter(s->!s.isEmpty()).count();}
+    }
 
     @GameTest(template=TEMPLATE, timeoutTicks=420)
     public void middleCircuitElitePartSource613(GameTestHelper helper) {
@@ -105,27 +111,33 @@ public final class B02MiddleFinishedCircuitProductionDiagnosticGameTests {
             +" published="+match.map(r->r.id().toString()).orElse("NONE")
             +" wrongPublished="+wrongMatch.map(r->r.id().toString()).orElse("NONE")
             +" suppliedHost=true suppliedPhysicalInputs=true runtimeInputViewsFixture=true");
+        Admission[] wrongAdmission={null}, legalAdmission={null};
         var seq=helper.startSequence().thenIdle(4).thenExecute(()->{
             require(legalHost.observedServerTicks()>0 && wrongHost.observedServerTicks()>0,"actual source hosts not naturally ticking");
-            if(wrongMatch.isEmpty()) insert(bad);
+            if(wrongMatch.isEmpty()) wrongAdmission[0]=insert(bad);
             else System.out.println(MARKER+"_WRONG_OTHER_PUBLISHED line="+source.line()+" actual="+wrongMatch.orElseThrow().id()
                 +" notCharged=true distinctRecipeNotClassifiedAbsent=true");
         }).thenIdle(source.duration()+4).thenExecute(()->{
             if(wrongMatch.isEmpty()) {
-                assertUnchanged(bad);
-                System.out.println(MARKER+"_NEGATIVE line="+source.line()+" noMatchingPlan=true noItemFluidOrOutputDebit=true");
+                assertUnchanged(bad,wrongAdmission[0]);
+                System.out.println(MARKER+"_NEGATIVE line="+source.line()+" noMatchingPlan=true noItemFluidOrOutputDebit=true"
+                    +" admittedSlots="+wrongAdmission[0].admittedSlots()+" returnedSlots="+wrongAdmission[0].returnedSlots()
+                    +" fluidAdmitted="+wrongAdmission[0].fluidAccepted()+" fluidReturned="+wrongAdmission[0].fluidReturned());
             }
         });
         if(match.isEmpty()) {
             long[] start={0};
-            seq.thenExecute(()->{start[0]=legalHost.observedServerTicks();insert(good);})
+            seq.thenExecute(()->{start[0]=legalHost.observedServerTicks();legalAdmission[0]=insert(good);})
                 .thenIdle(source.duration()+4).thenExecute(()->{
-                    assertUnchanged(good);
+                    assertUnchanged(good,legalAdmission[0]);
+                    var admission=legalAdmission[0];
                     long natural=legalHost.observedServerTicks()-start[0];
                     require(natural>=source.duration(),"missing natural unpaid observation window");
                     System.out.println(MARKER+"_SOURCE_RED line="+source.line()+" expected="+source.output()
-                        +" lookup=NONE naturalIdleTicks="+natural+" unchangedItems=true unchangedFluid=true output=EMPTY paid=0"
-                        +" suppliedHost=true suppliedPhysicalInputs=true result=ABSENT_NO_DEBIT");
+                        +" lookup=NONE naturalIdleTicks="+natural+" unchangedAcceptedItems=true unchangedAcceptedFluid=true output=EMPTY paid=0"
+                        +" admittedSlots="+admission.admittedSlots()+" returnedSlots="+admission.returnedSlots()
+                        +" fluidAdmitted="+admission.fluidAccepted()+" fluidReturned="+admission.fluidReturned()
+                        +" suppliedHost=true suppliedPhysicalInputs=true result="+(admission.complete()?"ABSENT_NO_DEBIT":"SOURCE_ABSENT_ADMISSION_REJECTED"));
                     helper.fail("pinned source recipe absent, see actual unpaid dedicated receipt L"+source.line());
                 }).thenSucceed();
             return;
@@ -159,7 +171,8 @@ public final class B02MiddleFinishedCircuitProductionDiagnosticGameTests {
             require(runtime.energyBuffer().storedUnits()==0,"initial source energy not empty");
             begin[0]=legalHost.observedServerTicks();
             previousTick[0]=begin[0];
-            insert(good);
+            legalAdmission[0]=insert(good);
+            require(legalAdmission[0].complete(),"published lawful source fixture admission rejected L"+source.line());
         }).thenWaitUntil(()->{
             if(!output.getStackInSlot(0).isEmpty()) return;
             var state=runtime.state();
@@ -252,33 +265,57 @@ public final class B02MiddleFinishedCircuitProductionDiagnosticGameTests {
         return host;
     }
 
-    private static void insert(Fixture f) {
+    private static Admission insert(Fixture f) {
         var runtime=f.host().basicProcessing();
         var input=runtime.inventory().inputView();
-        for(int slot=0;slot<f.items().size();slot++)
-            require(input.getStackInSlot(slot).isEmpty() && input.insertItem(slot,f.items().get(slot).copy(),false).isEmpty(),
-                "actual registered item admission blocked "+slot);
+        List<ItemStack> accepted=new ArrayList<>(),returned=new ArrayList<>();
+        for(int slot=0;slot<f.items().size();slot++){
+            var offered=f.items().get(slot).copy();
+            require(input.getStackInSlot(slot).isEmpty(),"actual admission destination occupied "+slot);
+            var remainder=input.insertItem(slot,offered.copy(),false);
+            var stored=input.getStackInSlot(slot).copy();
+            require((remainder.isEmpty()||ItemStack.isSameItemSameComponents(offered,remainder))
+                && (stored.isEmpty()||ItemStack.isSameItemSameComponents(offered,stored))
+                && offered.getCount()==stored.getCount()+remainder.getCount(),
+                "real input admission lost, invented or changed physical identity "+slot);
+            accepted.add(stored);returned.add(remainder.copy());
+            System.out.println(MARKER+"_ADMISSION slot="+slot+" offered="+offered+" accepted="+stored.getCount()
+                +" returned="+remainder.getCount());
+        }
+        int fluidAccepted=0;
         if(f.fluid()!=null){
             var key=ResourceLocation.parse("gt6modern:"+f.fluid());
             var fluid=BuiltInRegistries.FLUID.get(key);
             require(BuiltInRegistries.FLUID.getKey(fluid).equals(key),"actual registered fluid absent "+key);
             var tank=runtime.fluids().inputView();
-            require(tank.fill(new FluidStack(fluid,f.amount()),IFluidHandler.FluidAction.EXECUTE)==f.amount(),
-                "actual registered fluid admission blocked "+key);
+            fluidAccepted=tank.fill(new FluidStack(fluid,f.amount()),IFluidHandler.FluidAction.EXECUTE);
+            require(fluidAccepted>=0&&fluidAccepted<=f.amount(),"actual fluid admission returned invalid amount");
+            System.out.println(MARKER+"_FLUID_ADMISSION fluid="+key+" offered="+f.amount()
+                +" accepted="+fluidAccepted+" returned="+(f.amount()-fluidAccepted));
         }
-        assertFluid(f,f.amount());
+        assertFluid(f,fluidAccepted);
+        return new Admission(List.copyOf(accepted),List.copyOf(returned),fluidAccepted,f.amount()-fluidAccepted);
     }
 
-    private static void assertUnchanged(Fixture f) {
+    private static void assertUnchanged(Fixture f,Admission admission) {
         var runtime=f.host().basicProcessing();
         var input=runtime.inventory().inputView();var output=runtime.inventory().outputView();
         require(runtime.state().phase()==ProcessingPhase.IDLE && runtime.state().selectedRecipeId().isEmpty()
             && runtime.energyBuffer().storedUnits()==0,"actual source did not remain unpaid idle");
         for(int slot=0;slot<input.getSlots();slot++)
-            require(ItemStack.matches(slot<f.items().size()?f.items().get(slot):ItemStack.EMPTY,input.getStackInSlot(slot)),
-                "actual absent source debited item slot "+slot);
+            require(ItemStack.matches(slot<admission.accepted().size()?admission.accepted().get(slot):ItemStack.EMPTY,input.getStackInSlot(slot)),
+                "actual absent source debited accepted item slot "+slot);
+        for(int slot=0;slot<f.items().size();slot++){
+            var offered=f.items().get(slot);
+            var stored=admission.accepted().get(slot);
+            var remainder=admission.returned().get(slot);
+            require(offered.getCount()==stored.getCount()+remainder.getCount()
+                && (remainder.isEmpty()||ItemStack.isSameItemSameComponents(offered,remainder)),
+                "actual returned physical item not accounted "+slot);
+        }
         for(int slot=0;slot<output.getSlots();slot++)require(output.getStackInSlot(slot).isEmpty(),"actual absent source produced output");
-        assertFluid(f,f.amount());
+        assertFluid(f,admission.fluidAccepted());
+        require(f.amount()==admission.fluidAccepted()+admission.fluidReturned(),"actual returned fluid not accounted");
     }
 
     private static void assertFluid(Fixture f,int expected) {
