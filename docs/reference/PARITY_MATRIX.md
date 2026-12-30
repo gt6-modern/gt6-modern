@@ -1506,3 +1506,13 @@ Actual supplied Motor10021–25 with real independent signed Mixer20181–84/84 
 | Inner1043 source/heat and downstream | Registered supplied1043, no own acquisition or heat/processing run | NOT CLAIMED |
 
 [Detail](../evidence/reports/B02-SMELTER-ACQUISITION-2026-12-30.md). Latest exact review/CI and actual merge pending; B02 remains ACTIVE.
+
+## B02 TaHfC inner crucible and highest Smelter earned dependency — 2026-12-30
+
+| Contract | Observed actual evidence | Status |
+| --- | --- | --- |
+| Exact own1043 acquisition and highest existing20244 earned dependency | [#1147 diagnosis](https://github.com/gt6-modern/gt6-modern/pull/1147#issuecomment-8225242803)1 absent/8 wrong no debit/2 genuine controls, [#1150 native3](https://github.com/gt6-modern/gt6-modern/pull/1150#issuecomment-8225807870)1 paid/8 wrong/2 true controls plus two independent earned cases: specialized1043 placement and actual separate earned1043→20244 paid placement | PASS bounded source and earned transfer/placement |
+| Datagen/codec/full | One exact new generated recipe, second written0; focus63, [full6708/build/dualCRC](https://github.com/gt6-modern/gt6-modern/pull/1150#issuecomment-8226802770), every group0, first disk guard98 preserved separately and remaining exact continuation0 | PASS actual tested input |
+| Plate raw synthesis and heat/processing | Physical supplied TaHfC plates and other parts, no raw alloy/plate production or HU/processing asserted | NOT CLAIMED |
+
+[Detail](../evidence/reports/B02-TAHFC-INNER-CRUCIBLE-ACQUISITION-2026-12-30.md). Latest exact review/CI and actual merge pending; B02 remains ACTIVE.

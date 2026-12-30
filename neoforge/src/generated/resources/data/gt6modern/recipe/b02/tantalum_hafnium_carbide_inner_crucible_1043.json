@@ -1,0 +1,36 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "P": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:tantalum_hafnium_carbide"
+        },
+        "items": "gt6modern:form_plate"
+      }
+    },
+    "h": {
+      "tool": "craftingToolHardHammer"
+    },
+    "w": {
+      "tool": "craftingToolWrench"
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "PhP",
+    "PwP",
+    "PPP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:machine/tool_machine/1043"
+  },
+  "source": {
+    "legacyLines": "288",
+    "legacyPath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
+    "legacySymbol": "MultiTileEntitySmeltery",
+    "sourceEntryKey": "source/src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java#L288#MultiTileEntitySmeltery@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}

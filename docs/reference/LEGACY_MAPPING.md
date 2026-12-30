@@ -1790,3 +1790,7 @@ Pinned Loader262/284 MultiTileEntitySmeltery, **KEEP_LOGIC** exact nonmirrored B
 ## B02 four Smelters — exact source acquisition and earned placement
 
 Pinned Loader1431–1434 Heat_T [Steel/Invar/Titanium/TungstenCarbide], **KEEP_LOGIC** exact nonmirrored wUh/PMP/BCB, ordinary casing (not double), paired native medium pipes, supplied exact inner1024/1019/1019/1043, copper/annealed double plate, two bricks, actual wrench800/hardhammer400. [Detailed actual evidence](../evidence/reports/B02-SMELTER-ACQUISITION-2026-12-30.md) records twelve formerly absent now actually paid, fifty-two negative controls, two adjacent paid controls, and four independently earned exact placements. **DEFER/SEPARATE_SCOPE** inner1043 own route (supplied not earned), heat/process/upstream raw supply.
+
+## B02 TaHfC inner crucible1043 — exact own acquisition and earned highest Smelter input
+
+Pinned Loader288 MultiTileEntitySmeltery MT.Ta4HfC5, **KEEP_LOGIC** exact nonmirrored PhP/PwP/PPP seven physically supplied ordinary tantalum_hafnium_carbide plates, hardhammer400 and wrench800. [Actual evidence](../evidence/reports/B02-TAHFC-INNER-CRUCIBLE-ACQUISITION-2026-12-30.md) verifies formerly absent now actually paid, eight distinct negative and two genuine previous controls, independently earned own placement plus second freshly earned actual1043 input transferred to existing Smelter20244 workbench and actual target placement. **DEFER/SEPARATE_SCOPE** raw alloy/plate synthesis and heat/processing, no other machine change.
