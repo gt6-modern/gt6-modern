@@ -62,6 +62,13 @@ public final class B03ElectricTransformerPaidRuntimeDiagnosticGameTests {
         long packets() { return cable.energyRuntime().state().packetsThisTick(); }
         long watts() { return cable.energyRuntime().state().wattsThisTick(); }
         long previousWatts() { return cable.energyRuntime().state().lastWattage(); }
+        boolean calibratedReceiversFull() {
+            return baselinePerSink()==0 || (sinks.stream().allMatch(s->calibratedFull(s,voltage))
+                && cable.energyRuntime().state().burnCounter()==0);
+        }
+        boolean calibratedDirectReceiversFull() {
+            return baselinePerSink()==0 || directControls.stream().allMatch(s->calibratedFull(s,voltage));
+        }
     }
 
     @GameTest(template=TEMPLATE,timeoutTicks=150)
@@ -96,23 +103,24 @@ public final class B03ElectricTransformerPaidRuntimeDiagnosticGameTests {
         var player=actor(h,at(h,8,4,7));
         var split=placeTarget(h,player,at(h,8,4,7),tier,Direction.UP);
         var idle=placeTarget(h,player,at(h,8,4,13),tier,Direction.UP);
-        var east=singleHighRoute(h,split.getBlockPos().east(),Direction.WEST,tier);
-        var west=singleHighRoute(h,split.getBlockPos().west(),Direction.EAST,tier);
-        var control=singleHighRoute(h,at(h,2,4,3),Direction.WEST,tier);
+        var east=finiteHighRoute(h,split.getBlockPos().east(),Direction.WEST,tier);
+        var west=finiteHighRoute(h,split.getBlockPos().west(),Direction.EAST,tier);
+        var control=finiteHighRoute(h,at(h,2,4,3),Direction.WEST,tier);
         var issues=new ArrayList<String>();var blocked=new ArrayList<String>();
         long[] seen={0};long[] time={0};
         h.startSequence().thenIdle(25).thenExecute(()->{
             verifyEmptyRoute(h,control,2);
             var p=port(h,control.root(),control.input());
             requireFixture(p.receive(eu(low,4),true).acceptedPackets()==2&&control.units()==0,
-                "independent single finite receiver must limit four-packet probe to two");
+                "independent two finite receivers must limit four-packet probe to two");
             long direct=p.receive(eu(low,4),false).acceptedPackets();
-            requireFixture(direct==2&&control.packets()==2&&control.units()==2*(low-1),
+            requireFixture(direct==2&&control.packets()==2&&control.units()==2*(low-1)&&control.calibratedReceiversFull(),
                 "independent finite route actual two-packet payment");
             requireFixture(receive(h,idle.getBlockPos(),Direction.UP,eu(high,1),false)==1,
                 "actual isolated source legal payment");
         }).thenIdle(2).thenExecute(()->{
-            requireFixture(control.units()==2*(low-1),"independent finite receiver actual natural retention");
+            requireFixture(control.units()==2*(low-1)&&control.calibratedReceiversFull(),
+                "independent finite distinct receivers actual natural retention");
             observe(issues,idle.storageEnergy()==high&&idle.totalEmittedUnits()==0,"natural no-receiver retains real payment");
             for(var r:List.of(east,west)){
                 verifyEmptyRoute(h,r,2);
@@ -129,12 +137,14 @@ public final class B03ElectricTransformerPaidRuntimeDiagnosticGameTests {
             boolean first=sample(h,east,2,time[0],"finite-east"),second=sample(h,west,2,time[0],"finite-west");
             if(first&&second)seen[0]=4;
             observe(issues,split.storageEnergy()==0&&split.totalEmittedUnits()==high
-                &&east.units()==2*(low-1)&&west.units()==2*(low-1),"two independent faces share four actual packets, exactly two each");
+                &&east.units()==2*(low-1)&&west.units()==2*(low-1)
+                &&east.calibratedReceiversFull()&&west.calibratedReceiversFull(),"two independent faces share four actual packets, exactly two each");
         }).thenIdle(1).thenExecute(()->{
             if(sample(h,east,2,time[0],"finite-east-later")&&sample(h,west,2,time[0],"finite-west-later"))seen[0]=4;
             if(seen[0]!=4)blocked.add("both independent root packet shapes not observed");
             observe(issues,split.storageEnergy()==0&&split.totalEmittedUnits()==high
-                &&east.units()==2*(low-1)&&west.units()==2*(low-1),"finite route no repeated output");
+                &&east.units()==2*(low-1)&&west.units()==2*(low-1)
+                &&east.calibratedReceiversFull()&&west.calibratedReceiversFull(),"finite route no repeated output");
             var front=port(h,idle.getBlockPos(),Direction.UP);
             var back=port(h,idle.getBlockPos(),Direction.DOWN);
             long sub=front.receive(eu(high/2-1,1),false).acceptedPackets();
@@ -152,7 +162,7 @@ public final class B03ElectricTransformerPaidRuntimeDiagnosticGameTests {
         }).thenSucceed();
     }
 
-    private static Route singleHighRoute(GameTestHelper h,BlockPos root,Direction input,int tier) {
+    private static Route finiteHighRoute(GameTestHelper h,BlockPos root,Direction input,int tier) {
         var cableId=ResourceLocation.parse("gt6modern:transport/electric_cable/"+CABLES[tier]);
         var cableBlock=BuiltInRegistries.BLOCK.get(cableId);
         placeFixture(h,root,cableBlock.defaultBlockState());
@@ -161,9 +171,14 @@ public final class B03ElectricTransformerPaidRuntimeDiagnosticGameTests {
         requireFixture(cable.energyRuntime()!=null && cable.energyRuntime().state().maximumPacketSize()>=V[tier]
             &&cable.energyRuntime().state().packetBandwidth()>=4 && cable.energyRuntime().state().perSegmentLoss()==1,
             "real finite route cable rating");
-        var receiver=sink(h,root.relative(input.getOpposite()),input,tier);
-        prepayReceiver(h,receiver);
-        return new Route(root,input,cable,List.of(receiver),List.of(),V[tier],2);
+        var edge=input.getOpposite();
+        var branch=edge.getAxis()==Direction.Axis.Z?Direction.EAST:Direction.NORTH;
+        var first=sink(h,root.relative(edge),input,tier);
+        var second=sink(h,root.relative(branch),branch.getOpposite(),tier);
+        long baseline=V[tier]+1;
+        prepayReceiver(h,first,baseline);
+        prepayReceiver(h,second,baseline);
+        return new Route(root,input,cable,List.of(first,second),List.of(),V[tier],baseline);
     }
 
     private static void normal(GameTestHelper h,int tier) {
@@ -223,14 +238,14 @@ public final class B03ElectricTransformerPaidRuntimeDiagnosticGameTests {
             if(outputReady[0]) {
                 countSeen[0]=sample(h,route,4,start[0],"normal-first");
                 observe(issues,host.totalEmittedUnits()==V[tier+1]&&host.storageEnergy()==0
-                    &&route.units()==4*(V[tier]-route.loss()),"normal source low output/debit");
+                    &&route.units()==4*(V[tier]-route.loss())&&route.calibratedReceiversFull(),"normal source low output/debit");
             }
         }).thenIdle(1).thenExecute(()->{
             if(outputReady[0]) {
                 countSeen[0]|=sample(h,route,4,start[0],"normal-second");
                 if(host.totalEmittedUnits()==V[tier+1]&&!countSeen[0])blocked.add("actual root packet shape was not observed");
                 observe(issues,host.totalEmittedUnits()==V[tier+1]&&route.units()==4*(V[tier]-route.loss())
-                    &&host.storageEnergy()==0,"no repeated unpaid emission");
+                    &&host.storageEnergy()==0&&route.calibratedReceiversFull(),"no repeated unpaid emission");
             } else System.out.println("B03_TRANSFORMER_OUTPUT_COVERAGE_BLOCKED id="+(10040+tier)
                 +" isolatedAfterPayment="+host.storageEnergy()+" counted="+host.totalEmittedUnits());
             finish(10040+tier,"NORMAL",issues,blocked);
@@ -433,12 +448,14 @@ public final class B03ElectricTransformerPaidRuntimeDiagnosticGameTests {
             countSeen[0]=sample(h,normalAfter[0],4,start[0],"restored-normal");
             observe(issues,host[0].totalEmittedUnits()==3*V[tier+1]&&host[0].storageEnergy()==0
                 &&normalAfter[0].units()==4*(V[tier]-normalAfter[0].loss())
-                &&target[0].units()==priorReverseReceived[0],"second toggle restores actual low-output source rate and face");
+                &&target[0].units()==priorReverseReceived[0]&&normalAfter[0].calibratedReceiversFull(),
+                "second toggle restores actual low-output source rate and face");
         }).thenIdle(1).thenExecute(()->{
             if(normalRestored[0]) {
                 countSeen[0]|=sample(h,normalAfter[0],4,start[0],"restored-normal-second");
                 if(host[0].totalEmittedUnits()==3*V[tier+1]&&!countSeen[0])blocked.add("restored normal packet count not observed");
-                observe(issues,host[0].totalEmittedUnits()==3*V[tier+1]&&host[0].storageEnergy()==0,"no unpaid restored-normal repeat");
+                observe(issues,host[0].totalEmittedUnits()==3*V[tier+1]&&host[0].storageEnergy()==0
+                    &&normalAfter[0].calibratedReceiversFull(),"no unpaid restored-normal repeat");
             }
             finish(10040+tier,"REVERSE",issues,blocked);
         }).thenSucceed();
@@ -481,9 +498,15 @@ public final class B03ElectricTransformerPaidRuntimeDiagnosticGameTests {
             "catalog rated measured cable "+cableId);
         var sinks=new ArrayList<Sink>();
         sinks.add(sink(h,root.relative(edge),edge.getOpposite(),voltageTier));
-        if(voltageTier>4&&!highReverse) {
-            Direction branch=edge.getAxis()==Direction.Axis.Z?Direction.EAST:Direction.NORTH;
-            sinks.add(sink(h,root.relative(branch),branch.getOpposite(),voltageTier));
+        boolean calibratedHigh=voltageTier>4&&!highReverse;
+        if(calibratedHigh) {
+            // All scoped high-normal roots are horizontal. Exclude UP as well as
+            // the incoming side so the restored route cannot touch the old reverse cable.
+            requireFixture(input.getAxis()!=Direction.Axis.Y,"high normal route horizontal input");
+            for(var branch:Direction.values()) if(branch!=input&&branch!=edge&&branch!=Direction.UP) {
+                sinks.add(sink(h,root.relative(branch),branch.getOpposite(),voltageTier));
+            }
+            requireFixture(sinks.size()==4,"four distinct calibrated ordinary receivers");
         }
         var directControls=new ArrayList<Sink>();
         if(calibration) for(int i=0;i<sinks.size();i++) {
@@ -492,19 +515,19 @@ public final class B03ElectricTransformerPaidRuntimeDiagnosticGameTests {
             directControls.add(sink(h,root.above(4).east(i*3),fixture.input(),voltageTier));
         }
         var result = new Route(root,input,cable,List.copyOf(sinks),List.copyOf(directControls),V[voltageTier],
-            voltageTier>4 && sinks.size()==2?2:0);
+            calibratedHigh?V[voltageTier]+1:0);
         if (result.baselinePerSink() != 0) {
-            // A real nominal-tier LongDistance receiver accepts a partial packet near its cap.
-            // Pay 2 EU first so each two (V-1) packets fit exactly; independent natural retention
-            // is checked after the test idle; never seed or count this paid baseline as target output.
-            for (var sink : sinks) prepayReceiver(h,sink);
-            for (var sink : directControls) prepayReceiver(h,sink);
+            // A real ordinary Transformer accepts H+1 and has capacity 2H.
+            // Each independently paid baseline leaves room for one H-1 cable packet.
+            // The real baseline is excluded from target output; no state is seeded.
+            for (var sink : sinks) prepayReceiver(h,sink,result.baselinePerSink());
+            for (var sink : directControls) prepayReceiver(h,sink,result.baselinePerSink());
         }
         return result;
     }
 
     private static Sink sink(GameTestHelper h,BlockPos pos,Direction input,int tier) {
-        var facing=tier==9?input:input.getOpposite(); // highest receiving Transformer uses its actual source FRONT.
+        var facing=tier>4?input:input.getOpposite(); // Ordinary Transformer accepts on its actual source FRONT.
         if(tier<=4) {
             var path=tier==0?"battery_box/10080939":"battery_box/"+(10080+tier);
             placeFixture(h,pos,machineBlock(path).defaultBlockState().setValue(BlockStateProperties.FACING,facing));
@@ -520,21 +543,34 @@ public final class B03ElectricTransformerPaidRuntimeDiagnosticGameTests {
             }
             return new Sink(pos,input,box,null);
         }
-        int id=tier==9?10048:10064+tier-4;
+        int id=10039+tier;
         placeFixture(h,pos,machineBlock("energy_converter/"+id).defaultBlockState().setValue(BlockStateProperties.FACING,facing));
         requireFixture(h.getLevel().getBlockEntity(pos) instanceof EnergyConverterBlockEntity,"actual calibrated receiving converter "+id);
         var receiver=(EnergyConverterBlockEntity)h.getLevel().getBlockEntity(pos);
-        requireFixture(receiver.inputRecommended()==V[tier]&&receiver.storageEnergy()==0,"matching receiver input rate");
+        requireFixture(receiver.isElectricTransformer()&&receiver.inputRecommended()==V[tier]
+            &&receiver.storageCapacity()==2*V[tier]&&receiver.transformerAcceptsFrom(input)
+            &&receiver.storageEnergy()==0&&receiver.totalEmittedUnits()==0,"matching ordinary source FRONT, input and capacity");
         return new Sink(pos,input,null,receiver);
     }
 
-    private static void prepayReceiver(GameTestHelper h,Sink sink) {
+    private static boolean calibratedFull(Sink sink,long voltage) {
+        return sink.converter()!=null&&sink.units()==2*voltage&&sink.converter().totalEmittedUnits()==0;
+    }
+
+    private static void prepayReceiver(GameTestHelper h,Sink sink,long baseline) {
         var cap = port(h,sink.pos(),sink.input());
-        requireFixture(cap != null && sink.units() == 0 && cap.receive(eu(2,1),true).acceptedPackets() == 1
-            && sink.units() == 0, "high fixture real two-EU prepayment simulation, no debit");
-        long accepted = cap.receive(eu(2,1),false).acceptedPackets();
-        System.out.println("B03_TRANSFORMER_RECEIVER_BASELINE pos="+sink.pos()+" accepted="+accepted+" retained="+sink.units());
-        requireFixture(accepted == 1 && sink.units() == 2,"high fixture real two-EU baseline");
+        for(var side:Direction.values()) if(side!=sink.input()) {
+            requireFixture(port(h,sink.pos().relative(side),side.getOpposite())==null,
+                "calibrated high receiver isolated nonfront "+sink.pos()+" "+side);
+        }
+        requireFixture(cap!=null&&sink.converter()!=null&&sink.units()==0
+            &&sink.converter().totalEmittedUnits()==0&&cap.receive(eu(baseline,1),true).acceptedPackets()==1
+            &&sink.units()==0,"high fixture actual H+1 prepayment simulation, no debit");
+        long accepted=cap.receive(eu(baseline,1),false).acceptedPackets();
+        System.out.println("B03_TRANSFORMER_RECEIVER_BASELINE pos="+sink.pos()+" offer="+baseline
+            +" accepted="+accepted+" retained="+sink.units()+" emitted="+sink.converter().totalEmittedUnits());
+        requireFixture(accepted==1&&sink.units()==baseline&&sink.converter().totalEmittedUnits()==0,
+            "high fixture actual paid H+1 baseline");
     }
 
     private static void verifyEmptyRoute(GameTestHelper h,Route route,long count) {
@@ -543,7 +579,9 @@ public final class B03ElectricTransformerPaidRuntimeDiagnosticGameTests {
             var cap=port(h,sink.pos(),sink.input());
             requireFixture(sink.units()==route.baselinePerSink() && cap!=null
                 &&cap.receive(eu(route.voltage()-route.loss(),1),true).acceptedPackets()==1
-                &&sink.units()==route.baselinePerSink(),"actual endpoint eligibility and natural baseline "+sink.pos());
+                &&sink.units()==route.baselinePerSink()
+                &&(route.baselinePerSink()==0||sink.converter().totalEmittedUnits()==0),
+                "actual endpoint eligibility and natural baseline "+sink.pos());
         }
         var cap=port(h,route.root(),route.input());
         requireFixture(cap!=null&&cap.receive(eu(route.voltage(),count),true).acceptedPackets()==count
@@ -559,7 +597,11 @@ public final class B03ElectricTransformerPaidRuntimeDiagnosticGameTests {
                 "independent receiver natural baseline/simulation "+sink.pos());
             long accepted=cap.receive(weak,false).acceptedPackets();
             System.out.println("B03_TRANSFORMER_DIRECT_RECEIVER_CONTROL pos="+sink.pos()+" actual="+accepted+" stored="+sink.units());
-            requireFixture(accepted==1&&sink.units()-baseline==weak.absoluteSize(),"independent receiver actual positive "+sink.pos());
+            if(baseline!=0) System.out.println("B03_TRANSFORMER_CALIBRATED_DIRECT pos="+sink.pos()
+                +" baseline="+baseline+" receivedDelta="+(sink.units()-baseline)
+                +" retained="+sink.units()+" emitted="+sink.converter().totalEmittedUnits());
+            requireFixture(accepted==1&&sink.units()-baseline==weak.absoluteSize()
+                &&(baseline==0||calibratedFull(sink,control.voltage())),"independent receiver actual positive "+sink.pos());
         }
         verifyEmptyRoute(h,control,count);
         var cap=port(h,control.root(),control.input());
@@ -568,7 +610,8 @@ public final class B03ElectricTransformerPaidRuntimeDiagnosticGameTests {
         System.out.println("B03_TRANSFORMER_ROUTE_CONTROL voltage="+control.voltage()+" loss="+control.loss()
             +" accepted="+accepted+" packets="+control.packets()+" watts="+control.watts()+" stored="+control.units());
         requireFixture(accepted==count&&control.packets()==count&&control.watts()==count*(control.voltage()-control.loss())
-            &&control.units()==control.watts()&&control.cable().energyRuntime().state().burnCounter()==0,
+            &&control.units()==control.watts()&&control.cable().energyRuntime().state().burnCounter()==0
+            &&control.calibratedReceiversFull()&&control.calibratedDirectReceiversFull(),
             "actual registered route direct payment/count/conservation");
     }
 
@@ -581,7 +624,8 @@ public final class B03ElectricTransformerPaidRuntimeDiagnosticGameTests {
         long expected=count*(control.voltage()-control.loss()),actual=control.units();
         boolean independentStable=control.directControls().stream()
             .allMatch(sink->sink.units()-control.baselinePerSink()==control.voltage()-control.loss());
-        boolean okay=actual==expected&&independentStable&&control.cable().energyRuntime().state().burnCounter()==0;
+        boolean okay=actual==expected&&independentStable&&control.cable().energyRuntime().state().burnCounter()==0
+            &&control.calibratedReceiversFull()&&control.calibratedDirectReceiversFull();
         System.out.println("B03_TRANSFORMER_NATURAL_RECEIVER_CONTROL voltage="+control.voltage()
             +" expected="+expected+" retainedDelta="+actual+" independentStable="+independentStable+" receiverStable="+okay);
         if(!okay)blocked.add("independent physical receiver failed natural retention at "+control.voltage());
@@ -593,6 +637,11 @@ public final class B03ElectricTransformerPaidRuntimeDiagnosticGameTests {
         System.out.println("B03_TRANSFORMER_ROUTE_SAMPLE stage="+label+" elapsed="+(h.getLevel().getGameTime()-start)
             +" expectedSize="+route.voltage()+" loss="+route.loss()+" actualPackets="+packets+" watts="+watts
             +" priorWatts="+route.previousWatts()+" stored="+route.units()+" receivers="+route.sinks().size());
+        if(route.baselinePerSink()!=0) for(var sink:route.sinks()) {
+            System.out.println("B03_TRANSFORMER_CALIBRATED_RECEIVER stage="+label+" pos="+sink.pos()
+                +" baseline="+route.baselinePerSink()+" actualRetained="+sink.units()
+                +" emitted="+sink.converter().totalEmittedUnits());
+        }
         return packets==count&&watts==count*(route.voltage()-route.loss());
     }
 
