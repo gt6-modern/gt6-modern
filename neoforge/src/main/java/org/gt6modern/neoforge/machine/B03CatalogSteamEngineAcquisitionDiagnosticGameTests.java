@@ -140,25 +140,42 @@ public final class B03CatalogSteamEngineAcquisitionDiagnosticGameTests {
         var actor=actor(h);
         try {
             var menu=open(h,actor);
-            int id=strong?1252:1202;
-            String plate=strong?"plate_dense":"plate_double";
-            var grid=List.of(ItemStack.EMPTY,typed("bronze",plate),ItemStack.EMPTY,
-                typed("bronze",plate),physicalTool(actor,"iron_wrench"),typed("bronze",plate),
-                typed("bronze",plate),physicalTool(actor,"iron_hardhammer"),typed("bronze",plate));
-            var before=transfer(actor,menu,grid);
-            var expected=item("gt6modern:machine/boiler_tank/"+id);
-            fixture(matchesResult(menu,expected),"existing Bronze Boiler "+id+" positive preview");
-            actualPay(actor,menu,before,expected,Map.of(4,800,7,400));
-            System.out.println("B03_CATALOG_STEAM_ACQUISITION_BOILER_CONTROL id="+id
-                +" actualPaid=1 solidsConsumed=5 wrenchWear=800 hammerWear=400 repeatTake=0 result=PASS");
+            paidBoilerControl(actor,menu,strong,"standalone");
             h.succeed();
         } finally {B04FilterTestSupport.closePlayer(actor);}
+    }
+
+    private static void paidBoilerControl(ServerPlayer actor,CraftingMenu menu,boolean strong,String context){
+        int id=strong?1252:1202;
+        String plate=strong?"plate_dense":"plate_double";
+        var grid=List.of(ItemStack.EMPTY,typed("bronze",plate),ItemStack.EMPTY,
+            typed("bronze",plate),physicalTool(actor,"iron_wrench"),typed("bronze",plate),
+            typed("bronze",plate),physicalTool(actor,"iron_hardhammer"),typed("bronze",plate));
+        var before=transfer(actor,menu,grid);
+        var expected=item("gt6modern:machine/boiler_tank/"+id);
+        fixture(matchesResult(menu,expected),"existing Bronze Boiler "+id+" positive preview");
+        actualPay(actor,menu,before,expected,Map.of(4,800,7,400));
+        System.out.println("B03_CATALOG_STEAM_ACQUISITION_BOILER_CONTROL id="+id
+            +" context="+context+" actualPaid=1 solidsConsumed=5 wrenchWear=800 hammerWear=400 repeatTake=0 result=PASS");
+    }
+
+    private static void requireBothPaidBoilerControls(ServerPlayer actor,CraftingMenu menu,Row row){
+        // Each target proves both known recipes on its own real actor, menu and world,
+        // before any target observation. No process-static or external ordering assumption.
+        String context="target-"+row.id();
+        try {
+            paidBoilerControl(actor,menu,false,context);
+            paidBoilerControl(actor,menu,true,context);
+        } catch(GameTestAssertException failure) {
+            fixture(false,context+" prerequisite Boiler payment failed: "+failure.getMessage());
+        }
     }
 
     private static void diagnose(GameTestHelper h,Row row){
         var actor=actor(h);
         try {
             var menu=open(h,actor);
+            requireBothPaidBoilerControls(actor,menu,row);
             var expected=item("gt6modern:machine/steam_engine/"+row.id());
             int rejected=0,wrongPreview=0,paid=0,absent=0,other=0;
             var wrongs=List.of(
