@@ -1486,3 +1486,13 @@ Actual supplied Motor10021–25 with real independent signed Mixer20181–84/84 
 | Own supplied Quartz/Iridium, processing and broader package | Supplied actual inner tool machines/parts only, prior 20251 L685 distinct two-process receipt, no upper runtime rerun or proof | NOT CLAIMED |
 
 [Detail](../evidence/reports/B02-CRYSTALLISATION-CRUCIBLE-ACQUISITION-2026-12-30.md). Final latest exact review/CI and actual merge pending; B02 remains ACTIVE.
+
+## B02 Quartz and Iridium inner crucible source acquisition — 2026-12-30
+
+| Contract | Observed evidence | Status |
+| --- | --- | --- |
+| Exact source1018/1039 immediate acquisition | [#1136 actual diagnosis](https://github.com/gt6-modern/gt6-modern/pull/1136#issuecomment-8220055075)18 absent/no debit,16 wrong,2 actual controls. [#1139 native3](https://github.com/gt6-modern/gt6-modern/pull/1139#issuecomment-8220765457)18 actual paid,16 wrong no debit,2 actual paid controls, two actual earned placements exact smeltery/thermal profile, all three separate saved green markers | PASS bounded source/placement |
+| Official source generation, codec/focused and complete fresh regression | Two exact added recipes/second written0; focus63; [full6700/build/dualCRC](https://github.com/gt6-modern/gt6-modern/pull/1139#issuecomment-8221618380) every fresh group and build0, initial disk wrapper98 separately retained, exact continuation0 | PASS actual tested inputs |
+| Full raw supply/heat/downstream | Actual supplied physical inputs, no newly tested heat process or downstream acquired-machine lifecycle | NOT CLAIMED |
+
+[Detail](../evidence/reports/B02-INNER-CRUCIBLE-ACQUISITION-2026-12-30.md). Latest final review/CI pending; B02 remains ACTIVE.
