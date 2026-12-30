@@ -1,0 +1,54 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "I": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:titanium"
+        },
+        "items": "gt6modern:form_spring"
+      }
+    },
+    "P": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:titanium"
+        },
+        "items": "gt6modern:form_plate_dense"
+      }
+    },
+    "S": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:titanium"
+        },
+        "items": "gt6modern:form_stick"
+      }
+    },
+    "h": {
+      "tool": "craftingToolHardHammer"
+    },
+    "w": {
+      "tool": "craftingToolWrench"
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "PhP",
+    "SIS",
+    "PwP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:machine/steam_engine/1356"
+  },
+  "source": {
+    "legacyLines": "610",
+    "legacyPath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
+    "legacySymbol": "MultiTileEntityEngineSteam",
+    "sourceEntryKey": "source/src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java#L610#MultiTileEntityEngineSteam@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}

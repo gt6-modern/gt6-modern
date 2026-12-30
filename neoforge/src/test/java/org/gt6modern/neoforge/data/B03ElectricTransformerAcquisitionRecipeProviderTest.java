@@ -53,7 +53,7 @@ class B03ElectricTransformerAcquisitionRecipeProviderTest {
         var provider=new B02ToolManufacturingRecipeProvider(new PackOutput(root));
         provider.run(CachedOutput.NO_CACHE).join();
         var folder=root.resolve("data/gt6modern/recipe/b03");
-        try(var paths=Files.list(folder)){assertEquals(209,paths.count());}
+        try(var paths=Files.list(folder)){assertEquals(237,paths.count());}
         try(var paths=Files.list(folder)){assertEquals(9,paths.filter(p->p.getFileName().toString().startsWith("electric_transformer_")).count());}
         var counts=new HashMap<String,Integer>();
         try(var paths=Files.walk(root.resolve("data/gt6modern/recipe"))) {
