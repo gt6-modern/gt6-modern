@@ -189,7 +189,7 @@ Statuses:
 | Bulk localization workflow | `TESTED` | M6 | T124-T126/D064: deterministic catalog/diff/reconciliation/QA outputs preserve 100 human Chinese values, report no batch gaps/collisions, and document resource-pack contributions |
 | Large/advanced machines | `NOT_STARTED` | M6 | subsystem batches |
 | Phase 12 semantic inventory closure | `CORE_MODEL` | M6 | T128/D069-D072: deterministic ledger and fail-closed T129 task are implemented; after T127C it has 2,402 terminal, 1,290 partial and 25,427 unreviewed entries, so no Phase 12 completion claim is made |
-| Phase 12 full-content exit gate | `NOT_STARTED` | M6 | T129: all GT6-owned content and progression plus applicable server, persistence and graphical validation must pass for B13 integration delivery before compatibility work; real multiplayer acceptance is independently tracked in MP01 for final overall/release evidence |
+| Phase 12 full-content exit gate | `NOT_STARTED` | M6 | T129: all GT6-owned content and progression plus applicable server, persistence and graphical validation must pass for B13 integration delivery before B14 mod compatibility work (B11 vanilla cross-version compatibility remains before B13); real multiplayer acceptance is independently tracked in MP01 for final overall/release evidence |
 | EMI/JEI | `NOT_STARTED` | M6 | isolated compat |
 | Jade | `NOT_STARTED` | M6 | isolated compat |
 | AE2/other integrations | `NOT_STARTED` | M7 | optional integrations |
