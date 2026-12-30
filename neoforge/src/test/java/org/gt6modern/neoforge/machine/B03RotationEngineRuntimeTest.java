@@ -49,11 +49,11 @@ class B03RotationEngineRuntimeTest {
             h.attachments().install(h.attachmentSide(lateral),shutter);
             assertNull(h.nativeEnergyHandler(lateral));
         }
-        // Rotation Gearbox and an ordinary converter are not this new family branch.
+        // Transformer Gearbox retains its distinct source front input/back output.
         var gearbox=host(24808,Direction.EAST);
-        assertTrue(gearbox.emitsEnergyTo(StarterEnergyTypes.KINETIC_ROTATION,Direction.EAST));
-        assertFalse(gearbox.emitsEnergyTo(StarterEnergyTypes.KINETIC_ROTATION,Direction.WEST));
-        assertNotNull(gearbox.nativeEnergyHandler(Direction.WEST));
+        assertFalse(gearbox.emitsEnergyTo(StarterEnergyTypes.KINETIC_ROTATION,Direction.EAST));
+        assertTrue(gearbox.emitsEnergyTo(StarterEnergyTypes.KINETIC_ROTATION,Direction.WEST));
+        assertNotNull(gearbox.nativeEnergyHandler(Direction.EAST));
         var engine=host(10011,Direction.EAST);
         assertTrue(engine.emitsEnergyTo(StarterEnergyTypes.KINETIC_PUSH,Direction.EAST));
         assertFalse(engine.emitsEnergyTo(StarterEnergyTypes.KINETIC_PUSH,Direction.WEST));
