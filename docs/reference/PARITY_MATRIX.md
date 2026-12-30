@@ -1523,3 +1523,14 @@ Actual supplied Motor10021–25 with real independent signed Mixer20181–84/84 
 | Plate raw synthesis and heat/processing | Physical supplied TaHfC plates and other parts, no raw alloy/plate production or HU/processing asserted | NOT CLAIMED |
 
 [Detail](../evidence/reports/B02-TAHFC-INNER-CRUCIBLE-ACQUISITION-2026-12-30.md). Latest exact review/CI and actual merge pending; B02 remains ACTIVE.
+
+## B02 four Smelter source fluid and qualifying heat boundary — 2026-12-30
+
+| Contract | Verified evidence | Status |
+|---|---|---|
+| TOP valid intake, dynamic aggregate cap and source-relative RIGHT output | [#1153 pre-change actual RED](https://github.com/gt6-modern/gt6-modern/pull/1153#issuecomment-8227537390); [#1156 actual native14](https://github.com/gt6-modern/gt6-modern/pull/1156#issuecomment-8229613084) eight actual paid Cu/Fe8mB each, HU2048 each, RIGHT8/wrong0/repeat0; actual input cap2000, wrong water rejected, own same-world control | PASS bounded four exact identities |
+| Minimum heat new-plan and saved compatibility | Actual four min−1 inputs unchanged then +1 consumes once; explicit old-schema fixture retains exact water57 while actual paid legal Copper1→Annealed1 recovered RIGHT; focused live index/aggregate/mixed/overcap/old active controls all green | PASS bounded, not historical cold world |
+| Current regression and packaging | [Full actual6722/1330, all0/build/dual CRC](https://github.com/gt6-modern/gt6-modern/pull/1156#issuecomment-8230713891), earlier unaffected light3485 and corrected fresh machine/rest; original machine1 failure separately preserved | PASS actual tested inputs |
+| Upstream raw metallurgy, exact legacy timing/output tank topology, full package or MP01 | No new acquisition/raw synthesis or cold/multiplayer claim | NOT CLAIMED |
+
+[Detailed actual evidence](../evidence/reports/B02-SMELTER-FLUID-BOUNDARY-2026-12-30.md). Latest exact review/CI and actual merge pending; B02 remains ACTIVE.
