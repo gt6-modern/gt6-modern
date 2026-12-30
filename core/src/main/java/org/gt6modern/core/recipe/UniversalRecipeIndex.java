@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Optional;
 import org.gt6modern.core.energy.EnergyTypeId;
 import org.gt6modern.core.fluid.FluidVolume;
+import org.gt6modern.core.fluid.FluidId;
 
 public final class UniversalRecipeIndex {
     private final List<UniversalProcessingRecipe> recipes;
@@ -50,6 +51,20 @@ public final class UniversalRecipeIndex {
             if (match.isPresent()) return match;
         }
         return Optional.empty();
+    }
+
+    /** Legacy RecipeMap.mMinInputTankSizes: largest individual requirement by map and fluid. */
+    public long maxIndividualFluidInputAmount(RecipeMapId map, FluidId fluid) {
+        java.util.Objects.requireNonNull(map, "map");
+        java.util.Objects.requireNonNull(fluid, "fluid");
+        long maximum = 0;
+        for (var recipe : recipes) {
+            if (!recipe.recipeMapId().equals(map)) continue;
+            for (var input : recipe.fluidInputs()) {
+                if (input.fluidId().equals(fluid)) maximum = Math.max(maximum, input.amountMb());
+            }
+        }
+        return maximum;
     }
 
     public boolean containsInput(RecipeMapId map, RecipeItemStack item) {
