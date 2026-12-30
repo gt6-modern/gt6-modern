@@ -8,6 +8,7 @@ import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.Function;
 import java.util.function.IntFunction;
 import java.util.function.IntUnaryOperator;
+import java.util.function.Supplier;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
@@ -28,6 +29,7 @@ import org.gt6modern.core.machine.BasicProcessingRuntime;
 import org.gt6modern.core.machine.BasicProcessingSnapshot;
 import org.gt6modern.core.machine.BasicProcessingTickResult;
 import org.gt6modern.core.machine.MachineCatalogEntry;
+import org.gt6modern.core.machine.MachineFamily;
 import org.gt6modern.core.machine.ProcessingPhase;
 import org.gt6modern.core.machine.ProcessingTickEvent;
 import org.gt6modern.core.recipe.ProcessingRecipe;
@@ -36,6 +38,7 @@ import org.gt6modern.core.recipe.FluidRecipeIndex;
 import org.gt6modern.core.recipe.RecipeIndex;
 import org.gt6modern.core.recipe.RecipeItemStack;
 import org.gt6modern.core.recipe.RecipeMapId;
+import org.gt6modern.core.recipe.UniversalRecipeIndex;
 import org.gt6modern.neoforge.energy.Gt6EnergyHandler;
 import org.gt6modern.neoforge.energy.PacketEnergyCapabilityAdapter;
 import org.gt6modern.neoforge.fluid.FluidStackAdapter;
@@ -66,6 +69,8 @@ public final class BasicProcessingMachineRuntime {
     private final IntUnaryOperator chanceRoll;
     private final BasicProcessingInventory inventory;
     private final BasicProcessingFluidStorage fluids;
+    private final int cannerInputBase;
+    private Supplier<UniversalRecipeIndex> cannerRecipeIndex = () -> null;
     private final PacketEnergyBuffer energyBuffer;
     private final Gt6EnergyHandler nativeEnergyHandler;
     private BasicProcessingRuntime processing = new BasicProcessingRuntime();
@@ -121,9 +126,8 @@ public final class BasicProcessingMachineRuntime {
         inventory = new BasicProcessingInventory(
             itemInputAdapter, itemOutputAdapter, changeListener
         );
-        fluids = new BasicProcessingFluidStorage(
-            Integer.MAX_VALUE, fluidInputAdapter, fluidOutputAdapter, changeListener
-        );
+        cannerInputBase = isCannerFluidBoundary(entry) ? Math.toIntExact(entry.tankCapacity()) : 0;
+        fluids = createFluidStorage(changeListener);
         EnergyFamilyDefinition family = energyFamily(entry, config);
         long minimum = family.sizeIrrelevant() ? 1 : config.minimumInputUnits();
         long recommended = family.sizeIrrelevant() ? 1 : config.recommendedInputUnits();
@@ -339,6 +343,28 @@ public final class BasicProcessingMachineRuntime {
         return result;
     }
 
+    static boolean isCannerFluidBoundary(MachineCatalogEntry entry) {
+        return entry.family() == MachineFamily.BASIC_PROCESSING
+            && entry.legacyId() >= 20161 && entry.legacyId() <= 20165;
+    }
+
+    /** The host resolves the currently published index on demand, including after reload. */
+    void bindCannerFluidRecipeIndex(Supplier<UniversalRecipeIndex> index) {
+        if (cannerInputBase <= 0) throw new IllegalStateException("Not a Canner fluid input");
+        cannerRecipeIndex = Objects.requireNonNull(index, "index");
+    }
+
+    private BasicProcessingFluidStorage createFluidStorage(Runnable listener) {
+        if (cannerInputBase == 0) {
+            return new BasicProcessingFluidStorage(Integer.MAX_VALUE, fluidInputAdapter, fluidOutputAdapter, listener);
+        }
+        return new BasicProcessingFluidStorage(Integer.MAX_VALUE, fluidInputAdapter, fluidOutputAdapter, listener,
+            cannerInputBase, fluid -> {
+                var index = cannerRecipeIndex.get();
+                return index == null ? 0L : index.maxIndividualFluidInputAmount(config.recipeMapId(), fluid);
+            });
+    }
+
     public CompoundTag save(HolderLookup.Provider registries) {
         CompoundTag root = new CompoundTag();
         root.putInt(SCHEMA, PERSISTENCE_SCHEMA_VERSION);
@@ -369,9 +395,7 @@ public final class BasicProcessingMachineRuntime {
         int loadedSelector = loadedSchema == 1 ? 0 : readRecipeSelector(root);
         ItemStackHandler validatedInventory = new ItemStackHandler(BasicProcessingInventory.SLOT_COUNT);
         validatedInventory.deserializeNBT(registries, root.getCompound(INVENTORY));
-        BasicProcessingFluidStorage validatedFluids = new BasicProcessingFluidStorage(
-            Integer.MAX_VALUE, fluidInputAdapter, fluidOutputAdapter, () -> { }
-        );
+        BasicProcessingFluidStorage validatedFluids = createFluidStorage(() -> { });
         validatedFluids.load(root.getCompound(FLUIDS), registries);
         BasicProcessingSnapshot validatedProcessing = BasicProcessingSnapshotNbt.read(
             root.getCompound(PROCESSING)

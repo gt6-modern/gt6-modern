@@ -433,6 +433,10 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
             EnergyMachineState resolvedEnergy;
             try {
                 processing = new BasicProcessingMachineRuntime(entry, this::setChanged);
+                if (BasicProcessingMachineRuntime.isCannerFluidBoundary(entry)) {
+                    processing.bindCannerFluidRecipeIndex(() -> level == null ? null
+                        : org.gt6modern.neoforge.recipe.UniversalProcessingRecipeManager.instance().index(level.registryAccess()));
+                }
                 resolvedBuffer = processing.energyBuffer();
                 resolvedHandler = processing.nativeEnergyHandler();
                 EnergyTypeId accepted = processing.config().acceptedEnergyType();
@@ -1313,6 +1317,15 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         if (liquidBurningBox != null) return liquidBurningBox.fluidHandler(side);
         if (survivalSteam != null) return survivalSteam.fluids(side);
         if (basicProcessing == null) {
+            return null;
+        }
+        // Canner (Loader_MultiTileEntities 1379–1383): top/left input, bottom/right output.
+        if (BasicProcessingMachineRuntime.isCannerFluidBoundary(entry)) {
+            if (side == null) return basicProcessing.fluids().inputView();
+            if (org.gt6modern.core.machine.MachineEnergySides.sideAllowed(2 | 4, facing().ordinal(), side.ordinal()))
+                return basicProcessing.fluids().inputView();
+            if (org.gt6modern.core.machine.MachineEnergySides.sideAllowed(1 | 16, facing().ordinal(), side.ordinal()))
+                return basicProcessing.fluids().outputView();
             return null;
         }
         // Dryer (Loader_MultiTileEntities 1477–1480): top fluid outlet, back/left inlet.
