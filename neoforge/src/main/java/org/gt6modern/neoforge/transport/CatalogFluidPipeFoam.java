@@ -39,13 +39,17 @@ public final class CatalogFluidPipeFoam {
         return mutable() && change(state.remove(player == null ? null : player.getUUID()));
     }
     public void tick() {
+        var level = host.getLevel();
+        if (level != null) tick(level.getGameTime(), bound -> level.random.nextInt(bound));
+    }
+    /** Narrow clock/RNG seam; production uses the host level's game time and random source. */
+    void tick(long time, java.util.function.IntUnaryOperator random) {
         if (!mutable()) return;
-        long time = host.getLevel().getGameTime();
         if (time == lastTick) return;
         lastTick = time;
         if (loadedTicks < 100) loadedTicks++;
         if (state.foamed() && !state.dried() && loadedTicks >= 100)
-            change(state.tick(loadedTicks, host.getLevel().random.nextInt(5900)));
+            change(state.tick(loadedTicks, random.applyAsInt(5900)));
     }
     private boolean change(ConstructionFoamState next) {
         if (state.equals(next)) return false;

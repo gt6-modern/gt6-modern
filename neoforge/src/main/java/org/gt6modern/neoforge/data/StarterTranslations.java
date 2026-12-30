@@ -33,6 +33,11 @@ public final class StarterTranslations {
     public static Map<String, String> catalog(String locale) {
         Map<String, String> translations = new TreeMap<>();
         addBootstrapTranslations(translations, locale);
+        translations.put("tooltip.gt6modern.foam_spray.uses", locale.equals(ZH_CN) ? "剩余使用次数：%s" : "Remaining uses: %s");
+        translations.put("tooltip.gt6modern.foam_spray.single", locale.equals(ZH_CN) ? "请单个使用喷罐" : "Use one spray can at a time");
+        translations.put("tooltip.gt6modern.foam.wet", locale.equals(ZH_CN) ? "湿润建筑泡沫" : "Wet construction foam");
+        translations.put("tooltip.gt6modern.foam.dry", locale.equals(ZH_CN) ? "硬化建筑泡沫" : "Hardened construction foam");
+        translations.put("tooltip.gt6modern.foam.owned", locale.equals(ZH_CN) ? "硬化后仅所有者可操作" : "Only the owner may interact once hardened");
         translations.put("gui.gt6modern.basic_processing.inputs", locale.equals(ZH_CN) ? "输入" : "Inputs");
         translations.put("gui.gt6modern.basic_processing.outputs", locale.equals(ZH_CN) ? "输出" : "Outputs");
         translations.put("gui.gt6modern.basic_processing.fluid_inputs", locale.equals(ZH_CN) ? "流体输入" : "Fluids in");

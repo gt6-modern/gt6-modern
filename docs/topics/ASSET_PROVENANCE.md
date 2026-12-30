@@ -3650,3 +3650,22 @@ pane from blocks that this repository already ships or that are vanilla:
   recorded in the `legacy/stone_hosts` row above (P12-H02, B1 screen closed 2026-09-11).
 
 No texture byte changed, so no new SHA-256 entry is due. See D181.
+
+## B04 catalog fluid-pipe owned foam — source candidate (2026-11-06)
+
+Approved output amendment #595 permits these two unmodified non-logo textures.
+Source repository `GregTech6/gregtech6`, pinned commit
+`3703e40308c8c030763fd6297dea8b210d2a77b1`; `LICENSE.assets` assigns CC0 1.0
+to these non-logo assets. Both files were fetched from that exact public source,
+verified as16×16 PNGs and byte-matched to the approved SHA-256 values.
+The ordinary fresh/hardened textures already packaged here are reused unchanged.
+
+| Pinned source under `src/main/resources/assets/gregtech/textures/blocks/iconsets/` | Destination under `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/standalone/iconsets/` | SHA-256 |
+| --- | --- | --- |
+| `CFOAM_FRESH_OWNED.png` | `cfoam_fresh_owned.png` | `b2602133c08f6bfb8525f2aa637016bd990d3cafd530b639b2d2c13d304444ea` |
+| `CFOAM_HARDENED_OWNED.png` | `cfoam_hardened_owned.png` | `f03a8e92f3ccb7e42af1a391dc2ded009fb3ac6003bb4dc1f7af6bb9329d84db` |
+
+`ConstructionFoamModels` uses these as colored shells on existing eligible
+catalog FLUID_PIPE models. No #568 bare-pipe generated model, geometry,
+blockstate or visual-manifest output is changed. Runtime/client acceptance
+is still pending; asset availability alone is not a parity-completion claim.

@@ -1220,3 +1220,21 @@ into actual B04 sensors, asserting wire/battery/lamp behavior and7 EU/16 LU.
 Refined inputs, T6 and chemistry remain supplied interfaces, not complete
 natural-resource, low-tier-circuit or chemical self-supply. No tests rerun;
 B02 remains ACTIVE, #537 DEFERRED, #519 native WAIVED and MP01 separate.
+
+### B04 catalog fluid-pipe foam — local source candidate (2026-11-06)
+
+Approved #593/#595 now has a local source candidate for160 eligible pipe
+definitions;120 full-diameter definitions reject coating. Existing spray
+identities provide16 colors, ordinary/owned wet/dry lifecycle, paid
+hardening/removal, owner-gated interactions and versioned world/item state.
+Acquisition contains78 exact canner definitions and one empty-can crafting
+provider. Dry coating changes direct contact only; leakage and internal
+thermal destruction remain independent. Other transport lanes are untouched.
+
+The [stage report](reports/B04-FLUID-PIPE-FOAM-STAGE-2026-11-05.md) distinguishes
+source mapping, pure-core/temporary assertion evidence, static review and
+newly authored native tests. NeoForge compilation, JUnit/native execution,
+official generation and final build are **NOT_RUN** while local-toolchain
+permission is pending. Required translations are prepared in source; no
+unrun output is called generated or verified. This remains ACTIVE/incomplete,
+not merged-stage delivery, B04 completion or MP01 acceptance.

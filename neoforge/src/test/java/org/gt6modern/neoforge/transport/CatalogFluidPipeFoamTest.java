@@ -23,6 +23,16 @@ class CatalogFluidPipeFoamTest {
         var block = Gt6Blocks.catalogTransportBlocks().get(ResourceLocation.parse("gt6modern:transport/fluid_pipe/" + id)).get();
         return new CatalogTransportBlockEntity(BlockPos.ZERO, block.defaultBlockState());
     }
+    @Test void detachedHostTicksCannotDrawRandomnessOrHardenCoating() {
+        var host = pipe(26122);
+        var wet = new ConstructionFoamState(true, false, true, 7, new UUID(1, 2));
+        host.foam().load(CatalogFluidPipeFoam.encode(wet, true));
+        host.foam().tick();
+        for (long time = 1; time <= 101; time++) {
+            host.foam().tick(time, bound -> { fail("Detached host must not draw randomness"); return 0; });
+        }
+        assertEquals(wet, host.foam().state());
+    }
     @Test void worldAndItemEnvelopesRoundTripWithoutChangingFluidComponents() {
         var registries = RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY);
         for (int color = 0; color < 16; color++) for (boolean dry : new boolean[]{false, true}) {

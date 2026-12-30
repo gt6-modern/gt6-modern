@@ -1742,3 +1742,30 @@ all remaining channel contents through the existing pool before removing the
 pipe; a rejected recovery leaves it intact, and disposal is not throughput.
 Chemical protection and damage use the bounded source counterparts documented
 in the stage report. This stage does not complete B04.
+
+### D191 — B04 construction-foam spray charging and state adaptation (2026-11-06)
+
+- **Status:** source candidate under approved scope #593/#595; not merged or validated.
+- **Source:** pinned `Behavior_Spray_Foam`, `Behavior_Spray_Foam_Hardener`,
+  `Behavior_Spray_Foam_Remover` and `TileEntityBase10ConnectorRendered`.
+- **Decision:** an operation must have the complete ten-unit connector cost
+  before applying its state change. Convert a full/used can only after a
+  successful operation; failed attempts leave its identity and charge intact.
+  Do not reproduce legacy partial-charge underflow or failure-only conversion.
+  Creative use preserves the original can. This is the explicit no-free-charge
+  boundary of the approved foam stage, not an expansion to world-block spraying.
+- **Persistence:** independent schema1 CustomData and block envelopes replace
+  legacy raw NBT. Unknown coating tags remain opaque without clearing the
+  independent fluid payload; mutation is denied until a readable state is
+  restored. Coated items omit the previous owner UUID and rebind on placement.
+- **Preserved:** source loaded-host100-tick/1-in-5900 hardening, 16 colors,
+  wet-open/dry-owned interactions, dry-only removal, source coating geometry,
+  surface fire/resistance, and dry-only direct-contact protection. Coating does
+  not make pipes gas/acid/plasma proof or suppress internal overtemperature.
+- **Evidence boundary:** pure core compile/temporary assertions and independent
+  static source review only at this checkpoint; native/JUnit/build/datagen
+  remain NOT_RUN. See [the stage report](reports/B04-FLUID-PIPE-FOAM-STAGE-2026-11-05.md).
+
+The coordinator handed this append window from B03 to B04. Preserve B03's
+separate boiler decisions and both branches' records during later integration;
+this entry neither closes B04 nor permits a merge without its normal gates.

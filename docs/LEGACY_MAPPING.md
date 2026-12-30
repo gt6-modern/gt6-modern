@@ -1526,3 +1526,34 @@ and the [current parity handoff](PARITY_MATRIX.md#b02-instrument-manufacturing-h
 Supplied refined inputs/T6/chemistry do not prove full survival acquisition.
 No new runtime change/test run or package closure; #537 remains deferred and
 #519's long native gate remains WAIVED, never PASS.
+
+## B04 catalog fluid-pipe construction foam — source candidate (2026-11-06)
+
+Pinned reference: `GregTech6/gregtech6@3703e40308c8c030763fd6297dea8b210d2a77b1`.
+This is the implementation mapping for approved #593/#595, not completed parity.
+
+- **KEEP_LOGIC / TRANSLATE_MODEL:**
+  `TileEntityBase10ConnectorRendered.applyFoam`, `dryFoam`, `removeFoam`,
+  `allowInteraction`, `onTick2`, `writeItemNBT2`, `onPlaced` and
+  `TileEntityBase03TicksAndSync.allowInteraction` map to `ConstructionFoamState`
+  plus `CatalogFluidPipeFoam`: source diameter16 rejection, 16 colors,
+  loaded-host age100 and RNG5900, wet-open/dry-owned gates and item owner rebinding.
+- **REWRITE_PLATFORM:** connector render/collision/surface methods map to the
+  scoped `CatalogTransportBlock` hooks and `ConstructionFoamModels`; wet shell
+  overlays the existing pipe mesh, dry coating supplies full collision/support
+  and opacity. `MultiTileEntityPipeFluid`'s dried direct-contact guard maps only
+  to `CatalogFluidPipeRuntime.entityInside`; independent leak/overheat paths
+  remain unchanged.
+- **KEEP_LOGIC / REWRITE_PLATFORM:** the three `Behavior_Spray_Foam*` classes
+  and `MultiItemRandomTools:240,255,263,280–291` map to the 68 existing full/used
+  item identities, exact server interactions and `ConstructionFoamSprayRecipes`.
+  `Loader_Fluids:124–125` plus `OreDictMaterial.fluid/liquid` establish
+  25,600mB colored/owned foam and16,000mB acid per can. Empty-can source crafting
+  uses curved tin/redstone and file/saw; hardener uses sand7 or silica63dust/7blocks.
+- **INTENTIONAL_CHANGE:** [D191](DECISIONS.md#d191--b04-construction-foam-spray-charging-and-state-adaptation-2026-11-06)
+  rejects partial-cost underflow, preserves failed cans and versions separate
+  coating/charge envelopes. Other pipe lanes and arbitrary world foam placement
+  remain outside this approved stage.
+
+See [source checkpoint and test-method mapping](reports/B04-FLUID-PIPE-FOAM-STAGE-2026-11-05.md).
+Static source evidence is not a passing NeoForge/native/datagen result or B04 closure.

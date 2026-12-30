@@ -38,6 +38,18 @@ class ConstructionFoamStateTest {
         assertSame(ConstructionFoamState.BARE, ConstructionFoamState.BARE.tick(100, 0));
     }
 
+    @Test void onlyZeroOfThe5900DrawsHardensEligibleWetFoam() {
+        var wet = ConstructionFoamState.BARE.apply(8, 7, true, OWNER);
+        for (int draw = 1; draw < 5900; draw++) {
+            assertSame(wet, wet.tick(100, draw));
+        }
+        assertSame(wet, wet.tick(99, 0));
+        assertEquals(wet.dry(), wet.tick(100, 0));
+        assertEquals(wet.dry(), wet.tick(Long.MAX_VALUE, 0));
+        var dry = wet.dry();
+        assertSame(dry, dry.tick(100, 0));
+    }
+
     @Test void invalidSnapshotsAreRejected() {
         assertThrows(IllegalArgumentException.class, () -> new ConstructionFoamState(false, true, false, 0, null));
         assertThrows(IllegalArgumentException.class, () -> new ConstructionFoamState(false, false, true, 0, null));

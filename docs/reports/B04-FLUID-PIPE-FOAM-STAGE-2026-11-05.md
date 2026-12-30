@@ -146,8 +146,11 @@ Authored tests below are **not executed** unless explicitly identified above.
   `unsupportedFoamIsRetainedWhileAllStoredFluidRemainsReadable`,
   `invalidTypesVersionsAndFlagsFailWithoutSynthesizingCoating`.
   `apply`/`dry`/`remove`/`place` in the native payment/permission tests above.
-  Platform `tick` has core transition coverage but no deterministic native
-  natural-hardening acceptance yet.
+  Platform `tick`: prepared native
+  `B04FluidPipeFoamLifecycleGameTests.controlledHardeningTicksRespectAgeRandomBoundAndDuplicateTime`
+  and `naturalHostTicksAgeBarePipeBeforeControlledHardening`; detached guard in
+  `CatalogFluidPipeFoamTest.detachedHostTicksCannotDrawRandomnessOrHardenCoating`.
+  These remain NOT_RUN and distinguish controlled pulses from actual world ticks.
 - Changed `CatalogTransportBlock` shape/collision, permissions, drops/pick,
   placement, support, and `CatalogTransportBlockItem.place`/`canPlace`:
   native `ownedWetDryCoverAndHarvestPermissionsAndItemRebinding`,
@@ -187,11 +190,10 @@ Authored tests below are **not executed** unless explicitly identified above.
 
 ## Documentation and output coordination
 
-B03 owns the current shared-document/translation window. No B04 edit to
-CLAIMS, DECISIONS, LEGACY_MAPPING, PARITY_MATRIX, StarterTranslations or
-ASSET_PROVENANCE has been made yet. The five required tooltip keys and the
-approved generated empty-can recipe/locale files remain to be integrated
-through the coordinator. Generated output must come from the official provider.
+At source checkpoint `617373c3`, B03 owned the shared-document/translation
+window and those files were untouched. The subsequent explicit coordinator
+and B03 handoff allowed the bounded source additions recorded below. Generated
+output must still come from the official provider, not a hand-authored merge.
 
 Approved new textures, unmodified non-logo CC0 copies from pinned
 `src/main/resources/assets/gregtech/textures/blocks/iconsets/`:
@@ -212,12 +214,83 @@ No new persistence/network framework or global component is added.
 
 ## Risks / TODO
 
-Complete missing direct coverage above, coordinate the five tooltip keys and
-shared source/decision/provenance entries, obtain the permitted local
-toolchain, and run all required checks against the final source. Do not mark
+Integrate both translation branches in order, obtain the permitted local
+toolchain, and run all required checks
+against the final source. Client-side denial/update-packet execution still
+needs validation. Do not mark
 this candidate Ready or merge based on core/syntax evidence. No whole-B04,
 MP01, full-suite native or independent multiplayer completion is implied.
 
 ## Next task
 
 Finish this approved B04 stage's acceptance. Do not begin another B04 stage.
+
+
+## Translation handoff and deterministic hardening preparation — 2026-11-06
+
+This follows immutable source checkpoint `617373c3`. The coordinator and B03
+explicitly handed off the shared files. B04 adds exactly five bilingual keys
+at the start of `StarterTranslations.catalog`, with one matching `%s` argument
+for remaining uses and none for the four state/restriction lines:
+
+- `tooltip.gt6modern.foam_spray.uses`
+- `tooltip.gt6modern.foam_spray.single`
+- `tooltip.gt6modern.foam.wet`
+- `tooltip.gt6modern.foam.dry`
+- `tooltip.gt6modern.foam.owned`
+
+`StarterTranslationsTest.foamTooltipsHaveExactlyFiveBilingualKeysAndMatchingArguments`
+checks the exact key set, both languages and formatted remaining-use value.
+This authored JUnit test has not run. A local static check confirmed all five
+source definitions and matching placeholders.
+
+Integration order is **B03 boiler translation hunk first, B04 foam hunk second,
+then one coordinated official generation on the combined source**. A temporary
+copy of the original translation file accepted B03's two
+`message.gt6modern.boiler_family.status` lines followed by B04's five lines
+with `git apply --check` and `git apply`; both exact boiler strings and all
+five foam keys were retained. This is a real patch-compatibility check, not
+catalog execution, official datagen or a merge into main. Do not replace the
+whole translation file with either branch's copy.
+
+B04 appended D191, its legacy/parity candidate mapping and the exact two-texture
+provenance, then returned the shared append window to B03. Preserve both sets
+of append-only sections when integrating. B04 does not alter CLAIMS or mark
+any package complete.
+
+For deterministic hardening coverage, `CatalogFluidPipeFoam.tick()` still uses
+the actual host's game time and random source. A package-private clock and
+`IntUnaryOperator` overload permits bounded tests without mutating world time
+or global RNG, following the existing fluid-pipe runtime convention:
+
+- `controlledHardeningTicksRespectAgeRandomBoundAndDuplicateTime` drives a
+  single host synchronously with explicitly synthetic times. It checks no
+  draw before100 distinct ticks, exact5900 bound, a missed draw, same-time
+  suppression, successful zero draw, dry no-redraw, unchanged fluid/owner/color,
+  full support and newly active ownership. These are controlled platform
+  ticks, not elapsed natural ticks.
+- `naturalHostTicksAgeBarePipeBeforeControlledHardening` first waits105 real
+  world ticks without calling either host or foam tick directly. It then
+  applies a paid coating and a single explicitly controlled pulse to prove
+  the host's age, rather than coating age, supplies eligibility. It does not
+  claim a naturally sampled random hardening event.
+- `ConstructionFoamStateTest.onlyZeroOfThe5900DrawsHardensEligibleWetFoam`
+  exhausts all5,899 nonzero draws and checks age99/100, large loaded ages and
+  the already-dry case.
+- `CatalogFluidPipeFoamTest.detachedHostTicksCannotDrawRandomnessOrHardenCoating`
+  checks that no attached level means no randomness or transition.
+
+The installed compiler compiled the core class, and temporary actual-state
+harnesses passed641 lifecycle assertions plus5,903 hardening assertions.
+These are not JUnit passes. Syntax parsing and diff checks passed for the
+changed files. Native tests, NeoForge type checking, Gradle, generation and
+client execution remain **NOT_RUN**. No Gradle or new software was downloaded
+or executed during this follow-up.
+
+
+Independent static re-review of this bounded follow-up found no actionable
+issue in the RNG/time seam, controlled-versus-natural test boundaries, five
+translation keys or candidate documentation. This is source review only,
+not a replacement for any NOT_RUN gate above. All27 candidate Java sources
+(including the new translation test) parsed successfully with the installed
+JDK parser; no generated output has changed.

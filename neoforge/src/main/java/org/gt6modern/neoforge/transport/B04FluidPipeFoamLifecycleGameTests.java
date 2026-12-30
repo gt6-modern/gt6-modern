@@ -26,6 +26,67 @@ import static org.gt6modern.neoforge.transport.B04FluidPipeFoamGameTests.*;
 
 @GameTestHolder("gt6modern") @PrefixGameTestTemplate(false)
 public final class B04FluidPipeFoamLifecycleGameTests {
+    @GameTest(template = TEMPLATE)
+    public static void controlledHardeningTicksRespectAgeRandomBoundAndDuplicateTime(GameTestHelper h) {
+        var pipe = place(h, 26120, h.absolutePos(new BlockPos(2, 2, 2)));
+        var owner = player(h, "foam-tick-owner");
+        require(use(h, pipe, owner, can(1132 + 2 * 7)).consumesAction(), "paid owned wet coating");
+        var wet = pipe.foam().state();
+        var fluid = new FluidStack(Fluids.WATER, 37);
+        fluid.set(DataComponents.CUSTOM_NAME, Component.literal("foam-hardening-fluid"));
+        fill(pipe, fluid);
+        int[] draws = {0};
+        java.util.function.IntUnaryOperator miss = bound -> {
+            require(bound == 5900, "hardening must draw exactly one in 5900");
+            draws[0]++;
+            return 5899;
+        };
+        // Synchronous controlled platform ticks, not elapsed world ticks.
+        for (long time = 1; time <= 99; time++) {
+            pipe.foam().tick(time, miss);
+            pipe.foam().tick(time, miss);
+        }
+        require(draws[0] == 0 && pipe.foam().state().equals(wet), "99 distinct ticks cannot draw or harden");
+        pipe.foam().tick(100, miss);
+        require(draws[0] == 1 && pipe.foam().state().equals(wet), "first eligible draw may miss");
+        java.util.function.IntUnaryOperator hit = bound -> {
+            require(bound == 5900, "hardening bound must remain 5900");
+            draws[0]++;
+            return 0;
+        };
+        pipe.foam().tick(100, hit);
+        require(draws[0] == 1 && pipe.foam().state().equals(wet), "duplicate time cannot redraw a miss");
+        pipe.foam().tick(101, hit);
+        require(draws[0] == 2 && pipe.foam().state().equals(wet.dry()), "zero draw hardens without changing owner or color");
+        pipe.foam().tick(102, hit);
+        require(draws[0] == 2, "dry foam must not consume more random draws");
+        var stored = pipe.fluidHandler(null).getFluidInTank(0);
+        require(stored.getAmount() == 37 && FluidStack.isSameFluidSameComponents(fluid, stored), "hardening preserves exact fluid");
+        require(Blocks.TORCH.defaultBlockState().canSurvive(h.getLevel(), pipe.getBlockPos().above()), "hardening supplies full-face support");
+        require(!pipe.foam().allows(player(h, "foam-tick-other")) && pipe.foam().allows(owner), "hardening activates owner permission");
+        h.succeed();
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 140)
+    public static void naturalHostTicksAgeBarePipeBeforeControlledHardening(GameTestHelper h) {
+        var pipe = place(h, 26120, h.absolutePos(new BlockPos(2, 2, 2)));
+        var owner = player(h, "foam-aged-owner");
+        // No direct serverTick/foam.tick calls during this wait: the registered world ticker ages a bare host.
+        h.startSequence().thenIdle(105).thenExecute(() -> {
+            require(!pipe.foam().state().foamed(), "naturally ticking bare host stays bare");
+            require(use(h, pipe, owner, can(1132)).consumesAction(), "coat already aged host");
+            var wet = pipe.foam().state();
+            int[] draws = {0};
+            // An isolated time avoids the current world's duplicate guard; only the final draw is controlled.
+            pipe.foam().tick(Long.MIN_VALUE + 1, bound -> {
+                require(bound == 5900, "naturally aged host uses the legacy random bound");
+                draws[0]++;
+                return 0;
+            });
+            require(draws[0] == 1 && pipe.foam().state().equals(wet.dry()), "host age, not coating age, makes new foam eligible");
+        }).thenSucceed();
+    }
+
     @GameTest(template = TEMPLATE, timeoutTicks = 650, batch = "b04_foam_lifecycle")
     public static void physicalChunkReloadPreservesDryOwnerColorFluidAndPartialCan(GameTestHelper h) {
         var level = h.getLevel(); var cache = level.getChunkSource(); var pos = new BlockPos(943304,200,943304);
