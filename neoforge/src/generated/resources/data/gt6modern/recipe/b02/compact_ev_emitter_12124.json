@@ -1,0 +1,50 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "C": {
+      "ingredient": {
+        "tag": "gt6modern:circuit4"
+      }
+    },
+    "P": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:chromium"
+        },
+        "items": "gt6modern:form_plate_curved"
+      }
+    },
+    "Q": {
+      "ingredient": {
+        "item": "minecraft:ender_pearl"
+      }
+    },
+    "S": {
+      "ingredient": {
+        "item": "gt6modern:transport/electric_wire/29003"
+      }
+    },
+    "W": {
+      "ingredient": {
+        "item": "gt6modern:transport/electric_cable/29016"
+      }
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "SPC",
+    "WQP",
+    "CWS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:standalone_multi_item_technological_12124"
+  },
+  "source": {
+    "legacyLines": "440",
+    "legacyPath": "src/main/java/gregtech/items/MultiItemTechnological.java",
+    "legacySymbol": "IL.EMITTERS[4]",
+    "sourceEntryKey": "source/src/main/java/gregtech/items/MultiItemTechnological.java#L440#IL.EMITTERS[4]@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}

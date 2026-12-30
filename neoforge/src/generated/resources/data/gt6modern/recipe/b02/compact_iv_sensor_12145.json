@@ -1,0 +1,45 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "C": {
+      "ingredient": {
+        "tag": "gt6modern:circuit5"
+      }
+    },
+    "P": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:titanium"
+        },
+        "items": "gt6modern:form_plate_curved"
+      }
+    },
+    "Q": {
+      "ingredient": {
+        "item": "minecraft:ender_eye"
+      }
+    },
+    "S": {
+      "ingredient": {
+        "item": "gt6modern:transport/electric_wire/29250"
+      }
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "P Q",
+    "PS ",
+    "CPP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:standalone_multi_item_technological_12145"
+  },
+  "source": {
+    "legacyLines": "452",
+    "legacyPath": "src/main/java/gregtech/items/MultiItemTechnological.java",
+    "legacySymbol": "IL.SENSORS[5]",
+    "sourceEntryKey": "source/src/main/java/gregtech/items/MultiItemTechnological.java#L452#IL.SENSORS[5]@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}

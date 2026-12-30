@@ -1,0 +1,101 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "C": {
+      "ingredient": {
+        "tag": "gt6modern:circuit3"
+      }
+    },
+    "P": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:stainless_steel"
+        },
+        "items": "gt6modern:form_plate_curved"
+      }
+    },
+    "Q": {
+      "ingredient": [
+        {
+          "item": "minecraft:emerald"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:aquamarine"
+          },
+          "items": "gt6modern:form_gem"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:morganite"
+          },
+          "items": "gt6modern:form_gem"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:heliodor"
+          },
+          "items": "gt6modern:form_gem"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:goshenite"
+          },
+          "items": "gt6modern:form_gem"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:bixbite"
+          },
+          "items": "gt6modern:form_gem"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:maxixe"
+          },
+          "items": "gt6modern:form_gem"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:emeradic"
+          },
+          "items": "gt6modern:form_gem"
+        }
+      ]
+    },
+    "S": {
+      "ingredient": {
+        "item": "gt6modern:transport/electric_wire/28703"
+      }
+    },
+    "W": {
+      "ingredient": {
+        "item": "gt6modern:transport/electric_cable/28716"
+      }
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "SPC",
+    "WQP",
+    "CWS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:standalone_multi_item_technological_12123"
+  },
+  "source": {
+    "legacyLines": "439",
+    "legacyPath": "src/main/java/gregtech/items/MultiItemTechnological.java",
+    "legacySymbol": "IL.EMITTERS[3]",
+    "sourceEntryKey": "source/src/main/java/gregtech/items/MultiItemTechnological.java#L439#IL.EMITTERS[3]@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}
