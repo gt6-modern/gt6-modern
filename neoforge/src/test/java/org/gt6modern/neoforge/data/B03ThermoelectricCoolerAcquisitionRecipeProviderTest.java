@@ -35,7 +35,7 @@ class B03ThermoelectricCoolerAcquisitionRecipeProviderTest {
         var provider=new B02ToolManufacturingRecipeProvider(new PackOutput(root));
         provider.run(CachedOutput.NO_CACHE).join();
         var folder=root.resolve("data/gt6modern/recipe/b03");
-        try(var paths=Files.list(folder)){assertEquals(178,paths.count());}
+        try(var paths=Files.list(folder)){assertEquals(183,paths.count());}
         try(var paths=Files.list(folder)){assertEquals(5,paths.filter(p->p.getFileName().toString().startsWith("thermoelectric_cooler_")).count());}
         var before=new TreeMap<Path,String>();
         try(var files=Files.walk(root)){for(var file:files.filter(Files::isRegularFile).toList())before.put(file,Files.readString(file));}
