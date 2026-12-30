@@ -61,6 +61,7 @@ public final class B02SmelterAcquisitionDiagnosticGameTests {
         }
         for(var source:SOURCES){
             var canonical=grid(actor,source,source.material(),"copper");
+            require(canonical.stream().allMatch(stack->!stack.isEmpty()&&stack.getCount()==1),"canonical registered fixture missing "+source.id());
             var wrong=List.of(
                 changed(canonical,1,inner(1039),"wrong-inner-crucible"),
                 changed(canonical,3,pipe(26122),"wrong-bronze-medium-pipe"),
@@ -138,7 +139,8 @@ public final class B02SmelterAcquisitionDiagnosticGameTests {
             form(copper,"plate_double"),new ItemStack(Items.BRICKS));
     }
     private static Wrong changed(List<ItemStack> source,int slot,ItemStack replacement,String reason){
-        require(replacement!=null&&(replacement.isEmpty()||replacement.getCount()==1),"wrong-control replacement malformed");
+        require(replacement!=null&&(reason.startsWith("missing-")?replacement.isEmpty():!replacement.isEmpty()&&replacement.getCount()==1),
+            "registered wrong-control fixture missing or malformed "+reason);
         var modified=new ArrayList<>(source);modified.set(slot,replacement);return new Wrong(reason,modified);
     }
     private static Wrong swapped(List<ItemStack> source,int a,int b,String reason){
