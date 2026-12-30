@@ -1,0 +1,66 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "A": {
+      "ingredient": {
+        "item": "gt6modern:transport/rotational_axle/24811"
+      }
+    },
+    "G": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:bronze"
+        },
+        "items": "gt6modern:form_gear_gt"
+      }
+    },
+    "L": {
+      "ingredient": [
+        {
+          "item": "gt6modern:lubricant_bucket"
+        },
+        {
+          "item": "gt6modern:seed_oil_bucket"
+        }
+      ]
+    },
+    "M": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:bronze"
+        },
+        "items": "gt6modern:form_casing_machine"
+      }
+    },
+    "S": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:bronze"
+        },
+        "items": "gt6modern:form_gear_gt_small"
+      }
+    },
+    "w": {
+      "tool": "craftingToolWrench"
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "SAS",
+    "wML",
+    "GAG"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:machine/energy_converter/24817"
+  },
+  "source": {
+    "legacyLines": "1676",
+    "legacyPath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
+    "legacySymbol": "MultiTileEntityEngineRotation",
+    "sourceEntryKey": "source/src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java#L1676#MultiTileEntityEngineRotation@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}
