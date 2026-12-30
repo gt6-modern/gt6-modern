@@ -18,6 +18,8 @@
    - **类规模不失控**：本包新增的生产类不得超过 800 行（生成物豁免）；超限须说明拆分计划或引用承接 Issue，见 `docs/workflow/CONVENTIONS.md` §9.4。
    这三条是对既有工作的新增判据，不追溯已标 `COMPLETE_ON_MAIN` 的历史包（如 B00/B01 的既有缺口另由 Issue 承接）；不追溯在途 `ACTIVE` 包已登记的写入窗口；不替代独立审查、test/build 与 GameTest 验收。
 
+8. **已完成包的有界修复窗口（bounded fix window）**：`COMPLETE_ON_MAIN` 包不重新认领、不重开原行、不改回 `ACTIVE`。如 B11 阶段一等经计划变更或 Owner 明确批准产生属于已完成包的移交项，须在目标包 `windows/<package>.md` 追加有界修复窗口一节，并在看板对应行保留 `COMPLETE_ON_MAIN`、注明窗口 owner、base SHA、精确写入范围、复验范围及对 B11 前置状态的影响。该窗口是独立的有限写入授权：按任务分支、PR、独立审查运行，只允许登记范围，完成后追加证据并关闭；未登记/未确认的移交项不得视为已实施或已验收，B13 消费其最终结果。
+
 状态定义：OPEN 可领；ACTIVE 实现中；PARTIAL 部分交付且暂停实现；DELIVERED_PR 待独立审查/合并；GATED 缺前置；BLOCKED 有明确阻塞；COMPLETE_ON_MAIN 完整交付且当前主线验收成立。继续写入的 PARTIAL/DELIVERED_PR 必须转 ACTIVE。
 
 ## Owner resumption and bounded B01 dependency window — 2026-10-27
