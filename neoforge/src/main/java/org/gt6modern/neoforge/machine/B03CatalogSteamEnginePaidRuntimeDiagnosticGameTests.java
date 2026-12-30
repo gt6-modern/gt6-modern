@@ -18,6 +18,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.Fluids;
@@ -329,8 +330,18 @@ public final class B03CatalogSteamEnginePaidRuntimeDiagnosticGameTests {
         var state=h.getLevel().getBlockState(pos);
         log("PLACEMENT registry="+BuiltInRegistries.BLOCK.getKey(b)+" pos="+pos+" accepted="+consumed+" stackLeft="+stack.getCount()+" actual="+state);
         require(consumed&&stack.isEmpty()&&actor.getMainHandItem().isEmpty()&&state.getBlock()==b
-            &&(!oriented||state.getValue(BlockStateProperties.FACING)==FRONT),"actual paid registry placement/orientation "+pos);
+            &&(!oriented||matchesFront(state)),"actual paid registry placement/orientation "+pos);
         return h.getLevel().getBlockEntity(pos);
+    }
+    private static boolean matchesFront(net.minecraft.world.level.block.state.BlockState state) {
+        Block block=state.getBlock();
+        if(block instanceof AutoToolBlock) {
+            return state.hasProperty(BlockStateProperties.FACING)&&state.getValue(BlockStateProperties.FACING)==FRONT;
+        }
+        if(block instanceof BronzeSteamEngineBlock||block instanceof MachineBlock) {
+            return state.hasProperty(HorizontalDirectionalBlock.FACING)&&state.getValue(HorizontalDirectionalBlock.FACING)==FRONT;
+        }
+        return false;
     }
     private static void isolated(GameTestHelper h,BlockPos pos) {
         for(var side:Direction.values())require(h.getLevel().hasChunkAt(pos.relative(side))
