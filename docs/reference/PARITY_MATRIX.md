@@ -1534,3 +1534,7 @@ Actual supplied Motor10021–25 with real independent signed Mixer20181–84/84 
 | Upstream raw metallurgy, exact legacy timing/output tank topology, full package or MP01 | No new acquisition/raw synthesis or cold/multiplayer claim | NOT CLAIMED |
 
 [Detailed actual evidence](../evidence/reports/B02-SMELTER-FLUID-BOUNDARY-2026-12-30.md). Latest exact review/CI and actual merge pending; B02 remains ACTIVE.
+
+### B02 Autocrafter20341–45 source-workbench acquisition
+
+**PASS bounded** source crafting and actual earned survival placement for all five exact source IDs; [report](../evidence/reports/B02-AUTOCRAFTER-ACQUISITION-2026-12-31.md) physical 43 lawful paid/60 wrong no debit, actual canonical 20 earned Robot Arm controls and five independent 3-Arm target placements (35 actual earned Arms total, 48 paid targets), native11 all0, official generation+5/zero old bytes, full6733/build/dual CRC. Supplied alternate components explicitly distinguished. **DEFER/SEPARATE_SCOPE** automatic crafting engine, power and side runtime, installed Robot Arm/transport behavior, upstream raw synthesis, MP01 and whole B02.
