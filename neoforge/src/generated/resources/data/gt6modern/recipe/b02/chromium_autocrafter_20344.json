@@ -1,0 +1,48 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "C": {
+      "ingredient": {
+        "tag": "gt6modern:circuit4"
+      }
+    },
+    "M": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:chromium"
+        },
+        "items": "gt6modern:form_casing_machine_double"
+      }
+    },
+    "R": {
+      "ingredient": {
+        "item": "gt6modern:standalone_multi_item_technological_12084"
+      }
+    },
+    "W": {
+      "ingredient": {
+        "item": "gt6modern:transport/electric_cable/29016"
+      }
+    },
+    "w": {
+      "tool": "craftingToolWrench"
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "WRW",
+    "RwR",
+    "CMC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:machine/basic_processing/20344"
+  },
+  "source": {
+    "legacyLines": "1500",
+    "legacyPath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
+    "legacySymbol": "MultiTileEntityBasicMachineElectric",
+    "sourceEntryKey": "source/src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java#L1500#MultiTileEntityBasicMachineElectric@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}
