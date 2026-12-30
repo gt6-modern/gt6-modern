@@ -58,7 +58,7 @@ public final class B03TransformerGearboxPaidRuntimeDiagnosticGameTests {
     private record Observation(long simulated,long simulationStored,long actual,long held) {}
     private static final class Run {
         final List<String> issues=new ArrayList<>(),blocked=new ArrayList<>(),modernIssues=new ArrayList<>();
-        int legalPaid,wrongPaid,wastePass,normalObserved,reverseObserved;
+        int legalPaid,wrongPaid,wastePass,normalSignedMagnitudeObserved,reverseSignedMagnitudeObserved;
         void observe(boolean good,String text){if(!good)issues.add(text);}
         void block(String text){if(!blocked.contains(text))blocked.add(text);}
     }
@@ -211,9 +211,14 @@ public final class B03TransformerGearboxPaidRuntimeDiagnosticGameTests {
             for(var p:paidProbes)r.observe(p.host().storageEnergy()==0&&p.host().totalEmittedUnits()==0,"later no-receiver repeat "+p.label());
             for(var route:normalPaidRoutes)verifyNoRepeat(row,route,r);
             for(var route:reversePaidRoutes)verifyNoRepeat(row,route,r);
+            // The physical Mixer reports actual accepted direct controls, retained units and sign,
+            // not a per-packet trace of a neighbor's emission. Room probes establish physical
+            // quantization, but must not be promoted into an exact unseen emitted packet count.
+            if(!normalPaidRoutes.isEmpty())r.block("normal emitted packet count not directly observable; signed delta/physical room quantum only");
+            if(!reversePaidRoutes.isEmpty())r.block("reverse emitted packet count not directly observable; signed delta/physical room quantum only");
             String result=!r.issues.isEmpty()?"SOURCE_RED":!r.modernIssues.isEmpty()?"MODERN_BOUNDARY_RED":!r.blocked.isEmpty()?"COVERAGE_BLOCKED":"PASS";
             System.out.println("B03_GEARBOX_RUNTIME_SUMMARY id="+row.id()+" legalPaid="+r.legalPaid+" wrongPaid="+r.wrongPaid
-                +" lawfulWaste="+r.wastePass+" normalObserved="+r.normalObserved+" reverseObserved="+r.reverseObserved
+                +" lawfulWaste="+r.wastePass+" normalSignedMagnitudeObserved="+r.normalSignedMagnitudeObserved+" reverseSignedMagnitudeObserved="+r.reverseSignedMagnitudeObserved
                 +" normalReceiverCalibrated="+normalReady[0]+" reverseReceiverCalibrated="+reverseReady[0]
                 +" toolControl="+toolReady[0]+" result="+result+" sourceIssues="+r.issues+" modernIssues="+r.modernIssues+" coverageBlocked="+r.blocked);
             if(!r.issues.isEmpty())throw new GameTestAssertException("SOURCE_RED: "+r.issues+"; COVERAGE="+r.blocked);
@@ -238,7 +243,7 @@ public final class B03TransformerGearboxPaidRuntimeDiagnosticGameTests {
             &&route.host().totalEmittedUnits()==expected&&route.host().storageEnergy()==0
             &&(expected==0||route.sink().sign()==route.sign());
         r.observe(correct,"source paid output "+route.reverse()+"/"+route.partial()+"/"+route.sign());
-        if(correct&&!route.partial()){if(route.reverse())r.reverseObserved++;else r.normalObserved++;}
+        if(correct&&!route.partial()){if(route.reverse())r.reverseSignedMagnitudeObserved++;else r.normalSignedMagnitudeObserved++;}
         System.out.println("B03_GEARBOX_OUTPUT id="+row.id()+" reversed="+route.reverse()+" partial="+route.partial()+" sign="+route.sign()
             +" baseline="+baseline+" actualReceiverDelta="+(route.sink().units()-baseline)+" actualSign="+route.sink().sign()
             +" oppositeStored="+route.opposite().units()+" actualEmitted="+route.host().totalEmittedUnits()+" sourceStored="+route.host().storageEnergy());
@@ -416,7 +421,6 @@ public final class B03TransformerGearboxPaidRuntimeDiagnosticGameTests {
     }
     private static ServerPlayer actor(GameTestHelper h){
         var actor=B04FilterTestSupport.player(h,at(h,1,1,1));
-        fixture(actor.getClass()==ServerPlayer.class&&!actor.isCreative()&&!actor.isSpectator()&&actor.connection!=null&&actor.mayBuild(),"actual connected survival actor");
         h.testInfo.addListener(new GameTestListener(){
             private ServerPlayer owned=actor;
             private void release(){if(owned!=null){GameTestPlayers.release(owned);owned=null;}}
@@ -425,6 +429,7 @@ public final class B03TransformerGearboxPaidRuntimeDiagnosticGameTests {
             @Override public void testFailed(GameTestInfo info,GameTestRunner runner){release();}
             @Override public void testAddedForRerun(GameTestInfo oldInfo,GameTestInfo newInfo,GameTestRunner runner){release();}
         });
+        fixture(actor.getClass()==ServerPlayer.class&&!actor.isCreative()&&!actor.isSpectator()&&actor.connection!=null&&actor.mayBuild(),"actual connected survival actor");
         return actor;
     }
     private static void isolated(GameTestHelper h,BlockPos pos){
