@@ -1496,3 +1496,13 @@ Actual supplied Motor10021–25 with real independent signed Mixer20181–84/84 
 | Full raw supply/heat/downstream | Actual supplied physical inputs, no newly tested heat process or downstream acquired-machine lifecycle | NOT CLAIMED |
 
 [Detail](../evidence/reports/B02-INNER-CRUCIBLE-ACQUISITION-2026-12-30.md). Latest final review/CI pending; B02 remains ACTIVE.
+
+## B02 four Smelter source acquisition and earned placement — 2026-12-30
+
+| Contract | Observed actual evidence | Status |
+| --- | --- | --- |
+| Exact20241–44 source | [#1142 diagnosis](https://github.com/gt6-modern/gt6-modern/pull/1142#issuecomment-8223297234)12 absent, 52 no-debit controls, 2 existing paid controls; [#1144 native5](https://github.com/gt6-modern/gt6-modern/pull/1144#issuecomment-8223783102)12 paid,52 no debit,2 true controls and four exact separately earned placements1→0 | PASS finite source/placement |
+| Source generation/codec/full | Four exact resources, second written0, focus63, [6705 fresh/build/dualCRC](https://github.com/gt6-modern/gt6-modern/pull/1144#issuecomment-8224706731), all exits0 | PASS actual tested input |
+| Inner1043 source/heat and downstream | Registered supplied1043, no own acquisition or heat/processing run | NOT CLAIMED |
+
+[Detail](../evidence/reports/B02-SMELTER-ACQUISITION-2026-12-30.md). Latest exact review/CI and actual merge pending; B02 remains ACTIVE.
