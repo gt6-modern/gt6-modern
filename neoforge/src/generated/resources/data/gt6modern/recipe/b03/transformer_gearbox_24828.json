@@ -1,0 +1,108 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "A": {
+      "ingredient": {
+        "item": "gt6modern:transport/rotational_axle/24821"
+      }
+    },
+    "G": {
+      "ingredient": [
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:steel"
+          },
+          "items": "gt6modern:form_gear_gt"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:knightmetal"
+          },
+          "items": "gt6modern:form_gear_gt"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:meteoric_steel"
+          },
+          "items": "gt6modern:form_gear_gt"
+        }
+      ]
+    },
+    "L": {
+      "ingredient": [
+        {
+          "item": "gt6modern:lubricant_bucket"
+        }
+      ]
+    },
+    "M": {
+      "ingredient": [
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:steel"
+          },
+          "items": "gt6modern:form_casing_machine_double"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:knightmetal"
+          },
+          "items": "gt6modern:form_casing_machine_double"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:meteoric_steel"
+          },
+          "items": "gt6modern:form_casing_machine_double"
+        }
+      ]
+    },
+    "S": {
+      "ingredient": [
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:steel"
+          },
+          "items": "gt6modern:form_gear_gt_small"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:knightmetal"
+          },
+          "items": "gt6modern:form_gear_gt_small"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:meteoric_steel"
+          },
+          "items": "gt6modern:form_gear_gt_small"
+        }
+      ]
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "ASL",
+    "SGS",
+    "MSA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:machine/energy_converter/24828"
+  },
+  "source": {
+    "legacyLines": "1709",
+    "legacyPath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
+    "legacySymbol": "MultiTileEntityTransformerRotation",
+    "sourceEntryKey": "source/src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java#L1709#MultiTileEntityTransformerRotation@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}
