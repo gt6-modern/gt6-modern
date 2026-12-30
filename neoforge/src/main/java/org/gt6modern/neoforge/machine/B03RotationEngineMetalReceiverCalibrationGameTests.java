@@ -69,11 +69,14 @@ public final class B03RotationEngineMetalReceiverCalibrationGameTests {
         try {
             fixture(actor.getClass()==ServerPlayer.class&&!actor.isCreative()&&!actor.isSpectator()
                 &&actor.connection!=null&&actor.mayBuild(),"actual noncreative survival placement actor");
+            // This existing structure reserves 7x7x7. Every physical machine,
+            // support and adjacent fixture cell is inside relative 0..6.
+            var controlCells=List.of(at(h,1,3,1),at(h,3,3,1),at(h,5,3,1),at(h,1,3,5));
             int n=0;
             for(var facing:List.of(Direction.EAST,Direction.WEST))
                 for(int sign:new int[]{1,-1})
-                    controls.add(new Control(receiver(h,actor,at(h,2+4*n++,9,2),s,facing),sign));
-            var pos=at(h,8,8,9);
+                    controls.add(new Control(receiver(h,actor,controlCells.get(n++),s,facing),sign));
+            var pos=at(h,3,3,4);
             for(var side:Direction.values())empty(h,pos.relative(side));
             empty(h,pos);
             var block=machine("energy_converter",s.id());
@@ -235,7 +238,8 @@ public final class B03RotationEngineMetalReceiverCalibrationGameTests {
         fixture(h.getLevel().getBlockState(pos).isAir()&&h.getLevel().getBlockState(support).isAir()
             &&!stack.isEmpty()&&stack.getCount()==1,"actual unobstructed physical placement cell");
         h.getLevel().setBlockAndUpdate(support,Blocks.STONE.defaultBlockState());
-        actor.setPos(pos.getCenter().add(0,0,2));
+        // Keep even the temporary placement actor inside the reserved test.
+        actor.setPos(at(h,3,1,3).getCenter());
         // MachineBlock uses opposite horizontal player facing; converter uses clicked-face opposite.
         actor.setYRot(facing==Direction.EAST?90:-90);
         actor.setItemInHand(InteractionHand.MAIN_HAND,stack);
