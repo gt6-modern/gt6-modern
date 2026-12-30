@@ -437,6 +437,10 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
                     processing.bindCannerFluidRecipeIndex(() -> level == null ? null
                         : org.gt6modern.neoforge.recipe.UniversalProcessingRecipeManager.instance().index(level.registryAccess()));
                 }
+                if (BasicProcessingMachineRuntime.isSmelterFluidBoundary(entry)) {
+                    processing.bindSmelterFluidRecipeIndex(() -> level == null ? null
+                        : org.gt6modern.neoforge.recipe.UniversalProcessingRecipeManager.instance().index(level.registryAccess()));
+                }
                 resolvedBuffer = processing.energyBuffer();
                 resolvedHandler = processing.nativeEnergyHandler();
                 EnergyTypeId accepted = processing.config().acceptedEnergyType();
@@ -1325,6 +1329,13 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
             if (org.gt6modern.core.machine.MachineEnergySides.sideAllowed(2 | 4, facing().ordinal(), side.ordinal()))
                 return basicProcessing.fluids().inputView();
             if (org.gt6modern.core.machine.MachineEnergySides.sideAllowed(1 | 16, facing().ordinal(), side.ordinal()))
+                return basicProcessing.fluids().outputView();
+            return null;
+        }
+        // Smelter (Loader_MultiTileEntities 1431–1434): top input, source-relative right output.
+        if (BasicProcessingMachineRuntime.isSmelterFluidBoundary(entry)) {
+            if (side == null || side == Direction.UP) return basicProcessing.fluids().inputView();
+            if (org.gt6modern.core.machine.MachineEnergySides.sideAllowed(16, facing().ordinal(), side.ordinal()))
                 return basicProcessing.fluids().outputView();
             return null;
         }

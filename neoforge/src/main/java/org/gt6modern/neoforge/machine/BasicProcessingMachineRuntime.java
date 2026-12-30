@@ -71,6 +71,8 @@ public final class BasicProcessingMachineRuntime {
     private final BasicProcessingFluidStorage fluids;
     private final int cannerInputBase;
     private Supplier<UniversalRecipeIndex> cannerRecipeIndex = () -> null;
+    private final boolean smelterFluidBoundary;
+    private Supplier<UniversalRecipeIndex> smelterRecipeIndex = () -> null;
     private final PacketEnergyBuffer energyBuffer;
     private final Gt6EnergyHandler nativeEnergyHandler;
     private BasicProcessingRuntime processing = new BasicProcessingRuntime();
@@ -127,6 +129,7 @@ public final class BasicProcessingMachineRuntime {
             itemInputAdapter, itemOutputAdapter, changeListener
         );
         cannerInputBase = isCannerFluidBoundary(entry) ? Math.toIntExact(entry.tankCapacity()) : 0;
+        smelterFluidBoundary = isSmelterFluidBoundary(entry);
         fluids = createFluidStorage(changeListener);
         EnergyFamilyDefinition family = energyFamily(entry, config);
         long minimum = family.sizeIrrelevant() ? 1 : config.minimumInputUnits();
@@ -207,7 +210,7 @@ public final class BasicProcessingMachineRuntime {
                 .filter(item -> recipes.containsInput(config.recipeMapId(),item)).isPresent());
         var before=processing.state();
         long energyBefore=energyBuffer.storedUnits();
-        if(before.phase()==ProcessingPhase.IDLE && !stopped) tryStartUniversal(recipes,registries);
+        if(before.phase()==ProcessingPhase.IDLE && !stopped && canStartNewPlan()) tryStartUniversal(recipes,registries);
         var active=processing.state();
         if(active.phase()==ProcessingPhase.IDLE) return processing.tick(false,true);
         var planned=UniversalProcessingInventory.outputs(inventory,universalPending,registries);
@@ -319,7 +322,7 @@ public final class BasicProcessingMachineRuntime {
         Objects.requireNonNull(fluidRecipes, "fluidRecipes");
         BasicProcessingSnapshot before = processing.state();
         long energyBefore = energyBuffer.storedUnits();
-        if (before.phase() == ProcessingPhase.IDLE && !stopped) {
+        if (before.phase() == ProcessingPhase.IDLE && !stopped && canStartNewPlan()) {
             tryStart(recipes, fluidRecipes);
         }
 
@@ -354,7 +357,29 @@ public final class BasicProcessingMachineRuntime {
         cannerRecipeIndex = Objects.requireNonNull(index, "index");
     }
 
+    static boolean isSmelterFluidBoundary(MachineCatalogEntry entry) {
+        return entry.family() == MachineFamily.BASIC_PROCESSING
+            && entry.legacyId() >= 20241 && entry.legacyId() <= 20244;
+    }
+
+    void bindSmelterFluidRecipeIndex(Supplier<UniversalRecipeIndex> index) {
+        if (!smelterFluidBoundary) throw new IllegalStateException("Not a Smelter fluid input");
+        smelterRecipeIndex = Objects.requireNonNull(index, "index");
+    }
+
+    private boolean canStartNewPlan() {
+        // Already-active saved work does not re-enter this new-plan threshold.
+        return !smelterFluidBoundary || energyBuffer.storedUnits() >= config.minimumInputUnits();
+    }
+
     private BasicProcessingFluidStorage createFluidStorage(Runnable listener) {
+        if (smelterFluidBoundary) {
+            return new BasicProcessingFluidStorage(Integer.MAX_VALUE, fluidInputAdapter, fluidOutputAdapter, listener,
+                1000, fluid -> {
+                    var index = smelterRecipeIndex.get();
+                    return index == null ? 0L : index.maxIndividualFluidInputAmount(config.recipeMapId(), fluid);
+                }, true);
+        }
         if (cannerInputBase == 0) {
             return new BasicProcessingFluidStorage(Integer.MAX_VALUE, fluidInputAdapter, fluidOutputAdapter, listener);
         }
