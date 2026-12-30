@@ -75,7 +75,8 @@ final class CatalogSteamEngineRuntime {
                 checkTank(tank); return Math.toIntExact(engine.definition().steamCapacity());
             }
             @Override public boolean isFluidValid(int tank, FluidStack stack) {
-                checkTank(tank); return open() && !stack.isEmpty() && stack.is(Gt6Fluids.STEAM.get());
+                checkTank(tank); return open() && !stack.isEmpty() && stack.is(Gt6Fluids.STEAM.get())
+                    && host.attachments().allowsFluidFill(AttachmentDirections.attachmentSide(side), stack);
             }
             @Override public int fill(FluidStack stack, FluidAction action) {
                 if (!isFluidValid(0, stack)) return 0;
@@ -98,12 +99,16 @@ final class CatalogSteamEngineRuntime {
         for (var side : Direction.values()) {
             if (remaining == 0) break;
             if (side.getAxis() == front.getAxis()) continue;
+            var sourceSide = AttachmentDirections.attachmentSide(side);
+            int offered = Math.toIntExact(remaining);
+            var condensate = new FluidStack(Gt6Fluids.DISTILLED_WATER.get(), offered);
+            if (!host.attachments().accessPolicy(sourceSide).allowsConnection()
+                || !host.attachments().allowsFluidDrain(sourceSide, condensate)) continue;
             var neighbor = host.getBlockPos().relative(side);
             if (!level.hasChunkAt(neighbor)) continue;
             var receiver = level.getCapability(Capabilities.FluidHandler.BLOCK, neighbor, side.getOpposite());
             if (receiver != null) {
-                int offered = Math.toIntExact(remaining);
-                int taken = receiver.fill(new FluidStack(Gt6Fluids.DISTILLED_WATER.get(), offered), IFluidHandler.FluidAction.EXECUTE);
+                int taken = receiver.fill(condensate, IFluidHandler.FluidAction.EXECUTE);
                 remaining -= Math.max(0, Math.min(offered, taken));
             }
         }

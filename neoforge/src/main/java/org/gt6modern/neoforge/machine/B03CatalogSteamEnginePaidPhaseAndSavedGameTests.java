@@ -27,7 +27,11 @@ import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import org.gt6modern.core.attachment.AttachmentFields;
+import org.gt6modern.core.attachment.AttachmentInteraction;
+import org.gt6modern.core.attachment.AttachmentSide;
 import org.gt6modern.core.energy.EnergyPacket;
+import org.gt6modern.neoforge.attachment.Gt6Attachments;
 import org.gt6modern.core.energy.StarterEnergyTypes;
 import org.gt6modern.core.machine.CatalogSteamEngine;
 import org.gt6modern.core.machine.tool.ToolItemState;
@@ -143,11 +147,34 @@ public final class B03CatalogSteamEnginePaidPhaseAndSavedGameTests {
     public void catalogSteam1300PaidSoftHammerStopDecayAndRestart(GameTestHelper h) {
         ServerPlayer actor=B04FilterTestSupport.player(h,at(h,2,2,2));
         var host=source(h,actor,at(h,4,5,6),1300);
+        var coverHost=source(h,actor,at(h,10,5,6),1300);
+        var drum=drum(h,actor,coverHost.getBlockPos().east());
+        require(drum.fill(distilled(1),IFluidHandler.FluidAction.SIMULATE)==1
+            &&drum.getFluidInTank(0).isEmpty()&&drum.fill(distilled(1),IFluidHandler.FluidAction.EXECUTE)==1
+            &&drum.drain(distilled(1),IFluidHandler.FluidAction.EXECUTE).getAmount()==1
+            &&drum.getFluidInTank(0).isEmpty(),"real independent condensate recipient payment and recovery");
+        var coveredRear=rear(h,coverHost);
+        require(coveredRear!=null,"actual cached live rear before attachment");
+        var filter=Gt6Attachments.FLUID_FILTER.defaultAttachment().withConfiguration(AttachmentFields.of("filter","minecraft:lava"));
+        coverHost.attachments().install(AttachmentSide.SOUTH,filter);
+        require(!coveredRear.isFluidValid(0,steam(200))
+            &&coveredRear.fill(steam(200),IFluidHandler.FluidAction.SIMULATE)==0
+            &&coveredRear.fill(steam(200),IFluidHandler.FluidAction.EXECUTE)==0
+            &&coverHost.catalogSteamEngine().snapshot().steamMb()==0,"actual cached rear resource filter prevents payment");
+        coverHost.attachments().remove(AttachmentSide.SOUTH);
+        require(coveredRear.fill(steam(200),IFluidHandler.FluidAction.EXECUTE)==200,"real open rear payment after filter removal");
         var cached=rear(h,host);
         require(cached!=null&&cached.fill(steam(3200),IFluidHandler.FluidAction.EXECUTE)==3200,"actual paid complete Steam tank");
         var tool=softHammer();actor.setItemInHand(InteractionHand.MAIN_HAND,tool);
         h.startSequence().thenIdle(5).thenExecute(()->{
             require(host.catalogSteamEngine().snapshot().storedKu()==480,"paid warm subthreshold storage");
+            require(drum.drain(distilled(1),IFluidHandler.FluidAction.EXECUTE).getAmount()==1
+                &&drum.getFluidInTank(0).isEmpty()&&coverHost.catalogSteamEngine().snapshot().storedKu()==30,"actual open source condensate delivery");
+            var shutter=Gt6Attachments.SHUTTER.interact(AttachmentSide.EAST,Gt6Attachments.SHUTTER.defaultAttachment(),
+                AttachmentInteraction.use(0,0,false)).attachment();
+            coverHost.attachments().install(AttachmentSide.EAST,shutter);
+            require(!coverHost.attachments().accessPolicy(AttachmentSide.EAST).allowsConnection(),"actual closed source shutter");
+            require(coveredRear.fill(steam(200),IFluidHandler.FluidAction.EXECUTE)==200,"actual new source payment under shutter");
             require(toolClick(h,host,actor,tool),"paid real soft-hammer stop");
             require(host.catalogSteamEngine().snapshot().stopped(),"actual stop");
             require(rear(h,host)==null&&cached.fill(steam(1),IFluidHandler.FluidAction.EXECUTE)==0,"fresh and cached rear stopped");
@@ -156,12 +183,28 @@ public final class B03CatalogSteamEnginePaidPhaseAndSavedGameTests {
             require(state.storedKu()<480&&host.lastEmittedUnits()==0,"natural stopped paid decay only");
         }).thenIdle(5).thenExecute(()->{
             require(host.catalogSteamEngine().snapshot().storedKu()==0,"actual stopped drain to zero");
+            require(drum.getFluidInTank(0).isEmpty()&&coverHost.catalogSteamEngine().snapshot().storedKu()==60
+                &&coverHost.catalogSteamEngine().snapshot().steamMb()==0,"closed source shutter discards paid condensate");
+            coverHost.attachments().remove(AttachmentSide.EAST);
+            coverHost.attachments().install(AttachmentSide.EAST,filter);
+            require(!coverHost.attachments().allowsFluidDrain(AttachmentSide.EAST,distilled(1)),"actual source filter excludes distilled");
+            require(coveredRear.fill(steam(200),IFluidHandler.FluidAction.EXECUTE)==200,"actual source payment under output filter");
             require(toolClick(h,host,actor,tool),"paid real soft-hammer restart");
             require(!host.catalogSteamEngine().snapshot().stopped()&&rear(h,host)!=null,"actual restart rear inlet");
             require(rear(h,host).fill(steam(200),IFluidHandler.FluidAction.EXECUTE)==200,"actual new Steam payment");
             log("STOP physical paid wear="+ToolItemStateAdapter.read(tool).orElseThrow().damage()+" actual decay and restart");
         }).thenIdle(5).thenExecute(()->{
             require(host.catalogSteamEngine().snapshot().storedKu()==30&&host.lastEmittedUnits()==0,"actual post-restart paid conversion only");
+            require(drum.getFluidInTank(0).isEmpty()&&coverHost.catalogSteamEngine().snapshot().storedKu()==90
+                &&coverHost.catalogSteamEngine().snapshot().steamMb()==0,"source resource filter discards paid condensate");
+            coverHost.attachments().remove(AttachmentSide.EAST);
+        }).thenIdle(5).thenExecute(()->{
+            require(drum.getFluidInTank(0).isEmpty(),"discarded condensate not retried after cover removal");
+            require(coveredRear.fill(steam(200),IFluidHandler.FluidAction.EXECUTE)==200,"actual fresh open payment");
+        }).thenIdle(5).thenExecute(()->{
+            require(drum.drain(distilled(1),IFluidHandler.FluidAction.EXECUTE).getAmount()==1
+                &&drum.getFluidInTank(0).isEmpty()&&coverHost.catalogSteamEngine().snapshot().storedKu()==120,"actual new unblocked delivery only");
+            log("COVER actual rear filter cached denied, open paid condensate twice, closed shutter and output filter each discard1, no retry");
             B04FilterTestSupport.closePlayer(actor);
         }).thenSucceed();
     }
@@ -232,6 +275,22 @@ public final class B03CatalogSteamEnginePaidPhaseAndSavedGameTests {
     private static IFluidHandler rear(GameTestHelper h,MachineBlockEntity host) {
         return h.getLevel().getCapability(Capabilities.FluidHandler.BLOCK,host.getBlockPos(),REAR);
     }
+    private static IFluidHandler drum(GameTestHelper h,ServerPlayer actor,BlockPos pos) {
+        var key=ResourceLocation.parse("gt6modern:machine/fluid_tank/32102");
+        var block=BuiltInRegistries.BLOCK.get(key);
+        require(BuiltInRegistries.BLOCK.getKey(block).equals(key)&&block.asItem() instanceof BlockItem,"actual registered Bronze Drum");
+        var support=pos.below();require(h.getLevel().getBlockState(pos).isAir()&&h.getLevel().getBlockState(support).isAir(),"actual drum placement free");
+        h.getLevel().setBlockAndUpdate(support,Blocks.STONE.defaultBlockState());
+        var stack=new ItemStack(block.asItem());actor.setPos(pos.getCenter().add(0,0,2));actor.setItemInHand(InteractionHand.MAIN_HAND,stack);
+        var hit=new BlockHitResult(Vec3.atCenterOf(support).add(0,.5,0),Direction.UP,support,false);
+        boolean placed;
+        try {placed=((BlockItem)stack.getItem()).place(new BlockPlaceContext(actor,InteractionHand.MAIN_HAND,stack,hit)).consumesAction();}
+        finally {h.getLevel().setBlockAndUpdate(support,Blocks.AIR.defaultBlockState());}
+        require(placed&&stack.isEmpty()&&h.getLevel().getBlockEntity(pos) instanceof BronzeDrumBlockEntity,"actual placed Bronze Drum");
+        var fluid=h.getLevel().getCapability(Capabilities.FluidHandler.BLOCK,pos,Direction.WEST);
+        require(fluid!=null&&fluid.getFluidInTank(0).isEmpty(),"actual empty side recipient");return fluid;
+    }
+    private static FluidStack distilled(int n){return new FluidStack(Gt6Fluids.DISTILLED_WATER.get(),n);}
     private static FluidStack steam(int n){return new FluidStack(Gt6Fluids.STEAM.get(),n);}
     private static BlockPos at(GameTestHelper h,int x,int y,int z){return h.absolutePos(new BlockPos(x,y,z));}
     private static MachineBlockEntity source(GameTestHelper h,ServerPlayer actor,BlockPos pos,int id) {
