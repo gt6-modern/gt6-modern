@@ -1465,3 +1465,14 @@ Actual supplied Motor10021–25 with real independent signed Mixer20181–84/84 
 ## B02 upper Electric Nanofab — earned component source acquisition and lawful L825
 
 [Actual native12](https://github.com/gt6-modern/gt6-modern/pull/1116#issuecomment-8212971877): four canonical actual paid, 40 wrong no debit and existing LV control; four separate supplied-host lawful runtime controls and four separately earned compact Emitter/Sensor→Nanofab true placement and natural256×16EU=4096 paid processing, exact physical selector unchanged, carbon1 consumed, graphene1/repeat0. Three adjacent actual controls pass. [Fresh full6684/build/dual CRC](https://github.com/gt6-modern/gt6-modern/pull/1116#issuecomment-8213823506), no failed/error/skip. **PASS scoped upper four source acquisition and earned lawful processing**, [evidence](../evidence/reports/B02-UPPER-ELECTRIC-NANOFAB-ACQUISITION-2026-12-30.md); other registered raw inputs supplied, no full raw supply chain or B04/B05/whole package/MP01/cold restart claim.
+
+## B02 intermediate finished circuit production — 2026-12-30
+
+| Contract | Observed exact evidence | Status |
+| --- | --- | --- |
+| L613/L689/L730/L731/L736 five current source rows, existing L616/L691/L737 retained | [Original corrected native diagnosis](https://github.com/gt6-modern/gt6-modern/pull/1119#issuecomment-8214579440) distinguished four source-absent partial or refused admissions and one admitted idle, then [product native11](https://github.com/gt6-modern/gt6-modern/pull/1124#issuecomment-8216101025) actual five paid recoveries + three old controls + eight no-wrong-debit controls | PASS scoped source |
+| Three separate actually earned T3/T4/T5 production chains | Four actual returned paid parts→actual returned paid board→actual Bath for each, 2048KU, typed73→1mB, output once | PASS supplied raw/hosts and runtime views only |
+| Dynamic domain data and exact source parity | Two official datagen exits0, both written0/unchanged manifests, focus17/17; [full](https://github.com/gt6-modern/gt6-modern/pull/1124#issuecomment-8216758545) 6691/6691/build/dualCRC | PASS tested tree |
+| Unsupported material forms, other families, raw supply and package closure | No invented Si/Ge tiny gem form, no B04/B05 or general runtime/change to other alternatives | NOT CLAIMED |
+
+[Detailed evidence](../evidence/reports/B02-MIDDLE-FINISHED-CIRCUIT-PRODUCTION-2026-12-30.md). Final latest review/CI and actual merge pending on scope receipt; B02 remains ACTIVE.

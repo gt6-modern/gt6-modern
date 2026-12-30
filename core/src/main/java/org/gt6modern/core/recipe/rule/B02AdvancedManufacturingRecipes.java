@@ -47,9 +47,21 @@ public final class B02AdvancedManufacturingRecipes {
             }
         }
         press(result, 575, "platinum_plate", List.of(part(30000, 1), part(30005, 1)), 30006, 64);
+        press(result, 613, "elite_part", List.of(required("MT.Au", "wire_fine"),
+            required("MT.Signalum", "wire_fine"), required("MT.RedstoneAlloy", "plate_gem_tiny")), 30104, 16);
         press(result, 616, "ultimate_part", List.of(required("MT.Pt", "wire_fine"),
             required("MT.Signalum", "wire_fine"), required("MT.RedstoneAlloy", "plate_gem_tiny")), 30106, 16);
+        press(result, 689, "elite_board", List.of(part(30006, 1), part(30104, 4)), 30204, 64);
         press(result, 691, "ultimate_board", List.of(part(30006, 1), part(30106, 4)), 30206, 64);
+        result.add(recipe(730, "advanced_circuit", StarterRecipeMaps.BATH,
+            List.of(part(30204, 1)), 30303, List.of(fluid("molten.tin", 72)), 64,
+            new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 0)));
+        result.add(recipe(731, "elite_circuit", StarterRecipeMaps.BATH,
+            List.of(part(30204, 1)), 30304, List.of(fluid("molten.solderingalloy", 72)), 64,
+            new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 0)));
+        result.add(recipe(736, "master_circuit", StarterRecipeMaps.BATH,
+            List.of(part(30206, 1)), 30305, List.of(fluid("molten.tin", 72)), 64,
+            new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 0)));
         result.add(recipe(737, "ultimate_circuit", StarterRecipeMaps.BATH,
             List.of(part(30206, 1)), 30306, List.of(fluid("molten.solderingalloy", 72)), 64,
             new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 0)));
