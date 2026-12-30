@@ -168,20 +168,39 @@ public final class B03RotationEnginePaidRuntimeDiagnosticGameTests {
                     for(var c:controls)calibrate(h,s,c);
                 } catch(GameTestAssertException e) {blocked.add("independent KU fixture: "+e.getMessage());ready[0]=false;}
             }
-        }).thenIdle(2).thenExecute(()->{
-            for(var p:probes) {
-                var host=p.host();
-                isolation(h,host.getBlockPos());
-                System.out.println("B03_ROTATION_ENGINE_NO_RECEIVER_WASTE id="+s.id()+" pos="+host.getBlockPos()
-                    +" side="+p.side()+" legal="+p.legal()+" retained="+host.storageEnergy()+" emitted="+host.totalEmittedUnits());
-                check(issues,host.storageEnergy()==0&&host.totalEmittedUnits()==0,"natural no-receiver source waste "+p.side());
-            }
+        }).thenIdle(1).thenExecute(()->{
+            verifyIsolatedWaste(h,s,probes,issues,"first-natural-pass");
+        }).thenIdle(1).thenExecute(()->{
+            verifyIsolatedWaste(h,s,probes,issues,"later-no-repeat");
             if(ready[0]) {
                 try {
                     for(var c:controls) {
                         var observed=reading(h,c.receiver());
                         fixture(observed.sign()==c.sign()&&observed.units()==expectedDirectUnits(s,c),
                             "independent signed KU natural retention/return");
+                        if(s.wood()&&c.sign()>0) {
+                            var cap=port(h,c.receiver().host().getBlockPos(),c.receiver().input());
+                            fixture(cap!=null&&cap.receive(ku(-s.output()),true).acceptedPackets()==1
+                                &&observed.equals(reading(h,c.receiver())),"charged wood negative simulation no debit");
+                            var actual=cap.receive(ku(-s.output()),false);
+                            var returned=reading(h,c.receiver());
+                            System.out.println("B03_ROTATION_ENGINE_WOOD_CHARGED_RETURN id="+s.id()+" pos="+c.receiver().host().getBlockPos()
+                                +" previousPaid="+observed.units()+" actualNegative="+actual.acceptedPackets()
+                                +" immediateRetained="+returned.units()+" sign="+returned.sign());
+                            fixture(actual.acceptedPackets()==1&&!actual.overcharged()&&returned.sign()==-1,
+                                "charged wood real negative return");
+                        }
+                    }
+                } catch(GameTestAssertException e) {blocked.add("charged/retained KU fixture: "+e.getMessage());ready[0]=false;}
+            }
+        }).thenIdle(2).thenExecute(()->{
+            if(ready[0]) {
+                try {
+                    if(s.wood())for(var c:controls) {
+                        var returned=reading(h,c.receiver());
+                        fixture(returned.sign()==-1&&returned.units()==0,"charged wood actual natural return clears energy");
+                        System.out.println("B03_ROTATION_ENGINE_WOOD_RETURN_NATURAL id="+s.id()+" pos="+c.receiver().host().getBlockPos()
+                            +" originalSign="+c.sign()+" retainedAfterNaturalReturn="+returned.units()+" sign="+returned.sign());
                     }
                     for(var r:List.of(pair.front(),pair.back())) {
                         var before=reading(h,r);
@@ -224,6 +243,14 @@ public final class B03RotationEnginePaidRuntimeDiagnosticGameTests {
                 if(sampleTick-beforeTick[0]!=1)phaseReadable[0]=false;
                 boolean split=paidOut==s.input()&&front.sign()!=0&&front.sign()==-back.sign()
                     &&actualReceiverPulse(s,front,frontDelta)&&actualReceiverPulse(s,back,backDelta);
+                if(s.wood()&&((front.sign()==-1&&beforeFront[0].sign()==-1&&front.units()!=0)
+                    ||(back.sign()==-1&&beforeBack[0].sign()==-1&&back.units()!=0))) {
+                    // Give the negative transition a natural receiver tick to
+                    // consume prior positive storage. A receiver that does not
+                    // perform the return is a coverage failure, not source RED.
+                    if(!blocked.contains("wood paired natural return did not clear the prior energy"))
+                        blocked.add("wood paired natural return did not clear the prior energy");
+                }
                 if(split) {bipolarPulses[0]++;phases.add(front.sign());phaseAges.add(sampleTick-pair.placedTick());}
                 System.out.println("B03_ROTATION_ENGINE_PULSE id="+s.id()+" index="+index+" placedTick="+pair.placedTick()
                     +" payTick="+beforeTick[0]+" elapsedAge="+(sampleTick-pair.placedTick())+" sampleTick="+sampleTick
@@ -276,6 +303,17 @@ public final class B03RotationEnginePaidRuntimeDiagnosticGameTests {
             if(!issues.isEmpty())throw new GameTestAssertException("SOURCE_RED Rotation Engine "+s.id()+": "+issues);
             if(!blocked.isEmpty())throw new GameTestAssertException("COVERAGE_BLOCKED Rotation Engine "+s.id()+": "+blocked);
         }).thenSucceed();
+    }
+
+    private static void verifyIsolatedWaste(GameTestHelper h,Source s,List<Probe> probes,List<String> issues,String stage) {
+        for(var p:probes) {
+            var host=p.host();
+            isolation(h,host.getBlockPos());
+            System.out.println("B03_ROTATION_ENGINE_NO_RECEIVER_WASTE id="+s.id()+" stage="+stage+" pos="+host.getBlockPos()
+                +" side="+p.side()+" legal="+p.legal()+" retained="+host.storageEnergy()+" emitted="+host.totalEmittedUnits());
+            check(issues,host.storageEnergy()==0&&host.totalEmittedUnits()==0,
+                "natural no-receiver source waste "+stage+" "+p.side());
+        }
     }
 
     private static boolean actualReceiverPulse(Source s,Reading observed,long change) {
