@@ -45,17 +45,25 @@ Do not guess legacy behavior when the source can be inspected.
 ## Current task and claim entry point
 
 The Owner-approved plan effective 2026-10-03 is
-[`docs/plans/PROJECT-DELIVERY-2026-10-03.md`](docs/plans/PROJECT-DELIVERY-2026-10-03.md):
-**B00–B11** are the twelve base-content delivery packages, **B12** is optional
-compatibility, and **B13** is release hardening. **MP01** is the Owner-approved
+[`docs/plans/PROJECT-DELIVERY-2026-10-03.md`](docs/plans/PROJECT-DELIVERY-2026-10-03.md).
+As of the 2026-12-30 adjustment (D219), the 18 defined delivery packages are
+**B00–B13** (fourteen base-content implementation packages; **B11** vanilla
+cross-version content compatibility and **B12** GT6M gameplay-age
+reclassification are two-phase packages: research/decision first, code only
+after review and a registered write window; **B13** is integration and Phase 12
+closure, formerly B11), **B14** mandatory mod compatibility (still runtime-soft),
+**B15** material primary-colour baking and resource closeout, **B16** audio
+resource closeout, and **B19** release hardening. **B17–B18** are reserved and
+have no rows or claims. **MP01** is the Owner-approved
 independent later real-multiplayer acceptance task (2026-10-18), outside
 implementation-package completion; see the active plan for its boundary.
 Claim work only in the current
 board at the top of [`docs/coordination/CLAIMS.md`](docs/coordination/CLAIMS.md).
-The board file holds only the claim rules and the 14 current package rows; a
-row links to its stage-window file under `docs/coordination/windows/`. Do not
-inline a path list in a board table cell: stage registrations and exact path
-lists go in the package's window file, and the board row links to it.
+The board file holds only the claim rules and the 18 defined package rows plus
+MP01; a row links to its stage-window file under `docs/coordination/windows/`.
+Do not inline a path list in a board table cell: stage registrations and exact
+path lists go in the package's window file, and the board row links to it.
+Historical references keep old numbers: old B11→B13, old B12→B14, old B13→B19.
 
 The old forty `P12-*` packages, 32–50 package-count rule, 3/5/10-task batches,
 and micro-slices are historical evidence, not additional claimable tasks.

@@ -87,7 +87,7 @@ MachineBlockEntity/CatalogTransportBlockEntity目前只通知直接邻居，Bras
 - Luminometer为目标位置亮度，max15；Chronometer为((worldTime+6000)%24000)*60/1000，max1440；TPSmeter按20tick窗口，单位为百分之一TPS，max2000；PlayerCounter为服务器当前/最大人数；Thermometer优先温度接口，否则位置环境温度，无最大来源时max0。
 - MultiTileEntitySensorTE:119–160定义server-post采样、环形平均、当前max与显示/比较模式；比较模式显示setpoint，不能统一显示raw value。L204–245定义hex、平均窗口、工具与reset；MultiTileEntitySensor:63–96定义保存与双朝向。现代表示保持版本化、客户端显示与服务端权威。
 - Geiger读取reactor上一周期中子sum/棒最大值；Tachometer读取轴/齿轮上一周期传输；Electrometer读取电线统计；Laserometer读取激光统计。电线统计依赖本包真实路由，轴/齿轮依赖B03，核来源依赖B08。没有实际提供方时保持明确待集成，不能以合成值或恒0宣告完成。
-- 多方块目标解引用只复用B07现有part路由。外部模组测量兼容保持B12边界。
+- 多方块目标解引用只复用B07现有part路由。外部模组测量兼容保持B14（原 B12）边界。
 - USB Switch为16个物理USB槽；HDD Switch为1个盘、16个数据区。来源为TileEntityBase08DataSwitch和两个子类，要求tier、copy/clear、selector模式、相邻USB-cable通知及真实机器选配方；不把消耗USB的scanner当普通读取者。
 
 ## 6. 证据与完成边界

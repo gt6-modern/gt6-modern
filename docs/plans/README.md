@@ -6,7 +6,7 @@
 
 | 计划 | 状态与作用 |
 | --- | --- |
-| [`PROJECT-DELIVERY-2026-10-03.md`](PROJECT-DELIVERY-2026-10-03.md) | Owner 批准的正式交付计划：B00–B11 本体包、B12 可选兼容、B13 发布加固，以及独立 MP01 多人验收 |
+| [`PROJECT-DELIVERY-2026-10-03.md`](PROJECT-DELIVERY-2026-10-03.md) | Owner 批准的正式交付计划：18 个已定义包 B00–B16、B19（B00–B13 本体实施包、B14 必过兼容、B15–B16 资源/呈现、B19 发布加固；B17–B18 预留），以及独立 MP01 多人验收 |
 | [`B04-STORAGE-TRANSPORT-CONTROL-2026-10-08.md`](B04-STORAGE-TRANSPORT-CONTROL-2026-10-08.md) | B04 储存、运输与自动控制的实施计划 |
 | [`TEXEL-PXL-ASSET-PIPELINE-2026-11-18.md`](TEXEL-PXL-ASSET-PIPELINE-2026-11-18.md) | Texel / PXL 资产管线计划（计划书 v3；与决策 D192–D194 的修正一并阅读） |
 

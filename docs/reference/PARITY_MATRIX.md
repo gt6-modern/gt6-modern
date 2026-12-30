@@ -1,12 +1,19 @@
 # GT6 Modern Parity Matrix
 
+> Numbering note (D219, 2026-12-30): current package IDs on this page are
+> integration = **B13**, mandatory compatibility = **B14**, material-colour /
+> resource closeout = **B15**, audio = **B16**, release hardening = **B19**;
+> B17–B18 are reserved. Historical entries below that mention old B11/B12/B13
+> keep their original meaning at the time of writing (old B11→B13, old B12→B14,
+> old B13→B19).
+
 ## Current multiplayer acceptance ownership — 2026-10-18
 
 The Owner moved all real multiplayer acceptance to the single independent later
 [MP01 task](../plans/PROJECT-DELIVERY-2026-10-03.md#mp01). This supersedes only the
 ownership/gate interpretation of historical multiplayer-pending statements below,
 not their measured results. B04 and all other implementation packages, including
-B11 integration delivery, can close their own applicable scope independently of
+B13 integration delivery (formerly B11), can close their own applicable scope independently of
 MP01. Server authority, permissions, conservation, unit/integration/GameTests,
 dedicated-server runtime and save/chunk correctness remain package requirements.
 Real clients, concurrent sessions, disconnect/reconnect and multiplayer soak
@@ -89,7 +96,7 @@ This documentation update did not run Gradle or runtime acceptance.
 | Nuclear and multiblocks | 49 nuclear catalog identities do not supply reactor physics; the current explicit multiblock structures do not cover the full industrial family. | B08 / B07 |
 | New G08 content | Preserve the newly merged bee/exploration content; close or explicitly adjudicate documented DungeonGT omissions and representative substitutions. | B06 / B09 |
 | Public presentation | Imported H02 assets do not prove runtime model consumption; Juicer installer wiring is already present and should not be reimplemented. | B10 public assets, B02 own display |
-| Whole-product acceptance | No fresh combined-version acceptance was performed by this audit. Re-establish the failure baseline, then meet the same-candidate integration/release gates. | B00 / B11 / B13 |
+| Whole-product acceptance | No fresh combined-version acceptance was performed by this audit. Re-establish the failure baseline, then meet the same-candidate integration/release gates. | B00 / B13 / B19 |
 
 See the [full evidence and historical mapping](../archive/reports/PROJECT-REBASELINE-2026-10-03.md).
 
@@ -182,7 +189,7 @@ Statuses:
 | Bulk localization workflow | `TESTED` | M6 | T124-T126/D064: deterministic catalog/diff/reconciliation/QA outputs preserve 100 human Chinese values, report no batch gaps/collisions, and document resource-pack contributions |
 | Large/advanced machines | `NOT_STARTED` | M6 | subsystem batches |
 | Phase 12 semantic inventory closure | `CORE_MODEL` | M6 | T128/D069-D072: deterministic ledger and fail-closed T129 task are implemented; after T127C it has 2,402 terminal, 1,290 partial and 25,427 unreviewed entries, so no Phase 12 completion claim is made |
-| Phase 12 full-content exit gate | `NOT_STARTED` | M6 | T129: all GT6-owned content and progression plus applicable server, persistence and graphical validation must pass for B11 integration delivery before compatibility work; real multiplayer acceptance is independently tracked in MP01 for final overall/release evidence |
+| Phase 12 full-content exit gate | `NOT_STARTED` | M6 | T129: all GT6-owned content and progression plus applicable server, persistence and graphical validation must pass for B13 integration delivery before B14 mod compatibility work (B11 vanilla cross-version compatibility remains before B13); real multiplayer acceptance is independently tracked in MP01 for final overall/release evidence |
 | EMI/JEI | `NOT_STARTED` | M6 | isolated compat |
 | Jade | `NOT_STARTED` | M6 | isolated compat |
 | AE2/other integrations | `NOT_STARTED` | M7 | optional integrations |
