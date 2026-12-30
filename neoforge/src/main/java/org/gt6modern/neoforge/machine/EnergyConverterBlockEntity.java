@@ -54,7 +54,9 @@ import org.gt6modern.neoforge.machine.tool.ToolItemStateAdapter;
  * The electric electromagnet uses the existing supplemental MU receiver identity:
  * four non-axis input sides, positive front and negative opposite output, with
  * one source waste drain per conversion pass. Electric engines use their own
- * rear-only paid single-pulse piston cycle instead of the generic conversion.</p>
+ * rear-only paid single-pulse piston cycle instead of the generic conversion.
+ * Rotation Engines use the source lateral RU/axial KU bipolar conversion,
+ * with opposite output signs changing every sixteen local natural ticks.</p>
  */
 public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
     private static final String DATA = "gt6modern_energy_converter";
@@ -68,6 +70,7 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
     private final boolean electricHeater;
     private final boolean bipolarMagnet;
     private final boolean electricEngine;
+    private final boolean rotationEngine;
     private final boolean thermoelectricCooler;
     private final boolean electricDynamo;
     private final boolean electricMotor;
@@ -80,6 +83,8 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
     private ElectricEngineLogic.State engineState = ElectricEngineLogic.initial();
     private boolean engineEmitting;
     private long engineTimer;
+    // Legacy Base02AdjacentTEBuffer local timer: transient, starts at zero on creation/load.
+    private long rotationTimer;
     private long heaterActivityHistory;
     private long storage;
     private int mode;
@@ -102,6 +107,7 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
         electricHeater = ElectricHeaterActivity.supports(entry.legacyId(), entry.legacyClass());
         bipolarMagnet = isElectricElectromagnet(entry);
         electricEngine = isElectricEngine(entry);
+        rotationEngine = isRotationEngine(entry);
         thermoelectricCooler = isThermoelectricCooler(entry);
         electricDynamo = isElectricDynamo(entry);
         electricMotor = isElectricMotor(entry);
@@ -142,6 +148,11 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
     private static boolean isElectricEngine(MachineCatalogEntry entry) {
         return entry.legacyClass().equals("MultiTileEntityEngineElectric")
             && entry.legacyId() >= 10011 && entry.legacyId() <= 10015;
+    }
+
+    private static boolean isRotationEngine(MachineCatalogEntry entry) {
+        return entry.legacyClass().equals("MultiTileEntityEngineRotation")
+            && rotationEngineTier(entry.legacyId()) >= 0;
     }
 
     private static boolean isElectricDynamo(MachineCatalogEntry entry) {
@@ -239,6 +250,11 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
 
     static long motorSignedOutput(long output, boolean negativeInput, boolean reversed) {
         return negativeInput ^ reversed ? -output : output;
+    }
+
+    /** MultiTileEntityEngineRotation.doConversion L36: BACK positive first, then FRONT. */
+    static long rotationFrontSignedOutput(long output, long localTimer) {
+        return localTimer % 32 < 16 ? -output : output;
     }
 
     private static boolean isThermoelectricCooler(MachineCatalogEntry entry) {
@@ -363,7 +379,7 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
                 && connectionAllowed(side);
         }
         return side != null && params.outType().equals(type)
-            && (side == facing || bipolarMagnet && side == facing.getOpposite())
+            && (side == facing || (bipolarMagnet || rotationEngine) && side == facing.getOpposite())
             && connectionAllowed(side);
     }
 
@@ -385,6 +401,7 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
      * Native packet receiver boundary: input family on every side but FRONT
      * (legacy {@code isInput: aSide != mFacing}); FRONT emits only.
      * Electric bipolar magnets instead emit on both faces of the facing axis.
+     * Rotation Engines expose only the four lateral RU receiving ports and emit KU on both axial faces.
      * Electric engines and electric dynamos accept from the rear only; Thermoelectric Coolers accept
      * lateral EU and emit CU at the front, HU at the rear.
      */
@@ -409,7 +426,7 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
             };
         }
         if ((electricEngine || electricDynamo) && side != facing.getOpposite()) return null;
-        if (thermoelectricCooler && (side == null || side.getAxis() == facing.getAxis())) return null;
+        if ((thermoelectricCooler || rotationEngine) && (side == null || side.getAxis() == facing.getAxis())) return null;
         if (side != null && !connectionAllowed(side)) return null;
         return new Gt6EnergyHandler() {
             @Override
@@ -424,6 +441,8 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
                     || (electricTransformer ? !transformerAcceptsFrom(side) : side == currentFacing)
                     || ((electricEngine || electricDynamo) && side != currentFacing.getOpposite())
                     || (bipolarMagnet && side == currentFacing.getOpposite())
+                    || (rotationEngine && (isRemoved() || level.getBlockEntity(worldPosition) != EnergyConverterBlockEntity.this
+                        || side.getAxis() == currentFacing.getAxis()))
                     || (thermoelectricCooler && side.getAxis() == currentFacing.getAxis()) || !connectionAllowed(side)
                     || !packet.energyType().equals(params.inType())) {
                     return new EnergyReception(0, storage, false);
@@ -492,8 +511,11 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
         long before = converter.storage;
         EnergyConverterLogic activeLogic = converter.electricTransformer && converter.transformerReversed
             ? converter.reverseTransformerLogic : converter.logic;
+        // Rotation Engine needs the source local age, even across idle ticks.
+        // All other existing converter timing paths remain unchanged.
+        long conversionTimer = converter.rotationEngine ? ++converter.rotationTimer : level.getGameTime();
         EnergyConverterLogic.ConversionResult result =
-            activeLogic.convert(converter.storage, converter.mode, level.getGameTime());
+            activeLogic.convert(converter.storage, converter.mode, conversionTimer);
         // Source mActivity.mActive is doConversion's return (mCanEmitEnergy),
         // not accepted packets: even a neighbourless waste pass can be hot.
         converter.updateHeaterActivity(result.canEmit());
@@ -519,10 +541,12 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
                     new EnergyPacket(StarterEnergyTypes.HEAT, 1, count));
                 converter.totalEmittedUnits += cold + heat;
             } else {
-                long signedOutput = converter.electricMotor
-                    ? motorSignedOutput(result.outputUnits(), converter.signedNegativeInput, converter.motorReversed)
-                    : (converter.electricDynamo || converter.electricTransformer) && converter.signedNegativeInput
-                        ? -result.outputUnits() : result.outputUnits();
+                long signedOutput = converter.rotationEngine
+                    ? rotationFrontSignedOutput(result.outputUnits(), converter.rotationTimer)
+                    : converter.electricMotor
+                        ? motorSignedOutput(result.outputUnits(), converter.signedNegativeInput, converter.motorReversed)
+                        : (converter.electricDynamo || converter.electricTransformer) && converter.signedNegativeInput
+                            ? -result.outputUnits() : result.outputUnits();
                 long packets;
                 if (converter.electricTransformer) {
                     packets = 0;
@@ -534,6 +558,12 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
                                 new EnergyPacket(StarterEnergyTypes.ELECTRICITY, signedOutput, remaining));
                         }
                     }
+                } else if (converter.rotationEngine) {
+                    // Source doBipolar performs the positive axial offer first, then
+                    // the negative counterpart; both share this one paid conversion.
+                    Direction positive = signedOutput > 0 ? facing : facing.getOpposite();
+                    packets = converter.emitPackets(level, pos, positive, result.outputUnits());
+                    packets += converter.emitPackets(level, pos, positive.getOpposite(), -result.outputUnits());
                 } else packets = converter.emitPackets(level, pos, facing, signedOutput);
                 if (converter.bipolarMagnet) {
                     // Legacy doBipolar: one signed field in each axial direction, from one
@@ -664,6 +694,7 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
                 if (electricMotor) motorReversed = parsed.motorReversed;
                 if (electricTransformer) transformerReversed = parsed.transformerReversed;
                 if (electricHeater) heaterActivityHistory = parsed.heaterHistory;
+                if (rotationEngine) rotationTimer = 0;
                 if (electricEngine) {
                     engineState = parsed.engineState;
                     engineEmitting = parsed.engineEmitting;
@@ -696,6 +727,7 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
                     if (electricMotor) motorReversed = false;
                     if (electricTransformer) transformerReversed = false;
                     if (electricHeater) heaterActivityHistory = 0;
+                    if (rotationEngine) rotationTimer = 0;
                     if (electricEngine) {
                         engineState = ElectricEngineLogic.initial();
                         engineEmitting = false;
