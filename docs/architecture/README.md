@@ -18,7 +18,7 @@
 | [`NETWORKING.md`](NETWORKING.md) | 网络包与服务端权威 |
 | [`MULTIPLAYER_HARDENING.md`](MULTIPLAYER_HARDENING.md) | 多人环境加固与防复制不变量 |
 | [`LOCALIZATION.md`](LOCALIZATION.md) | 本地化架构：玩家可见文本的硬约束（实现可见文本前必读） |
-| [`COMPATIBILITY.md`](COMPATIBILITY.md) | 可选兼容基线（B12） |
+| [`COMPATIBILITY.md`](COMPATIBILITY.md) | 兼容基线（B14，必过但运行时软依赖；原 B12） |
 | [`LEGACY_MODERN_API_DIVERGENCE.md`](LEGACY_MODERN_API_DIVERGENCE.md) | 旧版与现代 API 的语义差异 |
 | [`MATERIAL_PRESENTATION.md`](MATERIAL_PRESENTATION.md) | 物质 × 形态的呈现规则（资产侧见 [`../assets/`](../assets/README.md)） |
 

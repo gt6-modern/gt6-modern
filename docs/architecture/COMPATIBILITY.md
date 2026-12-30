@@ -5,6 +5,14 @@ and tests against the oldest explicitly supported NeoForge baseline; newer
 NeoForge releases may be used for secondary forward-compatibility checks but
 must not silently raise the packaged minimum.
 
+Under the 2026-12-30 delivery numbering (D219), external-mod compatibility is
+the mandatory package B14 (formerly the optional B12). "Mandatory" means the
+fixed selected compatibility set belongs to the release denominator, not that
+every external mod becomes in scope or a hard dependency. Individual
+integrations remain runtime-soft: target mods present and absent must both be
+validated, and the selected set is fixed at claim time (additions require a
+plan change).
+
 ## Optimized FPS baseline
 
 The first pinned external baseline is

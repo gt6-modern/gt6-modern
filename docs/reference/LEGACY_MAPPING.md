@@ -1,5 +1,11 @@
 # Legacy Mapping
 
+> Package numbering note (D219, 2026-12-30): historical rows below retain the
+> package IDs current when they were written; old B11→B13 (integration),
+> old B12→B14 (mandatory compatibility), old B13→B19 (release hardening).
+> Current B11 is vanilla cross-version content compatibility, current B12 is
+> gameplay-age reclassification, and B15–B16 are resource closeout packages.
+
 ## B00 runtime repair mapping (bounded, 2026-10-05)
 
 Pinned legacy: `3703e40308c8c030763fd6297dea8b210d2a77b1`. This is the B00 repair follow-up to merged PR #370, on `agent/dot/b00-native-acceptance-repairs` based on main `a10db9a1a6631e8dd5db6f2b25f128f4961536fd`; the merged PR did not include these repairs. The [B00 normal-world clarification](DECISIONS.md#b00-normal-world-repair-and-retained-ownership-boundaries-2026-10-05) records the intentional adaptations and remaining B09/B04 boundaries.
