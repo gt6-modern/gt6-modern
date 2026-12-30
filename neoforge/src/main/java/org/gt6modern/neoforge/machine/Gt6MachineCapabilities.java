@@ -116,6 +116,11 @@ public final class Gt6MachineCapabilities {
                     || exposesFluidBedBurningBoxCapabilities(machine.entry()))
                 ? machine.fluidHandler(side) : null);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK,
+            Gt6BlockEntities.familyType(org.gt6modern.core.machine.MachineFamily.STEAM_ENGINE),
+            (entity, side) -> entity instanceof MachineBlockEntity machine
+                && org.gt6modern.core.machine.CatalogSteamEngine.supports(machine.entry())
+                ? machine.fluidHandler(side) : null);
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK,
             Gt6BlockEntities.familyType(org.gt6modern.core.machine.MachineFamily.BOILER_TANK),
             (entity, side) -> entity instanceof MachineBlockEntity machine
                 ? machine.fluidHandler(side) : null);
