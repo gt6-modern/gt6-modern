@@ -37,6 +37,7 @@ import org.gt6modern.core.energy.EnergyTypeId;
 import org.gt6modern.core.energy.PacketEnergyBuffer;
 import org.gt6modern.core.energy.PacketEnergySnapshot;
 import org.gt6modern.core.machine.BasicProcessingTickResult;
+import org.gt6modern.core.machine.CatalogSteamEngine;
 import org.gt6modern.core.machine.EnergyMachinePhase;
 import org.gt6modern.core.machine.EnergyMachineSnapshot;
 import org.gt6modern.core.machine.EnergyMachineState;
@@ -98,6 +99,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     private long lastEmittedUnits;
     private SolarPanelState solar;
     private final SurvivalSteamRuntime survivalSteam;
+    private final CatalogSteamEngineRuntime catalogSteamEngine;
     private final LiquidBurningBoxRuntime liquidBurningBox;
     private final FluidBedBurningBoxRuntime fluidBedBurningBox;
     // Retain the entire rejected envelope; defaults or stale live state must never overwrite it.
@@ -420,6 +422,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         this.filter = FilterRuntime.supports(entry) ? new FilterRuntime(this, entry, this::storageAutomationAllowed) : null;
         survivalSteam = SolidBurningBox.supports(entry.legacyId()) || SteamBoiler.supports(entry.legacyId())
             ? new SurvivalSteamRuntime(entry.legacyId(), this::setChanged, () -> !hasUnreadableSurvivalSteamState()) : null;
+        catalogSteamEngine = CatalogSteamEngine.supports(entry) ? new CatalogSteamEngineRuntime(this) : null;
         liquidBurningBox = Gt6MachineCapabilities.exposesLiquidBurningBoxFuelCapabilities(entry)
             ? new LiquidBurningBoxRuntime(this,entry.legacyId()) : null;
         fluidBedBurningBox = Gt6MachineCapabilities.exposesFluidBedBurningBoxCapabilities(entry)
@@ -495,6 +498,9 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
                 ? MachineVisualState.ACTIVE : MachineVisualState.IDLE);
         } else if (liquidBurningBox != null) {
             setVisualStateSource(() -> !hasUnreadableSurvivalSteamState() && liquidBurningBox.box.snapshot().burning()
+                ? MachineVisualState.ACTIVE : MachineVisualState.IDLE);
+        } else if (catalogSteamEngine != null) {
+            setVisualStateSource(() -> !hasUnreadableSurvivalSteamState() && catalogSteamEngine.snapshot().active()
                 ? MachineVisualState.ACTIVE : MachineVisualState.IDLE);
         } else if (solar != null) {
             setVisualStateSource(() -> solar.snapshot().active()
@@ -658,8 +664,10 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         return entry;    }
 
     public EnergyMachineSnapshot energyState() {
-        return energy.snapshot();
+        return catalogSteamEngine != null ? catalogSteamEngine.energyState() : energy.snapshot();
     }
+
+    CatalogSteamEngineRuntime catalogSteamEngine() { return catalogSteamEngine; }
 
     public long observedServerTicks() {
         return observedServerTicks;
@@ -1320,6 +1328,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         if (fluidBedBurningBox != null) return fluidBedBurningBox.fluidHandler(side);
         if (liquidBurningBox != null) return liquidBurningBox.fluidHandler(side);
         if (survivalSteam != null) return survivalSteam.fluids(side);
+        if (catalogSteamEngine != null) return catalogSteamEngine.fluids(side);
         if (basicProcessing == null) {
             return null;
         }
@@ -1372,7 +1381,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         if (portalRelayAccess != null) {
             return portalRelayAccess.energy(side);
         }
-        if (liquidBurningBox != null || fluidBedBurningBox != null) return null; // paid fuel, not an energy receiver
+        if (liquidBurningBox != null || fluidBedBurningBox != null || catalogSteamEngine != null) return null; // paid fuel, not an energy receiver
         if (survivalSteam != null) return survivalSteam.energy();
         // P12-G03 S4 gap 5: the drill exposes its own RU input guard (capacity
         // 40000, size window 4096, over-size explosion) instead of the shell.
@@ -2422,6 +2431,10 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
             ));
             return;
         }
+        if (catalogSteamEngine != null) {
+            lastEmittedUnits = catalogSteamEngine.tick(level, observedServerTicks);
+            return;
+        }
         if (solar != null) {
             tickSolar(level);
             return;
@@ -3157,6 +3170,14 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         if (massStorage != null) {
             machine.put("catalog_mass_storage", massStorage.save(registries));
         }
+        if (catalogSteamEngine != null) {
+            // Keep the native receiver view empty; historical paid external packets are kept
+            // separately as opaque-inert legacy data, never as new source-paid steam energy.
+            machine.put(ENERGY, PacketEnergyNbt.write(buffer.snapshot()));
+            machine.put("catalog_steam_engine", catalogSteamEngine.save());
+            tag.put(MACHINE_DATA, machine);
+            return;
+        }
         if (fluidBedBurningBox != null) {
             machine.put("fluid_bed", fluidBedBurningBox.save());
             tag.put(MACHINE_DATA, machine);
@@ -3412,6 +3433,48 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         // A missing root can be a partial update and retains the historical no-op contract.
         // Present unreadable data is different: never apply it, but retain its exact type and bytes.
         Tag rawMachine = tag.get(MACHINE_DATA);
+        if (catalogSteamEngine != null) {
+            if (rawMachine == null) return;
+            boolean recovering = hasUnreadableSurvivalSteamState();
+            try {
+                if (!(rawMachine instanceof CompoundTag machine)) throw new IllegalArgumentException("non-compound catalog steam envelope");
+                require(machine, SCHEMA, Tag.TAG_INT);
+                require(machine, MACHINE_ID, Tag.TAG_STRING);
+                require(machine, ENERGY, Tag.TAG_COMPOUND);
+                if (!machine.getString(MACHINE_ID).equals(entry.id().toString()))
+                    throw new IllegalArgumentException("foreign catalog steam identity");
+                boolean oldShell = !machine.contains("catalog_steam_engine");
+                if (machine.getInt(SCHEMA) != PERSISTENCE_SCHEMA_VERSION && !(oldShell && machine.getInt(SCHEMA) == 1))
+                    throw new IllegalArgumentException("unsupported catalog steam schema");
+                CatalogSteamEngineRuntime.Restored staged;
+                if (oldShell) {
+                    if (!java.util.Set.of(SCHEMA, MACHINE_ID, ENERGY, "covers").containsAll(machine.getAllKeys()))
+                        throw new IllegalArgumentException("unknown old catalog steam fields");
+                    staged = catalogSteamEngine.readOld(machine.getCompound(ENERGY));
+                } else {
+                    require(machine, "catalog_steam_engine", Tag.TAG_COMPOUND);
+                    if (!java.util.Set.of(SCHEMA, MACHINE_ID, ENERGY, "catalog_steam_engine", "covers").containsAll(machine.getAllKeys()))
+                        throw new IllegalArgumentException("unknown catalog steam fields");
+                    var empty = PacketEnergyNbt.read(machine.getCompound(ENERGY));
+                    if (empty.schemaVersion() != PacketEnergySnapshot.CURRENT_SCHEMA_VERSION
+                        || !empty.energyType().equals(buffer.family().id()) || empty.storedUnits() != 0)
+                        throw new IllegalArgumentException("catalog steam native receiver must be inert");
+                    staged = catalogSteamEngine.read(machine.getCompound("catalog_steam_engine"));
+                }
+                if (recovering && !machine.contains("covers"))
+                    commitStagedCovers(new SideAttachmentComponent(Gt6Attachments.REGISTRY, () -> {}));
+                else if (!readCovers(machine)) throw new IllegalArgumentException("unreadable catalog steam covers");
+                catalogSteamEngine.restore(staged);
+                survivalSteamUnreadableEnvelope = null;
+            } catch (IllegalArgumentException exception) {
+                survivalSteamUnreadableEnvelope = rawMachine.copy();
+                LOGGER.warn("Preserving unreadable catalog steam state for {} at {}: {}",
+                    entry.id(), getBlockPos(), exception.getMessage());
+            }
+            if (recovering != hasUnreadableSurvivalSteamState() && level != null && !level.isClientSide)
+                level.invalidateCapabilities(getBlockPos());
+            return;
+        }
         if (fluidBedBurningBox != null) {
             if (rawMachine == null) return;
             boolean recovering = hasUnreadableSurvivalSteamState();

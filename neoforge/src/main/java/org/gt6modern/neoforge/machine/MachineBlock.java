@@ -612,6 +612,8 @@ public class MachineBlock extends BaseEntityBlock {
             return bedHost.fluidBedBurningBox().use(stack,player,hand,hit);
         if (level.getBlockEntity(pos) instanceof MachineBlockEntity liquidHost && liquidHost.liquidBurningBox()!=null)
             return liquidHost.liquidBurningBox().use(stack,player,hand,hit);
+        if (level.getBlockEntity(pos) instanceof MachineBlockEntity steamHost && steamHost.catalogSteamEngine()!=null)
+            return steamHost.catalogSteamEngine().useSoftHammer(stack, player, hand, hit);
         if (!isSurvivalSteam()) return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (stack.isEmpty()) return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (level.isClientSide) return net.minecraft.world.ItemInteractionResult.SUCCESS;
