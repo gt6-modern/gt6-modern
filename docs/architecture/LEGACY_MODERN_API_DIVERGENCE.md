@@ -80,6 +80,6 @@ membership is a gameplay invariant, not an adapter registration slot.
 3. No flattening of `EnergyPacket` into a FE `long`: that erases KU sign, EU
    voltage/amperage and the HU size-irrelevant rule at once (D025, D073).
 4. Prove both environments: with and without the optional mod, the game must
-   start and pass (B12 acceptance boundary).
+   start and pass (B14 acceptance boundary; formerly B12).
 5. Do not promise 1.7.10 NBT compatibility for either boundary; the legacy
    layouts are migration inputs only.

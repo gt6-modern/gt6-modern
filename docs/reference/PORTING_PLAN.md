@@ -1,12 +1,17 @@
 # GT6 Modern — Codex Execution Plan
 
-> **Current execution plan — 2026-10-03:** use
+> **Current execution plan — 2026-10-03; numbering updated 2026-12-30 (D219):** use
 > [PROJECT-DELIVERY-2026-10-03.md](../plans/PROJECT-DELIVERY-2026-10-03.md)
-> for package boundaries, dependencies and acceptance: B00–B11 are twelve base
-> packages, B12 is optional compatibility, and B13 is release hardening.
+> for package boundaries, dependencies and acceptance: B00–B13 are fourteen
+> base-content implementation packages (B11 vanilla cross-version compatibility
+> and B12 gameplay-age reclassification are two-phase, research/decision first;
+> B13 is integration and Phase 12 closure, formerly B11), B14 is mandatory
+> compatibility (formerly optional B12, still runtime-soft), B15–B16 are
+> material-colour/resource and audio closeout, and B19 is release hardening
+> (formerly B13). B17–B18 are reserved. Old B11→B13, old B12→B14, old B13→B19.
 > Owner update 2026-10-18: [MP01](../plans/PROJECT-DELIVERY-2026-10-03.md#mp01)
 > independently owns all later real-multiplayer acceptance. Implementation
-> package closure, including B04 and B11, does not wait on MP01; final release
+> package closure, including B04 and B13, does not wait on MP01; final release
 > consumes its applicable candidate evidence. Server-authority/runtime correctness
 > and existing unit/integration/GameTests remain implementation responsibilities.
 > New claims belong only in the current board at the top of
@@ -1329,9 +1334,11 @@ boundary.
 This phase is essential for scale.
 
 The Owner-approved 2026-10-03 execution plan is
-`docs/plans/PROJECT-DELIVERY-2026-10-03.md`. B00–B11 own the remaining base
-content and the T129 exit gate; B12 and B13 own optional compatibility and
-release hardening respectively. T120–T127D retain their historical completion
+`docs/plans/PROJECT-DELIVERY-2026-10-03.md` (numbering updated 2026-12-30, D219).
+B00–B13 own the remaining base content and the T129 exit gate (B13 is the
+former B11 integration package); B14, B15, B16 and B19 own mandatory
+compatibility, material-colour/resource closeout, audio closeout and release
+hardening respectively. T120–T127D retain their historical completion
 boundaries, subject to checking that the claimed behavior still exists on the
 current main branch. Previously merged work is inherited, not reimplemented
 merely because package IDs changed.
@@ -1606,7 +1613,7 @@ terminal, 2,999 partially migrated, 21,940 unreviewed and 24,939 pending out of
 29,119 entries. Assets (20,139) and recipes (3,169) account for 93.5% of the
 pending surface in that snapshot. These were evidence rows, not 24,939 tasks.
 Current closure belongs to the corresponding B packages, with global aggregate
-generation temporarily owned by B00 and explicitly handed over to B11. Use the
+generation temporarily owned by B00 and explicitly handed over to B13. Use the
 current plan and main evidence for today's counts. A resolution-only
 micro-batch may not replace missing behavior.
 
@@ -1625,17 +1632,23 @@ Phase 12 is complete only when:
 - broad GT6 parity is no longer `NOT_STARTED` in `PARITY_MATRIX.md`.
 
 Real-multiplayer acceptance formerly listed here is owned and tracked independently
-by MP01 under the 2026-10-18 Owner decision. B11/T129 integration delivery may
+by MP01 under the 2026-10-18 Owner decision. B13/T129 integration delivery may
 close without MP01 completion; that does not assert multiplayer acceptance or
 release readiness. The final overall/release evidence must include applicable
-MP01 results. Neither MP01 activation nor B11 closure waits on the other.
+MP01 results. Neither MP01 activation nor B13 closure waits on the other.
 
 The former first T127 batch therefore proves only the migration pipeline.
-Phase 13 must not begin before the B11/T129 integration requirements above pass.
+Phase 13 must not begin before the B13/T129 integration requirements above pass.
 
 ---
 
 # PHASE 13 — Optional compatibility
+
+> Delivery note (2026-12-30, D219): the compatibility package is now **B14**
+> (formerly B12) and is a **mandatory** delivery package. "Optional" in this
+> historical phase title means runtime-soft integration only; the fixed B14
+> compatibility set belongs to the release denominator and additions require a
+> plan change.
 
 ## T130 — Recipe viewer integration
 
@@ -1653,8 +1666,10 @@ AE2 or other integrations only after base material/recipe/transport APIs are sta
 
 ## T133+ — Additional compat
 
-Historical per-mod breakdown, now owned by B12. Select and record optional
-integrations within B12; do not create additional project claims per mod.
+Historical per-mod breakdown, now owned by B14 (formerly B12). Record the fixed
+B14 compatibility set and its mandatory-package boundary; integrations remain
+runtime-soft (present and absent both validated); do not create additional
+project claims per mod.
 
 ---
 
@@ -1764,11 +1779,12 @@ Release gates T140–T145 satisfied.
 
 # 5. Task sizing rule for Codex
 
-The delivery package is the unit of ownership and completion. Use the B00–B13
-boundaries in `docs/plans/PROJECT-DELIVERY-2026-10-03.md`; B00–B11 are the
-twelve base packages. MP01 is the explicitly Owner-approved independent later
-multiplayer acceptance task in the same current board. There is no 32–50
-package-count requirement. Each package
+The delivery package is the unit of ownership and completion. Use the current
+package boundaries (B00–B13, B14, B15, B16, B19; B17–B18 reserved) in
+`docs/plans/PROJECT-DELIVERY-2026-10-03.md`; B00–B13 are the fourteen base
+packages. MP01 is the explicitly Owner-approved independent later multiplayer
+acceptance task in the same current board. There is no 32–50 package-count
+requirement. Each package
 has one accountable owner in the current CLAIMS board, a defined dependency
 boundary and full runtime/presentation acceptance criteria. ACTIVE implementation
 packages have no repository-wide numeric cap; dependencies and exact write-scope
@@ -1822,9 +1838,9 @@ If any answer is bad, fix the current task before advancing.
 # 7. Historical bootstrap sequence
 
 The following records the original project bootstrap order. It is not a
-current claim queue; do not restart these sessions or claim T IDs. Use B00–B13
-and the current CLAIMS board for remaining work, inheriting verified existing
-implementation.
+current claim queue; do not restart these sessions or claim T IDs. Use the
+current package set (B00–B16, B19) and the current CLAIMS board for remaining
+work, inheriting verified existing implementation.
 
 1. `T000` modern workspace
 2. `T001` legacy reference

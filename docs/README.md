@@ -5,7 +5,7 @@
 ## 新会话 / 新贡献者：从这里开始
 
 1. 根目录 [`AGENTS.md`](../AGENTS.md) — 工作方法、架构边界与完成报告格式。
-2. [`docs/plans/PROJECT-DELIVERY-2026-10-03.md`](plans/PROJECT-DELIVERY-2026-10-03.md) — 当前正式交付计划（B00–B11 本体包、B12 可选兼容、B13 发布加固、独立 MP01 多人验收）。
+2. [`docs/plans/PROJECT-DELIVERY-2026-10-03.md`](plans/PROJECT-DELIVERY-2026-10-03.md) — 当前正式交付计划（18 个已定义包 B00–B16、B19：B00–B13 本体实施包、B14 必过兼容（运行时软依赖）、B15–B16 资源/呈现、B19 发布加固；B17–B18 预留；独立 MP01 多人验收）。
 3. [`docs/coordination/CLAIMS.md`](coordination/CLAIMS.md#current-delivery-board) — 唯一实时认领看板；只领取/更新既有行，阶段窗口与精确写入范围见 [`coordination/windows/`](coordination/windows/)。
 4. [`HANDOFF.md`](../HANDOFF.md) — 当前基线与下一步摘要。
 5. [`docs/reference/PORTING_PLAN.md`](reference/PORTING_PLAN.md) — 保留的项目目标、里程碑和行为要求。
@@ -51,7 +51,7 @@
 | [`NETWORKING.md`](architecture/NETWORKING.md) / [`MULTIPLAYER_HARDENING.md`](architecture/MULTIPLAYER_HARDENING.md) | 网络包与服务端权威/防复制加固 |
 | [`LOCALIZATION.md`](architecture/LOCALIZATION.md) | 本地化架构（玩家可见文本的硬约束） |
 | [`LEGACY_MODERN_API_DIVERGENCE.md`](architecture/LEGACY_MODERN_API_DIVERGENCE.md) | 旧版与现代 API 的语义差异 |
-| [`COMPATIBILITY.md`](architecture/COMPATIBILITY.md) | 可选兼容基线（B12） |
+| [`COMPATIBILITY.md`](architecture/COMPATIBILITY.md) | 兼容基线（B14，必过但运行时软依赖；原 B12） |
 | [`MATERIAL_PRESENTATION.md`](architecture/MATERIAL_PRESENTATION.md) | 物质 × 形态的呈现规则 |
 
 ## 资产与呈现（`assets/`）
