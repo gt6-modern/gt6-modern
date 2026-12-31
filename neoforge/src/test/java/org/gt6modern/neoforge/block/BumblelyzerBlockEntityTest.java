@@ -48,9 +48,12 @@ class BumblelyzerBlockEntityTest {
     }
 
     private static ItemStack bee(boolean scanned) {
+        return bee(BumbleSpeciesCatalog.all().get(0).id(), scanned);
+    }
+
+    private static ItemStack bee(int speciesId, boolean scanned) {
         ItemStack stack = new ItemStack(Gt6BumbleItems.DRONE.get());
-        stack.set(Gt6DataComponents.BUMBLE_SPECIES.get(),
-            BumbleSpeciesCatalog.all().get(0).id());
+        stack.set(Gt6DataComponents.BUMBLE_SPECIES.get(), speciesId);
         stack.set(Gt6DataComponents.BUMBLE_SCANNED.get(), scanned);
         return stack;
     }
@@ -215,5 +218,67 @@ class BumblelyzerBlockEntityTest {
             .getStackInSlot(BumblelyzerBlockEntity.SLOT_OUTPUT);
         assertFalse(output.isEmpty(), "restored countdown completes on the persisted tick");
         assertEquals(Boolean.TRUE, output.get(Gt6DataComponents.BUMBLE_SCANNED.get()));
+    }
+
+    @Test
+    void corruptPendingOutputFailsClosedInsteadOfThrowing() {
+        BumblelyzerBlockEntity analyzer = analyzer(1);
+        analyzer.inventory().setStackInSlot(BumblelyzerBlockEntity.SLOT_BEE, bee(false));
+        analyzer.inventory().setStackInSlot(BumblelyzerBlockEntity.SLOT_PLATE, plate());
+        analyzer.tank().fill(
+            new FluidStack(Gt6Fluids.source(FluidId.gt6Modern("honey")).get(), 1000),
+            IFluidHandler.FluidAction.EXECUTE);
+        charge(analyzer, 1024);
+        analyzer.tickMachine(null);
+        analyzer.tickMachine(null);
+
+        HolderLookup.Provider registries = registries();
+        CompoundTag saved = new CompoundTag();
+        analyzer.saveAdditional(saved, registries);
+        CompoundTag pending = saved.getCompound("gt6modern_bumblelyzer").getCompound("pending");
+        // Corrupt the pending output with a non-bee stack: the semantic conversion must
+        // refuse it rather than cast a generic Item to BumbleBeeItem.
+        pending.put("output",
+            new ItemStack(net.minecraft.world.item.Items.STONE).save(registries));
+
+        BumblelyzerBlockEntity restored = analyzer(1);
+        restored.loadAdditional(saved, registries);
+        restored.tickMachine(null);
+        restored.tickMachine(null);
+        assertTrue(restored.inventory().getStackInSlot(BumblelyzerBlockEntity.SLOT_OUTPUT).isEmpty(),
+            "a corrupt pending output is dropped, not published");
+    }
+
+    @Test
+    void pendingOutputWithIncompleteOrUnknownSpeciesFailsClosed() {
+        // A bee item whose species component is missing, and one naming a species that is
+        // not in the catalog, must both be refused by the semantic conversion rather than
+        // throwing out of loadAdditional.
+        assertPendingOutputDropped(new ItemStack(Gt6BumbleItems.QUEEN.get()));
+        assertPendingOutputDropped(bee(999_999, true));
+    }
+
+    private static void assertPendingOutputDropped(ItemStack corrupt) {
+        BumblelyzerBlockEntity analyzer = analyzer(1);
+        analyzer.inventory().setStackInSlot(BumblelyzerBlockEntity.SLOT_BEE, bee(false));
+        analyzer.inventory().setStackInSlot(BumblelyzerBlockEntity.SLOT_PLATE, plate());
+        analyzer.tank().fill(
+            new FluidStack(Gt6Fluids.source(FluidId.gt6Modern("honey")).get(), 1000),
+            IFluidHandler.FluidAction.EXECUTE);
+        charge(analyzer, 1024);
+        analyzer.tickMachine(null);
+        analyzer.tickMachine(null);
+
+        HolderLookup.Provider registries = registries();
+        CompoundTag saved = new CompoundTag();
+        analyzer.saveAdditional(saved, registries);
+        saved.getCompound("gt6modern_bumblelyzer").getCompound("pending")
+            .put("output", corrupt.save(registries));
+
+        BumblelyzerBlockEntity restored = analyzer(1);
+        restored.loadAdditional(saved, registries);
+        restored.tickMachine(null);
+        assertTrue(restored.inventory().getStackInSlot(BumblelyzerBlockEntity.SLOT_OUTPUT).isEmpty(),
+            "an incomplete-species pending output is dropped, not published");
     }
 }
