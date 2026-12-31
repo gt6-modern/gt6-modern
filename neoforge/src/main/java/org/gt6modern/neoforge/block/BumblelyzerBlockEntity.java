@@ -156,7 +156,9 @@ public final class BumblelyzerBlockEntity extends BlockEntity implements MenuPro
         if (bee.isEmpty() || !inventory.getStackInSlot(SLOT_OUTPUT).isEmpty()) return;
         var analysis = recipeAdapter.analyze(bee).orElse(null);
         if (analysis == null) return;
-        var plan = runtime.tryStart(semanticState(bee),
+        BumbleItemState beeState = semanticState(bee);
+        if (beeState == null) return;
+        var plan = runtime.tryStart(beeState,
             tank.getFluidInTank(0).getAmount(),
             inventory.getStackInSlot(SLOT_PLATE).getCount());
         if (plan.isEmpty()) return;
@@ -185,11 +187,19 @@ public final class BumblelyzerBlockEntity extends BlockEntity implements MenuPro
         setChanged();
     }
 
+    /**
+     * @return the bee's semantic state, or {@code null} when the stack is not a bee item
+     *     or carries a missing/unknown species id.
+     */
     private BumbleItemState semanticState(ItemStack beeStack) {
+        if (!(beeStack.getItem() instanceof BumbleBeeItem beeItem)) return null;
         Integer speciesId = beeStack.get(Gt6DataComponents.BUMBLE_SPECIES.get());
+        if (speciesId == null
+            || !org.gt6modern.core.bee.BumbleSpeciesCatalog.exists(speciesId)) {
+            return null;
+        }
         Boolean scanned = beeStack.get(Gt6DataComponents.BUMBLE_SCANNED.get());
-        return new BumbleItemState(speciesId,
-            ((BumbleBeeItem) beeStack.getItem()).caste(), scanned == Boolean.TRUE);
+        return new BumbleItemState(speciesId, beeItem.caste(), scanned == Boolean.TRUE);
     }
 
     /** Break behaviour: contained items drop with the body. */
@@ -270,12 +280,13 @@ public final class BumblelyzerBlockEntity extends BlockEntity implements MenuPro
                 : ItemStack.EMPTY;
             long remaining = pending.getLong("remaining");
             long energyPerTick = pending.getLong("energy_per_tick");
-            if (!output.isEmpty() && remaining > 0) {
+            BumbleItemState state = output.isEmpty() ? null : semanticState(output);
+            if (state != null && remaining > 0) {
                 // Exact resume: the countdown restarts at the persisted remaining
                 // ticks and the resources were already consumed before the save.
                 pendingOutput = output;
                 runtime.begin(new org.gt6modern.core.bee.BumblelyzerRuntime.StartPlan(
-                    semanticState(output), remaining, energyPerTick, 0, 0));
+                    state, remaining, energyPerTick, 0, 0));
             }
         }
     }

@@ -135,8 +135,7 @@ public final class BumbliaryBlockEntity extends BlockEntity implements MenuProvi
                     new BumbliaryInventory.BeeStack(stack.bee().kill(), stack.count()));
             }
         }
-        adapter.write(inv);
-        List<ItemStack> dropped = new java.util.ArrayList<>();
+        List<ItemStack> dropped = new java.util.ArrayList<>(adapter.write(inv));
         for (int slot = 0; slot < inventory.getSlots(); slot++) {
             ItemStack stack = inventory.getStackInSlot(slot);
             if (!stack.isEmpty()) {
@@ -178,7 +177,11 @@ public final class BumbliaryBlockEntity extends BlockEntity implements MenuProvi
                 && BumbliaryProduceScan.canProduce(level, getBlockPos(), family, distance),
             new java.util.Random());
         // Write the post-tick semantic state back to the handler.
-        adapter.write(state.inventory());
+        for (ItemStack overflow : adapter.write(state.inventory())) {
+            // A foreign stack in a model slot can leave a produced bee or comb without a
+            // free slot; drop it at the machine instead of discarding it.
+            net.minecraft.world.level.block.Block.popResource(level, getBlockPos(), overflow);
+        }
         if (state.endedQueen() && level instanceof net.minecraft.server.level.ServerLevel server) {
             server.sendParticles(ParticleTypes.SMOKE,
                 getBlockPos().getX() + 0.5, getBlockPos().getY() + 1.0,
