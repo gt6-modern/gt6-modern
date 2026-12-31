@@ -19,7 +19,7 @@
 
 ### B. 代码质量
 
-按根 [AGENTS.md 的七项自审](../../../AGENTS.md#self-review-before-handoff) 独立核对本次差异、提交署名和拟公开材料。只报告有依据的发现，未拿到的材料标明未核实。
+按根 [AGENTS.md 的八项自审](../../../AGENTS.md#self-review-before-handoff) 独立核对本次差异、提交署名和拟公开材料。只报告有依据的发现，未拿到的材料标明未核实。
 
 发现分级（附文件行号依据；无法从 diff 核实的标 ⚠️ 并说明）：
 - **Critical**：错误行为/数据损坏/架构边界破坏；

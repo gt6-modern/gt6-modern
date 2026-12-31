@@ -33,6 +33,12 @@ Review the final diff, including new files, commit messages and attachments. If 
 - **Commits.** Keep one purpose per commit. Name the component and change. Credit the actual authors, preserving human co-authors, sign-offs, licenses and sources. AI tools and models may change without changing authorship. Omit tool prefixes, AI credits and generation notices.
 - **Comments.** Explain non-obvious constraints and trade-offs. Remove boilerplate and stale explanations. Keep legacy references and explanations of intentional behavior differences.
 - **Redaction.** Check patches, posts, replies, logs, screenshots and files for credentials, personal data, private paths and addresses. Preserve relevant versions, reproduction steps and sanitized evidence.
+- **Directory layout.** Before adding or moving a file, find a similar file and reuse its directory and naming pattern. Keep only project entry points, licenses and repository-wide configuration at the root.
+  - Keep domain logic in `core/`, platform integration in `neoforge/` and tests in the owning module’s `src/test/`. Keep PXL sources in `neoforge/src/main/pxl/` and generated resources in their configured output paths. Use lowercase `snake_case` for resource paths. Leave `legacy-reference/` read-only.
+  - Follow [the docs map](docs/README.md). Add a `README.md` to every new directory under `docs/`. Keep authorized evidence in `docs/evidence/` and leave `docs/archive/` frozen.
+  - Within the approved scope, add a subdirectory only for a distinct purpose. Avoid redundant nesting, parallel trees such as `scripts_v2/` and directories named after a contributor, AI tool or task. Keep temporary reports and local build output out of Git.
+  - Before creating a top-level directory, including a hidden one, explain what it will contain and why no existing location fits. Wait for explicit maintainer approval. Describe the change in the PR.
+  - After a move or rename, update and verify affected imports, Gradle tasks, resource IDs, manifests and documentation. Search for stale references to the old path.
 
 For questions and design discussions, use a regular issue. Search existing threads, use the [issue forms](https://github.com/gt6-modern/gt6-modern/issues/new/choose) for actionable reports and link related work. See [support](SUPPORT.md) for details.
 

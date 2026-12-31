@@ -46,7 +46,7 @@
 
 ## 自评契约（implementer/fixer 报告的强制段落）
 
-实现者和修复者在提交或交接前执行根 [AGENTS.md 的七项自审](../../AGENTS.md#self-review-before-handoff)。修正本次引入的问题，复查差异并重跑受影响的检查。报告中的自评为 verifier 提供线索，不能替代独立验证。
+实现者和修复者在提交或交接前执行根 [AGENTS.md 的八项自审](../../AGENTS.md#self-review-before-handoff)。修正本次引入的问题，复查差异并重跑受影响的检查。报告中的自评为 verifier 提供线索，不能替代独立验证。
 
 1. 合规清单：简报需求逐条 ✅/❌；
 2. 偏离与原因：何处未按简报/规范执行、为什么；
