@@ -95,7 +95,28 @@ public final class FoodItemTagBindings {
         new Binding(NamespacedId.parse("minecraft:tropical_fish"), NamespacedId.parse("gt6modern:legacy_oredict/list_allmeatraw"),
             "legacy-reference/src/main/java/gregapi/load/LoaderOreDictReRegistrations.java", 747),
         new Binding(NamespacedId.parse("minecraft:pufferfish"), NamespacedId.parse("gt6modern:legacy_oredict/list_allmeatraw"),
-            "legacy-reference/src/main/java/gregapi/load/LoaderOreDictReRegistrations.java", 747)
+            "legacy-reference/src/main/java/gregapi/load/LoaderOreDictReRegistrations.java", 747),
+        // Vanilla 1.7.10 crops and seeds are the legacy ore-dict sources (LoaderItemList.java:758/761/763/764,
+        // LoaderItemData.java:147-148/432-434); this port has no GT crop block, so vanilla planting feeds the
+        // existing crop and seed rule catalogs through these tags.
+        new Binding(NamespacedId.parse("minecraft:wheat"), NamespacedId.parse("gt6modern:legacy_oredict/crop_wheat"),
+            "legacy-reference/src/main/java/gregapi/load/LoaderItemList.java", 761),
+        new Binding(NamespacedId.parse("minecraft:carrot"), NamespacedId.parse("gt6modern:legacy_oredict/crop_carrot"),
+            "legacy-reference/src/main/java/gregapi/load/LoaderItemList.java", 763),
+        new Binding(NamespacedId.parse("minecraft:potato"), NamespacedId.parse("gt6modern:legacy_oredict/crop_potato"),
+            "legacy-reference/src/main/java/gregapi/load/LoaderItemList.java", 764),
+        new Binding(NamespacedId.parse("minecraft:cocoa_beans"), NamespacedId.parse("gt6modern:legacy_oredict/crop_cocoa"),
+            "legacy-reference/src/main/java/gregapi/load/LoaderItemList.java", 758),
+        new Binding(NamespacedId.parse("minecraft:melon"), NamespacedId.parse("gt6modern:legacy_oredict/crop_melon"),
+            "legacy-reference/src/main/java/gregapi/load/LoaderItemData.java", 147),
+        new Binding(NamespacedId.parse("minecraft:pumpkin"), NamespacedId.parse("gt6modern:legacy_oredict/crop_pumpkin"),
+            "legacy-reference/src/main/java/gregapi/load/LoaderItemData.java", 148),
+        new Binding(NamespacedId.parse("minecraft:wheat_seeds"), NamespacedId.parse("gt6modern:legacy_oredict/seed_wheat"),
+            "legacy-reference/src/main/java/gregapi/load/LoaderItemData.java", 432),
+        new Binding(NamespacedId.parse("minecraft:melon_seeds"), NamespacedId.parse("gt6modern:legacy_oredict/seed_melon"),
+            "legacy-reference/src/main/java/gregapi/load/LoaderItemData.java", 433),
+        new Binding(NamespacedId.parse("minecraft:pumpkin_seeds"), NamespacedId.parse("gt6modern:legacy_oredict/seed_pumpkin"),
+            "legacy-reference/src/main/java/gregapi/load/LoaderItemData.java", 434)
     );
     private FoodItemTagBindings() {}
     public static List<Binding> all() { return ENTRIES; }

@@ -64,4 +64,20 @@ class FoodItemTagBindingsTest {
         assertTrue(tags.getOrDefault(vanilla("apple"), Set.of()).contains(oredict("crop_apple_red")));
         assertTrue(tags.getOrDefault(vanilla("egg"), Set.of()).contains(oredict("item_egg")));
     }
+
+    @Test
+    void vanillaCropsAndSeedsBindTheirLegacyOreNames() {
+        // LoaderItemList.java:758/761/763/764 and LoaderItemData.java:147-148/432-434 register these 1.7.10
+        // vanilla crops and seeds as the GT6 ore-dict crop/seed inputs.
+        var tags = tagsByItem();
+        assertTrue(tags.getOrDefault(vanilla("wheat"), Set.of()).contains(oredict("crop_wheat")));
+        assertTrue(tags.getOrDefault(vanilla("carrot"), Set.of()).contains(oredict("crop_carrot")));
+        assertTrue(tags.getOrDefault(vanilla("potato"), Set.of()).contains(oredict("crop_potato")));
+        assertTrue(tags.getOrDefault(vanilla("cocoa_beans"), Set.of()).contains(oredict("crop_cocoa")));
+        assertTrue(tags.getOrDefault(vanilla("melon"), Set.of()).contains(oredict("crop_melon")));
+        assertTrue(tags.getOrDefault(vanilla("pumpkin"), Set.of()).contains(oredict("crop_pumpkin")));
+        assertTrue(tags.getOrDefault(vanilla("wheat_seeds"), Set.of()).contains(oredict("seed_wheat")));
+        assertTrue(tags.getOrDefault(vanilla("melon_seeds"), Set.of()).contains(oredict("seed_melon")));
+        assertTrue(tags.getOrDefault(vanilla("pumpkin_seeds"), Set.of()).contains(oredict("seed_pumpkin")));
+    }
 }
