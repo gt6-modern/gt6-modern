@@ -9,6 +9,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.random.RandomGenerator;
 import net.minecraft.core.Holder;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.TagKey;
@@ -88,10 +89,22 @@ class BumbleHiveFeatureTest {
         assertFalse(BumbleHiveFeature.isCaveHost(Blocks.GRANITE.defaultBlockState()),
             "legacy stoneToNormalOres only contains vanilla stone meta 0");
         assertFalse(BumbleHiveFeature.isCaveHost(Blocks.DIRT.defaultBlockState()));
-        var layer = org.gt6modern.neoforge.registration.Gt6Blocks.stoneLayerBlocks()
-            .values().iterator().next().get();
-        assertTrue(BumbleHiveFeature.isCaveHost(layer.defaultBlockState()),
+        var layers = org.gt6modern.neoforge.registration.Gt6Blocks.stoneLayerBlocks();
+        assertTrue(BumbleHiveFeature.isCaveHost(layers.get(
+            ResourceLocation.fromNamespaceAndPath("gt6modern", "granite")).get().defaultBlockState()),
             "legacy BlocksGT.stones are WD.stone hosts");
+        assertFalse(BumbleHiveFeature.isCaveHost(layers.get(
+            ResourceLocation.fromNamespaceAndPath("gt6modern", "cobble_granite")).get()
+            .defaultBlockState()), "cobble variants are not BlocksGT.stones members");
+        assertFalse(BumbleHiveFeature.isCaveHost(layers.get(
+            ResourceLocation.fromNamespaceAndPath("gt6modern", "mossy_granite")).get()
+            .defaultBlockState()), "mossy variants are not BlocksGT.stones members");
+        assertFalse(BumbleHiveFeature.isCaveHost(layers.get(
+            ResourceLocation.fromNamespaceAndPath("gt6modern", "deepslate_granite")).get()
+            .defaultBlockState()), "deepslate variants are not BlocksGT.stones members");
+        assertTrue(BumbleHiveFeature.isCaveHost(BuiltInRegistries.BLOCK.get(
+            ResourceLocation.fromNamespaceAndPath("gt6modern", "prismarine_light"))
+            .defaultBlockState()), "BlocksGT.PrismarineLight is a BlocksGT.stones member");
     }
 
     @Test

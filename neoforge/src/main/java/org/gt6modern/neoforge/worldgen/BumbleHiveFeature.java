@@ -7,6 +7,7 @@ import java.util.random.RandomGenerator;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
@@ -230,16 +231,29 @@ public final class BumbleHiveFeature extends Feature<NoneFeatureConfiguration> {
     /**
      * Legacy cave-hive host set (WorldgenHives.java:129 {@code Material.rock && WD.opq &&
      * WD.stone}): {@code WD.stone} (WD.java:629-634) accepts vanilla {@code Blocks.stone}
-     * meta 0, obsidian and the GT stone-layer blocks ({@code BlocksGT.stones}); the other
-     * {@code stoneToNormalOres} keys (netherrack, end stone, sand, sandstone, gravel) are
-     * not all rock material and never occur in the y 8..27 Overworld scan.
+     * meta 0, obsidian and the {@code BlocksGT.stones} rock blocks. The other
+     * {@code stoneToNormalOres} keys (netherrack, end stone, sandstone, sand, gravel) never
+     * occur in the y 8..27 Overworld scan; the modern deepslate/cobble/mossy variants of a
+     * layer are not {@code BlocksGT.stones} members and stay excluded, while the legacy
+     * prismarine pair is included.
      */
     static boolean isCaveHost(BlockState state) {
         if (state.is(Blocks.STONE) || state.is(Blocks.OBSIDIAN)) return true;
-        for (var block : Gt6Blocks.stoneLayerBlocks().values()) {
-            if (state.is(block.get())) return true;
+        for (var entry : Gt6Blocks.stoneLayerBlocks().entrySet()) {
+            String path = entry.getKey().getPath();
+            if (path.startsWith("deepslate_") || path.startsWith("cobble_")
+                || path.startsWith("mossy_")) {
+                continue;
+            }
+            if (state.is(entry.getValue().get())) return true;
         }
-        return false;
+        // BlocksGT.PrismarineLight / PrismarineDark are BlocksGT.stones members in legacy
+        // (Loader_Rocks.java:121,126) and therefore WD.stone hosts, although the modern
+        // worldgen layer loop excludes prismarine (Loader_Worldgen.java:654).
+        return state.is(BuiltInRegistries.BLOCK.get(
+                ResourceLocation.fromNamespaceAndPath("gt6modern", "prismarine_light")))
+            || state.is(BuiltInRegistries.BLOCK.get(
+                ResourceLocation.fromNamespaceAndPath("gt6modern", "prismarine_dark")));
     }
 
     static boolean isPlaceable(BlockState state) {
