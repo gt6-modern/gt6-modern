@@ -160,15 +160,24 @@ public final class FoodCropRuleCatalog {
 
     public static List<Definition> definitions() { return DEFINITIONS; }
 
+    /**
+     * Every legacy ore-dict crop name this catalog listens to, in grain-then-definition
+     * order (the same name set {@link #expandWithSources} registers against).
+     */
+    public static List<String> allLegacyNames() {
+        var names = new java.util.LinkedHashSet<String>();
+        GRAINS.forEach(grain -> names.addAll(grain.names()));
+        DEFINITIONS.forEach(definition -> names.addAll(definition.legacyNames()));
+        return List.copyOf(names);
+    }
+
     public static List<UniversalProcessingRecipe> expand(List<RecipeItemStack> sourceOrderedRegistrations) {
         return expandWithSources(sourceOrderedRegistrations).recipes();
     }
 
     public static Expansion expandWithSources(List<RecipeItemStack> sourceOrderedRegistrations) {
         var registry = new OreDictionaryRuleRegistry();
-        var names = new LinkedHashSet<String>();
-        GRAINS.forEach(grain -> names.addAll(grain.names()));
-        DEFINITIONS.forEach(definition -> names.addAll(definition.legacyNames()));
+        var names = allLegacyNames();
         int ordinal = 0;
         for (var stack : sourceOrderedRegistrations) {
             for (String name : names) {
