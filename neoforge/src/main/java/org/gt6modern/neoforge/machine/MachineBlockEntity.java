@@ -680,7 +680,9 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     public net.minecraft.world.MenuProvider basicProcessingMenuProvider() {
         if (entry.family() != MachineFamily.BASIC_PROCESSING || basicProcessing == null) return null;
         return new net.minecraft.world.SimpleMenuProvider(
-            (id, inventory, player) -> new BasicProcessingMenu(id, inventory, this),
+            (id, inventory, player) -> basicProcessing.hasLvAutocrafterPaperSlot()
+                ? BasicProcessingMenu.lvAutocrafter(id, inventory, this)
+                : new BasicProcessingMenu(id, inventory, this),
             net.minecraft.network.chat.Component.translatable(
                 org.gt6modern.neoforge.data.StarterTranslations.machineVariantTranslationKey(entry)));
     }

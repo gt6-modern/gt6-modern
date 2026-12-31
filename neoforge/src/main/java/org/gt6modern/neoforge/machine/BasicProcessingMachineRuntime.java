@@ -10,6 +10,8 @@ import java.util.function.IntFunction;
 import java.util.function.IntUnaryOperator;
 import java.util.function.Supplier;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.world.item.ItemStack;
@@ -57,6 +59,8 @@ public final class BasicProcessingMachineRuntime {
     private static final String PROCESSING = "processing";
     private static final String RECIPE_SELECTOR = "recipe_selector";
     private static final String UNIVERSAL_PENDING = "universal_pending_items";
+    private static final String AUTOCRAFTER_PAPER = "autocrafter_paper_blueprint";
+    private static final ResourceLocation USED_PAPER = ResourceLocation.parse("gt6modern:standalone_multi_item_random_tools_7011");
     private static final RecipeMapId WELDER = RecipeMapId.gt6Modern("welder");
     private static final int INVALID_PHYSICAL_SELECTOR = -1;
 
@@ -68,6 +72,7 @@ public final class BasicProcessingMachineRuntime {
     private final Runnable changeListener;
     private final IntUnaryOperator chanceRoll;
     private final BasicProcessingInventory inventory;
+    private final ItemStackHandler lvAutocrafterPaper;
     private final BasicProcessingFluidStorage fluids;
     private final int cannerInputBase;
     private Supplier<UniversalRecipeIndex> cannerRecipeIndex = () -> null;
@@ -128,6 +133,10 @@ public final class BasicProcessingMachineRuntime {
         inventory = new BasicProcessingInventory(
             itemInputAdapter, itemOutputAdapter, changeListener
         );
+        lvAutocrafterPaper = entry.family() == MachineFamily.BASIC_PROCESSING
+            && entry.legacyId() == 20341 && entry.legacyClass().equals("MultiTileEntityBasicMachineElectric")
+            && config.recipeMapId().equals(RecipeMapId.gt6Modern("autocrafter"))
+            ? createAutocrafterPaperSlot(changeListener) : null;
         cannerInputBase = isCannerFluidBoundary(entry) ? Math.toIntExact(entry.tankCapacity()) : 0;
         smelterFluidBoundary = isSmelterFluidBoundary(entry);
         fluids = createFluidStorage(changeListener);
@@ -178,6 +187,49 @@ public final class BasicProcessingMachineRuntime {
 
     public BasicProcessingInventory inventory() {
         return inventory;
+    }
+
+    // The source paper slot is a separate, player-only inventory, never a processing ingredient.
+    boolean hasLvAutocrafterPaperSlot() {
+        return lvAutocrafterPaper != null;
+    }
+
+    ItemStackHandler lvAutocrafterPaperSlot() {
+        if (lvAutocrafterPaper == null) throw new IllegalStateException("Not the LV Autocrafter paper owner");
+        return lvAutocrafterPaper;
+    }
+
+    static boolean isUsedAutocrafterPaper(ItemStack stack) {
+        return !stack.isEmpty() && BuiltInRegistries.ITEM.getKey(stack.getItem()).equals(USED_PAPER);
+    }
+
+    static ItemStackHandler createAutocrafterPaperSlot(Runnable changed) {
+        return new ItemStackHandler(1) {
+            @Override public int getSlotLimit(int slot) { return 1; }
+            @Override public boolean isItemValid(int slot, ItemStack stack) {
+                return slot == 0 && isUsedAutocrafterPaper(stack);
+            }
+            @Override public void setStackInSlot(int slot, ItemStack stack) {
+                validateAutocrafterPaper(stack);
+                super.setStackInSlot(slot, stack);
+            }
+            @Override protected void onContentsChanged(int slot) { changed.run(); }
+        };
+    }
+
+    private static ItemStack validateAutocrafterPaper(ItemStack paper) {
+        if (!paper.isEmpty() && (!isUsedAutocrafterPaper(paper) || paper.getCount() != 1)) {
+            throw new IllegalArgumentException("Invalid LV Autocrafter paper stack");
+        }
+        return paper;
+    }
+
+    ItemStack takeLvAutocrafterPaperForRemoval() {
+        var paper = lvAutocrafterPaperSlot().getStackInSlot(0);
+        if (paper.isEmpty()) return ItemStack.EMPTY;
+        // Consume ownership before the caller publishes the drop.
+        lvAutocrafterPaper.setStackInSlot(0, ItemStack.EMPTY);
+        return paper;
     }
 
     public BasicProcessingFluidStorage fluids() {
@@ -399,6 +451,9 @@ public final class BasicProcessingMachineRuntime {
         root.putInt(RECIPE_SELECTOR, recipeSelector);
         root.put(UNIVERSAL_PENDING,writeUniversalPending(registries));
         root.putBoolean(STOPPED, stopped);
+        if (lvAutocrafterPaper != null && !lvAutocrafterPaper.getStackInSlot(0).isEmpty()) {
+            root.put(AUTOCRAFTER_PAPER, lvAutocrafterPaper.getStackInSlot(0).save(registries));
+        }
         return root;
     }
 
@@ -430,12 +485,22 @@ public final class BasicProcessingMachineRuntime {
         if(!validatedPending.isEmpty() && (validatedProcessing.phase()==ProcessingPhase.IDLE
                 || !validatedProcessing.pendingItemOutputs().isEmpty()))
             throw new IllegalArgumentException("Invalid mixed or idle universal pending state");
+        ItemStack paper = ItemStack.EMPTY;
+        if (lvAutocrafterPaper != null && root.contains(AUTOCRAFTER_PAPER)) {
+            if (!root.contains(AUTOCRAFTER_PAPER, Tag.TAG_COMPOUND)) {
+                throw new IllegalArgumentException("Invalid LV Autocrafter paper save");
+            }
+            paper = validateAutocrafterPaper(ItemStack.parse(registries, root.getCompound(AUTOCRAFTER_PAPER))
+                .orElseThrow(() -> new IllegalArgumentException("Invalid LV Autocrafter paper item")));
+            if (paper.isEmpty()) throw new IllegalArgumentException("Empty stored LV Autocrafter paper item");
+        }
         inventory.deserializeNBT(registries, root.getCompound(INVENTORY));
         fluids.load(root.getCompound(FLUIDS), registries);
         processing.restoreState(validatedProcessing);
         recipeSelector = loadedSelector;
         universalPending=validatedPending;
         stopped = loadedStopped;
+        if (lvAutocrafterPaper != null) lvAutocrafterPaper.setStackInSlot(0, paper);
     }
 
     private net.minecraft.nbt.ListTag writeUniversalPending(HolderLookup.Provider registries) {
