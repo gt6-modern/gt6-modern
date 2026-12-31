@@ -66,6 +66,15 @@ class FoodItemTagBindingsTest {
     }
 
     @Test
+    void candleberryAlsoCarriesItsLegacyCropCandleAlias() {
+        // LoaderOreDictReRegistrations.java:843 re-registers cropCandleberry as cropCandle.
+        var tags = tagsByItem();
+        assertTrue(tags.getOrDefault(
+            NamespacedId.parse("gt6modern:standalone_multi_item_food_130"), Set.of())
+            .contains(oredict("crop_candle")));
+    }
+
+    @Test
     void vanillaCropsAndSeedsBindTheirLegacyOreNames() {
         // LoaderItemList.java:758/761/763/764 and LoaderItemData.java:147-148/432-434 register these 1.7.10
         // vanilla crops and seeds as the GT6 ore-dict crop/seed inputs.

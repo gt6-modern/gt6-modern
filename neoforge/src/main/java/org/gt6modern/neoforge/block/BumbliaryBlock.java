@@ -82,7 +82,8 @@ public final class BumbliaryBlock extends BaseEntityBlock {
         if (!level.isClientSide && level.getBlockEntity(pos) instanceof BumbliaryBlockEntity be) {
             if (player instanceof ServerPlayer serverPlayer) {
                 if (player.getAbilities().instabuild) {
-                    // Creative players get the scoop GUI that may extract the queen.
+                    // Creative players get the scoop GUI; it may take a caged princess or
+                    // drone, but legacy canTakeOutOfSlotGUI still refuses the living queen.
                     serverPlayer.openMenu(new net.minecraft.world.SimpleMenuProvider(
                         (id, inventory, p) -> be.openScoopMenu(id, inventory),
                         be.getDisplayName()), pos);

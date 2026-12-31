@@ -5,11 +5,14 @@ import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.MenuProvider;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.boss.wither.WitherBoss;
 import net.minecraft.world.entity.monster.Skeleton;
 import net.minecraft.world.entity.monster.Stray;
 import net.minecraft.world.entity.monster.WitherSkeleton;
@@ -69,6 +72,7 @@ public final class BumbliaryBlockEntity extends BlockEntity implements MenuProvi
         }
     };
     private final BumbliaryState state = new BumbliaryState();
+    private final BumbliaryAutomationHandler automation;
     private long sampledAt;
     private long temperature = BumbliaryEnvironment.DEFAULT_TEMPERATURE;
     private float humidity = 1.0F;
@@ -78,10 +82,16 @@ public final class BumbliaryBlockEntity extends BlockEntity implements MenuProvi
         super(Gt6BlockEntities.BUMBLIARY.get(), pos, state);
         this.advanced = state.getBlock()
             instanceof org.gt6modern.neoforge.block.BumbliaryBlock block && block.advanced();
+        this.automation = new BumbliaryAutomationHandler(inventory, this.advanced);
     }
 
     public ItemStackHandler inventory() {
         return inventory;
+    }
+
+    /** Extraction-only automation view (legacy {@code getAccessibleSlotsFromSide2}). */
+    public BumbliaryAutomationHandler automationHandler() {
+        return automation;
     }
 
     public BumbliaryState machineState() {
@@ -100,12 +110,50 @@ public final class BumbliaryBlockEntity extends BlockEntity implements MenuProvi
         setChanged();
     }
 
+    /**
+     * Modern item ids of the full insect hazard suit: the legacy GT insect suit plus the
+     * universal suit, which {@code Loader_Tools.java:98-107} adds to every hazard set.
+     */
+    private static final java.util.Set<String> INSECT_HAZMAT = insectHazmat();
+
+    private static java.util.Set<String> insectHazmat() {
+        var ids = new java.util.HashSet<String>();
+        for (String family : new String[] {"insect", "universal"}) {
+            for (String part : new String[] {"head", "chest", "legs", "boots"}) {
+                ids.add("gt6modern:standalone_armor_hazmat_" + family + "_" + part);
+            }
+        }
+        return java.util.Set.copyOf(ids);
+    }
+
+    /** Whether {@code itemId} is one piece of the insect or universal hazard suit. */
+    static boolean isInsectHazmat(String itemId) {
+        return INSECT_HAZMAT.contains(itemId);
+    }
+
+    /**
+     * Legacy {@code UT.Entities.isWearingFullInsectHazmat} (UT.java:2892-2896): creative
+     * players, withers and iron golems are immune; otherwise every armor slot must hold an
+     * insect or universal hazard suit piece.
+     */
+    static boolean protectedFromSting(LivingEntity target) {
+        if (target instanceof Player player && player.getAbilities().instabuild) return true;
+        if (target.getClass() == WitherBoss.class || target instanceof IronGolem) return true;
+        for (EquipmentSlot slot : new EquipmentSlot[] {
+                EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET}) {
+            ItemStack armor = target.getItemBySlot(slot);
+            if (armor.isEmpty()) return false;
+            if (!isInsectHazmat(BuiltInRegistries.ITEM.getKey(armor.getItem()).toString())) return false;
+        }
+        return true;
+    }
+
     /** Sting attack against one entity (legacy {@code attackEntity}); true when applied. */
     public boolean sting(Level level, LivingEntity target) {
         BumbleBee royal = state.inventory().royal();
         if (royal == null || !royal.isQueen()) return false;
         BumbleCombat.Target flags = new BumbleCombat.Target(
-            false,
+            protectedFromSting(target),
             target instanceof Skeleton || target instanceof Stray
                 || target instanceof WitherSkeleton || target instanceof SkeletonHorse,
             target.getClass() == SnowGolem.class,
@@ -113,26 +161,40 @@ public final class BumbliaryBlockEntity extends BlockEntity implements MenuProvi
             target instanceof Player);
         BumbleCombat.Attack attack = BumbleCombat.attack(royal.meta(), flags);
         if (!attack.applies()) return false;
-        target.hurt(BumbleDamage.source(level), attack.damage());
+        // Legacy bumbleAttack returns the attackEntityFrom result and ignites only when
+        // the hit actually lands (MultiItemBumbles.java:453).
+        if (!target.hurt(BumbleDamage.source(level), attack.damage())) return false;
         if (attack.fireTicks() > 0) {
             target.igniteForSeconds(attack.fireTicks() / 20.0F);
         }
         return true;
     }
 
-    /** Break behaviour ({@code breakDrop}): living bees die, everything drops. */
+    /**
+     * Break behaviour ({@code breakDrop}, legacy MultiTileEntityBumbliary:346 and
+     * MultiTileEntityBumbliaryAdvanced:347): while a queen is running ({@code mLife > 0})
+     * every caged bee, including the dedicated drone slot, dies; with no running queen
+     * the bees drop unchanged. Every item in the handler drops either way.
+     */
     public List<ItemStack> breakContents() {
         BumbliaryInventoryAdapter adapter = adapter();
         BumbliaryInventory inv = adapter.read();
-        BumbleBee royal = inv.royal();
-        if (royal != null && !royal.isDead()) {
-            inv.setRoyal(royal.kill());
-        }
-        for (int i = 0; i < inv.droneSlots().size(); i++) {
-            var stack = inv.droneSlots().get(i);
-            if (stack != null) {
-                inv.droneSlots().set(i,
-                    new BumbliaryInventory.BeeStack(stack.bee().kill(), stack.count()));
+        if (state.life() > 0) {
+            BumbleBee royal = inv.royal();
+            if (royal != null) {
+                inv.setRoyal(royal.kill());
+            }
+            var dedicated = inv.dedicatedDrone().get(0);
+            if (dedicated != null) {
+                inv.dedicatedDrone().set(0,
+                    new BumbliaryInventory.BeeStack(dedicated.bee().kill(), dedicated.count()));
+            }
+            for (int i = 0; i < inv.droneSlots().size(); i++) {
+                var stack = inv.droneSlots().get(i);
+                if (stack != null) {
+                    inv.droneSlots().set(i,
+                        new BumbliaryInventory.BeeStack(stack.bee().kill(), stack.count()));
+                }
             }
         }
         List<ItemStack> dropped = new java.util.ArrayList<>(adapter.write(inv));
