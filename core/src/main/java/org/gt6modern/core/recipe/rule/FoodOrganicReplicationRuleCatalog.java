@@ -70,8 +70,10 @@ public final class FoodOrganicReplicationRuleCatalog {
         item(317, 3, 6, "gt6modern:standalone_multi_item_food_63"),
         item(321, 3, 7, "gt6modern:standalone_multi_item_food_66"),
         item(325, 3, 8, "gt6modern:standalone_multi_item_food_70"),
-        // Legacy registers the carrot call after the chili pepper call with the same (4, 9) pair;
-        // the legacy recipe map returns the first registered match, so chili stays reachable first.
+        // Same (4, 9) pair and fluids as the chili pepper row above; legacy addRecipe's collision
+        // check rejects this later carrot registration, so only chili exists in legacy. The modern
+        // catalog keeps both rows and relies on RecipeId order (0308 < 0332): chili matches first
+        // and carrot stays unreachable, as locked by FoodOrganicReplicationRuleCatalogTest.
         item(332, 4, 9, "minecraft:carrot"),
         item(337, 4, 11, "minecraft:poisonous_potato"),
         item(342, 4, 10, "minecraft:potato"),
@@ -171,7 +173,7 @@ public final class FoodOrganicReplicationRuleCatalog {
             int line = Integer.parseInt(suffix.substring(start, start + 4));
             result.put(recipe.id(), new FoodRecipeSource(
                 "source/MultiItemFood.java#L" + line + "#" + LEGACY_SYMBOL,
-                "legacy-reference/src/main/java/gregtech/items/MultiItemFood.java",
+                "legacy-reference/" + LEGACY_SOURCE,
                 Integer.toString(line), LEGACY_SYMBOL, LEGACY_COMMIT));
         }
         return result;
