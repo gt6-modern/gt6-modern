@@ -198,13 +198,50 @@ class BumbliaryBlockEntityTest {
     }
 
     @Test
-    void breakContentsKillLivingBees() {
+    void breakContentsKillEveryCagedBeeWhileAQueenIsRunning() {
         BumbliaryBlockEntity be = basic();
+        be.machineState().setLife(1200);
         be.inventory().setStackInSlot(BumbliaryInventory.SLOT_ROYAL,
             beeStack(new org.gt6modern.core.bee.BumbleBee(0, BumbleMeta.QUEEN, false, GENES)));
+        be.inventory().setStackInSlot(BumbliaryInventory.SLOT_DRONE,
+            beeStack(new org.gt6modern.core.bee.BumbleBee(10, BumbleMeta.DRONE, false, GENES)));
+        be.inventory().setStackInSlot(BumbliaryInventory.DRONE_SLOTS[0],
+            beeStack(new org.gt6modern.core.bee.BumbleBee(10, BumbleMeta.PRINCESS, false, GENES)));
         var dropped = be.breakContents();
-        assertEquals(1, dropped.size());
-        assertTrue(dropped.get(0).is(Gt6BumbleItems.DEAD.get()));
+        assertEquals(3, dropped.size());
+        for (ItemStack stack : dropped) {
+            assertTrue(stack.is(Gt6BumbleItems.DEAD.get()),
+                "legacy breakDrop kills while mLife > 0, including the dedicated drone slot");
+        }
+    }
+
+    @Test
+    void breakContentsWithoutARunningQueenKeepsBeesAlive() {
+        BumbliaryBlockEntity be = basic();
+        be.inventory().setStackInSlot(BumbliaryInventory.SLOT_ROYAL,
+            beeStack(new org.gt6modern.core.bee.BumbleBee(0, BumbleMeta.PRINCESS, false, GENES)));
+        be.inventory().setStackInSlot(BumbliaryInventory.SLOT_DRONE,
+            beeStack(new org.gt6modern.core.bee.BumbleBee(10, BumbleMeta.DRONE, false, GENES)));
+        assertEquals(0, be.machineState().life(), "no queen is running");
+        var dropped = be.breakContents();
+        assertEquals(2, dropped.size());
+        assertFalse(dropped.stream().anyMatch(stack -> stack.is(Gt6BumbleItems.DEAD.get())),
+            "legacy breakDrop leaves bees alive when mLife == 0");
+    }
+
+    @Test
+    void insectHazmatSuitIdsCoverTheInsectAndUniversalFamilies() {
+        for (String family : new String[] {"insect", "universal"}) {
+            for (String part : new String[] {"head", "chest", "legs", "boots"}) {
+                assertTrue(BumbliaryBlockEntity.isInsectHazmat(
+                    "gt6modern:standalone_armor_hazmat_" + family + "_" + part));
+            }
+        }
+        assertFalse(BumbliaryBlockEntity.isInsectHazmat(
+            "gt6modern:standalone_armor_hazmat_heat_head"));
+        assertFalse(BumbliaryBlockEntity.isInsectHazmat(
+            "gt6modern:standalone_armor_hazmat_biochemgas_chest"));
+        assertFalse(BumbliaryBlockEntity.isInsectHazmat("minecraft:leather_helmet"));
     }
 
     @Test

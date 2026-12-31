@@ -74,6 +74,19 @@ class BumbleHiveBlockEntityTest {
     }
 
     @Test
+    void hiveIsDragonImmuneLikeTheLegacyCanEntityDestroy() throws Exception {
+        try (java.io.InputStream in = getClass()
+                .getResourceAsStream("/data/minecraft/tags/block/dragon_immune.json")) {
+            assertTrue(in != null, "dragon_immune block tag resource must exist");
+            String text = new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
+            // Legacy MultiTileEntityBumbleHive.java:91 canEntityDestroy refuses the dragon;
+            // the vanilla dragon-immune tag is the modern carrier for that rule.
+            assertTrue(text.contains("\"gt6modern:bumble_hive\""),
+                "the bumble hive must be listed as dragon immune");
+        }
+    }
+
+    @Test
     void persistenceRoundTripSurvivesAndMalformedSchemaStaysEmpty() {
         RegistryAccess registries = registries();
         BumbleHiveBlockEntity source = fresh();
