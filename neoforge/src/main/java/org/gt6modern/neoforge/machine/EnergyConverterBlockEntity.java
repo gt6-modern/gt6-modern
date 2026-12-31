@@ -73,6 +73,7 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
     private final boolean rotationEngine;
     private final boolean thermoelectricCooler;
     private final boolean electricDynamo;
+    private final boolean electricLaserAbsorber;
     private final boolean electricMotor;
     private final boolean electricTransformer;
     private final boolean transformerGearbox;
@@ -112,6 +113,7 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
         rotationEngine = isRotationEngine(entry);
         thermoelectricCooler = isThermoelectricCooler(entry);
         electricDynamo = isElectricDynamo(entry);
+        electricLaserAbsorber = isElectricLaserAbsorber(entry);
         electricMotor = isElectricMotor(entry);
         electricTransformer = isElectricTransformer(entry);
         transformerGearbox = isTransformerGearbox(entry);
@@ -285,6 +287,11 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
             && entry.legacyId() >= 10161 && entry.legacyId() <= 10165;
     }
 
+    private static boolean isElectricLaserAbsorber(MachineCatalogEntry entry) {
+        return entry.legacyClass().equals("MultiTileEntityLaserAbsorberElectric")
+            && entry.legacyId() >= 10151 && entry.legacyId() <= 10155;
+    }
+
     /** Per-legacy registration tables (Loader_MultiTileEntities pinned 3703e403). */
     private static ConverterParams paramsFor(MachineCatalogEntry entry) {
         int legacyId = entry.legacyId();
@@ -429,7 +436,7 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
      * (legacy {@code isInput: aSide != mFacing}); FRONT emits only.
      * Electric bipolar magnets instead emit on both faces of the facing axis.
      * Rotation Engines expose only the four lateral RU receiving ports and emit KU on both axial faces.
-     * Electric engines and electric dynamos accept from the rear only; Thermoelectric Coolers accept
+     * Electric engines, electric dynamos and the five electric laser absorbers accept from the rear only; Thermoelectric Coolers accept
      * lateral EU and emit CU at the front, HU at the rear.
      */
     public Gt6EnergyHandler nativeEnergyHandler(Direction side) {
@@ -453,7 +460,7 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
             };
         }
         if (transformerGearbox && !gearboxAcceptsFrom(side)) return null;
-        if ((electricEngine || electricDynamo) && side != facing.getOpposite()) return null;
+        if ((electricEngine || electricDynamo || electricLaserAbsorber) && side != facing.getOpposite()) return null;
         if ((thermoelectricCooler || rotationEngine) && (side == null || side.getAxis() == facing.getAxis())) return null;
         if (side != null && !connectionAllowed(side)) return null;
         return new Gt6EnergyHandler() {
@@ -470,6 +477,8 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
                         ? isRemoved() || level.getBlockEntity(worldPosition) != EnergyConverterBlockEntity.this || !gearboxAcceptsFrom(side)
                         : electricTransformer ? !transformerAcceptsFrom(side) : side == currentFacing)
                     || ((electricEngine || electricDynamo) && side != currentFacing.getOpposite())
+                    || (electricLaserAbsorber && (isRemoved() || level.getBlockEntity(worldPosition) != EnergyConverterBlockEntity.this
+                        || side != currentFacing.getOpposite()))
                     || (bipolarMagnet && side == currentFacing.getOpposite())
                     || (rotationEngine && (isRemoved() || level.getBlockEntity(worldPosition) != EnergyConverterBlockEntity.this
                         || side.getAxis() == currentFacing.getAxis()))
@@ -495,6 +504,9 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
         // Electric Engine inherits TileEntityBase01Root.doEnergyInjection:
         // a legal rear subminimum offer reports consumed without storing charge.
         if (electricEngine && size < params.inRec() / 2) return new EnergyReception(amount, storage, false);
+        // Exact electric laser absorber: source Base01Root consumes legal nonzero
+        // subminimum LU offers without crediting the existing paid capacitor.
+        if (electricLaserAbsorber && size < params.inRec() / 2) return new EnergyReception(amount, storage, false);
         // Source Base01Root consumes subminimum offers on a legal side without storing energy.
         if (electricTransformer && size < transformerMinimumInput()) return new EnergyReception(amount, storage, false);
         if (transformerGearbox && size < gearboxMinimumInput()) return new EnergyReception(amount, storage, false);
