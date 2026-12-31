@@ -72,6 +72,7 @@ public final class BumbliaryBlockEntity extends BlockEntity implements MenuProvi
         }
     };
     private final BumbliaryState state = new BumbliaryState();
+    private final BumbliaryAutomationHandler automation;
     private long sampledAt;
     private long temperature = BumbliaryEnvironment.DEFAULT_TEMPERATURE;
     private float humidity = 1.0F;
@@ -81,10 +82,16 @@ public final class BumbliaryBlockEntity extends BlockEntity implements MenuProvi
         super(Gt6BlockEntities.BUMBLIARY.get(), pos, state);
         this.advanced = state.getBlock()
             instanceof org.gt6modern.neoforge.block.BumbliaryBlock block && block.advanced();
+        this.automation = new BumbliaryAutomationHandler(inventory, this.advanced);
     }
 
     public ItemStackHandler inventory() {
         return inventory;
+    }
+
+    /** Extraction-only automation view (legacy {@code getAccessibleSlotsFromSide2}). */
+    public BumbliaryAutomationHandler automationHandler() {
+        return automation;
     }
 
     public BumbliaryState machineState() {

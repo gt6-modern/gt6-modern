@@ -202,6 +202,13 @@ public final class Gt6MachineCapabilities {
         event.registerBlockEntity(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
             Gt6BlockEntities.BUMBLELYZER.get(),
             (entity, side) -> entity.nativeEnergyHandler());
+        // P12-G08 S4: Bumbliary automation (legacy MultiTileEntityBumbliary:340-343 and
+        // MultiTileEntityBumbliaryAdvanced:337,341,343,344): no side accepts inserts; the
+        // basic machine exposes its nine dead slots, the advanced machine its comb and
+        // dead slots.
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK,
+            Gt6BlockEntities.BUMBLIARY.get(),
+            (entity, side) -> entity.automationHandler());
         event.registerBlockEntity(
             Capabilities.ItemHandler.BLOCK,
             Gt6BlockEntities.KINETIC_CRUSHER.get(),
