@@ -1546,3 +1546,7 @@ Actual supplied Motor10021–25 with real independent signed Mixer20181–84/84 
 ### B03 twenty-eight catalog Steam Engine source acquisition
 
 **PASS bounded** all 28 exact normal/strong catalog source identities: [report](../evidence/reports/B03-CATALOG-STEAM-ENGINE-ACQUISITION-2026-12-31.md), 70 actual lawful payments/280 wrong no debit,58 paid controls including two per target,98 total paid targets and28 independent actual returned-item survival placements, native34 all0, official generated+28/zero old bytes and full6739/build/dual CRC. Accepted #1166 paid runtime unchanged/not rerun, no new high output proof, external HBM, B04/B05/B06/upstream manufacture, MP01 or whole B03.
+
+### B02 Burner Mixer20521–24 physical source acquisition
+
+**PASS bounded** exact source manufacturing and four independently paid actual survival placements: [report](../evidence/reports/B02-BURNER-MIXER-ACQUISITION-2026-12-31.md),12 actual lawful paid/48 wrong no debit,10 genuine adjacent controls,16 total target paid outputs and four exact placements, native10 all0, official gen+4 unchanged prior bytes, full6742/build/dual CRC. **DEFER/SEPARATE_SCOPE** D132 ignition, B05 chemistry/processing, HU/RU/fuel/runtime, B04/B06/upstream synthesis, MP01 or whole B02.
