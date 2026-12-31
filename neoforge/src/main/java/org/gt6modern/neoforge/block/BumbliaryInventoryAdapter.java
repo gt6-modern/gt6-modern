@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.neoforge.block;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.random.RandomGenerator;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.items.ItemStackHandler;
@@ -41,16 +43,24 @@ public final class BumbliaryInventoryAdapter {
             ItemStack stack = handler.getStackInSlot(slot);
             if (stack.isEmpty()) continue;
             if (slot == BumbliaryInventory.SLOT_ROYAL) {
-                inv.setRoyal(bee(stack));
+                if (stack.getItem() instanceof BumbleBeeItem) {
+                    inv.setRoyal(bee(stack));
+                }
             } else if (slot == BumbliaryInventory.SLOT_DRONE) {
-                inv.dedicatedDrone().set(0,
-                    new BumbliaryInventory.BeeStack(bee(stack), stack.getCount()));
+                if (stack.getItem() instanceof BumbleBeeItem) {
+                    inv.dedicatedDrone().set(0,
+                        new BumbliaryInventory.BeeStack(bee(stack), stack.getCount()));
+                }
             } else if (contains(BumbliaryInventory.DRONE_SLOTS, slot)) {
-                inv.droneSlots().set(index(BumbliaryInventory.DRONE_SLOTS, slot),
-                    new BumbliaryInventory.BeeStack(bee(stack), stack.getCount()));
+                if (stack.getItem() instanceof BumbleBeeItem) {
+                    inv.droneSlots().set(index(BumbliaryInventory.DRONE_SLOTS, slot),
+                        new BumbliaryInventory.BeeStack(bee(stack), stack.getCount()));
+                }
             } else if (contains(BumbliaryInventory.DEAD_SLOTS, slot)) {
-                inv.deadSlots().set(index(BumbliaryInventory.DEAD_SLOTS, slot),
-                    new BumbliaryInventory.BeeStack(bee(stack), stack.getCount()));
+                if (stack.getItem() instanceof BumbleBeeItem) {
+                    inv.deadSlots().set(index(BumbliaryInventory.DEAD_SLOTS, slot),
+                        new BumbliaryInventory.BeeStack(bee(stack), stack.getCount()));
+                }
             } else if (contains(BumbliaryInventory.COMB_SLOTS, slot)) {
                 BumbleComb comb = comb(stack);
                 if (comb != null) {
@@ -62,33 +72,103 @@ public final class BumbliaryInventoryAdapter {
         return inv;
     }
 
-    /** Writes the semantic inventory back over the handler. */
-    public void write(BumbliaryInventory inv) {
+    /**
+     * Writes the semantic inventory back over the handler. Slots holding a stack this
+     * adapter cannot represent (a non-bee item in a bee slot, a non-comb item in a comb
+     * slot) are left untouched, and the model's entries are placed into the remaining
+     * slots of their group: a foreign stack neither rewrites itself into a dead bee nor
+     * swallows a model entry the logic placed in its index. Entries that fit in no free
+     * slot of their group (foreign stacks can take capacity the model still counts as
+     * available) are returned instead of being dropped.
+     *
+     * @return stacks that fit in no free slot; the caller decides where they go
+     */
+    public List<ItemStack> write(BumbliaryInventory inv) {
+        boolean[] foreign = new boolean[BumbliaryInventory.SLOT_COUNT];
         for (int slot = 0; slot < BumbliaryInventory.SLOT_COUNT; slot++) {
-            handler.setStackInSlot(slot, ItemStack.EMPTY);
-        }
-        if (inv.royal() != null) {
-            handler.setStackInSlot(BumbliaryInventory.SLOT_ROYAL, stack(inv.royal(), 1));
-        }
-        writeBeeStacks(inv.dedicatedDrone(), new int[] {BumbliaryInventory.SLOT_DRONE});
-        writeBeeStacks(inv.droneSlots(), BumbliaryInventory.DRONE_SLOTS);
-        writeBeeStacks(inv.deadSlots(), BumbliaryInventory.DEAD_SLOTS);
-        for (int i = 0; i < inv.combSlots().size(); i++) {
-            var stack = inv.combSlots().get(i);
-            if (stack != null) {
-                handler.setStackInSlot(BumbliaryInventory.COMB_SLOTS[i],
-                    new ItemStack(Gt6BumbleCombs.item(stack.comb()), stack.count()));
+            foreign[slot] = isForeign(slot, handler.getStackInSlot(slot));
+            if (!foreign[slot]) {
+                handler.setStackInSlot(slot, ItemStack.EMPTY);
             }
+        }
+        List<ItemStack> overflow = new ArrayList<>(0);
+        if (inv.royal() != null) {
+            if (foreign[BumbliaryInventory.SLOT_ROYAL]) {
+                overflow.add(stack(inv.royal(), 1));
+            } else {
+                handler.setStackInSlot(BumbliaryInventory.SLOT_ROYAL, stack(inv.royal(), 1));
+            }
+        }
+        boolean[] used = new boolean[BumbliaryInventory.SLOT_COUNT];
+        var dedicated = inv.dedicatedDrone().get(0);
+        if (dedicated != null) {
+            if (!foreign[BumbliaryInventory.SLOT_DRONE]) {
+                used[BumbliaryInventory.SLOT_DRONE] = true;
+                handler.setStackInSlot(BumbliaryInventory.SLOT_DRONE,
+                    stack(dedicated.bee(), dedicated.count()));
+            } else {
+                // The dedicated slot is blocked: keep the drone in the machine in a free
+                // general drone slot rather than discarding it.
+                writeBeeEntry(dedicated, BumbliaryInventory.DRONE_SLOTS, foreign, used, overflow);
+            }
+        }
+        writeBeeStacks(inv.droneSlots(), BumbliaryInventory.DRONE_SLOTS, foreign, used, overflow);
+        writeBeeStacks(inv.deadSlots(), BumbliaryInventory.DEAD_SLOTS, foreign, used, overflow);
+        writeCombs(inv.combSlots(), foreign, used, overflow);
+        return overflow;
+    }
+
+    private void writeBeeStacks(java.util.List<BumbliaryInventory.BeeStack> stacks, int[] slots,
+            boolean[] foreign, boolean[] used, List<ItemStack> overflow) {
+        for (var entry : stacks) {
+            if (entry != null) writeBeeEntry(entry, slots, foreign, used, overflow);
         }
     }
 
-    private void writeBeeStacks(java.util.List<BumbliaryInventory.BeeStack> stacks, int[] slots) {
-        for (int i = 0; i < slots.length && i < stacks.size(); i++) {
-            var stack = stacks.get(i);
-            if (stack != null) {
-                handler.setStackInSlot(slots[i], stack(stack.bee(), stack.count()));
-            }
+    private void writeBeeEntry(BumbliaryInventory.BeeStack entry, int[] slots,
+            boolean[] foreign, boolean[] used, List<ItemStack> overflow) {
+        int target = freeSlot(slots, foreign, used);
+        if (target < 0) {
+            overflow.add(stack(entry.bee(), entry.count()));
+            return;
         }
+        used[target] = true;
+        handler.setStackInSlot(target, stack(entry.bee(), entry.count()));
+    }
+
+    private void writeCombs(java.util.List<BumbliaryInventory.CombStack> stacks,
+            boolean[] foreign, boolean[] used, List<ItemStack> overflow) {
+        for (var entry : stacks) {
+            if (entry == null) continue;
+            int target = freeSlot(BumbliaryInventory.COMB_SLOTS, foreign, used);
+            if (target < 0) {
+                overflow.add(new ItemStack(Gt6BumbleCombs.item(entry.comb()), entry.count()));
+                continue;
+            }
+            used[target] = true;
+            handler.setStackInSlot(target,
+                new ItemStack(Gt6BumbleCombs.item(entry.comb()), entry.count()));
+        }
+    }
+
+    /** First slot of {@code slots} that is not foreign and not yet written. */
+    private static int freeSlot(int[] slots, boolean[] foreign, boolean[] used) {
+        for (int slot : slots) {
+            if (!foreign[slot] && !used[slot]) return slot;
+        }
+        return -1;
+    }
+
+    /** True when {@code slot} holds a non-empty stack this adapter's model cannot represent. */
+    private static boolean isForeign(int slot, ItemStack stack) {
+        if (stack.isEmpty()) return false;
+        if (contains(BumbliaryInventory.COMB_SLOTS, slot)) return comb(stack) == null;
+        if (slot == BumbliaryInventory.SLOT_ROYAL || slot == BumbliaryInventory.SLOT_DRONE
+            || contains(BumbliaryInventory.DRONE_SLOTS, slot)
+            || contains(BumbliaryInventory.DEAD_SLOTS, slot)) {
+            return !(stack.getItem() instanceof BumbleBeeItem);
+        }
+        return true;
     }
 
     /** Resolves a bee ItemStack, defaulting missing genes to random outsider plains. */
