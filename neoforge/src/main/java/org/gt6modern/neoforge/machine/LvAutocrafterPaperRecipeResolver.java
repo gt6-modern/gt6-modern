@@ -29,18 +29,23 @@ import org.gt6modern.neoforge.recipe.ItemStackRecipeAdapter;
 
 /** Bounded native single-ingredient paper lookup; never registers a dynamic recipe globally. */
 final class LvAutocrafterPaperRecipeResolver {
-    private static final ResourceLocation USED=ResourceLocation.parse("gt6modern:standalone_multi_item_random_tools_7011");
-    private static final int SOURCE_INPUT_SLOTS=9;
+    private static final ResourceLocation USED_PAPER_ID = ResourceLocation.parse("gt6modern:standalone_multi_item_random_tools_7011");
+    private static final String BLUEPRINT_DATA_KEY = "gt6modern_crafting_blueprint";
+    private static final int BLUEPRINT_VERSION = 1;
+    private static final int SOURCE_INPUT_SLOTS = 9;
+    // Pinned RecipeMapAutocrafting L130: dynamic crafting uses this raw work and rate.
+    private static final long SOURCE_DURATION_TICKS = 1024;
+    private static final long SOURCE_ENERGY_PER_TICK = 16;
     record Candidate(UniversalProcessingRecipe recipe,List<RecipeItemStack> exactInputs) {
         Candidate { exactInputs=List.copyOf(exactInputs); }
     }
 
     static Optional<List<ItemStack>> singleTemplate(ItemStack paper,HolderLookup.Provider registries) {
-        if(paper.isEmpty() || paper.getCount()!=1 || !BuiltInRegistries.ITEM.getKey(paper.getItem()).equals(USED))return Optional.empty();
+        if(paper.isEmpty() || paper.getCount()!=1 || !BuiltInRegistries.ITEM.getKey(paper.getItem()).equals(USED_PAPER_ID))return Optional.empty();
         var root=paper.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag();
-        if(!root.contains("gt6modern_crafting_blueprint",Tag.TAG_COMPOUND))return Optional.empty();
-        var data=root.getCompound("gt6modern_crafting_blueprint");
-        if(!data.contains("version",Tag.TAG_INT)||data.getInt("version")!=1)return Optional.empty();
+        if(!root.contains(BLUEPRINT_DATA_KEY, Tag.TAG_COMPOUND))return Optional.empty();
+        var data=root.getCompound(BLUEPRINT_DATA_KEY);
+        if(!data.contains("version",Tag.TAG_INT)||data.getInt("version") != BLUEPRINT_VERSION)return Optional.empty();
         var grid=new ArrayList<ItemStack>(9);int occupied=0;
         for(int i=0;i<9;i++){
             String key="slot_"+i;
@@ -77,8 +82,9 @@ final class LvAutocrafterPaperRecipeResolver {
         var recipe=new UniversalProcessingRecipe(RecipeId.gt6Modern("dynamic_autocrafter/"+id.getNamespace()+"/"+id.getPath()),
             RecipeMapId.gt6Modern("autocrafter"),
             List.of(new RecipeIngredient(new RecipeItemSelector.Item(semantic.itemId(),semantic.components()),1)),
-            List.of(output.orElseThrow()),List.of(10000),List.of(),List.of(),1024,
-            new EnergyRequirement(StarterEnergyTypes.ELECTRICITY,16),0,RecipeFlags.LEGACY_DEFAULTS);
+            List.of(output.orElseThrow()), List.of(org.gt6modern.core.recipe.ProcessingRecipe.MAX_CHANCE_BASIS_POINTS),
+            List.of(), List.of(), SOURCE_DURATION_TICKS,
+            new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, SOURCE_ENERGY_PER_TICK), 0, RecipeFlags.LEGACY_DEFAULTS);
         return Optional.of(new Candidate(recipe,exact));
     }
 
