@@ -15997,7 +15997,7 @@
   "tooltip.gt6modern.bookshelf.tools": "扳手可调整朝向；钳子可取出物品；放大镜可查看物品",
   "tooltip.gt6modern.bottle_crate.interact": "无界面：点击格子存取整叠瓶子；扳手调整朝向",
   "tooltip.gt6modern.bumble.data.efficiency": "效率：%1$s%%   攻击性：%2$s%%",
-  "tooltip.gt6modern.bumble.data.humidity_temp": "湿度：%1$s 至 %2$s   温度：%3$s 至 %4$s",
+  "tooltip.gt6modern.bumble.data.humidity_temp": "湿度：%1$s 至 %2$s   温度：%3$sK 至 %4$sK",
   "tooltip.gt6modern.bumble.data.offspring_life": "后代：%1$s   寿命：%2$s 刻",
   "tooltip.gt6modern.bumble.flower.clay": "生黏土块",
   "tooltip.gt6modern.bumble.flower.cocoa": "可可",

@@ -29,9 +29,9 @@ class TranslationSplitGovernanceTest {
      * keys.
      */
     private static final String EN_US_SHA256 =
-        "62b0725d16d30f16a5bfc20af89a3507813c225b6a6dd0664b656109f6bbe925";
+        "068ce97c74aa3effe7443f7760599e37aa85bcdb2b7ba4ef29f6fd3c4bea3be1";
     private static final String ZH_CN_SHA256 =
-        "48b762c413858ea0ad0f72fecb857dbe8dfdd7ab650e5cb4e8320c933c322ac2";
+        "9d7f3e7d10fde03a01856a5ba1e615ff23c0b8bc9edda9ebd07876811430bf81";
     private static final String[] DOMAIN_CLASSES = {
         "StarterInterfaceTranslations", "StarterBumbleTranslations", "StarterWorldTranslations",
         "StarterCatalogTranslations", "StarterMachineNameTranslations", "StarterMaterialTerms",

@@ -15997,7 +15997,7 @@
   "tooltip.gt6modern.bookshelf.tools": "Wrench sets facing; pincers retrieve items; magnifying glass inspects them",
   "tooltip.gt6modern.bottle_crate.interact": "No GUI: click a cell to store or take a full bottle stack; wrench sets facing",
   "tooltip.gt6modern.bumble.data.efficiency": "Eff: %1$s%%   Aggro: %2$s%%",
-  "tooltip.gt6modern.bumble.data.humidity_temp": "Humidity: %1$s to %2$s   Temp: %3$s to %4$s",
+  "tooltip.gt6modern.bumble.data.humidity_temp": "Humidity: %1$s to %2$s   Temp: %3$sK to %4$sK",
   "tooltip.gt6modern.bumble.data.offspring_life": "Offspring: %1$s   Life: %2$s ticks",
   "tooltip.gt6modern.bumble.flower.clay": "Raw Clay Blocks",
   "tooltip.gt6modern.bumble.flower.cocoa": "Cocoa",

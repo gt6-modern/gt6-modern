@@ -61,6 +61,9 @@ class BumbleBeeItemTooltipTest {
         assertEquals("tooltip.gt6modern.bumble.data.humidity_temp", contents(lines.get(2)).getKey());
         assertArrayEquals(new Object[] {"0.2", "0.8", "250", "350"},
             contents(lines.get(2)).getArgs());
+        assertEquals("Humidity: %1$s to %2$s   Temp: %3$sK to %4$sK",
+            StarterTranslations.catalog(StarterTranslations.EN_US)
+                .get("tooltip.gt6modern.bumble.data.humidity_temp"));
         assertEquals("tooltip.gt6modern.bumble.data.offspring_life",
             contents(lines.get(3)).getKey());
         assertArrayEquals(new Object[] {"3", "2400"}, contents(lines.get(3)).getArgs());

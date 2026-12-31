@@ -77,7 +77,7 @@ final class StarterInterfaceTranslations {
         put(translations, "tooltip.gt6modern.bumble.no_data_random", chinese, "Generates random 'Outsider-Plains-Biome' Genes when used", "使用时生成随机的“外来平原生物群系”基因");
         put(translations, "tooltip.gt6modern.bumble.level", chinese, "Level: %1$s of 4", "等级：4 级中的第 %1$s 级");
         put(translations, "tooltip.gt6modern.bumble.not_scanned", chinese, "Not scanned yet!", "尚未扫描！");
-        put(translations, "tooltip.gt6modern.bumble.data.humidity_temp", chinese, "Humidity: %1$s to %2$s   Temp: %3$s to %4$s", "湿度：%1$s 至 %2$s   温度：%3$s 至 %4$s");
+        put(translations, "tooltip.gt6modern.bumble.data.humidity_temp", chinese, "Humidity: %1$s to %2$s   Temp: %3$sK to %4$sK", "湿度：%1$s 至 %2$s   温度：%3$sK 至 %4$sK");
         put(translations, "tooltip.gt6modern.bumble.data.offspring_life", chinese, "Offspring: %1$s   Life: %2$s ticks", "后代：%1$s   寿命：%2$s 刻");
         put(translations, "tooltip.gt6modern.bumble.data.efficiency", chinese, "Eff: %1$s%%   Aggro: %2$s%%", "效率：%1$s%%   攻击性：%2$s%%");
         put(translations, "tooltip.gt6modern.bumble.time.both", chinese, "Doesn't take breaks", "不休息");
