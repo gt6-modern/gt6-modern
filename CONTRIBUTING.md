@@ -22,6 +22,20 @@ Thank you for improving GT6 Modern. By participating, you agree to the [Code of 
 7. Update the relevant docs when behavior, decisions or parity change.
 8. Add no production runtime dependency; a new release/build tool dependency needs an explicit decision record.
 
+## Before submitting
+
+Review the final diff, including new files, commit messages and attachments. If you use AI, have it run the [self-review](AGENTS.md#self-review-before-handoff) first. Check the result yourself and repeat affected checks after revisions. Record relevant evidence and gaps in the PR.
+
+- **Repository.** Leave out local settings, backups, debugging output and unused patches. Keep required generated assets, their PXL sources, manifests and provenance together.
+- **Documentation.** Update the existing guide. Avoid duplicate instructions, personal work logs and unconfirmed claims. Keep required decisions, claim windows, parity records and acceptance evidence in their designated locations.
+- **Safeguards.** Check for real failure modes, preserve useful diagnostics and avoid redundant checks or hidden failures. Preserve server authority, payload validation and recovery paths. Explain any new or stricter security restriction, its rationale, affected workflows and compatibility impact. Obtain explicit maintainer approval before implementing it.
+- **Scope.** Solve the current problem with the smallest adequate change. Reuse existing logic within the core and NeoForge boundaries. Separate unrelated refactoring. Avoid speculative abstractions, options and dependencies.
+- **Commits.** Keep one purpose per commit. Name the component and change. Credit the actual authors, preserving human co-authors, sign-offs, licenses and sources. AI tools and models may change without changing authorship. Omit tool prefixes, AI credits and generation notices.
+- **Comments.** Explain non-obvious constraints and trade-offs. Remove boilerplate and stale explanations. Keep legacy references and explanations of intentional behavior differences.
+- **Redaction.** Check patches, posts, replies, logs, screenshots and files for credentials, personal data, private paths and addresses. Preserve relevant versions, reproduction steps and sanitized evidence.
+
+For questions and design discussions, use a regular issue. Search existing threads, use the [issue forms](https://github.com/gt6-modern/gt6-modern/issues/new/choose) for actionable reports and link related work. See [support](SUPPORT.md) for details.
+
 ## Local verification
 
 Use Java 21 and the checked-in Gradle wrapper:

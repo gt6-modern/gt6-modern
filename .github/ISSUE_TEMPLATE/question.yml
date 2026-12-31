@@ -1,0 +1,16 @@
+name: Question or design discussion
+description: Ask for help or discuss options before proposing a change
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search existing threads first. For reproducible defects use Bug report. Redact private details in commands, logs and screenshots. Report vulnerabilities privately.
+        [Contributing](https://github.com/gt6-modern/gt6-modern/blob/main/CONTRIBUTING.md) · [Support](https://github.com/gt6-modern/gt6-modern/blob/main/SUPPORT.md)
+  - type: textarea
+    attributes:
+      label: 问题或设计目标 / Question or design goal
+      description: What are you trying to do? Include relevant versions, context and what you tried.
+  - type: textarea
+    attributes:
+      label: 观察与取舍 / Observations and trade-offs
+      description: Separate what you observed from possible causes or design alternatives. Link relevant reports or legacy references.

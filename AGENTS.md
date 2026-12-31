@@ -127,7 +127,21 @@ Examples:
 ## Branch and PR discipline
 
 - Code changes are developed on a dedicated branch per task and integrated into `main` **only via pull request**, with **at least one independent review** (self-review does not count). See `docs/coordination/CLAIMS.md` for the claim protocol (first-come, first-served, claim before starting work).
-- **Exception**: non-code changes (documentation, reports, comments) may be pushed directly to `main`.
+- For documentation and governance changes, follow [GOVERNANCE.md](GOVERNANCE.md) and the applicable branch rules. Check the target and publication authorization before pushing.
+
+## Self-review before handoff
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) or [CONTRIBUTING.zh-CN.md](CONTRIBUTING.zh-CN.md). AI is a tool. The human contributor owns the change even when switching models. Before requesting human review, committing, pushing or publishing, inspect the full diff against the target branch, staged and unstaged changes, new files, messages and attachments. Apply the relevant checks to issues, PRs, discussions and replies too.
+
+- **Repository hygiene.** Account for every changed file. Exclude local settings, backups, stray patches and debug output. Keep required generated assets, their PXL sources, manifests and provenance together.
+- **Documentation hygiene.** Update the existing source of truth. Keep personal plans, transcripts and verification logs out of public guides. Confirm limitations before listing them as known issues. Keep required decisions, claim windows, parity records and acceptance evidence in their designated locations.
+- **Defensive programming.** Identify the real failure each check handles. Avoid redundant validation and silent fallbacks. Preserve server authority, payload validation and recovery paths. Before adding or tightening security restrictions, explain the risk, proposal, affected workflows and compatibility impact to maintainers. Wait for explicit approval before implementation.
+- **Scope.** Use the smallest change that meets current requirements. Reuse existing logic within the core and NeoForge boundaries. Avoid speculative dependencies, abstractions, options and unrelated refactors.
+- **Commit hygiene.** Keep each commit focused and describe the affected component and behavior. Preserve human authors, co-authors, sign-offs, licenses and provenance. Omit tool prefixes, AI signatures and generated notices. Never sign for anyone else.
+- **Comments.** Explain constraints and trade-offs. Remove stale or redundant narration. Keep legacy references and explanations of intentional behavior differences.
+- **Redaction.** Inspect patch headers, text, logs, screenshots and attachments. Remove secrets, identifying details, private paths and internal addresses. Preserve relevant versions, reproduction steps and sanitized evidence.
+
+Fix issues introduced by the task, inspect the result and rerun affected checks after revisions. Report actual results, skipped checks and unresolved findings. In a review-only task, report findings without editing. Self-review does not replace independent review or authorize publication.
 
 ## Mandatory scope-control skill
 
@@ -364,9 +378,9 @@ only actionable when that row is actually a delivery target.
   字符（见本文件 Resource paths 小节）。编译期烘色的产物数
   按全物质笛卡尔积不可控，默认不做。
 - 锁：`legacy/**` 保持字节锁。PXL 承载产物的真实机制是：每轮 `check` 先做**增量**
-  编译（未变化的 `.pxl` 不会被重新翻译），再由 `:neoforge:verifyPxl` 对**全部
-  4,855 个**入库产物逐个比对——每个产物与它自身源的新鲜编译结果按 D192 逐像素
-  比较，而不是把全部源码重译一遍。期望值另存于锁表
+  编译（未变化的 `.pxl` 不会被重新翻译），再由 `:neoforge:verifyPxl` 按
+  `neoforge/src/main/pxl/targets.tsv` 核对清单中的全部入库产物。每个产物都按
+  D192 与对应源的编译结果逐像素比较。期望值另存于锁表
   `docs/evidence/data/PXL-PIXEL-LOCK.tsv`（每产物一行 `out` / 宽 / 高 / 像素
   SHA-256，由 `tools/pxl/PxlPixelLock.java` 生成，见 D194）。该表当前**没有自动
   消费者**（无 Gradle 任务、测试或 `qa/` 脚本读取它），过期是静默的，只能靠重跑

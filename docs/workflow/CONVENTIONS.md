@@ -2,7 +2,7 @@
 
 状态：生效中。implementer/fixer 的硬约束；违例 = verifier 必报发现。来源：T127A–T127F 十四个提交的实测踩坑与审查结论。改进建议经控制者采编后回流本文件。
 
-当前任务划分遵循 [PROJECT-DELIVERY-2026-10-03.md](../plans/PROJECT-DELIVERY-2026-10-03.md)，唯一认领入口为 [CLAIMS 当前看板](../coordination/CLAIMS.md#current-delivery-board)。现行 18 个已定义交付包为 B00–B16、B19（B00–B13 为 14 个本体实施包；B14 必过兼容；B15–B16 资源/呈现实施包；B19 发布加固；B17–B18 预留，不设行不可认领），ACTIVE 实现包不设全仓数量硬上限；认领仍须满足依赖、每包唯一 owner、精确写入范围和共享文件冲突约束；B11/B12 先完成阶段一调研/决策并评审确认、登记精确写入窗口后才可进入阶段二，不得直接开写。历史 T/P12 编号仅作来源映射。根 AGENTS.md 的架构、代码 PR 独立审查和纯文档直推规则保持有效。
+当前任务划分遵循 [PROJECT-DELIVERY-2026-10-03.md](../plans/PROJECT-DELIVERY-2026-10-03.md)，唯一认领入口为 [CLAIMS 当前看板](../coordination/CLAIMS.md#current-delivery-board)。现行 18 个已定义交付包为 B00–B16、B19（B00–B13 为 14 个本体实施包；B14 必过兼容；B15–B16 资源/呈现实施包；B19 发布加固；B17–B18 预留，不设行不可认领），ACTIVE 实现包不设全仓数量硬上限；认领仍须满足依赖、每包唯一 owner、精确写入范围和共享文件冲突约束；B11/B12 先完成阶段一调研/决策并评审确认、登记精确写入窗口后才可进入阶段二，不得直接开写。历史 T/P12 编号仅作来源映射。架构边界与独立审查遵循根 AGENTS.md，合并流程见 [GOVERNANCE.md](../../GOVERNANCE.md)。
 
 ## 1. 架构边界
 
@@ -27,9 +27,7 @@
 
 ## 4. 构建与验证调用
 
-- 本机沙箱下 Gradle wrapper 不可用，直连：
-  `& "C:\Users\huang\.gradle\wrapper\dists\gradle-9.2.1-bin\2t0n5ozlw9xmuyvbp7dnzaxug\gradle-9.2.1\bin\gradle.bat" test build --console=plain --no-daemon`
-  （或重定向 `GRADLE_USER_HOME` 到工作区 `.tmp/`。）
+- 使用仓库固定的 Gradle wrapper 和 Java 21。机器专用的构建路径、缓存和代理配置留在本地，按根 `AGENTS.md` 的本机配置说明处理。
 - **生成与验证必须两次独立 Gradle 调用**（任务图不保证 generate 先于 verify）。
 - 涉及 datagen：连续运行两次，第二次必须零写入。
 - 每个 implementer/fixer 完成前：`gradle test build` 全绿是提交前置条件。
@@ -43,13 +41,10 @@
 
 ## 6. Git 与产物卫生
 
-- **本机项目存储根**：GT6 的主仓库、任务 worktree、构建缓存、测试输出、diff/bundle 与临时文件一律放在 `Z:\AI项目\gt6-modern\` 下。固定布局为主仓库 `repo/`、任务工作树 `.worktrees/<task>/`、共享缓存 `.cache/`、临时产物 `.tmp/<task>/`；不得再在 `C:\Users\...\Documents\Codex\` 或其他 C 盘路径创建 GT6 工作树、构建缓存或临时目录。
-- **构建缓存定位**：本机运行 Gradle 前，将进程级 `GRADLE_USER_HOME` 指向 `Z:\AI项目\gt6-modern\.cache\gradle-user-home`，并将项目缓存/临时输出显式指向当前工作树或 `Z:\AI项目\gt6-modern\.tmp\<task>`。不得依赖用户目录下的默认 `.gradle` 或系统临时目录保存 GT6 产物。
-- **中文路径兼容回退**：只有工具实际因中文路径失败时，才把现有 `Z:\AI项目\gt6-modern` 映射到一个未占用的盘符，并继续操作同一批文件；禁止为绕过中文路径而复制仓库或缓存到 C 盘。
-- 提交身份：`git -c user.name=Codex -c user.email=codex@local.invalid commit`。
-- 远端：`origin = git@github.com:gt6-modern/gt6-modern.git`（SSH，规范全名；历史 Purrunion/* 路径为 GitHub 重定向）。DSH 沙箱下 git 经 `sh.exe` 包装 ssh 会触发命名管道 EPERM——推送/拉取前设置 `$env:GIT_SSH="C:\Windows\System32\OpenSSH\ssh.exe"` 直连 Windows OpenSSH。
-- **每次 commit 后立即 push**（多 agent 协作下远端是唯一协调面；本地积压 = 协调盲区）。push 被拒（他人先推）时 fetch + 融合后重推，不得 force。
-- **分支纪律**：代码改动一律在已认领包的任务分支（`agent/<agent-id>/<Bxx-name>`）上进行并 push 该分支，**代码不得直推 main**。分支名、base SHA 和写入范围在 CLAIMS 既有 Bxx 行声明；检查并保留同域有效在途 owner，不重复认领。
+- **本机配置**：工作目录、缓存、远端连接和环境适配留在本机，遵循本机工作区约定。提交前检查补丁头、日志和截图，去掉私有路径、地址、凭据和个人信息。
+- **作者署名**：用 `git var GIT_AUTHOR_IDENT` 和 `git var GIT_COMMITTER_IDENT` 核对实际作者和提交者。保留共同作者和上游签署，不用工具名、模型名或占位邮箱代替人类作者。
+- **推送**：在已授权范围内及时同步任务分支。推送被拒时先查清上游变化，保留双方有效内容，不强推。
+- **分支纪律**：代码改动一律在已认领包的任务分支（`agent/<agent-id>/<Bxx-name>`）上进行并 push 该分支，**代码不得直推 main**。保留认领所需的协调标识，不额外添加工具前缀。分支名、base SHA 和写入范围在 CLAIMS 既有 Bxx 行声明；检查并保留同域有效在途 owner，不重复认领。
 - **合并流程**：可审查的完整功能阶段或整包候选通过 PR 提交到 main，描述包含任务简报、独立 verifier 结论、验证结果与剩余整包范围。所有代码 PR 均须至少一次独立审查，不能以实现者自评替代；必须满足根 AGENTS.md 与当前计划要求的 test/build 和适用验收后，按合并授权流程处理。阶段 PR 合并不代表包完成；仅在全部整包验收满足且已进入当前 main 后，将 CLAIMS 同一行标为 `COMPLETE_ON_MAIN`。
 - **看板不内联路径清单**：`docs/coordination/CLAIMS.md` 只保留认领规则与当前 19 行看板（18 个已定义交付包 + MP01）；阶段窗口和精确路径清单一律写入 `docs/coordination/windows/<package>.md`（看板对应行链接过去）。新阶段登记追加到对应窗口文件，不得在看板单元格内联路径列表或整段窗口原文（#478）。
 - **阶段 PR 的验证成本披露（#444）**：每个非纯文档的可审查功能阶段 PR 在描述里写三行：
@@ -66,8 +61,8 @@
   原因: 一行
   ```
   统计范围：`neoforge/src/generated/`、`migration/generated/`、PXL 编译产物（`neoforge/src/main/resources/assets/gt6modern/textures/` 下由 `.pxl` 生成的 PNG）及 `docs/evidence/data/` 生成锁表；可用 `git diff --name-only origin/main...HEAD -- neoforge/src/generated migration/generated docs/archive/reports/data <texture 子目录>`。不新增门禁、不改「datagen 连续两次零 diff」要求（§4）；只要求总数与量级在 PR 层面可见。
-- **纯文档直推**：遵守根 AGENTS.md；文档、报告等非代码修改可直接提交并推送 main。只提交本次已授权的非代码文件，混入功能代码则改走代码 PR；先同步远端，同文件冲突时融合并保留双方有效内容，不 force push。
-- **push 防呆自检**（所有 push 前）：`git branch --show-current`（代码提交应在任务分支）+ `git diff --cached --name-only`（直推 main 的文档提交只含本次非代码文件）——任一不符立即中止。
+- **文档与报告**：遵循 [GOVERNANCE.md](../../GOVERNANCE.md) 和当前分支规则。混入功能代码时按代码 PR 处理。
+- **推送前自审**：按根 [AGENTS.md](../../AGENTS.md#self-review-before-handoff) 检查完整差异，核对当前分支、远端、待推送的提交和已获授权的范围。
 - 多 agent 并行时先读正式计划与 `docs/coordination/CLAIMS.md` 当前看板；ACTIVE 实现包不设全仓数量硬上限，同包协作者和 Issue 不另开项目任务。认领前核实依赖和 owner，登记精确写入范围并解决共享文件冲突；已有有效在途工作保留原 owner。
 - 全局 semantic ledger/summary/triage 的重生成由 B00 恢复 owner 暂管，再显式交给 B13 集成者；各包只交领域来源与 resolution 增量，共享写入按 CLAIMS 所列负责人集成。
 - 构建产物不入库（`.gitignore` 已含 `build/`/`bin/`/`.tmp/`/`gametest_run*.txt` 等）；新增临时输出先补 ignore 再提交。
