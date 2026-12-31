@@ -65,6 +65,8 @@ public final class FoodMaterialRuleCatalog {
         SOURCES.putAll(FoodPostFluidMaterialRuleCatalog.sources());
         recipes.addAll(CombProcessingRuleCatalog.all());
         SOURCES.putAll(CombProcessingRuleCatalog.sources());
+        recipes.addAll(FoodOrganicReplicationRuleCatalog.all());
+        SOURCES.putAll(FoodOrganicReplicationRuleCatalog.sources());
         return List.copyOf(recipes);
     }
 
