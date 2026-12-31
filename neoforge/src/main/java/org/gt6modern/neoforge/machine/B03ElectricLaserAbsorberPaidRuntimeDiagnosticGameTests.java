@@ -161,7 +161,7 @@ public final class B03ElectricLaserAbsorberPaidRuntimeDiagnosticGameTests {
             fixture(h.getLevel().getBlockState(pos.above()).isAir(),"clear absorber front support");
             h.getLevel().setBlockAndUpdate(pos.above(),Blocks.STONE.defaultBlockState());
         }
-        place(h,actor,pos,"energy_converter/"+source.id(),pos.above(),Direction.DOWN);
+        place(h,actor,pos,"laser_chain/"+source.id(),pos.above(),Direction.DOWN);
         fixture(h.getLevel().getBlockEntity(pos) instanceof EnergyConverterBlockEntity,"actual absorber block entity "+source.id());
         var entity=(EnergyConverterBlockEntity)h.getLevel().getBlockEntity(pos);
         fixture(entity.getBlockState().getValue(BlockStateProperties.FACING)==Direction.UP
