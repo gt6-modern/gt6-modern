@@ -1550,3 +1550,7 @@ Actual supplied Motor10021–25 with real independent signed Mixer20181–84/84 
 ### B02 Burner Mixer20521–24 physical source acquisition
 
 **PASS bounded** exact source manufacturing and four independently paid actual survival placements: [report](../evidence/reports/B02-BURNER-MIXER-ACQUISITION-2026-12-31.md),12 actual lawful paid/48 wrong no debit,10 genuine adjacent controls,16 total target paid outputs and four exact placements, native10 all0, official gen+4 unchanged prior bytes, full6742/build/dual CRC. **DEFER/SEPARATE_SCOPE** D132 ignition, B05 chemistry/processing, HU/RU/fuel/runtime, B04/B06/upstream synthesis, MP01 or whole B02.
+
+### B02 Boxinator20581–85 / Unboxinator20591–95 physical source acquisition
+
+**PASS bounded** exact source manufacturing and ten independent earned survival placements: [report](../evidence/reports/B02-BOXINATOR-UNBOXINATOR-ACQUISITION-2026-12-31.md),70 actual lawful paid/100 wrong no debit, two genuine prior paid controls,80 total actual target payments including20 earned-component targets and60 explicitly supplied alternate pairs, native22 all0. Official gen+10 unchanged prior bytes; prior exact fresh full6749/build/dual CRC; latest independent domain combined90+3 focused and zero gen with unchanged B02 inputs. Runtime/packaging processing, transport, upstream materials, MP01 and whole B02 separate.
