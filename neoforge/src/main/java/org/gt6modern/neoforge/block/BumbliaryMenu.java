@@ -13,9 +13,15 @@ import org.gt6modern.neoforge.item.bumble.BumbleBeeItem;
 import org.gt6modern.neoforge.registration.Gt6Menus;
 
 /**
- * Server-authoritative 36-slot Bumbliary menu (pinned legacy {@code 3703e403}): the
- * royal slot accepts only princesses and holds the queen un-extractable (scoop access
- * excepted), drone slots accept only drones, comb and dead slots are output-only.
+ * Server-authoritative 36-slot Bumbliary menu (pinned legacy {@code 3703e403}).
+ *
+ * <p>Slot permissions follow {@code MultiTileEntityBumbliary}: only the royal slot
+ * (princesses) and the dedicated drone slot (drones) accept placement
+ * ({@code isItemValidForSlotGUI}, L356-364); a living queen in the royal slot is never
+ * click-extractable ({@code canTakeOutOfSlotGUI}, L367-369); the normal GUI cannot
+ * click-take the royal, dedicated drone or general drone slots (Slot_Normal
+ * {@code setCanTake(F)}, L399-421) while the scoop GUI can; creative players bypass the
+ * flag ({@code Slot_Base.canTakeStack}); comb and dead slots are output-only.</p>
  */
 public final class BumbliaryMenu extends AbstractContainerMenu {
     static final int MACHINE_SLOT_COUNT = BumbliaryInventoryBridge.SLOT_COUNT;
@@ -52,13 +58,23 @@ public final class BumbliaryMenu extends AbstractContainerMenu {
 
                 @Override
                 public boolean mayPickup(Player player) {
-                    if (machineSlot == BumbliaryInventoryBridge.SLOT_ROYAL && !scoop) {
+                    if (machineSlot == BumbliaryInventoryBridge.SLOT_ROYAL) {
                         ItemStack current = getItem();
-                        return !current.isEmpty()
+                        if (!current.isEmpty()
                             && current.getItem() instanceof BumbleBeeItem bee
-                            && bee.caste() != BumbleMeta.QUEEN;
+                            && bee.caste() == BumbleMeta.QUEEN) {
+                            return false;
+                        }
                     }
-                    return true;
+                    if (player != null && player.isCreative()) {
+                        return true;
+                    }
+                    if (scoop) {
+                        return true;
+                    }
+                    return machineSlot != BumbliaryInventoryBridge.SLOT_ROYAL
+                        && machineSlot != BumbliaryInventoryBridge.SLOT_DRONE
+                        && !BumbliaryInventoryBridge.inDroneSlots(machineSlot);
                 }
             });
         }
@@ -74,12 +90,13 @@ public final class BumbliaryMenu extends AbstractContainerMenu {
     }
 
     private boolean canPlace(int machineSlot, ItemStack stack) {
-        // Legacy isItemValidForSlotGUI: only the royal and drone slots accept items.
+        // Legacy isItemValidForSlotGUI: only the royal slot (princesses) and the dedicated
+        // drone slot (drones) accept items; the general drone slots have setCanPut(false)
+        // in both GUIs even for drones.
         if (machineSlot == BumbliaryInventoryBridge.SLOT_ROYAL) {
             return stack.getItem() instanceof BumbleBeeItem bee && bee.caste() == BumbleMeta.PRINCESS;
         }
-        if (machineSlot == BumbliaryInventoryBridge.SLOT_DRONE
-            || BumbliaryInventoryBridge.inDroneSlots(machineSlot)) {
+        if (machineSlot == BumbliaryInventoryBridge.SLOT_DRONE) {
             return stack.getItem() instanceof BumbleBeeItem bee && bee.caste() == BumbleMeta.DRONE;
         }
         return false;
@@ -107,22 +124,14 @@ public final class BumbliaryMenu extends AbstractContainerMenu {
                 return ItemStack.EMPTY;
             }
         } else {
-            // Princesses try the royal slot first, drones the drone slots (legacy shift
-            // click routes by caste).
+            // Legacy shift click uses Slot.isItemValid (canPut && isItemValidForSlotGUI):
+            // princesses reach the royal slot, drones the dedicated drone slot.
             if (stack.getItem() instanceof BumbleBeeItem bee) {
-                if (bee.caste() == BumbleMeta.PRINCESS
-                    && moveItemStackTo(stack, BumbliaryInventoryBridge.SLOT_ROYAL,
-                        BumbliaryInventoryBridge.SLOT_ROYAL + 1, false)) {
-                    // routed
-                } else if (bee.caste() == BumbleMeta.DRONE) {
-                    boolean moved = moveItemStackTo(stack,
-                        BumbliaryInventoryBridge.SLOT_DRONE,
-                        BumbliaryInventoryBridge.SLOT_DRONE + 1, false);
-                    for (int target : BumbliaryInventoryBridge.DRONE_SLOTS) {
-                        moved = moveItemStackTo(stack, target, target + 1, false) || moved;
-                    }
-                    if (!moved) return ItemStack.EMPTY;
-                } else {
+                int target = bee.caste() == BumbleMeta.PRINCESS
+                    ? BumbliaryInventoryBridge.SLOT_ROYAL
+                    : bee.caste() == BumbleMeta.DRONE
+                        ? BumbliaryInventoryBridge.SLOT_DRONE : -1;
+                if (target < 0 || !moveItemStackTo(stack, target, target + 1, false)) {
                     return ItemStack.EMPTY;
                 }
             } else {
