@@ -1840,3 +1840,7 @@ Pinned MultiTileEntityLaserElectric, Loader930–934, Base10 L73–81/L120–137
 ## B02 LV Autocrafter20341 — ordinary GUI and live blueprint external admission
 
 **KEEP_LOGIC** normal source GUI0–8 broad; distinct external admission checks live held used paper exact typed plan or existing fallback. **REWRITE_PLATFORM** current version1 physical paper and ItemStack components; dedicated slot39 unchanged. [Evidence](../evidence/reports/B02-LV-AUTOCRAFTER-ORDINARY-INGREDIENT-ADMISSION-2026-12-31.md): two paid native tests demonstrate actual 9/9 GUI recovery, no paper/mismatch external refusal and valid matching external take/recovery, no duplicate or debit, energy0; 42 focused and full6794/1355 XML/build/dual CRC all0. **DEFER/SEPARATE_SCOPE** powered recipe computation, output extraction, higher tiers/USB/B04, MP01, whole B02.
+
+## B03 ordinary Battery Box10081–85 source-workbench acquisition
+
+Pinned Loader894: **KEEP_LOGIC** five nonmirrored WCW/WCW/XMX patterns, exact four bare width1, two insulated width1 (MV independent copper/annealed), two existing upward circuits and own ordinary casing. [Evidence](../evidence/reports/B03-SMALL-BATTERY-BOX-ACQUISITION-2026-12-31.md): 41 paid/35 wrong no debit, 5 independently earned exact placements, CO2 37/30 shared-witness controls, focused90/native19/full6796/build/CRC. Supplied components, not upstream manufacture or runtime storage. **DEFER/SEPARATE_SCOPE** other Battery Box families/cell/energy operation, B04/MP01 and whole B03.

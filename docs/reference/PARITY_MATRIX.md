@@ -1570,3 +1570,7 @@ Actual supplied Motor10021–25 with real independent signed Mixer20181–84/84 
 ### B02 LV20341 ordinary ingredient GUI versus live paper external admission
 
 **PASS bounded** on exact `39e95fb61` tree `77edd8ea0`: [report](../evidence/reports/B02-LV-AUTOCRAFTER-ORDINARY-INGREDIENT-ADMISSION-2026-12-31.md), genuine physical source paper, 9/9 GUI accepts and returns exact owned ingredient, absent/mismatch external rejected, live valid match external accepted/recovered, removal immediately rejects; paper and outputs unchanged, target energy0. Actual native2 and focus42, full6794/1355 XML and build/dual CRC all0. Dynamic recipe execution/extraction, other tiers/USB/B04 and MP01/whole B02 separate; current-main integration verified separately before merge.
+
+### B03 normal four-slot Battery Box10081–85 acquisition
+
+**PASS bounded** exact product 491b0551/treeb23eeeed: [report](../evidence/reports/B03-SMALL-BATTERY-BOX-ACQUISITION-2026-12-31.md), 41 actual legal source payments and 35 wrong no debit, five actual earned placed hosts, exact shared CO2 control 37 paid/30 wrong, 90 focused/19 actual native/6796 full and dual JAR CRC. Source components supplied. Current-main integration separately required. No battery/energy operating parity, other boxes or entire B03.

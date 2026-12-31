@@ -28,6 +28,8 @@ tmp_out_energy/
 .gradle-cache/
 .gradle-user-home/
 .agent-teams/
+# DSH 写入的本机项目状态（如 mcp.yml），agent 工具目录，不入库
+.dsh/
 .tmp/
 # .superpowers/ 临时会话产物不入库；仅已跟踪的历史报告保留（docs/guides/REPO-HOUSEKEEPING.md）
 .superpowers/*

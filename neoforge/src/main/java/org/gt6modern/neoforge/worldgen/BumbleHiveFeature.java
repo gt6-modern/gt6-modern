@@ -7,12 +7,14 @@ import java.util.random.RandomGenerator;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.EmptyBlockGetter;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
@@ -100,7 +102,7 @@ public final class BumbleHiveFeature extends Feature<NoneFeatureConfiguration> {
     static boolean placeCavePass(WorldGenLevel level, RandomGenerator random, int x, int z) {
         for (int y = 8; y < 28; y++) {
             BlockPos pos = new BlockPos(x, y, z);
-            if (!level.getBlockState(pos).is(Blocks.STONE)) continue;
+            if (!isCaveHost(level.getBlockState(pos))) continue;
             if (!isEnclosedPocket(level, pos)) continue;
             return stockHive(level, pos, WorldgenHives.CAVE,
                 environmentGenes(level, pos, random));
@@ -223,7 +225,35 @@ public final class BumbleHiveFeature extends Feature<NoneFeatureConfiguration> {
     static boolean isSurfaceContact(BlockState state, boolean log, boolean leaves,
         boolean ice) {
         if (!state.getFluidState().isEmpty() || log || leaves || ice) return false;
-        return state.isSolidRender(null, BlockPos.ZERO);
+        return state.isSolidRender(EmptyBlockGetter.INSTANCE, BlockPos.ZERO);
+    }
+
+    /**
+     * Legacy cave-hive host set (WorldgenHives.java:129 {@code Material.rock && WD.opq &&
+     * WD.stone}): {@code WD.stone} (WD.java:629-634) accepts vanilla {@code Blocks.stone}
+     * meta 0, obsidian and the {@code BlocksGT.stones} rock blocks. The other
+     * {@code stoneToNormalOres} keys (netherrack, end stone, sandstone, sand, gravel) never
+     * occur in the y 8..27 Overworld scan; the modern deepslate/cobble/mossy variants of a
+     * layer are not {@code BlocksGT.stones} members and stay excluded, while the legacy
+     * prismarine pair is included.
+     */
+    static boolean isCaveHost(BlockState state) {
+        if (state.is(Blocks.STONE) || state.is(Blocks.OBSIDIAN)) return true;
+        for (var entry : Gt6Blocks.stoneLayerBlocks().entrySet()) {
+            String path = entry.getKey().getPath();
+            if (path.startsWith("deepslate_") || path.startsWith("cobble_")
+                || path.startsWith("mossy_")) {
+                continue;
+            }
+            if (state.is(entry.getValue().get())) return true;
+        }
+        // BlocksGT.PrismarineLight / PrismarineDark are BlocksGT.stones members in legacy
+        // (Loader_Rocks.java:121,126) and therefore WD.stone hosts, although the modern
+        // worldgen layer loop excludes prismarine (Loader_Worldgen.java:654).
+        return state.is(BuiltInRegistries.BLOCK.get(
+                ResourceLocation.fromNamespaceAndPath("gt6modern", "prismarine_light")))
+            || state.is(BuiltInRegistries.BLOCK.get(
+                ResourceLocation.fromNamespaceAndPath("gt6modern", "prismarine_dark")));
     }
 
     static boolean isPlaceable(BlockState state) {
@@ -264,13 +294,21 @@ public final class BumbleHiveFeature extends Feature<NoneFeatureConfiguration> {
         return HiveHost.OTHER;
     }
 
+    /** Legacy day/night activity pair chosen per dimension. */
+    record DayNight(boolean dayActive, boolean nightActive) {
+    }
+
     /**
-     * Environment-driven random genes for a stocked hive. Legacy Overworld hives use
-     * the biome overload where desert/mesa bees are night-active and all others
-     * day-active ({@code getBumbleGenes(long, BiomeGenBase, boolean, Random)}); the
-     * dimension branches use the current time of day, which during generation is the
-     * world clock like in legacy.
+     * Legacy {@code placeHive} (WorldgenHives.java:197-202): the Overworld calls the
+     * biome overload, where desert/mesa bees are night-active and all others day-active
+     * (IItemBumbleBee.java:131); every other dimension feeds the world-clock daytime pair.
      */
+    static DayNight dayNightGenes(boolean overworld, boolean worldDaytime, boolean hotDry) {
+        if (overworld) return new DayNight(!hotDry, hotDry);
+        return new DayNight(worldDaytime, !worldDaytime);
+    }
+
+    /** Environment-driven random genes for a stocked hive. */
     static BumbleGenes environmentGenes(WorldGenLevel level, BlockPos pos,
         RandomGenerator random) {
         Holder<Biome> biome = level.getBiome(pos);
@@ -279,7 +317,10 @@ public final class BumbleHiveFeature extends Feature<NoneFeatureConfiguration> {
         boolean hotDry = temperature >= 310 && rainfall < 0.2F; // legacy desert/mesa test
         boolean sky = !level.getLevel().dimensionType().hasFixedTime()
             && level.canSeeSky(pos.above());
-        return BumbleGenes.generate(temperature, rainfall, sky, !hotDry, hotDry, random);
+        DayNight active = dayNightGenes(Level.OVERWORLD.equals(level.getLevel().dimension()),
+            level.getLevel().isDaytime(), hotDry);
+        return BumbleGenes.generate(temperature, rainfall, sky,
+            active.dayActive(), active.nightActive(), random);
     }
 
     /**
