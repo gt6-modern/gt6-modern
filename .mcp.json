@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "MC-AI-Coding-Assistant-Tool": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "mc-ai-coding-assistant-tool@2.3.1"
+      ],
+      "env": {}
+    }
+  }
+}
