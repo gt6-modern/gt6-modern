@@ -65,6 +65,11 @@ public final class FoodItemTagBindings {
         binding(12701, "itemAntler", 218),
         new Binding(NamespacedId.parse("minecraft:apple"), NamespacedId.parse("gt6modern:legacy_oredict/crop_apple_red"),
             "legacy-reference/src/main/java/gregapi/load/LoaderItemData.java", 146),
+        // LoaderOreDictReRegistrations.java:843 re-registers Candleberry (MultiItemFood.java:403
+        // cropCandleberry) as cropCandle; Crops L341-342 read that alias for the candle squeeze/juice pair.
+        new Binding(NamespacedId.parse("gt6modern:standalone_multi_item_food_130"),
+            NamespacedId.parse("gt6modern:legacy_oredict/crop_candle"),
+            "legacy-reference/src/main/java/gregapi/load/LoaderOreDictReRegistrations.java", 843),
         new Binding(NamespacedId.parse("minecraft:egg"), NamespacedId.parse("gt6modern:legacy_oredict/item_egg"),
             "legacy-reference/src/main/java/gregapi/load/LoaderItemData.java", 440),
         new Binding(NamespacedId.parse("minecraft:beef"), NamespacedId.parse("gt6modern:legacy_oredict/list_allbeefraw"),
