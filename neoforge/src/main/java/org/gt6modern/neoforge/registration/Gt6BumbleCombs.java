@@ -23,9 +23,17 @@ public final class Gt6BumbleCombs {
         List<java.util.function.Supplier<? extends net.minecraft.world.item.Item>> result =
             new ArrayList<>(BumbleComb.ALL.size());
         for (BumbleComb comb : BumbleComb.ALL) {
+            // Legacy MultiItemFood.java:226-239: the Honey, Water, Jungle, Shroomy and
+            // Royal combs carry a FoodStat row and are edible; the other combs are not.
+            var food = org.gt6modern.core.food.CombFoodDefinitions.find(
+                org.gt6modern.core.registry.NamespacedId.parse("gt6modern:comb_" + comb.id()));
             result.add(Gt6Registries.ITEMS.register(
                 "comb_" + comb.id(),
-                () -> new net.minecraft.world.item.Item(new net.minecraft.world.item.Item.Properties())));
+                () -> food.<net.minecraft.world.item.Item>map(definition ->
+                        new org.gt6modern.neoforge.item.CatalogFoodItem(
+                            new net.minecraft.world.item.Item.Properties(), definition))
+                    .orElseGet(() -> new net.minecraft.world.item.Item(
+                        new net.minecraft.world.item.Item.Properties()))));
         }
         return List.copyOf(result);
     }

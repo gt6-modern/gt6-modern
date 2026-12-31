@@ -198,13 +198,50 @@ class BumbliaryBlockEntityTest {
     }
 
     @Test
-    void breakContentsKillLivingBees() {
+    void breakContentsKillEveryCagedBeeWhileAQueenIsRunning() {
         BumbliaryBlockEntity be = basic();
+        be.machineState().setLife(1200);
         be.inventory().setStackInSlot(BumbliaryInventory.SLOT_ROYAL,
             beeStack(new org.gt6modern.core.bee.BumbleBee(0, BumbleMeta.QUEEN, false, GENES)));
+        be.inventory().setStackInSlot(BumbliaryInventory.SLOT_DRONE,
+            beeStack(new org.gt6modern.core.bee.BumbleBee(10, BumbleMeta.DRONE, false, GENES)));
+        be.inventory().setStackInSlot(BumbliaryInventory.DRONE_SLOTS[0],
+            beeStack(new org.gt6modern.core.bee.BumbleBee(10, BumbleMeta.PRINCESS, false, GENES)));
         var dropped = be.breakContents();
-        assertEquals(1, dropped.size());
-        assertTrue(dropped.get(0).is(Gt6BumbleItems.DEAD.get()));
+        assertEquals(3, dropped.size());
+        for (ItemStack stack : dropped) {
+            assertTrue(stack.is(Gt6BumbleItems.DEAD.get()),
+                "legacy breakDrop kills while mLife > 0, including the dedicated drone slot");
+        }
+    }
+
+    @Test
+    void breakContentsWithoutARunningQueenKeepsBeesAlive() {
+        BumbliaryBlockEntity be = basic();
+        be.inventory().setStackInSlot(BumbliaryInventory.SLOT_ROYAL,
+            beeStack(new org.gt6modern.core.bee.BumbleBee(0, BumbleMeta.PRINCESS, false, GENES)));
+        be.inventory().setStackInSlot(BumbliaryInventory.SLOT_DRONE,
+            beeStack(new org.gt6modern.core.bee.BumbleBee(10, BumbleMeta.DRONE, false, GENES)));
+        assertEquals(0, be.machineState().life(), "no queen is running");
+        var dropped = be.breakContents();
+        assertEquals(2, dropped.size());
+        assertFalse(dropped.stream().anyMatch(stack -> stack.is(Gt6BumbleItems.DEAD.get())),
+            "legacy breakDrop leaves bees alive when mLife == 0");
+    }
+
+    @Test
+    void insectHazmatSuitIdsCoverTheInsectAndUniversalFamilies() {
+        for (String family : new String[] {"insect", "universal"}) {
+            for (String part : new String[] {"head", "chest", "legs", "boots"}) {
+                assertTrue(BumbliaryBlockEntity.isInsectHazmat(
+                    "gt6modern:standalone_armor_hazmat_" + family + "_" + part));
+            }
+        }
+        assertFalse(BumbliaryBlockEntity.isInsectHazmat(
+            "gt6modern:standalone_armor_hazmat_heat_head"));
+        assertFalse(BumbliaryBlockEntity.isInsectHazmat(
+            "gt6modern:standalone_armor_hazmat_biochemgas_chest"));
+        assertFalse(BumbliaryBlockEntity.isInsectHazmat("minecraft:leather_helmet"));
     }
 
     @Test
@@ -217,5 +254,46 @@ class BumbliaryBlockEntityTest {
             Gt6BumbleCombs.itemForMeta(10500 + BumbleMeta.QUEEN));
         assertEquals(Gt6BumbleCombs.item(org.gt6modern.core.bee.BumbleComb.CRYO),
             Gt6BumbleCombs.itemForMeta(20100 + BumbleMeta.QUEEN));
+    }
+
+    @Test
+    void automationExtractsDeadSlotsOnlyOnTheBasicMachine() {
+        BumbliaryBlockEntity be = basic();
+        be.inventory().setStackInSlot(BumbliaryInventory.COMB_SLOTS[0],
+            new ItemStack(Gt6BumbleCombs.item(org.gt6modern.core.bee.BumbleComb.HONEY), 2));
+        be.inventory().setStackInSlot(BumbliaryInventory.DEAD_SLOTS[0],
+            beeStack(new org.gt6modern.core.bee.BumbleBee(20, BumbleMeta.DEAD, false, GENES)));
+        BumbliaryAutomationHandler handler = be.automationHandler();
+
+        assertEquals(BumbliaryInventory.DEAD_SLOTS.length, handler.getSlots());
+        assertEquals(BumbliaryInventory.DEAD_SLOTS[0], handler.inventorySlot(0));
+        assertTrue(handler.getStackInSlot(0).is(Gt6BumbleItems.DEAD.get()));
+
+        ItemStack offered = new ItemStack(Gt6BumbleItems.DRONE.get());
+        assertFalse(handler.isItemValid(0, offered));
+        assertEquals(offered, handler.insertItem(0, offered, false),
+            "legacy canInsertItem2 is false");
+
+        assertEquals(1, handler.extractItem(0, 1, true).getCount());
+        assertEquals(1, handler.extractItem(0, 1, false).getCount());
+        assertTrue(be.inventory().getStackInSlot(BumbliaryInventory.DEAD_SLOTS[0]).isEmpty());
+        // The comb slot stays untouchable on the basic machine (legacy SLOTS_DEAD only).
+        assertTrue(be.inventory().getStackInSlot(BumbliaryInventory.COMB_SLOTS[0])
+            .is(Gt6BumbleCombs.item(org.gt6modern.core.bee.BumbleComb.HONEY)));
+    }
+
+    @Test
+    void automationAlsoExtractsCombSlotsOnTheAdvancedMachine() {
+        BumbliaryBlockEntity adv = advanced();
+        adv.inventory().setStackInSlot(BumbliaryInventory.COMB_SLOTS[0],
+            new ItemStack(Gt6BumbleCombs.item(org.gt6modern.core.bee.BumbleComb.HONEY), 2));
+        BumbliaryAutomationHandler handler = adv.automationHandler();
+
+        assertEquals(BumbliaryInventory.COMB_SLOTS.length + BumbliaryInventory.DEAD_SLOTS.length,
+            handler.getSlots());
+        assertTrue(handler.getStackInSlot(0)
+            .is(Gt6BumbleCombs.item(org.gt6modern.core.bee.BumbleComb.HONEY)));
+        assertEquals(2, handler.extractItem(0, 2, false).getCount());
+        assertTrue(adv.inventory().getStackInSlot(BumbliaryInventory.COMB_SLOTS[0]).isEmpty());
     }
 }

@@ -74,6 +74,23 @@ class FoodCropExtractionFallbackRuleCatalogTest {
     }
 
     @Test
+    void candleAliasYieldsTheCandleberryExtractionPair() {
+        // Crops L341-342 read cropCandle, the alias LoaderOreDictReRegistrations.java:843 gives
+        // Candleberry (MultiItemFood.java:403 cropCandleberry); FoodItemTagBindings carries the tag.
+        var recipes = run("cropCandle");
+        assertEquals(2, recipes.size());
+        UniversalProcessingRecipe squeezer = at(recipes, "f05_crop_l341");
+        UniversalProcessingRecipe juicer = at(recipes, "f05_crop_l342");
+        assertEquals(StarterRecipeMaps.SQUEEZER, squeezer.recipeMapId());
+        assertEquals(StarterRecipeMaps.JUICER, juicer.recipeMapId());
+        assertEquals(FluidId.gt6Modern("juice"), squeezer.fluidOutputs().get(0).fluidId());
+        assertEquals(25L, squeezer.fluidOutputs().get(0).amountMb());
+        assertEquals(20L, juicer.fluidOutputs().get(0).amountMb());
+        assertEquals(List.of(10000), squeezer.outputChances());
+        assertEquals(List.of(10000), juicer.outputChances());
+    }
+
+    @Test
     void unrelatedTagDoesNotTriggerTheseRoutes() {
         var recipes = run("cropRice");
         for (String marker : List.of("f05_crop_l318", "f05_crop_l319", "f05_crop_l338")) {

@@ -101,6 +101,10 @@ public final class CatalogBlockTagsProvider extends TagsProvider<Block> {
                 tag(net.minecraft.tags.BlockTags.WITHER_IMMUNE).add(key);
                 tag(net.minecraft.tags.BlockTags.FEATURES_CANNOT_REPLACE).add(key);
             });
+        // MultiTileEntityBumbleHive.java:91 (canEntityDestroy): the hive refuses only the
+        // ender dragon; the modern carrier is the vanilla dragon-immune block tag.
+        tag(net.minecraft.tags.BlockTags.DRAGON_IMMUNE).add(ResourceKey.create(Registries.BLOCK,
+            org.gt6modern.neoforge.registration.Gt6Blocks.BUMBLE_HIVE_ID));
         // Loader_Ores L71-L74: gravel/sand small ores use shovels; exact
         // netherrack/endstone small ores use pickaxes. Harvest level is zero,
         // so no needs_*_tool tier tag is added.

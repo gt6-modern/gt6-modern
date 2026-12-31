@@ -38,6 +38,62 @@ final class StarterInterfaceTranslations {
             : "Builder's Wand: right-click a block to repair multiblock structures from matching blocks in your inventory");
     }
 
+    static void addBumbleBlockTranslations(Map<String, String> translations, String locale) {
+        boolean chinese = locale.equals(ZH_CN);
+        // Legacy LH.RANGE / TOOL_TO_ACCESS_SCOOP / TOOL_TO_MEASURE_THERMOMETER and the
+        // onToolClick2 thermometer readout (MultiTileEntityBumbliary.java:88-92,301-304).
+        translations.put("tooltip.gt6modern.bumbliary.range", chinese ? "范围：%1$s" : "Range: %1$s");
+        translations.put("tooltip.gt6modern.bumbliary.scoop", chinese
+            ? "使用 Scoop 提取（熊）蜂" : "Use Scoop to extract (Bumble-)Bees");
+        translations.put("tooltip.gt6modern.bumble.thermometer", chinese
+            ? "使用温度计测量" : "Use Thermometer to Measure");
+        translations.put("message.gt6modern.bumble.thermometer", chinese
+            ? "温度：%1$sK - 湿度：%2$s" : "Temperature: %1$sK - Humidity: %2$s");
+    }
+
+    private static void put(Map<String, String> translations, String key, boolean chinese,
+        String english, String chineseText) {
+        translations.put(key, chinese ? chineseText : english);
+    }
+
+    /** Legacy MultiItemBumbles.addAdditionalToolTips L502-560 and getFlowerTooltip L351-367. */
+    static void addBumbleItemTooltipTranslations(Map<String, String> translations, String locale) {
+        boolean chinese = locale.equals(ZH_CN);
+        put(translations, "tooltip.gt6modern.bumble.requirement", chinese, "Requirement: %1$s", "需求：%1$s");
+        put(translations, "tooltip.gt6modern.bumble.flower.water", chinese, "Water", "水");
+        put(translations, "tooltip.gt6modern.bumble.flower.magical", chinese, "Magical Biome, Thaumic Flowers or Rainbow Leaves", "魔法生物群系、神秘花或彩虹树叶");
+        put(translations, "tooltip.gt6modern.bumble.flower.nether", chinese, "Netherwart", "下界疣");
+        put(translations, "tooltip.gt6modern.bumble.flower.end", chinese, "End Portal, End Biome or Dragon Egg", "末地传送门、末地生物群系或龙蛋");
+        put(translations, "tooltip.gt6modern.bumble.flower.stone", chinese, "Stone, Cobble or Mossy", "石头、圆石或苔石");
+        put(translations, "tooltip.gt6modern.bumble.flower.cocoa", chinese, "Cocoa", "可可");
+        put(translations, "tooltip.gt6modern.bumble.flower.frozen", chinese, "Snow or Ice", "雪或冰");
+        put(translations, "tooltip.gt6modern.bumble.flower.shroom", chinese, "Mycelium or Mushrooms", "菌丝体或蘑菇");
+        put(translations, "tooltip.gt6modern.bumble.flower.desert", chinese, "Desert Flowers and Cacti (even potted ones work)", "沙漠花朵与仙人掌（盆栽的也算）");
+        put(translations, "tooltip.gt6modern.bumble.flower.clay", chinese, "Raw Clay Blocks", "生黏土块");
+        put(translations, "tooltip.gt6modern.bumble.flower.rubber", chinese, "Rubber Tree Resin Holes", "橡胶树树脂孔");
+        put(translations, "tooltip.gt6modern.bumble.flower.soul", chinese, "Soul Sand Blocks", "灵魂沙块");
+        put(translations, "tooltip.gt6modern.bumble.flower.default", chinese, "Flowers (even potted ones work)", "花朵（盆栽的也算）");
+        put(translations, "tooltip.gt6modern.bumble.no_data", chinese, "No Genetic Data to display", "没有可显示的基因数据");
+        put(translations, "tooltip.gt6modern.bumble.no_data_random", chinese, "Generates random 'Outsider-Plains-Biome' Genes when used", "使用时生成随机的“外来平原生物群系”基因");
+        put(translations, "tooltip.gt6modern.bumble.level", chinese, "Level: %1$s of 4", "等级：4 级中的第 %1$s 级");
+        put(translations, "tooltip.gt6modern.bumble.not_scanned", chinese, "Not scanned yet!", "尚未扫描！");
+        put(translations, "tooltip.gt6modern.bumble.data.humidity_temp", chinese, "Humidity: %1$s to %2$s   Temp: %3$sK to %4$sK", "湿度：%1$s 至 %2$s   温度：%3$sK 至 %4$sK");
+        put(translations, "tooltip.gt6modern.bumble.data.offspring_life", chinese, "Offspring: %1$s   Life: %2$s ticks", "后代：%1$s   寿命：%2$s 刻");
+        put(translations, "tooltip.gt6modern.bumble.data.efficiency", chinese, "Eff: %1$s%%   Aggro: %2$s%%", "效率：%1$s%%   攻击性：%2$s%%");
+        put(translations, "tooltip.gt6modern.bumble.time.both", chinese, "Doesn't take breaks", "不休息");
+        put(translations, "tooltip.gt6modern.bumble.time.day", chinese, "Works at Day", "白天工作");
+        put(translations, "tooltip.gt6modern.bumble.time.night", chinese, "Works at Night", "夜晚工作");
+        put(translations, "tooltip.gt6modern.bumble.time.neither", chinese, "Doesn't work at any Time (BUG!!!)", "任何时间都不工作（BUG！！！）");
+        put(translations, "tooltip.gt6modern.bumble.weather.both", chinese, "Can fly during any Weather", "任何天气都能飞行");
+        put(translations, "tooltip.gt6modern.bumble.weather.rain", chinese, "Can fly during Rain, but not during Storms", "雨天能飞行，但暴风雨时不能");
+        put(translations, "tooltip.gt6modern.bumble.weather.storm", chinese, "Can fly during Storms, but not when it Rains", "暴风雨时能飞行，但下雨时不能");
+        put(translations, "tooltip.gt6modern.bumble.weather.none", chinese, "Weak to Weather", "不耐天气");
+        put(translations, "tooltip.gt6modern.bumble.inside.both", chinese, "Doesn't care whether to bee In- or Outside", "在室内或室外都可以");
+        put(translations, "tooltip.gt6modern.bumble.inside.outside", chinese, "Needs to bee Outside", "需要在室外");
+        put(translations, "tooltip.gt6modern.bumble.inside.inside", chinese, "Needs to bee Inside", "需要在室内");
+        put(translations, "tooltip.gt6modern.bumble.inside.neither", chinese, "Doesn't work anywhere (BUG!!!)", "哪里都不工作（BUG！！！）");
+    }
+
     static void addProspectorTranslations(Map<String, String> translations, String locale) {
         boolean chinese = locale.equals(ZH_CN);
         translations.put("item.gt6modern.prospector", chinese ? "探矿仪" : "Prospector");
