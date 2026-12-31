@@ -10,11 +10,13 @@ import java.util.function.IntFunction;
 import java.util.function.IntUnaryOperator;
 import java.util.function.Supplier;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CustomData;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import org.gt6modern.core.energy.CompleteEnergyCatalog;
@@ -60,6 +62,7 @@ public final class BasicProcessingMachineRuntime {
     private static final String RECIPE_SELECTOR = "recipe_selector";
     private static final String UNIVERSAL_PENDING = "universal_pending_items";
     private static final String AUTOCRAFTER_PAPER = "autocrafter_paper_blueprint";
+    private static final ResourceLocation BLANK_PAPER = ResourceLocation.parse("gt6modern:standalone_multi_item_random_tools_7010");
     private static final ResourceLocation USED_PAPER = ResourceLocation.parse("gt6modern:standalone_multi_item_random_tools_7011");
     private static final RecipeMapId WELDER = RecipeMapId.gt6Modern("welder");
     private static final int INVALID_PHYSICAL_SELECTOR = -1;
@@ -73,6 +76,7 @@ public final class BasicProcessingMachineRuntime {
     private final IntUnaryOperator chanceRoll;
     private final BasicProcessingInventory inventory;
     private final ItemStackHandler lvAutocrafterPaper;
+    private HolderLookup.Provider lvAutocrafterRegistries;
     private final BasicProcessingFluidStorage fluids;
     private final int cannerInputBase;
     private Supplier<UniversalRecipeIndex> cannerRecipeIndex = () -> null;
@@ -137,6 +141,10 @@ public final class BasicProcessingMachineRuntime {
             && entry.legacyId() == 20341 && entry.legacyClass().equals("MultiTileEntityBasicMachineElectric")
             && config.recipeMapId().equals(RecipeMapId.gt6Modern("autocrafter"))
             ? createAutocrafterPaperSlot(changeListener) : null;
+        if (hasLvAutocrafterPaperSlot()) {
+            inventory.bindLvAutocrafterAdmission(BasicProcessingMachineRuntime::ordinaryAutocrafterItem,
+                this::matchesLvAutocrafterPaper);
+        }
         cannerInputBase = isCannerFluidBoundary(entry) ? Math.toIntExact(entry.tankCapacity()) : 0;
         smelterFluidBoundary = isSmelterFluidBoundary(entry);
         fluids = createFluidStorage(changeListener);
@@ -203,6 +211,32 @@ public final class BasicProcessingMachineRuntime {
         return !stack.isEmpty() && BuiltInRegistries.ITEM.getKey(stack.getItem()).equals(USED_PAPER);
     }
 
+    private static boolean ordinaryAutocrafterItem(ItemStack stack) {
+        if (stack.isEmpty()) return false;
+        var key = BuiltInRegistries.ITEM.getKey(stack.getItem());
+        return !BLANK_PAPER.equals(key) && !USED_PAPER.equals(key);
+    }
+
+    private boolean matchesLvAutocrafterPaper(ItemStack offered) {
+        if (lvAutocrafterRegistries == null) return false;
+        ItemStack paper = lvAutocrafterPaper.getStackInSlot(0);
+        if (!isUsedAutocrafterPaper(paper)) return false;
+        var root = paper.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
+        if (!root.contains("gt6modern_crafting_blueprint", Tag.TAG_COMPOUND)) return false;
+        var data = root.getCompound("gt6modern_crafting_blueprint");
+        if (!data.contains("version", Tag.TAG_INT) || data.getInt("version") != 1) return false;
+        boolean matches = false;
+        for (int slot = 0; slot < 9; slot++) {
+            String key = "slot_" + slot;
+            if (!data.contains(key)) continue;
+            if (!data.contains(key, Tag.TAG_COMPOUND)) return false;
+            var template = ItemStack.parse(lvAutocrafterRegistries, data.getCompound(key));
+            if (template.isEmpty() || template.orElseThrow().isEmpty()) return false;
+            matches |= ItemStack.isSameItemSameComponents(template.orElseThrow(), offered);
+        }
+        return matches;
+    }
+
     static ItemStackHandler createAutocrafterPaperSlot(Runnable changed) {
         return new ItemStackHandler(1) {
             @Override public int getSlotLimit(int slot) { return 1; }
@@ -257,6 +291,7 @@ public final class BasicProcessingMachineRuntime {
             HolderLookup.Provider registries) {
         Objects.requireNonNull(recipes);
         Objects.requireNonNull(registries);
+        if (hasLvAutocrafterPaperSlot()) lvAutocrafterRegistries = registries;
         inventory.bindUniversalAdmission(stack -> isPhysicalSelector(stack) ? readPhysicalSelector(stack) >= 0
             : universalAdapter.toRecipeInput(stack,registries)
                 .filter(item -> recipes.containsInput(config.recipeMapId(),item)).isPresent());
