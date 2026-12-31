@@ -18,7 +18,7 @@ public record BumbliaryEnvironment(
         boolean daytime) {
 
     /** Legacy {@code DEFAULT_ENVIRONMENT_TEMPERATURE} placeholder before first sampling. */
-    public static final long DEFAULT_TEMPERATURE = 295;
+    public static final long DEFAULT_TEMPERATURE = 293;
 
     public static final BumbliaryEnvironment DEFAULT =
         new BumbliaryEnvironment(DEFAULT_TEMPERATURE, 1.0F, false, false, false, true);

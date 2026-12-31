@@ -5,6 +5,7 @@ import com.mojang.serialization.MapCodec;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -109,7 +110,7 @@ public final class BumbliaryBlock extends BaseEntityBlock {
         if (BumbleToolInteractions.isThermometer(stack)) {
             // Legacy onToolClick2 thermometer branch (MultiTileEntityBumbliary.java:301-304):
             // reads the cached mTemperature / mHumidity on any side.
-            if (level instanceof net.minecraft.server.level.ServerLevel
+            if (level instanceof ServerLevel
                 && level.getBlockEntity(pos) instanceof BumbliaryBlockEntity be) {
                 BumbleToolInteractions.sendThermometerReading(player,
                     be.sampledTemperature(), be.sampledHumidity());

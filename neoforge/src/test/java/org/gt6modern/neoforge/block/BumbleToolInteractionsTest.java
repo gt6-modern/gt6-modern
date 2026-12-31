@@ -40,7 +40,9 @@ class BumbleToolInteractionsTest {
     }
 
     @Test
-    void thermometerReadingStartsAtTheLegacyDefaults() {
+    void thermometerReadingStartsAtTheDefaultSample() {
+        // Legacy CS.java:135 DEFAULT_ENVIRONMENT_TEMPERATURE = C + 20 = 293 K.
+        assertEquals(293, BumbliaryEnvironment.DEFAULT_TEMPERATURE);
         BumbliaryBlockEntity basic = new BumbliaryBlockEntity(BlockPos.ZERO,
             Gt6Blocks.BUMBLIARY.get().defaultBlockState());
         assertEquals(BumbliaryEnvironment.DEFAULT_TEMPERATURE, basic.sampledTemperature());
