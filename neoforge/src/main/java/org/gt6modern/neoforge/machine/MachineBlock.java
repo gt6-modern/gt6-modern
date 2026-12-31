@@ -846,6 +846,11 @@ public class MachineBlock extends BaseEntityBlock {
                 super.onRemove(state, level, pos, replacement, moving);
                 return;
             }
+            // The LV paper slot is separate from ordinary processing storage and is droppable.
+            var processing = machine.basicProcessing();
+            if (processing != null && processing.hasLvAutocrafterPaperSlot()) {
+                Block.popResource(level, pos, processing.takeLvAutocrafterPaperForRemoval());
+            }
             // B04: consume the one-instance removal owner before any cover cleanup so cached
             // handlers are disabled before dropCovers callbacks run.
             if (machine.massStorageRemoval() != null) {

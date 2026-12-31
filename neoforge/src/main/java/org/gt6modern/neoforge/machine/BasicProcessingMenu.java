@@ -29,13 +29,24 @@ public final class BasicProcessingMenu extends AbstractContainerMenu {
     private static final java.util.List<org.gt6modern.core.machine.MachineCatalogEntry> ENTRIES=
         MachineCatalog.loadDefault().ofFamily(MachineFamily.BASIC_PROCESSING).stream().sorted().toList();
     private final MachineBlockEntity host;
+    private final boolean lvAutocrafter;
     private final ContainerData data;
     private final ItemStackHandler displays=new ItemStackHandler(TANKS);
 
     public BasicProcessingMenu(int id,Inventory playerInventory){this(id,playerInventory,null);}
     BasicProcessingMenu(int id,Inventory playerInventory,MachineBlockEntity host){
-        super(Gt6Menus.BASIC_PROCESSING.get(),id);
+        this(id,playerInventory,host,false);
+    }
+    public static BasicProcessingMenu lvAutocrafter(int id,Inventory playerInventory){
+        return new BasicProcessingMenu(id,playerInventory,null,true);
+    }
+    static BasicProcessingMenu lvAutocrafter(int id,Inventory playerInventory,MachineBlockEntity host){
+        return new BasicProcessingMenu(id,playerInventory,host,true);
+    }
+    private BasicProcessingMenu(int id,Inventory playerInventory,MachineBlockEntity host,boolean lvAutocrafter){
+        super(lvAutocrafter?Gt6Menus.LV_AUTOCRAFTER.get():Gt6Menus.BASIC_PROCESSING.get(),id);
         this.host=host;
+        this.lvAutocrafter=lvAutocrafter;
         var inventory=host==null?new ItemStackHandler(ITEMS):host.basicProcessing().inventory();
         data=host==null?new SimpleContainerData(DATA_COUNT):new ContainerData(){
             @Override public int get(int index){
@@ -66,6 +77,16 @@ public final class BasicProcessingMenu extends AbstractContainerMenu {
                 @Override public boolean mayPickup(Player player){return false;}
             });
         }
+        if(lvAutocrafter){
+            var paper=host==null?BasicProcessingMachineRuntime.createAutocrafterPaperSlot(()->{}):
+                host.basicProcessing().lvAutocrafterPaperSlot();
+            addSlot(new SlotItemHandler(paper,0,135,34){
+                @Override public void setChanged(){
+                    super.setChanged();
+                    if(host!=null)host.setChanged();
+                }
+            });
+        }
         for(int row=0;row<3;row++)for(int col=0;col<9;col++)addSlot(new Slot(playerInventory,9+row*9+col,69+col*18,150+row*18));
         for(int col=0;col<9;col++)addSlot(new Slot(playerInventory,col,69+col*18,208));
         addDataSlots(data);
@@ -82,6 +103,8 @@ public final class BasicProcessingMenu extends AbstractContainerMenu {
     public int scaledProgress(int width){return durationTicks()<=0?0:(int)Math.clamp((double)progressTicks()/durationTicks()*width,0,width);}
     public FluidStack displayedFluid(int tank){return displays.getStackInSlot(tank).getOrDefault(Gt6DataComponents.PORTABLE_FLUID_CONTENT.get(),SimpleFluidContent.EMPTY).copy();}
     public static boolean displaySlot(int slot){return slot>=ITEMS&&slot<PLAYER_START;}
+    public int blueprintSlotIndex(){return lvAutocrafter?PLAYER_START:-1;}
+    public int playerStart(){return lvAutocrafter?PLAYER_START+1:PLAYER_START;}
     private void refreshFluids(){
         if(host==null)return;
         var fluids=host.basicProcessing().fluids();
@@ -101,7 +124,14 @@ public final class BasicProcessingMenu extends AbstractContainerMenu {
         if(index<0||index>=slots.size()||displaySlot(index)||host!=null&&!stillValid(player))return ItemStack.EMPTY;
         var slot=slots.get(index);if(!slot.hasItem()||!slot.mayPickup(player))return ItemStack.EMPTY;
         var stack=slot.getItem();var original=stack.copy();
-        boolean moved=index<ITEMS?moveItemStackTo(stack,PLAYER_START,slots.size(),true):moveItemStackTo(stack,0,BasicProcessingInventory.INPUT_SLOTS,false);
+        boolean moved;
+        if(index<ITEMS||index==blueprintSlotIndex()){
+            moved=moveItemStackTo(stack,playerStart(),slots.size(),true);
+        }else if(lvAutocrafter&&BasicProcessingMachineRuntime.isUsedAutocrafterPaper(stack)){
+            moved=moveItemStackTo(stack,blueprintSlotIndex(),blueprintSlotIndex()+1,false);
+        }else{
+            moved=moveItemStackTo(stack,0,BasicProcessingInventory.INPUT_SLOTS,false);
+        }
         if(!moved)return ItemStack.EMPTY;
         if(stack.isEmpty())slot.setByPlayer(ItemStack.EMPTY);else slot.setChanged();
         slot.onTake(player,stack);return original;

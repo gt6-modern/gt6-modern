@@ -1,0 +1,134 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package org.gt6modern.neoforge.machine;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import org.gt6modern.core.machine.MachineCatalog;
+import org.gt6modern.core.machine.MachineFamily;
+import org.gt6modern.neoforge.registration.Gt6Menus;
+import org.junit.jupiter.api.Test;
+
+class B02LvAutocrafterBlueprintAdmissionTest {
+    private static final String PAPER_KEY="autocrafter_paper_blueprint";
+
+    @Test void dedicatedProviderAloneAddsOneSpecialSlotAndKeepsAllOtherMenusAndPorts(){
+        int dedicated=0;
+        for(var entry:MachineCatalog.loadDefault().ofFamily(MachineFamily.BASIC_PROCESSING)){
+            var host=new MachineBlockEntity(BlockEntityType.FURNACE,BlockPos.ZERO,Blocks.FURNACE.defaultBlockState(),entry);
+            var inventory=new Inventory(null);
+            var menu=(BasicProcessingMenu)host.basicProcessingMenuProvider().createMenu(1,inventory,null);
+            boolean lv=entry.legacyId()==20341;
+            assertEquals(lv,host.basicProcessing().hasLvAutocrafterPaperSlot(),entry.id().toString());
+            assertSame(lv?Gt6Menus.LV_AUTOCRAFTER.get():Gt6Menus.BASIC_PROCESSING.get(),menu.getType());
+            assertEquals(lv?76:75,menu.slots.size());
+            assertEquals(lv?40:39,menu.playerStart());
+            assertEquals(lv?39:-1,menu.blueprintSlotIndex());
+            assertEquals(17,BasicProcessingMenu.DATA_COUNT);
+            assertEquals(BasicProcessingInventory.SLOT_COUNT,host.basicProcessing().inventory().getSlots());
+            for(int slot=24;slot<39;slot++)assertTrue(BasicProcessingMenu.displaySlot(slot));
+            if(lv){
+                dedicated++;
+                assertEquals(1,menu.getSlot(39).getMaxStackSize());
+                assertFalse(BasicProcessingMenu.displaySlot(39));
+                assertEquals(135,menu.getSlot(39).x);
+                assertEquals(34,menu.getSlot(39).y);
+                assertTrue(menu.getSlot(39).mayPlace(paper(7011)));
+                assertFalse(menu.getSlot(39).mayPlace(paper(7010)));
+                assertEquals(75,new BasicProcessingMenu(1,inventory,host).slots.size());
+                assertSame(Gt6Menus.BASIC_PROCESSING.get(),new BasicProcessingMenu(1,inventory,host).getType());
+            }
+        }
+        assertEquals(1,dedicated);
+    }
+
+    @Test void usedIdentityIsPhysicalOneSlotAndOpaqueMalformedFixtureCanBeRecovered(){
+        var runtime=runtime();
+        var slot=runtime.lvAutocrafterPaperSlot();
+        // Deliberately malformed unit-only used paper: this admission stage interprets no recipe data.
+        var used=malformedPaperFixture();
+        var blank=paper(7010);
+        var wrong=new ItemStack(Items.OAK_LOG);
+        assertTrue(slot.isItemValid(0,used));
+        assertFalse(slot.isItemValid(0,blank));
+        assertFalse(slot.isItemValid(0,wrong));
+        assertTrue(ItemStack.matches(blank,slot.insertItem(0,blank,false)));
+        assertTrue(ItemStack.matches(wrong,slot.insertItem(0,wrong,false)));
+        assertTrue(slot.getStackInSlot(0).isEmpty());
+        assertTrue(slot.insertItem(0,used.copy(),true).isEmpty());
+        assertTrue(slot.getStackInSlot(0).isEmpty());
+        assertTrue(slot.insertItem(0,used.copy(),false).isEmpty());
+        assertTrue(ItemStack.matches(used,slot.getStackInSlot(0)));
+        assertTrue(ItemStack.matches(used,slot.insertItem(0,used.copy(),false)));
+        assertEquals(1,slot.getStackInSlot(0).getCount());
+        assertTrue(ItemStack.matches(used,slot.extractItem(0,1,true)));
+        assertTrue(ItemStack.matches(used,slot.getStackInSlot(0)));
+        assertTrue(ItemStack.matches(used,runtime.takeLvAutocrafterPaperForRemoval()));
+        assertTrue(runtime.takeLvAutocrafterPaperForRemoval().isEmpty());
+        assertTrue(slot.getStackInSlot(0).isEmpty());
+    }
+
+    @Test void optionalPaperPersistenceRetainsOpaqueIdentityAndOldSchemaLoadsEmpty(){
+        var runtime=runtime();
+        var registry=registries();
+        runtime.inventory().setStackInSlot(0,new ItemStack(Items.OAK_LOG,2));
+        runtime.setRecipeSelector(2);
+        var old=runtime.save(registry);
+        assertFalse(old.contains(PAPER_KEY));
+        var used=malformedPaperFixture();
+        runtime.lvAutocrafterPaperSlot().setStackInSlot(0,used.copy());
+        var captured=runtime.save(registry);
+        assertEquals(old.getInt("schema_version"),captured.getInt("schema_version"));
+        assertTrue(captured.contains(PAPER_KEY,net.minecraft.nbt.Tag.TAG_COMPOUND));
+        var restored=runtime();
+        restored.load(captured,registry);
+        assertTrue(ItemStack.matches(used,restored.lvAutocrafterPaperSlot().getStackInSlot(0)));
+        assertEquals(captured,restored.save(registry));
+        for(int schema:new int[]{1,2,3,4}){
+            var legacy=old.copy();legacy.putInt("schema_version",schema);
+            restored.load(legacy,registry);
+            assertTrue(restored.lvAutocrafterPaperSlot().getStackInSlot(0).isEmpty());
+            assertTrue(ItemStack.matches(new ItemStack(Items.OAK_LOG,2),restored.inventory().getStackInSlot(0)));
+            assertFalse(restored.save(registry).contains(PAPER_KEY));
+        }
+        restored.load(captured,registry);
+        var wrongType=captured.copy();wrongType.putInt(PAPER_KEY,1);
+        var wrongIdentity=captured.copy();wrongIdentity.put(PAPER_KEY,paper(7010).save(registry));
+        var wrongCount=captured.copy();wrongCount.getCompound(PAPER_KEY).putInt("count",2);
+        for(var bad:new CompoundTag[]{wrongType,wrongIdentity,wrongCount}){
+            assertThrows(IllegalArgumentException.class,()->restored.load(bad,registry));
+            assertEquals(captured,restored.save(registry));
+        }
+        var other=new BasicProcessingMachineRuntime(MachineCatalog.loadDefault().getByLegacyId(20342).getFirst(),()->{});
+        assertFalse(other.hasLvAutocrafterPaperSlot());
+        assertFalse(other.save(registry).contains(PAPER_KEY));
+    }
+
+    private static BasicProcessingMachineRuntime runtime(){
+        return new BasicProcessingMachineRuntime(MachineCatalog.loadDefault().getByLegacyId(20341).getFirst(),()->{});
+    }
+    private static ItemStack paper(int legacy){
+        return new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse("gt6modern:standalone_multi_item_random_tools_"+legacy)));
+    }
+    private static ItemStack malformedPaperFixture(){
+        var stack=paper(7011);
+        var opaque=new CompoundTag();
+        var bad=new CompoundTag();bad.putInt("version",99);
+        opaque.put("gt6modern_crafting_blueprint",bad);
+        opaque.putString("unit_only","opaque fixture");
+        stack.set(DataComponents.CUSTOM_DATA,CustomData.of(opaque));
+        return stack;
+    }
+    private static RegistryAccess registries(){return RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY);}
+}

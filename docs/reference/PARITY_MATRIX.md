@@ -1558,3 +1558,11 @@ Actual supplied Motor10021–25 with real independent signed Mixer20181–84/84 
 ### B03 Electric CO2 Laser10101–05 physical source acquisition
 
 **PASS bounded** exact source crafting and five separate real paid survival placements; [report](../evidence/reports/B03-ELECTRIC-CO2-LASER-ACQUISITION-2026-12-31.md),37 actual lawful paid/30 wrong no debit,12 genuine paid prior controls,42 total target payments, native12 all0, exact five generated additions/no changed old recipe bytes, focused89; prior exact fresh full6767/build/dual CRC and subsequent independent B06 integration focused38 plus official generation consistency. Registered CO2 Emitter11008 supplied; emitter production, laser operating behavior/Flux/Absorber, B04/transport, upstream owners, MP01 and whole B03 not established by this scope.
+
+### B02 LV Electric Autocrafter20341 physical used-paper admission
+
+**PASS bounded** genuine used7011 special slot39/player40, actual cursor and shift/reopen retrieval, blank/wrong without debit, exact detached captured persistence and once-only physical removal. [Report](../evidence/reports/B02-LV-AUTOCRAFTER-BLUEPRINT-ADMISSION-2026-12-31.md); source table paid one owned log→two planks once, adjacent Mixer paid512/used512 one Eye dust once; focus65/native2 saved PASS and actual integrated full6794/1355 XML all zero, forced reviewed-content verification, 4877 PXL and dual JAR CRC. Ordinary oak ingredient REJECTED returned exact; autonomous crafting/processing/extraction NOT_TESTED, detached save not installed-world restart. Higher tiers/USB, B04/transport, other domains, MP01 and whole B02 remain separate.
+
+### B03 Electric CO2 Laser10101–05 paid subminimum EU source runtime
+
+**PASS bounded** on exact product a252693b/tree aa0e3146: [report](../evidence/reports/B03-ELECTRIC-CO2-LASER-PAID-RUNTIME-2026-12-31.md), five historical RED now actual native PASS markers; ten genuine paid calibration controls; cold/existing-buffer subminimum consumed1/no credit; actual nominal FRONT LU16/64/256/1024/4096, lateral/retained/no-sink/repeat0. Focus30 and exact full6790/1353 XML all0, forced verifier/build/dual CRC. Independent current-main integration remains separate. Supplied host/cell, not earned-host operating proof; upstream emitter, B04, Absorber acquisition, MP01 and whole B03 not claimed.
