@@ -2,11 +2,17 @@
 package org.gt6modern.neoforge.block;
 
 import com.mojang.serialization.MapCodec;
+import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
@@ -95,6 +101,53 @@ public final class BumbliaryBlock extends BaseEntityBlock {
             }
         }
         return InteractionResult.SUCCESS;
+    }
+
+    @Override
+    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level,
+        BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        if (BumbleToolInteractions.isThermometer(stack)) {
+            // Legacy onToolClick2 thermometer branch (MultiTileEntityBumbliary.java:301-304):
+            // reads the cached mTemperature / mHumidity on any side.
+            if (level instanceof net.minecraft.server.level.ServerLevel
+                && level.getBlockEntity(pos) instanceof BumbliaryBlockEntity be) {
+                BumbleToolInteractions.sendThermometerReading(player,
+                    be.sampledTemperature(), be.sampledHumidity());
+            }
+            return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        }
+        if (BumbleToolInteractions.isScoop(stack)) {
+            // Legacy onToolClick2 scoop branch (MultiTileEntityBumbliary.java:305-313): top
+            // side only; non-creative angers the swarm, the queen may sting, then the scoop
+            // GUI opens.
+            if (hit.getDirection() != net.minecraft.core.Direction.UP) {
+                return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            }
+            if (!level.isClientSide && level.getBlockEntity(pos) instanceof BumbliaryBlockEntity be) {
+                if (!player.getAbilities().instabuild) {
+                    be.angerByPlayer();
+                }
+                be.sting(level, player);
+                if (player instanceof ServerPlayer serverPlayer) {
+                    serverPlayer.openMenu(new net.minecraft.world.SimpleMenuProvider(
+                        (id, inventory, p) -> be.openScoopMenu(id, inventory),
+                        be.getDisplayName()), pos);
+                }
+            }
+            return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        }
+        return super.useItemOn(stack, state, level, pos, player, hand, hit);
+    }
+
+    /** Legacy {@code addToolTips} (MultiTileEntityBumbliary.java:88-92 / Advanced:88-92). */
+    @Override
+    public void appendHoverText(ItemStack stack, Item.TooltipContext context,
+        List<Component> lines, TooltipFlag flag) {
+        super.appendHoverText(stack, context, lines, flag);
+        lines.add(Component.translatable("tooltip.gt6modern.bumbliary.range",
+            advanced ? "3x3x3" : "7x7x7"));
+        lines.add(Component.translatable("tooltip.gt6modern.bumbliary.scoop"));
+        lines.add(Component.translatable("tooltip.gt6modern.bumble.thermometer"));
     }
 
     /** Legacy {@code breakDrop}: living bees die, contents drop. */

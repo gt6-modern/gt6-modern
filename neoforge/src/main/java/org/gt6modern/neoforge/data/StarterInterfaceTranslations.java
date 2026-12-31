@@ -38,6 +38,19 @@ final class StarterInterfaceTranslations {
             : "Builder's Wand: right-click a block to repair multiblock structures from matching blocks in your inventory");
     }
 
+    static void addBumbleBlockTranslations(Map<String, String> translations, String locale) {
+        boolean chinese = locale.equals(ZH_CN);
+        // Legacy LH.RANGE / TOOL_TO_ACCESS_SCOOP / TOOL_TO_MEASURE_THERMOMETER and the
+        // onToolClick2 thermometer readout (MultiTileEntityBumbliary.java:88-92,301-304).
+        translations.put("tooltip.gt6modern.bumbliary.range", chinese ? "范围：%1$s" : "Range: %1$s");
+        translations.put("tooltip.gt6modern.bumbliary.scoop", chinese
+            ? "使用 Scoop 提取（熊）蜂" : "Use Scoop to extract (Bumble-)Bees");
+        translations.put("tooltip.gt6modern.bumble.thermometer", chinese
+            ? "使用温度计测量" : "Use Thermometer to Measure");
+        translations.put("message.gt6modern.bumble.thermometer", chinese
+            ? "温度：%1$sK - 湿度：%2$s" : "Temperature: %1$sK - Humidity: %2$s");
+    }
+
     static void addProspectorTranslations(Map<String, String> translations, String locale) {
         boolean chinese = locale.equals(ZH_CN);
         translations.put("item.gt6modern.prospector", chinese ? "探矿仪" : "Prospector");

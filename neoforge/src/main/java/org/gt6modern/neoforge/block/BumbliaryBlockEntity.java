@@ -102,6 +102,16 @@ public final class BumbliaryBlockEntity extends BlockEntity implements MenuProvi
         return advanced;
     }
 
+    /** Last sampled environment temperature in Kelvin (legacy {@code mTemperature}). */
+    public long sampledTemperature() {
+        return temperature;
+    }
+
+    /** Last sampled humidity (legacy {@code mHumidity}). */
+    public float sampledHumidity() {
+        return humidity;
+    }
+
     /** Legacy top-click/scoop anger: resets the breeding countdown to the anger cooldown. */
     public void angerByPlayer() {
         state.setBreedingCountDown(advanced
