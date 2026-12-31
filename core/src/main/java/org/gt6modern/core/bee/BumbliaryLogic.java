@@ -13,7 +13,7 @@ import java.util.random.RandomGenerator;
  * <p>Behavioral port of {@code gregtech.tileentity.tools.MultiTileEntityBumbliary} and
  * its {@code ...Advanced} twin (pinned legacy {@code 3703e403}). The Advanced variant
  * differs exactly where the legacy twin differs: a 2-block sting scan range instead of
- * 4, the production roll denominator 20000 instead of 10000, the produce scan distance
+ * 4, the product-chance roll denominator 20000 instead of 10000, the produce scan distance
  * 1 instead of 3, an anger cooldown of 1200 instead of 6000 and a floor (not a reset)
  * of the breeding countdown.</p>
  *
@@ -104,18 +104,20 @@ public final class BumbliaryLogic {
             return;
         }
         int meta = royal.meta();
-        int denominator = advanced ? 20000 : 10000;
+        // Legacy L168: the workforce gate is rng(10000) for both tiers; only the
+        // product chance (L171) uses the advanced 20000 denominator.
+        int productChanceDenominator = advanced ? 20000 : 10000;
         if (state.life() % 300 == 150
             && rng.nextInt(10000) < royal.genes().aggressiveness()) {
             stings.add(new Sting(meta, advanced ? STING_RANGE_ADVANCED : STING_RANGE_BASIC));
         }
         if (state.life() % 1200 == 600
-            && rng.nextInt(denominator) < royal.genes().workforce()
+            && rng.nextInt(10000) < royal.genes().workforce()
             && checkWork(env, royal.genes())
             && produce.canProduce(advanced ? PRODUCE_DISTANCE_ADVANCED : PRODUCE_DISTANCE_BASIC)) {
             // Legacy bumbleProductCount is always 1; its per-product canProduct scan
             // targets the same block family as canProduce and is folded into it.
-            if (rng.nextInt(denominator) < BumbleBreeding.productChance(meta)) {
+            if (rng.nextInt(productChanceDenominator) < BumbleBreeding.productChance(meta)) {
                 inv.insertComb(BumbleComb.forMeta(meta), 1);
             }
         }

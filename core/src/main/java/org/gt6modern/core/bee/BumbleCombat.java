@@ -43,8 +43,9 @@ public final class BumbleCombat {
             case 6 -> skeletonImmune ? Attack.NONE : new Attack(base * 4, 0);
             // Mushroom bees do not attack at all.
             case 8 -> Attack.NONE;
-            // Nether bees sting twice and set the target on fire for (1 + tier) * 10 ticks.
-            case 3 -> netherImmune ? Attack.NONE : new Attack(base * 2, base * 10);
+            // Nether bees sting twice and set the target on fire for (1 + tier) * 10 seconds
+            // (legacy 1.7.10 EntityLivingBase.setFire takes seconds): ticks = base * 200.
+            case 3 -> netherImmune ? Attack.NONE : new Attack(base * 2, base * 200);
             // Military and elemental-tier bees sting ten times but leave players alone.
             case 105, 200, 201, 202, 203 ->
                 target.player() ? Attack.NONE : new Attack(base * 10, 0);

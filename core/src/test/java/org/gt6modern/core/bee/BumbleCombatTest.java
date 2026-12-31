@@ -36,7 +36,7 @@ class BumbleCombatTest {
         assertEquals(Attack.NONE, BumbleCombat.attack(0, SNOW_GOLEM));
         assertEquals(Attack.NONE, BumbleCombat.attack(0, IRON_GOLEM));
         // Nether bees only ignore skeletons and iron golems, not snow golems.
-        assertEquals(new Attack(2, 10), BumbleCombat.attack(300, SNOW_GOLEM));
+        assertEquals(new Attack(2, 200), BumbleCombat.attack(300, SNOW_GOLEM));
         assertEquals(Attack.NONE, BumbleCombat.attack(300, SKELETON));
         assertEquals(Attack.NONE, BumbleCombat.attack(300, IRON_GOLEM));
     }
@@ -49,9 +49,9 @@ class BumbleCombatTest {
         assertEquals(new Attack(4, 0), BumbleCombat.attack(600, PLAIN));
         // Mushroom (8): no attack at all.
         assertEquals(Attack.NONE, BumbleCombat.attack(800, PLAIN));
-        // Nether (3): x2 plus (1+tier)*10 fire ticks.
-        assertEquals(new Attack(2, 10), BumbleCombat.attack(300, PLAIN));
-        assertEquals(new Attack(8, 40), BumbleCombat.attack(330, PLAIN));
+        // Nether (3): x2 plus (1+tier)*10 seconds of fire, expressed as 20 ticks/second.
+        assertEquals(new Attack(2, 200), BumbleCombat.attack(300, PLAIN));
+        assertEquals(new Attack(8, 800), BumbleCombat.attack(330, PLAIN));
     }
 
     @Test
