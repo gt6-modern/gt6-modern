@@ -255,4 +255,45 @@ class BumbliaryBlockEntityTest {
         assertEquals(Gt6BumbleCombs.item(org.gt6modern.core.bee.BumbleComb.CRYO),
             Gt6BumbleCombs.itemForMeta(20100 + BumbleMeta.QUEEN));
     }
+
+    @Test
+    void automationExtractsDeadSlotsOnlyOnTheBasicMachine() {
+        BumbliaryBlockEntity be = basic();
+        be.inventory().setStackInSlot(BumbliaryInventory.COMB_SLOTS[0],
+            new ItemStack(Gt6BumbleCombs.item(org.gt6modern.core.bee.BumbleComb.HONEY), 2));
+        be.inventory().setStackInSlot(BumbliaryInventory.DEAD_SLOTS[0],
+            beeStack(new org.gt6modern.core.bee.BumbleBee(20, BumbleMeta.DEAD, false, GENES)));
+        BumbliaryAutomationHandler handler = be.automationHandler();
+
+        assertEquals(BumbliaryInventory.DEAD_SLOTS.length, handler.getSlots());
+        assertEquals(BumbliaryInventory.DEAD_SLOTS[0], handler.inventorySlot(0));
+        assertTrue(handler.getStackInSlot(0).is(Gt6BumbleItems.DEAD.get()));
+
+        ItemStack offered = new ItemStack(Gt6BumbleItems.DRONE.get());
+        assertFalse(handler.isItemValid(0, offered));
+        assertEquals(offered, handler.insertItem(0, offered, false),
+            "legacy canInsertItem2 is false");
+
+        assertEquals(1, handler.extractItem(0, 1, true).getCount());
+        assertEquals(1, handler.extractItem(0, 1, false).getCount());
+        assertTrue(be.inventory().getStackInSlot(BumbliaryInventory.DEAD_SLOTS[0]).isEmpty());
+        // The comb slot stays untouchable on the basic machine (legacy SLOTS_DEAD only).
+        assertTrue(be.inventory().getStackInSlot(BumbliaryInventory.COMB_SLOTS[0])
+            .is(Gt6BumbleCombs.item(org.gt6modern.core.bee.BumbleComb.HONEY)));
+    }
+
+    @Test
+    void automationAlsoExtractsCombSlotsOnTheAdvancedMachine() {
+        BumbliaryBlockEntity adv = advanced();
+        adv.inventory().setStackInSlot(BumbliaryInventory.COMB_SLOTS[0],
+            new ItemStack(Gt6BumbleCombs.item(org.gt6modern.core.bee.BumbleComb.HONEY), 2));
+        BumbliaryAutomationHandler handler = adv.automationHandler();
+
+        assertEquals(BumbliaryInventory.COMB_SLOTS.length + BumbliaryInventory.DEAD_SLOTS.length,
+            handler.getSlots());
+        assertTrue(handler.getStackInSlot(0)
+            .is(Gt6BumbleCombs.item(org.gt6modern.core.bee.BumbleComb.HONEY)));
+        assertEquals(2, handler.extractItem(0, 2, false).getCount());
+        assertTrue(adv.inventory().getStackInSlot(BumbliaryInventory.COMB_SLOTS[0]).isEmpty());
+    }
 }
