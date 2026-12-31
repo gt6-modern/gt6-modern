@@ -43,7 +43,7 @@ public final class BumblelyzerRuntime {
         IDLE,
         /** The active job progressed (powered tick) or stalled (unpowered tick). */
         RUNNING,
-        /** The active job finished this tick; {@link #activePlan()} still holds the job. */
+        /** The active job finished on this tick; the job is cleared ({@link BumblelyzerRuntime#idle()} is true) and the caller publishes its own pending output. */
         COMPLETED
     }
 
@@ -55,7 +55,7 @@ public final class BumblelyzerRuntime {
         return plan == null;
     }
 
-    /** The currently active (or just-completed) plan; null while idle. */
+    /** The currently active plan; null while idle. */
     public StartPlan activePlan() {
         return plan;
     }
@@ -97,15 +97,15 @@ public final class BumblelyzerRuntime {
     /**
      * Advances the active job one tick. A powered tick decrements the countdown; an
      * unpowered tick stalls it (legacy machine pause semantics). When the countdown
-     * reaches zero the job completes, {@link #activePlan()} keeps returning the plan
-     * for the caller to read the output, and the next tick reports {@code IDLE}.
+     * reaches zero the job completes and this method returns {@link TickEvent#COMPLETED}
+     * exactly once, clearing the plan; the following tick reports {@code IDLE}.
      */
     public TickEvent tick(boolean powered) {
         if (plan == null) return TickEvent.IDLE;
         if (powered && remainingTicks > 0) remainingTicks--;
         if (remainingTicks == 0) {
             plan = null;
-            return TickEvent.IDLE;
+            return TickEvent.COMPLETED;
         }
         return TickEvent.RUNNING;
     }

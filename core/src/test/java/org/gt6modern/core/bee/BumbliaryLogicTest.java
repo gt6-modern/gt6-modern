@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.random.RandomGenerator;
 import org.junit.jupiter.api.Test;
@@ -261,6 +262,49 @@ class BumbliaryLogicTest {
             BumbliaryLogic.tick(advanced, COMFY, true, ALWAYS, deterministic());
         assertEquals(1, stings2.size());
         assertEquals(2, stings2.get(0).range(), "advanced sting range");
+    }
+
+    /** Records every nextInt bound and returns a fixed value, so bound math is observable. */
+    private static final class RecordingRandom implements RandomGenerator {
+        private final int value;
+        private final List<Integer> bounds = new ArrayList<>();
+
+        private RecordingRandom(int value) {
+            this.value = value;
+        }
+
+        @Override
+        public long nextLong() {
+            return value;
+        }
+
+        @Override
+        public int nextInt(int bound) {
+            bounds.add(bound);
+            return Math.min(value, bound - 1);
+        }
+    }
+
+    @Test
+    void productionGateUsesTenThousandBoundForBothTiersAndAdvancedProductChanceUsesTwentyThousand() {
+        // Legacy L168: the workforce gate is rng(10000) for basic and advanced.
+        // Legacy L171 / Advanced L171: the product-chance roll is rng(10000) basic, rng(20000) advanced.
+        BumbliaryState basic = new BumbliaryState();
+        basic.inventory().setRoyal(new BumbleBee(30, BumbleMeta.QUEEN, false, genes(10000)));
+        basic.setLife(601);
+        RecordingRandom basicRng = new RecordingRandom(0);
+        BumbliaryLogic.tick(basic, COMFY, false, ALWAYS, basicRng);
+        assertEquals(List.of(10000, 10000), basicRng.bounds);
+        assertEquals(1, countCombs(basic));
+
+        BumbliaryState advanced = new BumbliaryState();
+        advanced.inventory().setRoyal(new BumbleBee(30, BumbleMeta.QUEEN, false, genes(10000)));
+        advanced.setLife(601);
+        RecordingRandom advancedRng = new RecordingRandom(0);
+        BumbliaryLogic.tick(advanced, COMFY, true, ALWAYS, advancedRng);
+        assertEquals(List.of(10000, 20000), advancedRng.bounds,
+            "advanced workforce gate stays 10000; only product chance doubles its denominator");
+        assertEquals(1, countCombs(advanced));
     }
 
     @Test
