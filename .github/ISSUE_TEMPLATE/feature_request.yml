@@ -5,7 +5,10 @@ labels: ["enhancement"]
 body:
   - type: markdown
     attributes:
-      value: "GT6 Modern is a behavioral port. Proposals should reference the pinned legacy behavior or state the intentional difference. Scope and claims live in docs/plans/ and docs/coordination/CLAIMS.md."
+      value: |
+        Search existing issues. Reference the pinned legacy behavior or explain the intentional difference. Give a testable outcome and redact private data.
+        Scope and claims live in docs/plans/ and docs/coordination/CLAIMS.md. A proposal does not claim a package.
+        [Contributing](https://github.com/gt6-modern/gt6-modern/blob/main/CONTRIBUTING.md) · [Support](https://github.com/gt6-modern/gt6-modern/blob/main/SUPPORT.md)
 
   - type: textarea
     id: use-case

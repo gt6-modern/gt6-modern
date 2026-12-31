@@ -17,13 +17,13 @@
 ```
 ┌─ 控制者：手写 task-N-brief.md（逐批特化的精确取值，禁止模板化填空）
 │
-├─ ① 实现（implementer）：读 WORKFLOW+CONVENTIONS+brief → 实现/测试/提交
-│    └─ 强制自评 = 结构化披露（见下），不是自我验证
+├─ ① 实现（implementer）：读 AGENTS+WORKFLOW+CONVENTIONS+brief → 实现和测试 → 自审与修正 → 按授权提交
+│    └─ 报告中的自评披露验证结果与剩余风险，不替代独立审查
 │
 ├─ ② 验证（verifier）：控制者生成 diff 包 → 规格+代码+文档三重核对
 │    └─ 发现分级：Critical / Important / Minor / ⚠️（无法核实）
 │
-├─ ③ 修复循环（fixer，≤5 轮）：逐字转发发现清单 → 修复+覆盖测试
+├─ ③ 修复循环（fixer，≤5 轮）：逐字转发发现清单 → 修复、覆盖测试和自审
 │    └─ 定向复审（re-verify）：只核实修复是否 ADDRESSED + 修复 diff 新破坏
 │    └─ 一行勘误类小修复：控制者可直接读 diff 核验代替复审
 │    └─ 第 5 轮仍不净 → 熔断：控制者逐条裁定（搁置/延后/上报人工）
@@ -46,7 +46,7 @@
 
 ## 自评契约（implementer/fixer 报告的强制段落）
 
-自评是**结构化披露**，为 verifier 缩小审查范围提供情报，**不能替代独立验证**：
+实现者和修复者在提交或交接前执行根 [AGENTS.md 的七项自审](../../AGENTS.md#self-review-before-handoff)。修正本次引入的问题，复查差异并重跑受影响的检查。报告中的自评为 verifier 提供线索，不能替代独立验证。
 
 1. 合规清单：简报需求逐条 ✅/❌；
 2. 偏离与原因：何处未按简报/规范执行、为什么；
@@ -64,7 +64,7 @@
 7. **审查者输入三件套**：brief + report + diff 包（BASE 用分派前记录的 commit，绝不用 HEAD~1）。
 8. **不预先定性**：分派审查时不得指示「不要标记 X」；疑似误报留给修复循环裁定。
 9. **文档失真即发现**：决策文档中的事实性数字错误 = Important（本工作流实测最高频失败模式）。
-10. **提交身份**：`git -c user.name=Codex -c user.email=codex@local.invalid commit`。
+10. **提交身份**：按 [CONVENTIONS §6](CONVENTIONS.md#6-git-与产物卫生) 核对作者与提交者。角色标识用于协作，署名归实际作者。
 
 ## 文件清单
 
@@ -91,7 +91,7 @@
 
 ### 跨 agent PR 审批
 
-其他 owner（外部 agent/人类）提交的 PR，由当前控制者会话承担审批：控制者**分派一个独立 verifier 子 agent** 审查（同一三重核对标准：规格/代码/文档数字；该 PR 的 owner 不得自审），审查结论回传控制者后由控制者裁定 approve/request changes，并可在 GitHub 上留审查评论（有令牌时）。审查输入 = PR diff + PR 描述中的任务声明 + 本仓 WORKFLOW/CONVENTIONS 约束。无 GitHub API 令牌时，以远端分支 fetch + diff 方式执行同等审查，结论记录在 CLAIMS/账本。
+其他 owner（外部 agent/人类）提交的 PR，由当前控制者会话承担审批：控制者**分派一个独立 verifier 子 agent** 审查（同一三重核对标准：规格/代码/文档数字；该 PR 的 owner 不得充当独立审查者），审查结论回传控制者后由控制者裁定 approve/request changes，经授权后可在 GitHub 上留审查评论。审查输入 = PR diff + PR 描述中的任务声明 + 本仓 WORKFLOW/CONVENTIONS 约束。无 GitHub API 令牌时，以远端分支 fetch + diff 方式执行同等审查，结论记录在 CLAIMS/账本。
 
 ## 与 SDD 技能的关系
 
