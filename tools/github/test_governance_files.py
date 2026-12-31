@@ -64,6 +64,7 @@ class GovernanceFilesTest(unittest.TestCase):
     def test_fast_runs_on_pr_and_dispatch_while_full_build_stays_manual(self):
         text = (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
         self.assertIn("\n  pull_request:\n", text)
+        self.assertIn("\n  push:\n    branches:\n      - \"agent/**\"\n", text)
         self.assertIn("\n  workflow_dispatch:\n", text)
         jobs_part = text.split("\njobs:\n", 1)[1]
         fast = jobs_part.split("\n  build:\n", 1)[0]

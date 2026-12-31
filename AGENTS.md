@@ -60,8 +60,8 @@ implementation-package completion; see the active plan for its boundary.
 Claim work only in the current
 board at the top of [`docs/coordination/CLAIMS.md`](docs/coordination/CLAIMS.md).
 The board file holds only the claim rules and the 18 defined package rows plus
-MP01; a row links to its stage-window file under `docs/coordination/windows/`.
-Do not inline a path list in a board table cell: stage registrations and exact
+MP01; a row links to its batch-window file under `docs/coordination/windows/`.
+Do not inline a path list in a board table cell: batch-scope registrations and exact
 path lists go in the package's window file, and the board row links to it.
 Historical references keep old numbers: old B11→B13, old B12→B14, old B13→B19.
 
@@ -75,11 +75,19 @@ cancel it, take over another owner's work, or create a duplicate claim.
 Resolve overlapping writes and agree shared-file ownership before implementation.
 
 A package includes its own recipes, UI, assets/text, persistence and tests.
-Reviewable functional-stage PRs are allowed within the package; a file, ledger
-key, audit slice or test-only slice is not a new delivery task. Stage delivery
-does not complete the package: its full acceptance boundary must be independently
-reviewed, merged and verified on `main` before closure. Code PR and independent
-review requirements below remain in force.
+Work in a package is organized into **functional batches**: a batch is a
+coherent, independently verifiable functional slice (for example one machine
+family's acquisition, processing, UI/text and tests), not a single recipe,
+diagnostic report, test file or ledger update. A batch is registered once in
+the package's window; ordinary work inside that registered scope needs no
+separate scope PR. Deliver a batch in one PR to `main`, or at most a few PRs
+when the diff is too large to review at once. Do not open standalone scope,
+evidence, test-only or board-bookkeeping PRs for individual slices; include
+that material with the relevant product PR or batch closeout. Urgent build or
+CI fixes may use a small standalone PR. Delivery of a batch or stage does not
+complete the package: its full acceptance boundary must be independently
+reviewed, merged and verified on `main` before closure. Code PR and
+independent review requirements below remain in force.
 
 ## Architecture boundary
 
@@ -126,7 +134,20 @@ Examples:
 
 ## Branch and PR discipline
 
-- Code changes are developed on a dedicated branch per task and integrated into `main` **only via pull request**, with **at least one independent review** (self-review does not count). See `docs/coordination/CLAIMS.md` for the claim protocol (first-come, first-served, claim before starting work).
+- Code changes are developed on the package's long-lived integration branch
+  (`agent/<owner>/<Bxx-name>`; one per package). Short-lived sub-branches and
+  worktrees merge back into that branch. The package branch is an integration
+  branch, not the delivery baseline: `main` remains the only accepted truth.
+  Sync `main` into the package branch regularly, and after every squash/rebase
+  merge re-sync it before continuing. Integrate into `main` **only via pull
+  request**, with **at least one independent review** (self-review does not
+  count); open one batch PR per registered batch. Package-branch pushes run the
+  fast CI lane; main integration still requires the required checks against an
+  up-to-date `main`. Shared entries and cross-package interfaces still go to
+  `main` early under the single-writer rule; other packages consume them after
+  they reach `main`, never from another package's branch. See
+  `docs/coordination/CLAIMS.md` for the claim protocol (first-come,
+  first-served, claim before starting work).
 - For documentation and governance changes, follow [GOVERNANCE.md](GOVERNANCE.md) and the applicable branch rules. Check the target and publication authorization before pushing.
 
 ## Self-review before handoff

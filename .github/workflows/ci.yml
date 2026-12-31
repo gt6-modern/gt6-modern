@@ -1,7 +1,8 @@
 name: CI
 
 on:
-  # `fast` runs on every pull request and on manual dispatch. `required` aggregates
+  # `fast` runs on every pull request, on pushes to package/sub-task branches
+  # under `agent/**`, and on manual dispatch. `required` aggregates
   # only the fast lane into the single `CI required` check bound by the
   # default-branch governance ruleset (docs/github-settings.json), so the merge
   # gate stays fast. The full `build` job stays manual (`workflow_dispatch`) and is
@@ -13,6 +14,9 @@ on:
   # triggered; whether a job runs (`fast` always, `build` only on manual dispatch) is
   # decided inside the workflow, never by event filtering.
   pull_request:
+  push:
+    branches:
+      - "agent/**"
   # Manual on-demand: full gate. Run via "Run workflow" in the Actions tab or
   # `gh workflow run CI --ref <branch>`.
   workflow_dispatch:
