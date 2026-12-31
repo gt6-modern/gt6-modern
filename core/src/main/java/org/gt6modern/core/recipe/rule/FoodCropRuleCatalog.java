@@ -165,7 +165,7 @@ public final class FoodCropRuleCatalog {
      * order (the same name set {@link #expandWithSources} registers against).
      */
     public static List<String> allLegacyNames() {
-        var names = new java.util.LinkedHashSet<String>();
+        var names = new LinkedHashSet<String>();
         GRAINS.forEach(grain -> names.addAll(grain.names()));
         DEFINITIONS.forEach(definition -> names.addAll(definition.legacyNames()));
         return List.copyOf(names);

@@ -13,9 +13,10 @@ import org.gt6modern.core.recipe.rule.FoodCropRuleCatalog;
 import org.junit.jupiter.api.Test;
 
 /**
- * B06 audit-crops P1-8: every crop rule ore-dict name either has a generated
- * legacy_oredict tag source or is listed in the explicit deferred set, so dead rule names
- * stay a reviewed decision instead of silent drift.
+ * B06 audit-crops P1-8: every legacy ore-dict name FoodCropRuleCatalog listens to either
+ * has a generated legacy_oredict tag source or is listed in the explicit deferred set, so
+ * dead rule names stay a reviewed decision instead of silent drift. The sibling catalogs
+ * (extraction/milling/seed/flower/remaining-direct) keep their own name lists.
  */
 class FoodCropTagReachabilityTest {
 
