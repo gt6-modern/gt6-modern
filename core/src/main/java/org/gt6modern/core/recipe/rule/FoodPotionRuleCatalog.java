@@ -72,6 +72,9 @@ public final class FoodPotionRuleCatalog {
         new Template(233, "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-233-c16-addrecipe1-639e31040566f1e1", "gt6modern:potion_waterbreathing_long_lingering", 750, "gt6modern:potion_waterbreathing_lingering", 750, 48),
         new Template(234, "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-234-c16-addrecipe1-4460f5af59f911d9", "gt6modern:potion_invisibility_long_lingering", 750, "gt6modern:potion_invisibility_lingering", 750, 48)
     );
+    /** Members already provided by the reviewed glowstone-empower batch (D221). */
+    private static final java.util.Set<String> REVIEWED_GLOWSTONE_MATERIALS =
+        java.util.Set.of("gt6modern:glowstone", "gt6modern:gloomstone");
     private static final Map<RecipeId, FoodRecipeSource> SOURCES = new java.util.LinkedHashMap<>();
     private static final List<UniversalProcessingRecipe> RECIPES = build();
 
@@ -87,6 +90,8 @@ public final class FoodPotionRuleCatalog {
         String[] forms = {"dust", "dust_small", "dust_tiny"};
         long[] counts = {1, 4, 9};
         for (var member : RuleMaterialProfiles.members("Glowstone")) {
+            // D221: the reviewed glowstone-empower batch owns glowstone/gloomstone rows.
+            if (REVIEWED_GLOWSTONE_MATERIALS.contains(member.materialId().toString())) continue;
             for (int form = 0; form < forms.length; form++) {
                 var input = FoodMaterialItems.resolve(member.materialId(), forms[form], counts[form]);
                 if (input.isEmpty()) continue; // Source tStack != null availability check.
