@@ -2,6 +2,7 @@
 package org.gt6modern.neoforge.block;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
@@ -14,9 +15,11 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import org.gt6modern.core.Gt6ModernCore;
 import org.gt6modern.core.bee.BumbleItemState;
@@ -63,6 +66,7 @@ public final class BumblelyzerBlockEntity extends BlockEntity implements MenuPro
     private static final String PENDING = "pending";
 
     private final int tier;
+    private final Direction facing;
     private final ItemStackHandler inventory = new ItemStackHandler(SLOT_COUNT) {
         @Override protected void onContentsChanged(int slot) {
             setChanged();
@@ -80,6 +84,9 @@ public final class BumblelyzerBlockEntity extends BlockEntity implements MenuPro
         super(Gt6BlockEntities.BUMBLELYZER.get(), pos, state);
         this.tier = state.getBlock() instanceof BumblelyzerBlock block
             ? block.tier() : 1;
+        this.facing = state.hasProperty(HorizontalDirectionalBlock.FACING)
+            ? state.getValue(HorizontalDirectionalBlock.FACING)
+            : HorizontalMachineFacing.DEFAULT_FACING;
         long maximumInput = maximumInputUnits(this.tier);
         this.energyBuffer = new PacketEnergyBuffer(
             energyFamily(), 1, maximumInput, maximumInput,
@@ -121,6 +128,40 @@ public final class BumblelyzerBlockEntity extends BlockEntity implements MenuPro
 
     public PacketEnergyCapabilityAdapter nativeEnergyHandler() {
         return nativeEnergyHandler;
+    }
+
+    /**
+     * Sided item automation view (legacy Loader_MultiTileEntities.java:1608): inserts on
+     * UP or the machine's LEFT (facing clockwise) reach the two input slots only; extracts
+     * on DOWN or RIGHT (facing counter-clockwise) reach the output slot only. Other faces
+     * expose no item capability; an unsided query keeps the raw inventory.
+     */
+    public IItemHandler itemHandler(Direction side) {
+        if (side == null) return inventory;
+        if (BumblelyzerSideAccess.isItemInputSide(facing, side)) {
+            return BumblelyzerSideAccess.inputView(inventory, SLOT_OUTPUT);
+        }
+        if (BumblelyzerSideAccess.isItemOutputSide(facing, side)) {
+            return BumblelyzerSideAccess.outputView(inventory, SLOT_OUTPUT);
+        }
+        return null;
+    }
+
+    /**
+     * Sided honey/honeydew tank view (legacy {@code NBT_TANK_SIDE_IN = SBIT_U|SBIT_D}):
+     * fillable on UP/DOWN only; the input tank never drains through automation.
+     */
+    public IFluidHandler fluidHandler(Direction side) {
+        if (side == null) return tank;
+        return BumblelyzerSideAccess.isTankInputSide(side)
+            ? BumblelyzerSideAccess.fillOnly(tank) : null;
+    }
+
+    /** Energy is accepted only from the machine's BACK face (legacy {@code SBIT_B}). */
+    public PacketEnergyCapabilityAdapter energyHandler(Direction side) {
+        if (side == null) return nativeEnergyHandler;
+        return BumblelyzerSideAccess.isEnergyInputSide(facing, side)
+            ? nativeEnergyHandler : null;
     }
 
     public HoneyTank tank() {

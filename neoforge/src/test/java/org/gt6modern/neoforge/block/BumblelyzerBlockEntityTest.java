@@ -3,12 +3,15 @@ package org.gt6modern.neoforge.block;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -16,6 +19,8 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import org.gt6modern.core.Gt6ModernCore;
@@ -45,6 +50,12 @@ class BumblelyzerBlockEntityTest {
     private static BumblelyzerBlockEntity analyzer(int tier) {
         return new BumblelyzerBlockEntity(BlockPos.ZERO,
             Gt6Blocks.BUMBLELYZERS.get(tier - 1).get().defaultBlockState());
+    }
+
+    private static BumblelyzerBlockEntity analyzerFacing(int tier, Direction facing) {
+        return new BumblelyzerBlockEntity(BlockPos.ZERO,
+            Gt6Blocks.BUMBLELYZERS.get(tier - 1).get().defaultBlockState()
+                .setValue(HorizontalDirectionalBlock.FACING, facing));
     }
 
     private static ItemStack bee(boolean scanned) {
@@ -280,5 +291,83 @@ class BumblelyzerBlockEntityTest {
         restored.tickMachine(null);
         assertTrue(restored.inventory().getStackInSlot(BumblelyzerBlockEntity.SLOT_OUTPUT).isEmpty(),
             "an incomplete-species pending output is dropped, not published");
+    }
+
+    @Test
+    void automationItemSidesFollowLegacyRelativeTable() {
+        BumblelyzerBlockEntity north = analyzer(1); // default facing NORTH
+        for (Direction side : new Direction[] {Direction.UP, Direction.EAST}) {
+            var handler = north.itemHandler(side);
+            assertNotNull(handler, "input side " + side);
+            assertEquals(2, handler.getSlots());
+            assertTrue(handler.insertItem(0, new ItemStack(Items.COBBLESTONE, 2), false).isEmpty());
+            assertEquals(2, north.inventory().getStackInSlot(BumblelyzerBlockEntity.SLOT_BEE).getCount());
+            assertTrue(handler.extractItem(0, 1, false).isEmpty(),
+                "legacy canExtractItem2 refuses input slots");
+            assertTrue(handler.insertItem(1, new ItemStack(Items.PAPER, 3), false).isEmpty());
+            assertEquals(3, north.inventory().getStackInSlot(BumblelyzerBlockEntity.SLOT_PLATE).getCount());
+            north.inventory().setStackInSlot(BumblelyzerBlockEntity.SLOT_BEE, ItemStack.EMPTY);
+            north.inventory().setStackInSlot(BumblelyzerBlockEntity.SLOT_PLATE, ItemStack.EMPTY);
+        }
+        north.inventory().setStackInSlot(BumblelyzerBlockEntity.SLOT_OUTPUT,
+            new ItemStack(Items.DIAMOND, 3));
+        for (Direction side : new Direction[] {Direction.DOWN, Direction.WEST}) {
+            var handler = north.itemHandler(side);
+            assertNotNull(handler, "output side " + side);
+            assertEquals(1, handler.getSlots());
+            assertTrue(handler.getStackInSlot(0).is(Items.DIAMOND));
+            assertEquals(1, handler.insertItem(0, new ItemStack(Items.DIAMOND, 1), false).getCount(),
+                "legacy canInsertItem2 refuses the output slot");
+            assertEquals(3, handler.extractItem(0, 3, true).getCount());
+        }
+        assertEquals(3, north.itemHandler(Direction.DOWN).extractItem(0, 3, false).getCount());
+        assertTrue(north.inventory().getStackInSlot(BumblelyzerBlockEntity.SLOT_OUTPUT).isEmpty());
+        assertNull(north.itemHandler(Direction.NORTH), "FRONT exposes no item access");
+        assertNull(north.itemHandler(Direction.SOUTH), "BACK exposes no item access");
+        assertSame(north.inventory(), north.itemHandler(null));
+
+        // Rotate the machine: LEFT becomes SOUTH and RIGHT becomes NORTH for an east-facing body.
+        BumblelyzerBlockEntity east = analyzerFacing(1, Direction.EAST);
+        assertNotNull(east.itemHandler(Direction.UP));
+        assertNotNull(east.itemHandler(Direction.SOUTH));
+        assertNull(east.itemHandler(Direction.EAST));
+        assertNotNull(east.itemHandler(Direction.DOWN));
+        assertNotNull(east.itemHandler(Direction.NORTH));
+        assertNull(east.itemHandler(Direction.WEST));
+    }
+
+    @Test
+    void tankFillsOnlyOnVerticalSidesAndNeverDrains() {
+        BumblelyzerBlockEntity analyzer = analyzer(1);
+        var honey = new FluidStack(Gt6Fluids.source(FluidId.gt6Modern("honey")).get(), 100);
+        assertNull(analyzer.fluidHandler(Direction.NORTH));
+        assertNull(analyzer.fluidHandler(Direction.EAST));
+        assertNull(analyzer.fluidHandler(Direction.WEST));
+        assertNull(analyzer.fluidHandler(Direction.SOUTH));
+        for (Direction side : new Direction[] {Direction.UP, Direction.DOWN}) {
+            var handler = analyzer.fluidHandler(side);
+            assertNotNull(handler, "tank side " + side);
+            assertEquals(1, handler.getTanks());
+            assertTrue(handler.drain(1, IFluidHandler.FluidAction.SIMULATE).isEmpty());
+            assertEquals(100, handler.fill(honey, IFluidHandler.FluidAction.EXECUTE));
+            assertTrue(handler.drain(1000, IFluidHandler.FluidAction.EXECUTE).isEmpty(),
+                "the input tank never drains through automation");
+        }
+        assertSame(analyzer.tank(), analyzer.fluidHandler(null));
+        assertEquals(200, analyzer.tank().drain(200, IFluidHandler.FluidAction.EXECUTE).getAmount());
+    }
+
+    @Test
+    void energyAcceptedOnlyFromTheBackFace() {
+        BumblelyzerBlockEntity north = analyzer(1);
+        assertSame(north.nativeEnergyHandler(), north.energyHandler(Direction.SOUTH));
+        for (Direction side : new Direction[] {Direction.UP, Direction.DOWN, Direction.NORTH,
+                Direction.EAST, Direction.WEST}) {
+            assertNull(north.energyHandler(side), "energy face " + side);
+        }
+        assertSame(north.nativeEnergyHandler(), north.energyHandler(null));
+        BumblelyzerBlockEntity west = analyzerFacing(1, Direction.WEST);
+        assertSame(west.nativeEnergyHandler(), west.energyHandler(Direction.EAST));
+        assertNull(west.energyHandler(Direction.WEST));
     }
 }
