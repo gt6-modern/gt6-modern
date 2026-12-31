@@ -17,6 +17,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import org.gt6modern.core.energy.CompleteEnergyCatalog;
@@ -289,6 +290,16 @@ public final class BasicProcessingMachineRuntime {
     /** Actual-item universal production entry; legacy overloads retain their existing contracts. */
     public BasicProcessingTickResult tick(org.gt6modern.core.recipe.UniversalRecipeIndex recipes,
             HolderLookup.Provider registries) {
+        return tickUniversal(recipes,registries,null);
+    }
+
+    BasicProcessingTickResult tick(org.gt6modern.core.recipe.UniversalRecipeIndex recipes, Level level) {
+        Objects.requireNonNull(level);
+        return tickUniversal(recipes,level.registryAccess(),level);
+    }
+
+    private BasicProcessingTickResult tickUniversal(org.gt6modern.core.recipe.UniversalRecipeIndex recipes,
+            HolderLookup.Provider registries, Level level) {
         Objects.requireNonNull(recipes);
         Objects.requireNonNull(registries);
         if (hasLvAutocrafterPaperSlot()) lvAutocrafterRegistries = registries;
@@ -297,7 +308,7 @@ public final class BasicProcessingMachineRuntime {
                 .filter(item -> recipes.containsInput(config.recipeMapId(),item)).isPresent());
         var before=processing.state();
         long energyBefore=energyBuffer.storedUnits();
-        if(before.phase()==ProcessingPhase.IDLE && !stopped && canStartNewPlan()) tryStartUniversal(recipes,registries);
+        if(before.phase()==ProcessingPhase.IDLE && !stopped && canStartNewPlan()) tryStartUniversal(recipes,registries,level);
         var active=processing.state();
         if(active.phase()==ProcessingPhase.IDLE) return processing.tick(false,true);
         var planned=UniversalProcessingInventory.outputs(inventory,universalPending,registries);
@@ -317,7 +328,7 @@ public final class BasicProcessingMachineRuntime {
     }
 
     private void tryStartUniversal(org.gt6modern.core.recipe.UniversalRecipeIndex recipes,
-            HolderLookup.Provider registries) {
+            HolderLookup.Provider registries, Level level) {
         var actualInputs=UniversalProcessingInventory.inputs(inventory);
         int selector = effectiveSelector(actualInputs::get);
         if (selector == INVALID_PHYSICAL_SELECTOR) return;
@@ -330,10 +341,21 @@ public final class BasicProcessingMachineRuntime {
         var availableFluids=fluids.semanticInputs();
         var matched=recipes.findMachineDriven(config.recipeMapId(),selector,items,availableFluids,
             config.timeUnit()?Long.MAX_VALUE:config.maximumInputUnits());
-        if(matched.isEmpty()) return;
-        var recipe=matched.orElseThrow().recipe();
+        boolean dynamic=false;
+        org.gt6modern.core.recipe.UniversalProcessingRecipe recipe;
+        if(matched.isPresent()) {
+            recipe=matched.orElseThrow().recipe();
+        } else {
+            if(!hasLvAutocrafterPaperSlot() || level==null || level.isClientSide()) return;
+            var candidate=LvAutocrafterPaperRecipeResolver.resolve(level,lvAutocrafterPaper.getStackInSlot(0),actualInputs,universalAdapter);
+            if(candidate.isEmpty()) return;
+            recipe=candidate.orElseThrow().recipe();
+            items=candidate.orElseThrow().exactInputs();
+            dynamic=true;
+        }
         if(recipe.flags().needsEmptyOutput() && (!inventory.outputsEmpty()||!fluids.outputsEmpty())) return;
         int maximum=org.gt6modern.core.machine.UniversalProcessingPlanner.maximumBatchMachineDriven(config,recipe,items,availableFluids);
+        if(dynamic) maximum=Math.min(maximum,1);
         for(int batch=maximum;batch>=1;batch--) {
             var allocation=org.gt6modern.core.machine.UniversalProcessingPlanner.matchBatch(recipe,items,availableFluids,batch).orElseThrow();
             var remainders=UniversalProcessingInventory.remainders(recipe,allocation.itemAllocations(),actualInputs,registries);
