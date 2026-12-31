@@ -154,7 +154,9 @@ public final class BumbliaryBlockEntity extends BlockEntity implements MenuProvi
             target instanceof Player);
         BumbleCombat.Attack attack = BumbleCombat.attack(royal.meta(), flags);
         if (!attack.applies()) return false;
-        target.hurt(BumbleDamage.source(level), attack.damage());
+        // Legacy bumbleAttack returns the attackEntityFrom result and ignites only when
+        // the hit actually lands (MultiItemBumbles.java:453).
+        if (!target.hurt(BumbleDamage.source(level), attack.damage())) return false;
         if (attack.fireTicks() > 0) {
             target.igniteForSeconds(attack.fireTicks() / 20.0F);
         }
