@@ -1,0 +1,45 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "C": {
+      "ingredient": {
+        "tag": "gt6modern:circuit1"
+      }
+    },
+    "L": {
+      "ingredient": {
+        "item": "gt6modern:standalone_multi_item_technological_11008"
+      }
+    },
+    "M": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:steel_galvanized"
+        },
+        "items": "gt6modern:form_casing_machine"
+      }
+    },
+    "W": {
+      "ingredient": {
+        "item": "gt6modern:transport/electric_cable/28066"
+      }
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    " L ",
+    " W ",
+    "CMC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:machine/laser_chain/10101"
+  },
+  "source": {
+    "legacyLines": "930",
+    "legacyPath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
+    "legacySymbol": "MultiTileEntityLaserElectric",
+    "sourceEntryKey": "source/src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java#L930#MultiTileEntityLaserElectric@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}
