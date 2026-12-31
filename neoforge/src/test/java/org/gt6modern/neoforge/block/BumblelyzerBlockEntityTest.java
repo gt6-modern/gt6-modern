@@ -216,4 +216,33 @@ class BumblelyzerBlockEntityTest {
         assertFalse(output.isEmpty(), "restored countdown completes on the persisted tick");
         assertEquals(Boolean.TRUE, output.get(Gt6DataComponents.BUMBLE_SCANNED.get()));
     }
+
+    @Test
+    void corruptPendingOutputFailsClosedInsteadOfThrowing() {
+        BumblelyzerBlockEntity analyzer = analyzer(1);
+        analyzer.inventory().setStackInSlot(BumblelyzerBlockEntity.SLOT_BEE, bee(false));
+        analyzer.inventory().setStackInSlot(BumblelyzerBlockEntity.SLOT_PLATE, plate());
+        analyzer.tank().fill(
+            new FluidStack(Gt6Fluids.source(FluidId.gt6Modern("honey")).get(), 1000),
+            IFluidHandler.FluidAction.EXECUTE);
+        charge(analyzer, 1024);
+        analyzer.tickMachine(null);
+        analyzer.tickMachine(null);
+
+        HolderLookup.Provider registries = registries();
+        CompoundTag saved = new CompoundTag();
+        analyzer.saveAdditional(saved, registries);
+        CompoundTag pending = saved.getCompound("gt6modern_bumblelyzer").getCompound("pending");
+        // Corrupt the pending output with a non-bee stack: the semantic conversion must
+        // refuse it rather than cast a generic Item to BumbleBeeItem.
+        pending.put("output",
+            new ItemStack(net.minecraft.world.item.Items.STONE).save(registries));
+
+        BumblelyzerBlockEntity restored = analyzer(1);
+        restored.loadAdditional(saved, registries);
+        restored.tickMachine(null);
+        restored.tickMachine(null);
+        assertTrue(restored.inventory().getStackInSlot(BumblelyzerBlockEntity.SLOT_OUTPUT).isEmpty(),
+            "a corrupt pending output is dropped, not published");
+    }
 }
