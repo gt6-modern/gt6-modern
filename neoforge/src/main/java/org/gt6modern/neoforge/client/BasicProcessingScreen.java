@@ -32,6 +32,8 @@ public final class BasicProcessingScreen extends AbstractContainerScreen<BasicPr
     @Override protected void renderLabels(GuiGraphics graphics,int mouseX,int mouseY){
         super.renderLabels(graphics,mouseX,mouseY);
         label(graphics,"inputs",8,22);label(graphics,"outputs",180,22);
+        if(menu.blueprintSlotIndex()>=0)graphics.drawString(font,
+            Component.translatable("item.gt6modern.standalone_multi_item_random_tools_7011"),123,22,0x404040,false);
         label(graphics,"fluid_inputs",8,72);label(graphics,"fluid_outputs",120,72);
         graphics.drawString(font,Component.translatable("gui.gt6modern.machine.progress",menu.progressTicks(),menu.durationTicks()),8,106,0x404040,false);
         graphics.drawString(font,Component.translatable("gui.gt6modern.basic_processing.energy",menu.storedEnergy(),menu.energySymbol()),8,117,0x404040,false);
