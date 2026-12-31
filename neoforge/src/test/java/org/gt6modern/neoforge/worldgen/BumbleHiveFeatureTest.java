@@ -81,6 +81,36 @@ class BumbleHiveFeatureTest {
         assertTrue(BumbleHiveFeature.biomeCategories(tag -> false).isEmpty());
     }
 
+    @Test
+    void caveHostsFollowLegacyWdStoneIncludingGtStoneLayers() {
+        assertTrue(BumbleHiveFeature.isCaveHost(Blocks.STONE.defaultBlockState()));
+        assertTrue(BumbleHiveFeature.isCaveHost(Blocks.OBSIDIAN.defaultBlockState()));
+        assertFalse(BumbleHiveFeature.isCaveHost(Blocks.GRANITE.defaultBlockState()),
+            "legacy stoneToNormalOres only contains vanilla stone meta 0");
+        assertFalse(BumbleHiveFeature.isCaveHost(Blocks.DIRT.defaultBlockState()));
+        var layer = org.gt6modern.neoforge.registration.Gt6Blocks.stoneLayerBlocks()
+            .values().iterator().next().get();
+        assertTrue(BumbleHiveFeature.isCaveHost(layer.defaultBlockState()),
+            "legacy BlocksGT.stones are WD.stone hosts");
+    }
+
+    @Test
+    void dayNightGenesSplitByDimensionLikeLegacyPlaceHive() {
+        var desert = BumbleHiveFeature.dayNightGenes(true, true, true);
+        assertFalse(desert.dayActive());
+        assertTrue(desert.nightActive());
+        var plains = BumbleHiveFeature.dayNightGenes(true, false, false);
+        assertTrue(plains.dayActive());
+        assertFalse(plains.nightActive());
+        var nether = BumbleHiveFeature.dayNightGenes(false, false, true);
+        assertFalse(nether.dayActive(),
+            "non-Overworld uses the world clock, not the biome hotDry split");
+        assertTrue(nether.nightActive());
+        var end = BumbleHiveFeature.dayNightGenes(false, true, false);
+        assertTrue(end.dayActive());
+        assertFalse(end.nightActive());
+    }
+
     @BeforeAll
     static void bindWaterFluidTag() {
         // The unit-test registry has no datapack tag binding (same pattern as
@@ -146,4 +176,3 @@ class BumbleHiveFeatureTest {
     }
 
 }
-
