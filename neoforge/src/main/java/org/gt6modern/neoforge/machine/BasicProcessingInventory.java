@@ -8,6 +8,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.function.Function;
+import java.util.function.Predicate;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
@@ -25,6 +26,9 @@ public final class BasicProcessingInventory extends ItemStackHandler {
     private final Function<MaterialFormStack, ItemStack> outputAdapter;
     private final Runnable changeListener;
     private java.util.function.Predicate<ItemStack> universalAdmission;
+    private static final int LV_AUTOCRAFTER_SOURCE_INPUTS = 9;
+    private Predicate<ItemStack> lvAutocrafterGuiAdmission;
+    private Predicate<ItemStack> lvAutocrafterPaperAdmission;
     private final IItemHandler inputView = new RegionView(0, INPUT_SLOTS, true, false);
     private final IItemHandler outputView = new RegionView(OUTPUT_START, OUTPUT_SLOTS, false, true);
 
@@ -57,8 +61,29 @@ public final class BasicProcessingInventory extends ItemStackHandler {
 
     @Override
     public boolean isItemValid(int slot, ItemStack stack) {
-        return slot >= 0 && slot < INPUT_SLOTS && (universalAdmission == null
-            ? inputAdapter.apply(stack).isPresent() : universalAdmission.test(stack));
+        if (slot < 0 || slot >= INPUT_SLOTS) return false;
+        return lvAutocrafterSourceSlot(slot) ? lvAutocrafterGuiAdmission.test(stack) : priorAdmission(stack);
+    }
+
+    // Legacy normal slots accept ordinary items; external ports retain their own recipe admission.
+    void bindLvAutocrafterAdmission(Predicate<ItemStack> guiAdmission, Predicate<ItemStack> paperAdmission) {
+        lvAutocrafterGuiAdmission = Objects.requireNonNull(guiAdmission);
+        lvAutocrafterPaperAdmission = Objects.requireNonNull(paperAdmission);
+    }
+
+    private boolean lvAutocrafterSourceSlot(int slot) {
+        return lvAutocrafterGuiAdmission != null && slot >= 0 && slot < LV_AUTOCRAFTER_SOURCE_INPUTS;
+    }
+
+    private boolean priorAdmission(ItemStack stack) {
+        return universalAdmission == null ? inputAdapter.apply(stack).isPresent() : universalAdmission.test(stack);
+    }
+
+    private boolean externalAdmission(int slot, ItemStack stack) {
+        return lvAutocrafterSourceSlot(slot)
+            ? lvAutocrafterGuiAdmission.test(stack)
+                && (lvAutocrafterPaperAdmission.test(stack) || priorAdmission(stack))
+            : isItemValid(slot, stack);
     }
 
     void bindUniversalAdmission(java.util.function.Predicate<ItemStack> admission) {
@@ -197,9 +222,10 @@ public final class BasicProcessingInventory extends ItemStackHandler {
 
         @Override
         public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-            return allowInsert
-                ? BasicProcessingInventory.this.insertItem(absolute(slot), stack, simulate)
-                : stack;
+            if (!allowInsert) return stack;
+            int index = absolute(slot);
+            if (lvAutocrafterSourceSlot(index) && !externalAdmission(index, stack)) return stack;
+            return BasicProcessingInventory.this.insertItem(index, stack, simulate);
         }
 
         @Override
@@ -216,7 +242,7 @@ public final class BasicProcessingInventory extends ItemStackHandler {
 
         @Override
         public boolean isItemValid(int slot, ItemStack stack) {
-            return allowInsert && BasicProcessingInventory.this.isItemValid(absolute(slot), stack);
+            return allowInsert && externalAdmission(absolute(slot), stack);
         }
 
         private int absolute(int slot) {

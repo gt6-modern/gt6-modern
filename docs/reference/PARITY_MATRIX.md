@@ -1566,3 +1566,7 @@ Actual supplied Motor10021–25 with real independent signed Mixer20181–84/84 
 ### B03 Electric CO2 Laser10101–05 paid subminimum EU source runtime
 
 **PASS bounded** on exact product a252693b/tree aa0e3146: [report](../evidence/reports/B03-ELECTRIC-CO2-LASER-PAID-RUNTIME-2026-12-31.md), five historical RED now actual native PASS markers; ten genuine paid calibration controls; cold/existing-buffer subminimum consumed1/no credit; actual nominal FRONT LU16/64/256/1024/4096, lateral/retained/no-sink/repeat0. Focus30 and exact full6790/1353 XML all0, forced verifier/build/dual CRC. Independent current-main integration remains separate. Supplied host/cell, not earned-host operating proof; upstream emitter, B04, Absorber acquisition, MP01 and whole B03 not claimed.
+
+### B02 LV20341 ordinary ingredient GUI versus live paper external admission
+
+**PASS bounded** on exact `39e95fb61` tree `77edd8ea0`: [report](../evidence/reports/B02-LV-AUTOCRAFTER-ORDINARY-INGREDIENT-ADMISSION-2026-12-31.md), genuine physical source paper, 9/9 GUI accepts and returns exact owned ingredient, absent/mismatch external rejected, live valid match external accepted/recovered, removal immediately rejects; paper and outputs unchanged, target energy0. Actual native2 and focus42, full6794/1355 XML and build/dual CRC all0. Dynamic recipe execution/extraction, other tiers/USB/B04 and MP01/whole B02 separate; current-main integration verified separately before merge.
