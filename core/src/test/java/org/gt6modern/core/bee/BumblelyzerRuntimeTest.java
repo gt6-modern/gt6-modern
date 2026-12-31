@@ -72,9 +72,11 @@ final class BumblelyzerRuntimeTest {
             assertEquals(BumblelyzerRuntime.TickEvent.RUNNING, runtime.tick(true));
         }
         assertEquals(1, runtime.remainingTicks());
-        assertEquals(BumblelyzerRuntime.TickEvent.IDLE, runtime.tick(true));
+        assertEquals(BumblelyzerRuntime.TickEvent.COMPLETED, runtime.tick(true));
         assertTrue(runtime.idle(), "completed job resets the runtime");
         assertNull(runtime.activePlan());
+        assertEquals(BumblelyzerRuntime.TickEvent.IDLE, runtime.tick(true),
+            "COMPLETED fires exactly once");
     }
 
     @Test
@@ -92,8 +94,9 @@ final class BumblelyzerRuntimeTest {
         BumblelyzerRuntime runtime = new BumblelyzerRuntime();
         BumblelyzerRuntime.StartPlan plan = runtime.tryStart(bee(true), 0, 0).orElseThrow();
         runtime.begin(plan);
-        assertEquals(BumblelyzerRuntime.TickEvent.IDLE, runtime.tick(true));
+        assertEquals(BumblelyzerRuntime.TickEvent.COMPLETED, runtime.tick(true));
         assertTrue(runtime.idle());
+        assertEquals(BumblelyzerRuntime.TickEvent.IDLE, runtime.tick(true));
         assertEquals(bee(true), plan.output(), "pass-through output equals the input");
     }
 }
