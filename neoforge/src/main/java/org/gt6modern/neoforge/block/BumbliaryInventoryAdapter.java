@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.neoforge.block;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.random.RandomGenerator;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.items.ItemStackHandler;
@@ -73,10 +75,15 @@ public final class BumbliaryInventoryAdapter {
     /**
      * Writes the semantic inventory back over the handler. Slots holding a stack this
      * adapter cannot represent (a non-bee item in a bee slot, a non-comb item in a comb
-     * slot) are left untouched so an inserted item is never rewritten into a dead bee or
-     * silently deleted on the next tick.
+     * slot) are left untouched, and the model's entries are placed into the remaining
+     * slots of their group: a foreign stack neither rewrites itself into a dead bee nor
+     * swallows a model entry the logic placed in its index. Entries that fit in no free
+     * slot of their group (foreign stacks can take capacity the model still counts as
+     * available) are returned instead of being dropped.
+     *
+     * @return stacks that fit in no free slot; the caller decides where they go
      */
-    public void write(BumbliaryInventory inv) {
+    public List<ItemStack> write(BumbliaryInventory inv) {
         boolean[] foreign = new boolean[BumbliaryInventory.SLOT_COUNT];
         for (int slot = 0; slot < BumbliaryInventory.SLOT_COUNT; slot++) {
             foreign[slot] = isForeign(slot, handler.getStackInSlot(slot));
@@ -84,30 +91,72 @@ public final class BumbliaryInventoryAdapter {
                 handler.setStackInSlot(slot, ItemStack.EMPTY);
             }
         }
-        if (inv.royal() != null && !foreign[BumbliaryInventory.SLOT_ROYAL]) {
-            handler.setStackInSlot(BumbliaryInventory.SLOT_ROYAL, stack(inv.royal(), 1));
-        }
-        writeBeeStacks(inv.dedicatedDrone(), new int[] {BumbliaryInventory.SLOT_DRONE}, foreign);
-        writeBeeStacks(inv.droneSlots(), BumbliaryInventory.DRONE_SLOTS, foreign);
-        writeBeeStacks(inv.deadSlots(), BumbliaryInventory.DEAD_SLOTS, foreign);
-        for (int i = 0; i < inv.combSlots().size(); i++) {
-            var stack = inv.combSlots().get(i);
-            int slot = BumbliaryInventory.COMB_SLOTS[i];
-            if (stack != null && !foreign[slot]) {
-                handler.setStackInSlot(slot,
-                    new ItemStack(Gt6BumbleCombs.item(stack.comb()), stack.count()));
+        List<ItemStack> overflow = new ArrayList<>(0);
+        if (inv.royal() != null) {
+            if (foreign[BumbliaryInventory.SLOT_ROYAL]) {
+                overflow.add(stack(inv.royal(), 1));
+            } else {
+                handler.setStackInSlot(BumbliaryInventory.SLOT_ROYAL, stack(inv.royal(), 1));
             }
         }
+        boolean[] used = new boolean[BumbliaryInventory.SLOT_COUNT];
+        var dedicated = inv.dedicatedDrone().get(0);
+        if (dedicated != null) {
+            if (!foreign[BumbliaryInventory.SLOT_DRONE]) {
+                used[BumbliaryInventory.SLOT_DRONE] = true;
+                handler.setStackInSlot(BumbliaryInventory.SLOT_DRONE,
+                    stack(dedicated.bee(), dedicated.count()));
+            } else {
+                // The dedicated slot is blocked: keep the drone in the machine in a free
+                // general drone slot rather than discarding it.
+                writeBeeEntry(dedicated, BumbliaryInventory.DRONE_SLOTS, foreign, used, overflow);
+            }
+        }
+        writeBeeStacks(inv.droneSlots(), BumbliaryInventory.DRONE_SLOTS, foreign, used, overflow);
+        writeBeeStacks(inv.deadSlots(), BumbliaryInventory.DEAD_SLOTS, foreign, used, overflow);
+        writeCombs(inv.combSlots(), foreign, used, overflow);
+        return overflow;
     }
 
     private void writeBeeStacks(java.util.List<BumbliaryInventory.BeeStack> stacks, int[] slots,
-            boolean[] foreign) {
-        for (int i = 0; i < slots.length && i < stacks.size(); i++) {
-            var stack = stacks.get(i);
-            if (stack != null && !foreign[slots[i]]) {
-                handler.setStackInSlot(slots[i], stack(stack.bee(), stack.count()));
-            }
+            boolean[] foreign, boolean[] used, List<ItemStack> overflow) {
+        for (var entry : stacks) {
+            if (entry != null) writeBeeEntry(entry, slots, foreign, used, overflow);
         }
+    }
+
+    private void writeBeeEntry(BumbliaryInventory.BeeStack entry, int[] slots,
+            boolean[] foreign, boolean[] used, List<ItemStack> overflow) {
+        int target = freeSlot(slots, foreign, used);
+        if (target < 0) {
+            overflow.add(stack(entry.bee(), entry.count()));
+            return;
+        }
+        used[target] = true;
+        handler.setStackInSlot(target, stack(entry.bee(), entry.count()));
+    }
+
+    private void writeCombs(java.util.List<BumbliaryInventory.CombStack> stacks,
+            boolean[] foreign, boolean[] used, List<ItemStack> overflow) {
+        for (var entry : stacks) {
+            if (entry == null) continue;
+            int target = freeSlot(BumbliaryInventory.COMB_SLOTS, foreign, used);
+            if (target < 0) {
+                overflow.add(new ItemStack(Gt6BumbleCombs.item(entry.comb()), entry.count()));
+                continue;
+            }
+            used[target] = true;
+            handler.setStackInSlot(target,
+                new ItemStack(Gt6BumbleCombs.item(entry.comb()), entry.count()));
+        }
+    }
+
+    /** First slot of {@code slots} that is not foreign and not yet written. */
+    private static int freeSlot(int[] slots, boolean[] foreign, boolean[] used) {
+        for (int slot : slots) {
+            if (!foreign[slot] && !used[slot]) return slot;
+        }
+        return -1;
     }
 
     /** True when {@code slot} holds a non-empty stack this adapter's model cannot represent. */

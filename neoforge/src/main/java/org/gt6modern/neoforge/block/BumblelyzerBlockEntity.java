@@ -187,10 +187,17 @@ public final class BumblelyzerBlockEntity extends BlockEntity implements MenuPro
         setChanged();
     }
 
-    /** @return the bee's semantic state, or {@code null} when the stack is not a bee item. */
+    /**
+     * @return the bee's semantic state, or {@code null} when the stack is not a bee item
+     *     or carries a missing/unknown species id.
+     */
     private BumbleItemState semanticState(ItemStack beeStack) {
         if (!(beeStack.getItem() instanceof BumbleBeeItem beeItem)) return null;
         Integer speciesId = beeStack.get(Gt6DataComponents.BUMBLE_SPECIES.get());
+        if (speciesId == null
+            || !org.gt6modern.core.bee.BumbleSpeciesCatalog.exists(speciesId)) {
+            return null;
+        }
         Boolean scanned = beeStack.get(Gt6DataComponents.BUMBLE_SCANNED.get());
         return new BumbleItemState(speciesId, beeItem.caste(), scanned == Boolean.TRUE);
     }
