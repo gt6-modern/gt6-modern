@@ -140,6 +140,10 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) or [CONTRIBUTING.zh-CN.md](CONTRIBUTING.
 - **Commit hygiene.** Keep each commit focused and describe the affected component and behavior. Preserve human authors, co-authors, sign-offs, licenses and provenance. Omit tool prefixes, AI signatures and generated notices. Never sign for anyone else.
 - **Comments.** Explain constraints and trade-offs. Remove stale or redundant narration. Keep legacy references and explanations of intentional behavior differences.
 - **Redaction.** Inspect patch headers, text, logs, screenshots and attachments. Remove secrets, identifying details, private paths and internal addresses. Preserve relevant versions, reproduction steps and sanitized evidence.
+- **Directory layout.** Before adding or moving files, locate similar files and follow the same directory and naming conventions. Keep root files limited to project entry points, licenses and repository-wide configuration.
+  - Keep domain logic in `core/` and platform integration in `neoforge/`, with tests in each module. Keep `legacy-reference/` read-only. Follow [the docs map](docs/README.md) and include a `README.md` in every new directory under `docs/`.
+  - Create subdirectories within the agreed scope only for distinct purposes. Avoid parallel trees, redundant nesting and personal or AI workspaces. Before creating a top-level directory, including a hidden one, explain its purpose and why existing paths do not fit. Wait for explicit maintainer approval.
+  - After moving or renaming files or directories, search for the old paths. Update and verify affected imports, Gradle tasks, resource IDs, manifests and documentation. Report layout changes in the PR.
 
 Fix issues introduced by the task, inspect the result and rerun affected checks after revisions. Report actual results, skipped checks and unresolved findings. In a review-only task, report findings without editing. Self-review does not replace independent review or authorize publication.
 

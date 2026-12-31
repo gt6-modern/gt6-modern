@@ -2,6 +2,7 @@
 
 <!-- Review the full diff and attachments against AGENTS.md before requesting review.
      If you use AI, have it check and fix its own changes first. Recheck revisions.
+     Explain placement changes. For new top-level directories, give the rationale and maintainer approval. For moves or renames, report how you checked references to the old paths.
      Credit human authors, omit AI signatures and redact private data.
      Link the issue or discussion if applicable. Report remaining gaps below. -->
 
@@ -10,7 +11,7 @@
 ## Scope / package
 
 - Package row: <!-- e.g. B04; or "docs-only" / "governance" -->
-- Related issues / reports: <!-- e.g. docs/archive/reports/... -->
+- Related issues / reports: <!-- Link current authorized reports in docs/evidence/reports/ or cite frozen history in docs/archive/. -->
 - Architecture note (required for code): legacy invariants found, what belongs in `core`, what belongs in `neoforge`, intentional differences.
 
 ## Verification evidence
