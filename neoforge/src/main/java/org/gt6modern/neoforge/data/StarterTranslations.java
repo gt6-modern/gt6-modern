@@ -33,6 +33,7 @@ public final class StarterTranslations {
         StarterInterfaceTranslations.addBasicProcessingUi(translations, locale);
         StarterInterfaceTranslations.addBuilderWandTranslations(translations, locale);
         StarterInterfaceTranslations.addBumbleBlockTranslations(translations, locale);
+        StarterInterfaceTranslations.addBumbleItemTooltipTranslations(translations, locale);
         StarterInterfaceTranslations.addProspectorTranslations(translations, locale);
         StarterBumbleTranslations.addBumbleTranslations(translations, locale);
         StarterBumbleTranslations.addBumbleSpeciesTranslations(translations, locale);
