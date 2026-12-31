@@ -74,7 +74,7 @@ class FoodItemTagBindingsTest {
         assertTrue(tags.getOrDefault(vanilla("carrot"), Set.of()).contains(oredict("crop_carrot")));
         assertTrue(tags.getOrDefault(vanilla("potato"), Set.of()).contains(oredict("crop_potato")));
         assertTrue(tags.getOrDefault(vanilla("cocoa_beans"), Set.of()).contains(oredict("crop_cocoa")));
-        assertTrue(tags.getOrDefault(vanilla("melon"), Set.of()).contains(oredict("crop_melon")));
+        assertTrue(tags.getOrDefault(vanilla("melon_slice"), Set.of()).contains(oredict("crop_melon")));
         assertTrue(tags.getOrDefault(vanilla("pumpkin"), Set.of()).contains(oredict("crop_pumpkin")));
         assertTrue(tags.getOrDefault(vanilla("wheat_seeds"), Set.of()).contains(oredict("seed_wheat")));
         assertTrue(tags.getOrDefault(vanilla("melon_seeds"), Set.of()).contains(oredict("seed_melon")));

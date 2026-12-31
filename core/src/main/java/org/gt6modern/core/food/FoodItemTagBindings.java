@@ -107,7 +107,9 @@ public final class FoodItemTagBindings {
             "legacy-reference/src/main/java/gregapi/load/LoaderItemList.java", 764),
         new Binding(NamespacedId.parse("minecraft:cocoa_beans"), NamespacedId.parse("gt6modern:legacy_oredict/crop_cocoa"),
             "legacy-reference/src/main/java/gregapi/load/LoaderItemList.java", 758),
-        new Binding(NamespacedId.parse("minecraft:melon"), NamespacedId.parse("gt6modern:legacy_oredict/crop_melon"),
+        // 1.7.10 Items.melon is the melon slice; the flattened item is minecraft:melon_slice
+        // (minecraft:melon is the melon block, legacy Blocks.melon_block).
+        new Binding(NamespacedId.parse("minecraft:melon_slice"), NamespacedId.parse("gt6modern:legacy_oredict/crop_melon"),
             "legacy-reference/src/main/java/gregapi/load/LoaderItemData.java", 147),
         new Binding(NamespacedId.parse("minecraft:pumpkin"), NamespacedId.parse("gt6modern:legacy_oredict/crop_pumpkin"),
             "legacy-reference/src/main/java/gregapi/load/LoaderItemData.java", 148),
