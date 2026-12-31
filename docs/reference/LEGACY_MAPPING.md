@@ -1848,7 +1848,7 @@ Pinned legacy `gregtech/loaders/c/Loader_Recipes_Crops.java`, `gregapi/load/Load
 `gregtech/tileentity/tools/MultiTileEntityBumbliary*.java`, `MultiTileEntityBumbleHive.java`, `WorldgenHives.java`:
 
 - **KEEP_LOGIC / TRANSLATE_MODEL** — `Loader_Recipes_Crops` helpers remain the runtime rule catalogs
-  (`FoodCropRuleCatalog` 122 definitions + 6 grains, `FoodCropExtractionFallbackRuleCatalog`, milling/packing/seed/
+  (`FoodCropRuleCatalog` 115 definition rows / 122 names + 6 grain rows / 7 names = 129 names, `FoodCropExtractionFallbackRuleCatalog`, milling/packing/seed/
   remaining-direct); ledger terminal registration is B00-owned. `LoaderOreDictReRegistrations.java:843` alias
   `cropCandleberry`→`cropCandle` is bound in `FoodItemTagBindings` (#1210); the nine vanilla crop/seed names are
   bound at `LoaderItemList.java:758/761/763/764` and `LoaderItemData.java:147-148/432-434` (#1202, 1.7.10
