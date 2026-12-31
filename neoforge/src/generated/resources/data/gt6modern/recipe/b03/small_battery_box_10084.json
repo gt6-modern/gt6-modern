@@ -1,0 +1,45 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "C": {
+      "ingredient": {
+        "item": "gt6modern:transport/electric_cable/29016"
+      }
+    },
+    "M": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:chromium"
+        },
+        "items": "gt6modern:form_casing_machine"
+      }
+    },
+    "W": {
+      "ingredient": {
+        "item": "gt6modern:transport/electric_wire/29000"
+      }
+    },
+    "X": {
+      "ingredient": {
+        "tag": "gt6modern:circuit4"
+      }
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "WCW",
+    "WCW",
+    "XMX"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:machine/battery_box/10084"
+  },
+  "source": {
+    "legacyLines": "894",
+    "legacyPath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
+    "legacySymbol": "MultiTileEntityBatteryBox",
+    "sourceEntryKey": "source/src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java#L894#MultiTileEntityBatteryBox@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}
