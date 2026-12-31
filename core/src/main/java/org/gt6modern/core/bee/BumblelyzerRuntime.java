@@ -43,7 +43,7 @@ public final class BumblelyzerRuntime {
         IDLE,
         /** The active job progressed (powered tick) or stalled (unpowered tick). */
         RUNNING,
-        /** The active job finished on this tick; the job is cleared ({@link #idle()} is true) and the caller publishes its own pending output. */
+        /** The active job finished on this tick; the job is cleared ({@link BumblelyzerRuntime#idle()} is true) and the caller publishes its own pending output. */
         COMPLETED
     }
 
@@ -55,7 +55,7 @@ public final class BumblelyzerRuntime {
         return plan == null;
     }
 
-    /** The currently active (or just-completed) plan; null while idle. */
+    /** The currently active plan; null while idle. */
     public StartPlan activePlan() {
         return plan;
     }
