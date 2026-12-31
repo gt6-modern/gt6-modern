@@ -74,6 +74,7 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
     private final boolean thermoelectricCooler;
     private final boolean electricDynamo;
     private final boolean electricLaserAbsorber;
+    private final boolean electricCo2Laser;
     private final boolean electricMotor;
     private final boolean electricTransformer;
     private final boolean transformerGearbox;
@@ -114,6 +115,7 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
         thermoelectricCooler = isThermoelectricCooler(entry);
         electricDynamo = isElectricDynamo(entry);
         electricLaserAbsorber = isElectricLaserAbsorber(entry);
+        electricCo2Laser = isElectricCo2Laser(entry);
         electricMotor = isElectricMotor(entry);
         electricTransformer = isElectricTransformer(entry);
         transformerGearbox = isTransformerGearbox(entry);
@@ -290,6 +292,11 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
     private static boolean isElectricLaserAbsorber(MachineCatalogEntry entry) {
         return entry.legacyClass().equals("MultiTileEntityLaserAbsorberElectric")
             && entry.legacyId() >= 10151 && entry.legacyId() <= 10155;
+    }
+
+    private static boolean isElectricCo2Laser(MachineCatalogEntry entry) {
+        return entry.legacyClass().equals("MultiTileEntityLaserElectric")
+            && entry.legacyId() >= 10101 && entry.legacyId() <= 10105;
     }
 
     /** Per-legacy registration tables (Loader_MultiTileEntities pinned 3703e403). */
@@ -507,6 +514,9 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
         // Exact electric laser absorber: source Base01Root consumes legal nonzero
         // subminimum LU offers without crediting the existing paid capacitor.
         if (electricLaserAbsorber && size < params.inRec() / 2) return new EnergyReception(amount, storage, false);
+        // Electric CO2 Laser inherits the same consumed-but-unstored subminimum contract,
+        // including when a valid earlier EU payment is already buffered.
+        if (electricCo2Laser && size < params.inRec() / 2) return new EnergyReception(amount, storage, false);
         // Source Base01Root consumes subminimum offers on a legal side without storing energy.
         if (electricTransformer && size < transformerMinimumInput()) return new EnergyReception(amount, storage, false);
         if (transformerGearbox && size < gearboxMinimumInput()) return new EnergyReception(amount, storage, false);
