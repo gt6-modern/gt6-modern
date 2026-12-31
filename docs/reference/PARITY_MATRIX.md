@@ -1562,3 +1562,11 @@ Actual supplied Motor10021–25 with real independent signed Mixer20181–84/84 
 ### B02 LV Electric Autocrafter20341 physical used-paper admission
 
 **PASS bounded** genuine used7011 special slot39/player40, actual cursor and shift/reopen retrieval, blank/wrong without debit, exact detached captured persistence and once-only physical removal. [Report](../evidence/reports/B02-LV-AUTOCRAFTER-BLUEPRINT-ADMISSION-2026-12-31.md); source table paid one owned log→two planks once, adjacent Mixer paid512/used512 one Eye dust once; focus65/native2 saved PASS and actual integrated full6794/1355 XML all zero, forced reviewed-content verification, 4877 PXL and dual JAR CRC. Ordinary oak ingredient REJECTED returned exact; autonomous crafting/processing/extraction NOT_TESTED, detached save not installed-world restart. Higher tiers/USB, B04/transport, other domains, MP01 and whole B02 remain separate.
+
+### B03 Electric CO2 Laser10101–05 paid subminimum EU source runtime
+
+**PASS bounded** on exact product a252693b/tree aa0e3146: [report](../evidence/reports/B03-ELECTRIC-CO2-LASER-PAID-RUNTIME-2026-12-31.md), five historical RED now actual native PASS markers; ten genuine paid calibration controls; cold/existing-buffer subminimum consumed1/no credit; actual nominal FRONT LU16/64/256/1024/4096, lateral/retained/no-sink/repeat0. Focus30 and exact full6790/1353 XML all0, forced verifier/build/dual CRC. Independent current-main integration remains separate. Supplied host/cell, not earned-host operating proof; upstream emitter, B04, Absorber acquisition, MP01 and whole B03 not claimed.
+
+### B02 LV20341 ordinary ingredient GUI versus live paper external admission
+
+**PASS bounded** on exact `39e95fb61` tree `77edd8ea0`: [report](../evidence/reports/B02-LV-AUTOCRAFTER-ORDINARY-INGREDIENT-ADMISSION-2026-12-31.md), genuine physical source paper, 9/9 GUI accepts and returns exact owned ingredient, absent/mismatch external rejected, live valid match external accepted/recovered, removal immediately rejects; paper and outputs unchanged, target energy0. Actual native2 and focus42, full6794/1355 XML and build/dual CRC all0. Dynamic recipe execution/extraction, other tiers/USB/B04 and MP01/whole B02 separate; current-main integration verified separately before merge.
