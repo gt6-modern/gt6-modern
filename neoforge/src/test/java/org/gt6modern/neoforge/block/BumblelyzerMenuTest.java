@@ -52,11 +52,12 @@ class BumblelyzerMenuTest {
         var beeSlot = menu.slots.get(BumblelyzerMenu.SLOT_BEE);
 
         assertTrue(beeSlot.mayPlace(bee()));
-        assertEquals(64, beeSlot.getMaxStackSize(),
-            "the legacy Bumblelyzer processes up to 64 bees per run");
+        assertTrue(beeSlot.getMaxStackSize() >= 64,
+            "the slot no longer caps bees at one");
         ItemStack stack = bee();
         stack.setCount(64);
-        assertEquals(64, beeSlot.getMaxStackSize(stack));
+        assertEquals(64, beeSlot.getMaxStackSize(stack),
+            "the effective limit is the bee item's max stack size for legacy 64x parallel");
         handler.insertItem(BumblelyzerBlockEntity.SLOT_BEE, stack, false);
         assertEquals(64, beeSlot.getItem().getCount());
     }
