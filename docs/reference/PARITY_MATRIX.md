@@ -1640,3 +1640,7 @@ Acquisition PASS five exact large 10091–10095, real 41 lawful payments and 40 
 ### B03 ordinary alkaline source assembly 14010–14014
 
 **PASS bounded** 16 lawful actual payments, 32 wrong no-debit, 12 paid controls, separate lead-acid positive, six earned placements, 14 saved native green, focus119, full6,843, double generation/build/dual CRC. [Actual receipts](../evidence/reports/B03-ALKALINE-BATTERY-SOURCE-2027-01-02.md). No filled-cell manufacture, charging or whole B03 claim.
+
+### B02 electric Autocrafter 20342–20345 ordinary input and bounded powered paper
+
+**PASS bounded** four genuine physically held paper and ordinary input/payment cases, exact natural energy/work 32,768/65,536/131,072/262,144 EU and output two each, four no/wrong-paper negative cases and LV positive; nine native green, focus159, full6,844, current integration193, double generation and both JAR verified. [Actual receipts](../evidence/reports/B02-HIGHER-AUTOCRAFTER-POWERED-PAPER-2027-01-02.md). Higher external input, multi-item, remainders and variable packet timing not established.
