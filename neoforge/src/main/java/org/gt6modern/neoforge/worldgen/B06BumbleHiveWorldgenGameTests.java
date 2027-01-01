@@ -45,13 +45,9 @@ public final class B06BumbleHiveWorldgenGameTests {
             "cave hive block was not placed");
         BumbleHiveBlockEntity hive = hiveAt(helper, site);
         assertSpecies(helper, hive, WorldgenHives.CAVE.speciesId());
-        helper.assertTrue(hive.inventory().getStackInSlot(1).getCount() >= 1,
-            "stocked drone stack must have at least one bee");
         helper.assertTrue(hive.inventory().getStackInSlot(2).is(
             Gt6BumbleCombs.item(WorldgenHives.CAVE.comb())),
             "stocked comb did not match the cave species");
-        helper.assertTrue(hive.inventory().getStackInSlot(2).getCount() >= 1,
-            "stocked comb stack must have at least one comb");
         helper.succeed();
     }
 
@@ -73,7 +69,9 @@ public final class B06BumbleHiveWorldgenGameTests {
         helper.assertTrue(helper.getLevel().getBlockState(site).is(Blocks.STONE),
             "rejected open-pocket placement changed the host block");
 
-        // Liquid in the open neighbor also rejects the pocket.
+        // Now make the pocket fully enclosed (5 opaque neighbors) except for water:
+        // only the liquid check can reject this one.
+        helper.getLevel().setBlockAndUpdate(site.above(), Blocks.STONE.defaultBlockState());
         helper.getLevel().setBlockAndUpdate(site.below(), Blocks.WATER.defaultBlockState());
         boolean liquidPlaced = BumbleHiveFeature.placePocket(helper.getLevel(), new Random(2L),
             site.getX(), site.getZ(), site.getY(), site.getY() + 1, Blocks.STONE,
@@ -81,6 +79,26 @@ public final class B06BumbleHiveWorldgenGameTests {
         helper.assertTrue(!liquidPlaced, "a stone pocket touching water must not host a hive");
         helper.assertTrue(helper.getLevel().getBlockState(site).is(Blocks.STONE),
             "rejected liquid-pocket placement changed the host block");
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 100)
+    public void placeCavePassStocksCaveHiveInOverworldStonePocket(GameTestHelper helper) {
+        BlockPos base = helper.absolutePos(SITE);
+        BlockPos site = new BlockPos(base.getX(), 8, base.getZ());
+        buildPocket(helper, site, Blocks.STONE.defaultBlockState(), Blocks.STONE.defaultBlockState(),
+            Direction.DOWN);
+        boolean placed = BumbleHiveFeature.placeCavePass(helper.getLevel(), new Random(9L),
+            site.getX(), site.getZ());
+        helper.assertTrue(placed,
+            "an enclosed Overworld stone pocket at y=8 must host a cave hive");
+        helper.assertTrue(helper.getLevel().getBlockState(site).is(Gt6Blocks.BUMBLE_HIVE.get()),
+            "Overworld cave hive block was not placed");
+        BumbleHiveBlockEntity hive = hiveAt(helper, site);
+        assertSpecies(helper, hive, WorldgenHives.CAVE.speciesId());
+        helper.assertTrue(hive.inventory().getStackInSlot(2).is(
+            Gt6BumbleCombs.item(WorldgenHives.CAVE.comb())),
+            "Overworld cave hive comb did not match the cave species");
         helper.succeed();
     }
 
@@ -128,6 +146,8 @@ public final class B06BumbleHiveWorldgenGameTests {
             && princess.get(Gt6DataComponents.BUMBLE_SPECIES.get()) != null
             && princess.get(Gt6DataComponents.BUMBLE_SPECIES.get()) == expectedSpecies,
             "stocked princess missing or wrong species");
+        helper.assertTrue(princess.getCount() == 1,
+            "stocked princess count must be one, got " + princess.getCount());
         helper.assertTrue(princess.getItem() instanceof org.gt6modern.neoforge.item.bumble.BumbleBeeItem bee
             && bee.caste() == BumbleMeta.PRINCESS,
             "stocked slot 0 is not a princess");
@@ -135,5 +155,9 @@ public final class B06BumbleHiveWorldgenGameTests {
             && drone.get(Gt6DataComponents.BUMBLE_SPECIES.get()) != null
             && drone.get(Gt6DataComponents.BUMBLE_SPECIES.get()) == expectedSpecies,
             "stocked drone missing or wrong species");
+        helper.assertTrue(drone.getCount() >= 1,
+            "stocked drone stack must have at least one bee");
+        helper.assertTrue(hive.inventory().getStackInSlot(2).getCount() >= 1,
+            "stocked comb stack must have at least one comb");
     }
 }
