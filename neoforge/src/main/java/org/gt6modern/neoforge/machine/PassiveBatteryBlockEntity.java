@@ -55,12 +55,18 @@ public final class PassiveBatteryBlockEntity extends BlockEntity {
         "MultiTileEntityBatteryAdvEU512", "MultiTileEntityBatteryAdvEU2048",
         "MultiTileEntityBatteryLU8", "MultiTileEntityBatteryLU32", "MultiTileEntityBatteryLU128",
         "MultiTileEntityBatteryLU512", "MultiTileEntityBatteryLU2048", "MultiTileEntityBatteryLU8192",
-        "MultiTileEntityPowerCell");
+        "MultiTileEntityPowerCell", "MultiTileEntityAneutronicFusion");
 
     /** S5 scope predicate: the single-block battery rows; the ZPM (QU) stays generic. */
     public static boolean isPassiveBattery(MachineCatalogEntry entry) {
         return PASSIVE_CLASSES.contains(entry.legacyClass());
     }
+
+    private static final int EMPTY_IV_POWER_CELL = 14600;
+    private static final int FILLED_IV_POWER_CELL = 14601;
+    private static final long IV_POWER_CELL_CAPACITY = 1_024_000_000L;
+    private static final ResourceLocation EMPTY_IV_VARIANT =
+        ResourceLocation.parse("gt6modern:machine/multiblock_processor/14600");
 
     private final long capacity;
     private final long sizeMin;
@@ -104,6 +110,15 @@ public final class PassiveBatteryBlockEntity extends BlockEntity {
         if (id >= 14040 && id <= 14044) return standard(id - 14040, 128_000, StarterEnergyTypes.ELECTRICITY);
         if (id >= 14500 && id <= 14505) return standard(id - 14500, 400_000, StarterEnergyTypes.LIGHT);
         if (id >= 14510 && id <= 14515) return standard(id - 14510, 800_000, StarterEnergyTypes.LIGHT);
+        // 源版 14600/14601 是一次性便携 EU 电池，保留已发布的两种目录 ID。
+        if (id == EMPTY_IV_POWER_CELL) {
+            return new Params(0, 0, 0, 0, StarterEnergyTypes.ELECTRICITY, false, false, false, null);
+        }
+        if (id == FILLED_IV_POWER_CELL) {
+            long voltage = LegacyVoltages.V[5];
+            return new Params(IV_POWER_CELL_CAPACITY, voltage, 1, voltage,
+                StarterEnergyTypes.ELECTRICITY, false, true, true, EMPTY_IV_VARIANT);
+        }
         if (id == 14700) return new Params(0, 0, 0, 0, StarterEnergyTypes.ELECTRICITY, false, false, false, null);
         if (id == 14701) return new Params(3_200_000L, LegacyVoltages.V[3], 1, LegacyVoltages.V[3],
             StarterEnergyTypes.ELECTRICITY, false, true, true, emptyVariantId());

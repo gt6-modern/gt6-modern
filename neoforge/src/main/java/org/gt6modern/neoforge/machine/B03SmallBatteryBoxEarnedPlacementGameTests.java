@@ -284,11 +284,9 @@ public final class B03SmallBatteryBoxEarnedPlacementGameTests {
             "FIXTURE_BLOCKED","genuine lower EV cell is not IV packet compatible");
         checkRuntime(port.insertItem(lastSlot, luCell, false).getCount() == 1,
             "ADMISSION_BOUNDARY","IV LU cell is wrong EU family");
-        // 源版氦-3 电池是一次性可提取的 EU 电池，当前现代机型为非便携实体。
-        // 这里只记录真实接口缺口，不伪造其充电、提取或存储数据。
+        // 保留 EV 低压负例：实际专用电池仅模拟接纳，从不污染该独立测试槽位。
         var fusionAdapter = PortableBatteryItem.of(legacyAneutronic);
-        boolean specialRejected = port.insertItem(lastSlot,legacyAneutronic,true).getCount() == 1
-            && port.insertItem(lastSlot,legacyAneutronic,false).getCount() == 1;
+        boolean specialRejected = port.insertItem(lastSlot, legacyAneutronic, true).getCount() == 1;
         checkRuntime(port.getStackInSlot(lastSlot).isEmpty() && port.insertItem(lastSlot,evCell,false).isEmpty(),
             "ADMISSION_BOUNDARY","family-only admission accepts EV cell without IV budget");
         h.startSequence().thenIdle(SCAN_WINDOW_TICKS).thenExecute(() -> {

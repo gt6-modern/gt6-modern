@@ -38,7 +38,7 @@ class B00EnergyEndpointRestorationTest {
     private static final List<Integer> CONVERTER_IDS = List.of(
         10001, 10040, 10064, 10101, 10151);
     private static final List<Integer> PASSIVE_IDS = List.of(
-        14000, 14004, 14014, 14500, 14505, 14700, 14701);
+        14000, 14004, 14014, 14500, 14505, 14600, 14601, 14700, 14701);
 
     @Test
     void batteryBoxAndChargerIdsDispatchToDedicatedBlockEntityAndValidType() {
