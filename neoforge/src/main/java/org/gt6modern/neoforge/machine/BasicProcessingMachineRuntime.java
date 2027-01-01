@@ -63,6 +63,9 @@ public final class BasicProcessingMachineRuntime {
     private static final String RECIPE_SELECTOR = "recipe_selector";
     private static final String UNIVERSAL_PENDING = "universal_pending_items";
     private static final String AUTOCRAFTER_PAPER = "autocrafter_paper_blueprint";
+    private static final int FIRST_ELECTRIC_AUTOCRAFTER_ID = 20341;
+    private static final int LAST_ELECTRIC_AUTOCRAFTER_ID = 20345;
+    private static final RecipeMapId AUTOCRAFTER = RecipeMapId.gt6Modern("autocrafter");
     private static final ResourceLocation BLANK_PAPER = ResourceLocation.parse("gt6modern:standalone_multi_item_random_tools_7010");
     private static final ResourceLocation USED_PAPER = ResourceLocation.parse("gt6modern:standalone_multi_item_random_tools_7011");
     private static final RecipeMapId WELDER = RecipeMapId.gt6Modern("welder");
@@ -139,8 +142,10 @@ public final class BasicProcessingMachineRuntime {
             itemInputAdapter, itemOutputAdapter, changeListener
         );
         lvAutocrafterPaper = entry.family() == MachineFamily.BASIC_PROCESSING
-            && entry.legacyId() == 20341 && entry.legacyClass().equals("MultiTileEntityBasicMachineElectric")
-            && config.recipeMapId().equals(RecipeMapId.gt6Modern("autocrafter"))
+            && entry.legacyId() >= FIRST_ELECTRIC_AUTOCRAFTER_ID
+            && entry.legacyId() <= LAST_ELECTRIC_AUTOCRAFTER_ID
+            && entry.legacyClass().equals("MultiTileEntityBasicMachineElectric")
+            && config.recipeMapId().equals(AUTOCRAFTER)
             ? createAutocrafterPaperSlot(changeListener) : null;
         if (hasLvAutocrafterPaperSlot()) {
             inventory.bindLvAutocrafterAdmission(BasicProcessingMachineRuntime::ordinaryAutocrafterItem,
@@ -204,7 +209,7 @@ public final class BasicProcessingMachineRuntime {
     }
 
     ItemStackHandler lvAutocrafterPaperSlot() {
-        if (lvAutocrafterPaper == null) throw new IllegalStateException("Not the LV Autocrafter paper owner");
+        if (lvAutocrafterPaper == null) throw new IllegalStateException("Not an electric Autocrafter paper owner");
         return lvAutocrafterPaper;
     }
 
@@ -254,7 +259,7 @@ public final class BasicProcessingMachineRuntime {
 
     private static ItemStack validateAutocrafterPaper(ItemStack paper) {
         if (!paper.isEmpty() && (!isUsedAutocrafterPaper(paper) || paper.getCount() != 1)) {
-            throw new IllegalArgumentException("Invalid LV Autocrafter paper stack");
+            throw new IllegalArgumentException("Invalid electric Autocrafter paper stack");
         }
         return paper;
     }
@@ -545,11 +550,11 @@ public final class BasicProcessingMachineRuntime {
         ItemStack paper = ItemStack.EMPTY;
         if (lvAutocrafterPaper != null && root.contains(AUTOCRAFTER_PAPER)) {
             if (!root.contains(AUTOCRAFTER_PAPER, Tag.TAG_COMPOUND)) {
-                throw new IllegalArgumentException("Invalid LV Autocrafter paper save");
+                throw new IllegalArgumentException("Invalid electric Autocrafter paper save");
             }
             paper = validateAutocrafterPaper(ItemStack.parse(registries, root.getCompound(AUTOCRAFTER_PAPER))
-                .orElseThrow(() -> new IllegalArgumentException("Invalid LV Autocrafter paper item")));
-            if (paper.isEmpty()) throw new IllegalArgumentException("Empty stored LV Autocrafter paper item");
+                .orElseThrow(() -> new IllegalArgumentException("Invalid electric Autocrafter paper item")));
+            if (paper.isEmpty()) throw new IllegalArgumentException("Empty stored electric Autocrafter paper item");
         }
         inventory.deserializeNBT(registries, root.getCompound(INVENTORY));
         fluids.load(root.getCompound(FLUIDS), registries);
