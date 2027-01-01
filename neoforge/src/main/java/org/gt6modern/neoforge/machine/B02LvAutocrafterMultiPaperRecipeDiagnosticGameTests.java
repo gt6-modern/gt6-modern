@@ -1,0 +1,371 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package org.gt6modern.neoforge.machine;
+
+import static org.gt6modern.neoforge.machine.B02LvAutocrafterOrdinaryAdmissionContrastGameTests.*;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestAssertException;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.ShapedRecipe;
+import net.minecraft.world.item.crafting.ShapelessRecipe;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import org.gt6modern.core.energy.EnergyPacket;
+import org.gt6modern.core.energy.StarterEnergyTypes;
+import org.gt6modern.core.machine.ProcessingPhase;
+import org.gt6modern.core.recipe.RecipeMapId;
+import org.gt6modern.neoforge.energy.Gt6EnergyCapabilities;
+import org.gt6modern.neoforge.energy.Gt6EnergyHandler;
+import org.gt6modern.neoforge.recipe.ItemStackRecipeAdapter;
+import org.gt6modern.neoforge.recipe.UniversalProcessingRecipeManager;
+import org.gt6modern.neoforge.registration.Gt6Menus;
+
+/** Actual source controls and powered target; no synthetic paper or product changes. */
+@GameTestHolder("gt6modern")
+@PrefixGameTestTemplate(false)
+public final class B02LvAutocrafterMultiPaperRecipeDiagnosticGameTests {
+    private static final String TEMPLATE = "transportconnectiongametests.itempipeconnectstoexistingneighbouronplace";
+    private static final String MARKER = "B02_LV_AUTOCRAFTER_MULTI_PAPER";
+    private static final int MACHINE_ID = 20341;
+    private static final int PAPER_SLOT = 39;
+    private static final int TABLE_GRID_START = 21;
+    private static final int TABLE_PAPER_SLOT = 30;
+    private static final int TABLE_PREVIEW_SLOT = 33;
+    private static final int SOURCE_GRID_SIZE = 9;
+    private static final int SOURCE_STORAGE_START = 35;
+    private static final int OUTPUT_START = BasicProcessingInventory.INPUT_SLOTS;
+    private static final int OUTPUT_END = OUTPUT_START + 12;
+    private static final long NOMINAL = 32;
+    private static final long BUDGET = 1024L * 16;
+    private static final long NEGATIVE_TICKS = 64;
+    private static final long POSITIVE_BOUND = 2100;
+
+    private record Pattern(String id, List<ItemStack> ingredients, ItemStack expected) {}
+    private record Source(ItemStack paper, ItemStack output, List<ItemStack> owned) {}
+
+    private static final class Observation {
+        BasicProcessingMenu menu;
+        Source source;
+        ItemStack expectedPaper;
+        Gt6EnergyHandler port;
+        boolean staticRoute;
+        boolean active;
+        String selected = "NONE";
+        String boundary = "";
+        long start, last, paid, duration, rate, maxProgress;
+        int packets;
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 2900)
+    public void lvAutocrafter20341RepeatedPlanks(GameTestHelper h) {
+        exercise(h, new Pattern("minecraft:stick",
+            List.of(new ItemStack(Items.OAK_PLANKS), new ItemStack(Items.OAK_PLANKS)),
+            new ItemStack(Items.STICK, 4)));
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 2900)
+    public void lvAutocrafter20341DistinctCobbleAndRepeatedSticks(GameTestHelper h) {
+        exercise(h, new Pattern("minecraft:stone_shovel",
+            List.of(new ItemStack(Items.COBBLESTONE), new ItemStack(Items.STICK), new ItemStack(Items.STICK)),
+            new ItemStack(Items.STONE_SHOVEL)));
+    }
+
+    private static void exercise(GameTestHelper h, Pattern pattern) {
+        var actor = B04FilterTestSupport.player(h, h.absolutePos(new BlockPos(1, 2, 1)));
+        try {
+            check(actor.getClass() == ServerPlayer.class && !actor.isCreative() && !actor.isSpectator()
+                && actor.mayBuild() && actor.connection != null, "COVERAGE_BLOCKED", "real survival actor");
+            var table = place(h, actor, new BlockPos(1, 2, 1), "machine/tool_machine/5000181");
+            var host = machine(h, place(h, actor, new BlockPos(3, 2, 3), "machine/basic_processing/20341"),
+                MACHINE_ID);
+            var runtime = host.basicProcessing();
+            var observed = new Observation();
+            h.startSequence().thenIdle(5).thenExecute(() -> {
+                try {
+                    observed.source = sourceControl(h, actor, table, pattern);
+                    observed.menu = openMachine(h, actor, host);
+                    check(observed.menu.getType() == Gt6Menus.LV_AUTOCRAFTER.get()
+                        && observed.menu.blueprintSlotIndex() == PAPER_SLOT && observed.menu.playerStart() == 40
+                        && runtime.energyBuffer().storedUnits() == 0 && inputsEmpty(observed.menu)
+                        && outputsEmpty(observed.menu), "COVERAGE_BLOCKED", "clean actual LV menu");
+                    observed.expectedPaper = observed.source.paper().copy();
+                    put(actor, observed.menu, PAPER_SLOT, observed.source.paper());
+                    int missing = pattern.ingredients().size() - 1;
+                    for (int i = 0; i < missing; i++) put(actor, observed.menu, i, observed.source.owned().get(i));
+                    var config = runtime.config();
+                    check(config.recipeMapId().equals(RecipeMapId.gt6Modern("autocrafter"))
+                        && config.acceptedEnergyType().equals(StarterEnergyTypes.ELECTRICITY)
+                        && config.recommendedInputUnits() == NOMINAL && config.efficiencyBasisPoints() == 10_000
+                        && runtime.energyBuffer().capacity() >= BUDGET, "COVERAGE_BLOCKED", "actual source config");
+                    observed.port = h.getLevel().getCapability(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
+                        host.getBlockPos(), Direction.DOWN);
+                    check(observed.port != null && observed.port.energyType().equals(StarterEnergyTypes.ELECTRICITY),
+                        "COVERAGE_BLOCKED", "actual lawful DOWN native EU");
+                    var simulation = observed.port.receive(packet(), true);
+                    check(simulation.acceptedPackets() == 1 && !simulation.overcharged()
+                        && runtime.energyBuffer().storedUnits() == 0, "COVERAGE_BLOCKED", "simulation no debit");
+                    var registries = h.getLevel().registryAccess();
+                    var adapter = new ItemStackRecipeAdapter();
+                    var semantic = pattern.ingredients().stream().map(s -> adapter.toRecipeInput(s, registries))
+                        .map(value -> value.orElseThrow()).toList();
+                    observed.staticRoute = UniversalProcessingRecipeManager.instance().index(registries)
+                        .findMachineDriven(config.recipeMapId(), 0, semantic, List.of(), config.maximumInputUnits())
+                        .isPresent();
+                    observed.start = host.observedServerTicks();
+                    observed.last = observed.start - 1;
+                } catch (RuntimeException failure) {
+                    B04FilterTestSupport.closePlayer(actor);
+                    throw failure;
+                }
+            }).thenWaitUntil(() -> {
+                long now = host.observedServerTicks();
+                if (runtime.state().phase() != ProcessingPhase.IDLE || !outputsEmpty(observed.menu)
+                    || !inputsMatch(observed.menu, pattern, pattern.ingredients().size() - 1)
+                    || !paperIntact(observed)) {
+                    observed.boundary = "insufficient input mutated or started"; return;
+                }
+                if (now > observed.last && observed.paid < BUDGET) {
+                    long before = runtime.energyBuffer().storedUnits();
+                    var receipt = observed.port.receive(packet(), false);
+                    long delta = runtime.energyBuffer().storedUnits() - before;
+                    if (receipt.acceptedPackets() != 1 || receipt.overcharged() || delta != NOMINAL) {
+                        observed.boundary = "actual EU receipt mismatch"; return;
+                    }
+                    observed.paid += delta;
+                    observed.packets++;
+                    observed.last = now;
+                }
+                if (observed.paid == BUDGET && now - observed.start >= BUDGET / NOMINAL + NEGATIVE_TICKS) return;
+                throw new GameTestAssertException("waiting for full legal power and insufficient-input control");
+            }).thenExecute(() -> {
+                try {
+                    check(observed.boundary.isEmpty() && observed.paid == BUDGET
+                        && observed.packets == BUDGET / NOMINAL
+                        && runtime.energyBuffer().storedUnits() == BUDGET
+                        && inputsMatch(observed.menu, pattern, pattern.ingredients().size() - 1)
+                        && outputsEmpty(observed.menu) && paperIntact(observed)
+                        && runtime.state().phase() == ProcessingPhase.IDLE,
+                        "NEGATIVE_PAYMENT_BOUNDARY", observed.boundary + " incomplete recipe must not consume");
+                    System.out.println(MARKER + "_NEGATIVE recipe=" + pattern.id() + " missing=1 paid="
+                        + observed.paid + " retained=" + BUDGET + " used=0 output=0 paperUnchanged=true result=PASS");
+                    int missing = pattern.ingredients().size() - 1;
+                    put(actor, observed.menu, missing, observed.source.owned().get(missing));
+                    check(inputsMatch(observed.menu, pattern, pattern.ingredients().size()),
+                        "COVERAGE_BLOCKED", "all physical inputs paid into ordinary LV slots");
+                    observed.start = host.observedServerTicks();
+                    System.out.println(MARKER + "_CONTROL recipe=" + pattern.id()
+                        + " completeCount=" + pattern.ingredients().size() + " staticRoute=" + observed.staticRoute
+                        + " paid=" + observed.paid + " packets=" + observed.packets + " simulationDebit=0");
+                } catch (RuntimeException failure) {
+                    B04FilterTestSupport.closePlayer(actor);
+                    throw failure;
+                }
+            }).thenWaitUntil(() -> {
+                var plan = runtime.state();
+                if (plan.phase() != ProcessingPhase.IDLE) {
+                    observed.active = true;
+                    observed.selected = plan.selectedRecipeId().orElseThrow().toString();
+                    observed.duration = plan.durationTicks();
+                    observed.rate = plan.energyUnitsPerTick();
+                    observed.maxProgress = Math.max(observed.maxProgress, plan.progressTicks());
+                }
+                if (!paperIntact(observed)) { observed.boundary = "paper mutated"; return; }
+                if (!outputsEmpty(observed.menu) || host.observedServerTicks() - observed.start >= POSITIVE_BOUND) return;
+                throw new GameTestAssertException("waiting for actual complete-input powered output");
+            }).thenExecute(() -> {
+                try {
+                    long retained = runtime.energyBuffer().storedUnits();
+                    long used = observed.paid - retained;
+                    boolean unchanged = inputsMatch(observed.menu, pattern, pattern.ingredients().size());
+                    int slot = outputSlot(observed.menu, observed.source.output());
+                    String verdict;
+                    if (!observed.boundary.isEmpty()) verdict = "PAYMENT_OR_PAPER_BOUNDARY";
+                    else if (observed.staticRoute) verdict = "EXISTING_STATIC_ROUTE_OBSERVED";
+                    else if (!observed.active && used == 0 && unchanged && outputsEmpty(observed.menu))
+                        verdict = "DYNAMIC_MULTI_RECIPE_SOURCE_RED";
+                    else if (observed.active && slot >= 0 && inputsEmpty(observed.menu) && used == BUDGET
+                        && observed.duration == 1024 && observed.rate == 16) {
+                        var actual = take(actor, observed.menu, slot, observed.source.output());
+                        put(actor, observed.menu, emptyPlayerSlot(observed.menu), actual);
+                        verdict = "OUTPUT_RECOVERED";
+                    } else verdict = "PARTIAL_PAYMENT_OR_OUTPUT_BOUNDARY";
+                    System.out.println(MARKER + "_OBSERVED recipe=" + pattern.id() + " paid=" + observed.paid
+                        + " retained=" + retained + " used=" + used + " packets=" + observed.packets
+                        + " elapsed=" + (host.observedServerTicks() - observed.start) + " active=" + observed.active
+                        + " selected=" + observed.selected + " duration=" + observed.duration + " rate=" + observed.rate
+                        + " progress=" + observed.maxProgress + " inputUnchanged=" + unchanged
+                        + " inputEmpty=" + inputsEmpty(observed.menu) + " paperUnchanged=" + paperIntact(observed)
+                        + " outputRecovered=" + ("OUTPUT_RECOVERED".equals(verdict) ? observed.source.output().getCount() : 0)
+                        + " result=" + verdict);
+                    check("OUTPUT_RECOVERED".equals(verdict), verdict, "actual complete input behavior");
+                } catch (RuntimeException failure) {
+                    B04FilterTestSupport.closePlayer(actor);
+                    throw failure;
+                }
+            }).thenIdle(32).thenExecute(() -> {
+                try {
+                    check(inputsEmpty(observed.menu) && outputsEmpty(observed.menu) && paperIntact(observed),
+                        "REPEAT_BOUNDARY", "no free repeat and physical paper retained");
+                    System.out.println(MARKER + "_SUMMARY recipe=" + pattern.id() + " exactOutput="
+                        + observed.source.output().getCount() + " repeat=0 paperUnchanged=true result=PASS");
+                } finally {
+                    B04FilterTestSupport.closePlayer(actor);
+                }
+            }).thenSucceed();
+        } catch (RuntimeException failure) {
+            B04FilterTestSupport.closePlayer(actor);
+            throw failure;
+        }
+    }
+
+    private static Source sourceControl(GameTestHelper h, ServerPlayer actor, BlockPos pos, Pattern pattern) {
+        var level = h.getLevel();
+        var grid = new ArrayList<ItemStack>(Collections.nCopies(SOURCE_GRID_SIZE, ItemStack.EMPTY));
+        for (int i = 0; i < pattern.ingredients().size(); i++) grid.set(i * 3, pattern.ingredients().get(i).copy());
+        var input = CraftingInput.of(3, 3, grid);
+        var holder = level.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, input, level);
+        check(holder.isPresent(), "COVERAGE_BLOCKED", pattern.id() + " no live native match");
+        var nativeRecipe = holder.orElseThrow().value();
+        check(holder.orElseThrow().id().equals(ResourceLocation.parse(pattern.id()))
+            && (nativeRecipe.getClass() == ShapedRecipe.class || nativeRecipe.getClass() == ShapelessRecipe.class)
+            && nativeRecipe.getRemainingItems(input).stream().allMatch(ItemStack::isEmpty)
+            && ItemStack.matches(pattern.expected(), nativeRecipe.assemble(input, level.registryAccess())),
+            "COVERAGE_BLOCKED", pattern.id() + " actual native match differs: " + holder.orElseThrow().id());
+        var menu = openTable(h, actor, pos, Direction.UP);
+        var table = (ToolCraftingTableBlockEntity) level.getBlockEntity(pos);
+        check(table != null, "COVERAGE_BLOCKED", "actual advanced table");
+        for (int i = 0; i < grid.size(); i++) {
+            if (!grid.get(i).isEmpty()) put(actor, menu, TABLE_GRID_START + i, grid.get(i).copy());
+        }
+        put(actor, menu, TABLE_PAPER_SLOT, paper(7010));
+        menu.quickMoveStack(actor, TABLE_PAPER_SLOT);
+        var encoded = menu.getSlot(TABLE_PAPER_SLOT).getItem().copy();
+        check(encoded.is(paper(7011).getItem()) && encoded.getCount() == 1,
+            "COVERAGE_BLOCKED", "genuine encoded paper");
+        var data = encoded.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag()
+            .getCompound("gt6modern_crafting_blueprint");
+        check(data.getInt("version") == 1, "COVERAGE_BLOCKED", "actual blueprint version");
+        List<ItemStack> owned = new ArrayList<>(pattern.ingredients().size());
+        for (int i = 0; i < grid.size(); i++) {
+            String key = "slot_" + i;
+            var expected = grid.get(i);
+            if (expected.isEmpty()) check(!data.contains(key), "COVERAGE_BLOCKED", "empty template " + i);
+            else {
+                check(ItemStack.parse(level.registryAccess(), data.getCompound(key))
+                    .filter(stack -> ItemStack.matches(expected, stack)).isPresent(),
+                    "COVERAGE_BLOCKED", "exact encoded typed template " + i);
+                owned.add(take(actor, menu, TABLE_GRID_START + i, expected));
+            }
+        }
+        menu.broadcastChanges();
+        menu.clickMenuButton(actor, menu.resultRequest(ToolCraftingTableMenu.TAKE_RESULT));
+        check(menu.getCarried().isEmpty(), "SOURCE_PAYMENT_BOUNDARY", "no free source paper output");
+        actor.closeContainer();
+        var facing = level.getBlockState(pos).getValue(HorizontalDirectionalBlock.FACING);
+        var storage = openTable(h, actor, pos, facing);
+        for (int i = 0; i < pattern.ingredients().size(); i++)
+            put(actor, storage, i, pattern.ingredients().get(i).copy());
+        actor.closeContainer();
+        menu = openTable(h, actor, pos, Direction.UP);
+        menu.broadcastChanges();
+        var expected = menu.getSlot(TABLE_PREVIEW_SLOT).getItem().copy();
+        check(ItemStack.matches(pattern.expected(), expected), "COVERAGE_BLOCKED", "actual source preview");
+        menu.clickMenuButton(actor, menu.resultRequest(ToolCraftingTableMenu.TAKE_RESULT));
+        check(ItemStack.matches(expected, menu.getCarried()) && ItemStack.matches(encoded,
+            menu.getSlot(TABLE_PAPER_SLOT).getItem()), "SOURCE_PAYMENT_BOUNDARY", "source paid result and paper");
+        for (int i = 0; i < pattern.ingredients().size(); i++)
+            check(table.inventory().getStackInSlot(SOURCE_STORAGE_START + i).isEmpty(),
+                "SOURCE_PAYMENT_BOUNDARY", "exact independently paid storage item " + i);
+        var actualOutput = menu.getCarried();
+        menu.setCarried(ItemStack.EMPTY);
+        put(actor, menu, emptyTablePlayerSlot(menu), actualOutput);
+        menu.broadcastChanges();
+        menu.clickMenuButton(actor, menu.resultRequest(ToolCraftingTableMenu.TAKE_RESULT));
+        check(menu.getCarried().isEmpty(), "SOURCE_PAYMENT_BOUNDARY", "source free repeat");
+        var actualPaper = take(actor, menu, TABLE_PAPER_SLOT, encoded);
+        actor.closeContainer();
+        System.out.println(MARKER + "_TABLE_CONTROL recipe=" + pattern.id() + " typed="
+            + pattern.ingredients().size() + " distinct="
+            + pattern.ingredients().stream().map(ItemStack::getItem).distinct().count()
+            + " exactPaid=" + pattern.ingredients().size() + " actualOutput=" + expected.getCount()
+            + " genuinePaper=7011 paperUnchanged=true repeat=0 result=PASS");
+        return new Source(actualPaper, expected, List.copyOf(owned));
+    }
+
+    private static ItemStack paper(int id) {
+        var key = ResourceLocation.parse("gt6modern:standalone_multi_item_random_tools_" + id);
+        var item = BuiltInRegistries.ITEM.get(key);
+        check(item != Items.AIR && BuiltInRegistries.ITEM.getKey(item).equals(key),
+            "COVERAGE_BLOCKED", "registered paper " + id);
+        return new ItemStack(item);
+    }
+
+    private static int emptyTablePlayerSlot(AbstractContainerMenu menu) {
+        for (int i = menu.slots.size() - 36; i < menu.slots.size(); i++) {
+            if (menu.getSlot(i).getItem().isEmpty()) return i;
+        }
+        throw new GameTestAssertException("COVERAGE_BLOCKED: no empty actual player slot");
+    }
+
+    private static EnergyPacket packet() { return new EnergyPacket(StarterEnergyTypes.ELECTRICITY, NOMINAL, 1); }
+
+    private static boolean paperIntact(Observation o) {
+        return ItemStack.matches(o.expectedPaper, o.menu.getSlot(PAPER_SLOT).getItem());
+    }
+
+    private static boolean inputsMatch(BasicProcessingMenu menu, Pattern pattern, int count) {
+        for (int i = 0; i < BasicProcessingInventory.INPUT_SLOTS; i++) {
+            var expected = i < count ? pattern.ingredients().get(i) : ItemStack.EMPTY;
+            if (!ItemStack.matches(expected, menu.getSlot(i).getItem())) return false;
+        }
+        return true;
+    }
+
+    private static boolean inputsEmpty(BasicProcessingMenu menu) {
+        for (int i = 0; i < BasicProcessingInventory.INPUT_SLOTS; i++) {
+            if (!menu.getSlot(i).getItem().isEmpty()) return false;
+        }
+        return true;
+    }
+
+    private static boolean outputsEmpty(BasicProcessingMenu menu) {
+        for (int i = OUTPUT_START; i < OUTPUT_END; i++) {
+            if (!menu.getSlot(i).getItem().isEmpty()) return false;
+        }
+        return true;
+    }
+
+    private static int outputSlot(BasicProcessingMenu menu, ItemStack expected) {
+        int found = -1;
+        for (int i = OUTPUT_START; i < OUTPUT_END; i++) {
+            var actual = menu.getSlot(i).getItem();
+            if (actual.isEmpty()) continue;
+            if (found != -1 || !ItemStack.matches(expected, actual)) return -1;
+            found = i;
+        }
+        return found;
+    }
+
+    private static void check(boolean condition, String result, String detail) {
+        if (!condition) {
+            System.out.println(MARKER + "_SUMMARY result=" + result + " detail=" + detail);
+            throw new GameTestAssertException(result + ": " + detail);
+        }
+    }
+}
