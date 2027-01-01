@@ -318,9 +318,19 @@ public final class BumbleHiveFeature extends Feature<NoneFeatureConfiguration> {
         boolean sky = !level.getLevel().dimensionType().hasFixedTime()
             && level.canSeeSky(pos.above());
         DayNight active = dayNightGenes(Level.OVERWORLD.equals(level.getLevel().dimension()),
-            level.getLevel().isDaytime(), hotDry);
+            worldDaytime(level.getLevel().getSkyDarken()), hotDry);
         return BumbleGenes.generate(temperature, rainfall, sky,
             active.dayActive(), active.nightActive(), random);
+    }
+
+    /**
+     * Legacy {@code World.isDaytime()} is the sky-darken threshold. Modern {@code Level.isDay()}
+     * adds {@code !dimensionType().hasFixedTime()}, which would flip the fixed-time End from
+     * day-active to night-active; reading the sky darken directly keeps the legacy values
+     * (Overworld daytime below 4, End 0 = day, Nether 11 = night).
+     */
+    static boolean worldDaytime(int skyDarken) {
+        return skyDarken < 4;
     }
 
     /**
