@@ -46,11 +46,26 @@ class BumblelyzerRecipeAdapterTest {
 
         assertTrue(analysis.passThrough());
         assertEquals(input.getItem(), analysis.output().getItem());
-        assertEquals(input.getCount(), analysis.output().getCount());
+        assertEquals(1, analysis.output().getCount(), "one resolved recipe output per bee");
         assertEquals(input.getComponents(), analysis.output().getComponents());
         assertEquals(0, analysis.honeyDropsMb());
         assertEquals(0, analysis.paperTinyPlates());
         assertEquals(1, analysis.durationTicks());
+    }
+
+    @Test
+    void multiBeeStackResolvesOneUnitOutputForParallelBatching() {
+        ItemStack scanned = beeStack(true);
+        scanned.setCount(12);
+        var pass = adapter.analyze(scanned).orElseThrow();
+        assertTrue(pass.passThrough());
+        assertEquals(1, pass.output().getCount());
+
+        ItemStack unscanned = beeStack(false);
+        unscanned.setCount(12);
+        var scan = adapter.analyze(unscanned).orElseThrow();
+        assertFalse(scan.passThrough());
+        assertEquals(1, scan.output().getCount());
     }
 
     @Test

@@ -1574,17 +1574,26 @@ Actual supplied Motor10021–25 with real independent signed Mixer20181–84/84 
 ## B06 树木农业食物与蜂类 — 产品阶段证据（2026-12-31）
 
 Stage evidence: [B06-P1-P2-PRODUCT-2026-12-31.md](../evidence/reports/B06-P1-P2-PRODUCT-2026-12-31.md). Bounded claims for
-merged product-stage PRs on main `ab4622cdb`; B06 remains ACTIVE and datagen/client/GameTest verification is owed.
+merged product-stage PRs through main `2759f6a58` (#1243, #1245, #1261, #1263); wslc container compile + focused tests
+and the `:neoforge:runData` output alignment were added, while B06 remains ACTIVE and full test/build plus
+client/GameTest verification are owed.
 
 | Contract | Verified evidence | Status |
 |---|---|---|
 | Bee core logic (workforce rng 10000 both tiers, advanced product rng 20000, Bumblelyzer completed→idle, family-3 fire ticks base*200) | #1194 (`d86e430a0`) core tests | PASS unit (CI L1) |
 | Comb centrifuge rule catalog (20 rows) and replicateOrganic crop subset (60 rows × 4 variants) | #1195 (`4ab7bfa24`), #1200 (`4e559ce11`) core tests | PASS unit (CI L1) |
 | G2 glowstone double-channel dedupe D221 (780 rule rows + 312 reviewed rows) | #1198 (`5094ca279`), `FoodPotionGlowstoneRuleTest` | PASS unit (CI L1) |
-| Crop/seed legacy_oredict reachability: 9 vanilla crops/seeds + Candleberry cropCandle alias + 42 live/87 deferred guard | #1202 (`91064e591`), #1210 (`d04de80fb`), #1237 (`ab4622cdb`) | PASS bounded (unit; datagen zero-diff owed) |
+| Crop/seed legacy_oredict reachability: 9 vanilla crops/seeds + Candleberry cropCandle alias + 42 live/87 deferred guard | #1202 (`91064e591`), #1210 (`d04de80fb`), #1237 (`ab4622cdb`) | PASS bounded (unit; generated tree matches datagen output via #1263) |
 | Bumbliary adapter robustness, automation extraction view, legacy menu slot permissions, break/sting rules | #1204 (`262ec7f5f`), #1211 (`8f31c1703`), #1212 (`76d659961`), #1208 (`8f0207a68`) | PASS bounded (unit) |
 | Thermometer/scoop interactions, block & bee item tooltips (37 new lang keys), edible combs, hive dragon_immune & worldgen fidelity | #1213 (`f8c5132dc`), #1214 (`ea305abf1`), #1215 (`4574ebc59`), #1217 (`b6ddc8a3b`) | PASS bounded (unit; client visuals not run) |
-| G1 duplicate potion recipe IDs, ledger/resolutions terminal states, Food 20 / FL.Poison 4 / Crops 23 deferred, advanced 20 vs 36 layout, #485, Bumblelyzer tiers 2-5, UI state sync/screens, side config/parallel 64, GameTest | See report §5-§6 | NOT CLAIMED (Owner/B00/B02/B10 decisions or blocked) |
+| Bumblelyzer sided item/tank/energy access (facing-relative), input slot identity gate, rotation refresh; hive day/night sky-darken semantics | #1243 (`6571c19cf`), #1245 (`4a42127d9`), container `:neoforge:compileJava` + `BumblelyzerBlockEntityTest` / `BumbleHiveFeatureTest` | PASS bounded (unit + container compile; client visuals not run) |
+| Bumblelyzer parallel 64 batch (legacy NBT_PARALLEL=64, voltage/resource/output-room caps, 16×copies per tick with unchanged duration, batch persistence, corrupt-pending fail-closed) | #1261 (`67eb6b1bc`), container `:core:test :neoforge:test --tests "*Bumblelyzer*"` (Logic 5 / Runtime 9 / BlockEntity 21 / Adapter 6) | PASS bounded (unit + container compile; client visuals not run) |
+| Generated tree matches datagen output (`:neoforge:runData` diff resolved; language catalog trailing-newline fix) | #1263 (`2759f6a58`), container `:neoforge:runData` (written 51,018; only two lang files differed and were fixed) + `TranslationSplitGovernanceTest`(5) / `GeneratedStarterResourcesTest`(28) | PASS bounded (generated tree verified; full test/build and client/GameTest still owed) |
+| G1 duplicate potion recipe IDs, ledger/resolutions terminal states, Food 20 / FL.Poison 4 / Crops 23 deferred, advanced 20 vs 36 layout, #485, Bumblelyzer tiers 2-5, UI state sync/screens, GameTest | See report §5-§6 | NOT CLAIMED (Owner/B00/B02/B10 decisions or blocked) |
+
+### B02 LV20341 actual single-ingredient paper powered dynamic output
+
+**PASS bounded** exact source 750ec87e/treeb5e5341c: [report](../evidence/reports/B02-LV-AUTOCRAFTER-POWERED-PAPER-2026-12-31.md). 512 paid native32 EU packets,16384 used/retained0, 1024 natural ticks, one owned oak→two exact planks recovered once, genuine paper unchanged. Actual powered absent/mismatch retained1024/no debit or output. Focus44/native4/full6796/1356 XML/build/dual CRC. Current-main integration separately required; no broad dynamic crafting, USB, B04, MP01 or entire B02 claim.
 
 ### B03 normal four-slot Battery Box10081–85 acquisition
 

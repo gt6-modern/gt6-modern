@@ -2426,11 +2426,11 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
             return;
         }
         if (basicProcessing != null) {
-            recordProcessingResult(level, basicProcessing.tick(
-                org.gt6modern.neoforge.recipe.UniversalProcessingRecipeManager.instance()
-                    .index(level.registryAccess()),
-                level.registryAccess()
-            ));
+            var recipes = org.gt6modern.neoforge.recipe.UniversalProcessingRecipeManager.instance()
+                .index(level.registryAccess());
+            recordProcessingResult(level, basicProcessing.hasLvAutocrafterPaperSlot()
+                ? basicProcessing.tick(recipes, level)
+                : basicProcessing.tick(recipes, level.registryAccess()));
             return;
         }
         if (catalogSteamEngine != null) {

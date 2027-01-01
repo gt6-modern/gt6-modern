@@ -1856,9 +1856,21 @@ Pinned legacy `gregtech/loaders/c/Loader_Recipes_Crops.java`, `gregapi/load/Load
 - **KEEP_LOGIC / REWRITE_PLATFORM** — comb centrifuge rules (`CombProcessingRuleCatalog` 20 rows, #1195),
   `replicateOrganic` crop subset (240 REPLICATOR recipes, #1200), edible comb FoodStat rows (#1214), bee item tooltips
   (`MultiItemBumbles.java:502-561,351-367`, #1215), Bumbliary break/sting/automation/menu/tool interactions
-  (#1208/#1211/#1212/#1213) and hive dragon immunity + worldgen host/day-night fixes (#1208/#1217).
+  (#1208/#1211/#1212/#1213), hive dragon immunity + worldgen host/day-night fixes (#1208/#1217/#1245) and Bumblelyzer
+  sided item/tank/energy access from `Loader_MultiTileEntities.java:1608-1612` (#1243: items in U/LEFT, out D/RIGHT,
+  tank in U/D fill-only, energy BACK, relative to facing; input slot identity gate). `NBT_PARALLEL = 64` and
+  `mParallelDuration = false` are modelled in #1261: up to 64 copies per run, capped by `NBT_INPUT / 16`, available
+  bees/plates/honey and output room; per-tick energy `16 * copies` with unchanged scan/pass-through duration; batch
+  persist/restore and fail-closed validation. Legacy overclock / extra-packet acceleration stays unmodelled as an
+  existing fixed-rate simplification.
+- **KEEP_LOGIC** — hive day/night genes read `getSkyDarken() < 4` (#1245), matching legacy `World.isDaytime()`
+  (fixed-time End stays day-active, Nether night-active) rather than modern `Level.isDay()`.
 - **DROP_PENDING** — the 87 crop rule names without a registered modern item stay deferred; Crops 23 external-mod
   entries and 20 Food deferred entries await Owner/B00 disposition.
+
+## B02 LV20341 genuine one-ingredient paper powered native crafting
+
+**KEEP_LOGIC** source static-map priority and genuine paper default native crafting; source-defined 1024 ticks and16EU/t. **REWRITE_PLATFORM** exact physical version1 single ingredient through live native RecipeManager and existing paid UniversalProcessing lifecycle, exact components/masked source slots, no global recipe registration. [Evidence](../evidence/reports/B02-LV-AUTOCRAFTER-POWERED-PAPER-2026-12-31.md): actual source RED repaired; 16384 EU consumed, 1024 ticks, one oak log→two exact planks recovered, no repeat, paper unchanged, absent/mismatch no debit. Focus44/native4/full6796/build/CRC all0. **DEFER/SEPARATE_SCOPE** multiple ingredients, remainder/tool, nonstandard recipes, higher tiers/USB/B04 and whole B02.
 
 ## B03 ordinary Battery Box10081–85 source-workbench acquisition
 

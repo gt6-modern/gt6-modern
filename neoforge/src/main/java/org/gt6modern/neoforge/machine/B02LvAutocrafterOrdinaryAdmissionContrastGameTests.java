@@ -32,7 +32,7 @@ import org.gt6modern.neoforge.registration.Gt6Menus;
 public final class B02LvAutocrafterOrdinaryAdmissionContrastGameTests {
     private static final String TEMPLATE="transportconnectiongametests.itempipeconnectstoexistingneighbouronplace";
     private static final String MARKER="B02_LV_AUTOCRAFTER_ORDINARY_CONTRAST";
-    private record Blueprint(ItemStack paper,ItemStack output) {}
+    record Blueprint(ItemStack paper,ItemStack output) {}
 
     @GameTest(template=TEMPLATE,timeoutTicks=120)
     public void lvAutocrafter20341GenuinePaperOrdinaryAdmissionContrast(GameTestHelper h){
@@ -116,7 +116,7 @@ public final class B02LvAutocrafterOrdinaryAdmissionContrastGameTests {
             +" processing=NOT_TESTED extraction=NOT_TESTED result=PASS");
     }
 
-    private static int emptyPlayerSlot(BasicProcessingMenu menu){
+    static int emptyPlayerSlot(BasicProcessingMenu menu){
         for(int i=menu.playerStart();i<menu.slots.size();i++)
             if(menu.getSlot(i).getItem().isEmpty())return i;
         throw new GameTestAssertException("FIXTURE_OR_COVERAGE_BLOCKED: no empty real player slot");
@@ -174,7 +174,7 @@ public final class B02LvAutocrafterOrdinaryAdmissionContrastGameTests {
             &&target.basicProcessing().energyBuffer().storedUnits()==0,"unchanged paper, unpowered and empty ordinary inventory");
     }
 
-    private static Blueprint encodeAndPaySource(GameTestHelper h,ServerPlayer actor,BlockPos pos){
+    static Blueprint encodeAndPaySource(GameTestHelper h,ServerPlayer actor,BlockPos pos){
         var menu=openTable(h,actor,pos,Direction.UP);
         var table=(ToolCraftingTableBlockEntity)h.getLevel().getBlockEntity(pos);
         fixture(table!=null,"actual advanced table block entity");
@@ -219,7 +219,7 @@ public final class B02LvAutocrafterOrdinaryAdmissionContrastGameTests {
         return new Blueprint(actualPaper,expected);
     }
 
-    private static BlockPos place(GameTestHelper h,ServerPlayer actor,BlockPos relative,String path){
+    static BlockPos place(GameTestHelper h,ServerPlayer actor,BlockPos relative,String path){
         var pos=h.absolutePos(relative);var level=h.getLevel();
         var stack=registered(path);
         fixture(level.getBlockState(pos).isAir()&&level.getBlockState(pos.below()).isAir(),"in-bounds clear physical placement "+path);
@@ -236,7 +236,7 @@ public final class B02LvAutocrafterOrdinaryAdmissionContrastGameTests {
         return pos;
     }
 
-    private static MachineBlockEntity machine(GameTestHelper h,BlockPos pos,int id){
+    static MachineBlockEntity machine(GameTestHelper h,BlockPos pos,int id){
         var be=h.getLevel().getBlockEntity(pos);
         fixture(be instanceof MachineBlockEntity,"exact machine block entity "+id);
         var m=(MachineBlockEntity)be;
@@ -248,7 +248,7 @@ public final class B02LvAutocrafterOrdinaryAdmissionContrastGameTests {
         fixture(actor.containerMenu instanceof ToolCraftingTableMenu,"actual table menu "+face);
         return(ToolCraftingTableMenu)actor.containerMenu;
     }
-    private static BasicProcessingMenu openMachine(GameTestHelper h,ServerPlayer actor,MachineBlockEntity target){
+    static BasicProcessingMenu openMachine(GameTestHelper h,ServerPlayer actor,MachineBlockEntity target){
         open(h,actor,target.getBlockPos(),Direction.UP);
         fixture(actor.containerMenu instanceof BasicProcessingMenu,"actual basic processing menu");
         return(BasicProcessingMenu)actor.containerMenu;
@@ -259,14 +259,14 @@ public final class B02LvAutocrafterOrdinaryAdmissionContrastGameTests {
             new BlockHitResult(pos.getCenter().add(face.getStepX()*.5,face.getStepY()*.5,face.getStepZ()*.5),face,pos,false));
     }
 
-    private static void put(ServerPlayer actor,AbstractContainerMenu menu,int slot,ItemStack stack){
+    static void put(ServerPlayer actor,AbstractContainerMenu menu,int slot,ItemStack stack){
         fixture(menu.getCarried().isEmpty()&&menu.getSlot(slot).getItem().isEmpty(),"empty physical menu destination "+slot);
         var expected=stack.copy();
         menu.setCarried(stack);
         menu.clicked(slot,0,ClickType.PICKUP,actor);
         fixture(menu.getCarried().isEmpty()&&ItemStack.matches(expected,menu.getSlot(slot).getItem()),"actual physical menu input "+slot);
     }
-    private static ItemStack take(ServerPlayer actor,AbstractContainerMenu menu,int slot,ItemStack expected){
+    static ItemStack take(ServerPlayer actor,AbstractContainerMenu menu,int slot,ItemStack expected){
         check(menu.getCarried().isEmpty(),"empty actual extraction cursor");
         menu.clicked(slot,0,ClickType.PICKUP,actor);
         var result=menu.getCarried();
