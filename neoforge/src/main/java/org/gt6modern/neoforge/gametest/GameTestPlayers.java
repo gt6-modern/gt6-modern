@@ -1,11 +1,18 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.neoforge.gametest;
 
+import com.mojang.authlib.GameProfile;
+import io.netty.channel.embedded.EmbeddedChannel;
+import java.util.UUID;
+import net.minecraft.network.Connection;
+import net.minecraft.network.protocol.PacketFlow;
+import net.minecraft.server.network.CommonListenerCookie;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.GameType;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.gametest.framework.GameTestInfo;
 import net.minecraft.gametest.framework.GameTestListener;
 import net.minecraft.gametest.framework.GameTestRunner;
-import net.minecraft.server.level.ServerPlayer;
 
 /** Connected mock players belong to one test attempt, including its asynchronous work. */
 public final class GameTestPlayers {
@@ -14,6 +21,27 @@ public final class GameTestPlayers {
     public static ServerPlayer create(GameTestHelper helper) {
         ServerPlayer player = helper.makeMockServerPlayerInLevel();
         helper.testInfo.addListener(new OwnedPlayer(player));
+        return player;
+    }
+
+    /**
+     * Connects a real non-creative ServerPlayer for fixtures that need survival
+     * authority (block drops, permission checks). {@link #create(GameTestHelper)}
+     * deliberately uses the vanilla mock actor, which is creative.
+     */
+    public static ServerPlayer realPlayer(GameTestHelper helper) {
+        CommonListenerCookie cookie = CommonListenerCookie.createInitial(
+            new GameProfile(UUID.randomUUID(), "gt6modern-gametest"), false);
+        ServerPlayer player = new ServerPlayer(helper.getLevel().getServer(),
+            helper.getLevel(), cookie.gameProfile(), cookie.clientInformation());
+        Connection connection = new Connection(PacketFlow.SERVERBOUND);
+        new EmbeddedChannel(connection);
+        helper.getLevel().getServer().getPlayerList().placeNewPlayer(connection, player, cookie);
+        helper.testInfo.addListener(new OwnedPlayer(player));
+        player.setGameMode(GameType.SURVIVAL);
+        if (player.isCreative() || player.isSpectator()) {
+            throw new IllegalStateException("GameTest real player must be a survival actor");
+        }
         return player;
     }
 
