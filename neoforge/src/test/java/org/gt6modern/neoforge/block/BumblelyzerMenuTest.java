@@ -58,7 +58,8 @@ class BumblelyzerMenuTest {
         stack.setCount(64);
         assertEquals(64, beeSlot.getMaxStackSize(stack),
             "the effective limit is the bee item's max stack size for legacy 64x parallel");
-        handler.insertItem(BumblelyzerBlockEntity.SLOT_BEE, stack, false);
+        ItemStack leftover = beeSlot.safeInsert(stack);
+        assertTrue(leftover.isEmpty(), "the GUI slot accepts a full 64-bee stack");
         assertEquals(64, beeSlot.getItem().getCount());
     }
 
