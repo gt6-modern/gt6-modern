@@ -49,6 +49,22 @@ final class StarterInterfaceTranslations {
             ? "使用温度计测量" : "Use Thermometer to Measure");
         translations.put("message.gt6modern.bumble.thermometer", chinese
             ? "温度：%1$sK - 湿度：%2$s" : "Temperature: %1$sK - Humidity: %2$s");
+        put(translations, "gui.gt6modern.bumblelyzer.batch", chinese,
+            "Batch: %1$s", "批次：%1$s");
+        put(translations, "gui.gt6modern.bumblelyzer.honey", chinese,
+            "Honey: %1$s / %2$s mB", "蜂蜜：%1$s / %2$s mB");
+        put(translations, "gui.gt6modern.bumbliary.life_breeding", chinese,
+            "Life: %1$s · Breeding: %2$s", "寿命：%1$s · 繁育：%2$s");
+        put(translations, "gui.gt6modern.bumbliary.climate", chinese,
+            "Temp: %1$s K · Humidity: %2$s%%", "温度：%1$s K · 湿度：%2$s%%");
+        put(translations, "gui.gt6modern.bumbliary.status", chinese,
+            "Status: %1$s", "状态：%1$s");
+        put(translations, "gui.gt6modern.bumbliary.status.queen", chinese,
+            "Queen active", "蜂后运行中");
+        put(translations, "gui.gt6modern.bumbliary.status.breeding", chinese,
+            "Breeding", "繁育中");
+        put(translations, "gui.gt6modern.bumbliary.status.idle", chinese,
+            "Idle", "空闲");
     }
 
     private static void put(Map<String, String> translations, String key, boolean chinese,

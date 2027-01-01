@@ -17,6 +17,7 @@ import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -174,6 +175,55 @@ class BumblelyzerBlockEntityTest {
         assertEquals(8, output.getCount());
         assertEquals(Boolean.TRUE, output.get(Gt6DataComponents.BUMBLE_SCANNED.get()));
         assertEquals(16000 - 8 * 16, restored.energyBuffer().storedUnits());
+    }
+
+    @Test
+    void menuDataMirrorsActiveJobProgressEnergyHoneyAndBatch() {
+        BumblelyzerBlockEntity analyzer = analyzer(5);
+        ItemStack bees = bee(false);
+        bees.setCount(10);
+        analyzer.inventory().setStackInSlot(BumblelyzerBlockEntity.SLOT_BEE, bees);
+        ItemStack plates = plate();
+        plates.setCount(10);
+        analyzer.inventory().setStackInSlot(BumblelyzerBlockEntity.SLOT_PLATE, plates);
+        analyzer.tank().fill(
+            new FluidStack(Gt6Fluids.source(FluidId.gt6Modern("honey")).get(), 1000),
+            IFluidHandler.FluidAction.EXECUTE);
+        charge(analyzer, 65536);
+
+        BumblelyzerMenu menu = new BumblelyzerMenu(0, new Inventory(null), analyzer);
+        assertEquals(65536, menu.storedEnergy());
+        assertEquals(8192 * 600, menu.energyCapacity());
+        assertEquals(1000, menu.honeyAmount());
+        assertEquals(1000, menu.honeyCapacity());
+        assertEquals(0, menu.progressTicks());
+        assertEquals(0, menu.durationTicks());
+        assertFalse(menu.active());
+        assertEquals(0, menu.parallelCount());
+
+        analyzer.tickMachine(null);
+        assertEquals(64, menu.durationTicks());
+        assertEquals(10, menu.parallelCount());
+        assertTrue(menu.active());
+        assertEquals(900, menu.honeyAmount(), "10 copies consume 100 mB honey");
+
+        for (int tick = 0; tick < 10; tick++) {
+            analyzer.tickMachine(null);
+        }
+        assertEquals(10, menu.progressTicks());
+        assertEquals(16, menu.scaledProgress(108), "10/64 of the 108px progress bar");
+        assertEquals(65536 - 10 * 160, menu.storedEnergy());
+        for (int tick = 0; tick < 53; tick++) {
+            analyzer.tickMachine(null);
+        }
+        assertTrue(menu.active());
+        assertEquals(63, menu.progressTicks());
+        analyzer.tickMachine(null);
+        assertFalse(menu.active());
+        assertEquals(0, menu.progressTicks());
+        assertEquals(0, menu.durationTicks());
+        assertEquals(0, menu.parallelCount());
+        assertEquals(64, analyzer.inventory().getStackInSlot(BumblelyzerBlockEntity.SLOT_OUTPUT).getCount());
     }
 
     @Test

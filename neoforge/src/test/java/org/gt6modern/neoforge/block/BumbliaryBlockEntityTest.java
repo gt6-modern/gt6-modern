@@ -9,6 +9,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import org.gt6modern.core.bee.BumbleGenes;
 import org.gt6modern.core.bee.BumbleMeta;
@@ -46,6 +47,34 @@ class BumbliaryBlockEntityTest {
         return new BumbliaryInventoryAdapter(
             new net.neoforged.neoforge.items.ItemStackHandler(36), new java.util.Random())
             .stack(bee, 1);
+    }
+
+    @Test
+    void menuDataMirrorsLifeBreedingClimateAndState() {
+        BumbliaryBlockEntity be = basic();
+        be.machineState().setLife(1234);
+        be.machineState().setBreedingCountDown(600);
+        be.machineState().offSpring().add(new org.gt6modern.core.bee.BumbleBee(
+            0, BumbleMeta.PRINCESS, true, GENES));
+
+        BumbliaryMenu menu = new BumbliaryMenu(0, new Inventory(null), be, false);
+        assertEquals(1234, menu.lifeTicks());
+        assertEquals(600, menu.breedingCountDown());
+        assertEquals((int) org.gt6modern.core.bee.BumbliaryEnvironment.DEFAULT_TEMPERATURE,
+            menu.temperatureKelvin());
+        assertEquals(100, menu.humidityPercent());
+        assertFalse(menu.skyExposed());
+        assertTrue(menu.queenActive());
+        assertTrue(menu.passiveRunning());
+        assertEquals(1, menu.offspringCount());
+
+        be.machineState().setLife(0);
+        be.machineState().setBreedingCountDown(1000);
+        assertFalse(menu.queenActive());
+        assertTrue(menu.passiveRunning(), "breedingCountDown < 1200 counts as passively running");
+        be.machineState().setBreedingCountDown(1200);
+        assertFalse(menu.passiveRunning());
+        assertEquals(0, menu.lifeTicks());
     }
 
     @Test
