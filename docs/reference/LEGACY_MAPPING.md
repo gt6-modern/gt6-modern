@@ -1943,3 +1943,7 @@ Pinned Loader1497–1501, RecipeMapAutocrafting L66–130 and MultiTileEntityBas
 ## B03 ordinary nickel-cadmium battery assembly 14020–14024
 
 Pinned Loader1044–1048: **KEEP_LOGIC** exact five ordinary source patterns, supplied filled cell20005 distinct from empty20004, BatteryAlloy plates, tier width-one insulated cables, upward circuit alternatives and four lower-tier wirecutter positions. **REWRITE_PLATFORM** native shaped recipes preserving actual payment and placement. [Actual evidence](../evidence/reports/B03-NICKEL-CADMIUM-BATTERY-SOURCE-2027-01-02.md). Cell manufacture/filling, active charging/discharge and whole package are separate.
+
+## B02 electric Autocrafter higher-tier genuine held-paper UP ordinary admission
+
+Pinned MultiTileEntityBasicMachine L549–554 and RecipeMapAutocrafting L159–162: **KEEP_LOGIC** real held-paper matching before the ordinary static recipe predicate; **REWRITE_PLATFORM** native UP item capability validity, simulation and actual insertion for exactly five electric owners, higher single occupied count-one typed slot only. [Actual receipts](../evidence/reports/B02-HIGHER-AUTOCRAFTER-EXTERNAL-ADMISSION-2027-01-02.md). Keep LV full template semantics and existing ordinary GUI, no multi-slot or repeated-item automation claim.
