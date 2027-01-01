@@ -1867,3 +1867,7 @@ Pinned legacy `gregtech/loaders/c/Loader_Recipes_Crops.java`, `gregapi/load/Load
   (fixed-time End stays day-active, Nether night-active) rather than modern `Level.isDay()`.
 - **DROP_PENDING** — the 87 crop rule names without a registered modern item stay deferred; Crops 23 external-mod
   entries and 20 Food deferred entries await Owner/B00 disposition.
+
+## B02 LV20341 genuine one-ingredient paper powered native crafting
+
+**KEEP_LOGIC** source static-map priority and genuine paper default native crafting; source-defined 1024 ticks and16EU/t. **REWRITE_PLATFORM** exact physical version1 single ingredient through live native RecipeManager and existing paid UniversalProcessing lifecycle, exact components/masked source slots, no global recipe registration. [Evidence](../evidence/reports/B02-LV-AUTOCRAFTER-POWERED-PAPER-2026-12-31.md): actual source RED repaired; 16384 EU consumed, 1024 ticks, one oak log→two exact planks recovered, no repeat, paper unchanged, absent/mismatch no debit. Focus44/native4/full6796/build/CRC all0. **DEFER/SEPARATE_SCOPE** multiple ingredients, remainder/tool, nonstandard recipes, higher tiers/USB/B04 and whole B02.
