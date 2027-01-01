@@ -36,12 +36,21 @@ public final class GameTestPlayers {
      * deliberately uses the vanilla mock actor, which is creative.
      */
     public static ServerPlayer realPlayer(GameTestHelper helper) {
+        return realPlayerWithChannel(helper).player();
+    }
+
+    /**
+     * Same connected survival player as {@link #realPlayer(GameTestHelper)}, plus the
+     * embedded channel that receives its outbound packets so interaction tests can assert
+     * server-to-client chat payloads.
+     */
+    public static RealPlayer realPlayerWithChannel(GameTestHelper helper) {
         CommonListenerCookie cookie = CommonListenerCookie.createInitial(
             new GameProfile(UUID.randomUUID(), "gt6modern-gametest"), false);
         ServerPlayer player = new ServerPlayer(helper.getLevel().getServer(),
             helper.getLevel(), cookie.gameProfile(), cookie.clientInformation());
         Connection connection = new Connection(PacketFlow.SERVERBOUND);
-        new EmbeddedChannel(connection);
+        EmbeddedChannel channel = new EmbeddedChannel(connection);
         // The fake connection skips NeoForge's configuration-phase channel
         // negotiation, so register the built-in play screen payload used by
         // ServerPlayer.openMenu(provider, pos) before placing the player.
@@ -57,8 +66,10 @@ public final class GameTestPlayers {
         if (player.isCreative() || player.isSpectator()) {
             throw new IllegalStateException("GameTest real player must be a survival actor");
         }
-        return player;
+        return new RealPlayer(player, channel);
     }
+
+    public record RealPlayer(ServerPlayer player, EmbeddedChannel channel) { }
 
     /** Also usable at the end of a synchronous fixture inside a large parameter loop. */
     public static void release(ServerPlayer player) {

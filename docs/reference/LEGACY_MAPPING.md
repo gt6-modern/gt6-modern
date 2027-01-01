@@ -1887,6 +1887,10 @@ Pinned legacy `gregtech/loaders/c/Loader_Recipes_Crops.java`, `gregapi/load/Load
   enclosed pocket and rejects open or liquid pockets without changing the host block, `placeCavePass` scans the
   Overworld y=8..27 cave column, and `placeEnd` scans from y=16 for the first enclosed end-stone pocket and stocks
   the End species; covered on a real ServerLevel by `B06BumbleHiveWorldgenGameTests` (#1283, main `0fcf4643b`).
+  Sky exposure for the stocked genes follows legacy `placeHive` (`!hasNoSky && getPrecipitationHeight(x,z) <= y+5`)
+  through `DimensionType.hasSkyLight()` and `Heightmap.MOTION_BLOCKING` (up to four cover blocks count as open sky),
+  covered by `BumbleHiveFeatureTest.skyExposedFollowsLegacyPrecipitationHeightWindow` and
+  `B06BumbleHiveWorldgenGameTests.environmentGenesUseLegacyPrecipitationHeightSkyWindow` (#1291, main `564fc778d`).
 - **KEEP_LOGIC** — hive day/night genes read `getSkyDarken() < 4` (#1245), matching legacy `World.isDaytime()`
   (fixed-time End stays day-active, Nether night-active) rather than modern `Level.isDay()`.
 - **DROP_PENDING** — the 87 crop rule names without a registered modern item stay deferred; Crops 23 external-mod
@@ -1935,3 +1939,7 @@ Pinned Loader1033–1037: **KEEP_LOGIC** exact five source patterns, supplied fi
 ## B02 electric Autocrafter higher-tier standard single-input powered paper fallback
 
 Pinned Loader1497–1501, RecipeMapAutocrafting L66–130 and MultiTileEntityBasicMachine L768–773: **KEEP_LOGIC** genuine physical typed paper and minimum-rate ×4/work ×2 per tier; **REWRITE_PLATFORM** pure core arithmetic, native shaped/shapeless single occupied slot with no remaining-item obligations and ordinary GUI admission. [Actual receipts](../evidence/reports/B02-HIGHER-AUTOCRAFTER-POWERED-PAPER-2027-01-02.md). Higher multi-item, remaining items, external UP admission and variable packet timing are separate. No arbitrary recipes or whole B02 claim.
+
+## B03 ordinary nickel-cadmium battery assembly 14020–14024
+
+Pinned Loader1044–1048: **KEEP_LOGIC** exact five ordinary source patterns, supplied filled cell20005 distinct from empty20004, BatteryAlloy plates, tier width-one insulated cables, upward circuit alternatives and four lower-tier wirecutter positions. **REWRITE_PLATFORM** native shaped recipes preserving actual payment and placement. [Actual evidence](../evidence/reports/B03-NICKEL-CADMIUM-BATTERY-SOURCE-2027-01-02.md). Cell manufacture/filling, active charging/discharge and whole package are separate.
