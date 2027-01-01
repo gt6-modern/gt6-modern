@@ -1871,9 +1871,10 @@ Pinned legacy `gregtech/loaders/c/Loader_Recipes_Crops.java`, `gregapi/load/Load
   is wired as `BumblelyzerBlock.machine_state` (#1273/D222) with the legacy `NBT_INPUT / 2` start gate; `B06BumblelyzerGameTests`
   (#1275) covers the real-ServerLevel blockstate sync. The legacy GUI backgrounds `machines/Bumblelyzer.png` and
   `Bumbliary.png` are imported byte-for-byte under lowercase paths with CC0 provenance and canonical PXL sources, and wired
-  into `BumblelyzerScreen`/36-slot `BumbliaryScreen` (#1284, pending merge), with Bumblelyzer slots aligned to the source
+  into `BumblelyzerScreen`/36-slot `BumbliaryScreen` (#1284, main `a85bfeab0`), with Bumblelyzer slots aligned to the source
   35/53/107,25 layout. The advanced machine's 20-slot layout and `BumbliaryAdvanced.png` background remain pending the
-  Owner decision; real client visual capture is still owed.
+  Owner decision. A real Xvfb client opened both menus and matched the wired backgrounds slot-for-slot
+  (only the hover highlight differed), verified extension-panel fill/borders and label text pixels.
 - **REWRITE_PLATFORM** — Bumble Hive storage contract from `MultiTileEntityBumbleHive`: a real player harvest drops
   all nine stored slots exactly once (`IMTE_OnBlockHarvested` + `canDrop`), non-player removal destroys the contents
   without drops, and no side exposes automated item I/O (`getAccessibleSlotsFromSide2 = none`). `B06BumbleHiveGameTests`
@@ -1918,3 +1919,7 @@ RecipeMapAutocrafting L66–130: **KEEP_LOGIC** source container return once per
 ## B03 ordinary/large higher Battery Box and IV portable source-cell runtime
 
 Pinned Loader1099–1100 and TileEntityBase09PowerCell: **KEEP_LOGIC** exact registered 14600/14601 one-way IV packet window, owned empty variant and source storage capacity; **REWRITE_PLATFORM** passive portable adapter and existing natural Battery Box transfer. [Actual bounded evidence](../evidence/reports/B03-IV-CELL-BATTERY-RUNTIME-2027-01-01.md): two earned IV hosts drain a supplied charged source cell and recover once, four HV/EV boxes demonstrate paid natural charge/drain/front-only conservation. No IV recharge or front emission, source manufacture, B04, other cells or full B03 claim.
+
+## B02 electric Autocrafter higher-tier physical genuine-paper custody
+
+Pinned Loader1497–1501: **KEEP_LOGIC** exact electric 20341–20345 identity and source physical used-paper custody; **REWRITE_PLATFORM** dedicated compatible menu, persisted opaque paper and exact one-time recovery. [Actual evidence](../evidence/reports/B02-HIGHER-AUTOCRAFTER-PAPER-2027-01-01.md). Existing ordinary/dynamic processing remains explicitly LV-only; higher-tier energy and output parity require separate tests.
