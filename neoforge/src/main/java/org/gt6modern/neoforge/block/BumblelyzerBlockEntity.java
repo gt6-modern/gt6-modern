@@ -41,9 +41,12 @@ import org.gt6modern.neoforge.registration.Gt6Items;
 /**
  * Modern equivalent of the legacy Bumblelyzer (pinned legacy {@code 3703e403},
  * MTE 20541-20545, {@code MultiTileEntityBasicMachineElectric}): the bee analyzer.
- * One bee stack per run; the scanning branch consumes 10 mB honey and one tiny paper
- * plate over 64 ticks at 16 units/tick, the pass-through branch re-publishes an
- * already-scanned bee in 1 tick. The pure job lifecycle lives in core
+ * Each run processes up to the legacy {@code NBT_PARALLEL = 64} copies, capped by the
+ * tier voltage gate ({@code NBT_INPUT / 16}), available bees/plates/honey and output
+ * room. The scanning branch consumes 10 mB honey and one tiny paper plate per bee over
+ * 64 ticks at 16 units/tick; the pass-through branch re-publishes already-scanned bees
+ * in 1 tick. Per-tick energy scales with the copy count while the duration does not
+ * (legacy {@code mParallelDuration = false}). The pure job lifecycle lives in core
  * ({@link org.gt6modern.core.bee.BumblelyzerRuntime}); this shell owns the slots,
  * the honey tank, the EU packet buffer and persistence.
  *
@@ -213,27 +216,45 @@ public final class BumblelyzerBlockEntity extends BlockEntity implements MenuPro
         }
         if (!pendingOutput.isEmpty()) return; // output blocked; never double-consume
         ItemStack bee = inventory.getStackInSlot(SLOT_BEE);
-        if (bee.isEmpty() || !inventory.getStackInSlot(SLOT_OUTPUT).isEmpty()) return;
+        if (bee.isEmpty()) return;
         var analysis = recipeAdapter.analyze(bee).orElse(null);
         if (analysis == null) return;
+        int outputRoom = outputRoomFor(analysis.output());
+        if (outputRoom <= 0) return;
         BumbleItemState beeState = semanticState(bee);
         if (beeState == null) return;
-        var plan = runtime.tryStart(beeState,
+        var plan = runtime.tryStart(beeState, bee.getCount(),
             tank.getFluidInTank(0).getAmount(),
-            inventory.getStackInSlot(SLOT_PLATE).getCount());
+            inventory.getStackInSlot(SLOT_PLATE).getCount(),
+            outputRoom, maximumInputUnits());
         if (plan.isEmpty()) return;
+        var start = plan.orElseThrow();
         // Atomic consumption ownership (core contract): inputs leave the slots
         // exactly when the job is accepted, so an aborted job cannot leak them.
-        if (analysis.honeyDropsMb() > 0) {
-            tank.drainInternal((int) analysis.honeyDropsMb());
+        if (start.honeyMbToConsume() > 0) {
+            tank.drainInternal((int) start.honeyMbToConsume());
         }
-        if (analysis.paperTinyPlates() > 0) {
-            inventory.extractItem(SLOT_PLATE, (int) analysis.paperTinyPlates(), false);
+        if (start.platesToConsume() > 0) {
+            inventory.extractItem(SLOT_PLATE, (int) start.platesToConsume(), false);
         }
-        inventory.extractItem(SLOT_BEE, 1, false);
-        pendingOutput = analysis.output().copy();
-        runtime.begin(plan.orElseThrow());
+        inventory.extractItem(SLOT_BEE, start.parallelCount(), false);
+        pendingOutput = analysis.output().copyWithCount(start.parallelCount());
+        runtime.begin(start);
         setChanged();
+    }
+
+    /**
+     * Free output room for one resolved output stack (legacy {@code canOutput}): an
+     * empty slot fits a full stack, a matching stack fits only its remaining room
+     * ({@code (max - count) / outputSize}), and a different item blocks the run.
+     */
+    private int outputRoomFor(ItemStack output) {
+        ItemStack slot = inventory.getStackInSlot(SLOT_OUTPUT);
+        if (slot.isEmpty()) {
+            return Math.max(1, output.getMaxStackSize() / output.getCount());
+        }
+        if (!ItemStack.isSameItemSameComponents(slot, output)) return 0;
+        return Math.max(0, (slot.getMaxStackSize() - slot.getCount()) / output.getCount());
     }
 
     private void publishOutput(Level level) {
@@ -341,12 +362,12 @@ public final class BumblelyzerBlockEntity extends BlockEntity implements MenuPro
             long remaining = pending.getLong("remaining");
             long energyPerTick = pending.getLong("energy_per_tick");
             BumbleItemState state = output.isEmpty() ? null : semanticState(output);
-            if (state != null && remaining > 0) {
+            if (state != null && remaining > 0 && energyPerTick >= 0) {
                 // Exact resume: the countdown restarts at the persisted remaining
                 // ticks and the resources were already consumed before the save.
                 pendingOutput = output;
                 runtime.begin(new org.gt6modern.core.bee.BumblelyzerRuntime.StartPlan(
-                    state, remaining, energyPerTick, 0, 0));
+                    state, output.getCount(), remaining, energyPerTick, 0, 0));
             }
         }
     }

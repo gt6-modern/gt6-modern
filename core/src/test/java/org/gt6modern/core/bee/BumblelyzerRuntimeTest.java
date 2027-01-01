@@ -21,6 +21,52 @@ final class BumblelyzerRuntimeTest {
     }
 
     @Test
+    void parallelBatchIsCappedByLegacyLimitVoltageAndResources() {
+        BumblelyzerRuntime runtime = new BumblelyzerRuntime();
+        BumblelyzerRuntime.StartPlan full = runtime
+            .tryStart(bee(false), 100, 10_000, 100, 100, 8192).orElseThrow();
+        assertEquals(64, full.parallelCount(), "legacy NBT_PARALLEL = 64");
+        assertEquals(64 * 16, full.energyPerTick(), "per-tick energy scales with copies");
+        assertEquals(64 * 10, full.honeyMbToConsume());
+        assertEquals(64, full.platesToConsume());
+        assertEquals(64, full.durationTicks(), "parallel copies keep the recipe duration");
+
+        BumblelyzerRuntime.StartPlan tierOne = runtime
+            .tryStart(bee(false), 100, 10_000, 100, 100, 32).orElseThrow();
+        assertEquals(2, tierOne.parallelCount(), "legacy mInput / mEUt caps tier 1 at 2");
+        assertEquals(32, tierOne.energyPerTick());
+        assertEquals(20, tierOne.honeyMbToConsume());
+        assertEquals(2, tierOne.platesToConsume());
+
+        assertEquals(37, runtime.tryStart(bee(false), 100, 370, 100, 100, 8192)
+            .orElseThrow().parallelCount(), "honey limits copies");
+        assertEquals(5, runtime.tryStart(bee(false), 100, 10_000, 5, 100, 8192)
+            .orElseThrow().parallelCount(), "plates limit copies");
+        assertEquals(3, runtime.tryStart(bee(false), 3, 10_000, 100, 100, 8192)
+            .orElseThrow().parallelCount(), "bees limit copies");
+        assertEquals(7, runtime.tryStart(bee(false), 100, 10_000, 100, 7, 8192)
+            .orElseThrow().parallelCount(), "output room limits copies");
+        assertTrue(runtime.tryStart(bee(false), 100, 9, 100, 100, 8192).isEmpty(),
+            "less than one copy of honey refuses the scan");
+        assertTrue(runtime.tryStart(bee(false), 100, 10_000, 100, 0, 8192).isEmpty(),
+            "no output room refuses the run");
+        assertTrue(runtime.tryStart(bee(false), 0, 10_000, 100, 100, 8192).isEmpty(),
+            "no bees refuses the run");
+    }
+
+    @Test
+    void passThroughBatchScalesEnergyAndCountWithoutConsumingResources() {
+        BumblelyzerRuntime runtime = new BumblelyzerRuntime();
+        BumblelyzerRuntime.StartPlan plan = runtime
+            .tryStart(bee(true), 100, 0, 0, 100, 128).orElseThrow();
+        assertEquals(8, plan.parallelCount(), "tier 2 voltage gate caps at 8");
+        assertEquals(8 * 16, plan.energyPerTick());
+        assertEquals(0, plan.honeyMbToConsume());
+        assertEquals(0, plan.platesToConsume());
+        assertEquals(1, plan.durationTicks());
+    }
+
+    @Test
     void scanPlanConsumesHoneyAndPlateOverSixtyFourTicks() {
         BumblelyzerRuntime runtime = new BumblelyzerRuntime();
         Optional<BumblelyzerRuntime.StartPlan> plan = runtime.tryStart(bee(false), 1000, 5);
