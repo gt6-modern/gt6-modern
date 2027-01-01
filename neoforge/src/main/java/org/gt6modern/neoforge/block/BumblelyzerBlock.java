@@ -18,6 +18,7 @@ import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import org.gt6modern.neoforge.registration.Gt6BlockEntities;
 
@@ -30,6 +31,8 @@ import org.gt6modern.neoforge.registration.Gt6BlockEntities;
 public final class BumblelyzerBlock extends BaseEntityBlock {
     public static final MapCodec<BumblelyzerBlock> CODEC = simpleCodec(
         properties -> new BumblelyzerBlock(properties, 1));
+    public static final EnumProperty<BumblelyzerVisualState> VISUAL_STATE =
+        EnumProperty.create("machine_state", BumblelyzerVisualState.class);
 
     private final int tier;
 
@@ -42,7 +45,8 @@ public final class BumblelyzerBlock extends BaseEntityBlock {
         // D187: the body art is directional (distinct front/back/left/right sprites) and the
         // legacy rows declare side-specific IO, so the block carries a horizontal facing.
         registerDefaultState(stateDefinition.any()
-            .setValue(HorizontalDirectionalBlock.FACING, HorizontalMachineFacing.DEFAULT_FACING));
+            .setValue(HorizontalDirectionalBlock.FACING, HorizontalMachineFacing.DEFAULT_FACING)
+            .setValue(VISUAL_STATE, BumblelyzerVisualState.IDLE));
     }
 
     @Override
@@ -50,12 +54,14 @@ public final class BumblelyzerBlock extends BaseEntityBlock {
         StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
         HorizontalMachineFacing.defineFacing(builder);
+        builder.add(VISUAL_STATE);
     }
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         return defaultBlockState().setValue(
-            HorizontalDirectionalBlock.FACING, HorizontalMachineFacing.facingFor(context));
+            HorizontalDirectionalBlock.FACING, HorizontalMachineFacing.facingFor(context))
+            .setValue(VISUAL_STATE, BumblelyzerVisualState.IDLE);
     }
 
     /** 1..5, mirroring the legacy Electric_T voltage tiers (NBT_INPUT 32..8192). */
