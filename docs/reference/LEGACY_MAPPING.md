@@ -1873,7 +1873,8 @@ Pinned legacy `gregtech/loaders/c/Loader_Recipes_Crops.java`, `gregapi/load/Load
   `Bumbliary.png` are imported byte-for-byte under lowercase paths with CC0 provenance and canonical PXL sources, and wired
   into `BumblelyzerScreen`/36-slot `BumbliaryScreen` (#1284, main `a85bfeab0`), with Bumblelyzer slots aligned to the source
   35/53/107,25 layout. The advanced machine's 20-slot layout and `BumbliaryAdvanced.png` background remain pending the
-  Owner decision; real client visual capture is still owed.
+  Owner decision. A real Xvfb client opened both menus and matched the wired backgrounds slot-for-slot
+  (only the hover highlight differed), verified extension-panel fill/borders and label text pixels.
 - **REWRITE_PLATFORM** — Bumble Hive storage contract from `MultiTileEntityBumbleHive`: a real player harvest drops
   all nine stored slots exactly once (`IMTE_OnBlockHarvested` + `canDrop`), non-player removal destroys the contents
   without drops, and no side exposes automated item I/O (`getAccessibleSlotsFromSide2 = none`). `B06BumbleHiveGameTests`
