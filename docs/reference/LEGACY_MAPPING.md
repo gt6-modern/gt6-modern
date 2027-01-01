@@ -1869,8 +1869,10 @@ Pinned legacy `gregtech/loaders/c/Loader_Recipes_Crops.java`, `gregapi/load/Load
   `mMaxProgress` (`MultiTileEntityBasicMachine.java:108,1018-1019`) and sampled environment/offspring state; the legacy
   overlay selection `mActive ? overlay_active : mRunning ? overlay_running : overlay` (`MultiTileEntityBasicMachine.java:1014`)
   is wired as `BumblelyzerBlock.machine_state` (#1273/D222) with the legacy `NBT_INPUT / 2` start gate; `B06BumblelyzerGameTests`
-  (#1275) covers the real-ServerLevel blockstate sync. The legacy GUI background textures remain a B10 asset/provenance
-  follow-up and client visual capture is still owed.
+  (#1275) covers the real-ServerLevel blockstate sync. The legacy GUI backgrounds (`machines/Bumblelyzer.png`,
+  `Bumbliary.png`, `BumbliaryAdvanced.png`) are imported byte-for-byte under lowercase paths with CC0 provenance and wired
+  into `BumblelyzerScreen`/`BumbliaryScreen` (#1284, pending merge), with Bumblelyzer slots aligned to
+the source 35/53/107,25 layout and Bumbliary's advanced flag carried in menu data slot 8; real client visual capture is still owed.
 - **REWRITE_PLATFORM** — Bumble Hive storage contract from `MultiTileEntityBumbleHive`: a real player harvest drops
   all nine stored slots exactly once (`IMTE_OnBlockHarvested` + `canDrop`), non-player removal destroys the contents
   without drops, and no side exposes automated item I/O (`getAccessibleSlotsFromSide2 = none`). `B06BumbleHiveGameTests`
