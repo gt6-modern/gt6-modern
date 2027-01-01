@@ -243,7 +243,7 @@ public final class B02LvAutocrafterOrdinaryAdmissionContrastGameTests {
         fixture(m.entry().legacyId()==id&&m.basicProcessing()!=null,"actual basic processing runtime "+id);
         return m;
     }
-    private static ToolCraftingTableMenu openTable(GameTestHelper h,ServerPlayer actor,BlockPos pos,Direction face){
+    static ToolCraftingTableMenu openTable(GameTestHelper h,ServerPlayer actor,BlockPos pos,Direction face){
         open(h,actor,pos,face);
         fixture(actor.containerMenu instanceof ToolCraftingTableMenu,"actual table menu "+face);
         return(ToolCraftingTableMenu)actor.containerMenu;
