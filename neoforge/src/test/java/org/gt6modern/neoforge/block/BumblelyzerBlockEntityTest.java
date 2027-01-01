@@ -616,6 +616,56 @@ class BumblelyzerBlockEntityTest {
     }
 
     @Test
+    void visualStateMatchesLegacyActiveRunningAndIdleOverlaySelection() {
+        BumblelyzerBlockEntity idle = analyzer(1);
+        idle.tickMachine(null);
+        assertEquals(BumblelyzerVisualState.IDLE, idle.visualState(),
+            "an unpowered idle machine uses the static overlay");
+
+        BumblelyzerBlockEntity running = analyzer(1);
+        charge(running, 32); // one tier-1 packet; NBT_INPUT / 2 = 16
+        assertEquals(32, running.energyBuffer().storedUnits());
+        running.tickMachine(null);
+        assertEquals(BumblelyzerVisualState.RUNNING, running.visualState(),
+            "stored energy at least NBT_INPUT/2 shows overlay_running while idle");
+
+        BumblelyzerBlockEntity active = analyzer(1);
+        active.inventory().setStackInSlot(BumblelyzerBlockEntity.SLOT_BEE, bee(false));
+        active.inventory().setStackInSlot(BumblelyzerBlockEntity.SLOT_PLATE, plate());
+        active.tank().fill(
+            new FluidStack(Gt6Fluids.source(FluidId.gt6Modern("honey")).get(), 1000),
+            IFluidHandler.FluidAction.EXECUTE);
+        charge(active, 32);
+        active.tickMachine(null);
+        assertEquals(BumblelyzerVisualState.ACTIVE, active.visualState(),
+            "starting a job uses overlay_active");
+        active.tickMachine(null);
+        assertEquals(BumblelyzerVisualState.ACTIVE, active.visualState());
+        active.tickMachine(null);
+        assertEquals(0, active.energyBuffer().storedUnits());
+        assertEquals(BumblelyzerVisualState.ACTIVE, active.visualState(),
+            "the powered tick that drains the buffer is still active");
+        active.tickMachine(null);
+        assertEquals(BumblelyzerVisualState.IDLE, active.visualState(),
+            "an active job without enough energy falls back to the static overlay");
+    }
+
+    @Test
+    void visualStateSelectionUsesLegacyHalfPacketThreshold() {
+        assertEquals(BumblelyzerVisualState.ACTIVE,
+            BumblelyzerBlockEntity.chooseVisualState(true, true, 0, 16));
+        assertEquals(BumblelyzerVisualState.ACTIVE,
+            BumblelyzerBlockEntity.chooseVisualState(true, false, 0, 16));
+        assertEquals(BumblelyzerVisualState.RUNNING,
+            BumblelyzerBlockEntity.chooseVisualState(false, true, 16, 16));
+        assertEquals(BumblelyzerVisualState.IDLE,
+            BumblelyzerBlockEntity.chooseVisualState(false, true, 15, 16));
+        assertEquals(BumblelyzerVisualState.IDLE,
+            BumblelyzerBlockEntity.chooseVisualState(false, false, 16, 16),
+            "an unpowered active job is neither active nor running");
+    }
+
+    @Test
     void automationItemSidesFollowLegacyRelativeTable() {
         BumblelyzerBlockEntity north = analyzer(1); // default facing NORTH
         for (Direction side : new Direction[] {Direction.UP, Direction.EAST}) {

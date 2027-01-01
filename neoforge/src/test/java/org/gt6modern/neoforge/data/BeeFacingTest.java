@@ -13,6 +13,7 @@ import java.util.Map;
 import java.util.Set;
 import org.junit.jupiter.api.Test;
 import org.gt6modern.neoforge.block.BumblelyzerBlock;
+import org.gt6modern.neoforge.block.BumblelyzerVisualState;
 import org.gt6modern.neoforge.client.BeeBlockColors;
 import org.gt6modern.neoforge.registration.Gt6Blocks;
 
@@ -45,22 +46,33 @@ class BeeFacingTest {
     };
 
     @Test
-    void everyTierBlockstateHasExactlyTheFourHorizontalVariants() {
+    void everyTierBlockstateCoversFourFacingsAndThreeVisualStates() {
+        int expectedVariants = EXPECTED.size() * BumblelyzerVisualState.values().length;
         for (String tier : TIERS) {
             JsonObject variants = BumbliaryAssetsProvider.blockstateJson(tier)
                 .getAsJsonObject("variants");
-            assertEquals(EXPECTED.size(), variants.size(),
-                tier + " must expose exactly the four horizontal facings");
+            assertEquals(expectedVariants, variants.size(),
+                tier + " must expose every horizontal facing and visual state");
 
             for (var expected : EXPECTED.entrySet()) {
-                String key = "facing=" + expected.getKey();
-                assertTrue(variants.has(key), tier + " is missing variant " + key);
-                JsonObject variant = variants.getAsJsonObject(key);
-                int y = variant.has("y") ? variant.get("y").getAsInt() : 0;
-                assertEquals(expected.getValue().intValue(), y,
-                    tier + " rotates " + key + " by the wrong amount");
+                for (BumblelyzerVisualState state : BumblelyzerVisualState.values()) {
+                    String key = "facing=" + expected.getKey()
+                        + ",machine_state=" + state.getSerializedName();
+                    assertTrue(variants.has(key), tier + " is missing variant " + key);
+                    JsonObject variant = variants.getAsJsonObject(key);
+                    int y = variant.has("y") ? variant.get("y").getAsInt() : 0;
+                    assertEquals(expected.getValue().intValue(), y,
+                        tier + " rotates " + key + " by the wrong amount");
+                    String expectedModel = "gt6modern:block/" + tier
+                        + (state == BumblelyzerVisualState.IDLE
+                            ? "" : "_" + state.getSerializedName());
+                    assertEquals(expectedModel, variant.get("model").getAsString(),
+                        tier + " selects the wrong model for " + state.getSerializedName());
+                }
             }
             assertFalse(variants.has(""), tier + " must not keep the unrotated empty variant");
+            assertFalse(variants.has("facing=north"),
+                tier + " must qualify every facing with machine_state");
             assertFalse(variants.has("facing=up"), tier + " must not face vertically");
             assertFalse(variants.has("facing=down"), tier + " must not face vertically");
         }
@@ -68,32 +80,59 @@ class BeeFacingTest {
 
     @Test
     void onlyTheBasePassIsTinted() {
-        JsonObject model = BumbliaryAssetsProvider.layeredBlockModelJson("basicmachines/bumblelyzer");
-        int baseTinted = 0;
-        int overlayTinted = 0;
-        boolean sawOverlay = false;
-        for (var element : model.getAsJsonArray("elements")) {
-            JsonObject faces = element.getAsJsonObject().getAsJsonObject("faces");
-            boolean overlay = faces.entrySet().stream()
-                .anyMatch(face -> face.getValue().getAsJsonObject().get("texture")
-                    .getAsString().startsWith("#overlay_"));
-            sawOverlay |= overlay;
-            for (var face : faces.entrySet()) {
-                if (!face.getValue().getAsJsonObject().has("tintindex")) {
-                    continue;
-                }
-                assertEquals(0, face.getValue().getAsJsonObject().get("tintindex").getAsInt(),
-                    "tint index must be 0 for the base pass");
-                if (overlay) {
-                    overlayTinted++;
-                } else {
-                    baseTinted++;
+        for (BumblelyzerVisualState state : BumblelyzerVisualState.values()) {
+            JsonObject model = BumbliaryAssetsProvider.layeredBlockModelJson(
+                "basicmachines/bumblelyzer", state);
+            int baseTinted = 0;
+            int overlayTinted = 0;
+            boolean sawOverlay = false;
+            for (var element : model.getAsJsonArray("elements")) {
+                JsonObject faces = element.getAsJsonObject().getAsJsonObject("faces");
+                boolean overlay = faces.entrySet().stream()
+                    .anyMatch(face -> face.getValue().getAsJsonObject().get("texture")
+                        .getAsString().startsWith("#overlay_"));
+                sawOverlay |= overlay;
+                for (var face : faces.entrySet()) {
+                    if (!face.getValue().getAsJsonObject().has("tintindex")) {
+                        continue;
+                    }
+                    assertEquals(0, face.getValue().getAsJsonObject().get("tintindex").getAsInt(),
+                        "tint index must be 0 for the base pass");
+                    if (overlay) {
+                        overlayTinted++;
+                    } else {
+                        baseTinted++;
+                    }
                 }
             }
+            assertEquals(6, baseTinted, state + ": all six base faces are tinted");
+            assertTrue(sawOverlay, state + ": the tier model must still have an overlay element");
+            assertEquals(0, overlayTinted, state + ": the overlay pass must stay untinted");
         }
-        assertEquals(6, baseTinted, "all six base faces are tinted");
-        assertTrue(sawOverlay, "the tier model must still have an overlay element");
-        assertEquals(0, overlayTinted, "the overlay pass must stay untinted");
+    }
+
+    @Test
+    void bumblelyzerStateModelsUseLegacyOverlayDirectories() {
+        for (BumblelyzerVisualState state : BumblelyzerVisualState.values()) {
+            JsonObject textures = BumbliaryAssetsProvider.layeredBlockModelJson(
+                "basicmachines/bumblelyzer", state).getAsJsonObject("textures");
+            for (String leaf : new String[] {"bottom", "top", "front", "back", "left", "right"}) {
+                assertEquals("gt6modern:block/machine/basicmachines/bumblelyzer/colored/" + leaf,
+                    textures.get(leaf).getAsString(), state + " base " + leaf);
+                assertEquals("gt6modern:block/machine/basicmachines/bumblelyzer/"
+                    + state.overlayDirectory() + "/" + leaf,
+                    textures.get("overlay_" + leaf).getAsString(), state + " overlay " + leaf);
+            }
+        }
+    }
+
+    @Test
+    void bumblelyzerBlockDeclaresMachineStateWithIdleDefault() {
+        assertEquals("machine_state", BumblelyzerBlock.VISUAL_STATE.getName());
+        var defaults = Gt6Blocks.BUMBLELYZERS.get(0).get().defaultBlockState();
+        assertEquals(BumblelyzerVisualState.IDLE, defaults.getValue(BumblelyzerBlock.VISUAL_STATE));
+        assertEquals(12, defaults.getBlock().getStateDefinition().getPossibleStates().size(),
+            "four horizontal facings times three visual states");
     }
 
     @Test

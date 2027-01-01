@@ -15,6 +15,7 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -111,6 +112,7 @@ public final class BumblelyzerBlockEntity extends BlockEntity implements MenuPro
         }
     };
     private ItemStack pendingOutput = ItemStack.EMPTY;
+    private BumblelyzerVisualState visualState = BumblelyzerVisualState.IDLE;
 
     public BumblelyzerBlockEntity(BlockPos pos, BlockState state) {
         super(Gt6BlockEntities.BUMBLELYZER.get(), pos, state);
@@ -136,6 +138,11 @@ public final class BumblelyzerBlockEntity extends BlockEntity implements MenuPro
 
     public long maximumInputUnits() {
         return maximumInputUnits(tier);
+    }
+
+    /** Last visual state computed by the server tick (presentation mirror, not persisted). */
+    BumblelyzerVisualState visualState() {
+        return visualState;
     }
 
     public int tier() {
@@ -244,28 +251,36 @@ public final class BumblelyzerBlockEntity extends BlockEntity implements MenuPro
     }
 
     void tickMachine(Level level) {
+        boolean justActive;
         if (!runtime.idle()) {
             var plan = runtime.activePlan();
             boolean powered = plan.energyPerTick() == 0
                 || energyBuffer.consumeExact(plan.energyPerTick(), false);
             runtime.tick(powered);
             if (runtime.idle()) publishOutput(level);
-            return;
+            justActive = powered;
+        } else {
+            justActive = tryStartJob();
         }
-        if (!pendingOutput.isEmpty()) return; // output blocked; never double-consume
+        updateVisualState(level, chooseVisualState(justActive, runtime.idle(),
+            energyBuffer.storedUnits(), maximumInputUnits() / 2));
+    }
+
+    private boolean tryStartJob() {
+        if (!pendingOutput.isEmpty()) return false; // output blocked; never double-consume
         ItemStack bee = inventory.getStackInSlot(SLOT_BEE);
-        if (bee.isEmpty()) return;
+        if (bee.isEmpty()) return false;
         var analysis = recipeAdapter.analyze(bee).orElse(null);
-        if (analysis == null) return;
+        if (analysis == null) return false;
         int outputRoom = outputRoomFor(analysis.output());
-        if (outputRoom <= 0) return;
+        if (outputRoom <= 0) return false;
         BumbleItemState beeState = semanticState(bee);
-        if (beeState == null) return;
+        if (beeState == null) return false;
         var plan = runtime.tryStart(beeState, bee.getCount(),
             tank.getFluidInTank(0).getAmount(),
             inventory.getStackInSlot(SLOT_PLATE).getCount(),
             outputRoom, maximumInputUnits());
-        if (plan.isEmpty()) return;
+        if (plan.isEmpty()) return false;
         var start = plan.orElseThrow();
         // Atomic consumption ownership (core contract): inputs leave the slots
         // exactly when the job is accepted, so an aborted job cannot leak them.
@@ -279,6 +294,33 @@ public final class BumblelyzerBlockEntity extends BlockEntity implements MenuPro
         pendingOutput = analysis.output().copyWithCount(start.parallelCount());
         runtime.begin(start);
         setChanged();
+        return true;
+    }
+
+    /**
+     * Legacy {@code MultiTileEntityBasicMachine} selects its overlay with
+     * {@code mActive ? overlay_active : mRunning ? overlay_running : overlay}
+     * (line 1014). {@code mActive} is true while a job progresses with enough energy;
+     * {@code mRunning} requires stored energy to cover both the tier minimum
+     * ({@code NBT_INPUT / 2}) and, when a job exists, its per-tick requirement. An
+     * unpowered active job therefore falls back to the static overlay.
+     */
+    static BumblelyzerVisualState chooseVisualState(boolean justActive, boolean idle,
+        long storedEnergy, long minimumInput) {
+        if (justActive) return BumblelyzerVisualState.ACTIVE;
+        if (idle && storedEnergy >= minimumInput) return BumblelyzerVisualState.RUNNING;
+        return BumblelyzerVisualState.IDLE;
+    }
+
+    private void updateVisualState(Level level, BumblelyzerVisualState next) {
+        visualState = next;
+        if (level == null || level.isClientSide) return;
+        BlockState state = getBlockState();
+        if (!state.hasProperty(BumblelyzerBlock.VISUAL_STATE)) return;
+        if (state.getValue(BumblelyzerBlock.VISUAL_STATE) != next) {
+            level.setBlock(getBlockPos(), state.setValue(BumblelyzerBlock.VISUAL_STATE, next),
+                Block.UPDATE_CLIENTS);
+        }
     }
 
     /**
