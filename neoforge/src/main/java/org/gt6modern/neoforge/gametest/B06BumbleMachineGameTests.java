@@ -24,7 +24,6 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import org.gt6modern.core.Gt6ModernCore;
 import org.gt6modern.core.bee.BumbleBee;
-import org.gt6modern.core.bee.BumbleCombat;
 import org.gt6modern.core.bee.BumbleGenes;
 import org.gt6modern.core.bee.BumbleMeta;
 import org.gt6modern.core.bee.BumbleSpeciesCatalog;
@@ -40,7 +39,6 @@ import org.gt6modern.neoforge.block.BumblelyzerVisualState;
 import org.gt6modern.neoforge.block.BumbliaryBlockEntity;
 import org.gt6modern.neoforge.block.BumbliaryInventoryAdapter;
 import org.gt6modern.neoforge.block.BumbliaryMenu;
-import org.gt6modern.neoforge.entity.BumbleDamage;
 import org.gt6modern.neoforge.fluid.Gt6Fluids;
 import org.gt6modern.neoforge.registration.Gt6Blocks;
 import org.gt6modern.neoforge.registration.Gt6BumbleItems;
@@ -106,73 +104,54 @@ public final class B06BumbleMachineGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = TEMPLATE, timeoutTicks = 100)
+    @GameTest(template = TEMPLATE, timeoutTicks = 120)
     public void queenStingsUnprotectedSurvivalPlayerOnTopClick(GameTestHelper helper) {
         BumbliaryBlockEntity be = placeBumbliary(helper, false);
-        BumbleBee royal = queenBee();
-        be.inventory().setStackInSlot(BumbliaryInventory.SLOT_ROYAL, queenStack(royal));
-        be.machineState().inventory().setRoyal(royal);
         BlockPos absolute = helper.absolutePos(LOCAL_POS);
         ServerPlayer player = GameTestPlayers.realPlayer(helper);
-        player.setHealth(player.getMaxHealth());
-        float before = player.getHealth();
+        // Newly placed ServerPlayers carry vanilla's 60-tick spawn invulnerability;
+        // wait it out so the top-click sting exercises real survival damage.
+        helper.runAfterDelay(65, () -> {
+            seedSemanticRoyal(be);
+            player.setHealth(player.getMaxHealth());
+            float before = player.getHealth();
 
-        use(player, absolute, Direction.UP);
+            use(player, absolute, Direction.UP);
 
-        helper.assertTrue(player.containerMenu instanceof BumbliaryMenu,
-            "the stinging top click must still open the Bumbliary menu");
-        helper.assertTrue(be.machineState().breedingCountDown()
-                == BumbliaryLogic.ANGER_COOLDOWN_BASIC,
-            "the stinging top click must anger the swarm");
-        ServerPlayer directProbe = GameTestPlayers.realPlayer(helper);
-        directProbe.setHealth(directProbe.getMaxHealth());
-        boolean directSting = be.sting(helper.getLevel(), directProbe);
-        ServerPlayer genericProbe = GameTestPlayers.realPlayer(helper);
-        genericProbe.setHealth(genericProbe.getMaxHealth());
-        boolean genericHurt = genericProbe.hurt(
-            helper.getLevel().damageSources().generic(), 1.0F);
-        ServerPlayer sourceProbe = GameTestPlayers.realPlayer(helper);
-        sourceProbe.setHealth(sourceProbe.getMaxHealth());
-        boolean sourceHurt = sourceProbe.hurt(
-            BumbleDamage.source(helper.getLevel()), 1.0F);
-        int attackDamage = BumbleCombat.attack(queenBee().meta(),
-            new BumbleCombat.Target(false, false, false, false, true)).damage();
-        helper.assertTrue(player.getHealth() == before - 1.0F,
-            "an unprotected survival player must take one base sting damage, health="
-                + player.getHealth() + ", royal=" + be.machineState().inventory().royal()
-                + ", instabuild=" + player.getAbilities().instabuild
-                + ", invulnerable=" + player.getAbilities().invulnerable
-                + ", invulnerableTime=" + player.invulnerableTime
-                + ", lastDamageSource=" + player.getLastDamageSource()
-                + ", directSting=" + directSting + ", directHealth=" + directProbe.getHealth()
-                + ", genericHurt=" + genericHurt + ", genericHealth=" + genericProbe.getHealth()
-                + ", sourceHurt=" + sourceHurt + ", sourceHealth=" + sourceProbe.getHealth()
-                + ", attackDamage=" + attackDamage);
-        helper.succeed();
+            helper.assertTrue(player.containerMenu instanceof BumbliaryMenu,
+                "the stinging top click must still open the Bumbliary menu");
+            helper.assertTrue(be.machineState().breedingCountDown()
+                    == BumbliaryLogic.ANGER_COOLDOWN_BASIC,
+                "the stinging top click must anger the swarm");
+            helper.assertTrue(player.getHealth() == before - 1.0F,
+                "an unprotected survival player must take one base sting damage, health="
+                    + player.getHealth());
+            helper.succeed();
+        });
     }
 
-    @GameTest(template = TEMPLATE, timeoutTicks = 100)
+    @GameTest(template = TEMPLATE, timeoutTicks = 120)
     public void fullInsectHazmatPreventsQueenSting(GameTestHelper helper) {
         BumbliaryBlockEntity be = placeBumbliary(helper, false);
-        BumbleBee royal = queenBee();
-        be.inventory().setStackInSlot(BumbliaryInventory.SLOT_ROYAL, queenStack(royal));
-        be.machineState().inventory().setRoyal(royal);
         BlockPos absolute = helper.absolutePos(LOCAL_POS);
         ServerPlayer player = GameTestPlayers.realPlayer(helper);
-        player.setHealth(player.getMaxHealth());
-        float before = player.getHealth();
-        equipHazmat(player, "insect");
+        helper.runAfterDelay(65, () -> {
+            seedSemanticRoyal(be);
+            player.setHealth(player.getMaxHealth());
+            float before = player.getHealth();
+            equipHazmat(player, "insect");
 
-        use(player, absolute, Direction.UP);
+            use(player, absolute, Direction.UP);
 
-        helper.assertTrue(player.containerMenu instanceof BumbliaryMenu,
-            "the protected top click must still open the Bumbliary menu");
-        helper.assertTrue(be.machineState().breedingCountDown()
-                == BumbliaryLogic.ANGER_COOLDOWN_BASIC,
-            "the protected top click must still anger the swarm");
-        helper.assertTrue(player.getHealth() == before,
-            "full insect hazmat must prevent the queen sting, health=" + player.getHealth());
-        helper.succeed();
+            helper.assertTrue(player.containerMenu instanceof BumbliaryMenu,
+                "the protected top click must still open the Bumbliary menu");
+            helper.assertTrue(be.machineState().breedingCountDown()
+                    == BumbliaryLogic.ANGER_COOLDOWN_BASIC,
+                "the protected top click must still anger the swarm");
+            helper.assertTrue(player.getHealth() == before,
+                "full insect hazmat must prevent the queen sting, health=" + player.getHealth());
+            helper.succeed();
+        });
     }
 
     @GameTest(template = TEMPLATE, timeoutTicks = 100)
@@ -272,6 +251,12 @@ public final class B06BumbleMachineGameTests {
 
     private static BumbleBee queenBee() {
         return new BumbleBee(0, BumbleMeta.QUEEN, false, GENES);
+    }
+
+    private static void seedSemanticRoyal(BumbliaryBlockEntity be) {
+        BumbleBee royal = queenBee();
+        be.inventory().setStackInSlot(BumbliaryInventory.SLOT_ROYAL, queenStack(royal));
+        be.machineState().inventory().setRoyal(royal);
     }
 
     private static ItemStack queenStack(BumbleBee royal) {
