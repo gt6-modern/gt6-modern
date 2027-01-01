@@ -1897,3 +1897,7 @@ RecipeMapAutocrafting L66–130: grouped repeated typed input identity and disti
 ## B03 large Battery Box 10091–10095 acquisition and representative natural runtime
 
 Pinned Loader L895 and MT width-four rows map five registered LV–IV recipes with exact center electric transformer and correct wires/cables, with copper/annealed alternatives and circuit tags. Actual source payments, independently earned placement and three representative last-slot runtime tests (ordinary LV, large LV/MV) are recorded in the [B03 family report](../evidence/reports/B03-LARGE-BATTERY-BOX-FAMILY-2027-01-01.md). No all-tier runtime or whole B03 parity claim.
+
+## B02 LV20341 genuine nine-cell paper resolution
+
+RecipeMapAutocrafting L66–130: the bounded physical 1–9 genuine typed-cell standard native route, including all nine actual occupancy counts, now has [source RED and product evidence](../evidence/reports/B02-LV-AUTOCRAFTER-NINE-CELL-2027-01-01.md). Static recipes first; exact grouped and physical allocation, actual debit, paper retained, output once. Native container remainders, GT hand tools, infinite selectors, USB, higher tiers and whole-package parity remain outside this result.
