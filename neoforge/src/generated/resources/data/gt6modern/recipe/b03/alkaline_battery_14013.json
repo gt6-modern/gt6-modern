@@ -1,0 +1,48 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "B": {
+      "ingredient": {
+        "item": "gt6modern:standalone_multi_item_technological_20003"
+      }
+    },
+    "C": {
+      "ingredient": {
+        "tag": "gt6modern:circuit3"
+      }
+    },
+    "P": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:battery_alloy"
+        },
+        "items": "gt6modern:form_plate"
+      }
+    },
+    "W": {
+      "ingredient": {
+        "item": "gt6modern:transport/electric_cable/28716"
+      }
+    },
+    "x": {
+      "tool": "craftingToolWireCutter"
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "WxW",
+    "BCB",
+    "BPB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:machine/battery_box/14013"
+  },
+  "source": {
+    "legacyLines": "1036",
+    "legacyPath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
+    "legacySymbol": "MultiTileEntityBatteryEU512",
+    "sourceEntryKey": "source/src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java#L1036#MultiTileEntityBatteryEU512@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}
