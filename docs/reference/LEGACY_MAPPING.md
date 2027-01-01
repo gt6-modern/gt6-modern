@@ -1947,3 +1947,7 @@ Pinned Loader1044–1048: **KEEP_LOGIC** exact five ordinary source patterns, su
 ## B02 electric Autocrafter higher-tier genuine held-paper UP ordinary admission
 
 Pinned MultiTileEntityBasicMachine L549–554 and RecipeMapAutocrafting L159–162: **KEEP_LOGIC** real held-paper matching before the ordinary static recipe predicate; **REWRITE_PLATFORM** native UP item capability validity, simulation and actual insertion for exactly five electric owners, higher single occupied count-one typed slot only. [Actual receipts](../evidence/reports/B02-HIGHER-AUTOCRAFTER-EXTERNAL-ADMISSION-2027-01-02.md). Keep LV full template semantics and existing ordinary GUI, no multi-slot or repeated-item automation claim.
+
+## B03 advanced lithium-cobalt battery assembly 14030–14034
+
+Pinned Loader1054–1058 and MultiItemTechnological L476–478: **KEEP_LOGIC** five advanced source patterns, supplied filled LiCoO2 cell20007 vs empty20006, literal two-column ULV pattern, tier width-one insulated cables, minimum circuit indices2–6, BatteryAlloy plates and four lower-tier wirecutter payments. **REWRITE_PLATFORM** native shaped recipes preserving actual source and exact zero-energy placement at V×64,000 capacity. [Actual evidence](../evidence/reports/B03-LITHIUM-COBALT-BATTERY-SOURCE-2027-01-02.md). Cell manufacture/filling and active charging/discharge are separate.
