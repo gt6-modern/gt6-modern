@@ -1919,3 +1919,7 @@ RecipeMapAutocrafting L66–130: **KEEP_LOGIC** source container return once per
 ## B03 ordinary/large higher Battery Box and IV portable source-cell runtime
 
 Pinned Loader1099–1100 and TileEntityBase09PowerCell: **KEEP_LOGIC** exact registered 14600/14601 one-way IV packet window, owned empty variant and source storage capacity; **REWRITE_PLATFORM** passive portable adapter and existing natural Battery Box transfer. [Actual bounded evidence](../evidence/reports/B03-IV-CELL-BATTERY-RUNTIME-2027-01-01.md): two earned IV hosts drain a supplied charged source cell and recover once, four HV/EV boxes demonstrate paid natural charge/drain/front-only conservation. No IV recharge or front emission, source manufacture, B04, other cells or full B03 claim.
+
+## B02 electric Autocrafter higher-tier physical genuine-paper custody
+
+Pinned Loader1497–1501: **KEEP_LOGIC** exact electric 20341–20345 identity and source physical used-paper custody; **REWRITE_PLATFORM** dedicated compatible menu, persisted opaque paper and exact one-time recovery. [Actual evidence](../evidence/reports/B02-HIGHER-AUTOCRAFTER-PAPER-2027-01-01.md). Existing ordinary/dynamic processing remains explicitly LV-only; higher-tier energy and output parity require separate tests.

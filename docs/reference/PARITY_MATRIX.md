@@ -1628,3 +1628,7 @@ Acquisition PASS five exact large 10091–10095, real 41 lawful payments and 40 
 ### B03 ordinary/large higher Battery Box and IV portable-cell runtime
 
 **PASS bounded** actual four HV/EV paid runtime cases, two IV supplied-cell natural drain and exact recovery, two IV incompatible controls. Eight unique saved native green, focus25, corrected full6,838/1,360 XML all zero, latest 113/20 XML all zero plus compile/verifier/build/dual CRC. [Actual receipts](../evidence/reports/B03-IV-CELL-BATTERY-RUNTIME-2027-01-01.md). IV charging/front emission and source manufacture or full-package parity remain outside.
+
+### B02 electric Autocrafter 20341–20345 genuine-paper admission
+
+**PASS bounded** five actual specialized menus, source paper paid, shifted, retained on reopen and recovered once, zero energy. Two actual LV paid controls retained unchanged; seven native PASS and latest 6,490 relevant regression tests, build/dual CRC verified. [Actual receipts](../evidence/reports/B02-HIGHER-AUTOCRAFTER-PAPER-2027-01-01.md). Higher-tier paid processing, energy/overclock, output and whole B02 remain unverified.
