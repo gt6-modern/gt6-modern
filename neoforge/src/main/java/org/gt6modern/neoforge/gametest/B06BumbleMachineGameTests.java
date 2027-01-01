@@ -124,7 +124,11 @@ public final class B06BumbleMachineGameTests {
             "the stinging top click must anger the swarm");
         helper.assertTrue(player.getHealth() == before - 1.0F,
             "an unprotected survival player must take one base sting damage, health="
-                + player.getHealth());
+                + player.getHealth() + ", royal=" + be.machineState().inventory().royal()
+                + ", instabuild=" + player.getAbilities().instabuild
+                + ", invulnerable=" + player.getAbilities().invulnerable
+                + ", invulnerableTime=" + player.invulnerableTime
+                + ", lastDamageSource=" + player.getLastDamageSource());
         helper.succeed();
     }
 
