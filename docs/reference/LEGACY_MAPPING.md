@@ -1887,6 +1887,10 @@ Pinned legacy `gregtech/loaders/c/Loader_Recipes_Crops.java`, `gregapi/load/Load
   enclosed pocket and rejects open or liquid pockets without changing the host block, `placeCavePass` scans the
   Overworld y=8..27 cave column, and `placeEnd` scans from y=16 for the first enclosed end-stone pocket and stocks
   the End species; covered on a real ServerLevel by `B06BumbleHiveWorldgenGameTests` (#1283, main `0fcf4643b`).
+  Sky exposure for the stocked genes follows legacy `placeHive` (`!hasNoSky && getPrecipitationHeight(x,z) <= y+5`)
+  through `DimensionType.hasSkyLight()` and `Heightmap.MOTION_BLOCKING` (up to four cover blocks count as open sky),
+  covered by `BumbleHiveFeatureTest.skyExposedFollowsLegacyPrecipitationHeightWindow` and
+  `B06BumbleHiveWorldgenGameTests.environmentGenesUseLegacyPrecipitationHeightSkyWindow` (#1291, pending merge).
 - **KEEP_LOGIC** — hive day/night genes read `getSkyDarken() < 4` (#1245), matching legacy `World.isDaytime()`
   (fixed-time End stays day-active, Nether night-active) rather than modern `Level.isDay()`.
 - **DROP_PENDING** — the 87 crop rule names without a registered modern item stay deferred; Crops 23 external-mod

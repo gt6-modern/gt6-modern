@@ -10,6 +10,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import org.gt6modern.core.bee.BumbleMeta;
@@ -118,6 +119,34 @@ public final class B06BumbleHiveWorldgenGameTests {
         helper.assertTrue(hive.inventory().getStackInSlot(2).is(
             Gt6BumbleCombs.item(WorldgenHives.END.comb())),
             "stocked comb did not match the End species");
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 100)
+    public void environmentGenesUseLegacyPrecipitationHeightSkyWindow(GameTestHelper helper) {
+        BlockPos site = helper.absolutePos(SITE);
+        for (int dy = -3; dy <= 12; dy++) {
+            helper.getLevel().setBlockAndUpdate(site.above(dy), Blocks.AIR.defaultBlockState());
+        }
+        // Top solid at y+4 => first free block above is y+5, inside the legacy y+5 window.
+        helper.getLevel().setBlockAndUpdate(site.above(4), Blocks.STONE.defaultBlockState());
+        int openHeight = helper.getLevel().getHeight(
+            Heightmap.Types.MOTION_BLOCKING, site.getX(), site.getZ());
+        helper.assertTrue(openHeight == site.getY() + 5,
+            "open-sky height setup expected y+5, got " + openHeight);
+        var open = BumbleHiveFeature.environmentGenes(helper.getLevel(), site, new Random(42L));
+        helper.assertTrue(open.outsideActive() && !open.insideActive(),
+            "height y+5 must generate open-sky (outside-active) genes");
+        // Top solid at y+5 => first free block above is y+6, beyond the legacy window.
+        helper.getLevel().setBlockAndUpdate(site.above(4), Blocks.AIR.defaultBlockState());
+        helper.getLevel().setBlockAndUpdate(site.above(5), Blocks.STONE.defaultBlockState());
+        int coveredHeight = helper.getLevel().getHeight(
+            Heightmap.Types.MOTION_BLOCKING, site.getX(), site.getZ());
+        helper.assertTrue(coveredHeight == site.getY() + 6,
+            "covered height setup expected y+6, got " + coveredHeight);
+        var covered = BumbleHiveFeature.environmentGenes(helper.getLevel(), site, new Random(42L));
+        helper.assertTrue(covered.insideActive() && !covered.outsideActive(),
+            "height y+6 must generate sheltered (inside-active) genes");
         helper.succeed();
     }
 
