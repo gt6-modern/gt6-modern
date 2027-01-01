@@ -55,17 +55,19 @@ public final class BumblelyzerMenu extends AbstractContainerMenu {
         this.access = access;
         this.data = data;
         checkContainerDataCount(data, DATA_COUNT);
-        addSlot(new SlotItemHandler(handler, SLOT_BEE, 44, 26) {
+        // Legacy ContainerCommonBasicMachine slot coordinates (inputs 35/53,25; output
+        // 107,25) so the source GUI background's baked slot frames line up.
+        addSlot(new SlotItemHandler(handler, SLOT_BEE, 35, 25) {
             @Override public boolean mayPlace(ItemStack stack) {
                 return stack.getItem() instanceof BumbleBeeItem;
             }
         });
-        addSlot(new SlotItemHandler(handler, SLOT_PLATE, 80, 26) {
+        addSlot(new SlotItemHandler(handler, SLOT_PLATE, 53, 25) {
             @Override public boolean mayPlace(ItemStack stack) {
                 return BumblelyzerBlockEntity.isTinyPaperPlate(stack);
             }
         });
-        addSlot(new SlotItemHandler(handler, SLOT_OUTPUT, 116, 26) {
+        addSlot(new SlotItemHandler(handler, SLOT_OUTPUT, 107, 25) {
             @Override public boolean mayPlace(ItemStack stack) {
                 return false;
             }

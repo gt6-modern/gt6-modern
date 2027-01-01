@@ -1869,8 +1869,11 @@ Pinned legacy `gregtech/loaders/c/Loader_Recipes_Crops.java`, `gregapi/load/Load
   `mMaxProgress` (`MultiTileEntityBasicMachine.java:108,1018-1019`) and sampled environment/offspring state; the legacy
   overlay selection `mActive ? overlay_active : mRunning ? overlay_running : overlay` (`MultiTileEntityBasicMachine.java:1014`)
   is wired as `BumblelyzerBlock.machine_state` (#1273/D222) with the legacy `NBT_INPUT / 2` start gate; `B06BumblelyzerGameTests`
-  (#1275) covers the real-ServerLevel blockstate sync. The legacy GUI background textures remain a B10 asset/provenance
-  follow-up and client visual capture is still owed.
+  (#1275) covers the real-ServerLevel blockstate sync. The legacy GUI backgrounds `machines/Bumblelyzer.png` and
+  `Bumbliary.png` are imported byte-for-byte under lowercase paths with CC0 provenance and canonical PXL sources, and wired
+  into `BumblelyzerScreen`/36-slot `BumbliaryScreen` (#1284, pending merge), with Bumblelyzer slots aligned to the source
+  35/53/107,25 layout. The advanced machine's 20-slot layout and `BumbliaryAdvanced.png` background remain pending the
+  Owner decision; real client visual capture is still owed.
 - **REWRITE_PLATFORM** — Bumble Hive storage contract from `MultiTileEntityBumbleHive`: a real player harvest drops
   all nine stored slots exactly once (`IMTE_OnBlockHarvested` + `canDrop`), non-player removal destroys the contents
   without drops, and no side exposes automated item I/O (`getAccessibleSlotsFromSide2 = none`). `B06BumbleHiveGameTests`
@@ -1882,7 +1885,7 @@ Pinned legacy `gregtech/loaders/c/Loader_Recipes_Crops.java`, `gregapi/load/Load
   Hive worldgen placement from `WorldgenHives`: `placePocket` stocks a cave-species hive inside a 5-opaque-neighbor
   enclosed pocket and rejects open or liquid pockets without changing the host block, `placeCavePass` scans the
   Overworld y=8..27 cave column, and `placeEnd` scans from y=16 for the first enclosed end-stone pocket and stocks
-  the End species; covered on a real ServerLevel by `B06BumbleHiveWorldgenGameTests` (#1283, pending merge).
+  the End species; covered on a real ServerLevel by `B06BumbleHiveWorldgenGameTests` (#1283, main `0fcf4643b`).
 - **KEEP_LOGIC** — hive day/night genes read `getSkyDarken() < 4` (#1245), matching legacy `World.isDaytime()`
   (fixed-time End stays day-active, Nether night-active) rather than modern `Level.isDay()`.
 - **DROP_PENDING** — the 87 crop rule names without a registered modern item stay deferred; Crops 23 external-mod
