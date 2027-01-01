@@ -1951,3 +1951,7 @@ Pinned MultiTileEntityBasicMachine L549–554 and RecipeMapAutocrafting L159–1
 ## B03 advanced lithium-cobalt battery assembly 14030–14034
 
 Pinned Loader1054–1058 and MultiItemTechnological L476–478: **KEEP_LOGIC** five advanced source patterns, supplied filled LiCoO2 cell20007 vs empty20006, literal two-column ULV pattern, tier width-one insulated cables, minimum circuit indices2–6, BatteryAlloy plates and four lower-tier wirecutter payments. **REWRITE_PLATFORM** native shaped recipes preserving actual source and exact zero-energy placement at V×64,000 capacity. [Actual evidence](../evidence/reports/B03-LITHIUM-COBALT-BATTERY-SOURCE-2027-01-02.md). Cell manufacture/filling and active charging/discharge are separate.
+
+## B02 higher electric Autocrafter ordinary two/three-cell genuine paper processing
+
+Pinned RecipeMapAutocrafting L66–130 and MultiTileEntityBasicMachine L768–773: **KEEP_LOGIC** decoded genuine paper, exact grouped inputs and fixed natural source work/rate. **REWRITE_PLATFORM** bounded modern native no-remainder shaped/shapeless resolver, actual ordinary source-slot deduction and single-use output. The higher typed paper scope is one to three occupied count-one cells; LV full template and existing remainder handling, higher single-slot external UP admission remain unchanged. [Actual receipts](../evidence/reports/B02-HIGHER-AUTOCRAFTER-MULTI-PAPER-2027-01-02.md). Higher four–nine occupancy, remaining items and multi-slot external admission are separate.

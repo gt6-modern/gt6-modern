@@ -370,8 +370,11 @@ public final class BasicProcessingMachineRuntime {
             recipe=matched.orElseThrow().recipe();
         } else {
             if(!supportsAutocrafterPaperProcessing() || level==null || level.isClientSide()) return;
+            var scope = supportsLvAutocrafterPaperProcessing()
+                ? LvAutocrafterPaperRecipeResolver.TemplateScope.LV_FULL
+                : LvAutocrafterPaperRecipeResolver.TemplateScope.HIGHER_THREE_ORDINARY;
             var candidate=LvAutocrafterPaperRecipeResolver.resolve(level,lvAutocrafterPaper.getStackInSlot(0),actualInputs,
-                universalAdapter,config,!supportsLvAutocrafterPaperProcessing());
+                universalAdapter,config,scope);
             if(candidate.isEmpty()) return;
             recipe=candidate.orElseThrow().recipe();
             items=candidate.orElseThrow().exactInputs();
