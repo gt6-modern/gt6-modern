@@ -1939,3 +1939,7 @@ Pinned Loader1033–1037: **KEEP_LOGIC** exact five source patterns, supplied fi
 ## B02 electric Autocrafter higher-tier standard single-input powered paper fallback
 
 Pinned Loader1497–1501, RecipeMapAutocrafting L66–130 and MultiTileEntityBasicMachine L768–773: **KEEP_LOGIC** genuine physical typed paper and minimum-rate ×4/work ×2 per tier; **REWRITE_PLATFORM** pure core arithmetic, native shaped/shapeless single occupied slot with no remaining-item obligations and ordinary GUI admission. [Actual receipts](../evidence/reports/B02-HIGHER-AUTOCRAFTER-POWERED-PAPER-2027-01-02.md). Higher multi-item, remaining items, external UP admission and variable packet timing are separate. No arbitrary recipes or whole B02 claim.
+
+## B03 ordinary nickel-cadmium battery assembly 14020–14024
+
+Pinned Loader1044–1048: **KEEP_LOGIC** exact five ordinary source patterns, supplied filled cell20005 distinct from empty20004, BatteryAlloy plates, tier width-one insulated cables, upward circuit alternatives and four lower-tier wirecutter positions. **REWRITE_PLATFORM** native shaped recipes preserving actual payment and placement. [Actual evidence](../evidence/reports/B03-NICKEL-CADMIUM-BATTERY-SOURCE-2027-01-02.md). Cell manufacture/filling, active charging/discharge and whole package are separate.

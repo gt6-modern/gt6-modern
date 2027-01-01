@@ -1647,3 +1647,7 @@ Acquisition PASS five exact large 10091–10095, real 41 lawful payments and 40 
 ### B02 electric Autocrafter 20342–20345 ordinary input and bounded powered paper
 
 **PASS bounded** four genuine physically held paper and ordinary input/payment cases, exact natural energy/work 32,768/65,536/131,072/262,144 EU and output two each, four no/wrong-paper negative cases and LV positive; nine native green, focus159, full6,844, current integration193, double generation and both JAR verified. [Actual receipts](../evidence/reports/B02-HIGHER-AUTOCRAFTER-POWERED-PAPER-2027-01-02.md). Higher external input, multi-item, remainders and variable packet timing not established.
+
+### B03 ordinary nickel-cadmium source assembly 14020–14024
+
+**PASS bounded** 16 lawful actual payments, 32 wrong no-debit, 12 paid controls, separate alkaline positive, six earned placements, exact empty capacity V×4,000, 14 distinct saved native green, focus120, full6,846 and current integration269, double generation/build/dual CRC. [Actual receipts](../evidence/reports/B03-NICKEL-CADMIUM-BATTERY-SOURCE-2027-01-02.md). No filling chemistry, active charging/discharge or whole B03 claim.
