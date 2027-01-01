@@ -9,6 +9,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.random.RandomGenerator;
 import net.minecraft.core.Holder;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.TagKey;
@@ -81,6 +82,64 @@ class BumbleHiveFeatureTest {
         assertTrue(BumbleHiveFeature.biomeCategories(tag -> false).isEmpty());
     }
 
+    @Test
+    void caveHostsFollowLegacyWdStoneIncludingGtStoneLayers() {
+        assertTrue(BumbleHiveFeature.isCaveHost(Blocks.STONE.defaultBlockState()));
+        assertTrue(BumbleHiveFeature.isCaveHost(Blocks.OBSIDIAN.defaultBlockState()));
+        assertFalse(BumbleHiveFeature.isCaveHost(Blocks.GRANITE.defaultBlockState()),
+            "legacy stoneToNormalOres only contains vanilla stone meta 0");
+        assertFalse(BumbleHiveFeature.isCaveHost(Blocks.DIRT.defaultBlockState()));
+        var layers = org.gt6modern.neoforge.registration.Gt6Blocks.stoneLayerBlocks();
+        assertTrue(BumbleHiveFeature.isCaveHost(layers.get(
+            ResourceLocation.fromNamespaceAndPath("gt6modern", "granite")).get().defaultBlockState()),
+            "legacy BlocksGT.stones are WD.stone hosts");
+        assertFalse(BumbleHiveFeature.isCaveHost(layers.get(
+            ResourceLocation.fromNamespaceAndPath("gt6modern", "cobble_granite")).get()
+            .defaultBlockState()), "cobble variants are not BlocksGT.stones members");
+        assertFalse(BumbleHiveFeature.isCaveHost(layers.get(
+            ResourceLocation.fromNamespaceAndPath("gt6modern", "mossy_granite")).get()
+            .defaultBlockState()), "mossy variants are not BlocksGT.stones members");
+        assertFalse(BumbleHiveFeature.isCaveHost(layers.get(
+            ResourceLocation.fromNamespaceAndPath("gt6modern", "deepslate_granite")).get()
+            .defaultBlockState()), "deepslate variants are not BlocksGT.stones members");
+        assertTrue(BumbleHiveFeature.isCaveHost(BuiltInRegistries.BLOCK.get(
+            ResourceLocation.fromNamespaceAndPath("gt6modern", "prismarine_light"))
+            .defaultBlockState()), "BlocksGT.PrismarineLight is a BlocksGT.stones member");
+    }
+
+    @Test
+    void dayNightGenesSplitByDimensionLikeLegacyPlaceHive() {
+        var desert = BumbleHiveFeature.dayNightGenes(true, true, true);
+        assertFalse(desert.dayActive());
+        assertTrue(desert.nightActive());
+        var plains = BumbleHiveFeature.dayNightGenes(true, false, false);
+        assertTrue(plains.dayActive());
+        assertFalse(plains.nightActive());
+        var nether = BumbleHiveFeature.dayNightGenes(false, false, true);
+        assertFalse(nether.dayActive(),
+            "non-Overworld uses the world clock, not the biome hotDry split");
+        assertTrue(nether.nightActive());
+        var end = BumbleHiveFeature.dayNightGenes(false, true, false);
+        assertTrue(end.dayActive());
+        assertFalse(end.nightActive());
+        // Distinguishing inputs: a non-Overworld dimension must use worldDaytime, not hotDry.
+        var nonOverworldDayHotDry = BumbleHiveFeature.dayNightGenes(false, true, true);
+        assertTrue(nonOverworldDayHotDry.dayActive());
+        assertFalse(nonOverworldDayHotDry.nightActive());
+        var nonOverworldNightTemperate = BumbleHiveFeature.dayNightGenes(false, false, false);
+        assertFalse(nonOverworldNightTemperate.dayActive());
+        assertTrue(nonOverworldNightTemperate.nightActive());
+    }
+
+    @Test
+    void worldDaytimeFollowsSkyDarkenBoundaryLikeLegacyIsDaytime() {
+        // Legacy skylightSubtracted < 4: Overworld daytime, End sky darken 0 (day), Nether 11 (night).
+        assertTrue(BumbleHiveFeature.worldDaytime(0));
+        assertTrue(BumbleHiveFeature.worldDaytime(3));
+        assertFalse(BumbleHiveFeature.worldDaytime(4));
+        assertFalse(BumbleHiveFeature.worldDaytime(11));
+    }
+
     @BeforeAll
     static void bindWaterFluidTag() {
         // The unit-test registry has no datapack tag binding (same pattern as
@@ -146,4 +205,3 @@ class BumbleHiveFeatureTest {
     }
 
 }
-
