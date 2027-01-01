@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Optional;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -22,6 +23,7 @@ import org.gt6modern.core.recipe.RecipeId;
 import org.gt6modern.core.recipe.RecipeIngredient;
 import org.gt6modern.core.recipe.RecipeMapId;
 import org.gt6modern.core.recipe.UniversalProcessingRecipe;
+import org.gt6modern.core.recipe.UniversalRecipeMatch;
 import org.gt6modern.neoforge.recipe.ItemStackRecipeAdapter;
 import org.junit.jupiter.api.Test;
 
@@ -81,22 +83,18 @@ class B02LvAutocrafterPoweredPaperRecipeTest {
         var grouped = LvAutocrafterPaperRecipeResolver.groupedIngredients(grid, REG, ADAPTER).orElseThrow();
         assertEquals(1, grouped.size());
         assertEquals(2, grouped.getFirst().itemCount());
-        var recipe = recipe(grouped);
         var owned = emptyInventory();
         owned.set(1, plank.copy());
         owned.set(7, plank.copy());
         owned.set(8, altered(plank));
         owned.set(9, plank.copy());
-        var match = UniversalProcessingPlanner.matchBatch(recipe,
-            LvAutocrafterPaperRecipeResolver.exactInputs(grid, owned, REG, ADAPTER), List.of(), 1).orElseThrow();
+        var match = match(grouped, grid, owned).orElseThrow();
         assertEquals(List.of(1, 7), match.itemAllocations().stream().map(a -> a.slotIndex()).toList());
         assertEquals(2, match.itemAllocations().stream().mapToLong(a -> a.consumedCount()).sum());
         owned.set(7, ItemStack.EMPTY);
-        assertTrue(UniversalProcessingPlanner.matchBatch(recipe,
-            LvAutocrafterPaperRecipeResolver.exactInputs(grid, owned, REG, ADAPTER), List.of(), 1).isEmpty());
+        assertTrue(match(grouped, grid, owned).isEmpty());
         owned.set(1, plank.copyWithCount(2));
-        match = UniversalProcessingPlanner.matchBatch(recipe,
-            LvAutocrafterPaperRecipeResolver.exactInputs(grid, owned, REG, ADAPTER), List.of(), 1).orElseThrow();
+        match = match(grouped, grid, owned).orElseThrow();
         assertEquals(1, match.itemAllocations().size());
         assertEquals(1, match.itemAllocations().getFirst().slotIndex());
         assertEquals(2, match.itemAllocations().getFirst().consumedCount());
@@ -109,21 +107,25 @@ class B02LvAutocrafterPoweredPaperRecipeTest {
         var grid = List.of(cobble, stick, stick.copy());
         var grouped = LvAutocrafterPaperRecipeResolver.groupedIngredients(grid, REG, ADAPTER).orElseThrow();
         assertEquals(List.of(1L, 2L), grouped.stream().map(RecipeIngredient::itemCount).toList());
-        var recipe = recipe(grouped);
         var owned = emptyInventory();
         owned.set(0, cobble.copy());
         owned.set(2, stick.copyWithCount(2));
         owned.set(3, new ItemStack(Items.OAK_PLANKS, 32));
         owned.set(10, cobble.copy());
-        var match = UniversalProcessingPlanner.matchBatch(recipe,
-            LvAutocrafterPaperRecipeResolver.exactInputs(grid, owned, REG, ADAPTER), List.of(), 1).orElseThrow();
+        var match = match(grouped, grid, owned).orElseThrow();
         assertEquals(List.of(0, 2), match.itemAllocations().stream().map(a -> a.slotIndex()).toList());
         assertEquals(List.of(1L, 2L), match.itemAllocations().stream().map(a -> a.consumedCount()).toList());
         owned.set(0, ItemStack.EMPTY);
-        assertTrue(UniversalProcessingPlanner.matchBatch(recipe,
-            LvAutocrafterPaperRecipeResolver.exactInputs(grid, owned, REG, ADAPTER), List.of(), 1).isEmpty());
+        assertTrue(match(grouped, grid, owned).isEmpty());
         assertTrue(LvAutocrafterPaperRecipeResolver.groupedIngredients(List.of(stick, altered(stick)), REG, ADAPTER)
             .isEmpty(), "subset selectors must not alias distinct typed identities");
+    }
+
+    private static Optional<UniversalRecipeMatch> match(List<RecipeIngredient> grouped, List<ItemStack> grid,
+                                                        List<ItemStack> owned) {
+        var exact = LvAutocrafterPaperRecipeResolver.exactInputs(grid, owned, REG, ADAPTER);
+        return LvAutocrafterPaperRecipeResolver.physicalIngredients(grouped, exact)
+            .flatMap(physical -> UniversalProcessingPlanner.matchBatch(recipe(physical), exact, List.of(), 1));
     }
 
     private static UniversalProcessingRecipe recipe(List<RecipeIngredient> ingredients) {

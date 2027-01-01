@@ -108,6 +108,28 @@ final class LvAutocrafterPaperRecipeResolver {
         return -1;
     }
 
+    /**
+     * Preserve the logical grouped total while binding each required count to an actual stack.
+     * The shared matcher assigns one physical stack per recipe ingredient; a repeated identity may be
+     * supplied as one stack or several separate stacks.
+     */
+    static Optional<List<RecipeIngredient>> physicalIngredients(List<RecipeIngredient> grouped,
+                                                                List<RecipeItemStack> exactInputs) {
+        var physical = new ArrayList<RecipeIngredient>(MAX_TEMPLATE_OCCUPANCY);
+        for (var ingredient : grouped) {
+            long remaining = ingredient.itemCount();
+            for (var stack : exactInputs) {
+                if (stack.itemCount() == 0 || !ingredient.selector().matches(stack)) continue;
+                long count = Math.min(remaining, stack.itemCount());
+                physical.add(new RecipeIngredient(ingredient.selector(), count));
+                remaining -= count;
+                if (remaining == 0) break;
+            }
+            if (remaining != 0) return Optional.empty();
+        }
+        return Optional.of(List.copyOf(physical));
+    }
+
     static Optional<Candidate> resolve(Level level, ItemStack paper, List<ItemStack> actualInputs,
                                        ItemStackRecipeAdapter adapter) {
         if (level.isClientSide()) return Optional.empty();
@@ -118,7 +140,8 @@ final class LvAutocrafterPaperRecipeResolver {
         var ingredients = groupedIngredients(grid, registries, adapter);
         if (ingredients.isEmpty()) return Optional.empty();
         var exact = exactInputs(grid, actualInputs, registries, adapter);
-        if (exact.stream().allMatch(s -> s.itemCount() == 0)) return Optional.empty();
+        var physical = physicalIngredients(ingredients.orElseThrow(), exact);
+        if (physical.isEmpty()) return Optional.empty();
         var input = CraftingInput.of(SOURCE_GRID_SIDE, SOURCE_GRID_SIDE, grid);
         var holder = level.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, input, level);
         if (holder.isEmpty()) return Optional.empty();
@@ -133,7 +156,7 @@ final class LvAutocrafterPaperRecipeResolver {
         var id = holder.orElseThrow().id();
         var recipe = new UniversalProcessingRecipe(
             RecipeId.gt6Modern("dynamic_autocrafter/" + id.getNamespace() + "/" + id.getPath()),
-            RecipeMapId.gt6Modern("autocrafter"), ingredients.orElseThrow(),
+            RecipeMapId.gt6Modern("autocrafter"), physical.orElseThrow(),
             List.of(output.orElseThrow()), List.of(org.gt6modern.core.recipe.ProcessingRecipe.MAX_CHANCE_BASIS_POINTS),
             List.of(), List.of(), SOURCE_DURATION_TICKS,
             new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, SOURCE_ENERGY_PER_TICK), 0, RecipeFlags.LEGACY_DEFAULTS);
