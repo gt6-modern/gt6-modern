@@ -1576,7 +1576,7 @@ Actual supplied Motor10021–25 with real independent signed Mixer20181–84/84 
 Stage evidence: [B06-P1-P2-PRODUCT-2026-12-31.md](../evidence/reports/B06-P1-P2-PRODUCT-2026-12-31.md). Bounded claims for
 merged product-stage PRs through main `d0f25ecd6` (#1243, #1245, #1261, #1263, #1265, #1268, #1273, #1275, #1276, #1279, #1281, #1283, #1284, #1287); wslc container compile + focused tests, the
 `:neoforge:runData` output alignment, the full container `test build`, a dedicated-server `:neoforge:runServer` smoke and real-client Xvfb GUI screenshots with background pixel checks and a real-client save/reload round-trip were added,
-while B06 remains ACTIVE and the full GameTest run is still owed (a container full run was attempted on 2027-01-01: 139 explicit batches ran with no failures, then `defaultBatch:0` slowed to 8-13 s per server tick inside B02/B04 `UniversalRecipeIndex.findMachineDriven` scans; stopped at 727 passed / 2 running / 1663 not started / 0 failed, so the full run is not complete).
+while B06 remains ACTIVE and the full GameTest run is still owed (a container full run was attempted on 2027-01-01: 139 explicit batches ran with no failures, then `defaultBatch:0` slowed to 8-13 s per server tick inside B02/B04 `UniversalRecipeIndex.findMachineDriven` scans; stopped at 727 passed / 2 running / 1659 not started / 0 failed, so the full run is not complete).
 
 | Contract | Verified evidence | Status |
 |---|---|---|

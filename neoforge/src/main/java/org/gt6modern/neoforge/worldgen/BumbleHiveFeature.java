@@ -329,7 +329,7 @@ public final class BumbleHiveFeature extends Feature<NoneFeatureConfiguration> {
      * {@code !provider.hasNoSky && getPrecipitationHeight(x,z) <= y + 5}. Modern
      * {@link net.minecraft.world.level.dimension.DimensionType#hasSkyLight()} is the
      * legacy {@code !hasNoSky} flag, and the motion-blocking heightmap returns the first
-     * free block above the topmost solid block, matching the legacy precipitation height.
+     * free block above the topmost motion-blocking solid or fluid block, matching the legacy precipitation height.
      * Up to four blocks of cover still count as open sky; a no-sky dimension never does.
      */
     static boolean skyExposed(boolean hasSkyLight, int precipitationHeight, int y) {
