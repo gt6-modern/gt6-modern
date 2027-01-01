@@ -140,6 +140,23 @@ class BeeBlockAssetsTest {
         }
     }
 
+    @Test
+    void everyBumblelyzerOverlayStateTextureResolvesOnTheClasspath() throws IOException {
+        Path root = repoRoot().resolve(
+            "neoforge/src/main/resources/assets/gt6modern/textures/block/machine/basicmachines/bumblelyzer");
+        for (String layer : new String[] {"overlay", "overlay_running", "overlay_active"}) {
+            for (String leaf : new String[] {"bottom", "top", "front", "back", "left", "right"}) {
+                Path p = root.resolve(layer).resolve(leaf + ".png");
+                assertTrue(Files.isRegularFile(p),
+                    "missing Bumblelyzer overlay texture " + layer + "/" + leaf);
+                assertTrue(Files.size(p) > 0,
+                    "empty Bumblelyzer overlay texture " + layer + "/" + leaf);
+            }
+        }
+        assertTrue(Files.isRegularFile(root.resolve("overlay_active/front.png.mcmeta")),
+            "the active front overlay is the animated legacy sheet");
+    }
+
     /** Same convention as {@code VisualFamiliesManifestTest}: walk up to {@code settings.gradle}. */
     private static Path repoRoot() {
         Path dir = Path.of(System.getProperty("user.dir")).toAbsolutePath();

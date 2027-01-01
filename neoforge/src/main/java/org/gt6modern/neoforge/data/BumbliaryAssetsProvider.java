@@ -11,6 +11,7 @@ import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
 import org.gt6modern.core.Gt6ModernCore;
+import org.gt6modern.neoforge.block.BumblelyzerVisualState;
 
 /**
  * P12-G08 S4/S2: generates blockstate, block model and item models for the two Bumbliary
@@ -20,9 +21,10 @@ import org.gt6modern.core.Gt6ModernCore;
  * {@code machines/basicmachines/bumblelyzer} art: a tintable colored base plus the static
  * overlay on all six faces, the same layered shape {@code MachineBlockAssetsProvider} emits
  * for the basic-machines family (legacy {@code MultiTileEntityBasicMachine} resolves
- * {@code colored/<face>} and {@code overlay/<face>}). The imported animated
- * {@code overlay_active/front.png.mcmeta} sheet is not wired: these blockstates carry no
- * machine-state channel yet, so idle and running share the static overlay (D183).</p>
+ * {@code colored/<face>} and {@code overlay/<face>}). The blockstate also carries the
+ * {@code machine_state} channel: idle uses {@code overlay}, an energized idle machine uses
+ * {@code overlay_running}, and an actively progressing job uses the animated
+ * {@code overlay_active} sheet (D183).</p>
  *
  * <p>D184: the two Bumbliary variants are the player-facing host for the legacy
  * 32741 / 32007 blocks, and {@code MultiTileEntityBumbliary[Advanced].getTexture2}
@@ -62,10 +64,17 @@ public final class BumbliaryAssetsProvider implements DataProvider {
             writes.add(DataProvider.saveStable(cache, itemModelJson(path, variantModel), itemModelPath(path)));
         }
         for (String path : BUMBLELYZER_TIERS) {
-            JsonObject tierModel = bumblelyzerBlockModelJson();
+            JsonObject idleModel = layeredBlockModelJson(
+                "basicmachines/bumblelyzer", BumblelyzerVisualState.IDLE);
             writes.add(DataProvider.saveStable(cache, blockstateJson(path), blockstatePath(path)));
-            writes.add(DataProvider.saveStable(cache, tierModel, blockModelPath(path)));
-            writes.add(DataProvider.saveStable(cache, itemModelJson(path, tierModel), itemModelPath(path)));
+            writes.add(DataProvider.saveStable(cache, idleModel, blockModelPath(path)));
+            for (BumblelyzerVisualState state : BumblelyzerVisualState.values()) {
+                if (state == BumblelyzerVisualState.IDLE) continue;
+                writes.add(DataProvider.saveStable(cache,
+                    layeredBlockModelJson("basicmachines/bumblelyzer", state),
+                    blockModelPath(tierModelPath(path, state))));
+            }
+            writes.add(DataProvider.saveStable(cache, itemModelJson(path, idleModel), itemModelPath(path)));
         }
         return CompletableFuture.allOf(writes.toArray(CompletableFuture[]::new));
     }
@@ -97,16 +106,27 @@ public final class BumbliaryAssetsProvider implements DataProvider {
         String[] facings = {"north", "east", "south", "west"};
         int[] rotations = {0, 90, 180, 270};
         for (int i = 0; i < facings.length; i++) {
-            JsonObject variant = new JsonObject();
-            variant.addProperty("model", Gt6ModernCore.MOD_ID + ":block/" + path);
-            if (rotations[i] != 0) {
-                variant.addProperty("y", rotations[i]);
+            for (BumblelyzerVisualState state : BumblelyzerVisualState.values()) {
+                JsonObject variant = new JsonObject();
+                variant.addProperty("model",
+                    Gt6ModernCore.MOD_ID + ":block/" + tierModelPath(path, state));
+                if (rotations[i] != 0) {
+                    variant.addProperty("y", rotations[i]);
+                }
+                variants.add("facing=" + facings[i] + ",machine_state="
+                    + state.getSerializedName(), variant);
             }
-            variants.add("facing=" + facings[i], variant);
         }
         JsonObject root = new JsonObject();
         root.add("variants", variants);
         return root;
+    }
+
+    /** Idle keeps the tier base model path; running/active add their state suffix. */
+    private static String tierModelPath(String path, BumblelyzerVisualState state) {
+        return state == BumblelyzerVisualState.IDLE
+            ? path
+            : path + "_" + state.getSerializedName();
     }
 
     /**
@@ -140,26 +160,27 @@ public final class BumbliaryAssetsProvider implements DataProvider {
     }
 
     /**
-     * Legacy {@code machines/basicmachines/bumblelyzer} layered model: the colored base plus
-     * the static overlay, both on all six faces (legacy NBT_TEXTURE {@code bumblelyzer},
-     * MTE 20541-20545).
-     */
-    private static JsonObject bumblelyzerBlockModelJson() {
-        return layeredBlockModelJson("basicmachines/bumblelyzer");
-    }
-
-    /**
      * Layered colored+overlay model over one imported art directory under
      * {@code textures/block/machine}. Shared by the five Bumblelyzer tiers and the two
      * Bumbliary variants, which render the same shape over different directories.
      */
     static JsonObject layeredBlockModelJson(String artDirectory) {
+        return layeredBlockModelJson(artDirectory, BumblelyzerVisualState.IDLE);
+    }
+
+    /**
+     * Layered colored+state-overlay model. Bumblelyzer states select the legacy
+     * {@code overlay}, {@code overlay_running} or {@code overlay_active} leaf directory;
+     * the Bumbliary variants always use the static overlay.
+     */
+    static JsonObject layeredBlockModelJson(String artDirectory, BumblelyzerVisualState state) {
         String base = "gt6modern:block/machine/" + artDirectory + "/";
+        String overlayBase = base + state.overlayDirectory() + "/";
         JsonObject textures = new JsonObject();
         textures.addProperty("particle", base + "colored/front");
         for (String side : FACES) {
             textures.addProperty(side, base + "colored/" + side);
-            textures.addProperty("overlay_" + side, base + "overlay/" + side);
+            textures.addProperty("overlay_" + side, overlayBase + side);
         }
         JsonObject root = new JsonObject();
         root.addProperty("render_type", "minecraft:cutout_mipped");
