@@ -10,12 +10,12 @@
 > 1. docs/workflow/WORKFLOW.md（循环框架与核心规则）
 > 2. docs/workflow/CONVENTIONS.md（代码规范与反模式，硬约束）
 > 3. .superpowers/sdd/<plan>/task-N-brief.md（本批需求，精确取值在此）
-> 按简报实现、测试，完成八项自审并复查修正，再按授权提交和推送任务分支。将自评与验证结果写入指定报告，回传状态、分支名、已创建的提交、测试小结与疑虑。
+> 按简报实现、测试，完成八项自审并复查修正。开工时先从已认领的包集成分支同步最新 main，再基于它创建短分支；完成后按授权提交、推送短分支并合回包分支；需要提交到 main 时从包分支提交批次 PR。将自评与验证结果写入指定报告，回传状态、分支名、已创建的提交、测试小结与疑虑。
 
 ## 提交三步（硬约束）
 
-1. **开工建分支**：`git checkout -b agent/<agent-id>/<task>`（分支名以 CLAIMS 认领行为准）；此后所有代码提交都在该分支。
-2. **分支提交**：按根 [AGENTS.md](../../../AGENTS.md#self-review-before-handoff) 自审，核对实际作者和提交者。获得对应授权后提交、推送认领的任务分支，不把代码推到 main。
+1. **开工建分支**：先同步 main 并更新已认领的包集成分支（`agent/<owner>/<Bxx-name>`，分支名以 CLAIMS 认领行为准），再从该包分支创建短分支（如 `agent/<agent-id>/<task>`）。实现期间的提交留在短分支；包集成分支只保留经授权合入的集成结果。
+2. **分支提交与合回**：按根 [AGENTS.md](../../../AGENTS.md#self-review-before-handoff) 自审，核对实际作者和提交者。获得对应授权后提交并推送当前短分支；完成并验收后按授权把短分支合回包集成分支，不把代码直推 main。需要进入 main 时，从包集成分支向 main 提交批次 PR；合并后把 main 同步回包集成分支，再开始下一短分支。
 3. **协调文档**：仅涉及 `docs/coordination/**`、`docs/workflow/**`、`HANDOFF.md`、`docs/plans/**` 时，单独核对文档范围和授权，遵循 [GOVERNANCE.md](../../../GOVERNANCE.md) 与当前分支规则。
 
 **推送前检查**：核对 `git branch --show-current`、目标远端和待推送的完整提交差异。分支或范围不符时停止并报告。

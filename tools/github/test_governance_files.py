@@ -64,6 +64,7 @@ class GovernanceFilesTest(unittest.TestCase):
     def test_fast_runs_on_pr_and_dispatch_while_full_build_stays_manual(self):
         text = (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
         self.assertIn("\n  pull_request:\n", text)
+        self.assertIn("\n  push:\n    branches:\n      - \"agent/**\"\n", text)
         self.assertIn("\n  workflow_dispatch:\n", text)
         jobs_part = text.split("\njobs:\n", 1)[1]
         fast = jobs_part.split("\n  build:\n", 1)[0]
@@ -72,6 +73,14 @@ class GovernanceFilesTest(unittest.TestCase):
         self.assertIn("check_markdown_links.py", fast)
         self.assertIn("tools/github", fast)
         self.assertIn("if: github.event_name == 'workflow_dispatch'", build)
+
+    def test_ci_concurrency_separates_events_but_cancels_same_event(self):
+        text = (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
+        self.assertIn(
+            "group: ci-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}",
+            text,
+        )
+        self.assertIn("cancel-in-progress: true", text)
 
     def test_governance_docs_mention_two_rulesets(self):
         text = (ROOT / "GOVERNANCE.md").read_text(encoding="utf-8")

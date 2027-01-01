@@ -34,7 +34,7 @@ DESIRED = json.loads((ROOT / "docs/github-settings.json").read_text(encoding="ut
 
 
 def initial_live_state():
-    """Shaped like the real pre-rollout API readback."""
+    """Simulate stale governance settings, including automatic head-branch deletion."""
     repo = {
         "allow_auto_merge": False,
         "allow_merge_commit": True,
@@ -42,7 +42,7 @@ def initial_live_state():
         "allow_squash_merge": True,
         "allow_update_branch": False,
         "default_branch": "main",
-        "delete_branch_on_merge": False,
+        "delete_branch_on_merge": True,
         "has_discussions": False,
         "has_wiki": False,
         "visibility": "public",
@@ -174,7 +174,7 @@ class ApplyGithubSettingsTest(unittest.TestCase):
         self.assertEqual({"status": "enabled"}, sec["secret_scanning_push_protection"])
         self.assertTrue(patch_body.get("allow_update_branch"))
         self.assertFalse(patch_body.get("allow_merge_commit", True))
-        self.assertTrue(patch_body.get("delete_branch_on_merge"))
+        self.assertIs(patch_body["delete_branch_on_merge"], False)
         # Dependabot goes through its own endpoint with {"enabled": true}
         dependabot_calls = [call for call in fake.calls if call[1].endswith("/automated-security-fixes")]
         self.assertEqual(1, len(dependabot_calls))

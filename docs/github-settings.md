@@ -17,13 +17,18 @@ outside the repository before any write.
 | `allow_merge_commit` | `true` | **`false`** |
 | `allow_squash_merge` / `allow_rebase_merge` | `true` / `true` | `true` / `true` |
 | `allow_auto_merge` / `allow_update_branch` | `false` / `false` | **`true`** / **`true`** |
-| `delete_branch_on_merge` | `false` | **`true`** |
+| `delete_branch_on_merge` | `false` | **`false`** |
 | Default-branch rulesets | `Copilot review for default branch` (id 24245684): `deletion`, `non_fast_forward`, `copilot_code_review` | Three rulesets, see below |
 | `actions` token | `read`, cannot approve PR reviews | unchanged |
 | `sha_pinning_required` | `false` | **`true`** |
 | secret scanning / push protection / Dependabot security updates | `disabled` / `disabled` / `disabled` | **enabled** (repository PATCH enables secret scanning and push protection only; Dependabot security updates are enabled via the dedicated `PUT /repos/{owner}/{repo}/automated-security-fixes` endpoint) |
 | private vulnerability reporting | not enabled | **enabled** |
 | Environments / Discussions / releases | none / disabled / none | not introduced (see snapshot `reason` fields) |
+
+The target disables automatic head-branch deletion repository-wide so
+long-lived package branches (`agent/<owner>/<Bxx-name>`) survive batch PR merges
+and can be synced with `main` for the next batch. Delete obsolete short-lived
+branches manually.
 
 ## Two rulesets for the default branch
 
@@ -47,7 +52,8 @@ the governance ruleset stays free of bypass actors and contains no
 [`.github/workflows/ci.yml`](../.github/workflows/ci.yml): it needs only the
 `fast` lane, runs even when that dependency failed (`if: always()`), and exits
 non-zero unless every dependency result is `success`. `fast` runs on
-`pull_request` and `workflow_dispatch`. The full `build` job (`Java 21 /
+`pull_request`, on `push` to package/sub-task branches under `agent/**`, and on
+`workflow_dispatch`. The full `build` job (`Java 21 /
 Gradle`, about 45 minutes) stays manual via `workflow_dispatch` and is **not**
 part of `CI required`, so the merge gate stays fast and predictable; run it on
 demand for release validation or full-build changes. All external actions are
