@@ -1883,3 +1883,7 @@ Pinned legacy `gregtech/loaders/c/Loader_Recipes_Crops.java`, `gregapi/load/Load
 ## B03 ordinary Battery Box10081–85 source-workbench acquisition
 
 Pinned Loader894: **KEEP_LOGIC** five nonmirrored WCW/WCW/XMX patterns, exact four bare width1, two insulated width1 (MV independent copper/annealed), two existing upward circuits and own ordinary casing. [Evidence](../evidence/reports/B03-SMALL-BATTERY-BOX-ACQUISITION-2026-12-31.md): 41 paid/35 wrong no debit, 5 independently earned exact placements, CO2 37/30 shared-witness controls, focused90/native19/full6796/build/CRC. Supplied components, not upstream manufacture or runtime storage. **DEFER/SEPARATE_SCOPE** other Battery Box families/cell/energy operation, B04/MP01 and whole B03.
+
+## B02 LV20341 genuine 1–3 ingredient paper resolution
+
+RecipeMapAutocrafting L66–130: grouped repeated typed input identity and distinct material counts; modern LV resolver now proves physical 1–3 slot standard native crafting, with static recipes first, no remainder route, exact batch1 allocation. Actual paid and missing-input controls plus full/delta regression are recorded in [#1272 evidence](../evidence/reports/B02-LV-AUTOCRAFTER-MULTI-PAPER-2027-01-01.md). No other tiers, 4–9 slots, USB or whole-package parity.
