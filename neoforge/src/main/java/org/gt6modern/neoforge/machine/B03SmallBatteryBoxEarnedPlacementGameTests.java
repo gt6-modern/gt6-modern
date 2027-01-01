@@ -181,6 +181,79 @@ public final class B03SmallBatteryBoxEarnedPlacementGameTests {
         naturalRuntime(h, earnLargeHost(h,1), 1);
     }
 
+    @GameTest(template = TEMPLATE, timeoutTicks = 3300)
+    public void smallBatteryBox10083LastSlotNaturalRuntime(GameTestHelper h) {
+        naturalRuntime(h, earnOrdinaryHost(h,2), 2);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 3300)
+    public void smallBatteryBox10084LastSlotNaturalRuntime(GameTestHelper h) {
+        naturalRuntime(h, earnOrdinaryHost(h,3), 3);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 3300)
+    public void largeBatteryBox10093LastSlotNaturalRuntime(GameTestHelper h) {
+        naturalRuntime(h, earnLargeHost(h,2), 2);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 3300)
+    public void largeBatteryBox10094LastSlotNaturalRuntime(GameTestHelper h) {
+        naturalRuntime(h, earnLargeHost(h,3), 3);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 300)
+    public void smallBatteryBox10085ActualIvCompatibility(GameTestHelper h) {
+        actualIvCompatibility(h, earnOrdinaryHost(h,4));
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 300)
+    public void largeBatteryBox10095ActualIvCompatibility(GameTestHelper h) {
+        actualIvCompatibility(h, earnLargeHost(h,4));
+    }
+
+    private static void actualIvCompatibility(GameTestHelper h, BatteryBoxBlockEntity box) {
+        var level = h.getLevel();
+        var pos = box.getBlockPos();
+        var port = level.getCapability(Capabilities.ItemHandler.BLOCK,pos,Direction.UP);
+        var receiver = level.getCapability(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,pos,Direction.UP);
+        int id = ((BatteryBoxBlock) box.getBlockState().getBlock()).entry().legacyId();
+        long voltage = box.inputPerPacket();
+        checkRuntime(port != null && receiver != null && voltage == VOLTAGES[4] && box.energyStored() == 0,
+            "FIXTURE_BLOCKED","earned IV box with actual registered ports");
+        int lastSlot = port.getSlots() - 1;
+        var evCell = LARGE_WORKBENCH.item("machine/battery_box/14004");
+        var luCell = LARGE_WORKBENCH.item("machine/battery_box/14505");
+        var legacyAneutronic = LARGE_WORKBENCH.item("machine/multiblock_processor/14601");
+        var evAdapter = PortableBatteryItem.of(evCell);
+        checkRuntime(evAdapter != null && evAdapter.acceptsFamily(StarterEnergyTypes.ELECTRICITY)
+            && !evAdapter.canInject(evCell,StarterEnergyTypes.ELECTRICITY,voltage)
+            && !evAdapter.canExtract(evCell,StarterEnergyTypes.ELECTRICITY,voltage),
+            "FIXTURE_BLOCKED","genuine lower EV cell is not IV packet compatible");
+        checkRuntime(port.insertItem(lastSlot, luCell, false).getCount() == 1,
+            "ADMISSION_BOUNDARY","IV LU cell is wrong EU family");
+        // 源版氦-3 电池是一次性可提取的 EU 电池，当前现代机型为非便携实体。
+        // 这里只记录真实接口缺口，不伪造其充电、提取或存储数据。
+        var fusionAdapter = PortableBatteryItem.of(legacyAneutronic);
+        boolean specialRejected = port.insertItem(lastSlot,legacyAneutronic,true).getCount() == 1
+            && port.insertItem(lastSlot,legacyAneutronic,false).getCount() == 1;
+        checkRuntime(port.getStackInSlot(lastSlot).isEmpty() && port.insertItem(lastSlot,evCell,false).isEmpty(),
+            "ADMISSION_BOUNDARY","family-only admission accepts EV cell without IV budget");
+        h.startSequence().thenIdle(SCAN_WINDOW_TICKS).thenExecute(() -> {
+            var packet = new EnergyPacket(StarterEnergyTypes.ELECTRICITY,voltage,1);
+            checkRuntime(receiver.receive(packet,true).acceptedPackets() == 0
+                && receiver.receive(packet,false).acceptedPackets() == 0
+                && box.energyStored() == 0 && energy(port,lastSlot) == 0,
+                "RECEIVE_BOUNDARY","incompatible EV cell cannot mint IV reception budget");
+            var recovered = port.extractItem(lastSlot,1,false);
+            checkRuntime(ItemStack.matches(evCell,recovered) && port.extractItem(lastSlot,1,false).isEmpty(),
+                "RECOVERY_BOUNDARY","same-family wrong voltage returns original cell exactly once");
+            System.out.println(RUNTIME_MARKER + "_IV_COMPATIBILITY id=" + id + " slot=" + lastSlot
+                + " lowerEvAccepted=true ivInput=0 wrongLuRejected=true specialRegistered=true"
+                + " specialAdapter=" + (fusionAdapter != null) + " specialRejected=" + specialRejected
+                + " IV_RUNTIME_NOT_PROVEN=true result=PASS");
+        }).thenSucceed();
+    }
+
     private static final class RuntimeLedger {
         long paid;
         long lastTick = Long.MIN_VALUE;
