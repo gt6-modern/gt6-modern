@@ -31,7 +31,7 @@ class B02LvAutocrafterPoweredPaperRecipeTest {
     private static final RegistryAccess REG = RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY);
     private static final ItemStackRecipeAdapter ADAPTER = new ItemStackRecipeAdapter();
 
-    @Test void genuineTypedTemplateAcceptsOneToThreeOccupiedCellsOnly() {
+    @Test void genuineTypedTemplateAcceptsOneToNineOccupiedCellsOnly() {
         var oak = new ItemStack(Items.OAK_LOG);
         var stick = new ItemStack(Items.STICK);
         var used = paper(7011, List.of(oak));
@@ -51,8 +51,14 @@ class B02LvAutocrafterPoweredPaperRecipeTest {
         assertTrue(LvAutocrafterPaperRecipeResolver.typedTemplate(paper(7010, List.of(oak)), REG).isEmpty());
         assertTrue(LvAutocrafterPaperRecipeResolver.typedTemplate(
             paper(7011, List.of(new ItemStack(Items.OAK_LOG, 2))), REG).isEmpty());
-        assertTrue(LvAutocrafterPaperRecipeResolver.typedTemplate(paper(7011, List.of(oak, oak, stick, stick)), REG)
-            .isEmpty());
+        var four = LvAutocrafterPaperRecipeResolver.typedTemplate(paper(7011, List.of(oak, oak, stick, stick)), REG)
+            .orElseThrow();
+        assertEquals(4, four.stream().filter(stack -> !stack.isEmpty()).count());
+        var nine = LvAutocrafterPaperRecipeResolver.typedTemplate(
+            paper(7011, Collections.nCopies(9, oak)), REG).orElseThrow();
+        assertEquals(9, nine.stream().filter(stack -> !stack.isEmpty()).count());
+        assertTrue(LvAutocrafterPaperRecipeResolver.typedTemplate(
+            paper(7011, Collections.nCopies(10, oak)), REG).isEmpty());
         assertTrue(LvAutocrafterPaperRecipeResolver.typedTemplate(paper(7011, List.of()), REG).isEmpty());
         var malformed = new CompoundTag();
         malformed.putInt("version", 1);
@@ -119,6 +125,44 @@ class B02LvAutocrafterPoweredPaperRecipeTest {
         assertTrue(match(grouped, grid, owned).isEmpty());
         assertTrue(LvAutocrafterPaperRecipeResolver.groupedIngredients(List.of(stick, altered(stick)), REG, ADAPTER)
             .isEmpty(), "subset selectors must not alias distinct typed identities");
+    }
+
+    @Test void nineRepeatedUnitsUseRealStacksOnlyAndRejectInsufficientQuantity() {
+        var ingot = new ItemStack(Items.IRON_INGOT);
+        var grid = Collections.nCopies(9, ingot);
+        var grouped = LvAutocrafterPaperRecipeResolver.groupedIngredients(grid, REG, ADAPTER).orElseThrow();
+        assertEquals(1, grouped.size());
+        assertEquals(9, grouped.getFirst().itemCount());
+        var owned = emptyInventory();
+        owned.set(0, ingot.copyWithCount(4));
+        owned.set(8, ingot.copyWithCount(5));
+        owned.set(9, ingot.copyWithCount(64));
+        var match = match(grouped, grid, owned).orElseThrow();
+        assertEquals(List.of(0, 8), match.itemAllocations().stream().map(a -> a.slotIndex()).toList());
+        assertEquals(List.of(4L, 5L), match.itemAllocations().stream().map(a -> a.consumedCount()).toList());
+        owned.set(8, ingot.copyWithCount(4));
+        assertTrue(match(grouped, grid, owned).isEmpty());
+        owned.set(8, ItemStack.EMPTY);
+        owned.set(0, ingot.copyWithCount(10));
+        match = match(grouped, grid, owned).orElseThrow();
+        assertEquals(9, match.itemAllocations().getFirst().consumedCount());
+        assertEquals(10, owned.get(0).getCount());
+    }
+
+    @Test void mixedSixCellTemplateAllocatesExactDistinctGroups() {
+        var iron = new ItemStack(Items.IRON_INGOT);
+        var chest = new ItemStack(Items.CHEST);
+        var grid = List.of(iron, iron, iron, chest, iron, iron);
+        var grouped = LvAutocrafterPaperRecipeResolver.groupedIngredients(grid, REG, ADAPTER).orElseThrow();
+        assertEquals(List.of(5L, 1L), grouped.stream().map(RecipeIngredient::itemCount).toList());
+        var owned = emptyInventory();
+        owned.set(3, iron.copyWithCount(5));
+        owned.set(8, chest.copy());
+        owned.set(11, chest.copy());
+        var match = match(grouped, grid, owned).orElseThrow();
+        assertEquals(6, match.itemAllocations().stream().mapToLong(a -> a.consumedCount()).sum());
+        owned.set(8, ItemStack.EMPTY);
+        assertTrue(match(grouped, grid, owned).isEmpty());
     }
 
     private static Optional<UniversalRecipeMatch> match(List<RecipeIngredient> grouped, List<ItemStack> grid,
