@@ -8,6 +8,7 @@ import net.minecraft.network.Connection;
 import net.minecraft.network.protocol.PacketFlow;
 import net.minecraft.server.network.CommonListenerCookie;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.GameType;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.gametest.framework.GameTestInfo;
 import net.minecraft.gametest.framework.GameTestListener;
@@ -37,6 +38,10 @@ public final class GameTestPlayers {
         new EmbeddedChannel(connection);
         helper.getLevel().getServer().getPlayerList().placeNewPlayer(connection, player, cookie);
         helper.testInfo.addListener(new OwnedPlayer(player));
+        player.setGameMode(GameType.SURVIVAL);
+        if (player.isCreative() || player.isSpectator()) {
+            throw new IllegalStateException("GameTest real player must be a survival actor");
+        }
         return player;
     }
 
