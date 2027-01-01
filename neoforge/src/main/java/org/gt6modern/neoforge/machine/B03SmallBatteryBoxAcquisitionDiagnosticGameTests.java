@@ -26,6 +26,7 @@ public final class B03SmallBatteryBoxAcquisitionDiagnosticGameTests {
         new B03AcquisitionWorkbenchTestSupport(LARGE_MARKER);
     private static final int TRANSFORMER_ID_BASE = 10040;
     private static final int ANNEALED_COPPER_ID_OFFSET = 50;
+    private static final int WIDTH_FOUR_TO_ONE_ID_OFFSET = -3;
     private record Row(int id,int tier,String casing,int wire,int cable,int lawful,boolean large) {
         Row(int id,int tier,String casing,int wire,int cable,int lawful) {
             this(id,tier,casing,wire,cable,lawful,false);
@@ -161,11 +162,12 @@ public final class B03SmallBatteryBoxAcquisitionDiagnosticGameTests {
     }
 
     private static List<Wrong> wrongs(Row row,List<ItemStack> canonical){
+        int wrongWidthOffset = row.large() ? WIDTH_FOUR_TO_ONE_ID_OFFSET : 1;
         var wrongs = new ArrayList<>(List.of(
             new Wrong("insulated-in-bare-slot",0,cable(row.cable())),
             new Wrong("bare-in-insulated-slot",1,wire(row.wire())),
-            new Wrong("wrong-wire-thickness",0,wire(row.wire()+1)),
-            new Wrong("wrong-cable-thickness",1,cable(row.cable()+1)),
+            new Wrong("wrong-wire-thickness",0,wire(row.wire()+wrongWidthOffset)),
+            new Wrong("wrong-cable-thickness",1,cable(row.cable()+wrongWidthOffset)),
             new Wrong(row.large() ? "ordinary-casing-instead-of-transformer" : "double-rather-than-ordinary-casing",
                 7,WORKBENCH.typed(row.casing(),row.large() ? "casing_machine" : "casing_machine_double")),
             new Wrong("lower-circuit-or-board",6,component(row.tier()==1?30201:30300+row.tier()-1)),
