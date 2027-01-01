@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.neoforge.gametest;
 
+import io.netty.channel.embedded.EmbeddedChannel;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -8,14 +11,18 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.chat.contents.TranslatableContents;
+import net.minecraft.network.protocol.game.ClientboundSystemChatPacket;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -197,16 +204,28 @@ public final class B06BumbleMachineGameTests {
     public void thermometerReadsBumbliaryOnAnySideWithoutOpeningMenu(GameTestHelper helper) {
         BumbliaryBlockEntity be = placeBumbliary(helper, false);
         BlockPos absolute = helper.absolutePos(LOCAL_POS);
-        ServerPlayer player = GameTestPlayers.realPlayer(helper);
+        GameTestPlayers.RealPlayer real = GameTestPlayers.realPlayerWithChannel(helper);
+        ServerPlayer player = real.player();
+        EmbeddedChannel channel = real.channel();
         ItemStack thermometer = catalogTool("standalone_multi_item_random_tools_10000");
         long countdownBefore = be.machineState().breedingCountDown();
 
-        useWithItem(player, absolute, Direction.NORTH, thermometer);
+        drainChatPackets(channel);
+        InteractionResult north = useWithItem(player, absolute, Direction.NORTH, thermometer);
+        helper.assertTrue(north.consumesAction(),
+            "a Bumbliary thermometer click on a side must consume the action");
         helper.assertTrue(!(player.containerMenu instanceof BumbliaryMenu),
             "a thermometer side reading must not open the Bumbliary menu");
-        useWithItem(player, absolute, Direction.UP, thermometer);
+        assertThermometerReading(helper, channel, be.sampledTemperature(), be.sampledHumidity(),
+            "Bumbliary NORTH thermometer");
+
+        InteractionResult up = useWithItem(player, absolute, Direction.UP, thermometer);
+        helper.assertTrue(up.consumesAction(),
+            "a Bumbliary thermometer click on the top must consume the action");
         helper.assertTrue(!(player.containerMenu instanceof BumbliaryMenu),
             "a thermometer top reading must not open the Bumbliary menu");
+        assertThermometerReading(helper, channel, be.sampledTemperature(), be.sampledHumidity(),
+            "Bumbliary UP thermometer");
         helper.assertTrue(be.machineState().breedingCountDown() == countdownBefore,
             "a thermometer reading must not anger the swarm");
         helper.assertTrue(player.getMainHandItem().getCount() == 1,
@@ -224,13 +243,17 @@ public final class B06BumbleMachineGameTests {
         ItemStack scoop = catalogTool("standalone_tool_scoop");
         long countdownBefore = be.machineState().breedingCountDown();
 
-        useWithItem(player, absolute, Direction.NORTH, scoop);
+        InteractionResult north = useWithItem(player, absolute, Direction.NORTH, scoop);
+        helper.assertTrue(!north.consumesAction(),
+            "a non-top scoop click must not consume the action");
         helper.assertTrue(!(player.containerMenu instanceof BumbliaryMenu),
             "a non-top scoop click must not open the scoop menu");
         helper.assertTrue(be.machineState().breedingCountDown() == countdownBefore,
             "a non-top scoop click must not anger the swarm");
 
-        useWithItem(player, absolute, Direction.UP, scoop);
+        InteractionResult up = useWithItem(player, absolute, Direction.UP, scoop);
+        helper.assertTrue(up.consumesAction(),
+            "a survival top scoop click must consume the action");
         helper.assertTrue(player.containerMenu instanceof BumbliaryMenu,
             "a survival top scoop click must open the Bumbliary scoop menu");
         BumbliaryMenu menu = (BumbliaryMenu) player.containerMenu;
@@ -239,6 +262,8 @@ public final class B06BumbleMachineGameTests {
             "a survival scoop click must anger the swarm, got " + menu.breedingCountDown());
         helper.assertTrue(helper.getLevel().getBlockEntity(absolute) == be,
             "the scoop menu replaced the Bumbliary block entity");
+        helper.assertTrue(player.getMainHandItem().getCount() == 1,
+            "the scoop must not be consumed by a refused or successful click");
         helper.succeed();
     }
 
@@ -251,13 +276,34 @@ public final class B06BumbleMachineGameTests {
         helper.assertTrue(player.isCreative(), "test player must be creative for the scoop branch");
         long countdownBefore = be.machineState().breedingCountDown();
 
-        use(player, absolute, Direction.UP);
+        InteractionResult emptyHand = use(player, absolute, Direction.UP);
+        helper.assertTrue(emptyHand.consumesAction(),
+            "a creative empty-hand top click must consume the action");
         helper.assertTrue(player.containerMenu instanceof BumbliaryMenu,
             "a creative top click must open the Bumbliary menu");
         BumbliaryMenu menu = (BumbliaryMenu) player.containerMenu;
         helper.assertTrue(menu.scoop(), "a creative top click must open the scoop variant");
         helper.assertTrue(be.machineState().breedingCountDown() == countdownBefore,
             "a creative top click must not anger the swarm");
+        helper.assertTrue(helper.getLevel().getBlockEntity(absolute) == be,
+            "a creative top click replaced the Bumbliary block entity");
+
+        player.closeContainer();
+        ItemStack scoop = catalogTool("standalone_tool_scoop");
+        InteractionResult scoopClick = useWithItem(player, absolute, Direction.UP, scoop);
+        helper.assertTrue(scoopClick.consumesAction(),
+            "a creative top scoop click must consume the action");
+        helper.assertTrue(player.containerMenu instanceof BumbliaryMenu,
+            "a creative top scoop click must open the Bumbliary scoop menu");
+        BumbliaryMenu scoopMenu = (BumbliaryMenu) player.containerMenu;
+        helper.assertTrue(scoopMenu.scoop(),
+            "a creative top scoop click must open the scoop variant");
+        helper.assertTrue(scoopMenu.breedingCountDown() == countdownBefore,
+            "a creative top scoop click must not anger the swarm");
+        helper.assertTrue(player.getMainHandItem().getCount() == 1,
+            "a creative scoop click must not consume the scoop");
+        helper.assertTrue(helper.getLevel().getBlockEntity(absolute) == be,
+            "a creative scoop click replaced the Bumbliary block entity");
         helper.succeed();
     }
 
@@ -269,11 +315,26 @@ public final class B06BumbleMachineGameTests {
             throw new GameTestAssertException("BumbleHive BlockEntity missing");
         }
         BlockPos absolute = helper.absolutePos(LOCAL_POS);
-        ServerPlayer player = GameTestPlayers.realPlayer(helper);
+        GameTestPlayers.RealPlayer real = GameTestPlayers.realPlayerWithChannel(helper);
+        ServerPlayer player = real.player();
+        EmbeddedChannel channel = real.channel();
         ItemStack thermometer = catalogTool("standalone_multi_item_random_tools_10000");
+        Biome biome = helper.getLevel().getBiome(absolute).value();
+        long expectedKelvin = Math.max(1L, (long) (270 + biome.getBaseTemperature() * 20));
+        float expectedHumidity = biome.getModifiedClimateSettings().downfall();
 
-        useWithItem(player, absolute, Direction.NORTH, thermometer);
-        useWithItem(player, absolute, Direction.UP, thermometer);
+        drainChatPackets(channel);
+        InteractionResult north = useWithItem(player, absolute, Direction.NORTH, thermometer);
+        helper.assertTrue(north.consumesAction(),
+            "a hive thermometer click on a side must consume the action");
+        assertThermometerReading(helper, channel, expectedKelvin, expectedHumidity,
+            "hive NORTH thermometer");
+
+        InteractionResult up = useWithItem(player, absolute, Direction.UP, thermometer);
+        helper.assertTrue(up.consumesAction(),
+            "a hive thermometer click on the top must consume the action");
+        assertThermometerReading(helper, channel, expectedKelvin, expectedHumidity,
+            "hive UP thermometer");
         helper.assertTrue(helper.getLevel().getBlockState(absolute).is(Gt6Blocks.BUMBLE_HIVE.get()),
             "a hive thermometer reading must not replace the hive block");
         helper.assertTrue(helper.getLevel().getBlockEntity(absolute) == be,
@@ -317,24 +378,56 @@ public final class B06BumbleMachineGameTests {
         return be;
     }
 
-    private static void use(ServerPlayer player, BlockPos absolute, Direction side) {
+    private static InteractionResult use(ServerPlayer player, BlockPos absolute, Direction side) {
         player.setPos(absolute.getX() + 2.5, absolute.getY() + 1, absolute.getZ() + 0.5);
-        player.gameMode.useItemOn(player, player.serverLevel(), ItemStack.EMPTY,
+        return player.gameMode.useItemOn(player, player.serverLevel(), ItemStack.EMPTY,
             InteractionHand.MAIN_HAND,
             new BlockHitResult(absolute.getCenter().add(
                 side.getStepX() * 0.5, side.getStepY() * 0.5, side.getStepZ() * 0.5),
                 side, absolute, false));
     }
 
-    private static void useWithItem(ServerPlayer player, BlockPos absolute, Direction side,
+    private static InteractionResult useWithItem(ServerPlayer player, BlockPos absolute, Direction side,
         ItemStack stack) {
         player.setPos(absolute.getX() + 2.5, absolute.getY() + 1, absolute.getZ() + 0.5);
         player.setItemInHand(InteractionHand.MAIN_HAND, stack);
-        player.gameMode.useItemOn(player, player.serverLevel(), stack,
+        return player.gameMode.useItemOn(player, player.serverLevel(), stack,
             InteractionHand.MAIN_HAND,
             new BlockHitResult(absolute.getCenter().add(
                 side.getStepX() * 0.5, side.getStepY() * 0.5, side.getStepZ() * 0.5),
                 side, absolute, false));
+    }
+
+    private static List<ClientboundSystemChatPacket> drainChatPackets(EmbeddedChannel channel) {
+        List<ClientboundSystemChatPacket> chats = new ArrayList<>();
+        Object outbound;
+        while ((outbound = channel.readOutbound()) != null) {
+            if (outbound instanceof ClientboundSystemChatPacket chat) {
+                chats.add(chat);
+            }
+        }
+        return chats;
+    }
+
+    private static void assertThermometerReading(GameTestHelper helper, EmbeddedChannel channel,
+        long kelvin, float humidity, String context) {
+        List<ClientboundSystemChatPacket> chats = drainChatPackets(channel);
+        helper.assertTrue(chats.size() == 1,
+            context + " must send exactly one system chat packet, got " + chats.size());
+        ClientboundSystemChatPacket chat = chats.get(0);
+        helper.assertTrue(!chat.overlay(),
+            context + " reading must use chat, not the action bar");
+        helper.assertTrue(chat.content().getContents() instanceof TranslatableContents,
+            context + " must send the thermometer translation");
+        TranslatableContents contents = (TranslatableContents) chat.content().getContents();
+        helper.assertTrue("message.gt6modern.bumble.thermometer".equals(contents.getKey()),
+            context + " used wrong translation key " + contents.getKey());
+        Object[] args = contents.getArgs();
+        helper.assertTrue(args.length == 2
+                && Long.toString(kelvin).equals(args[0])
+                && Float.toString(humidity).equals(args[1]),
+            context + " sent wrong args " + java.util.Arrays.toString(args)
+                + ", expected [" + kelvin + ", " + humidity + "]");
     }
 
     private static ItemStack catalogTool(String path) {
