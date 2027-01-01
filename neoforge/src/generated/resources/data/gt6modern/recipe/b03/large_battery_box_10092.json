@@ -1,0 +1,51 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "C": {
+      "ingredient": [
+        {
+          "item": "gt6modern:transport/electric_cable/28369"
+        },
+        {
+          "item": "gt6modern:transport/electric_cable/28419"
+        }
+      ]
+    },
+    "M": {
+      "ingredient": {
+        "item": "gt6modern:machine/energy_converter/10042"
+      }
+    },
+    "W": {
+      "ingredient": [
+        {
+          "item": "gt6modern:transport/electric_wire/28353"
+        },
+        {
+          "item": "gt6modern:transport/electric_wire/28403"
+        }
+      ]
+    },
+    "X": {
+      "ingredient": {
+        "tag": "gt6modern:circuit2"
+      }
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "WCW",
+    "WCW",
+    "XMX"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:machine/battery_box/10092"
+  },
+  "source": {
+    "legacyLines": "895",
+    "legacyPath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
+    "legacySymbol": "MultiTileEntityBatteryBoxLarge",
+    "sourceEntryKey": "source/src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java#L895#MultiTileEntityBatteryBoxLarge@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}

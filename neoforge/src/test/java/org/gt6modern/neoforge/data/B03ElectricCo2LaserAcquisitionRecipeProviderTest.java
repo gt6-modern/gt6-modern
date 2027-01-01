@@ -48,8 +48,8 @@ class B03ElectricCo2LaserAcquisitionRecipeProviderTest {
         var provider=new B02ToolManufacturingRecipeProvider(new PackOutput(root));
         provider.run(CachedOutput.NO_CACHE).join();
         var folder=root.resolve("data/gt6modern/recipe/b03");
-        try(var files=Files.walk(root)){assertEquals(488,files.filter(Files::isRegularFile).count());}
-        try(var files=Files.list(folder)){assertEquals(247,files.count());}
+        try(var files=Files.walk(root)){assertEquals(493,files.filter(Files::isRegularFile).count());}
+        try(var files=Files.list(folder)){assertEquals(252,files.count());}
         try(var files=Files.list(folder)){assertEquals(5,files.filter(p->p.getFileName().toString().startsWith("electric_co2_laser_")).count());}
         var committed=Path.of(System.getProperty("gt6modern.repoRoot")).resolve("neoforge/src/generated/resources");
         var before=new HashMap<Path,byte[]>();
