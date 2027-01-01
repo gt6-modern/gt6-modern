@@ -31,9 +31,9 @@
   },
   "mirrored": false,
   "pattern": [
-    "Wx ",
-    "BC ",
-    "P  "
+    "Wx",
+    "BC",
+    "P "
   ],
   "result": {
     "count": 1,

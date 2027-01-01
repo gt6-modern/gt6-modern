@@ -453,7 +453,7 @@ public final class B02ToolManufacturingRecipeProvider implements DataProvider {
                                                 int filledCellId, String recipePrefix, boolean advanced) {
         int[] cables = {28116, 28066, 28366, 28716, 29016};
         int[] voltages = {8, 32, 128, 512, 2048};
-        var patterns = List.of(advanced ? List.of("Wx ", "BC ", "P  ") : List.of("Wx", "B ", "P "),
+        var patterns = List.of(advanced ? List.of("Wx", "BC", "P ") : List.of("Wx", "B ", "P "),
             advanced ? List.of("CWx", "PBP", " B ") : List.of(" Wx", "PBP", " B "),
             List.of("WxW", "BCB", "PBP"), List.of("WxW", "BCB", "BPB"), List.of("WPW", "BCB", "BBB"));
         var saves = new java.util.ArrayList<CompletableFuture<?>>();

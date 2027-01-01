@@ -65,11 +65,22 @@ final class B03BatteryEarnedPlacementTestSupport {
     }
 
     void earned(GameTestHelper helper, int tier, boolean bothAnnealed) {
+        String pattern = (family.advanced ? ADVANCED_PATTERNS : ORDINARY_PATTERNS)[tier];
+        earned(helper, tier, bothAnnealed, pattern);
+    }
+
+    void earnedShiftedUlv(GameTestHelper helper) {
+        if (!family.advanced) {
+            throw new IllegalArgumentException("Shifted advanced ULV test requires advanced family");
+        }
+        earned(helper, 0, false, " Wx BC P ");
+    }
+
+    private void earned(GameTestHelper helper, int tier, boolean bothAnnealed, String pattern) {
         int id = family.firstId + tier;
         var actor = B04FilterTestSupport.player(helper, helper.absolutePos(new BlockPos(1, 1, 1)));
         try {
             var menu = bench.open(helper, actor);
-            String pattern = (family.advanced ? ADVANCED_PATTERNS : ORDINARY_PATTERNS)[tier];
             var grid = new ArrayList<ItemStack>(9);
             for (char symbol : pattern.toCharArray()) {
                 grid.add(switch (symbol) {

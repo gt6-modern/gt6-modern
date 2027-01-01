@@ -18,6 +18,8 @@ public final class B03LithiumCobaltBatteryEarnedPlacementGameTests {
     @GameTest(template = TEMPLATE, timeoutTicks = 300)
     public void lithiumCobalt14030EarnedPlacement(GameTestHelper helper) { HARNESS.earned(helper, 0, false); }
     @GameTest(template = TEMPLATE, timeoutTicks = 300)
+    public void lithiumCobalt14030ShiftedEarnedPlacement(GameTestHelper helper) { HARNESS.earnedShiftedUlv(helper); }
+    @GameTest(template = TEMPLATE, timeoutTicks = 300)
     public void lithiumCobalt14031EarnedPlacement(GameTestHelper helper) { HARNESS.earned(helper, 1, false); }
     @GameTest(template = TEMPLATE, timeoutTicks = 300)
     public void lithiumCobalt14032EarnedPlacement(GameTestHelper helper) { HARNESS.earned(helper, MV_TIER, false); }

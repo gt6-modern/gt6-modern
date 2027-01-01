@@ -27,7 +27,7 @@ class B03NickelCadmiumBatteryAcquisitionRecipeProviderTest {
         List.of("Wx", "B ", "P "), List.of(" Wx", "PBP", " B "),
         List.of("WxW", "BCB", "PBP"), List.of("WxW", "BCB", "BPB"), List.of("WPW", "BCB", "BBB"));
     private static final List<List<String>> ADVANCED_SHAPES = List.of(
-        List.of("Wx ", "BC ", "P  "), List.of("CWx", "PBP", " B "),
+        List.of("Wx", "BC", "P "), List.of("CWx", "PBP", " B "),
         List.of("WxW", "BCB", "PBP"), List.of("WxW", "BCB", "BPB"), List.of("WPW", "BCB", "BBB"));
     private static final int[] CABLES = {28116, 28066, 28366, 28716, 29016};
     private static final int[] VOLTAGES = {8, 32, 128, 512, 2048};
@@ -98,6 +98,7 @@ class B03NickelCadmiumBatteryAcquisitionRecipeProviderTest {
                 json.getAsJsonObject("result").get("id").getAsString());
             assertEquals(1, json.getAsJsonObject("result").get("count").getAsInt());
             var recipe = codec.codec().codec().parse(REG.createSerializationContext(JsonOps.INSTANCE), json).getOrThrow();
+            assertEquals(tier == 0, recipe.canCraftInDimensions(2, 3));
             var buf = new RegistryFriendlyByteBuf(Unpooled.buffer(), REG);
             try {
                 codec.streamCodec().encode(buf, recipe);
