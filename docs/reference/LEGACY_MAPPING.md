@@ -1871,6 +1871,10 @@ Pinned legacy `gregtech/loaders/c/Loader_Recipes_Crops.java`, `gregapi/load/Load
   is wired as `BumblelyzerBlock.machine_state` (#1273/D222) with the legacy `NBT_INPUT / 2` start gate; `B06BumblelyzerGameTests`
   (#1275) covers the real-ServerLevel blockstate sync. The legacy GUI background textures remain a B10 asset/provenance
   follow-up and client visual capture is still owed.
+- **REWRITE_PLATFORM** — Bumble Hive storage contract from `MultiTileEntityBumbleHive`: a real player harvest drops
+  all nine stored slots exactly once (`IMTE_OnBlockHarvested` + `canDrop`), non-player removal destroys the contents
+  without drops, and no side exposes automated item I/O (`getAccessibleSlotsFromSide2 = none`). `B06BumbleHiveGameTests`
+  covers all three on a real ServerLevel (#1276, pending merge).
 - **KEEP_LOGIC** — hive day/night genes read `getSkyDarken() < 4` (#1245), matching legacy `World.isDaytime()`
   (fixed-time End stays day-active, Nether night-active) rather than modern `Level.isDay()`.
 - **DROP_PENDING** — the 87 crop rule names without a registered modern item stay deferred; Crops 23 external-mod
