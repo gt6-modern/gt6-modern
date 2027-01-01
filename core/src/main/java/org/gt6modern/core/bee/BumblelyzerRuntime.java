@@ -23,17 +23,25 @@ public final class BumblelyzerRuntime {
     /** One accepted start: the resolved output plus the cost the caller must apply. */
     public record StartPlan(
         BumbleItemState output,
+        int parallelCount,
         long durationTicks,
         long energyPerTick,
         long honeyMbToConsume,
         long platesToConsume
     ) {
         public StartPlan {
+            if (parallelCount <= 0) throw new IllegalArgumentException("parallelCount must be positive");
             if (durationTicks <= 0) throw new IllegalArgumentException("durationTicks must be positive");
             if (energyPerTick < 0) throw new IllegalArgumentException("energyPerTick must not be negative");
             if (honeyMbToConsume < 0 || platesToConsume < 0) {
                 throw new IllegalArgumentException("Negative resource consumption");
             }
+        }
+
+        /** Convenience for a single-copy plan. */
+        public StartPlan(BumbleItemState output, long durationTicks, long energyPerTick,
+            long honeyMbToConsume, long platesToConsume) {
+            this(output, 1, durationTicks, energyPerTick, honeyMbToConsume, platesToConsume);
         }
     }
 
@@ -72,16 +80,46 @@ public final class BumblelyzerRuntime {
      * tick by the caller).
      */
     public Optional<StartPlan> tryStart(BumbleItemState input, long honeyMb, long plates) {
+        return tryStart(input, 1, honeyMb, plates, 1, Long.MAX_VALUE);
+    }
+
+    /**
+     * Resolves one analyzer run against the supplied batch resources, matching the
+     * legacy {@code MultiTileEntityBasicMachine.checkRecipe} parallel rules: up to
+     * {@code NBT_PARALLEL} = 64 copies per run, capped by the available input items,
+     * the free output room, the honey/paper consumption and the machine voltage gate
+     * ({@code mInput / mEUt}, clamped to at least one copy). The recipe duration is
+     * unchanged while the per-tick energy scales with the copy count (legacy
+     * {@code mParallelDuration = false}: {@code mMinEnergy = mEUt * count}).
+     *
+     * @param beesAvailable bee items in the input slot (one per copy)
+     * @param outputRoom free room for the resolved output stack (one slot item per copy)
+     * @param inputLimit legacy {@code NBT_INPUT} of the tier (32/128/512/2048/8192)
+     */
+    public Optional<StartPlan> tryStart(BumbleItemState input, int beesAvailable,
+        long honeyMb, long plates, int outputRoom, long inputLimit) {
         if (plan != null) return Optional.empty();
-        return BumblelyzerLogic.analyze(input)
-            .filter(analysis -> analysis.passThrough()
-                || (honeyMb >= analysis.honeyDropsMb() && plates >= analysis.paperTinyPlates()))
-            .map(analysis -> new StartPlan(
+        if (beesAvailable <= 0 || outputRoom <= 0) return Optional.empty();
+        return BumblelyzerLogic.analyze(input).map(analysis -> {
+            int copies = Math.min(BumblelyzerLogic.PARALLEL_LIMIT,
+                Math.min(beesAvailable, outputRoom));
+            if (analysis.energyUnitsPerTick() > 0) {
+                long voltageCap = Math.max(1, inputLimit / analysis.energyUnitsPerTick());
+                copies = (int) Math.min(copies, voltageCap);
+            }
+            if (!analysis.passThrough()) {
+                copies = (int) Math.min(copies, honeyMb / analysis.honeyDropsMb());
+                copies = (int) Math.min(copies, plates / analysis.paperTinyPlates());
+            }
+            if (copies <= 0) return null;
+            return new StartPlan(
                 analysis.output(),
+                copies,
                 analysis.durationTicks(),
-                analysis.energyUnitsPerTick(),
-                analysis.honeyDropsMb(),
-                analysis.paperTinyPlates()));
+                analysis.energyUnitsPerTick() * copies,
+                analysis.honeyDropsMb() * copies,
+                analysis.paperTinyPlates() * copies);
+        });
     }
 
     /**

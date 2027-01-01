@@ -45,7 +45,10 @@ public final class BumblelyzerRecipeAdapter {
         }
         BumbleItemState state = new BumbleItemState(speciesId, bee.caste(), scanned == Boolean.TRUE);
         BumblelyzerLogic.Analysis analysis = BumblelyzerLogic.analyze(state).orElseThrow();
-        ItemStack output = analysis.passThrough() ? stack.copy() : scannedStack(stack, analysis.output());
+        // The resolved recipe is per one bee; batch sizing belongs to the machine shell.
+        ItemStack unitInput = stack.copyWithCount(1);
+        ItemStack output = analysis.passThrough()
+            ? unitInput : scannedStack(unitInput, analysis.output());
         return Optional.of(new StackAnalysis(
             output,
             analysis.passThrough(),
