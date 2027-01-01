@@ -1858,8 +1858,11 @@ Pinned legacy `gregtech/loaders/c/Loader_Recipes_Crops.java`, `gregapi/load/Load
   (`MultiItemBumbles.java:502-561,351-367`, #1215), Bumbliary break/sting/automation/menu/tool interactions
   (#1208/#1211/#1212/#1213), hive dragon immunity + worldgen host/day-night fixes (#1208/#1217/#1245) and Bumblelyzer
   sided item/tank/energy access from `Loader_MultiTileEntities.java:1608-1612` (#1243: items in U/LEFT, out D/RIGHT,
-  tank in U/D fill-only, energy BACK, relative to facing; input slot identity gate). `NBT_PARALLEL = 64` remains
-  unimplemented.
+  tank in U/D fill-only, energy BACK, relative to facing; input slot identity gate). `NBT_PARALLEL = 64` and
+  `mParallelDuration = false` are modelled in #1261: up to 64 copies per run, capped by `NBT_INPUT / 16`, available
+  bees/plates/honey and output room; per-tick energy `16 * copies` with unchanged scan/pass-through duration; batch
+  persist/restore and fail-closed validation. Legacy overclock / extra-packet acceleration stays unmodelled as an
+  existing fixed-rate simplification.
 - **KEEP_LOGIC** — hive day/night genes read `getSkyDarken() < 4` (#1245), matching legacy `World.isDaytime()`
   (fixed-time End stays day-active, Nether night-active) rather than modern `Level.isDay()`.
 - **DROP_PENDING** — the 87 crop rule names without a registered modern item stay deferred; Crops 23 external-mod
