@@ -38,6 +38,29 @@ final class LvAutocrafterPaperRecipeResolver {
     private static final int SOURCE_INPUT_SLOTS = 9;
     private static final int SOURCE_GRID_SIDE = 3;
     private static final int MAX_TEMPLATE_OCCUPANCY = SOURCE_INPUT_SLOTS;
+    // LV 已验证九格与容器返还；高阶本批次仅验证至三格且无返还物。
+    enum TemplateScope {
+        LV_FULL(MAX_TEMPLATE_OCCUPANCY, true),
+        HIGHER_THREE_ORDINARY(3, false);
+
+        private final int maxOccupied;
+        private final boolean allowRemainders;
+
+        TemplateScope(int maxOccupied, boolean allowRemainders) {
+            this.maxOccupied = maxOccupied;
+            this.allowRemainders = allowRemainders;
+        }
+
+        boolean permitsTemplate(List<ItemStack> grid) {
+            long occupied = grid.stream().filter(stack -> !stack.isEmpty()).count();
+            return occupied > 0 && occupied <= maxOccupied;
+        }
+
+        boolean permitsOutputs(List<RecipeItemStack> outputs) {
+            return !outputs.isEmpty() && (allowRemainders || outputs.size() == 1);
+        }
+    }
+
     record Candidate(UniversalProcessingRecipe recipe, List<RecipeItemStack> exactInputs) {
         Candidate { exactInputs = List.copyOf(exactInputs); }
     }
@@ -133,14 +156,13 @@ final class LvAutocrafterPaperRecipeResolver {
 
     static Optional<Candidate> resolve(Level level, ItemStack paper, List<ItemStack> actualInputs,
                                        ItemStackRecipeAdapter adapter, BasicProcessingConfig config,
-                                       boolean singleMaterialOnly) {
+                                       TemplateScope scope) {
         if (level.isClientSide()) return Optional.empty();
         var registries = level.registryAccess();
         var template = typedTemplate(paper, registries);
         if (template.isEmpty()) return Optional.empty();
         var grid = template.orElseThrow();
-        if (singleMaterialOnly && grid.stream().filter(stack -> !stack.isEmpty()).count() != 1)
-            return Optional.empty();
+        if (!scope.permitsTemplate(grid)) return Optional.empty();
         var ingredients = groupedIngredients(grid, registries, adapter);
         if (ingredients.isEmpty()) return Optional.empty();
         var exact = exactInputs(grid, actualInputs, registries, adapter);
@@ -156,7 +178,7 @@ final class LvAutocrafterPaperRecipeResolver {
             nativeRecipe.assemble(input, registries), registries, adapter);
         if (outputs.isEmpty()) return Optional.empty();
         var actualOutputs = outputs.orElseThrow();
-        if (singleMaterialOnly && actualOutputs.size() != 1) return Optional.empty();
+        if (!scope.permitsOutputs(actualOutputs)) return Optional.empty();
         var work = AutocrafterMinimumRateWork.forConfig(config);
         var id = holder.orElseThrow().id();
         var recipe = new UniversalProcessingRecipe(
