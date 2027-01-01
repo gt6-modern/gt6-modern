@@ -165,6 +165,53 @@ class B02LvAutocrafterPoweredPaperRecipeTest {
         assertTrue(match(grouped, grid, owned).isEmpty());
     }
 
+    @Test void exactNativeOrdinaryContainerOutputsArePreservedOncePerPaidCell() {
+        var input = List.of(new ItemStack(Items.MILK_BUCKET), new ItemStack(Items.MILK_BUCKET),
+            new ItemStack(Items.MILK_BUCKET), new ItemStack(Items.SUGAR), new ItemStack(Items.EGG),
+            new ItemStack(Items.SUGAR), new ItemStack(Items.WHEAT), new ItemStack(Items.WHEAT),
+            new ItemStack(Items.WHEAT));
+        var remaining = input.stream().map(ItemStack::getCraftingRemainingItem).toList();
+        var outputs = LvAutocrafterPaperRecipeResolver.nativeOutputs(input, remaining, new ItemStack(Items.CAKE),
+            REG, ADAPTER).orElseThrow();
+        assertEquals(4, outputs.size());
+        assertTrue(ADAPTER.toMinecraftOutput(outputs.getFirst(), REG).is(Items.CAKE));
+        assertEquals(3, outputs.subList(1, 4).stream().mapToLong(x -> x.itemCount()).sum());
+        assertTrue(outputs.subList(1, 4).stream().allMatch(x -> ADAPTER.toMinecraftOutput(x, REG).is(Items.BUCKET)));
+        var grouped = LvAutocrafterPaperRecipeResolver.groupedIngredients(input, REG, ADAPTER).orElseThrow();
+        assertTrue(grouped.stream().noneMatch(RecipeIngredient::returnContainer));
+        var mismatch = new ArrayList<>(remaining);
+        mismatch.set(0, new ItemStack(Items.BUCKET, 2));
+        assertTrue(LvAutocrafterPaperRecipeResolver.nativeOutputs(input, mismatch, new ItemStack(Items.CAKE),
+            REG, ADAPTER).isEmpty());
+        mismatch.set(0, new ItemStack(Items.GLASS_BOTTLE));
+        assertTrue(LvAutocrafterPaperRecipeResolver.nativeOutputs(input, mismatch, new ItemStack(Items.CAKE),
+            REG, ADAPTER).isEmpty());
+        var tool = new ItemStack(Items.IRON_PICKAXE);
+        assertTrue(LvAutocrafterPaperRecipeResolver.nativeOutputs(List.of(tool), List.of(tool.copy()),
+            new ItemStack(Items.CAKE), REG, ADAPTER).isEmpty());
+    }
+
+    @Test void allNativeOutputsMustFitTogetherWithoutChangingPhysicalInventory() {
+        var input = List.of(new ItemStack(Items.MILK_BUCKET), new ItemStack(Items.MILK_BUCKET),
+            new ItemStack(Items.MILK_BUCKET));
+        var remaining = input.stream().map(ItemStack::getCraftingRemainingItem).toList();
+        var outputs = LvAutocrafterPaperRecipeResolver.nativeOutputs(input, remaining,
+            new ItemStack(Items.CAKE), REG, ADAPTER).orElseThrow();
+        var inv = new BasicProcessingInventory(stack -> Optional.empty(), stack -> ItemStack.EMPTY, () -> {});
+        for (int i = BasicProcessingInventory.OUTPUT_START; i < BasicProcessingInventory.SLOT_COUNT - 1; i++) {
+            inv.setStackInSlot(i, new ItemStack(Items.COBBLESTONE, 64));
+        }
+        assertTrue(UniversalProcessingInventory.outputs(inv, outputs, REG).isEmpty());
+        assertTrue(inv.getStackInSlot(BasicProcessingInventory.SLOT_COUNT - 1).isEmpty());
+        assertEquals(64, inv.getStackInSlot(BasicProcessingInventory.OUTPUT_START).getCount());
+        inv.setStackInSlot(BasicProcessingInventory.SLOT_COUNT - 2, ItemStack.EMPTY);
+        var plan = UniversalProcessingInventory.outputs(inv, outputs, REG).orElseThrow();
+        assertEquals(1, plan.stream().filter(x -> x.is(Items.CAKE)).mapToInt(ItemStack::getCount).sum());
+        assertEquals(3, plan.stream().filter(x -> x.is(Items.BUCKET)).mapToInt(ItemStack::getCount).sum());
+        assertTrue(inv.getStackInSlot(BasicProcessingInventory.SLOT_COUNT - 2).isEmpty());
+        assertTrue(inv.getStackInSlot(BasicProcessingInventory.SLOT_COUNT - 1).isEmpty());
+    }
+
     private static Optional<UniversalRecipeMatch> match(List<RecipeIngredient> grouped, List<ItemStack> grid,
                                                         List<ItemStack> owned) {
         var exact = LvAutocrafterPaperRecipeResolver.exactInputs(grid, owned, REG, ADAPTER);
