@@ -24,6 +24,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import org.gt6modern.core.Gt6ModernCore;
 import org.gt6modern.core.bee.BumbleBee;
+import org.gt6modern.core.bee.BumbleCombat;
 import org.gt6modern.core.bee.BumbleGenes;
 import org.gt6modern.core.bee.BumbleMeta;
 import org.gt6modern.core.bee.BumbleSpeciesCatalog;
@@ -39,6 +40,7 @@ import org.gt6modern.neoforge.block.BumblelyzerVisualState;
 import org.gt6modern.neoforge.block.BumbliaryBlockEntity;
 import org.gt6modern.neoforge.block.BumbliaryInventoryAdapter;
 import org.gt6modern.neoforge.block.BumbliaryMenu;
+import org.gt6modern.neoforge.entity.BumbleDamage;
 import org.gt6modern.neoforge.fluid.Gt6Fluids;
 import org.gt6modern.neoforge.registration.Gt6Blocks;
 import org.gt6modern.neoforge.registration.Gt6BumbleItems;
@@ -125,6 +127,16 @@ public final class B06BumbleMachineGameTests {
         ServerPlayer directProbe = GameTestPlayers.realPlayer(helper);
         directProbe.setHealth(directProbe.getMaxHealth());
         boolean directSting = be.sting(helper.getLevel(), directProbe);
+        ServerPlayer genericProbe = GameTestPlayers.realPlayer(helper);
+        genericProbe.setHealth(genericProbe.getMaxHealth());
+        boolean genericHurt = genericProbe.hurt(
+            helper.getLevel().damageSources().generic(), 1.0F);
+        ServerPlayer sourceProbe = GameTestPlayers.realPlayer(helper);
+        sourceProbe.setHealth(sourceProbe.getMaxHealth());
+        boolean sourceHurt = sourceProbe.hurt(
+            BumbleDamage.source(helper.getLevel()), 1.0F);
+        int attackDamage = BumbleCombat.attack(queenBee().meta(),
+            new BumbleCombat.Target(false, false, false, false, true)).damage();
         helper.assertTrue(player.getHealth() == before - 1.0F,
             "an unprotected survival player must take one base sting damage, health="
                 + player.getHealth() + ", royal=" + be.machineState().inventory().royal()
@@ -132,7 +144,10 @@ public final class B06BumbleMachineGameTests {
                 + ", invulnerable=" + player.getAbilities().invulnerable
                 + ", invulnerableTime=" + player.invulnerableTime
                 + ", lastDamageSource=" + player.getLastDamageSource()
-                + ", directSting=" + directSting + ", directHealth=" + directProbe.getHealth());
+                + ", directSting=" + directSting + ", directHealth=" + directProbe.getHealth()
+                + ", genericHurt=" + genericHurt + ", genericHealth=" + genericProbe.getHealth()
+                + ", sourceHurt=" + sourceHurt + ", sourceHealth=" + sourceProbe.getHealth()
+                + ", attackDamage=" + attackDamage);
         helper.succeed();
     }
 
