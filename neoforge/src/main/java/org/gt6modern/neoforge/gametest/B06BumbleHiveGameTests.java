@@ -44,12 +44,12 @@ public final class B06BumbleHiveGameTests {
         hive.inventory().setStackInSlot(8, new ItemStack(bee, 1));
 
         BlockPos absolute = helper.absolutePos(LOCAL_POS);
-        ServerPlayer player = B02CraftingResultSelectionGameTests.realPlayer(helper);
+        ServerPlayer player = GameTestPlayers.realPlayer(helper);
         helper.assertTrue(player.gameMode.destroyBlock(absolute),
             "a survival player must be able to harvest the hive");
         helper.assertTrue(helper.getLevel().getBlockState(absolute).isAir(),
             "the hive block remained after a player harvest");
-        for (int slot : new int[] {0, 4, 8}) {
+        for (int slot = 0; slot < hive.inventory().getSlots(); slot++) {
             helper.assertTrue(hive.inventory().getStackInSlot(slot).isEmpty(),
                 "harvest left contents in slot " + slot);
         }
