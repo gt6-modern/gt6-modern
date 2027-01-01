@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.neoforge.block;
 
+import java.util.function.BiPredicate;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -17,6 +18,9 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * LEFT = {@code facing.getClockWise()}, RIGHT = {@code facing.getCounterClockWise()},
  * BACK = {@code facing.getOpposite()}; UP and DOWN are fixed.
  * {@code NBT_PARALLEL = 64} is not modelled here: the analyzer runtime stays one job per run.
+ * The item gate mirrors the GUI placement predicates (bee in slot 0, tiny paper plate in
+ * slot 1); the legacy {@code canInsertItem2} duplicate-slot and {@code mMode} branches are
+ * not modelled.
  */
 final class BumblelyzerSideAccess {
 
@@ -39,9 +43,13 @@ final class BumblelyzerSideAccess {
         return side == facing.getOpposite();
     }
 
-    /** Input slots (bee, plate): insert-only; legacy canExtractItem2 refuses input slots. */
-    static IItemHandler inputView(ItemStackHandler inventory, int inputSlots) {
-        return new InputView(inventory, inputSlots);
+    /**
+     * Input slots (bee, plate): insert-only; legacy canExtractItem2 refuses input slots, and
+     * the legacy canInsertItem2 slot identity gate is supplied by {@code accepts}.
+     */
+    static IItemHandler inputView(ItemStackHandler inventory, int inputSlots,
+        BiPredicate<Integer, ItemStack> accepts) {
+        return new InputView(inventory, inputSlots, accepts);
     }
 
     /** Output slot: extract-only; legacy canInsertItem2 refuses slots at or past the input count. */
@@ -54,7 +62,8 @@ final class BumblelyzerSideAccess {
         return new FillOnly(tank);
     }
 
-    private record InputView(ItemStackHandler inventory, int inputSlots) implements IItemHandler {
+    private record InputView(ItemStackHandler inventory, int inputSlots,
+        BiPredicate<Integer, ItemStack> accepts) implements IItemHandler {
         @Override public int getSlots() {
             return inputSlots;
         }
@@ -64,7 +73,9 @@ final class BumblelyzerSideAccess {
         }
 
         @Override public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-            return inventory.insertItem(checkSlot(slot), stack, simulate);
+            int target = checkSlot(slot);
+            if (stack.isEmpty() || !accepts.test(target, stack)) return stack;
+            return inventory.insertItem(target, stack, simulate);
         }
 
         @Override public ItemStack extractItem(int slot, int amount, boolean simulate) {
@@ -77,7 +88,7 @@ final class BumblelyzerSideAccess {
         }
 
         @Override public boolean isItemValid(int slot, ItemStack stack) {
-            return inventory.isItemValid(checkSlot(slot), stack);
+            return accepts.test(checkSlot(slot), stack);
         }
 
         private int checkSlot(int slot) {

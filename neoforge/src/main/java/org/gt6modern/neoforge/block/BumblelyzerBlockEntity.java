@@ -151,7 +151,8 @@ public final class BumblelyzerBlockEntity extends BlockEntity implements MenuPro
         if (side == null) return inventory;
         Direction facing = facing(getBlockState());
         if (BumblelyzerSideAccess.isItemInputSide(facing, side)) {
-            return BumblelyzerSideAccess.inputView(inventory, SLOT_OUTPUT);
+            return BumblelyzerSideAccess.inputView(inventory, SLOT_OUTPUT,
+                BumblelyzerBlockEntity::isValidInputStack);
         }
         if (BumblelyzerSideAccess.isItemOutputSide(facing, side)) {
             return BumblelyzerSideAccess.outputView(inventory, SLOT_OUTPUT);
@@ -188,6 +189,12 @@ public final class BumblelyzerBlockEntity extends BlockEntity implements MenuPro
         if (item == null || stack.getItem() != item.get()) return false;
         String material = stack.get(Gt6DataComponents.MATERIAL_ID.get());
         return ("gt6modern:paper").equals(material);
+    }
+
+    /** Legacy {@code canInsertItem2} slot identity gate, mirroring the GUI placement rules. */
+    static boolean isValidInputStack(int slot, ItemStack stack) {
+        return slot == SLOT_BEE ? stack.getItem() instanceof BumbleBeeItem
+            : slot == SLOT_PLATE && isTinyPaperPlate(stack);
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState blockState,

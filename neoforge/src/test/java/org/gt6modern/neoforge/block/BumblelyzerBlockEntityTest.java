@@ -300,12 +300,17 @@ class BumblelyzerBlockEntityTest {
             var handler = north.itemHandler(side);
             assertNotNull(handler, "input side " + side);
             assertEquals(2, handler.getSlots());
-            assertTrue(handler.insertItem(0, new ItemStack(Items.COBBLESTONE, 2), false).isEmpty());
-            assertEquals(2, north.inventory().getStackInSlot(BumblelyzerBlockEntity.SLOT_BEE).getCount());
+            // Legacy canInsertItem2 only admits the bee (slot 0) and tiny paper plate (slot 1).
+            assertEquals(2, handler.insertItem(0, new ItemStack(Items.COBBLESTONE, 2), false).getCount(),
+                "cobblestone is refused by the bee slot");
+            assertEquals(3, handler.insertItem(1, new ItemStack(Items.PAPER, 3), false).getCount(),
+                "vanilla paper is not a tiny paper plate");
+            assertTrue(handler.insertItem(0, bee(false), false).isEmpty());
+            assertEquals(1, north.inventory().getStackInSlot(BumblelyzerBlockEntity.SLOT_BEE).getCount());
             assertTrue(handler.extractItem(0, 1, false).isEmpty(),
                 "legacy canExtractItem2 refuses input slots");
-            assertTrue(handler.insertItem(1, new ItemStack(Items.PAPER, 3), false).isEmpty());
-            assertEquals(3, north.inventory().getStackInSlot(BumblelyzerBlockEntity.SLOT_PLATE).getCount());
+            assertTrue(handler.insertItem(1, plate(), false).isEmpty());
+            assertEquals(1, north.inventory().getStackInSlot(BumblelyzerBlockEntity.SLOT_PLATE).getCount());
             north.inventory().setStackInSlot(BumblelyzerBlockEntity.SLOT_BEE, ItemStack.EMPTY);
             north.inventory().setStackInSlot(BumblelyzerBlockEntity.SLOT_PLATE, ItemStack.EMPTY);
         }
