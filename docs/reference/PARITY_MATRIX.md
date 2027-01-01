@@ -1607,3 +1607,7 @@ and client verification are owed.
 ### B02 LV20341 actual bounded multi-ingredient dynamic paper
 
 Bounded PASS: 1–3 genuine typed paper slots (single, repeated and distinct native standard crafting), exact input/energy debit, output once, missing-input zero debit/output, genuine paper retained. [Physical native and regression evidence](../evidence/reports/B02-LV-AUTOCRAFTER-MULTI-PAPER-2027-01-01.md). Remaining: 4–9 slots, containers/tools, other recipe families, tiers, USB/MP01. B02 remains ACTIVE.
+
+### B03 large Battery Box acquisition and bounded operating witness
+
+Acquisition PASS five exact large 10091–10095, real 41 lawful payments and 40 wrong controls, genuine transformer-to-placement. Representative operating PASS ordinary LV last slot3 and large LV/MV slot15 real low/high-band transfers and front-only conservation; higher tiers/cells and broader endpoints remain unverified. See [actual receipts](../evidence/reports/B03-LARGE-BATTERY-BOX-FAMILY-2027-01-01.md). B03 remains ACTIVE.
