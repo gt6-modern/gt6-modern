@@ -1636,3 +1636,7 @@ Acquisition PASS five exact large 10091–10095, real 41 lawful payments and 40 
 ### B03 ordinary lead-acid source assembly 14000–14004
 
 **PASS bounded** 16 lawful actual payments, 32 wrong no-debit, 12 paid controls, six earned placements, 13 saved native green, focus121, original full6,842, latest integrated176 and build/CRC. [Actual receipts](../evidence/reports/B03-LEAD-ACID-SOURCE-2027-01-01.md). No filled-cell manufacture, charging or whole B03 claim.
+
+### B03 ordinary alkaline source assembly 14010–14014
+
+**PASS bounded** 16 lawful actual payments, 32 wrong no-debit, 12 paid controls, separate lead-acid positive, six earned placements, 14 saved native green, focus119, full6,843, double generation/build/dual CRC. [Actual receipts](../evidence/reports/B03-ALKALINE-BATTERY-SOURCE-2027-01-02.md). No filled-cell manufacture, charging or whole B03 claim.
