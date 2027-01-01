@@ -8,17 +8,15 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 
 /**
- * Bumbliary screen using the pinned legacy backgrounds: {@code machines/Bumbliary.png}
- * for the basic machine and {@code machines/BumbliaryAdvanced.png} for the advanced one.
- * Legacy panel rows cover the 36 machine slots and player inventory; the status readouts
- * are placed in a matching extended panel below. The advanced flag is read from menu
- * data slot 8 so the client mirrors the server's machine variant.
+ * Bumbliary screen using the pinned legacy {@code machines/Bumbliary.png} background.
+ * Its 9x4 machine-slot grid and player inventory match the current 36-slot Bumbliary
+ * menu; status readouts are placed in a matching extended panel below. The legacy
+ * advanced machine used a 20-slot layout and a separate background, which remains
+ * pending the Owner layout decision and is deliberately not wired yet.
  */
 public final class BumbliaryScreen extends AbstractContainerScreen<BumbliaryMenu> {
     private static final ResourceLocation BASIC_BACKGROUND = ResourceLocation.fromNamespaceAndPath(
         "gt6modern", "textures/gui/machines/bumbliary.png");
-    private static final ResourceLocation ADVANCED_BACKGROUND = ResourceLocation.fromNamespaceAndPath(
-        "gt6modern", "textures/gui/machines/bumbliary_advanced.png");
 
     public BumbliaryScreen(BumbliaryMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
@@ -34,9 +32,7 @@ public final class BumbliaryScreen extends AbstractContainerScreen<BumbliaryMenu
 
     @Override
     protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {
-        drawExtendedPanel(graphics,
-            menu.advanced() ? ADVANCED_BACKGROUND : BASIC_BACKGROUND,
-            leftPos, topPos, imageWidth, imageHeight);
+        drawExtendedPanel(graphics, BASIC_BACKGROUND, leftPos, topPos, imageWidth, imageHeight);
     }
 
     private static void drawExtendedPanel(GuiGraphics graphics, ResourceLocation texture,

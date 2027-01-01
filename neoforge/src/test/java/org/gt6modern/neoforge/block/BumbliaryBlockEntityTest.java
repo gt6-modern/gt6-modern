@@ -67,7 +67,6 @@ class BumbliaryBlockEntityTest {
         mirror.set(5, 1);
         mirror.set(6, 0);
         mirror.set(7, 2);
-        mirror.set(8, 1);
         BumbliaryMenu menu = new BumbliaryMenu(0, new Inventory(null),
             new ItemStackHandler(36), false, mirror, ContainerLevelAccess.NULL);
         assertEquals(1234, menu.lifeTicks());
@@ -78,15 +77,12 @@ class BumbliaryBlockEntityTest {
         assertTrue(menu.queenActive());
         assertFalse(menu.passiveRunning());
         assertEquals(2, menu.offspringCount());
-        assertTrue(menu.advanced(), "advanced data slot selects the advanced GUI background");
         mirror.set(4, 0);
         mirror.set(5, 0);
         mirror.set(6, 1);
         assertFalse(menu.skyExposed());
         assertFalse(menu.queenActive());
         assertTrue(menu.passiveRunning());
-        mirror.set(8, 0);
-        assertFalse(menu.advanced(), "basic data slot selects the basic GUI background");
 
         BumbliaryBlockEntity be = basic();
         be.menuData().set(0, 9999);
@@ -111,9 +107,6 @@ class BumbliaryBlockEntityTest {
         assertTrue(menu.queenActive());
         assertTrue(menu.passiveRunning());
         assertEquals(1, menu.offspringCount());
-        assertFalse(menu.advanced());
-        BumbliaryMenu advancedMenu = new BumbliaryMenu(0, new Inventory(null), advanced(), false);
-        assertTrue(advancedMenu.advanced());
 
         be.machineState().setLife(0);
         be.machineState().setBreedingCountDown(1000);
