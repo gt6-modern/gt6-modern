@@ -3,6 +3,7 @@ package org.gt6modern.neoforge.machine;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.component.DataComponents;
@@ -17,6 +18,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import org.gt6modern.core.machine.MachineCatalog;
 import org.gt6modern.core.machine.MachineFamily;
+import org.gt6modern.core.recipe.UniversalRecipeIndex;
 import org.gt6modern.neoforge.registration.Gt6Menus;
 import org.junit.jupiter.api.Test;
 
@@ -132,12 +134,15 @@ class B02LvAutocrafterBlueprintAdmissionTest {
         assertFalse(other.save(registry).contains(PAPER_KEY));
     }
 
-    @Test void higherOrdinaryGuiAdmissionDoesNotEnableDynamicOrExternalPaperRoute() {
+    @Test void higherOrdinaryAndSinglePaperExternalAdmissionRemainSeparate() {
         for (int id = 20342; id <= 20345; id++) {
             var runtime = new BasicProcessingMachineRuntime(MachineCatalog.loadDefault().getByLegacyId(id).getFirst(),
                 () -> {});
             var inventory = runtime.inventory();
             var oak = new ItemStack(Items.OAK_LOG);
+            var birch = new ItemStack(Items.BIRCH_LOG);
+            var registry = registries();
+            runtime.tick(new UniversalRecipeIndex(List.of()), registry);
             inventory.bindUniversalAdmission(stack -> stack.is(Items.IRON_INGOT));
             for (int slot = 0; slot < 9; slot++) {
                 assertTrue(inventory.isItemValid(slot, oak));
@@ -148,6 +153,28 @@ class B02LvAutocrafterBlueprintAdmissionTest {
                 assertTrue(inventory.getStackInSlot(slot).isEmpty());
                 assertTrue(inventory.inputView().isItemValid(slot, new ItemStack(Items.IRON_INGOT)));
             }
+            var used = typedPaper(registry, oak);
+            runtime.lvAutocrafterPaperSlot().setStackInSlot(0, used.copy());
+            for (int slot = 0; slot < 9; slot++) {
+                assertTrue(inventory.inputView().isItemValid(slot, oak));
+                assertTrue(inventory.inputView().insertItem(slot, oak.copy(), true).isEmpty());
+                assertTrue(inventory.getStackInSlot(slot).isEmpty());
+                assertFalse(inventory.inputView().isItemValid(slot, birch));
+                assertTrue(ItemStack.matches(birch, inventory.inputView().insertItem(slot, birch.copy(), false)));
+                assertTrue(inventory.inputView().insertItem(slot, oak.copy(), false).isEmpty());
+                assertTrue(ItemStack.matches(oak, inventory.getStackInSlot(slot)));
+                inventory.setStackInSlot(slot, ItemStack.EMPTY);
+                assertTrue(ItemStack.matches(used, runtime.lvAutocrafterPaperSlot().getStackInSlot(0)));
+            }
+            assertFalse(inventory.inputView().isItemValid(9, oak));
+            for (var invalid : List.of(typedPaper(registry, oak, birch),
+                    typedPaper(registry, new ItemStack(Items.OAK_LOG, 2)), malformedPaperFixture())) {
+                runtime.lvAutocrafterPaperSlot().setStackInSlot(0, invalid);
+                assertFalse(inventory.inputView().isItemValid(0, oak));
+                assertTrue(ItemStack.matches(oak, inventory.inputView().insertItem(0, oak.copy(), false)));
+            }
+            runtime.lvAutocrafterPaperSlot().setStackInSlot(0, ItemStack.EMPTY);
+            assertFalse(inventory.inputView().isItemValid(0, oak));
             assertFalse(inventory.isItemValid(9, oak));
             assertFalse(runtime.supportsLvAutocrafterPaperProcessing());
             assertTrue(runtime.supportsAutocrafterPaperProcessing());
@@ -160,6 +187,19 @@ class B02LvAutocrafterBlueprintAdmissionTest {
     private static ItemStack paper(int legacy){
         return new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse("gt6modern:standalone_multi_item_random_tools_"+legacy)));
     }
+    private static ItemStack typedPaper(RegistryAccess registries, ItemStack... template) {
+        var paper = paper(7011);
+        var root = new CompoundTag();
+        var data = new CompoundTag();
+        data.putInt("version", 1);
+        for (int slot = 0; slot < template.length; slot++) {
+            data.put("slot_" + slot, template[slot].save(registries));
+        }
+        root.put("gt6modern_crafting_blueprint", data);
+        paper.set(DataComponents.CUSTOM_DATA, CustomData.of(root));
+        return paper;
+    }
+
     private static ItemStack malformedPaperFixture(){
         var stack=paper(7011);
         var opaque=new CompoundTag();
