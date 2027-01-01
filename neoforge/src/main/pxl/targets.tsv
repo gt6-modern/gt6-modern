@@ -839,6 +839,8 @@ block_material_metallic_smooth	block/material/metallic/smooth.pxl	assets/gt6mode
 block_material_metallic_square_bricks	block/material/metallic/square_bricks.pxl	assets/gt6modern/textures/block/material/metallic/square_bricks.png	-
 block_material_metallic_stone	block/material/metallic/stone.pxl	assets/gt6modern/textures/block/material/metallic/stone.png	-
 block_material_shiny_ore	block/material/shiny/ore.pxl	assets/gt6modern/textures/block/material/shiny/ore.png	-
+gui_machines_bumblelyzer	gui/machines/bumblelyzer.pxl	assets/gt6modern/textures/gui/machines/bumblelyzer.png	-
+gui_machines_bumbliary	gui/machines/bumbliary.pxl	assets/gt6modern/textures/gui/machines/bumbliary.png	-
 gui_machines_filter	gui/machines/filter.pxl	assets/gt6modern/textures/gui/machines/filter.png	-
 gui_machines_filter_prefix	gui/machines/filter_prefix.pxl	assets/gt6modern/textures/gui/machines/filter_prefix.png	-
 gui_machines_hdd_switch	gui/machines/hdd_switch.pxl	assets/gt6modern/textures/gui/machines/hdd_switch.png	-
