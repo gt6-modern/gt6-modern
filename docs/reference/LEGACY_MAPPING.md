@@ -1856,6 +1856,11 @@ Pinned legacy `gregtech/loaders/c/Loader_Recipes_Crops.java`, `gregapi/load/Load
 - **KEEP_LOGIC / REWRITE_PLATFORM** — comb centrifuge rules (`CombProcessingRuleCatalog` 20 rows, #1195),
   `replicateOrganic` crop subset (240 REPLICATOR recipes, #1200), edible comb FoodStat rows (#1214), bee item tooltips
   (`MultiItemBumbles.java:502-561,351-367`, #1215), Bumbliary break/sting/automation/menu/tool interactions
-  (#1208/#1211/#1212/#1213) and hive dragon immunity + worldgen host/day-night fixes (#1208/#1217).
+  (#1208/#1211/#1212/#1213), hive dragon immunity + worldgen host/day-night fixes (#1208/#1217/#1245) and Bumblelyzer
+  sided item/tank/energy access from `Loader_MultiTileEntities.java:1608-1612` (#1243: items in U/LEFT, out D/RIGHT,
+  tank in U/D fill-only, energy BACK, relative to facing; input slot identity gate). `NBT_PARALLEL = 64` remains
+  unimplemented.
+- **KEEP_LOGIC** — hive day/night genes read `getSkyDarken() < 4` (#1245), matching legacy `World.isDaytime()`
+  (fixed-time End stays day-active, Nether night-active) rather than modern `Level.isDay()`.
 - **DROP_PENDING** — the 87 crop rule names without a registered modern item stay deferred; Crops 23 external-mod
   entries and 20 Food deferred entries await Owner/B00 disposition.
