@@ -128,12 +128,16 @@ class DedicatedEnergyBlockAssetsTest {
         new MachineBlockAssetsProvider(new PackOutput(output)).run(CachedOutput.NO_CACHE).join();
 
         int passiveCount = 0;
+        var portableIvCellIds = new java.util.HashSet<Integer>();
         for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
             if (Gt6Blocks.isTreeHole(entry) || Gt6Blocks.isSapBag(entry)) continue;
             if (!Gt6Blocks.ownsItsCatalogShell(entry)) continue; // D188 / #496, #485
             Block host = registeredBlock(entry);
             if (!(host instanceof PassiveBatteryBlock)) continue;
             passiveCount++;
+            if (entry.legacyClass().equals("MultiTileEntityAneutronicFusion")) {
+                assertTrue(portableIvCellIds.add(entry.legacyId()), "duplicate IV portable cell ID");
+            }
             String path = entry.id().path();
             assertHostFacingOnly(host);
 
@@ -161,7 +165,9 @@ class DedicatedEnergyBlockAssetsTest {
             assertTrue(textures.get("side").getAsString().endsWith("/sides"),
                 path + " passive battery side texture must end with /sides");
         }
-        assertEquals(39, passiveCount, "passive battery/cell catalog identity count");
+        // Two already-registered portable IV cells now have the dedicated passive runtime.
+        assertEquals(java.util.Set.of(14600, 14601), portableIvCellIds, "exact new passive cell identities");
+        assertEquals(41, passiveCount, "passive battery/cell catalog identity count");
     }
 
     @Test void electromagnetUsesSixFacingsAndBasicOutputUnchanged() throws Exception {
