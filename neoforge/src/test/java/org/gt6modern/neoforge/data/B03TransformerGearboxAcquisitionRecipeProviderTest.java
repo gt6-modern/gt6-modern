@@ -44,7 +44,7 @@ class B03TransformerGearboxAcquisitionRecipeProviderTest {
     @Test void exactUniqueTypedSourceAndStableProvider(@TempDir Path root)throws Exception {
         var provider=new B02ToolManufacturingRecipeProvider(new PackOutput(root));provider.run(CachedOutput.NO_CACHE).join();
         var folder=root.resolve("data/gt6modern/recipe/b03");
-        try(var p=Files.list(folder)){assertEquals(247,p.count());}
+        try(var p=Files.list(folder)){assertEquals(252,p.count());}
         try(var p=Files.list(folder)){assertEquals(13,p.filter(f->f.getFileName().toString().startsWith("transformer_gearbox_")).count());}
         var counts=new HashMap<String,Integer>();
         try(var ps=Files.walk(root.resolve("data/gt6modern/recipe"))) {
