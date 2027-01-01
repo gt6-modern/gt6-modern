@@ -66,7 +66,6 @@ public final class BumblelyzerBlockEntity extends BlockEntity implements MenuPro
     private static final String PENDING = "pending";
 
     private final int tier;
-    private final Direction facing;
     private final ItemStackHandler inventory = new ItemStackHandler(SLOT_COUNT) {
         @Override protected void onContentsChanged(int slot) {
             setChanged();
@@ -84,9 +83,6 @@ public final class BumblelyzerBlockEntity extends BlockEntity implements MenuPro
         super(Gt6BlockEntities.BUMBLELYZER.get(), pos, state);
         this.tier = state.getBlock() instanceof BumblelyzerBlock block
             ? block.tier() : 1;
-        this.facing = state.hasProperty(HorizontalDirectionalBlock.FACING)
-            ? state.getValue(HorizontalDirectionalBlock.FACING)
-            : HorizontalMachineFacing.DEFAULT_FACING;
         long maximumInput = maximumInputUnits(this.tier);
         this.energyBuffer = new PacketEnergyBuffer(
             energyFamily(), 1, maximumInput, maximumInput,
@@ -111,6 +107,21 @@ public final class BumblelyzerBlockEntity extends BlockEntity implements MenuPro
 
     public int tier() {
         return tier;
+    }
+
+    private static Direction facing(BlockState state) {
+        return state.hasProperty(HorizontalDirectionalBlock.FACING)
+            ? state.getValue(HorizontalDirectionalBlock.FACING)
+            : HorizontalMachineFacing.DEFAULT_FACING;
+    }
+
+    @Override
+    public void setBlockState(BlockState state) {
+        Direction previousFacing = facing(getBlockState());
+        super.setBlockState(state);
+        if (previousFacing != facing(state)) {
+            invalidateCapabilities();
+        }
     }
 
     private static EnergyFamilyDefinition energyFamily() {
@@ -138,6 +149,7 @@ public final class BumblelyzerBlockEntity extends BlockEntity implements MenuPro
      */
     public IItemHandler itemHandler(Direction side) {
         if (side == null) return inventory;
+        Direction facing = facing(getBlockState());
         if (BumblelyzerSideAccess.isItemInputSide(facing, side)) {
             return BumblelyzerSideAccess.inputView(inventory, SLOT_OUTPUT);
         }
@@ -160,7 +172,7 @@ public final class BumblelyzerBlockEntity extends BlockEntity implements MenuPro
     /** Energy is accepted only from the machine's BACK face (legacy {@code SBIT_B}). */
     public PacketEnergyCapabilityAdapter energyHandler(Direction side) {
         if (side == null) return nativeEnergyHandler;
-        return BumblelyzerSideAccess.isEnergyInputSide(facing, side)
+        return BumblelyzerSideAccess.isEnergyInputSide(facing(getBlockState()), side)
             ? nativeEnergyHandler : null;
     }
 

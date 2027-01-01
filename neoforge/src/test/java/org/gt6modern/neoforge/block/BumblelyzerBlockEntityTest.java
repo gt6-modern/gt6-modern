@@ -337,6 +337,21 @@ class BumblelyzerBlockEntityTest {
     }
 
     @Test
+    void automationSidesFollowRotationOfExistingEntity() {
+        BumblelyzerBlockEntity analyzer = analyzerFacing(1, Direction.NORTH);
+        assertSame(analyzer.nativeEnergyHandler(), analyzer.energyHandler(Direction.SOUTH));
+
+        analyzer.setBlockState(analyzer.getBlockState().setValue(HorizontalDirectionalBlock.FACING, Direction.EAST));
+
+        assertNull(analyzer.itemHandler(Direction.EAST));
+        assertNull(analyzer.itemHandler(Direction.WEST));
+        assertEquals(2, analyzer.itemHandler(Direction.SOUTH).getSlots());
+        assertEquals(1, analyzer.itemHandler(Direction.NORTH).getSlots());
+        assertNull(analyzer.energyHandler(Direction.SOUTH));
+        assertSame(analyzer.nativeEnergyHandler(), analyzer.energyHandler(Direction.WEST));
+    }
+
+    @Test
     void tankFillsOnlyOnVerticalSidesAndNeverDrains() {
         BumblelyzerBlockEntity analyzer = analyzer(1);
         var honey = new FluidStack(Gt6Fluids.source(FluidId.gt6Modern("honey")).get(), 100);
