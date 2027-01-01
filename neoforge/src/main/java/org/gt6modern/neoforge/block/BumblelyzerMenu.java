@@ -13,8 +13,9 @@ import org.gt6modern.neoforge.registration.Gt6Menus;
 
 /**
  * Server-authoritative 3-slot Bumblelyzer menu (pinned legacy {@code 3703e403},
- * {@code MultiTileEntityBasicMachine} slot layout): slot 0 takes one bumble stack,
- * slot 1 takes tiny paper plates, slot 2 is the output-only slot.
+ * {@code MultiTileEntityBasicMachine} slot layout): slot 0 takes a bumble stack (up to a
+ * full stack, matching the legacy {@code NBT_PARALLEL = 64} batching), slot 1 takes tiny
+ * paper plates, slot 2 is the output-only slot.
  */
 public final class BumblelyzerMenu extends AbstractContainerMenu {
     public static final int SLOT_BEE = BumblelyzerBlockEntity.SLOT_BEE;
@@ -38,10 +39,6 @@ public final class BumblelyzerMenu extends AbstractContainerMenu {
         addSlot(new SlotItemHandler(handler, SLOT_BEE, 44, 26) {
             @Override public boolean mayPlace(ItemStack stack) {
                 return stack.getItem() instanceof BumbleBeeItem;
-            }
-
-            @Override public int getMaxStackSize() {
-                return 1;
             }
         });
         addSlot(new SlotItemHandler(handler, SLOT_PLATE, 80, 26) {
