@@ -35,7 +35,7 @@ final class LvAutocrafterPaperRecipeResolver {
     private static final int BLUEPRINT_VERSION = 1;
     private static final int SOURCE_INPUT_SLOTS = 9;
     private static final int SOURCE_GRID_SIDE = 3;
-    private static final int MAX_TEMPLATE_OCCUPANCY = 3;
+    private static final int MAX_TEMPLATE_OCCUPANCY = SOURCE_INPUT_SLOTS;
     // Pinned RecipeMapAutocrafting L130: dynamic crafting uses this raw work and rate.
     private static final long SOURCE_DURATION_TICKS = 1024;
     private static final long SOURCE_ENERGY_PER_TICK = 16;
@@ -59,6 +59,9 @@ final class LvAutocrafterPaperRecipeResolver {
         var data = root.getCompound(BLUEPRINT_DATA_KEY);
         if (!data.contains("version", Tag.TAG_INT) || data.getInt("version") != BLUEPRINT_VERSION)
             return Optional.empty();
+        if (data.getAllKeys().stream().anyMatch(key -> key.startsWith("slot_")
+            && (key.length() != "slot_".length() + 1 || key.charAt("slot_".length()) < '0'
+                || key.charAt("slot_".length()) >= '0' + SOURCE_INPUT_SLOTS))) return Optional.empty();
         var grid = new ArrayList<ItemStack>(SOURCE_INPUT_SLOTS);
         int occupied = 0;
         for (int i = 0; i < SOURCE_INPUT_SLOTS; i++) {

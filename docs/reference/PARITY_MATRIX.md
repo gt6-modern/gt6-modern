@@ -1612,3 +1612,7 @@ Bounded PASS: 1–3 genuine typed paper slots (single, repeated and distinct nat
 ### B03 large Battery Box acquisition and bounded operating witness
 
 Acquisition PASS five exact large 10091–10095, real 41 lawful payments and 40 wrong controls, genuine transformer-to-placement. Representative operating PASS ordinary LV last slot3 and large LV/MV slot15 real low/high-band transfers and front-only conservation; higher tiers/cells and broader endpoints remain unverified. See [actual receipts](../evidence/reports/B03-LARGE-BATTERY-BOX-FAMILY-2027-01-01.md). B03 remains ACTIVE.
+
+### B02 LV20341 actual nine-cell standard native paper
+
+**PASS bounded** 1–9 occupied genuine typed paper on LV20341, nine actual green native cases, missing input zero debit/output, exact 16,384 EU and source materials consumed once. [Physical and latest integrated receipts](../evidence/reports/B02-LV-AUTOCRAFTER-NINE-CELL-2027-01-01.md). Prior 1–3-cell entry is historical; no remainder/tool, arbitrary custom recipe, other tier, USB or whole B02 claim.

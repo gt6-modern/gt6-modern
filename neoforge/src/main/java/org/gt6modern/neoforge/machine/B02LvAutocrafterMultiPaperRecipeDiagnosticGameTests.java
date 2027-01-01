@@ -56,7 +56,12 @@ public final class B02LvAutocrafterMultiPaperRecipeDiagnosticGameTests {
     private static final long NEGATIVE_TICKS = 64;
     private static final long POSITIVE_BOUND = 2100;
 
-    private record Pattern(String id, List<ItemStack> ingredients, ItemStack expected) {}
+    private record Pattern(String id, List<ItemStack> ingredients, ItemStack expected, List<Integer> gridSlots) {
+        Pattern(String id, List<ItemStack> ingredients, ItemStack expected) {
+            this(id, ingredients, expected, java.util.stream.IntStream.range(0, ingredients.size())
+                .map(i -> i * 3).boxed().toList());
+        }
+    }
     private record Source(ItemStack paper, ItemStack output, List<ItemStack> owned) {}
 
     private static final class Observation {
@@ -84,6 +89,51 @@ public final class B02LvAutocrafterMultiPaperRecipeDiagnosticGameTests {
         exercise(h, new Pattern("minecraft:stone_shovel",
             List.of(new ItemStack(Items.COBBLESTONE), new ItemStack(Items.STICK), new ItemStack(Items.STICK)),
             new ItemStack(Items.STONE_SHOVEL)));
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 2900)
+    public void lvAutocrafter20341FourPlankTable(GameTestHelper h) {
+        exercise(h, new Pattern("minecraft:crafting_table",
+            copies(Items.OAK_PLANKS, 4), new ItemStack(Items.CRAFTING_TABLE), List.of(0, 1, 3, 4)));
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 2900)
+    public void lvAutocrafter20341FivePlankBoat(GameTestHelper h) {
+        exercise(h, new Pattern("minecraft:oak_boat", copies(Items.OAK_PLANKS, 5),
+            new ItemStack(Items.OAK_BOAT), List.of(0, 2, 3, 4, 5)));
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 2900)
+    public void lvAutocrafter20341SixItemFence(GameTestHelper h) {
+        var plank = new ItemStack(Items.OAK_PLANKS);
+        var stick = new ItemStack(Items.STICK);
+        exercise(h, new Pattern("minecraft:oak_fence",
+            List.of(plank, stick, plank.copy(), plank.copy(), stick.copy(), plank.copy()),
+            new ItemStack(Items.OAK_FENCE, 3), List.of(0, 1, 2, 3, 4, 5)));
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 2900)
+    public void lvAutocrafter20341SevenStickLadder(GameTestHelper h) {
+        exercise(h, new Pattern("minecraft:ladder", copies(Items.STICK, 7), new ItemStack(Items.LADDER, 3),
+            List.of(0, 2, 3, 4, 5, 6, 8)));
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 2900)
+    public void lvAutocrafter20341EightPlankChest(GameTestHelper h) {
+        exercise(h, new Pattern("minecraft:chest", copies(Items.OAK_PLANKS, 8),
+            new ItemStack(Items.CHEST), List.of(0, 1, 2, 3, 5, 6, 7, 8)));
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 2900)
+    public void lvAutocrafter20341NineSlimeBlock(GameTestHelper h) {
+        exercise(h, new Pattern("minecraft:slime_block", copies(Items.SLIME_BALL, SOURCE_GRID_SIZE),
+            new ItemStack(Items.SLIME_BLOCK), List.of(0, 1, 2, 3, 4, 5, 6, 7, 8)));
+    }
+
+    private static List<ItemStack> copies(net.minecraft.world.item.Item item, int count) {
+        var items = new ArrayList<ItemStack>(count);
+        for (int i = 0; i < count; i++) items.add(new ItemStack(item));
+        return List.copyOf(items);
     }
 
     private static void exercise(GameTestHelper h, Pattern pattern) {
@@ -237,7 +287,13 @@ public final class B02LvAutocrafterMultiPaperRecipeDiagnosticGameTests {
     private static Source sourceControl(GameTestHelper h, ServerPlayer actor, BlockPos pos, Pattern pattern) {
         var level = h.getLevel();
         var grid = new ArrayList<ItemStack>(Collections.nCopies(SOURCE_GRID_SIZE, ItemStack.EMPTY));
-        for (int i = 0; i < pattern.ingredients().size(); i++) grid.set(i * 3, pattern.ingredients().get(i).copy());
+        check(pattern.gridSlots().size() == pattern.ingredients().size()
+            && pattern.gridSlots().stream().distinct().count() == pattern.gridSlots().size()
+            && pattern.gridSlots().stream().allMatch(slot -> slot >= 0 && slot < SOURCE_GRID_SIZE),
+            "COVERAGE_BLOCKED", "unique ordered source template slots");
+        for (int i = 0; i < pattern.ingredients().size(); i++) {
+            grid.set(pattern.gridSlots().get(i), pattern.ingredients().get(i).copy());
+        }
         var input = CraftingInput.of(3, 3, grid);
         var holder = level.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, input, level);
         check(holder.isPresent(), "COVERAGE_BLOCKED", pattern.id() + " no live native match");
