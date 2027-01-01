@@ -109,6 +109,8 @@ public final class B06BumbleMachineGameTests {
         BumbliaryBlockEntity be = placeBumbliary(helper, false);
         be.inventory().setStackInSlot(BumbliaryInventory.SLOT_ROYAL, queen());
         BlockPos absolute = helper.absolutePos(LOCAL_POS);
+        BumbliaryBlockEntity.serverTick(helper.getLevel(), absolute,
+            helper.getLevel().getBlockState(absolute), be);
         ServerPlayer player = GameTestPlayers.realPlayer(helper);
         player.setHealth(player.getMaxHealth());
         float before = player.getHealth();
@@ -131,6 +133,8 @@ public final class B06BumbleMachineGameTests {
         BumbliaryBlockEntity be = placeBumbliary(helper, false);
         be.inventory().setStackInSlot(BumbliaryInventory.SLOT_ROYAL, queen());
         BlockPos absolute = helper.absolutePos(LOCAL_POS);
+        BumbliaryBlockEntity.serverTick(helper.getLevel(), absolute,
+            helper.getLevel().getBlockState(absolute), be);
         ServerPlayer player = GameTestPlayers.realPlayer(helper);
         player.setHealth(player.getMaxHealth());
         float before = player.getHealth();
