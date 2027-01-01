@@ -122,41 +122,32 @@ public final class B02LvAutocrafterMultiPaperRecipeDiagnosticGameTests {
 
     @GameTest(template = TEMPLATE, timeoutTicks = 2900)
     public void lvAutocrafter20341FourPlankTable(GameTestHelper h) {
-        exercise(h, new Pattern("minecraft:crafting_table",
-            copies(Items.OAK_PLANKS, 4), new ItemStack(Items.CRAFTING_TABLE), List.of(0, 1, 3, 4)));
+        exercise(h, fourPlankTable());
     }
 
     @GameTest(template = TEMPLATE, timeoutTicks = 2900)
     public void lvAutocrafter20341FivePlankBoat(GameTestHelper h) {
-        exercise(h, new Pattern("minecraft:oak_boat", copies(Items.OAK_PLANKS, 5),
-            new ItemStack(Items.OAK_BOAT), List.of(0, 2, 3, 4, 5)));
+        exercise(h, fivePlankBoat());
     }
 
     @GameTest(template = TEMPLATE, timeoutTicks = 2900)
     public void lvAutocrafter20341SixItemFence(GameTestHelper h) {
-        var plank = new ItemStack(Items.OAK_PLANKS);
-        var stick = new ItemStack(Items.STICK);
-        exercise(h, new Pattern("minecraft:oak_fence",
-            List.of(plank, stick, plank.copy(), plank.copy(), stick.copy(), plank.copy()),
-            new ItemStack(Items.OAK_FENCE, 3), List.of(0, 1, 2, 3, 4, 5)));
+        exercise(h, sixItemFence());
     }
 
     @GameTest(template = TEMPLATE, timeoutTicks = 2900)
     public void lvAutocrafter20341SevenStickLadder(GameTestHelper h) {
-        exercise(h, new Pattern("minecraft:ladder", copies(Items.STICK, 7), new ItemStack(Items.LADDER, 3),
-            List.of(0, 2, 3, 4, 5, 6, 8)));
+        exercise(h, sevenStickLadder());
     }
 
     @GameTest(template = TEMPLATE, timeoutTicks = 2900)
     public void lvAutocrafter20341EightPlankChest(GameTestHelper h) {
-        exercise(h, new Pattern("minecraft:chest", copies(Items.OAK_PLANKS, 8),
-            new ItemStack(Items.CHEST), List.of(0, 1, 2, 3, 5, 6, 7, 8)));
+        exercise(h, eightPlankChest());
     }
 
     @GameTest(template = TEMPLATE, timeoutTicks = 2900)
     public void lvAutocrafter20341NineSlimeBlock(GameTestHelper h) {
-        exercise(h, new Pattern("minecraft:slime_block", copies(Items.SLIME_BALL, SOURCE_GRID_SIZE),
-            new ItemStack(Items.SLIME_BLOCK), List.of(0, 1, 2, 3, 4, 5, 6, 7, 8)));
+        exercise(h, nineSlimeBlock());
     }
 
     @GameTest(template = TEMPLATE, timeoutTicks = 2900)
@@ -220,6 +211,99 @@ public final class B02LvAutocrafterMultiPaperRecipeDiagnosticGameTests {
     @GameTest(template = TEMPLATE, timeoutTicks = 2900)
     public void ivAutocrafter20345DistinctAndRepeatedDiagnostic(GameTestHelper h) {
         exercise(h, distinctAndRepeated(), Tier.IV);
+    }
+
+    private static Pattern fourPlankTable() {
+        return new Pattern("minecraft:crafting_table", copies(Items.OAK_PLANKS, 4),
+            new ItemStack(Items.CRAFTING_TABLE), List.of(0, 1, 3, 4));
+    }
+
+    private static Pattern fivePlankBoat() {
+        return new Pattern("minecraft:oak_boat", copies(Items.OAK_PLANKS, 5),
+            new ItemStack(Items.OAK_BOAT), List.of(0, 2, 3, 4, 5));
+    }
+
+    private static Pattern sixItemFence() {
+        var plank = new ItemStack(Items.OAK_PLANKS);
+        var stick = new ItemStack(Items.STICK);
+        return new Pattern("minecraft:oak_fence",
+            List.of(plank, stick, plank.copy(), plank.copy(), stick.copy(), plank.copy()),
+            new ItemStack(Items.OAK_FENCE, 3), List.of(0, 1, 2, 3, 4, 5));
+    }
+
+    private static Pattern sevenStickLadder() {
+        return new Pattern("minecraft:ladder", copies(Items.STICK, 7), new ItemStack(Items.LADDER, 3),
+            List.of(0, 2, 3, 4, 5, 6, 8));
+    }
+
+    private static Pattern eightPlankChest() {
+        return new Pattern("minecraft:chest", copies(Items.OAK_PLANKS, 8),
+            new ItemStack(Items.CHEST), List.of(0, 1, 2, 3, 5, 6, 7, 8));
+    }
+
+    private static Pattern nineSlimeBlock() {
+        return new Pattern("minecraft:slime_block", copies(Items.SLIME_BALL, SOURCE_GRID_SIZE),
+            new ItemStack(Items.SLIME_BLOCK), List.of(0, 1, 2, 3, 4, 5, 6, 7, 8));
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 2900)
+    public void mvAutocrafter20342FourPlankTableDiagnostic(GameTestHelper h) {
+        exercise(h, fourPlankTable(), Tier.MV);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 2900)
+    public void mvAutocrafter20342SixItemFenceDiagnostic(GameTestHelper h) {
+        exercise(h, sixItemFence(), Tier.MV);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 2900)
+    public void mvAutocrafter20342NineSlimeBlockDiagnostic(GameTestHelper h) {
+        exercise(h, nineSlimeBlock(), Tier.MV);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 2900)
+    public void hvAutocrafter20343FourPlankTableDiagnostic(GameTestHelper h) {
+        exercise(h, fourPlankTable(), Tier.HV);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 2900)
+    public void hvAutocrafter20343SevenStickLadderDiagnostic(GameTestHelper h) {
+        exercise(h, sevenStickLadder(), Tier.HV);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 2900)
+    public void hvAutocrafter20343NineSlimeBlockDiagnostic(GameTestHelper h) {
+        exercise(h, nineSlimeBlock(), Tier.HV);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 2900)
+    public void evAutocrafter20344FourPlankTableDiagnostic(GameTestHelper h) {
+        exercise(h, fourPlankTable(), Tier.EV);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 2900)
+    public void evAutocrafter20344FivePlankBoatDiagnostic(GameTestHelper h) {
+        exercise(h, fivePlankBoat(), Tier.EV);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 2900)
+    public void evAutocrafter20344NineSlimeBlockDiagnostic(GameTestHelper h) {
+        exercise(h, nineSlimeBlock(), Tier.EV);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 2900)
+    public void ivAutocrafter20345FourPlankTableDiagnostic(GameTestHelper h) {
+        exercise(h, fourPlankTable(), Tier.IV);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 2900)
+    public void ivAutocrafter20345EightPlankChestDiagnostic(GameTestHelper h) {
+        exercise(h, eightPlankChest(), Tier.IV);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 2900)
+    public void ivAutocrafter20345NineSlimeBlockDiagnostic(GameTestHelper h) {
+        exercise(h, nineSlimeBlock(), Tier.IV);
     }
 
     private static List<ItemStack> copies(net.minecraft.world.item.Item item, int count) {
