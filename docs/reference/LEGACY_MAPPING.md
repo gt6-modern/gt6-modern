@@ -1861,7 +1861,8 @@ Pinned legacy `gregtech/loaders/c/Loader_Recipes_Crops.java`, `gregapi/load/Load
   tank in U/D fill-only, energy BACK, relative to facing; input slot identity gate). `NBT_PARALLEL = 64` and
   `mParallelDuration = false` are modelled in #1261: up to 64 copies per run, capped by `NBT_INPUT / 16`, available
   bees/plates/honey and output room; per-tick energy `16 * copies` with unchanged scan/pass-through duration; batch
-  persist/restore and fail-closed validation. Legacy overclock / extra-packet acceleration stays unmodelled as an
+  persist/restore and fail-closed validation. Legacy `getInventoryStackLimitGUI = 64` (no bee-slot cap of one) is
+  restored in #1265 so the GUI can hold the full stack. Legacy overclock / extra-packet acceleration stays unmodelled as an
   existing fixed-rate simplification.
 - **KEEP_LOGIC** — hive day/night genes read `getSkyDarken() < 4` (#1245), matching legacy `World.isDaytime()`
   (fixed-time End stays day-active, Nether night-active) rather than modern `Level.isDay()`.
