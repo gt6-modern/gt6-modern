@@ -1876,3 +1876,7 @@ Pinned legacy `gregtech/loaders/c/Loader_Recipes_Crops.java`, `gregapi/load/Load
 ## B02 LV20341 genuine one-ingredient paper powered native crafting
 
 **KEEP_LOGIC** source static-map priority and genuine paper default native crafting; source-defined 1024 ticks and16EU/t. **REWRITE_PLATFORM** exact physical version1 single ingredient through live native RecipeManager and existing paid UniversalProcessing lifecycle, exact components/masked source slots, no global recipe registration. [Evidence](../evidence/reports/B02-LV-AUTOCRAFTER-POWERED-PAPER-2026-12-31.md): actual source RED repaired; 16384 EU consumed, 1024 ticks, one oak log→two exact planks recovered, no repeat, paper unchanged, absent/mismatch no debit. Focus44/native4/full6796/build/CRC all0. **DEFER/SEPARATE_SCOPE** multiple ingredients, remainder/tool, nonstandard recipes, higher tiers/USB/B04 and whole B02.
+
+## B03 ordinary Battery Box10081–85 source-workbench acquisition
+
+Pinned Loader894: **KEEP_LOGIC** five nonmirrored WCW/WCW/XMX patterns, exact four bare width1, two insulated width1 (MV independent copper/annealed), two existing upward circuits and own ordinary casing. [Evidence](../evidence/reports/B03-SMALL-BATTERY-BOX-ACQUISITION-2026-12-31.md): 41 paid/35 wrong no debit, 5 independently earned exact placements, CO2 37/30 shared-witness controls, focused90/native19/full6796/build/CRC. Supplied components, not upstream manufacture or runtime storage. **DEFER/SEPARATE_SCOPE** other Battery Box families/cell/energy operation, B04/MP01 and whole B03.
