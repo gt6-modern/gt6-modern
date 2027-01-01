@@ -1,14 +1,17 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.neoforge.gametest;
 
+import java.util.Random;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -18,8 +21,13 @@ import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.neoforged.neoforge.items.ItemStackHandler;
 import org.gt6modern.core.Gt6ModernCore;
+import org.gt6modern.core.bee.BumbleBee;
+import org.gt6modern.core.bee.BumbleGenes;
+import org.gt6modern.core.bee.BumbleMeta;
 import org.gt6modern.core.bee.BumbleSpeciesCatalog;
+import org.gt6modern.core.bee.BumbliaryInventory;
 import org.gt6modern.core.bee.BumbliaryLogic;
 import org.gt6modern.core.energy.EnergyPacket;
 import org.gt6modern.core.energy.EnergyTypeId;
@@ -29,6 +37,7 @@ import org.gt6modern.neoforge.block.BumblelyzerBlockEntity;
 import org.gt6modern.neoforge.block.BumblelyzerMenu;
 import org.gt6modern.neoforge.block.BumblelyzerVisualState;
 import org.gt6modern.neoforge.block.BumbliaryBlockEntity;
+import org.gt6modern.neoforge.block.BumbliaryInventoryAdapter;
 import org.gt6modern.neoforge.block.BumbliaryMenu;
 import org.gt6modern.neoforge.fluid.Gt6Fluids;
 import org.gt6modern.neoforge.registration.Gt6Blocks;
@@ -50,6 +59,9 @@ public final class B06BumbleMachineGameTests {
     private static final BlockPos LOCAL_POS = new BlockPos(3, 1, 3);
     private static final EnergyTypeId ELECTRICITY =
         EnergyTypeId.parse("gt6modern:electricity");
+    private static final BumbleGenes GENES = new BumbleGenes(
+        0.2F, 0.8F, 250, 350, 3, 10000, 100, 2400,
+        true, true, true, true, true, true);
 
     @GameTest(template = TEMPLATE, timeoutTicks = 100)
     public void bumbliaryOnlyTopClickOpensMenuAndAngersSwarm(GameTestHelper helper) {
@@ -89,6 +101,50 @@ public final class B06BumbleMachineGameTests {
             "advanced Bumbliary must use the advanced anger cooldown, got "
                 + menu.breedingCountDown());
         helper.assertTrue(be.advanced(), "advanced Bumbliary block entity lost its tier");
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 100)
+    public void queenStingsUnprotectedSurvivalPlayerOnTopClick(GameTestHelper helper) {
+        BumbliaryBlockEntity be = placeBumbliary(helper, false);
+        be.inventory().setStackInSlot(BumbliaryInventory.SLOT_ROYAL, queen());
+        BlockPos absolute = helper.absolutePos(LOCAL_POS);
+        ServerPlayer player = GameTestPlayers.realPlayer(helper);
+        player.setHealth(player.getMaxHealth());
+        float before = player.getHealth();
+
+        use(player, absolute, Direction.UP);
+
+        helper.assertTrue(player.containerMenu instanceof BumbliaryMenu,
+            "the stinging top click must still open the Bumbliary menu");
+        helper.assertTrue(be.machineState().breedingCountDown()
+                == BumbliaryLogic.ANGER_COOLDOWN_BASIC,
+            "the stinging top click must anger the swarm");
+        helper.assertTrue(player.getHealth() == before - 1.0F,
+            "an unprotected survival player must take one base sting damage, health="
+                + player.getHealth());
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 100)
+    public void fullInsectHazmatPreventsQueenSting(GameTestHelper helper) {
+        BumbliaryBlockEntity be = placeBumbliary(helper, false);
+        be.inventory().setStackInSlot(BumbliaryInventory.SLOT_ROYAL, queen());
+        BlockPos absolute = helper.absolutePos(LOCAL_POS);
+        ServerPlayer player = GameTestPlayers.realPlayer(helper);
+        player.setHealth(player.getMaxHealth());
+        float before = player.getHealth();
+        equipHazmat(player, "insect");
+
+        use(player, absolute, Direction.UP);
+
+        helper.assertTrue(player.containerMenu instanceof BumbliaryMenu,
+            "the protected top click must still open the Bumbliary menu");
+        helper.assertTrue(be.machineState().breedingCountDown()
+                == BumbliaryLogic.ANGER_COOLDOWN_BASIC,
+            "the protected top click must still anger the swarm");
+        helper.assertTrue(player.getHealth() == before,
+            "full insect hazmat must prevent the queen sting, health=" + player.getHealth());
         helper.succeed();
     }
 
@@ -185,6 +241,24 @@ public final class B06BumbleMachineGameTests {
             BumbleSpeciesCatalog.all().get(0).id());
         stack.set(Gt6DataComponents.BUMBLE_SCANNED.get(), scanned);
         return stack;
+    }
+
+    private static ItemStack queen() {
+        return new BumbliaryInventoryAdapter(new ItemStackHandler(36), new Random())
+            .stack(new BumbleBee(0, BumbleMeta.QUEEN, false, GENES), 1);
+    }
+
+    private static void equipHazmat(ServerPlayer player, String family) {
+        player.setItemSlot(EquipmentSlot.HEAD, armor(family, "head"));
+        player.setItemSlot(EquipmentSlot.CHEST, armor(family, "chest"));
+        player.setItemSlot(EquipmentSlot.LEGS, armor(family, "legs"));
+        player.setItemSlot(EquipmentSlot.FEET, armor(family, "boots"));
+    }
+
+    private static ItemStack armor(String family, String part) {
+        return new ItemStack(BuiltInRegistries.ITEM.get(
+            ResourceLocation.fromNamespaceAndPath(Gt6ModernCore.MOD_ID,
+                "standalone_armor_hazmat_" + family + "_" + part)));
     }
 
     private static ItemStack plate() {
