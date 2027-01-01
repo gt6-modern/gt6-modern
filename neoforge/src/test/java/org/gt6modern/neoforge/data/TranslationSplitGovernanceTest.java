@@ -25,13 +25,13 @@ import org.junit.jupiter.api.Test;
 class TranslationSplitGovernanceTest {
     /**
      * SHA-256 of reviewed catalogs including the two authorized B03 Transformer direction
-     * keys, the four B06 bumble tooltip/thermometer keys and the 33 B06 bumble bee tooltip
-     * keys.
+     * keys, the four B06 bumble tooltip/thermometer keys, the 33 B06 bumble bee tooltip
+     * keys and the ten B06 Bumbliary/Bumblelyzer GUI state keys.
      */
     private static final String EN_US_SHA256 =
-        "5df14de0a6723f89ef2b3b9ae5bcf1c434b6754e9132310de05e766d83386640";
+        "21560e2651310fbbfc82ade8ed1b270fc016892700da164202573007e9665e14";
     private static final String ZH_CN_SHA256 =
-        "d397ea71017dea9d62cca8d5e3ceab0a280b9bff208ab0bf2aac7df2a1803bf1";
+        "4be714e43a55168da15a82d395f145a9bc0da89339aa1181b3383ca9315ffef7";
     private static final String[] DOMAIN_CLASSES = {
         "StarterInterfaceTranslations", "StarterBumbleTranslations", "StarterWorldTranslations",
         "StarterCatalogTranslations", "StarterMachineNameTranslations", "StarterMaterialTerms",

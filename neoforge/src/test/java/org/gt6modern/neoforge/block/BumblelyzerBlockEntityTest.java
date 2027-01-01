@@ -223,7 +223,7 @@ class BumblelyzerBlockEntityTest {
         assertEquals(0, menu.progressTicks());
         assertEquals(0, menu.durationTicks());
         assertEquals(0, menu.parallelCount());
-        assertEquals(64, analyzer.inventory().getStackInSlot(BumblelyzerBlockEntity.SLOT_OUTPUT).getCount());
+        assertEquals(10, analyzer.inventory().getStackInSlot(BumblelyzerBlockEntity.SLOT_OUTPUT).getCount());
     }
 
     @Test

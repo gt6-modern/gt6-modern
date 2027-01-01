@@ -34,10 +34,14 @@ public final class BumbliaryScreen extends AbstractContainerScreen<BumbliaryMenu
     protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
         graphics.drawString(font, title, 8, 162, 0x404040, false);
         graphics.drawString(font, Component.translatable(
-            "gui.gt6modern.bumbliary.life_breeding", menu.lifeTicks(), menu.breedingCountDown()),
+            "gui.gt6modern.bumbliary.life_breeding", menu.lifeTicks(), menu.breedingCountDown(),
+            menu.offspringCount()),
             8, 172, 0x404040, false);
         graphics.drawString(font, Component.translatable(
-            "gui.gt6modern.bumbliary.climate", menu.temperatureKelvin(), menu.humidityPercent()),
+            "gui.gt6modern.bumbliary.climate", menu.temperatureKelvin(), menu.humidityPercent(),
+            Component.translatable(menu.skyExposed()
+                ? "gui.gt6modern.bumbliary.sky.open"
+                : "gui.gt6modern.bumbliary.sky.sheltered")),
             8, 182, 0x404040, false);
         String statusKey = menu.queenActive()
             ? "gui.gt6modern.bumbliary.status.queen"

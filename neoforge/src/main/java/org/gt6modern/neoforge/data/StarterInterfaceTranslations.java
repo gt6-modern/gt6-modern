@@ -54,9 +54,15 @@ final class StarterInterfaceTranslations {
         put(translations, "gui.gt6modern.bumblelyzer.honey", chinese,
             "Honey: %1$s / %2$s mB", "蜂蜜：%1$s / %2$s mB");
         put(translations, "gui.gt6modern.bumbliary.life_breeding", chinese,
-            "Life: %1$s · Breeding: %2$s", "寿命：%1$s · 繁育：%2$s");
+            "Life: %1$s · Breeding: %2$s · Offspring: %3$s",
+            "寿命：%1$s · 繁育：%2$s · 幼蜂：%3$s");
         put(translations, "gui.gt6modern.bumbliary.climate", chinese,
-            "Temp: %1$s K · Humidity: %2$s%%", "温度：%1$s K · 湿度：%2$s%%");
+            "Temp: %1$s K · Humidity: %2$s%% · %3$s",
+            "温度：%1$s K · 湿度：%2$s%% · %3$s");
+        put(translations, "gui.gt6modern.bumbliary.sky.open", chinese,
+            "Open sky", "露天");
+        put(translations, "gui.gt6modern.bumbliary.sky.sheltered", chinese,
+            "Sheltered", "遮蔽");
         put(translations, "gui.gt6modern.bumbliary.status", chinese,
             "Status: %1$s", "状态：%1$s");
         put(translations, "gui.gt6modern.bumbliary.status.queen", chinese,
