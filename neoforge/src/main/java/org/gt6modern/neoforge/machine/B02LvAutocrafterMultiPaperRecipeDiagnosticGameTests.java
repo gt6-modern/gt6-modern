@@ -98,16 +98,24 @@ public final class B02LvAutocrafterMultiPaperRecipeDiagnosticGameTests {
     }
 
     @GameTest(template = TEMPLATE, timeoutTicks = 2900)
-    public void lvAutocrafter20341SixItemHopper(GameTestHelper h) {
-        var ingredients = new ArrayList<ItemStack>(6);
-        ingredients.add(new ItemStack(Items.IRON_INGOT));
-        ingredients.add(new ItemStack(Items.IRON_INGOT));
-        ingredients.add(new ItemStack(Items.IRON_INGOT));
-        ingredients.add(new ItemStack(Items.CHEST));
-        ingredients.add(new ItemStack(Items.IRON_INGOT));
-        ingredients.add(new ItemStack(Items.IRON_INGOT));
-        exercise(h, new Pattern("minecraft:hopper", List.copyOf(ingredients), new ItemStack(Items.HOPPER),
-            List.of(0, 2, 3, 4, 5, 7)));
+    public void lvAutocrafter20341FivePlankBoat(GameTestHelper h) {
+        exercise(h, new Pattern("minecraft:oak_boat", copies(Items.OAK_PLANKS, 5),
+            new ItemStack(Items.OAK_BOAT), List.of(0, 2, 3, 4, 5)));
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 2900)
+    public void lvAutocrafter20341SixItemFence(GameTestHelper h) {
+        var plank = new ItemStack(Items.OAK_PLANKS);
+        var stick = new ItemStack(Items.STICK);
+        exercise(h, new Pattern("minecraft:oak_fence",
+            List.of(plank, stick, plank.copy(), plank.copy(), stick.copy(), plank.copy()),
+            new ItemStack(Items.OAK_FENCE, 3), List.of(0, 1, 2, 3, 4, 5)));
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 2900)
+    public void lvAutocrafter20341SevenStickLadder(GameTestHelper h) {
+        exercise(h, new Pattern("minecraft:ladder", copies(Items.STICK, 7), new ItemStack(Items.LADDER, 3),
+            List.of(0, 2, 3, 4, 5, 6, 8)));
     }
 
     @GameTest(template = TEMPLATE, timeoutTicks = 2900)
@@ -117,9 +125,9 @@ public final class B02LvAutocrafterMultiPaperRecipeDiagnosticGameTests {
     }
 
     @GameTest(template = TEMPLATE, timeoutTicks = 2900)
-    public void lvAutocrafter20341NineIronBlock(GameTestHelper h) {
-        exercise(h, new Pattern("minecraft:iron_block", copies(Items.IRON_INGOT, SOURCE_GRID_SIZE),
-            new ItemStack(Items.IRON_BLOCK), List.of(0, 1, 2, 3, 4, 5, 6, 7, 8)));
+    public void lvAutocrafter20341NineSlimeBlock(GameTestHelper h) {
+        exercise(h, new Pattern("minecraft:slime_block", copies(Items.SLIME_BALL, SOURCE_GRID_SIZE),
+            new ItemStack(Items.SLIME_BLOCK), List.of(0, 1, 2, 3, 4, 5, 6, 7, 8)));
     }
 
     private static List<ItemStack> copies(net.minecraft.world.item.Item item, int count) {
