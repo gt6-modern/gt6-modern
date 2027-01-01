@@ -17,6 +17,8 @@ import net.minecraft.world.item.crafting.ShapedRecipe;
 import net.minecraft.world.item.crafting.ShapelessRecipe;
 import net.minecraft.world.level.Level;
 import org.gt6modern.core.energy.StarterEnergyTypes;
+import org.gt6modern.core.machine.AutocrafterMinimumRateWork;
+import org.gt6modern.core.machine.BasicProcessingConfig;
 import org.gt6modern.core.recipe.EnergyRequirement;
 import org.gt6modern.core.recipe.RecipeFlags;
 import org.gt6modern.core.recipe.RecipeId;
@@ -36,10 +38,6 @@ final class LvAutocrafterPaperRecipeResolver {
     private static final int SOURCE_INPUT_SLOTS = 9;
     private static final int SOURCE_GRID_SIDE = 3;
     private static final int MAX_TEMPLATE_OCCUPANCY = SOURCE_INPUT_SLOTS;
-    // Pinned RecipeMapAutocrafting L130: dynamic crafting uses this raw work and rate.
-    private static final long SOURCE_DURATION_TICKS = 1024;
-    private static final long SOURCE_ENERGY_PER_TICK = 16;
-
     record Candidate(UniversalProcessingRecipe recipe, List<RecipeItemStack> exactInputs) {
         Candidate { exactInputs = List.copyOf(exactInputs); }
     }
@@ -134,12 +132,15 @@ final class LvAutocrafterPaperRecipeResolver {
     }
 
     static Optional<Candidate> resolve(Level level, ItemStack paper, List<ItemStack> actualInputs,
-                                       ItemStackRecipeAdapter adapter) {
+                                       ItemStackRecipeAdapter adapter, BasicProcessingConfig config,
+                                       boolean singleMaterialOnly) {
         if (level.isClientSide()) return Optional.empty();
         var registries = level.registryAccess();
         var template = typedTemplate(paper, registries);
         if (template.isEmpty()) return Optional.empty();
         var grid = template.orElseThrow();
+        if (singleMaterialOnly && grid.stream().filter(stack -> !stack.isEmpty()).count() != 1)
+            return Optional.empty();
         var ingredients = groupedIngredients(grid, registries, adapter);
         if (ingredients.isEmpty()) return Optional.empty();
         var exact = exactInputs(grid, actualInputs, registries, adapter);
@@ -155,14 +156,16 @@ final class LvAutocrafterPaperRecipeResolver {
             nativeRecipe.assemble(input, registries), registries, adapter);
         if (outputs.isEmpty()) return Optional.empty();
         var actualOutputs = outputs.orElseThrow();
+        if (singleMaterialOnly && actualOutputs.size() != 1) return Optional.empty();
+        var work = AutocrafterMinimumRateWork.forConfig(config);
         var id = holder.orElseThrow().id();
         var recipe = new UniversalProcessingRecipe(
             RecipeId.gt6Modern("dynamic_autocrafter/" + id.getNamespace() + "/" + id.getPath()),
             RecipeMapId.gt6Modern("autocrafter"), physical.orElseThrow(),
             actualOutputs, java.util.Collections.nCopies(actualOutputs.size(),
                 org.gt6modern.core.recipe.ProcessingRecipe.MAX_CHANCE_BASIS_POINTS),
-            List.of(), List.of(), SOURCE_DURATION_TICKS,
-            new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, SOURCE_ENERGY_PER_TICK), 0, RecipeFlags.LEGACY_DEFAULTS);
+            List.of(), List.of(), work.durationTicks(),
+            new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, work.rate()), 0, RecipeFlags.LEGACY_DEFAULTS);
         return Optional.of(new Candidate(recipe, exact));
     }
 
