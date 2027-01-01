@@ -45,6 +45,23 @@ class BeeFacingTest {
         "bumblelyzer_tier_4", "bumblelyzer_tier_5",
     };
 
+    /** Literal legacy mapping, independent of the enum methods the provider calls. */
+    private static final Map<BumblelyzerVisualState, String> STATE_NAME = new LinkedHashMap<>();
+    private static final Map<BumblelyzerVisualState, String> STATE_MODEL_SUFFIX = new LinkedHashMap<>();
+    private static final Map<BumblelyzerVisualState, String> STATE_OVERLAY = new LinkedHashMap<>();
+
+    static {
+        STATE_NAME.put(BumblelyzerVisualState.IDLE, "idle");
+        STATE_NAME.put(BumblelyzerVisualState.RUNNING, "running");
+        STATE_NAME.put(BumblelyzerVisualState.ACTIVE, "active");
+        STATE_MODEL_SUFFIX.put(BumblelyzerVisualState.IDLE, "");
+        STATE_MODEL_SUFFIX.put(BumblelyzerVisualState.RUNNING, "_running");
+        STATE_MODEL_SUFFIX.put(BumblelyzerVisualState.ACTIVE, "_active");
+        STATE_OVERLAY.put(BumblelyzerVisualState.IDLE, "overlay");
+        STATE_OVERLAY.put(BumblelyzerVisualState.RUNNING, "overlay_running");
+        STATE_OVERLAY.put(BumblelyzerVisualState.ACTIVE, "overlay_active");
+    }
+
     @Test
     void everyTierBlockstateCoversFourFacingsAndThreeVisualStates() {
         int expectedVariants = EXPECTED.size() * BumblelyzerVisualState.values().length;
@@ -57,17 +74,16 @@ class BeeFacingTest {
             for (var expected : EXPECTED.entrySet()) {
                 for (BumblelyzerVisualState state : BumblelyzerVisualState.values()) {
                     String key = "facing=" + expected.getKey()
-                        + ",machine_state=" + state.getSerializedName();
+                        + ",machine_state=" + STATE_NAME.get(state);
                     assertTrue(variants.has(key), tier + " is missing variant " + key);
                     JsonObject variant = variants.getAsJsonObject(key);
                     int y = variant.has("y") ? variant.get("y").getAsInt() : 0;
                     assertEquals(expected.getValue().intValue(), y,
                         tier + " rotates " + key + " by the wrong amount");
                     String expectedModel = "gt6modern:block/" + tier
-                        + (state == BumblelyzerVisualState.IDLE
-                            ? "" : "_" + state.getSerializedName());
+                        + STATE_MODEL_SUFFIX.get(state);
                     assertEquals(expectedModel, variant.get("model").getAsString(),
-                        tier + " selects the wrong model for " + state.getSerializedName());
+                        tier + " selects the wrong model for " + STATE_NAME.get(state));
                 }
             }
             assertFalse(variants.has(""), tier + " must not keep the unrotated empty variant");
@@ -120,7 +136,7 @@ class BeeFacingTest {
                 assertEquals("gt6modern:block/machine/basicmachines/bumblelyzer/colored/" + leaf,
                     textures.get(leaf).getAsString(), state + " base " + leaf);
                 assertEquals("gt6modern:block/machine/basicmachines/bumblelyzer/"
-                    + state.overlayDirectory() + "/" + leaf,
+                    + STATE_OVERLAY.get(state) + "/" + leaf,
                     textures.get("overlay_" + leaf).getAsString(), state + " overlay " + leaf);
             }
         }

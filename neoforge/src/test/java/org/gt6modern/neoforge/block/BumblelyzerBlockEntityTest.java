@@ -653,16 +653,111 @@ class BumblelyzerBlockEntityTest {
     @Test
     void visualStateSelectionUsesLegacyHalfPacketThreshold() {
         assertEquals(BumblelyzerVisualState.ACTIVE,
-            BumblelyzerBlockEntity.chooseVisualState(true, true, 0, 16));
+            BumblelyzerBlockEntity.chooseVisualState(true, false, 16, 64),
+            "D222: a started fixed-rate run stays active below NBT_INPUT/2");
         assertEquals(BumblelyzerVisualState.ACTIVE,
-            BumblelyzerBlockEntity.chooseVisualState(true, false, 0, 16));
+            BumblelyzerBlockEntity.chooseVisualState(true, true, 0, 64),
+            "the completing tick stays active for one tick like legacy doActive");
         assertEquals(BumblelyzerVisualState.RUNNING,
-            BumblelyzerBlockEntity.chooseVisualState(false, true, 16, 16));
+            BumblelyzerBlockEntity.chooseVisualState(false, true, 64, 64));
         assertEquals(BumblelyzerVisualState.IDLE,
-            BumblelyzerBlockEntity.chooseVisualState(false, true, 15, 16));
+            BumblelyzerBlockEntity.chooseVisualState(false, true, 63, 64));
         assertEquals(BumblelyzerVisualState.IDLE,
-            BumblelyzerBlockEntity.chooseVisualState(false, false, 16, 16),
+            BumblelyzerBlockEntity.chooseVisualState(false, false, 16, 64),
             "an unpowered active job is neither active nor running");
+    }
+
+    @Test
+    void startRequiresLegacyHalfPacketThresholdAndNeverConsumesInputsWithoutEnergy() {
+        BumblelyzerBlockEntity zero = analyzer(2);
+        fillScanningInputs(zero);
+        zero.tickMachine(null);
+        assertEquals(0, zero.energyBuffer().storedUnits());
+        assertEquals(1, zero.inventory().getStackInSlot(BumblelyzerBlockEntity.SLOT_BEE).getCount(),
+            "zero energy must not start a run or consume the bee");
+        assertEquals(1, zero.inventory().getStackInSlot(BumblelyzerBlockEntity.SLOT_PLATE).getCount());
+        assertEquals(1000, zero.tank().getFluidInTank(0).getAmount());
+        assertEquals(BumblelyzerVisualState.IDLE, zero.visualState());
+
+        BumblelyzerBlockEntity low = analyzer(2);
+        fillScanningInputs(low);
+        charge(low, 128); // one tier-2 packet; NBT_INPUT / 2 = 64
+        assertTrue(low.energyBuffer().consumeExact(96, false));
+        assertEquals(32, low.energyBuffer().storedUnits());
+        low.tickMachine(null);
+        assertEquals(1, low.inventory().getStackInSlot(BumblelyzerBlockEntity.SLOT_BEE).getCount(),
+            "below NBT_INPUT/2 the job must not start");
+        assertEquals(BumblelyzerVisualState.IDLE, low.visualState());
+
+        BumblelyzerBlockEntity ready = analyzer(2);
+        fillScanningInputs(ready);
+        charge(ready, 128);
+        ready.tickMachine(null);
+        assertEquals(0, ready.inventory().getStackInSlot(BumblelyzerBlockEntity.SLOT_BEE).getCount(),
+            "with at least half a packet the run starts");
+        assertEquals(BumblelyzerVisualState.ACTIVE, ready.visualState());
+        assertTrue(ready.energyBuffer().consumeExact(80, false)); // 128 -> 48, below 64
+        ready.tickMachine(null); // fixed-rate 16-unit tick still progresses
+        assertEquals(32, ready.energyBuffer().storedUnits());
+        assertEquals(BumblelyzerVisualState.ACTIVE, ready.visualState(),
+            "D222: a started fixed-rate run continues below NBT_INPUT/2");
+    }
+
+    @Test
+    void completionTickStaysActiveThenFallsBackToRunningOrIdle() {
+        BumblelyzerBlockEntity drained = analyzer(1);
+        fillScanningInputs(drained);
+        charge(drained, 1024);
+        drained.tickMachine(null);
+        for (int tick = 0; tick < 63; tick++) {
+            drained.tickMachine(null);
+        }
+        assertTrue(drained.inventory().getStackInSlot(BumblelyzerBlockEntity.SLOT_OUTPUT).isEmpty());
+        assertEquals(BumblelyzerVisualState.ACTIVE, drained.visualState());
+        drained.tickMachine(null); // completing powered tick
+        assertFalse(drained.inventory().getStackInSlot(BumblelyzerBlockEntity.SLOT_OUTPUT).isEmpty());
+        assertEquals(0, drained.energyBuffer().storedUnits());
+        assertEquals(BumblelyzerVisualState.ACTIVE, drained.visualState(),
+            "the completing tick still shows overlay_active");
+        drained.tickMachine(null);
+        assertEquals(BumblelyzerVisualState.IDLE, drained.visualState());
+
+        BumblelyzerBlockEntity energized = analyzer(1);
+        fillScanningInputs(energized);
+        charge(energized, 2048);
+        energized.tickMachine(null);
+        for (int tick = 0; tick < 64; tick++) {
+            energized.tickMachine(null);
+        }
+        assertFalse(energized.inventory().getStackInSlot(BumblelyzerBlockEntity.SLOT_OUTPUT).isEmpty());
+        energized.tickMachine(null);
+        assertEquals(BumblelyzerVisualState.RUNNING, energized.visualState(),
+            "an energized idle machine shows overlay_running after completion");
+    }
+
+    @Test
+    void blockStateUpdateHelperChangesOnlySupportedState() {
+        BlockState idle = Gt6Blocks.BUMBLELYZERS.get(0).get().defaultBlockState();
+        assertEquals(BumblelyzerVisualState.IDLE, idle.getValue(BumblelyzerBlock.VISUAL_STATE));
+        BlockState active = BumblelyzerBlockEntity.withVisualState(
+            idle, BumblelyzerVisualState.ACTIVE);
+        assertEquals(BumblelyzerVisualState.ACTIVE,
+            active.getValue(BumblelyzerBlock.VISUAL_STATE));
+        assertEquals(BumblelyzerVisualState.IDLE,
+            BumblelyzerBlockEntity.withVisualState(active, BumblelyzerVisualState.IDLE)
+                .getValue(BumblelyzerBlock.VISUAL_STATE));
+        BlockState stone = net.minecraft.world.level.block.Blocks.STONE.defaultBlockState();
+        assertSame(stone, BumblelyzerBlockEntity.withVisualState(
+            stone, BumblelyzerVisualState.ACTIVE),
+            "blocks without the machine_state property are left untouched");
+    }
+
+    private static void fillScanningInputs(BumblelyzerBlockEntity analyzer) {
+        analyzer.inventory().setStackInSlot(BumblelyzerBlockEntity.SLOT_BEE, bee(false));
+        analyzer.inventory().setStackInSlot(BumblelyzerBlockEntity.SLOT_PLATE, plate());
+        analyzer.tank().fill(
+            new FluidStack(Gt6Fluids.source(FluidId.gt6Modern("honey")).get(), 1000),
+            IFluidHandler.FluidAction.EXECUTE);
     }
 
     @Test
