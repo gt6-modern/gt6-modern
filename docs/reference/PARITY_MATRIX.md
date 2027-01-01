@@ -1659,3 +1659,7 @@ Acquisition PASS five exact large 10091–10095, real 41 lawful payments and 40 
 ### B03 advanced lithium-cobalt source assembly 14030–14034
 
 **PASS bounded** 17 lawful actual payments, 34 wrong no-debit, 12 paid controls, seven LiCoO2 earned placements including annealed MV and right-shift ULV; exact zero-energy capacity V×64,000, 53 distinct saved native green, focus121. Full 6,848/1,364 XML zero F/E/S, forced verifier, generated 51,058 with stable second generation, build46/PXL4,879 and both exact JAR CRC. [Actual receipts](../evidence/reports/B03-LITHIUM-COBALT-BATTERY-SOURCE-2027-01-02.md). No filling chemistry, active charging/discharge or whole B03 claim.
+
+### B02 electric Autocrafter 20342–20345 ordinary two/three-cell genuine paper processing
+
+**PASS bounded** eight actual complete and missing-item contrast cases on four higher tiers, exact stick4/shovel1 outputs, natural512/256/128/64 ticks, paid/used32,768/65,536/131,072/262,144 EU respectively, paper unchanged, repeat0. Nine LV controls (including cake's three buckets) and 14 existing external/powered cases preserved; 31 saved lime, focus161/28 XML. Current main78ba47b3 integrated full6,849/1,364 XML all zero F/E/S, generated51,058 stable, forced verifier, build46/PXL4,879 and both exact JAR bytes/CRC. [Actual receipts](../evidence/reports/B02-HIGHER-AUTOCRAFTER-MULTI-PAPER-2027-01-02.md). No higher four–nine slots, container remainder, multi-slot external admission or whole B02 claim.
