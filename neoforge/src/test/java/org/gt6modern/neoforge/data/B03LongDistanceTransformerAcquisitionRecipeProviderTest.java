@@ -31,7 +31,7 @@ class B03LongDistanceTransformerAcquisitionRecipeProviderTest {
         provider.run(CachedOutput.NO_CACHE).join();
         var folder=root.resolve("data/gt6modern/recipe/b03");
         try(var paths=Files.list(folder)){
-            assertEquals(242,paths.count());
+            assertEquals(247,paths.count());
         }
         try(var paths=Files.list(folder)){
             assertEquals(5,paths.filter(p->p.getFileName().toString().startsWith("long_distance_transformer_")).count());
