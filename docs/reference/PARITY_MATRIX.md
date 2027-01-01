@@ -1598,3 +1598,7 @@ and client verification are owed.
 ### B02 LV20341 actual single-ingredient paper powered dynamic output
 
 **PASS bounded** exact source 750ec87e/treeb5e5341c: [report](../evidence/reports/B02-LV-AUTOCRAFTER-POWERED-PAPER-2026-12-31.md). 512 paid native32 EU packets,16384 used/retained0, 1024 natural ticks, one owned oak→two exact planks recovered once, genuine paper unchanged. Actual powered absent/mismatch retained1024/no debit or output. Focus44/native4/full6796/1356 XML/build/dual CRC. Current-main integration separately required; no broad dynamic crafting, USB, B04, MP01 or entire B02 claim.
+
+### B03 normal four-slot Battery Box10081–85 acquisition
+
+**PASS bounded** exact product 491b0551/treeb23eeeed: [report](../evidence/reports/B03-SMALL-BATTERY-BOX-ACQUISITION-2026-12-31.md), 41 actual legal source payments and 35 wrong no debit, five actual earned placed hosts, exact shared CO2 control 37 paid/30 wrong, 90 focused/19 actual native/6796 full and dual JAR CRC. Source components supplied. Current-main integration separately required. No battery/energy operating parity, other boxes or entire B03.
