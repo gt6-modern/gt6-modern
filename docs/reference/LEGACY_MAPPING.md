@@ -1923,3 +1923,7 @@ Pinned Loader1099–1100 and TileEntityBase09PowerCell: **KEEP_LOGIC** exact reg
 ## B02 electric Autocrafter higher-tier physical genuine-paper custody
 
 Pinned Loader1497–1501: **KEEP_LOGIC** exact electric 20341–20345 identity and source physical used-paper custody; **REWRITE_PLATFORM** dedicated compatible menu, persisted opaque paper and exact one-time recovery. [Actual evidence](../evidence/reports/B02-HIGHER-AUTOCRAFTER-PAPER-2027-01-01.md). Existing ordinary/dynamic processing remains explicitly LV-only; higher-tier energy and output parity require separate tests.
+
+## B03 ordinary lead-acid battery assembly 14000–14004
+
+Pinned Loader1009–1013: **KEEP_LOGIC** exact five source patterns, supplied filled cell20001, battery-alloy plates, tier width-one insulated wires, four lower tools and upward circuit alternatives. **REWRITE_PLATFORM** native shaped recipes preserving paid source and placement. [Actual evidence](../evidence/reports/B03-LEAD-ACID-SOURCE-2027-01-01.md). Filled-cell chemistry and runtime outside scope.

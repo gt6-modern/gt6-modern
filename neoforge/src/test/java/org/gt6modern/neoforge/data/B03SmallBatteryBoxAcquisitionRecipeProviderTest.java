@@ -52,8 +52,8 @@ class B03SmallBatteryBoxAcquisitionRecipeProviderTest {
         int[] wires=large?LARGE_WIRE:WIRE, cables=large?LARGE_CABLE:CABLE;
         var provider=new B02ToolManufacturingRecipeProvider(new PackOutput(root));provider.run(CachedOutput.NO_CACHE).join();
         var folder=root.resolve("data/gt6modern/recipe/b03");
-        try(var paths=Files.walk(root)){assertEquals(493,paths.filter(Files::isRegularFile).count());}
-        try(var paths=Files.list(folder)){assertEquals(252,paths.count());}
+        try(var paths=Files.walk(root)){assertEquals(498,paths.filter(Files::isRegularFile).count());}
+        try(var paths=Files.list(folder)){assertEquals(257,paths.count());}
         var committed=Path.of(System.getProperty("gt6modern.repoRoot")).resolve("neoforge/src/generated/resources");
         var snapshots=new HashMap<Path,byte[]>();
         var tags=committed.resolve("data/gt6modern/tags/item");
