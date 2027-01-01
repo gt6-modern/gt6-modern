@@ -122,13 +122,17 @@ public final class B06BumbleMachineGameTests {
         helper.assertTrue(be.machineState().breedingCountDown()
                 == BumbliaryLogic.ANGER_COOLDOWN_BASIC,
             "the stinging top click must anger the swarm");
+        ServerPlayer directProbe = GameTestPlayers.realPlayer(helper);
+        directProbe.setHealth(directProbe.getMaxHealth());
+        boolean directSting = be.sting(helper.getLevel(), directProbe);
         helper.assertTrue(player.getHealth() == before - 1.0F,
             "an unprotected survival player must take one base sting damage, health="
                 + player.getHealth() + ", royal=" + be.machineState().inventory().royal()
                 + ", instabuild=" + player.getAbilities().instabuild
                 + ", invulnerable=" + player.getAbilities().invulnerable
                 + ", invulnerableTime=" + player.invulnerableTime
-                + ", lastDamageSource=" + player.getLastDamageSource());
+                + ", lastDamageSource=" + player.getLastDamageSource()
+                + ", directSting=" + directSting + ", directHealth=" + directProbe.getHealth());
         helper.succeed();
     }
 
