@@ -122,6 +122,22 @@ class BumbleHiveFeatureTest {
         var end = BumbleHiveFeature.dayNightGenes(false, true, false);
         assertTrue(end.dayActive());
         assertFalse(end.nightActive());
+        // Distinguishing inputs: a non-Overworld dimension must use worldDaytime, not hotDry.
+        var nonOverworldDayHotDry = BumbleHiveFeature.dayNightGenes(false, true, true);
+        assertTrue(nonOverworldDayHotDry.dayActive());
+        assertFalse(nonOverworldDayHotDry.nightActive());
+        var nonOverworldNightTemperate = BumbleHiveFeature.dayNightGenes(false, false, false);
+        assertFalse(nonOverworldNightTemperate.dayActive());
+        assertTrue(nonOverworldNightTemperate.nightActive());
+    }
+
+    @Test
+    void worldDaytimeFollowsSkyDarkenBoundaryLikeLegacyIsDaytime() {
+        // Legacy skylightSubtracted < 4: Overworld daytime, End sky darken 0 (day), Nether 11 (night).
+        assertTrue(BumbleHiveFeature.worldDaytime(0));
+        assertTrue(BumbleHiveFeature.worldDaytime(3));
+        assertFalse(BumbleHiveFeature.worldDaytime(4));
+        assertFalse(BumbleHiveFeature.worldDaytime(11));
     }
 
     @BeforeAll
