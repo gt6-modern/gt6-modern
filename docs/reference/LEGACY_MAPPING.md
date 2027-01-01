@@ -1931,3 +1931,7 @@ Pinned Loader1009–1013: **KEEP_LOGIC** exact five source patterns, supplied fi
 ## B03 ordinary alkaline battery assembly 14010–14014
 
 Pinned Loader1033–1037: **KEEP_LOGIC** exact five source patterns, supplied filled alkaline cell20003, battery-alloy plates, tier width-one insulated wires, four lower tools and upward circuit alternatives. **REWRITE_PLATFORM** native shaped recipes preserving paid source and exact placement. [Actual evidence](../evidence/reports/B03-ALKALINE-BATTERY-SOURCE-2027-01-02.md). Cell filling and runtime outside scope.
+
+## B02 electric Autocrafter higher-tier standard single-input powered paper fallback
+
+Pinned Loader1497–1501, RecipeMapAutocrafting L66–130 and MultiTileEntityBasicMachine L768–773: **KEEP_LOGIC** genuine physical typed paper and minimum-rate ×4/work ×2 per tier; **REWRITE_PLATFORM** pure core arithmetic, native shaped/shapeless single occupied slot with no remaining-item obligations and ordinary GUI admission. [Actual receipts](../evidence/reports/B02-HIGHER-AUTOCRAFTER-POWERED-PAPER-2027-01-02.md). Higher multi-item, remaining items, external UP admission and variable packet timing are separate. No arbitrary recipes or whole B02 claim.
