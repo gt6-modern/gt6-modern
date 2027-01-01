@@ -1574,9 +1574,9 @@ Actual supplied Motor10021–25 with real independent signed Mixer20181–84/84 
 ## B06 树木农业食物与蜂类 — 产品阶段证据（2026-12-31）
 
 Stage evidence: [B06-P1-P2-PRODUCT-2026-12-31.md](../evidence/reports/B06-P1-P2-PRODUCT-2026-12-31.md). Bounded claims for
-merged product-stage PRs through main `26f730ff2` (#1243, #1245, #1261, #1263, #1265, #1268, #1273, #1275, #1276), plus the
-in-flight #1279 bee-machine interaction/ticker real-ServerLevel GameTests; wslc container compile + focused tests and the
-`:neoforge:runData` output alignment were added, while B06 remains ACTIVE and full test/build, remaining bee GameTests
+merged product-stage PRs through main `95fc97c83` (#1243, #1245, #1261, #1263, #1265, #1268, #1273, #1275, #1276, #1279), plus the
+in-flight #1281 queen sting/insect-hazmat real-ServerLevel GameTests; wslc container compile + focused tests and the
+`:neoforge:runData` output alignment were added, while B06 remains ACTIVE and full test/build, worldgen-placement bee GameTest
 and client verification are owed.
 
 | Contract | Verified evidence | Status |
@@ -1593,9 +1593,10 @@ and client verification are owed.
 | Bumbliary / Bumblelyzer menu ContainerData sync and screen state readouts (DATA_COUNT=8, server-authoritative BE data with no-op set, client SimpleContainerData mirror, 14 new en_us/zh_cn GUI keys, coverage 16111) | #1268 (`01ffff97f`), container `:neoforge:runData` (written 3) + focused `:neoforge:test` (9 suites / 87 tests incl. BlockEntity, Menu, TranslationSplitGovernanceTest, GeneratedStarterResourcesTest) | PASS bounded (unit + container compile + datagen; GUI textures/client visuals not run) |
 | Bumblelyzer visual state channel (idle/running/active → legacy overlay/overlay_running/overlay_active; machine_state blockstate; half-packet start gate; D222 below-half-packet fixed-rate continuation) | #1273 (`3f9d6c6c8`), container `:neoforge:runData` (5 blockstates + 10 new models) + focused unit/data tests (BumblelyzerBlockEntityTest 28, BeeFacingTest 6, BeeBlockAssetsTest 5); #1275 (`266282691`) `:neoforge:runGameTest` (2/2 real-ServerLevel tests passed) | PASS bounded (unit + datagen + real-ServerLevel GameTest; client visuals not run) |
 | Bumble Hive storage contract: player harvest drops every stored stack once, non-player removal destroys contents without drops, no automated item capability on any side | #1276 (`26f730ff2`), container `:neoforge:runGameTest` with `b06` namespace (5/5 B06 tests passed; 3 new Hive GameTests) | PASS bounded (real-ServerLevel GameTest; client visuals not run) |
-| Bee-machine interaction and ticker: Bumbliary top-click-only menu opening with basic/advanced anger cooldown (6000/1200), Bumblelyzer side-click menu + survival break drops, registered server ticker advancing a placed Bumblelyzer | #1279 (pending merge), container `:neoforge:runGameTest` with `b06` namespace (9/9 B06 tests passed, 1.744 s; 4 new machine GameTests) | PASS bounded (real-ServerLevel GameTest; client visuals not run) |
+| Bee-machine interaction and ticker: Bumbliary top-click-only menu opening with basic/advanced anger cooldown (6000/1200), Bumblelyzer side-click menu + survival break drops, registered server ticker advancing a placed Bumblelyzer | #1279 (`95fc97c83`), container `:neoforge:runGameTest` with `b06` namespace (9/9 B06 tests passed; final rerun 2m22s / 1.758 s; 4 new machine GameTests) | PASS bounded (real-ServerLevel GameTest; client visuals not run) |
+| Queen sting and protection: unprotected survival player hit for 1 base bumble damage on top click (menu still opens, anger cooldown set); full insect hazmat prevents damage while menu/anger still run | #1281 (pending merge), container `:neoforge:runGameTest` with `b06` namespace (11/11 B06 tests passed, 2.380 s; 2 new sting GameTests) | PASS bounded (real-ServerLevel GameTest; client visuals not run) |
 | Generated tree matches datagen output (`:neoforge:runData` diff resolved; language catalog trailing-newline fix) | #1263 (`2759f6a58`), container `:neoforge:runData` (written 51,018; only two lang files differed and were fixed) + `TranslationSplitGovernanceTest`(5) / `GeneratedStarterResourcesTest`(28) | PASS bounded (generated tree verified; full test/build and client/GameTest still owed) |
-| G1 duplicate potion recipe IDs, ledger/resolutions terminal states, Food 20 / FL.Poison 4 / Crops 23 deferred, advanced 20 vs 36 layout, #485, Bumblelyzer tiers 2-5, GUI textures/client visual verification, remaining bee GameTests (worldgen/sting) | See report §5-§6 | NOT CLAIMED (Owner/B00/B02/B10 decisions or blocked) |
+| G1 duplicate potion recipe IDs, ledger/resolutions terminal states, Food 20 / FL.Poison 4 / Crops 23 deferred, advanced 20 vs 36 layout, #485, Bumblelyzer tiers 2-5, GUI textures/client visual verification, worldgen-placement bee GameTest | See report §5-§6 | NOT CLAIMED (Owner/B00/B02/B10 decisions or blocked) |
 
 ### B02 LV20341 actual single-ingredient paper powered dynamic output
 
