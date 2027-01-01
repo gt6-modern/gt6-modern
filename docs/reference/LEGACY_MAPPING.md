@@ -1907,3 +1907,7 @@ Pinned Loader L895 and MT width-four rows map five registered LV–IV recipes wi
 ## B02 LV20341 genuine nine-cell paper resolution
 
 RecipeMapAutocrafting L66–130: the bounded physical 1–9 genuine typed-cell standard native route, including all nine actual occupancy counts, now has [source RED and product evidence](../evidence/reports/B02-LV-AUTOCRAFTER-NINE-CELL-2027-01-01.md). Static recipes first; exact grouped and physical allocation, actual debit, paper retained, output once. Native container remainders, GT hand tools, infinite selectors, USB, higher tiers and whole-package parity remain outside this result.
+
+## B02 LV20341 genuine native ordinary container remainders
+
+RecipeMapAutocrafting L66–130: **KEEP_LOGIC** source container return once per consumed template cell; **REWRITE_PLATFORM** exact deterministic native remainder descriptors, no generic duplicate return, existing atomic output preflight. [Actual source and product evidence](../evidence/reports/B02-LV-AUTOCRAFTER-CONTAINER-REMAINDER-2027-01-01.md) includes nine-cell cake source RED/GREEN, three empty buckets returned, exact paid inputs/energy and paper retained. GT hand tools, infinite selectors, arbitrary custom recipes, USB, higher tiers and whole-package parity remain separate.
