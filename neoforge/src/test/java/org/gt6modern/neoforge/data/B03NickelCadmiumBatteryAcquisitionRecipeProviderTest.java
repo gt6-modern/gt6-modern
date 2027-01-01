@@ -26,41 +26,53 @@ class B03NickelCadmiumBatteryAcquisitionRecipeProviderTest {
     private static final List<List<String>> SHAPES = List.of(
         List.of("Wx", "B ", "P "), List.of(" Wx", "PBP", " B "),
         List.of("WxW", "BCB", "PBP"), List.of("WxW", "BCB", "BPB"), List.of("WPW", "BCB", "BBB"));
+    private static final List<List<String>> ADVANCED_SHAPES = List.of(
+        List.of("Wx", "BC", "P "), List.of("CWx", "PBP", " B "),
+        List.of("WxW", "BCB", "PBP"), List.of("WxW", "BCB", "BPB"), List.of("WPW", "BCB", "BBB"));
     private static final int[] CABLES = {28116, 28066, 28366, 28716, 29016};
     private static final int[] VOLTAGES = {8, 32, 128, 512, 2048};
     private static final RegistryAccess REG = RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY);
 
     @Test
     void exactStableFiveSourceAssembliesAndCodec(@TempDir Path root) throws Exception {
+        verifyFamily(root, false);
+    }
+
+    @Test
+    void exactAdvancedLithiumCobaltSourceAssembliesAndCodec(@TempDir Path root) throws Exception {
+        verifyFamily(root, true);
+    }
+
+    private void verifyFamily(Path root, boolean advanced) throws Exception {
         var provider = new B02ToolManufacturingRecipeProvider(new PackOutput(root));
         provider.run(CachedOutput.NO_CACHE).join();
         var folder = root.resolve("data/gt6modern/recipe/b03");
         var committed = Path.of(System.getProperty("gt6modern.repoRoot")).resolve("neoforge/src/generated/resources");
         Map<Path, byte[]> snapshots = new HashMap<>();
         try (var paths = Files.list(folder)) {
-            assertEquals(267, paths.count());
+            assertEquals(272, paths.count());
         }
         var codec = new SourceCraftingRecipe.Serializer();
         for (int tier = 0; tier < CABLES.length; tier++) {
-            int id = 14020 + tier;
-            var file = folder.resolve("nickel_cadmium_battery_" + id + ".json");
+            int id = (advanced ? 14030 : 14020) + tier;
+            var file = folder.resolve((advanced ? "lithium_cobalt_battery_" : "nickel_cadmium_battery_") + id + ".json");
             var bytes = Files.readAllBytes(file);
             snapshots.put(file, bytes);
             assertArrayEquals(Files.readAllBytes(committed.resolve(root.relativize(file))), bytes);
             var json = JsonParser.parseString(Files.readString(file)).getAsJsonObject();
             assertEquals("gt6modern:source_crafting", json.get("type").getAsString());
             assertFalse(json.get("mirrored").getAsBoolean());
-            assertEquals(SHAPES.get(tier), json.getAsJsonArray("pattern").asList().stream()
+            assertEquals((advanced ? ADVANCED_SHAPES : SHAPES).get(tier), json.getAsJsonArray("pattern").asList().stream()
                 .map(value -> value.getAsString()).toList());
             var source = json.getAsJsonObject("source");
             assertEquals("src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
                 source.get("legacyPath").getAsString());
-            assertEquals(Integer.toString(1044 + tier), source.get("legacyLines").getAsString());
-            assertEquals("MultiTileEntityBatteryEU" + VOLTAGES[tier], source.get("legacySymbol").getAsString());
+            assertEquals(Integer.toString((advanced ? 1054 : 1044) + tier), source.get("legacyLines").getAsString());
+            assertEquals((advanced ? "MultiTileEntityBatteryAdvEU" : "MultiTileEntityBatteryEU") + VOLTAGES[tier], source.get("legacySymbol").getAsString());
             var key = json.getAsJsonObject("key");
-            assertEquals(tier < 2 ? Set.of("W", "B", "P", "x")
+            assertEquals(!advanced && tier < 2 ? Set.of("W", "B", "P", "x")
                 : tier == 4 ? Set.of("W", "B", "P", "C") : Set.of("W", "B", "P", "x", "C"), key.keySet());
-            assertEquals("gt6modern:standalone_multi_item_technological_20005",
+            assertEquals("gt6modern:standalone_multi_item_technological_" + (advanced ? 20007 : 20005),
                 key.getAsJsonObject("B").getAsJsonObject("ingredient").get("item").getAsString());
             var plate = key.getAsJsonObject("P").getAsJsonObject("ingredient");
             assertEquals("gt6modern:form_plate", plate.get("items").getAsString());
@@ -78,14 +90,15 @@ class B03NickelCadmiumBatteryAcquisitionRecipeProviderTest {
             if (tier < 4) {
                 assertEquals("craftingToolWireCutter", key.getAsJsonObject("x").get("tool").getAsString());
             }
-            if (tier >= 2) {
-                assertEquals("gt6modern:circuit" + tier,
+            if (advanced || tier >= 2) {
+                assertEquals("gt6modern:circuit" + (advanced ? tier + 2 : tier),
                     key.getAsJsonObject("C").getAsJsonObject("ingredient").get("tag").getAsString());
             }
             assertEquals("gt6modern:machine/battery_box/" + id,
                 json.getAsJsonObject("result").get("id").getAsString());
             assertEquals(1, json.getAsJsonObject("result").get("count").getAsInt());
             var recipe = codec.codec().codec().parse(REG.createSerializationContext(JsonOps.INSTANCE), json).getOrThrow();
+            assertEquals(tier == 0, recipe.canCraftInDimensions(2, 3));
             var buf = new RegistryFriendlyByteBuf(Unpooled.buffer(), REG);
             try {
                 codec.streamCodec().encode(buf, recipe);
