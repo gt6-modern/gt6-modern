@@ -1927,3 +1927,7 @@ Pinned Loader1497–1501: **KEEP_LOGIC** exact electric 20341–20345 identity a
 ## B03 ordinary lead-acid battery assembly 14000–14004
 
 Pinned Loader1009–1013: **KEEP_LOGIC** exact five source patterns, supplied filled cell20001, battery-alloy plates, tier width-one insulated wires, four lower tools and upward circuit alternatives. **REWRITE_PLATFORM** native shaped recipes preserving paid source and placement. [Actual evidence](../evidence/reports/B03-LEAD-ACID-SOURCE-2027-01-01.md). Filled-cell chemistry and runtime outside scope.
+
+## B03 ordinary alkaline battery assembly 14010–14014
+
+Pinned Loader1033–1037: **KEEP_LOGIC** exact five source patterns, supplied filled alkaline cell20003, battery-alloy plates, tier width-one insulated wires, four lower tools and upward circuit alternatives. **REWRITE_PLATFORM** native shaped recipes preserving paid source and exact placement. [Actual evidence](../evidence/reports/B03-ALKALINE-BATTERY-SOURCE-2027-01-02.md). Cell filling and runtime outside scope.
