@@ -1841,6 +1841,25 @@ Pinned MultiTileEntityLaserElectric, Loader930–934, Base10 L73–81/L120–137
 
 **KEEP_LOGIC** normal source GUI0–8 broad; distinct external admission checks live held used paper exact typed plan or existing fallback. **REWRITE_PLATFORM** current version1 physical paper and ItemStack components; dedicated slot39 unchanged. [Evidence](../evidence/reports/B02-LV-AUTOCRAFTER-ORDINARY-INGREDIENT-ADMISSION-2026-12-31.md): two paid native tests demonstrate actual 9/9 GUI recovery, no paper/mismatch external refusal and valid matching external take/recovery, no duplicate or debit, energy0; 42 focused and full6794/1355 XML/build/dual CRC all0. **DEFER/SEPARATE_SCOPE** powered recipe computation, output extraction, higher tiers/USB/B04, MP01, whole B02.
 
+## B06 crops / food tag reachability and product-stage fixes — 2026-12-31
+
+Pinned legacy `gregtech/loaders/c/Loader_Recipes_Crops.java`, `gregapi/load/LoaderOreDictReRegistrations.java`,
+`gregtech/items/MultiItemFood.java` (FoodStat comb rows L226-247), `gregtech/items/MultiItemBumbles.java`,
+`gregtech/tileentity/tools/MultiTileEntityBumbliary*.java`, `MultiTileEntityBumbleHive.java`, `WorldgenHives.java`:
+
+- **KEEP_LOGIC / TRANSLATE_MODEL** — `Loader_Recipes_Crops` helpers remain the runtime rule catalogs
+  (`FoodCropRuleCatalog` 115 definition rows / 122 names + 6 grain rows / 7 names = 129 names, `FoodCropExtractionFallbackRuleCatalog`, milling/packing/seed/
+  remaining-direct); ledger terminal registration is B00-owned. `LoaderOreDictReRegistrations.java:843` alias
+  `cropCandleberry`→`cropCandle` is bound in `FoodItemTagBindings` (#1210); the nine vanilla crop/seed names are
+  bound at `LoaderItemList.java:758/761/763/764` and `LoaderItemData.java:147-148/432-434` (#1202, 1.7.10
+  `Items.melon`→`minecraft:melon_slice`); `FoodCropTagReachabilityTest` locks 42 tagged / 87 deferred names (#1237).
+- **KEEP_LOGIC / REWRITE_PLATFORM** — comb centrifuge rules (`CombProcessingRuleCatalog` 20 rows, #1195),
+  `replicateOrganic` crop subset (240 REPLICATOR recipes, #1200), edible comb FoodStat rows (#1214), bee item tooltips
+  (`MultiItemBumbles.java:502-561,351-367`, #1215), Bumbliary break/sting/automation/menu/tool interactions
+  (#1208/#1211/#1212/#1213) and hive dragon immunity + worldgen host/day-night fixes (#1208/#1217).
+- **DROP_PENDING** — the 87 crop rule names without a registered modern item stay deferred; Crops 23 external-mod
+  entries and 20 Food deferred entries await Owner/B00 disposition.
+
 ## B03 ordinary Battery Box10081–85 source-workbench acquisition
 
 Pinned Loader894: **KEEP_LOGIC** five nonmirrored WCW/WCW/XMX patterns, exact four bare width1, two insulated width1 (MV independent copper/annealed), two existing upward circuits and own ordinary casing. [Evidence](../evidence/reports/B03-SMALL-BATTERY-BOX-ACQUISITION-2026-12-31.md): 41 paid/35 wrong no debit, 5 independently earned exact placements, CO2 37/30 shared-witness controls, focused90/native19/full6796/build/CRC. Supplied components, not upstream manufacture or runtime storage. **DEFER/SEPARATE_SCOPE** other Battery Box families/cell/energy operation, B04/MP01 and whole B03.

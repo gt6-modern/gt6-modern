@@ -191,17 +191,17 @@ public final class Gt6MachineCapabilities {
             Gt6BlockEntities.TOOL_CRAFTING_TABLE.get(), ToolCraftingTableBlockEntity::nativeEnergyHandler);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK,
             Gt6BlockEntities.TOOL_CRAFTING_TABLE.get(), ToolCraftingTableBlockEntity::itemHandler);
-        // P12-G08 S2: the Bumblelyzer exposes its 3-slot inventory, the honey tank and
-        // the tier-gated EU packet buffer on every side (legacy basic-machine sides).
+        // P12-G08 S2: the Bumblelyzer exposes the legacy side table (Loader_MultiTileEntities
+        // 20541-20545): items in UP/LEFT and out DOWN/RIGHT, tank fill UP/DOWN, energy BACK.
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK,
             Gt6BlockEntities.BUMBLELYZER.get(),
-            (entity, side) -> entity.inventory());
+            (entity, side) -> entity.itemHandler(side));
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK,
             Gt6BlockEntities.BUMBLELYZER.get(),
-            (entity, side) -> entity.tank());
+            (entity, side) -> entity.fluidHandler(side));
         event.registerBlockEntity(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
             Gt6BlockEntities.BUMBLELYZER.get(),
-            (entity, side) -> entity.nativeEnergyHandler());
+            (entity, side) -> entity.energyHandler(side));
         // P12-G08 S4: Bumbliary automation (legacy MultiTileEntityBumbliary:340-343 and
         // MultiTileEntityBumbliaryAdvanced:337,341,343,344): no side accepts inserts; the
         // basic machine exposes its nine dead slots, the advanced machine its comb and
