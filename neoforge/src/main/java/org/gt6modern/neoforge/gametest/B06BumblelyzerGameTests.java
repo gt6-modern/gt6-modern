@@ -19,6 +19,7 @@ import org.gt6modern.core.energy.EnergyTypeId;
 import org.gt6modern.core.fluid.FluidId;
 import org.gt6modern.neoforge.block.BumblelyzerBlock;
 import org.gt6modern.neoforge.block.BumblelyzerBlockEntity;
+import org.gt6modern.neoforge.block.BumblelyzerMenu;
 import org.gt6modern.neoforge.block.BumblelyzerVisualState;
 import org.gt6modern.neoforge.fluid.Gt6Fluids;
 import org.gt6modern.neoforge.registration.Gt6Blocks;
@@ -82,13 +83,13 @@ public final class B06BumblelyzerGameTests {
         for (int tick = 0; tick < 63; tick++) {
             tick(helper, absolute, analyzer);
         }
-        helper.assertTrue(analyzer.inventory().getStackInSlot(BumblelyzerBlockEntity.SLOT_OUTPUT)
+        helper.assertTrue(analyzer.inventory().getStackInSlot(BumblelyzerMenu.SLOT_OUTPUT)
             .isEmpty(), "the run must not complete before its 64th powered tick");
         assertVisual(helper, absolute, analyzer, BumblelyzerVisualState.ACTIVE,
             "the 63rd powered tick stays active");
 
         tick(helper, absolute, analyzer); // completing tick
-        helper.assertTrue(!analyzer.inventory().getStackInSlot(BumblelyzerBlockEntity.SLOT_OUTPUT)
+        helper.assertTrue(!analyzer.inventory().getStackInSlot(BumblelyzerMenu.SLOT_OUTPUT)
             .isEmpty(), "the completing tick publishes the scanned bee");
         helper.assertTrue(analyzer.energyBuffer().storedUnits() == 0,
             "the completed run consumed exactly 64 * 16 units");
@@ -137,8 +138,8 @@ public final class B06BumblelyzerGameTests {
     }
 
     private static void fillScanningInputs(BumblelyzerBlockEntity analyzer) {
-        analyzer.inventory().setStackInSlot(BumblelyzerBlockEntity.SLOT_BEE, bee(false));
-        analyzer.inventory().setStackInSlot(BumblelyzerBlockEntity.SLOT_PLATE, plate());
+        analyzer.inventory().setStackInSlot(BumblelyzerMenu.SLOT_BEE, bee(false));
+        analyzer.inventory().setStackInSlot(BumblelyzerMenu.SLOT_PLATE, plate());
         analyzer.tank().fill(
             new FluidStack(Gt6Fluids.source(FluidId.gt6Modern("honey")).get(), 1000),
             IFluidHandler.FluidAction.EXECUTE);
