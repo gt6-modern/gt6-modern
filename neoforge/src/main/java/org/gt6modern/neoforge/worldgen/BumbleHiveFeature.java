@@ -52,6 +52,8 @@ import org.gt6modern.neoforge.registration.Gt6Blocks;
  */
 public final class BumbleHiveFeature extends Feature<NoneFeatureConfiguration> {
 
+    private static final int LEGACY_DAY_SKY_DARKEN_THRESHOLD = 4;
+
     static final TagKey<Biome> HIVE_MAGICAL = biomeTag("magical");
     static final TagKey<Biome> HIVE_VOLCANIC = biomeTag("volcanic");
     static final TagKey<Biome> HIVE_SHROOM = biomeTag("shroom");
@@ -303,8 +305,10 @@ public final class BumbleHiveFeature extends Feature<NoneFeatureConfiguration> {
      * biome overload, where desert/mesa bees are night-active and all others day-active
      * (IItemBumbleBee.java:131); every other dimension feeds the world-clock daytime pair.
      */
-    static DayNight dayNightGenes(boolean overworld, boolean worldDaytime, boolean hotDry) {
+    static DayNight dayNightGenes(boolean overworld, int skyDarken, boolean hotDry) {
         if (overworld) return new DayNight(!hotDry, hotDry);
+        // Level.isDay() excludes fixed-time dimensions; the legacy check did not.
+        boolean worldDaytime = skyDarken < LEGACY_DAY_SKY_DARKEN_THRESHOLD;
         return new DayNight(worldDaytime, !worldDaytime);
     }
 
@@ -318,7 +322,7 @@ public final class BumbleHiveFeature extends Feature<NoneFeatureConfiguration> {
         boolean sky = !level.getLevel().dimensionType().hasFixedTime()
             && level.canSeeSky(pos.above());
         DayNight active = dayNightGenes(Level.OVERWORLD.equals(level.getLevel().dimension()),
-            level.getLevel().isDaytime(), hotDry);
+            level.getLevel().getSkyDarken(), hotDry);
         return BumbleGenes.generate(temperature, rainfall, sky,
             active.dayActive(), active.nightActive(), random);
     }

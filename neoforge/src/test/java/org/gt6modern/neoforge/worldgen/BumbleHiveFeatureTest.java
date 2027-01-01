@@ -109,19 +109,25 @@ class BumbleHiveFeatureTest {
 
     @Test
     void dayNightGenesSplitByDimensionLikeLegacyPlaceHive() {
-        var desert = BumbleHiveFeature.dayNightGenes(true, true, true);
+        var desert = BumbleHiveFeature.dayNightGenes(true, 0, true);
         assertFalse(desert.dayActive());
         assertTrue(desert.nightActive());
-        var plains = BumbleHiveFeature.dayNightGenes(true, false, false);
+        var plains = BumbleHiveFeature.dayNightGenes(true, 11, false);
         assertTrue(plains.dayActive());
         assertFalse(plains.nightActive());
-        var nether = BumbleHiveFeature.dayNightGenes(false, false, true);
+        var nether = BumbleHiveFeature.dayNightGenes(false, 11, true);
         assertFalse(nether.dayActive(),
             "non-Overworld uses the world clock, not the biome hotDry split");
         assertTrue(nether.nightActive());
-        var end = BumbleHiveFeature.dayNightGenes(false, true, false);
+        var end = BumbleHiveFeature.dayNightGenes(false, 0, false);
         assertTrue(end.dayActive());
         assertFalse(end.nightActive());
+        var brightHot = BumbleHiveFeature.dayNightGenes(false, 3, true);
+        assertTrue(brightHot.dayActive(), "non-Overworld bright clock beats hot-dry biome");
+        assertFalse(brightHot.nightActive());
+        var darkCool = BumbleHiveFeature.dayNightGenes(false, 4, false);
+        assertFalse(darkCool.dayActive(), "non-Overworld dark clock beats cool biome");
+        assertTrue(darkCool.nightActive());
     }
 
     @BeforeAll
