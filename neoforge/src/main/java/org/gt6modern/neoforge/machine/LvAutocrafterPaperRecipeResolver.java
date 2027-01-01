@@ -17,6 +17,7 @@ import net.minecraft.world.item.crafting.ShapedRecipe;
 import net.minecraft.world.item.crafting.ShapelessRecipe;
 import net.minecraft.world.level.Level;
 import org.gt6modern.core.energy.StarterEnergyTypes;
+import org.gt6modern.core.machine.AutocrafterMinimumRateWork;
 import org.gt6modern.core.machine.BasicProcessingConfig;
 import org.gt6modern.core.recipe.EnergyRequirement;
 import org.gt6modern.core.recipe.RecipeFlags;
@@ -37,25 +38,6 @@ final class LvAutocrafterPaperRecipeResolver {
     private static final int SOURCE_INPUT_SLOTS = 9;
     private static final int SOURCE_GRID_SIDE = 3;
     private static final int MAX_TEMPLATE_OCCUPANCY = SOURCE_INPUT_SLOTS;
-    // Pinned RecipeMapAutocrafting L130: dynamic crafting uses this raw work and rate.
-    private static final long SOURCE_DURATION_TICKS = 1024;
-    private static final long SOURCE_ENERGY_PER_TICK = 16;
-    private static final int OVERCLOCK_RATE_FACTOR = 4;
-    private static final int OVERCLOCK_WORK_FACTOR = 2;
-
-    record Work(long durationTicks, long rate) {}
-
-    // 固定速率执行器使用源机器的最小功率工作量；不模拟旧版每 tick 可变功率。
-    static Work minimumRateWork(BasicProcessingConfig config) {
-        long duration = SOURCE_DURATION_TICKS;
-        long rate = SOURCE_ENERGY_PER_TICK;
-        while (rate < config.minimumInputUnits() && rate <= config.maximumInputUnits() / OVERCLOCK_RATE_FACTOR) {
-            rate = Math.multiplyExact(rate, OVERCLOCK_RATE_FACTOR);
-            duration = Math.multiplyExact(duration, OVERCLOCK_WORK_FACTOR) / OVERCLOCK_RATE_FACTOR;
-        }
-        return new Work(duration, rate);
-    }
-
     record Candidate(UniversalProcessingRecipe recipe, List<RecipeItemStack> exactInputs) {
         Candidate { exactInputs = List.copyOf(exactInputs); }
     }
@@ -175,7 +157,7 @@ final class LvAutocrafterPaperRecipeResolver {
         if (outputs.isEmpty()) return Optional.empty();
         var actualOutputs = outputs.orElseThrow();
         if (singleMaterialOnly && actualOutputs.size() != 1) return Optional.empty();
-        var work = minimumRateWork(config);
+        var work = AutocrafterMinimumRateWork.forConfig(config);
         var id = holder.orElseThrow().id();
         var recipe = new UniversalProcessingRecipe(
             RecipeId.gt6Modern("dynamic_autocrafter/" + id.getNamespace() + "/" + id.getPath()),

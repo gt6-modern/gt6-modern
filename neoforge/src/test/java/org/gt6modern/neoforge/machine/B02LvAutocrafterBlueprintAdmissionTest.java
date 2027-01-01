@@ -154,19 +154,6 @@ class B02LvAutocrafterBlueprintAdmissionTest {
         }
     }
 
-    @Test void minimumRateWorkFollowsPinnedFiveTierOverclockBoundary() {
-        long[] rates = {16, 64, 256, 1024, 4096};
-        long[] durations = {1024, 512, 256, 128, 64};
-        for (int i = 0; i < rates.length; i++) {
-            var runtime = new BasicProcessingMachineRuntime(MachineCatalog.loadDefault()
-                .getByLegacyId(20341 + i).getFirst(), () -> {});
-            var work = LvAutocrafterPaperRecipeResolver.minimumRateWork(runtime.config());
-            assertEquals(rates[i], work.rate());
-            assertEquals(durations[i], work.durationTicks());
-            assertEquals(16384L << i, Math.multiplyExact(work.rate(), work.durationTicks()));
-        }
-    }
-
     private static BasicProcessingMachineRuntime runtime(){
         return new BasicProcessingMachineRuntime(MachineCatalog.loadDefault().getByLegacyId(20341).getFirst(),()->{});
     }
