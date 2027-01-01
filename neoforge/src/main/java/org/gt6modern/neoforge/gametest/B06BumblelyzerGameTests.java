@@ -30,7 +30,8 @@ import org.gt6modern.neoforge.registration.Gt6Items;
 /**
  * B06 real-ServerLevel regression for the Bumblelyzer visual state channel (D222).
  * The dedicated {@code b06} template namespace keeps this fixture selectable with
- * {@code -Dneoforge.enabledGameTestNamespaces=b06}.
+ * {@code -Dneoforge.enabledGameTestNamespaces=b06}; a full GameTest run must pass
+ * {@code gt6modern,b06} so this fixture is not filtered out.
  */
 @GameTestHolder("b06")
 @PrefixGameTestTemplate(false)
