@@ -1651,3 +1651,7 @@ Acquisition PASS five exact large 10091–10095, real 41 lawful payments and 40 
 ### B03 ordinary nickel-cadmium source assembly 14020–14024
 
 **PASS bounded** 16 lawful actual payments, 32 wrong no-debit, 12 paid controls, separate alkaline positive, six earned placements, exact empty capacity V×4,000, 14 distinct saved native green, focus120, full6,846 and current integration269, double generation/build/dual CRC. [Actual receipts](../evidence/reports/B03-NICKEL-CADMIUM-BATTERY-SOURCE-2027-01-02.md). No filling chemistry, active charging/discharge or whole B03 claim.
+
+### B02 electric Autocrafter 20342–20345 genuine held-paper external ordinary UP admission
+
+**PASS bounded** four higher actual matching admissions; absent/wrong/removed negatives, exact single item and paper recovery, zero energy; LV positive. Separate LV/four higher powered positives and four negatives preserved, 14 saved lime, focus159, latest integrated full6,847 with double generation/build/dual CRC. [Actual receipts](../evidence/reports/B02-HIGHER-AUTOCRAFTER-EXTERNAL-ADMISSION-2027-01-02.md). No other ports, higher multi-slot, remainder, full variable timing, or whole B02 claim.
