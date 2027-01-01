@@ -162,7 +162,7 @@ public final class B03SmallBatteryBoxEarnedPlacementGameTests {
             var host = placeEarned(h,actor,id,actual,"MultiTileEntityBatteryBox",WORKBENCH);
             System.out.println(MARKER+" id="+id+" actualTake=1 consumedSolids=9 toolRemainder=0 repeatTake=0 placedSpent=1"
                 +" suppliedComponents=true noRuntimeClaim=true result=PASS");
-            h.succeed();
+            return host;
         } finally {B04FilterTestSupport.closePlayer(actor);}
     }
 
@@ -270,8 +270,16 @@ public final class B03SmallBatteryBoxEarnedPlacementGameTests {
         }).thenExecute(() -> {
             checkRuntime(ledger.charged > 0 && ledger.charged % voltage == 0,
                 "CHARGE_BOUNDARY","actual high-band last-slot charge");
-            ledger.sink = placePassive(h,pos.relative(facing),cellBlock);
-            ledger.lateral = placePassive(h,pos.relative(facing.getClockWise()),cellBlock);
+            var frontPos = pos.relative(facing);
+            // 顶面点击放置时，电池箱正面朝下；仅移除本测试放置的石头支撑。
+            if (facing == Direction.DOWN) {
+                checkRuntime(level.getBlockState(frontPos).is(Blocks.STONE),
+                    "FIXTURE_BLOCKED","original physical placement support");
+                level.setBlockAndUpdate(frontPos,Blocks.AIR.defaultBlockState());
+            }
+            Direction lateralFace = facing.getAxis().isVertical() ? Direction.EAST : facing.getClockWise();
+            ledger.sink = placePassive(h,frontPos,cellBlock);
+            ledger.lateral = placePassive(h,pos.relative(lateralFace),cellBlock);
             checkRuntime(ledger.sink.energyStored() == 0 && ledger.lateral.energyStored() == 0,
                 "FIXTURE_BLOCKED","empty front and lateral receivers");
             System.out.println(RUNTIME_MARKER + "_HIGH id=" + id + " paid=" + ledger.paid
