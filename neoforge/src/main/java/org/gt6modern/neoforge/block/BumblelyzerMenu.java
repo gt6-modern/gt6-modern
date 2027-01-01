@@ -48,7 +48,7 @@ public final class BumblelyzerMenu extends AbstractContainerMenu {
                 : ContainerLevelAccess.create(analyzer.getLevel(), analyzer.getBlockPos()));
     }
 
-    private BumblelyzerMenu(int containerId, Inventory playerInventory,
+    BumblelyzerMenu(int containerId, Inventory playerInventory,
         net.neoforged.neoforge.items.IItemHandler handler, ContainerData data,
         ContainerLevelAccess access) {
         super(Gt6Menus.BUMBLELYZER.get(), containerId);

@@ -60,7 +60,7 @@ public final class BumbliaryMenu extends AbstractContainerMenu {
                 : ContainerLevelAccess.create(bumbliary.getLevel(), bumbliary.getBlockPos()));
     }
 
-    private BumbliaryMenu(int containerId, Inventory playerInventory,
+    BumbliaryMenu(int containerId, Inventory playerInventory,
         net.neoforged.neoforge.items.IItemHandler handler, boolean scoop,
         ContainerData data, ContainerLevelAccess access) {
         super(Gt6Menus.BUMBLIARY.get(), containerId);

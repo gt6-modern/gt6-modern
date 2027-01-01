@@ -10,7 +10,10 @@ import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.ContainerLevelAccess;
+import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.items.ItemStackHandler;
 import org.gt6modern.core.bee.BumbleGenes;
 import org.gt6modern.core.bee.BumbleMeta;
 import org.gt6modern.core.bee.BumbliaryInventory;
@@ -47,6 +50,43 @@ class BumbliaryBlockEntityTest {
         return new BumbliaryInventoryAdapter(
             new net.neoforged.neoforge.items.ItemStackHandler(36), new java.util.Random())
             .stack(bee, 1);
+    }
+
+    @Test
+    void clientMirrorDataDrivesBumbliaryMenuAndHumidityClamps() {
+        assertEquals(0, BumbliaryBlockEntity.humidityPercent(-0.2F));
+        assertEquals(76, BumbliaryBlockEntity.humidityPercent(0.755F));
+        assertEquals(100, BumbliaryBlockEntity.humidityPercent(1.4F));
+
+        SimpleContainerData mirror = new SimpleContainerData(BumbliaryMenu.DATA_COUNT);
+        mirror.set(0, 1234);
+        mirror.set(1, 600);
+        mirror.set(2, 293);
+        mirror.set(3, 88);
+        mirror.set(4, 1);
+        mirror.set(5, 1);
+        mirror.set(6, 0);
+        mirror.set(7, 2);
+        BumbliaryMenu menu = new BumbliaryMenu(0, new Inventory(null),
+            new ItemStackHandler(36), false, mirror, ContainerLevelAccess.NULL);
+        assertEquals(1234, menu.lifeTicks());
+        assertEquals(600, menu.breedingCountDown());
+        assertEquals(293, menu.temperatureKelvin());
+        assertEquals(88, menu.humidityPercent());
+        assertTrue(menu.skyExposed());
+        assertTrue(menu.queenActive());
+        assertFalse(menu.passiveRunning());
+        assertEquals(2, menu.offspringCount());
+        mirror.set(4, 0);
+        mirror.set(5, 0);
+        mirror.set(6, 1);
+        assertFalse(menu.skyExposed());
+        assertFalse(menu.queenActive());
+        assertTrue(menu.passiveRunning());
+
+        BumbliaryBlockEntity be = basic();
+        be.menuData().set(0, 9999);
+        assertEquals(0, be.menuData().get(0), "server data slots are read-only");
     }
 
     @Test

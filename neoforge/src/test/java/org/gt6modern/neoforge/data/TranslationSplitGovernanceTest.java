@@ -26,12 +26,12 @@ class TranslationSplitGovernanceTest {
     /**
      * SHA-256 of reviewed catalogs including the two authorized B03 Transformer direction
      * keys, the four B06 bumble tooltip/thermometer keys, the 33 B06 bumble bee tooltip
-     * keys and the ten B06 Bumbliary/Bumblelyzer GUI state keys.
+     * keys and the fourteen B06 Bumbliary/Bumblelyzer GUI state keys.
      */
     private static final String EN_US_SHA256 =
-        "21560e2651310fbbfc82ade8ed1b270fc016892700da164202573007e9665e14";
+        "7130fcb3cf1ff54ed25e13e27c46d71d4825d1b13a2b12a4a63aa967e3d7e484";
     private static final String ZH_CN_SHA256 =
-        "4be714e43a55168da15a82d395f145a9bc0da89339aa1181b3383ca9315ffef7";
+        "5cd46b6f0ed8225b8c98712ef6e43a9bff7896ee3bbbeafbd11172dffae57c52";
     private static final String[] DOMAIN_CLASSES = {
         "StarterInterfaceTranslations", "StarterBumbleTranslations", "StarterWorldTranslations",
         "StarterCatalogTranslations", "StarterMachineNameTranslations", "StarterMaterialTerms",

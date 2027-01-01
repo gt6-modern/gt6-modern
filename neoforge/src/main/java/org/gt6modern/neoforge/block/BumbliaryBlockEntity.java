@@ -81,7 +81,7 @@ public final class BumbliaryBlockEntity extends BlockEntity implements MenuProvi
                 case 0 -> syncInt(state.life());
                 case 1 -> syncInt(state.breedingCountDown());
                 case 2 -> syncInt(temperature);
-                case 3 -> (int) Math.clamp(Math.round(humidity * 100.0F), 0, 100);
+                case 3 -> humidityPercent(humidity);
                 case 4 -> sky ? 1 : 0;
                 case 5 -> state.life() > 0 ? 1 : 0;
                 case 6 -> state.life() > 0 || state.breedingCountDown() < 1200 ? 1 : 0;
@@ -135,6 +135,11 @@ public final class BumbliaryBlockEntity extends BlockEntity implements MenuProvi
 
     private static int syncInt(long value) {
         return (int) Math.max(0, Math.min(Integer.MAX_VALUE, value));
+    }
+
+    /** Humidity percentage 0..100 for the menu mirror (legacy mHumidity is 0..1). */
+    static int humidityPercent(float humidity) {
+        return (int) Math.clamp(Math.round(humidity * 100.0F), 0, 100);
     }
 
     /** Last sampled environment temperature in Kelvin (legacy {@code mTemperature}). */

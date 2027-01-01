@@ -18,12 +18,15 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.ContainerLevelAccess;
+import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.items.ItemStackHandler;
 import org.gt6modern.core.Gt6ModernCore;
 import org.gt6modern.core.bee.BumbleSpeciesCatalog;
 import org.gt6modern.core.energy.EnergyPacket;
@@ -175,6 +178,39 @@ class BumblelyzerBlockEntityTest {
         assertEquals(8, output.getCount());
         assertEquals(Boolean.TRUE, output.get(Gt6DataComponents.BUMBLE_SCANNED.get()));
         assertEquals(16000 - 8 * 16, restored.energyBuffer().storedUnits());
+    }
+
+    @Test
+    void clientMirrorDataDrivesMenuAndServerDataSlotsIgnoreWrites() {
+        SimpleContainerData mirror = new SimpleContainerData(BumblelyzerMenu.DATA_COUNT);
+        mirror.set(0, 12);
+        mirror.set(1, 64);
+        mirror.set(2, 500);
+        mirror.set(3, 8192);
+        mirror.set(4, 750);
+        mirror.set(5, 1000);
+        mirror.set(6, 8);
+        mirror.set(7, 1);
+        BumblelyzerMenu menu = new BumblelyzerMenu(0, new Inventory(null),
+            new ItemStackHandler(BumblelyzerBlockEntity.SLOT_COUNT), mirror,
+            ContainerLevelAccess.NULL);
+        assertEquals(12, menu.progressTicks());
+        assertEquals(64, menu.durationTicks());
+        assertEquals(20, menu.scaledProgress(108), "12/64 of the 108px progress bar");
+        assertEquals(500, menu.storedEnergy());
+        assertEquals(8192, menu.energyCapacity());
+        assertEquals(750, menu.honeyAmount());
+        assertEquals(1000, menu.honeyCapacity());
+        assertEquals(8, menu.parallelCount());
+        assertTrue(menu.active());
+        mirror.set(1, 0);
+        assertEquals(0, menu.scaledProgress(108), "a zero duration never divides by zero");
+
+        BumblelyzerBlockEntity analyzer = analyzer(1);
+        analyzer.menuData().set(0, 123456);
+        assertEquals(0, analyzer.menuData().get(0), "server data slots are read-only");
+        analyzer.menuData().set(2, 999);
+        assertEquals(0, analyzer.menuData().get(2), "client writes cannot grant energy");
     }
 
     @Test
