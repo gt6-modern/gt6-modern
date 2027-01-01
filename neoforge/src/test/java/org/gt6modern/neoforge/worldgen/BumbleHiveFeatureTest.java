@@ -140,6 +140,20 @@ class BumbleHiveFeatureTest {
         assertFalse(BumbleHiveFeature.worldDaytime(11));
     }
 
+    @Test
+    void skyExposedFollowsLegacyPrecipitationHeightWindow() {
+        // Legacy placeHive: !hasNoSky && getPrecipitationHeight(x,z) <= y + 5.
+        assertTrue(BumbleHiveFeature.skyExposed(true, 65, 65));
+        assertTrue(BumbleHiveFeature.skyExposed(true, 70, 65),
+            "four blocks of cover (height y+5) still count as open sky");
+        assertTrue(BumbleHiveFeature.skyExposed(true, 64, 65));
+        assertFalse(BumbleHiveFeature.skyExposed(true, 71, 65),
+            "five blocks of cover (height y+6) must count as sheltered");
+        assertFalse(BumbleHiveFeature.skyExposed(false, 65, 65),
+            "a no-sky dimension never exposes the hive to the sky");
+        assertFalse(BumbleHiveFeature.skyExposed(false, 0, 65));
+    }
+
     @BeforeAll
     static void bindWaterFluidTag() {
         // The unit-test registry has no datapack tag binding (same pattern as
