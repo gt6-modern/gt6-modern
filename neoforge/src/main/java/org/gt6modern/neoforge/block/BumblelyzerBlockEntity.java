@@ -44,14 +44,15 @@ import org.gt6modern.neoforge.registration.Gt6Items;
  * Each run processes up to the legacy {@code NBT_PARALLEL = 64} copies, capped by the
  * tier voltage gate ({@code NBT_INPUT / 16}), available bees/plates/honey and output
  * room. The scanning branch consumes 10 mB honey and one tiny paper plate per bee over
- * 64 ticks at 16 units/tick; the pass-through branch re-publishes already-scanned bees
- * in 1 tick. Per-tick energy scales with the copy count while the duration does not
- * (legacy {@code mParallelDuration = false}). The pure job lifecycle lives in core
+ * 64 ticks; the pass-through branch re-publishes already-scanned bees in 1 tick. Each
+ * copy draws 16 units/tick, so per-tick energy scales with the copy count while the
+ * duration does not (legacy {@code mParallelDuration = false}). The pure job lifecycle lives in core
  * ({@link org.gt6modern.core.bee.BumblelyzerRuntime}); this shell owns the slots,
  * the honey tank, the EU packet buffer and persistence.
  *
- * <p>Energy gate: the voltage tier only scales the accepted packet size
- * (legacy {@code NBT_INPUT} 32/128/512/2048/8192); every tier draws 16 units/tick.</p>
+ * <p>Energy gate: the voltage tier scales the accepted packet size (legacy
+ * {@code NBT_INPUT} 32/128/512/2048/8192) and caps the per-run batch at
+ * {@code NBT_INPUT / 16} copies, at least one; each copy draws 16 units/tick.</p>
  */
 public final class BumblelyzerBlockEntity extends BlockEntity implements MenuProvider {
     static final int PERSISTENCE_SCHEMA_VERSION = 1;
@@ -362,7 +363,8 @@ public final class BumblelyzerBlockEntity extends BlockEntity implements MenuPro
             long remaining = pending.getLong("remaining");
             long energyPerTick = pending.getLong("energy_per_tick");
             BumbleItemState state = output.isEmpty() ? null : semanticState(output);
-            if (state != null && remaining > 0 && energyPerTick >= 0) {
+            if (state != null && remaining > 0 && energyPerTick > 0
+                && output.getCount() <= org.gt6modern.core.bee.BumblelyzerLogic.PARALLEL_LIMIT) {
                 // Exact resume: the countdown restarts at the persisted remaining
                 // ticks and the resources were already consumed before the save.
                 pendingOutput = output;

@@ -38,6 +38,11 @@ final class BumblelyzerRuntimeTest {
         assertEquals(20, tierOne.honeyMbToConsume());
         assertEquals(2, tierOne.platesToConsume());
 
+        assertEquals(32, runtime.tryStart(bee(false), 100, 10_000, 100, 100, 512)
+            .orElseThrow().parallelCount(), "tier 3 voltage gate allows 32 copies");
+        assertEquals(64, runtime.tryStart(bee(false), 100, 10_000, 100, 100, 2048)
+            .orElseThrow().parallelCount(), "tier 4 voltage gate reaches the 64 parallel cap");
+
         assertEquals(37, runtime.tryStart(bee(false), 100, 370, 100, 100, 8192)
             .orElseThrow().parallelCount(), "honey limits copies");
         assertEquals(5, runtime.tryStart(bee(false), 100, 10_000, 5, 100, 8192)

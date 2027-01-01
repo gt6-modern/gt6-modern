@@ -87,6 +87,96 @@ class BumblelyzerBlockEntityTest {
     }
 
     @Test
+    void differentOutputItemOrComponentsBlocksTheRunLikeCanOutput() {
+        BumblelyzerBlockEntity analyzer = analyzer(1);
+        analyzer.inventory().setStackInSlot(BumblelyzerBlockEntity.SLOT_BEE, bee(false));
+        analyzer.inventory().setStackInSlot(BumblelyzerBlockEntity.SLOT_PLATE, plate());
+        analyzer.tank().fill(
+            new FluidStack(Gt6Fluids.source(FluidId.gt6Modern("honey")).get(), 1000),
+            IFluidHandler.FluidAction.EXECUTE);
+        charge(analyzer, 1024);
+
+        analyzer.inventory().setStackInSlot(BumblelyzerBlockEntity.SLOT_OUTPUT,
+            new ItemStack(Items.DIAMOND, 1));
+        analyzer.tickMachine(null);
+        assertEquals(1, analyzer.inventory().getStackInSlot(BumblelyzerBlockEntity.SLOT_BEE).getCount(),
+            "a different output item blocks the run");
+        assertEquals(1, analyzer.inventory().getStackInSlot(BumblelyzerBlockEntity.SLOT_PLATE).getCount());
+        assertEquals(1000, analyzer.tank().getFluidInTank(0).getAmount());
+        assertEquals(1024, analyzer.energyBuffer().storedUnits());
+
+        analyzer.inventory().setStackInSlot(BumblelyzerBlockEntity.SLOT_OUTPUT, bee(false));
+        analyzer.tickMachine(null);
+        assertEquals(1, analyzer.inventory().getStackInSlot(BumblelyzerBlockEntity.SLOT_BEE).getCount(),
+            "same item with different components (unscanned vs scanned output) still blocks");
+        assertEquals(1024, analyzer.energyBuffer().storedUnits());
+    }
+
+    @Test
+    void pendingOutputWithImpossibleBatchOrEnergyFailsClosed() {
+        BumblelyzerBlockEntity analyzer = analyzer(1);
+        analyzer.inventory().setStackInSlot(BumblelyzerBlockEntity.SLOT_BEE, bee(false));
+        analyzer.inventory().setStackInSlot(BumblelyzerBlockEntity.SLOT_PLATE, plate());
+        analyzer.tank().fill(
+            new FluidStack(Gt6Fluids.source(FluidId.gt6Modern("honey")).get(), 1000),
+            IFluidHandler.FluidAction.EXECUTE);
+        charge(analyzer, 1024);
+        analyzer.tickMachine(null);
+        analyzer.tickMachine(null);
+
+        HolderLookup.Provider registries = registries();
+        CompoundTag original = new CompoundTag();
+        analyzer.saveAdditional(original, registries);
+
+        CompoundTag zeroEnergy = original.copy();
+        zeroEnergy.getCompound("gt6modern_bumblelyzer").getCompound("pending")
+            .putLong("energy_per_tick", 0);
+        BumblelyzerBlockEntity restoredZero = analyzer(1);
+        restoredZero.loadAdditional(zeroEnergy, registries);
+        for (int tick = 0; tick < 64; tick++) {
+            restoredZero.tickMachine(null);
+        }
+        assertTrue(restoredZero.inventory().getStackInSlot(BumblelyzerBlockEntity.SLOT_OUTPUT).isEmpty(),
+            "a zero-energy pending job is rejected");
+
+        CompoundTag tooMany = original.copy();
+        CompoundTag pending = tooMany.getCompound("gt6modern_bumblelyzer").getCompound("pending");
+        ItemStack oversized = ItemStack.parse(registries, pending.getCompound("output")).orElseThrow();
+        oversized.setCount(65);
+        pending.put("output", oversized.save(registries));
+        BumblelyzerBlockEntity restoredMany = analyzer(1);
+        restoredMany.loadAdditional(tooMany, registries);
+        for (int tick = 0; tick < 64; tick++) {
+            restoredMany.tickMachine(null);
+        }
+        assertTrue(restoredMany.inventory().getStackInSlot(BumblelyzerBlockEntity.SLOT_OUTPUT).isEmpty(),
+            "a batch above the legacy parallel limit is rejected");
+    }
+
+    @Test
+    void persistenceResumesPassThroughBatch() {
+        BumblelyzerBlockEntity analyzer = analyzer(2);
+        ItemStack scanned = bee(true);
+        scanned.setCount(10);
+        analyzer.inventory().setStackInSlot(BumblelyzerBlockEntity.SLOT_BEE, scanned);
+        charge(analyzer, 16000);
+        analyzer.tickMachine(null);
+        assertEquals(2, analyzer.inventory().getStackInSlot(BumblelyzerBlockEntity.SLOT_BEE).getCount(),
+            "tier 2 accepts eight pass-through copies, leaving two");
+
+        CompoundTag saved = new CompoundTag();
+        HolderLookup.Provider registries = registries();
+        analyzer.saveAdditional(saved, registries);
+        BumblelyzerBlockEntity restored = analyzer(2);
+        restored.loadAdditional(saved, registries);
+        restored.tickMachine(null);
+        ItemStack output = restored.inventory().getStackInSlot(BumblelyzerBlockEntity.SLOT_OUTPUT);
+        assertEquals(8, output.getCount());
+        assertEquals(Boolean.TRUE, output.get(Gt6DataComponents.BUMBLE_SCANNED.get()));
+        assertEquals(16000 - 8 * 16, restored.energyBuffer().storedUnits());
+    }
+
+    @Test
     void parallelScanRunsUpToLegacySixtyFourOnHighTier() {
         BumblelyzerBlockEntity analyzer = analyzer(5);
         ItemStack bees = bee(false);
