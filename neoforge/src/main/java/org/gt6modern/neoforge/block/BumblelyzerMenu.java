@@ -4,7 +4,9 @@ package org.gt6modern.neoforge.block;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.ContainerLevelAccess;
+import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.items.SlotItemHandler;
@@ -22,20 +24,37 @@ public final class BumblelyzerMenu extends AbstractContainerMenu {
     public static final int SLOT_PLATE = BumblelyzerBlockEntity.SLOT_PLATE;
     public static final int SLOT_OUTPUT = BumblelyzerBlockEntity.SLOT_OUTPUT;
     static final int MACHINE_SLOT_COUNT = BumblelyzerBlockEntity.SLOT_COUNT;
-    static final int DATA_COUNT = 0;
+    static final int DATA_COUNT = 8;
 
     private final ContainerLevelAccess access;
+    private final ContainerData data;
 
     public BumblelyzerMenu(int containerId, Inventory playerInventory) {
         this(containerId, playerInventory,
             new net.neoforged.neoforge.items.ItemStackHandler(MACHINE_SLOT_COUNT),
-            ContainerLevelAccess.NULL);
+            new SimpleContainerData(DATA_COUNT), ContainerLevelAccess.NULL);
     }
 
     BumblelyzerMenu(int containerId, Inventory playerInventory,
         net.neoforged.neoforge.items.IItemHandler handler, ContainerLevelAccess access) {
+        this(containerId, playerInventory, handler, new SimpleContainerData(DATA_COUNT), access);
+    }
+
+    BumblelyzerMenu(int containerId, Inventory playerInventory,
+        BumblelyzerBlockEntity analyzer) {
+        this(containerId, playerInventory, analyzer.inventory(), analyzer.menuData(),
+            analyzer.getLevel() == null
+                ? ContainerLevelAccess.NULL
+                : ContainerLevelAccess.create(analyzer.getLevel(), analyzer.getBlockPos()));
+    }
+
+    BumblelyzerMenu(int containerId, Inventory playerInventory,
+        net.neoforged.neoforge.items.IItemHandler handler, ContainerData data,
+        ContainerLevelAccess access) {
         super(Gt6Menus.BUMBLELYZER.get(), containerId);
         this.access = access;
+        this.data = data;
+        checkContainerDataCount(data, DATA_COUNT);
         addSlot(new SlotItemHandler(handler, SLOT_BEE, 44, 26) {
             @Override public boolean mayPlace(ItemStack stack) {
                 return stack.getItem() instanceof BumbleBeeItem;
@@ -60,6 +79,46 @@ public final class BumblelyzerMenu extends AbstractContainerMenu {
         for (int column = 0; column < 9; column++) {
             addSlot(new Slot(playerInventory, column, 8 + column * 18, 142));
         }
+        addDataSlots(data);
+    }
+
+    public int progressTicks() {
+        return data.get(0);
+    }
+
+    public int durationTicks() {
+        return data.get(1);
+    }
+
+    public int storedEnergy() {
+        return data.get(2);
+    }
+
+    public int energyCapacity() {
+        return data.get(3);
+    }
+
+    public int honeyAmount() {
+        return data.get(4);
+    }
+
+    public int honeyCapacity() {
+        return data.get(5);
+    }
+
+    public int parallelCount() {
+        return data.get(6);
+    }
+
+    public boolean active() {
+        return data.get(7) != 0;
+    }
+
+    public int scaledProgress(int width) {
+        int duration = durationTicks();
+        return duration <= 0
+            ? 0
+            : (int) Math.clamp((long) progressTicks() * width / duration, 0, width);
     }
 
     @Override

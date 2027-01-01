@@ -4,7 +4,9 @@ package org.gt6modern.neoforge.block;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.ContainerLevelAccess;
+import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.items.SlotItemHandler;
@@ -25,28 +27,47 @@ import org.gt6modern.neoforge.registration.Gt6Menus;
  */
 public final class BumbliaryMenu extends AbstractContainerMenu {
     static final int MACHINE_SLOT_COUNT = BumbliaryInventoryBridge.SLOT_COUNT;
-    static final int DATA_COUNT = 0;
+    static final int DATA_COUNT = 8;
 
     private final boolean scoop;
     private final ContainerLevelAccess access;
+    private final ContainerData data;
 
     public BumbliaryMenu(int containerId, Inventory playerInventory) {
         this(containerId, playerInventory,
             new net.neoforged.neoforge.items.ItemStackHandler(MACHINE_SLOT_COUNT), false,
-            ContainerLevelAccess.NULL);
+            new SimpleContainerData(DATA_COUNT), ContainerLevelAccess.NULL);
     }
 
     BumbliaryMenu(int containerId, Inventory playerInventory,
         net.neoforged.neoforge.items.IItemHandler handler, boolean scoop) {
-        this(containerId, playerInventory, handler, scoop, ContainerLevelAccess.NULL);
+        this(containerId, playerInventory, handler, scoop,
+            new SimpleContainerData(DATA_COUNT), ContainerLevelAccess.NULL);
     }
 
     BumbliaryMenu(int containerId, Inventory playerInventory,
         net.neoforged.neoforge.items.IItemHandler handler, boolean scoop,
         ContainerLevelAccess access) {
+        this(containerId, playerInventory, handler, scoop,
+            new SimpleContainerData(DATA_COUNT), access);
+    }
+
+    BumbliaryMenu(int containerId, Inventory playerInventory,
+        BumbliaryBlockEntity bumbliary, boolean scoop) {
+        this(containerId, playerInventory, bumbliary.inventory(), scoop, bumbliary.menuData(),
+            bumbliary.getLevel() == null
+                ? ContainerLevelAccess.NULL
+                : ContainerLevelAccess.create(bumbliary.getLevel(), bumbliary.getBlockPos()));
+    }
+
+    BumbliaryMenu(int containerId, Inventory playerInventory,
+        net.neoforged.neoforge.items.IItemHandler handler, boolean scoop,
+        ContainerData data, ContainerLevelAccess access) {
         super(Gt6Menus.BUMBLIARY.get(), containerId);
         this.scoop = scoop;
         this.access = access;
+        this.data = data;
+        checkContainerDataCount(data, DATA_COUNT);
 
         for (int slot = 0; slot < MACHINE_SLOT_COUNT; slot++) {
             final int machineSlot = slot;
@@ -87,6 +108,39 @@ public final class BumbliaryMenu extends AbstractContainerMenu {
         for (int column = 0; column < 9; column++) {
             addSlot(new Slot(playerInventory, column, 8 + column * 18, 142));
         }
+        addDataSlots(data);
+    }
+
+    public int lifeTicks() {
+        return data.get(0);
+    }
+
+    public int breedingCountDown() {
+        return data.get(1);
+    }
+
+    public int temperatureKelvin() {
+        return data.get(2);
+    }
+
+    public int humidityPercent() {
+        return data.get(3);
+    }
+
+    public boolean skyExposed() {
+        return data.get(4) != 0;
+    }
+
+    public boolean queenActive() {
+        return data.get(5) != 0;
+    }
+
+    public boolean passiveRunning() {
+        return data.get(6) != 0;
+    }
+
+    public int offspringCount() {
+        return data.get(7);
     }
 
     private boolean canPlace(int machineSlot, ItemStack stack) {

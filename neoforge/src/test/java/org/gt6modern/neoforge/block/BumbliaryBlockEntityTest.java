@@ -9,7 +9,11 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.ContainerLevelAccess;
+import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.items.ItemStackHandler;
 import org.gt6modern.core.bee.BumbleGenes;
 import org.gt6modern.core.bee.BumbleMeta;
 import org.gt6modern.core.bee.BumbliaryInventory;
@@ -46,6 +50,71 @@ class BumbliaryBlockEntityTest {
         return new BumbliaryInventoryAdapter(
             new net.neoforged.neoforge.items.ItemStackHandler(36), new java.util.Random())
             .stack(bee, 1);
+    }
+
+    @Test
+    void clientMirrorDataDrivesBumbliaryMenuAndHumidityClamps() {
+        assertEquals(0, BumbliaryBlockEntity.humidityPercent(-0.2F));
+        assertEquals(76, BumbliaryBlockEntity.humidityPercent(0.755F));
+        assertEquals(100, BumbliaryBlockEntity.humidityPercent(1.4F));
+
+        SimpleContainerData mirror = new SimpleContainerData(BumbliaryMenu.DATA_COUNT);
+        mirror.set(0, 1234);
+        mirror.set(1, 600);
+        mirror.set(2, 293);
+        mirror.set(3, 88);
+        mirror.set(4, 1);
+        mirror.set(5, 1);
+        mirror.set(6, 0);
+        mirror.set(7, 2);
+        BumbliaryMenu menu = new BumbliaryMenu(0, new Inventory(null),
+            new ItemStackHandler(36), false, mirror, ContainerLevelAccess.NULL);
+        assertEquals(1234, menu.lifeTicks());
+        assertEquals(600, menu.breedingCountDown());
+        assertEquals(293, menu.temperatureKelvin());
+        assertEquals(88, menu.humidityPercent());
+        assertTrue(menu.skyExposed());
+        assertTrue(menu.queenActive());
+        assertFalse(menu.passiveRunning());
+        assertEquals(2, menu.offspringCount());
+        mirror.set(4, 0);
+        mirror.set(5, 0);
+        mirror.set(6, 1);
+        assertFalse(menu.skyExposed());
+        assertFalse(menu.queenActive());
+        assertTrue(menu.passiveRunning());
+
+        BumbliaryBlockEntity be = basic();
+        be.menuData().set(0, 9999);
+        assertEquals(0, be.menuData().get(0), "server data slots are read-only");
+    }
+
+    @Test
+    void menuDataMirrorsLifeBreedingClimateAndState() {
+        BumbliaryBlockEntity be = basic();
+        be.machineState().setLife(1234);
+        be.machineState().setBreedingCountDown(600);
+        be.machineState().offSpring().add(new org.gt6modern.core.bee.BumbleBee(
+            0, BumbleMeta.PRINCESS, true, GENES));
+
+        BumbliaryMenu menu = new BumbliaryMenu(0, new Inventory(null), be, false);
+        assertEquals(1234, menu.lifeTicks());
+        assertEquals(600, menu.breedingCountDown());
+        assertEquals((int) org.gt6modern.core.bee.BumbliaryEnvironment.DEFAULT_TEMPERATURE,
+            menu.temperatureKelvin());
+        assertEquals(100, menu.humidityPercent());
+        assertFalse(menu.skyExposed());
+        assertTrue(menu.queenActive());
+        assertTrue(menu.passiveRunning());
+        assertEquals(1, menu.offspringCount());
+
+        be.machineState().setLife(0);
+        be.machineState().setBreedingCountDown(1000);
+        assertFalse(menu.queenActive());
+        assertTrue(menu.passiveRunning(), "breedingCountDown < 1200 counts as passively running");
+        be.machineState().setBreedingCountDown(1200);
+        assertFalse(menu.passiveRunning());
+        assertEquals(0, menu.lifeTicks());
     }
 
     @Test

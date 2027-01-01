@@ -1864,6 +1864,10 @@ Pinned legacy `gregtech/loaders/c/Loader_Recipes_Crops.java`, `gregapi/load/Load
   persist/restore and fail-closed validation. Legacy `getInventoryStackLimitGUI = 64` (no bee-slot cap of one) is
   restored in #1265 so the GUI can hold the full stack. Legacy overclock / extra-packet acceleration stays unmodelled as an
   existing fixed-rate simplification.
+- **REWRITE_PLATFORM** — Bumbliary / Bumblelyzer GUI state readouts (#1268) use menu `ContainerData` mirroring legacy
+  `getStateRunningActively` / `getStateRunningPassively` (`MultiTileEntityBumbliary.java:351-353`), `mProgress` /
+  `mMaxProgress` (`MultiTileEntityBasicMachine.java:108,1018-1019`) and sampled environment/offspring state; the legacy
+  GUI background textures remain a B10 asset/provenance follow-up and client visual capture is still owed.
 - **KEEP_LOGIC** — hive day/night genes read `getSkyDarken() < 4` (#1245), matching legacy `World.isDaytime()`
   (fixed-time End stays day-active, Nether night-active) rather than modern `Level.isDay()`.
 - **DROP_PENDING** — the 87 crop rule names without a registered modern item stay deferred; Crops 23 external-mod

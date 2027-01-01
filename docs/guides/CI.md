@@ -2,28 +2,31 @@
 
 The GitHub Actions workflow in `.github/workflows/ci.yml` protects the modern
 build baseline. The fast lane runs on every pull request (`pull_request`, no
-path filter: the workflow always triggers so `CI required` is always created)
-and on manual `workflow_dispatch`. A
-third job, `required` (`CI required`), aggregates **only** the fast lane into
-the single status check required by the default-branch governance ruleset
-([`../github-settings.md`](../github-settings.md)). The full build stays
-manual. The wrapper JAR is pinned and verified by SHA256 instead of Gradle's
-automatic wrapper validation.
+path filter: the workflow always triggers so `CI required` is always created),
+on pushes to package/sub-task branches under `agent/**`, and on manual
+`workflow_dispatch`. A third job, `required` (`CI required`), aggregates
+**only** the fast lane into the single status check required by the
+default-branch governance ruleset ([`../github-settings.md`](../github-settings.md)).
+The full build stays manual. The wrapper JAR is pinned and verified by SHA256
+instead of Gradle's automatic wrapper validation.
 
 ## Jobs
 
 | Job | Name | Trigger | Scope |
 | --- | --- | --- | --- |
-| `fast` | L1 fast lane / pure Java | `pull_request`, `workflow_dispatch` | governance snapshot/application tests, docs link check (including migration-map targets and per-directory READMEs), core architecture guard and domain tests, migration/localization tool tests |
+| `fast` | L1 fast lane / pure Java | `pull_request`, `push` to `agent/**`, `workflow_dispatch` | governance snapshot/application tests, docs link check (including migration-map targets and per-directory READMEs), core architecture guard and domain tests, migration/localization tool tests |
 | `required` | CI required | always, `needs: [fast]` | fails unless the fast lane result is `success`; this alone is the merge gate |
 | `build` | Java 21 / Gradle | `workflow_dispatch` only (manual, not required) | full `./gradlew build :migration-tools:verifyGeneratedArtifacts`, repository attribute and worldgen audit driver checks, raw JUnit XML artifact |
 
 The `CI required` merge gate covers only the fast lane (a few minutes), not
-the roughly 45-minute full build. Run the full build on demand for release
-validation, generator or dependency changes, and before claiming a complete
-package acceptance; record its result separately. If the policy ever changes,
-update `.github/workflows/ci.yml`, `docs/github-settings.json`,
-`tools/github/` and this guide together.
+the roughly 45-minute full build. Package integration branches under `agent/**`
+run the fast lane on push and on their pull requests as candidate evidence;
+they do not replace the required check against an up-to-date `main` on the
+integration PR. Run the full build on demand for release validation, generator
+or dependency changes, and before claiming a complete package acceptance;
+record its result separately. If the policy ever changes, update
+`.github/workflows/ci.yml`, `docs/github-settings.json`, `tools/github/` and
+this guide together.
 
 Generated artifacts that embed their own location are regenerated together
 with the tools that read them, and they live in the maintained evidence area
@@ -103,8 +106,9 @@ source can support a claim that all legacy-derived checks executed.
 ## Merge gate
 
 Repository merge options disable merge commits and enable squash, rebase,
-auto-merge, update-branch and delete-branch-on-merge. The default branch has
-two rulesets: approvals (one non-author CODEOWNER review, stale-review
+auto-merge and update-branch; automatic branch deletion on merge stays
+disabled so long-lived `agent/**` package branches survive batch PR merges.
+The default branch has two rulesets: approvals (one non-author CODEOWNER review, stale-review
 dismissal, conversation resolution; `OrganizationAdmin` bypass allowed) and
 governance (deletion, non-fast-forward and required status check
 `CI required` with strict up-to-date base; **no bypass**). Exact values, the
