@@ -1880,9 +1880,9 @@ Pinned legacy `gregtech/loaders/c/Loader_Recipes_Crops.java`, `gregapi/load/Load
   against an unprotected survival player (1 base bumble damage) and full insect-hazmat immunity are covered by
   `B06BumbleMachineGameTests.queenStingsUnprotectedSurvivalPlayerOnTopClick` / `fullInsectHazmatPreventsQueenSting` (#1281, main `8091715f7`).
   Hive worldgen placement from `WorldgenHives`: `placePocket` stocks a cave-species hive inside a 5-opaque-neighbor
-  enclosed pocket and rejects open or liquid pockets without changing the host block, while `placeEnd` scans from y=16
-  for the first enclosed end-stone pocket and stocks the End species; covered on a real ServerLevel by
-  `B06BumbleHiveWorldgenGameTests` (#1283, pending merge).
+  enclosed pocket and rejects open or liquid pockets without changing the host block, `placeCavePass` scans the
+  Overworld y=8..27 cave column, and `placeEnd` scans from y=16 for the first enclosed end-stone pocket and stocks
+  the End species; covered on a real ServerLevel by `B06BumbleHiveWorldgenGameTests` (#1283, pending merge).
 - **KEEP_LOGIC** — hive day/night genes read `getSkyDarken() < 4` (#1245), matching legacy `World.isDaytime()`
   (fixed-time End stays day-active, Nether night-active) rather than modern `Level.isDay()`.
 - **DROP_PENDING** — the 87 crop rule names without a registered modern item stay deferred; Crops 23 external-mod
