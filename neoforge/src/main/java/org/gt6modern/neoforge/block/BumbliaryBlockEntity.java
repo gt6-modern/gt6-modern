@@ -86,6 +86,7 @@ public final class BumbliaryBlockEntity extends BlockEntity implements MenuProvi
                 case 5 -> state.life() > 0 ? 1 : 0;
                 case 6 -> state.life() > 0 || state.breedingCountDown() < 1200 ? 1 : 0;
                 case 7 -> state.offSpring().size();
+                case 8 -> advanced ? 1 : 0;
                 default -> throw new IndexOutOfBoundsException("Bumbliary data index: " + index);
             };
         }

@@ -4403,3 +4403,13 @@ No file is added, copied or modified by this stage. The decoration blocks `peat`
 | clay_red.png | iconsets/CLAY_RED.png | | | SHA-256 D7E398F3050B93678554AA39B66DC0ADEDF42B3C48CE69F7A63953CA4E027435 | P12-H02/E04 import; B10 D212 consumer |
 - `prismarine_dark` / `prismarine_light` and the other decor placeholders are not covered: no imported
   iconset exists for them.
+
+## B06 bee machine GUI backgrounds (2027-01-01)
+
+Pinned upstream: `GregTech6/gregtech6@3703e40308c8c030763fd6297dea8b210d2a77b1`. The three 256×256 GUI images were inspected as non-logo art (stone/comb panels, slots, tank and progress graphics without the GregTech logo) and copied byte-for-byte under the pinned `LICENSE.assets` default CC0 1.0 terms; only the resource paths were normalized to lowercase. They back the Bumblelyzer screen and the basic/advanced Bumbliary screens (`BumblelyzerScreen`, `BumbliaryScreen`); actual client visual capture remains owed.
+
+| Modern path under `neoforge/src/main/resources/assets/gt6modern/` | Legacy path under `src/main/resources/assets/gregtech/` | Bytes | SHA-256 |
+| --- | --- | ---: | --- |
+| `textures/gui/machines/bumblelyzer.png` | `textures/gui/machines/Bumblelyzer.png` | 2535 | `77eb6ee6a044e2bb4f1a958a74b57ffc4c03ac263b616ee9cf8f18f1711e653c` |
+| `textures/gui/machines/bumbliary.png` | `textures/gui/machines/Bumbliary.png` | 2073 | `16e7d4156a0e2fd74240120b479136f0c6db8c757f68f3900df08e2ac2f3a4c3` |
+| `textures/gui/machines/bumbliary_advanced.png` | `textures/gui/machines/BumbliaryAdvanced.png` | 12214 | `298d5d298dc2b5d46cc2865a81342276c2d66c3a12935f811d8d443451fb7f14` |

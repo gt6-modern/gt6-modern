@@ -27,7 +27,7 @@ import org.gt6modern.neoforge.registration.Gt6Menus;
  */
 public final class BumbliaryMenu extends AbstractContainerMenu {
     static final int MACHINE_SLOT_COUNT = BumbliaryInventoryBridge.SLOT_COUNT;
-    static final int DATA_COUNT = 8;
+    static final int DATA_COUNT = 9;
 
     private final boolean scoop;
     private final ContainerLevelAccess access;
@@ -141,6 +141,11 @@ public final class BumbliaryMenu extends AbstractContainerMenu {
 
     public int offspringCount() {
         return data.get(7);
+    }
+
+    /** Legacy basic and advanced Bumbliaries use different GUI backgrounds. */
+    public boolean advanced() {
+        return data.get(8) != 0;
     }
 
     private boolean canPlace(int machineSlot, ItemStack stack) {

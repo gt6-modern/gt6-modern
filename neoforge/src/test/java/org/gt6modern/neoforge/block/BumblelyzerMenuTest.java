@@ -76,4 +76,19 @@ class BumblelyzerMenuTest {
         assertFalse(plateSlot.mayPlace(new ItemStack(Items.COBBLESTONE)));
         assertFalse(outputSlot.mayPlace(bee()));
     }
+
+    @Test
+    void slotsAlignWithLegacyGuiBackground() {
+        BumblelyzerMenu menu = menu(new ItemStackHandler(BumblelyzerBlockEntity.SLOT_COUNT));
+        assertEquals(35, menu.slots.get(BumblelyzerMenu.SLOT_BEE).x);
+        assertEquals(25, menu.slots.get(BumblelyzerMenu.SLOT_BEE).y);
+        assertEquals(53, menu.slots.get(BumblelyzerMenu.SLOT_PLATE).x);
+        assertEquals(25, menu.slots.get(BumblelyzerMenu.SLOT_PLATE).y);
+        assertEquals(107, menu.slots.get(BumblelyzerMenu.SLOT_OUTPUT).x);
+        assertEquals(25, menu.slots.get(BumblelyzerMenu.SLOT_OUTPUT).y);
+        assertEquals(8, menu.slots.get(3).x);
+        assertEquals(84, menu.slots.get(3).y);
+        assertEquals(8, menu.slots.get(30).x);
+        assertEquals(142, menu.slots.get(30).y);
+    }
 }
