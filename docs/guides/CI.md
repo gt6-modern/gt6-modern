@@ -106,8 +106,9 @@ source can support a claim that all legacy-derived checks executed.
 ## Merge gate
 
 Repository merge options disable merge commits and enable squash, rebase,
-auto-merge, update-branch and delete-branch-on-merge. The default branch has
-two rulesets: approvals (one non-author CODEOWNER review, stale-review
+auto-merge and update-branch; automatic branch deletion on merge stays
+disabled so long-lived `agent/**` package branches survive batch PR merges.
+The default branch has two rulesets: approvals (one non-author CODEOWNER review, stale-review
 dismissal, conversation resolution; `OrganizationAdmin` bypass allowed) and
 governance (deletion, non-fast-forward and required status check
 `CI required` with strict up-to-date base; **no bypass**). Exact values, the

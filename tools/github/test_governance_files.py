@@ -74,6 +74,14 @@ class GovernanceFilesTest(unittest.TestCase):
         self.assertIn("tools/github", fast)
         self.assertIn("if: github.event_name == 'workflow_dispatch'", build)
 
+    def test_ci_concurrency_separates_events_but_cancels_same_event(self):
+        text = (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
+        self.assertIn(
+            "group: ci-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}",
+            text,
+        )
+        self.assertIn("cancel-in-progress: true", text)
+
     def test_governance_docs_mention_two_rulesets(self):
         text = (ROOT / "GOVERNANCE.md").read_text(encoding="utf-8")
         self.assertIn("two separate rulesets", text)

@@ -52,7 +52,8 @@ the governance ruleset stays free of bypass actors and contains no
 [`.github/workflows/ci.yml`](../.github/workflows/ci.yml): it needs only the
 `fast` lane, runs even when that dependency failed (`if: always()`), and exits
 non-zero unless every dependency result is `success`. `fast` runs on
-`pull_request` and `workflow_dispatch`. The full `build` job (`Java 21 /
+`pull_request`, on `push` to package/sub-task branches under `agent/**`, and on
+`workflow_dispatch`. The full `build` job (`Java 21 /
 Gradle`, about 45 minutes) stays manual via `workflow_dispatch` and is **not**
 part of `CI required`, so the merge gate stays fast and predictable; run it on
 demand for release validation or full-build changes. All external actions are

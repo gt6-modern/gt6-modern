@@ -82,7 +82,7 @@
 项目任务采用 `docs/plans/PROJECT-DELIVERY-2026-10-03.md` 的现行包集合（B00–B16、B19；B17–B18 预留），实时状态只在 CLAIMS 顶部看板更新。历史 T/P12 编号、文件/key/账本分片只能作为来源或包内检查点。
 
 - `ACTIVE` 实现包不设全仓数量硬上限，每包一个 owner；认领须满足依赖、精确写入范围和共享文件冲突约束，同域 Issue、测试和协作者不能另立重复认领。
-- 每包一条长驻集成分支（`agent/<owner>/<Bxx-name>`）：包内短分支/工作树合回包分支；包分支定期同步 main，squash/rebase 合并后立即回灌。push 到 `agent/**` 运行 fast CI lane，main 集成 PR 仍须通过基于最新 main 的 `CI required`；包分支 CI 只是候选证据。
+- 每包一条长驻集成分支（`agent/<owner>/<Bxx-name>`）：包内短分支/工作树合回包分支；包分支定期同步 main，squash/rebase 合并后立即回灌并保留包分支（`delete_branch_on_merge=false`）。push 到 `agent/**` 运行 fast CI lane，main 集成 PR 仍须通过基于最新 main 的 `CI required`；包分支 CI 只是候选证据。
 - 当前可领范围以 CLAIMS 实时看板的 `OPEN` 行为准；`GATED` 行记录对应前置的已合并证据后再解锁，已完成包不得重新认领，不根据旧计划开工。
 - 已完成包不重新认领、不改回 `ACTIVE`；B11 阶段一确认需移交的实施项，须经计划变更或 Owner 明确批准并按 CLAIMS 规则 8 登记独立有界修复窗口（目标包 window 追加窗口节并记录精确写入范围；看板保留 `COMPLETE_ON_MAIN`，保留窗口链接及必要状态信息：窗口 owner、base SHA、复验范围及对 B11 前置状态的影响；不内联路径清单）。窗口按任务分支、PR 与独立审查运行，仅限登记范围，完成后追加证据并关闭；未确认的移交项不得视为已实施或已验收，B13 消费最终结果。
 - 代码在包的长驻集成分支集成；共享接口、注册入口和生成器按已声明的唯一写入者尽早合入 main，其他包从 main 同步消费，不直接依赖其他包分支，不用旧整份文件覆盖他人新提交。

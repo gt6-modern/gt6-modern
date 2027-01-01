@@ -139,7 +139,9 @@ Examples:
   worktrees merge back into that branch. The package branch is an integration
   branch, not the delivery baseline: `main` remains the only accepted truth.
   Sync `main` into the package branch regularly, and after every squash/rebase
-  merge re-sync it before continuing. Integrate into `main` **only via pull
+  merge re-sync it before continuing. Automatic deletion on merge must remain
+  disabled so merging a batch PR never deletes the package branch; retire the
+  branch manually after the package closes. Integrate into `main` **only via pull
   request**, with **at least one independent review** (self-review does not
   count); open one batch PR per registered batch. Package-branch pushes run the
   fast CI lane; main integration still requires the required checks against an
