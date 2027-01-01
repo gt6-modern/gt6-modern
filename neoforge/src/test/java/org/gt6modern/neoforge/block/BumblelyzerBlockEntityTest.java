@@ -688,6 +688,8 @@ class BumblelyzerBlockEntityTest {
         low.tickMachine(null);
         assertEquals(1, low.inventory().getStackInSlot(BumblelyzerBlockEntity.SLOT_BEE).getCount(),
             "below NBT_INPUT/2 the job must not start");
+        assertEquals(1, low.inventory().getStackInSlot(BumblelyzerBlockEntity.SLOT_PLATE).getCount());
+        assertEquals(1000, low.tank().getFluidInTank(0).getAmount());
         assertEquals(BumblelyzerVisualState.IDLE, low.visualState());
 
         BumblelyzerBlockEntity ready = analyzer(2);
