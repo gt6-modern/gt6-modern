@@ -1574,7 +1574,7 @@ Actual supplied Motor10021–25 with real independent signed Mixer20181–84/84 
 ## B06 树木农业食物与蜂类 — 产品阶段证据（2026-12-31）
 
 Stage evidence: [B06-P1-P2-PRODUCT-2026-12-31.md](../evidence/reports/B06-P1-P2-PRODUCT-2026-12-31.md). Bounded claims for
-merged product-stage PRs through main `ca1aa870a` (#1243, #1245, #1261, #1263, #1265); wslc container compile + focused tests
+merged product-stage PRs through main `01ffff97f` (#1243, #1245, #1261, #1263, #1265, #1268); wslc container compile + focused tests
 and the `:neoforge:runData` output alignment were added, while B06 remains ACTIVE and full test/build plus
 client/GameTest verification are owed.
 
@@ -1589,8 +1589,9 @@ client/GameTest verification are owed.
 | Bumblelyzer sided item/tank/energy access (facing-relative), input slot identity gate, rotation refresh; hive day/night sky-darken semantics | #1243 (`6571c19cf`), #1245 (`4a42127d9`), container `:neoforge:compileJava` + `BumblelyzerBlockEntityTest` / `BumbleHiveFeatureTest` | PASS bounded (unit + container compile; client visuals not run) |
 | Bumblelyzer parallel 64 batch (legacy NBT_PARALLEL=64, voltage/resource/output-room caps, 16×copies per tick with unchanged duration, batch persistence, corrupt-pending fail-closed) | #1261 (`67eb6b1bc`), container `:core:test :neoforge:test --tests "*Bumblelyzer*"` (Logic 5 / Runtime 9 / BlockEntity 21 / Adapter 6) | PASS bounded (unit + container compile; client visuals not run) |
 | Bumblelyzer GUI bee slot keeps full 64 stack for legacy parallel batching (plate/output gates unchanged) | #1265 (`ca1aa870a`), container `:neoforge:test --tests "*Bumblelyzer*"` (BlockEntity 21 / Menu 2 / Adapter 6) | PASS bounded (unit + container compile; client visuals not run) |
+| Bumbliary / Bumblelyzer menu ContainerData sync and screen state readouts (DATA_COUNT=8, server-authoritative BE data with no-op set, client SimpleContainerData mirror, 14 new en_us/zh_cn GUI keys, coverage 16111) | #1268 (`01ffff97f`), container `:neoforge:runData` (written 3) + focused `:neoforge:test` (9 suites / 87 tests incl. BlockEntity, Menu, TranslationSplitGovernanceTest, GeneratedStarterResourcesTest) | PASS bounded (unit + container compile + datagen; GUI textures/client visuals not run) |
 | Generated tree matches datagen output (`:neoforge:runData` diff resolved; language catalog trailing-newline fix) | #1263 (`2759f6a58`), container `:neoforge:runData` (written 51,018; only two lang files differed and were fixed) + `TranslationSplitGovernanceTest`(5) / `GeneratedStarterResourcesTest`(28) | PASS bounded (generated tree verified; full test/build and client/GameTest still owed) |
-| G1 duplicate potion recipe IDs, ledger/resolutions terminal states, Food 20 / FL.Poison 4 / Crops 23 deferred, advanced 20 vs 36 layout, #485, Bumblelyzer tiers 2-5, UI state sync/screens, GameTest | See report §5-§6 | NOT CLAIMED (Owner/B00/B02/B10 decisions or blocked) |
+| G1 duplicate potion recipe IDs, ledger/resolutions terminal states, Food 20 / FL.Poison 4 / Crops 23 deferred, advanced 20 vs 36 layout, #485, Bumblelyzer tiers 2-5, GUI textures/client visual verification, GameTest | See report §5-§6 | NOT CLAIMED (Owner/B00/B02/B10 decisions or blocked) |
 
 ### B02 LV20341 actual single-ingredient paper powered dynamic output
 
