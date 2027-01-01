@@ -80,6 +80,7 @@ public final class BasicProcessingMachineRuntime {
     private final IntUnaryOperator chanceRoll;
     private final BasicProcessingInventory inventory;
     private final ItemStackHandler lvAutocrafterPaper;
+    private final boolean lvAutocrafterPaperProcessing;
     private HolderLookup.Provider lvAutocrafterRegistries;
     private final BasicProcessingFluidStorage fluids;
     private final int cannerInputBase;
@@ -147,7 +148,9 @@ public final class BasicProcessingMachineRuntime {
             && entry.legacyClass().equals("MultiTileEntityBasicMachineElectric")
             && config.recipeMapId().equals(AUTOCRAFTER)
             ? createAutocrafterPaperSlot(changeListener) : null;
-        if (hasLvAutocrafterPaperSlot()) {
+        lvAutocrafterPaperProcessing = hasLvAutocrafterPaperSlot()
+            && entry.legacyId() == FIRST_ELECTRIC_AUTOCRAFTER_ID;
+        if (supportsLvAutocrafterPaperProcessing()) {
             inventory.bindLvAutocrafterAdmission(BasicProcessingMachineRuntime::ordinaryAutocrafterItem,
                 this::matchesLvAutocrafterPaper);
         }
@@ -206,6 +209,11 @@ public final class BasicProcessingMachineRuntime {
     // The source paper slot is a separate, player-only inventory, never a processing ingredient.
     boolean hasLvAutocrafterPaperSlot() {
         return lvAutocrafterPaper != null;
+    }
+
+    // Paper custody is available on all source tiers; dynamic processing remains the verified LV boundary.
+    boolean supportsLvAutocrafterPaperProcessing() {
+        return lvAutocrafterPaperProcessing;
     }
 
     ItemStackHandler lvAutocrafterPaperSlot() {
@@ -307,7 +315,7 @@ public final class BasicProcessingMachineRuntime {
             HolderLookup.Provider registries, Level level) {
         Objects.requireNonNull(recipes);
         Objects.requireNonNull(registries);
-        if (hasLvAutocrafterPaperSlot()) lvAutocrafterRegistries = registries;
+        if (supportsLvAutocrafterPaperProcessing()) lvAutocrafterRegistries = registries;
         inventory.bindUniversalAdmission(stack -> isPhysicalSelector(stack) ? readPhysicalSelector(stack) >= 0
             : universalAdapter.toRecipeInput(stack,registries)
                 .filter(item -> recipes.containsInput(config.recipeMapId(),item)).isPresent());
@@ -351,7 +359,7 @@ public final class BasicProcessingMachineRuntime {
         if(matched.isPresent()) {
             recipe=matched.orElseThrow().recipe();
         } else {
-            if(!hasLvAutocrafterPaperSlot() || level==null || level.isClientSide()) return;
+            if(!supportsLvAutocrafterPaperProcessing() || level==null || level.isClientSide()) return;
             var candidate=LvAutocrafterPaperRecipeResolver.resolve(level,lvAutocrafterPaper.getStackInSlot(0),actualInputs,universalAdapter);
             if(candidate.isEmpty()) return;
             recipe=candidate.orElseThrow().recipe();

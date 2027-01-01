@@ -31,6 +31,8 @@ class B02LvAutocrafterBlueprintAdmissionTest {
             var menu=(BasicProcessingMenu)host.basicProcessingMenuProvider().createMenu(1,inventory,null);
             boolean dedicatedOwner=entry.legacyId()>=20341&&entry.legacyId()<=20345;
             assertEquals(dedicatedOwner,host.basicProcessing().hasLvAutocrafterPaperSlot(),entry.id().toString());
+            assertEquals(entry.legacyId()==20341,host.basicProcessing().supportsLvAutocrafterPaperProcessing(),
+                entry.id().toString());
             assertSame(dedicatedOwner?Gt6Menus.LV_AUTOCRAFTER.get():Gt6Menus.BASIC_PROCESSING.get(),menu.getType());
             assertEquals(dedicatedOwner?76:75,menu.slots.size());
             assertEquals(dedicatedOwner?40:39,menu.playerStart());
@@ -113,6 +115,7 @@ class B02LvAutocrafterBlueprintAdmissionTest {
         for(int id=20342;id<=20345;id++){
             var higher=new BasicProcessingMachineRuntime(MachineCatalog.loadDefault().getByLegacyId(id).getFirst(),()->{});
             assertTrue(higher.hasLvAutocrafterPaperSlot());
+            assertFalse(higher.supportsLvAutocrafterPaperProcessing());
             assertFalse(higher.save(registry).contains(PAPER_KEY));
             assertTrue(higher.lvAutocrafterPaperSlot().insertItem(0,used.copy(),false).isEmpty());
             var saved=higher.save(registry);
