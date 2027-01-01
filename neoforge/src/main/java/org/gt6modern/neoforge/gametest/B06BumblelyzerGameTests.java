@@ -68,6 +68,7 @@ public final class B06BumblelyzerGameTests {
         tick(helper, absolute, analyzer);
         assertVisual(helper, absolute, analyzer, BumblelyzerVisualState.IDLE,
             "an unpowered active run falls back to the static overlay");
+        helper.succeed();
     }
 
     @GameTest(template = TEMPLATE, timeoutTicks = 100)
@@ -104,6 +105,7 @@ public final class B06BumblelyzerGameTests {
         tick(helper, absolute, analyzer);
         assertVisual(helper, absolute, analyzer, BumblelyzerVisualState.RUNNING,
             "energized standby after completion shows overlay_running");
+        helper.succeed();
     }
 
     private static BumblelyzerBlockEntity place(GameTestHelper helper) {
