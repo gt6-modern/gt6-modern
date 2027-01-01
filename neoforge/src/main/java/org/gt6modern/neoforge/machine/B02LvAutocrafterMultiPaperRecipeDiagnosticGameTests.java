@@ -56,7 +56,11 @@ public final class B02LvAutocrafterMultiPaperRecipeDiagnosticGameTests {
     private static final long NEGATIVE_TICKS = 64;
     private static final long POSITIVE_BOUND = 2100;
 
-    private record Pattern(String id, List<ItemStack> ingredients, ItemStack expected, List<Integer> gridSlots) {
+    private record Pattern(String id, List<ItemStack> ingredients, ItemStack expected, List<Integer> gridSlots,
+                           List<ItemStack> remainders) {
+        Pattern(String id, List<ItemStack> ingredients, ItemStack expected, List<Integer> gridSlots) {
+            this(id, ingredients, expected, gridSlots, List.of());
+        }
         Pattern(String id, List<ItemStack> ingredients, ItemStack expected) {
             this(id, ingredients, expected, java.util.stream.IntStream.range(0, ingredients.size())
                 .map(i -> i * 3).boxed().toList());
@@ -128,6 +132,18 @@ public final class B02LvAutocrafterMultiPaperRecipeDiagnosticGameTests {
     public void lvAutocrafter20341NineSlimeBlock(GameTestHelper h) {
         exercise(h, new Pattern("minecraft:slime_block", copies(Items.SLIME_BALL, SOURCE_GRID_SIZE),
             new ItemStack(Items.SLIME_BLOCK), List.of(0, 1, 2, 3, 4, 5, 6, 7, 8)));
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 2900)
+    public void lvAutocrafter20341CakeContainerRemainders(GameTestHelper h) {
+        var ingredients = List.of(new ItemStack(Items.MILK_BUCKET), new ItemStack(Items.MILK_BUCKET),
+            new ItemStack(Items.MILK_BUCKET), new ItemStack(Items.SUGAR), new ItemStack(Items.EGG),
+            new ItemStack(Items.SUGAR), new ItemStack(Items.WHEAT), new ItemStack(Items.WHEAT),
+            new ItemStack(Items.WHEAT));
+        var remainders = new ArrayList<ItemStack>(Collections.nCopies(SOURCE_GRID_SIZE, ItemStack.EMPTY));
+        for (int i = 0; i < 3; i++) remainders.set(i, new ItemStack(Items.BUCKET));
+        exercise(h, new Pattern("minecraft:cake", ingredients, new ItemStack(Items.CAKE),
+            java.util.stream.IntStream.range(0, SOURCE_GRID_SIZE).boxed().toList(), List.copyOf(remainders)));
     }
 
     private static List<ItemStack> copies(net.minecraft.world.item.Item item, int count) {
@@ -243,16 +259,20 @@ public final class B02LvAutocrafterMultiPaperRecipeDiagnosticGameTests {
                     long retained = runtime.energyBuffer().storedUnits();
                     long used = observed.paid - retained;
                     boolean unchanged = inputsMatch(observed.menu, pattern, pattern.ingredients().size());
-                    int slot = outputSlot(observed.menu, observed.source.output());
+                    boolean exactOutput = exactOutputs(observed.menu, observed.source.output(), pattern.remainders());
                     String verdict;
                     if (!observed.boundary.isEmpty()) verdict = "PAYMENT_OR_PAPER_BOUNDARY";
                     else if (observed.staticRoute) verdict = "EXISTING_STATIC_ROUTE_OBSERVED";
                     else if (!observed.active && used == 0 && unchanged && outputsEmpty(observed.menu))
                         verdict = "DYNAMIC_MULTI_RECIPE_SOURCE_RED";
-                    else if (observed.active && slot >= 0 && inputsEmpty(observed.menu) && used == BUDGET
+                    else if (observed.active && exactOutput && inputsEmpty(observed.menu) && used == BUDGET
                         && observed.duration == 1024 && observed.rate == 16) {
-                        var actual = take(actor, observed.menu, slot, observed.source.output());
-                        put(actor, observed.menu, emptyPlayerSlot(observed.menu), actual);
+                        recoverOutputs(actor, observed.menu);
+                        if (!pattern.remainders().isEmpty()) {
+                            System.out.println(MARKER + "_REMAINDERS recipe=" + pattern.id()
+                                + " actualRecovered=" + pattern.remainders().stream().filter(x -> !x.isEmpty()).count()
+                                + " exactOutput=true result=PASS");
+                        }
                         verdict = "OUTPUT_RECOVERED";
                     } else verdict = "PARTIAL_PAYMENT_OR_OUTPUT_BOUNDARY";
                     System.out.println(MARKER + "_OBSERVED recipe=" + pattern.id() + " paid=" + observed.paid
@@ -300,7 +320,7 @@ public final class B02LvAutocrafterMultiPaperRecipeDiagnosticGameTests {
         var nativeRecipe = holder.orElseThrow().value();
         check(holder.orElseThrow().id().equals(ResourceLocation.parse(pattern.id()))
             && (nativeRecipe.getClass() == ShapedRecipe.class || nativeRecipe.getClass() == ShapelessRecipe.class)
-            && nativeRecipe.getRemainingItems(input).stream().allMatch(ItemStack::isEmpty)
+            && matchNativeRemainders(nativeRecipe.getRemainingItems(input), pattern.remainders())
             && ItemStack.matches(pattern.expected(), nativeRecipe.assemble(input, level.registryAccess())),
             "COVERAGE_BLOCKED", pattern.id() + " actual native match differs: " + holder.orElseThrow().id());
         var menu = openTable(h, actor, pos, Direction.UP);
@@ -346,8 +366,14 @@ public final class B02LvAutocrafterMultiPaperRecipeDiagnosticGameTests {
         check(ItemStack.matches(expected, menu.getCarried()) && ItemStack.matches(encoded,
             menu.getSlot(TABLE_PAPER_SLOT).getItem()), "SOURCE_PAYMENT_BOUNDARY", "source paid result and paper");
         for (int i = 0; i < pattern.ingredients().size(); i++)
-            check(table.inventory().getStackInSlot(SOURCE_STORAGE_START + i).isEmpty(),
-                "SOURCE_PAYMENT_BOUNDARY", "exact independently paid storage item " + i);
+            check(ItemStack.matches(pattern.remainders().isEmpty() ? ItemStack.EMPTY
+                    : pattern.remainders().get(i), table.inventory().getStackInSlot(SOURCE_STORAGE_START + i)),
+                "SOURCE_PAYMENT_BOUNDARY", "exact independently paid storage item or remainder " + i);
+        if (!pattern.remainders().isEmpty()) {
+            System.out.println(MARKER + "_TABLE_REMAINDERS recipe=" + pattern.id()
+                + " actualRecovered=" + pattern.remainders().stream().filter(x -> !x.isEmpty()).count()
+                + " result=PASS");
+        }
         var actualOutput = menu.getCarried();
         menu.setCarried(ItemStack.EMPTY);
         put(actor, menu, emptyTablePlayerSlot(menu), actualOutput);
@@ -407,15 +433,40 @@ public final class B02LvAutocrafterMultiPaperRecipeDiagnosticGameTests {
         return true;
     }
 
-    private static int outputSlot(BasicProcessingMenu menu, ItemStack expected) {
-        int found = -1;
+    private static boolean matchNativeRemainders(List<ItemStack> actual, List<ItemStack> expected) {
+        if (expected.isEmpty()) return actual.stream().allMatch(ItemStack::isEmpty);
+        if (actual.size() != expected.size()) return false;
+        for (int i = 0; i < actual.size(); i++) {
+            if (!ItemStack.matches(actual.get(i), expected.get(i))) return false;
+        }
+        return true;
+    }
+
+    private static boolean exactOutputs(BasicProcessingMenu menu, ItemStack output, List<ItemStack> remainders) {
+        var expected = new ArrayList<ItemStack>();
+        expected.add(output.copy());
+        remainders.stream().filter(stack -> !stack.isEmpty()).map(ItemStack::copy).forEach(expected::add);
         for (int i = OUTPUT_START; i < OUTPUT_END; i++) {
             var actual = menu.getSlot(i).getItem();
             if (actual.isEmpty()) continue;
-            if (found != -1 || !ItemStack.matches(expected, actual)) return -1;
-            found = i;
+            int remaining = actual.getCount();
+            for (var wanted : expected) {
+                if (remaining == 0) break;
+                if (wanted.isEmpty() || !ItemStack.isSameItemSameComponents(wanted, actual)) continue;
+                int count = Math.min(remaining, wanted.getCount());
+                remaining -= count;
+                wanted.shrink(count);
+            }
+            if (remaining != 0) return false;
         }
-        return found;
+        return expected.stream().allMatch(ItemStack::isEmpty);
+    }
+
+    private static void recoverOutputs(ServerPlayer actor, BasicProcessingMenu menu) {
+        for (int i = OUTPUT_START; i < OUTPUT_END; i++) {
+            var actual = menu.getSlot(i).getItem().copy();
+            if (!actual.isEmpty()) put(actor, menu, emptyPlayerSlot(menu), take(actor, menu, i, actual));
+        }
     }
 
     private static void check(boolean condition, String result, String detail) {

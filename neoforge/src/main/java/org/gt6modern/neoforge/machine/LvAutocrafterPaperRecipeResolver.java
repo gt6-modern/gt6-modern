@@ -151,19 +151,55 @@ final class LvAutocrafterPaperRecipeResolver {
         var nativeRecipe = holder.orElseThrow().value();
         if (nativeRecipe.getClass() != ShapedRecipe.class && nativeRecipe.getClass() != ShapelessRecipe.class)
             return Optional.empty();
-        if (nativeRecipe.getRemainingItems(input).stream().anyMatch(s -> !s.isEmpty())) return Optional.empty();
-        var result = nativeRecipe.assemble(input, registries);
-        var output = adapter.toRecipeInput(result, registries);
-        if (output.isEmpty() || !ItemStack.matches(result, adapter.toMinecraftOutput(output.orElseThrow(), registries)))
-            return Optional.empty();
+        var outputs = nativeOutputs(input.items(), nativeRecipe.getRemainingItems(input),
+            nativeRecipe.assemble(input, registries), registries, adapter);
+        if (outputs.isEmpty()) return Optional.empty();
+        var actualOutputs = outputs.orElseThrow();
         var id = holder.orElseThrow().id();
         var recipe = new UniversalProcessingRecipe(
             RecipeId.gt6Modern("dynamic_autocrafter/" + id.getNamespace() + "/" + id.getPath()),
             RecipeMapId.gt6Modern("autocrafter"), physical.orElseThrow(),
-            List.of(output.orElseThrow()), List.of(org.gt6modern.core.recipe.ProcessingRecipe.MAX_CHANCE_BASIS_POINTS),
+            actualOutputs, java.util.Collections.nCopies(actualOutputs.size(),
+                org.gt6modern.core.recipe.ProcessingRecipe.MAX_CHANCE_BASIS_POINTS),
             List.of(), List.of(), SOURCE_DURATION_TICKS,
             new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, SOURCE_ENERGY_PER_TICK), 0, RecipeFlags.LEGACY_DEFAULTS);
         return Optional.of(new Candidate(recipe, exact));
+    }
+
+    /**
+     * Native standard crafting may return one distinct ordinary container per paid cell (legacy L109–124).
+     * Encode those exact results as deterministic outputs; physical ingredients do not request the generic
+     * returnContainer path, so the shared output preflight and pending publication handle them exactly once.
+     */
+    static Optional<List<RecipeItemStack>> nativeOutputs(List<ItemStack> input, List<ItemStack> remaining,
+            ItemStack result, HolderLookup.Provider registries, ItemStackRecipeAdapter adapter) {
+        if (input.size() != remaining.size()) return Optional.empty();
+        var outputs = new ArrayList<RecipeItemStack>(1 + MAX_TEMPLATE_OCCUPANCY);
+        var primary = exactNativeOutput(result, registries, adapter);
+        if (primary.isEmpty()) return Optional.empty();
+        outputs.add(primary.orElseThrow());
+        for (int i = 0; i < remaining.size(); i++) {
+            var source = input.get(i);
+            var nativeRemainder = remaining.get(i);
+            if (nativeRemainder.isEmpty()) continue;
+            // 只接受已消耗的单个普通容器，不接管工具耐久、催化剂或专用配方行为。
+            if (source.isEmpty() || source.getCount() != 1 || source.getMaxDamage() != 0
+                || nativeRemainder.getCount() != 1 || nativeRemainder.getMaxDamage() != 0
+                || source.is(nativeRemainder.getItem())
+                || !ItemStack.matches(source.getCraftingRemainingItem(), nativeRemainder)) return Optional.empty();
+            var encoded = exactNativeOutput(nativeRemainder, registries, adapter);
+            if (encoded.isEmpty()) return Optional.empty();
+            outputs.add(encoded.orElseThrow());
+        }
+        return Optional.of(List.copyOf(outputs));
+    }
+
+    private static Optional<RecipeItemStack> exactNativeOutput(ItemStack stack, HolderLookup.Provider registries,
+            ItemStackRecipeAdapter adapter) {
+        var encoded = adapter.toRecipeInput(stack, registries);
+        if (encoded.isEmpty() || !ItemStack.matches(stack, adapter.toMinecraftOutput(encoded.orElseThrow(), registries)))
+            return Optional.empty();
+        return encoded;
     }
 
     static List<RecipeItemStack> exactInputs(List<ItemStack> planned, List<ItemStack> owned,
