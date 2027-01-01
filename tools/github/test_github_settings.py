@@ -22,8 +22,9 @@ class GitHubSettingsTest(unittest.TestCase):
         self.assertEqual("main", repo["default_branch"])
         self.assertFalse(repo["allow_merge_commit"])
         for key in ["allow_squash_merge", "allow_rebase_merge", "allow_auto_merge",
-                    "allow_update_branch", "delete_branch_on_merge"]:
+                    "allow_update_branch"]:
             self.assertTrue(repo[key], key)
+        self.assertIs(repo["delete_branch_on_merge"], False)
         for key in ["secret_scanning", "secret_scanning_push_protection", "dependabot_security_updates"]:
             self.assertEqual("enabled", repo["security_and_analysis"][key]["status"], key)
         self.assertTrue(self.data["private_vulnerability_reporting"]["enabled"])
