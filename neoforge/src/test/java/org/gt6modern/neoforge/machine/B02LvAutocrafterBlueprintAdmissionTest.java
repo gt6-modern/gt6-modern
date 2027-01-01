@@ -31,6 +31,7 @@ class B02LvAutocrafterBlueprintAdmissionTest {
             var menu=(BasicProcessingMenu)host.basicProcessingMenuProvider().createMenu(1,inventory,null);
             boolean dedicatedOwner=entry.legacyId()>=20341&&entry.legacyId()<=20345;
             assertEquals(dedicatedOwner,host.basicProcessing().hasLvAutocrafterPaperSlot(),entry.id().toString());
+            assertEquals(dedicatedOwner,host.basicProcessing().supportsAutocrafterPaperProcessing(),entry.id().toString());
             assertEquals(entry.legacyId()==20341,host.basicProcessing().supportsLvAutocrafterPaperProcessing(),
                 entry.id().toString());
             assertSame(dedicatedOwner?Gt6Menus.LV_AUTOCRAFTER.get():Gt6Menus.BASIC_PROCESSING.get(),menu.getType());
@@ -149,6 +150,20 @@ class B02LvAutocrafterBlueprintAdmissionTest {
             }
             assertFalse(inventory.isItemValid(9, oak));
             assertFalse(runtime.supportsLvAutocrafterPaperProcessing());
+            assertTrue(runtime.supportsAutocrafterPaperProcessing());
+        }
+    }
+
+    @Test void minimumRateWorkFollowsPinnedFiveTierOverclockBoundary() {
+        long[] rates = {16, 64, 256, 1024, 4096};
+        long[] durations = {1024, 512, 256, 128, 64};
+        for (int i = 0; i < rates.length; i++) {
+            var runtime = new BasicProcessingMachineRuntime(MachineCatalog.loadDefault()
+                .getByLegacyId(20341 + i).getFirst(), () -> {});
+            var work = LvAutocrafterPaperRecipeResolver.minimumRateWork(runtime.config());
+            assertEquals(rates[i], work.rate());
+            assertEquals(durations[i], work.durationTicks());
+            assertEquals(16384L << i, Math.multiplyExact(work.rate(), work.durationTicks()));
         }
     }
 

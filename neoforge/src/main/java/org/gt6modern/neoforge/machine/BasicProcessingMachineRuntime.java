@@ -154,7 +154,7 @@ public final class BasicProcessingMachineRuntime {
             inventory.bindLvAutocrafterAdmission(BasicProcessingMachineRuntime::ordinaryAutocrafterItem,
                 this::matchesLvAutocrafterPaper);
         } else if (hasLvAutocrafterPaperSlot()) {
-            // Ordinary GUI custody is independent of the still LV-only dynamic executor.
+            // Higher-tier ordinary GUI custody does not change the external admission predicate.
             inventory.bindAutocrafterGuiAdmission(BasicProcessingMachineRuntime::ordinaryAutocrafterItem);
         }
         cannerInputBase = isCannerFluidBoundary(entry) ? Math.toIntExact(entry.tankCapacity()) : 0;
@@ -214,9 +214,13 @@ public final class BasicProcessingMachineRuntime {
         return lvAutocrafterPaper != null;
     }
 
-    // Paper custody is available on all source tiers; dynamic processing remains the verified LV boundary.
+    // LV retains its already verified external paper-matching admission and full template resolver.
     boolean supportsLvAutocrafterPaperProcessing() {
         return lvAutocrafterPaperProcessing;
+    }
+
+    boolean supportsAutocrafterPaperProcessing() {
+        return hasLvAutocrafterPaperSlot();
     }
 
     ItemStackHandler lvAutocrafterPaperSlot() {
@@ -362,8 +366,9 @@ public final class BasicProcessingMachineRuntime {
         if(matched.isPresent()) {
             recipe=matched.orElseThrow().recipe();
         } else {
-            if(!supportsLvAutocrafterPaperProcessing() || level==null || level.isClientSide()) return;
-            var candidate=LvAutocrafterPaperRecipeResolver.resolve(level,lvAutocrafterPaper.getStackInSlot(0),actualInputs,universalAdapter);
+            if(!supportsAutocrafterPaperProcessing() || level==null || level.isClientSide()) return;
+            var candidate=LvAutocrafterPaperRecipeResolver.resolve(level,lvAutocrafterPaper.getStackInSlot(0),actualInputs,
+                universalAdapter,config,!supportsLvAutocrafterPaperProcessing());
             if(candidate.isEmpty()) return;
             recipe=candidate.orElseThrow().recipe();
             items=candidate.orElseThrow().exactInputs();
