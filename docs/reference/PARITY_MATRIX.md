@@ -1655,3 +1655,7 @@ Acquisition PASS five exact large 10091–10095, real 41 lawful payments and 40 
 ### B02 electric Autocrafter 20342–20345 genuine held-paper external ordinary UP admission
 
 **PASS bounded** four higher actual matching admissions; absent/wrong/removed negatives, exact single item and paper recovery, zero energy; LV positive. Separate LV/four higher powered positives and four negatives preserved, 14 saved lime, focus159, latest integrated full6,847 with double generation/build/dual CRC. [Actual receipts](../evidence/reports/B02-HIGHER-AUTOCRAFTER-EXTERNAL-ADMISSION-2027-01-02.md). No other ports, higher multi-slot, remainder, full variable timing, or whole B02 claim.
+
+### B03 advanced lithium-cobalt source assembly 14030–14034
+
+**PASS bounded** 17 lawful actual payments, 34 wrong no-debit, 12 paid controls, seven LiCoO2 earned placements including annealed MV and right-shift ULV; exact zero-energy capacity V×64,000, 53 distinct saved native green, focus121. Full 6,848/1,364 XML zero F/E/S, forced verifier, generated 51,058 with stable second generation, build46/PXL4,879 and both exact JAR CRC. [Actual receipts](../evidence/reports/B03-LITHIUM-COBALT-BATTERY-SOURCE-2027-01-02.md). No filling chemistry, active charging/discharge or whole B03 claim.
