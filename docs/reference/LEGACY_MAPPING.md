@@ -1876,7 +1876,9 @@ Pinned legacy `gregtech/loaders/c/Loader_Recipes_Crops.java`, `gregapi/load/Load
   without drops, and no side exposes automated item I/O (`getAccessibleSlotsFromSide2 = none`). `B06BumbleHiveGameTests`
   covers all three on a real ServerLevel (#1276, main `26f730ff2`). Bumbliary's legacy `onBlockActivated3` top-only
   interaction and anger cooldown (basic 6000 / advanced 1200) and Bumblelyzer's legacy menu-open/player-break drops plus
-  registered block-entity ticker path are covered by `B06BumbleMachineGameTests` (#1279, pending merge).
+  registered block-entity ticker path are covered by `B06BumbleMachineGameTests` (#1279, main `95fc97c83`). Queen sting
+  against an unprotected survival player (1 base bumble damage) and full insect-hazmat immunity are covered by
+  `B06BumbleMachineGameTests.queenStingsUnprotectedSurvivalPlayerOnTopClick` / `fullInsectHazmatPreventsQueenSting` (#1281, pending merge).
 - **KEEP_LOGIC** — hive day/night genes read `getSkyDarken() < 4` (#1245), matching legacy `World.isDaytime()`
   (fixed-time End stays day-active, Nether night-active) rather than modern `Level.isDay()`.
 - **DROP_PENDING** — the 87 crop rule names without a registered modern item stay deferred; Crops 23 external-mod
