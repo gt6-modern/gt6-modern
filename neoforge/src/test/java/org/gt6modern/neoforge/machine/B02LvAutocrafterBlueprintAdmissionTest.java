@@ -131,6 +131,27 @@ class B02LvAutocrafterBlueprintAdmissionTest {
         assertFalse(other.save(registry).contains(PAPER_KEY));
     }
 
+    @Test void higherOrdinaryGuiAdmissionDoesNotEnableDynamicOrExternalPaperRoute() {
+        for (int id = 20342; id <= 20345; id++) {
+            var runtime = new BasicProcessingMachineRuntime(MachineCatalog.loadDefault().getByLegacyId(id).getFirst(),
+                () -> {});
+            var inventory = runtime.inventory();
+            var oak = new ItemStack(Items.OAK_LOG);
+            inventory.bindUniversalAdmission(stack -> stack.is(Items.IRON_INGOT));
+            for (int slot = 0; slot < 9; slot++) {
+                assertTrue(inventory.isItemValid(slot, oak));
+                assertFalse(inventory.isItemValid(slot, paper(7011)));
+                assertFalse(inventory.isItemValid(slot, paper(7010)));
+                assertFalse(inventory.inputView().isItemValid(slot, oak));
+                assertTrue(ItemStack.matches(oak, inventory.inputView().insertItem(slot, oak.copy(), false)));
+                assertTrue(inventory.getStackInSlot(slot).isEmpty());
+                assertTrue(inventory.inputView().isItemValid(slot, new ItemStack(Items.IRON_INGOT)));
+            }
+            assertFalse(inventory.isItemValid(9, oak));
+            assertFalse(runtime.supportsLvAutocrafterPaperProcessing());
+        }
+    }
+
     private static BasicProcessingMachineRuntime runtime(){
         return new BasicProcessingMachineRuntime(MachineCatalog.loadDefault().getByLegacyId(20341).getFirst(),()->{});
     }

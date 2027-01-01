@@ -153,6 +153,9 @@ public final class BasicProcessingMachineRuntime {
         if (supportsLvAutocrafterPaperProcessing()) {
             inventory.bindLvAutocrafterAdmission(BasicProcessingMachineRuntime::ordinaryAutocrafterItem,
                 this::matchesLvAutocrafterPaper);
+        } else if (hasLvAutocrafterPaperSlot()) {
+            // Ordinary GUI custody is independent of the still LV-only dynamic executor.
+            inventory.bindAutocrafterGuiAdmission(BasicProcessingMachineRuntime::ordinaryAutocrafterItem);
         }
         cannerInputBase = isCannerFluidBoundary(entry) ? Math.toIntExact(entry.tankCapacity()) : 0;
         smelterFluidBoundary = isSmelterFluidBoundary(entry);
