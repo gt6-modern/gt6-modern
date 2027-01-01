@@ -190,6 +190,44 @@ class PortableBatteryItemTest {
         assertEquals(15_997, eu8.storedFor(nearFull), "headroom respected, not overfilled");
     }
 
+    private static final int EMPTY_IV_POWER_CELL = 14600;
+    private static final int FILLED_IV_POWER_CELL = 14601;
+    private static final long IV_PACKET = 8192L;
+    private static final long IV_CAPACITY = 1_024_000_000L;
+
+    @Test
+    void suppliedIvPowerCellUsesExactOneWayWindowAndItsOwnCollapseIdentity() {
+        var filled = cell(FILLED_IV_POWER_CELL);
+        var empty = cell(EMPTY_IV_POWER_CELL);
+        var adapter = PortableBatteryItem.of(filled);
+        var emptyAdapter = PortableBatteryItem.of(empty);
+        assertNotNull(adapter);
+        assertNotNull(emptyAdapter);
+        assertEquals(IV_CAPACITY, adapter.capacity());
+        assertEquals(IV_CAPACITY, adapter.storedFor(filled));
+        assertEquals(0, emptyAdapter.capacity());
+        assertTrue(adapter.canExtract(filled, StarterEnergyTypes.ELECTRICITY, 1));
+        assertTrue(adapter.canExtract(filled, StarterEnergyTypes.ELECTRICITY, IV_PACKET));
+        assertFalse(adapter.canExtract(filled, StarterEnergyTypes.ELECTRICITY, IV_PACKET + 1));
+        assertFalse(adapter.canExtract(filled, StarterEnergyTypes.LIGHT, IV_PACKET));
+        assertFalse(adapter.canExtract(filled.copyWithCount(2), StarterEnergyTypes.ELECTRICITY, IV_PACKET));
+        assertEquals(0, adapter.inject(filled, StarterEnergyTypes.ELECTRICITY, IV_PACKET, IV_PACKET));
+        assertEquals(0, emptyAdapter.extract(empty, StarterEnergyTypes.ELECTRICITY, IV_PACKET, IV_PACKET).units());
+        var partial = adapter.extract(filled, StarterEnergyTypes.ELECTRICITY, IV_PACKET, IV_PACKET);
+        assertEquals(IV_PACKET, partial.units());
+        assertEquals(IV_CAPACITY - IV_PACKET, adapter.storedFor(partial.stack()));
+
+        // 独立单元测试直接定位最后一个包的边界，不冒充生存充电证据。
+        adapter.write(filled, IV_PACKET + 1);
+        filled.set(DataComponents.CUSTOM_NAME, Component.literal("iv-cell"));
+        var collapsed = adapter.extract(filled, StarterEnergyTypes.ELECTRICITY, IV_PACKET, IV_PACKET);
+        assertEquals(IV_PACKET, collapsed.units());
+        assertSame(blockItemFor(EMPTY_IV_POWER_CELL), collapsed.stack().getItem());
+        assertEquals(Component.literal("iv-cell"), collapsed.stack().get(DataComponents.CUSTOM_NAME));
+        assertEquals(0, energyOf(collapsed.stack()).stored());
+        assertEquals(0, energyOf(collapsed.stack()).capacity());
+    }
+
     // ------------------------------------------------------------------
     // 4. Default states: filledOnPlace full, explicit zero honoured.
     // ------------------------------------------------------------------

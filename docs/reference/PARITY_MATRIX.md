@@ -1619,3 +1619,11 @@ Acquisition PASS five exact large 10091–10095, real 41 lawful payments and 40 
 ### B02 LV20341 actual nine-cell standard native paper
 
 **PASS bounded** 1–9 occupied genuine typed paper on LV20341, nine actual green native cases, missing input zero debit/output, exact 16,384 EU and source materials consumed once. [Physical and latest integrated receipts](../evidence/reports/B02-LV-AUTOCRAFTER-NINE-CELL-2027-01-01.md). Prior 1–3-cell entry is historical; no remainder/tool, arbitrary custom recipe, other tier, USB or whole B02 claim.
+
+### B02 LV20341 ordinary deterministic native container remainder
+
+**PASS bounded** genuine nine-cell cake with actual three returned empty buckets, paid input and 16,384 EU consumed once, genuine paper retained, no duplicate; ten actual saved native PASS, focus89, full6,839/1,360 XML all zero, build/dual CRC. [Actual receipts](../evidence/reports/B02-LV-AUTOCRAFTER-CONTAINER-REMAINDER-2027-01-01.md). No catalyst/infinite, GT tool, custom native recipe, USB, higher tier or full B02 claim.
+
+### B03 ordinary/large higher Battery Box and IV portable-cell runtime
+
+**PASS bounded** actual four HV/EV paid runtime cases, two IV supplied-cell natural drain and exact recovery, two IV incompatible controls. Eight unique saved native green, focus25, corrected full6,838/1,360 XML all zero, latest 113/20 XML all zero plus compile/verifier/build/dual CRC. [Actual receipts](../evidence/reports/B03-IV-CELL-BATTERY-RUNTIME-2027-01-01.md). IV charging/front emission and source manufacture or full-package parity remain outside.
