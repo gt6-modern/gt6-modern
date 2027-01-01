@@ -315,12 +315,25 @@ public final class BumbleHiveFeature extends Feature<NoneFeatureConfiguration> {
         long temperature = Math.max(1, (long) (270 + biome.value().getBaseTemperature() * 20));
         float rainfall = biome.value().getModifiedClimateSettings().downfall();
         boolean hotDry = temperature >= 310 && rainfall < 0.2F; // legacy desert/mesa test
-        boolean sky = !level.getLevel().dimensionType().hasFixedTime()
-            && level.canSeeSky(pos.above());
+        boolean sky = skyExposed(level.getLevel().dimensionType().hasSkyLight(),
+            level.getHeight(Heightmap.Types.MOTION_BLOCKING, pos.getX(), pos.getZ()),
+            pos.getY());
         DayNight active = dayNightGenes(Level.OVERWORLD.equals(level.getLevel().dimension()),
             worldDaytime(level.getLevel().getSkyDarken()), hotDry);
         return BumbleGenes.generate(temperature, rainfall, sky,
             active.dayActive(), active.nightActive(), random);
+    }
+
+    /**
+     * Legacy {@code placeHive} sky test (WorldgenHives.java:198,201):
+     * {@code !provider.hasNoSky && getPrecipitationHeight(x,z) <= y + 5}. Modern
+     * {@link net.minecraft.world.level.dimension.DimensionType#hasSkyLight()} is the
+     * legacy {@code !hasNoSky} flag, and the motion-blocking heightmap returns the first
+     * free block above the topmost solid block, matching the legacy precipitation height.
+     * Up to four blocks of cover still count as open sky; a no-sky dimension never does.
+     */
+    static boolean skyExposed(boolean hasSkyLight, int precipitationHeight, int y) {
+        return hasSkyLight && precipitationHeight <= y + 5;
     }
 
     /**
