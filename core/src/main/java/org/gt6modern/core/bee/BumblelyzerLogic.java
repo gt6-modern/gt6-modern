@@ -37,6 +37,8 @@ public final class BumblelyzerLogic {
     public static final long HONEY_DROPS_MB = 10;
     /** Legacy {@code OP.plateTiny.mat(MT.Paper, 1)} per scanned bee. */
     public static final long PAPER_TINY_PLATES_PER_BEE = 1;
+    /** Legacy {@code NBT_PARALLEL} carried by all five Bumblelyzer tiers. */
+    public static final int PARALLEL_LIMIT = 64;
 
     /** Stable fluid-id paths accepted as the scanning reagent (GT6 honey and honeydew). */
     public static final Set<String> ACCEPTED_FLUID_PATHS = Set.of("honey", "honeydew");

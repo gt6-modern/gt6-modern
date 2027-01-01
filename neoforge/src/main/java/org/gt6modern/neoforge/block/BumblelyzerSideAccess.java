@@ -17,7 +17,8 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * The legacy side names are machine-relative (SIDE_LEFT/SIDE_RIGHT/SIDE_BACK):
  * LEFT = {@code facing.getClockWise()}, RIGHT = {@code facing.getCounterClockWise()},
  * BACK = {@code facing.getOpposite()}; UP and DOWN are fixed.
- * {@code NBT_PARALLEL = 64} is not modelled here: the analyzer runtime stays one job per run.
+ * {@code NBT_PARALLEL = 64} is modelled by {@link BumblelyzerBlockEntity}/
+ * {@code BumblelyzerRuntime} as a voltage- and resource-capped batch per run.
  * The item gate mirrors the GUI placement predicates (bee in slot 0, tiny paper plate in
  * slot 1); the legacy {@code canInsertItem2} duplicate-slot and {@code mMode} branches are
  * not modelled.
