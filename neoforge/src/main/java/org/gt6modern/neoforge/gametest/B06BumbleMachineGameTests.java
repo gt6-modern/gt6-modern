@@ -107,10 +107,10 @@ public final class B06BumbleMachineGameTests {
     @GameTest(template = TEMPLATE, timeoutTicks = 100)
     public void queenStingsUnprotectedSurvivalPlayerOnTopClick(GameTestHelper helper) {
         BumbliaryBlockEntity be = placeBumbliary(helper, false);
-        be.inventory().setStackInSlot(BumbliaryInventory.SLOT_ROYAL, queen());
+        BumbleBee royal = queenBee();
+        be.inventory().setStackInSlot(BumbliaryInventory.SLOT_ROYAL, queenStack(royal));
+        be.machineState().inventory().setRoyal(royal);
         BlockPos absolute = helper.absolutePos(LOCAL_POS);
-        BumbliaryBlockEntity.serverTick(helper.getLevel(), absolute,
-            helper.getLevel().getBlockState(absolute), be);
         ServerPlayer player = GameTestPlayers.realPlayer(helper);
         player.setHealth(player.getMaxHealth());
         float before = player.getHealth();
@@ -131,10 +131,10 @@ public final class B06BumbleMachineGameTests {
     @GameTest(template = TEMPLATE, timeoutTicks = 100)
     public void fullInsectHazmatPreventsQueenSting(GameTestHelper helper) {
         BumbliaryBlockEntity be = placeBumbliary(helper, false);
-        be.inventory().setStackInSlot(BumbliaryInventory.SLOT_ROYAL, queen());
+        BumbleBee royal = queenBee();
+        be.inventory().setStackInSlot(BumbliaryInventory.SLOT_ROYAL, queenStack(royal));
+        be.machineState().inventory().setRoyal(royal);
         BlockPos absolute = helper.absolutePos(LOCAL_POS);
-        BumbliaryBlockEntity.serverTick(helper.getLevel(), absolute,
-            helper.getLevel().getBlockState(absolute), be);
         ServerPlayer player = GameTestPlayers.realPlayer(helper);
         player.setHealth(player.getMaxHealth());
         float before = player.getHealth();
@@ -247,9 +247,13 @@ public final class B06BumbleMachineGameTests {
         return stack;
     }
 
-    private static ItemStack queen() {
+    private static BumbleBee queenBee() {
+        return new BumbleBee(0, BumbleMeta.QUEEN, false, GENES);
+    }
+
+    private static ItemStack queenStack(BumbleBee royal) {
         return new BumbliaryInventoryAdapter(new ItemStackHandler(36), new Random())
-            .stack(new BumbleBee(0, BumbleMeta.QUEEN, false, GENES), 1);
+            .stack(royal, 1);
     }
 
     private static void equipHazmat(ServerPlayer player, String family) {
