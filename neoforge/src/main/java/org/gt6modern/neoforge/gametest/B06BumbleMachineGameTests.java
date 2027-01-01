@@ -57,9 +57,12 @@ public final class B06BumbleMachineGameTests {
         BlockPos absolute = helper.absolutePos(LOCAL_POS);
         ServerPlayer player = GameTestPlayers.realPlayer(helper);
 
+        long countdownBeforeNonTop = be.machineState().breedingCountDown();
         use(player, absolute, Direction.NORTH);
         helper.assertTrue(!(player.containerMenu instanceof BumbliaryMenu),
             "a non-top Bumbliary click must not open the machine menu");
+        helper.assertTrue(be.machineState().breedingCountDown() == countdownBeforeNonTop,
+            "a non-top Bumbliary click must not anger the swarm");
 
         use(player, absolute, Direction.UP);
         helper.assertTrue(player.containerMenu instanceof BumbliaryMenu,
@@ -163,7 +166,9 @@ public final class B06BumbleMachineGameTests {
         player.setPos(absolute.getX() + 2.5, absolute.getY() + 1, absolute.getZ() + 0.5);
         player.gameMode.useItemOn(player, player.serverLevel(), ItemStack.EMPTY,
             InteractionHand.MAIN_HAND,
-            new BlockHitResult(absolute.getCenter().add(0, 0.5, 0), side, absolute, false));
+            new BlockHitResult(absolute.getCenter().add(
+                side.getStepX() * 0.5, side.getStepY() * 0.5, side.getStepZ() * 0.5),
+                side, absolute, false));
     }
 
     private static void fillScanningInputs(BumblelyzerBlockEntity be) {

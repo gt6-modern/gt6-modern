@@ -45,6 +45,8 @@ public final class GameTestPlayers {
         // The fake connection skips NeoForge's configuration-phase channel
         // negotiation, so register the built-in play screen payload used by
         // ServerPlayer.openMenu(provider, pos) before placing the player.
+        // Version "1" matches NeoForge 21.1.230 NetworkInitialization's
+        // built-in registrar version; revisit when upgrading NeoForge.
         ChannelAttributes.setPayloadSetup(connection, new NetworkPayloadSetup(Map.of(
             ConnectionProtocol.PLAY, Map.of(
                 AdvancedOpenScreenPayload.TYPE.id(),
