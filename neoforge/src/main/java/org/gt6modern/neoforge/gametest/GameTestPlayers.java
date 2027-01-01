@@ -2,9 +2,11 @@
 package org.gt6modern.neoforge.gametest;
 
 import com.mojang.authlib.GameProfile;
+import java.util.Map;
 import io.netty.channel.embedded.EmbeddedChannel;
 import java.util.UUID;
 import net.minecraft.network.Connection;
+import net.minecraft.network.ConnectionProtocol;
 import net.minecraft.network.protocol.PacketFlow;
 import net.minecraft.server.network.CommonListenerCookie;
 import net.minecraft.server.level.ServerPlayer;
@@ -13,6 +15,10 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.gametest.framework.GameTestInfo;
 import net.minecraft.gametest.framework.GameTestListener;
 import net.minecraft.gametest.framework.GameTestRunner;
+import net.neoforged.neoforge.network.payload.AdvancedOpenScreenPayload;
+import net.neoforged.neoforge.network.registration.ChannelAttributes;
+import net.neoforged.neoforge.network.registration.NetworkChannel;
+import net.neoforged.neoforge.network.registration.NetworkPayloadSetup;
 
 /** Connected mock players belong to one test attempt, including its asynchronous work. */
 public final class GameTestPlayers {
@@ -36,6 +42,13 @@ public final class GameTestPlayers {
             helper.getLevel(), cookie.gameProfile(), cookie.clientInformation());
         Connection connection = new Connection(PacketFlow.SERVERBOUND);
         new EmbeddedChannel(connection);
+        // The fake connection skips NeoForge's configuration-phase channel
+        // negotiation, so register the built-in play screen payload used by
+        // ServerPlayer.openMenu(provider, pos) before placing the player.
+        ChannelAttributes.setPayloadSetup(connection, new NetworkPayloadSetup(Map.of(
+            ConnectionProtocol.PLAY, Map.of(
+                AdvancedOpenScreenPayload.TYPE.id(),
+                new NetworkChannel(AdvancedOpenScreenPayload.TYPE.id(), "1")))));
         helper.getLevel().getServer().getPlayerList().placeNewPlayer(connection, player, cookie);
         helper.testInfo.addListener(new OwnedPlayer(player));
         player.setGameMode(GameType.SURVIVAL);
