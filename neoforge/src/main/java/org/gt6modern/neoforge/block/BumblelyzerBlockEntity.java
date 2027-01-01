@@ -12,6 +12,7 @@ import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -81,6 +82,34 @@ public final class BumblelyzerBlockEntity extends BlockEntity implements MenuPro
     private final BumblelyzerRecipeAdapter recipeAdapter = new BumblelyzerRecipeAdapter();
     private final org.gt6modern.core.bee.BumblelyzerRuntime runtime =
         new org.gt6modern.core.bee.BumblelyzerRuntime();
+    private final ContainerData menuData = new ContainerData() {
+        @Override
+        public int get(int index) {
+            var plan = runtime.activePlan();
+            return switch (index) {
+                case 0 -> plan == null ? 0
+                    : syncInt(Math.max(0, plan.durationTicks() - runtime.remainingTicks()));
+                case 1 -> plan == null ? 0 : syncInt(plan.durationTicks());
+                case 2 -> syncInt(energyBuffer.storedUnits());
+                case 3 -> syncInt(energyBuffer.capacity());
+                case 4 -> tank.getFluidInTank(0).getAmount();
+                case 5 -> TANK_CAPACITY_MB;
+                case 6 -> plan == null ? 0 : plan.parallelCount();
+                case 7 -> runtime.idle() ? 0 : 1;
+                default -> throw new IndexOutOfBoundsException("Bumblelyzer data index: " + index);
+            };
+        }
+
+        @Override
+        public void set(int index, int value) {
+            // Server owns machine state; client data slots are read-only mirrors.
+        }
+
+        @Override
+        public int getCount() {
+            return BumblelyzerMenu.DATA_COUNT;
+        }
+    };
     private ItemStack pendingOutput = ItemStack.EMPTY;
 
     public BumblelyzerBlockEntity(BlockPos pos, BlockState state) {
@@ -143,6 +172,14 @@ public final class BumblelyzerBlockEntity extends BlockEntity implements MenuPro
 
     public PacketEnergyCapabilityAdapter nativeEnergyHandler() {
         return nativeEnergyHandler;
+    }
+
+    ContainerData menuData() {
+        return menuData;
+    }
+
+    private static int syncInt(long value) {
+        return (int) Math.max(0, Math.min(Integer.MAX_VALUE, value));
     }
 
     /**
@@ -307,8 +344,7 @@ public final class BumblelyzerBlockEntity extends BlockEntity implements MenuPro
     @Override
     public AbstractContainerMenu createMenu(int containerId, Inventory playerInventory,
         Player player) {
-        return new BumblelyzerMenu(containerId, playerInventory, inventory,
-            net.minecraft.world.inventory.ContainerLevelAccess.create(getLevel(), getBlockPos()));
+        return new BumblelyzerMenu(containerId, playerInventory, this);
     }
 
     @Override

@@ -49,6 +49,34 @@ final class StarterInterfaceTranslations {
             ? "使用温度计测量" : "Use Thermometer to Measure");
         translations.put("message.gt6modern.bumble.thermometer", chinese
             ? "温度：%1$sK - 湿度：%2$s" : "Temperature: %1$sK - Humidity: %2$s");
+        put(translations, "gui.gt6modern.bumblelyzer.batch", chinese,
+            "Batch: %1$s", "批次：%1$s");
+        put(translations, "gui.gt6modern.bumblelyzer.honey", chinese,
+            "Honey: %1$s / %2$s mB", "蜂蜜：%1$s / %2$s mB");
+        put(translations, "gui.gt6modern.bumbliary.life", chinese,
+            "Life: %1$s", "寿命：%1$s");
+        put(translations, "gui.gt6modern.bumbliary.breeding", chinese,
+            "Breeding: %1$s", "繁育：%1$s");
+        put(translations, "gui.gt6modern.bumbliary.offspring", chinese,
+            "Offspring: %1$s", "幼蜂：%1$s");
+        put(translations, "gui.gt6modern.bumbliary.temperature", chinese,
+            "Temp: %1$s K", "温度：%1$s K");
+        put(translations, "gui.gt6modern.bumbliary.humidity", chinese,
+            "Humidity: %1$s%%", "湿度：%1$s%%");
+        put(translations, "gui.gt6modern.bumbliary.sky", chinese,
+            "Sky: %1$s", "天空：%1$s");
+        put(translations, "gui.gt6modern.bumbliary.sky.open", chinese,
+            "Open sky", "露天");
+        put(translations, "gui.gt6modern.bumbliary.sky.sheltered", chinese,
+            "Sheltered", "遮蔽");
+        put(translations, "gui.gt6modern.bumbliary.status", chinese,
+            "Status: %1$s", "状态：%1$s");
+        put(translations, "gui.gt6modern.bumbliary.status.queen", chinese,
+            "Queen active", "蜂后运行中");
+        put(translations, "gui.gt6modern.bumbliary.status.breeding", chinese,
+            "Breeding", "繁育中");
+        put(translations, "gui.gt6modern.bumbliary.status.idle", chinese,
+            "Idle", "空闲");
     }
 
     private static void put(Map<String, String> translations, String key, boolean chinese,
