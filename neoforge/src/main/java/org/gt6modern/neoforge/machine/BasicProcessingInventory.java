@@ -66,13 +66,9 @@ public final class BasicProcessingInventory extends ItemStackHandler {
     }
 
     // Legacy normal slots accept ordinary items; external ports retain their own recipe admission.
-    void bindLvAutocrafterAdmission(Predicate<ItemStack> guiAdmission, Predicate<ItemStack> paperAdmission) {
-        bindAutocrafterGuiAdmission(guiAdmission);
-        lvAutocrafterPaperAdmission = Objects.requireNonNull(paperAdmission);
-    }
-
-    void bindAutocrafterGuiAdmission(Predicate<ItemStack> guiAdmission) {
+    void bindAutocrafterAdmission(Predicate<ItemStack> guiAdmission, Predicate<ItemStack> paperAdmission) {
         lvAutocrafterGuiAdmission = Objects.requireNonNull(guiAdmission);
+        lvAutocrafterPaperAdmission = Objects.requireNonNull(paperAdmission);
     }
 
     private boolean lvAutocrafterSourceSlot(int slot) {
@@ -85,10 +81,8 @@ public final class BasicProcessingInventory extends ItemStackHandler {
 
     private boolean externalAdmission(int slot, ItemStack stack) {
         if (lvAutocrafterSourceSlot(slot)) {
-            // GUI-only higher tiers retain the existing external recipe gate.
-            return lvAutocrafterPaperAdmission == null ? priorAdmission(stack)
-                : lvAutocrafterGuiAdmission.test(stack)
-                    && (lvAutocrafterPaperAdmission.test(stack) || priorAdmission(stack));
+            return lvAutocrafterGuiAdmission.test(stack)
+                && (lvAutocrafterPaperAdmission.test(stack) || priorAdmission(stack));
         }
         return isItemValid(slot, stack);
     }

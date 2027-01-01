@@ -81,7 +81,7 @@ public final class BasicProcessingMachineRuntime {
     private final BasicProcessingInventory inventory;
     private final ItemStackHandler lvAutocrafterPaper;
     private final boolean lvAutocrafterPaperProcessing;
-    private HolderLookup.Provider lvAutocrafterRegistries;
+    private HolderLookup.Provider autocrafterPaperRegistries;
     private final BasicProcessingFluidStorage fluids;
     private final int cannerInputBase;
     private Supplier<UniversalRecipeIndex> cannerRecipeIndex = () -> null;
@@ -150,12 +150,9 @@ public final class BasicProcessingMachineRuntime {
             ? createAutocrafterPaperSlot(changeListener) : null;
         lvAutocrafterPaperProcessing = hasLvAutocrafterPaperSlot()
             && entry.legacyId() == FIRST_ELECTRIC_AUTOCRAFTER_ID;
-        if (supportsLvAutocrafterPaperProcessing()) {
-            inventory.bindLvAutocrafterAdmission(BasicProcessingMachineRuntime::ordinaryAutocrafterItem,
-                this::matchesLvAutocrafterPaper);
-        } else if (hasLvAutocrafterPaperSlot()) {
-            // Higher-tier ordinary GUI custody does not change the external admission predicate.
-            inventory.bindAutocrafterGuiAdmission(BasicProcessingMachineRuntime::ordinaryAutocrafterItem);
+        if (hasLvAutocrafterPaperSlot()) {
+            inventory.bindAutocrafterAdmission(BasicProcessingMachineRuntime::ordinaryAutocrafterItem,
+                this::matchesAutocrafterPaper);
         }
         cannerInputBase = isCannerFluidBoundary(entry) ? Math.toIntExact(entry.tankCapacity()) : 0;
         smelterFluidBoundary = isSmelterFluidBoundary(entry);
@@ -214,7 +211,7 @@ public final class BasicProcessingMachineRuntime {
         return lvAutocrafterPaper != null;
     }
 
-    // LV retains its already verified external paper-matching admission and full template resolver.
+    // LV retains its already verified full template resolver.
     boolean supportsLvAutocrafterPaperProcessing() {
         return lvAutocrafterPaperProcessing;
     }
@@ -238,8 +235,8 @@ public final class BasicProcessingMachineRuntime {
         return !BLANK_PAPER.equals(key) && !USED_PAPER.equals(key);
     }
 
-    private boolean matchesLvAutocrafterPaper(ItemStack offered) {
-        if (lvAutocrafterRegistries == null) return false;
+    private boolean matchesAutocrafterPaper(ItemStack offered) {
+        if (autocrafterPaperRegistries == null) return false;
         ItemStack paper = lvAutocrafterPaper.getStackInSlot(0);
         if (!isUsedAutocrafterPaper(paper)) return false;
         var root = paper.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
@@ -247,13 +244,19 @@ public final class BasicProcessingMachineRuntime {
         var data = root.getCompound("gt6modern_crafting_blueprint");
         if (!data.contains("version", Tag.TAG_INT) || data.getInt("version") != 1) return false;
         boolean matches = false;
+        int occupied = 0;
+        boolean singleInputOnly = !supportsLvAutocrafterPaperProcessing();
         for (int slot = 0; slot < 9; slot++) {
             String key = "slot_" + slot;
             if (!data.contains(key)) continue;
             if (!data.contains(key, Tag.TAG_COMPOUND)) return false;
-            var template = ItemStack.parse(lvAutocrafterRegistries, data.getCompound(key));
+            var template = ItemStack.parse(autocrafterPaperRegistries, data.getCompound(key));
             if (template.isEmpty() || template.orElseThrow().isEmpty()) return false;
-            matches |= ItemStack.isSameItemSameComponents(template.orElseThrow(), offered);
+            ItemStack decoded = template.orElseThrow();
+            occupied++;
+            // Higher tiers are verified for a single occupied, count-one paper slot only.
+            if (singleInputOnly && (occupied != 1 || decoded.getCount() != 1)) return false;
+            matches |= ItemStack.isSameItemSameComponents(decoded, offered);
         }
         return matches;
     }
@@ -322,7 +325,7 @@ public final class BasicProcessingMachineRuntime {
             HolderLookup.Provider registries, Level level) {
         Objects.requireNonNull(recipes);
         Objects.requireNonNull(registries);
-        if (supportsLvAutocrafterPaperProcessing()) lvAutocrafterRegistries = registries;
+        if (hasLvAutocrafterPaperSlot()) autocrafterPaperRegistries = registries;
         inventory.bindUniversalAdmission(stack -> isPhysicalSelector(stack) ? readPhysicalSelector(stack) >= 0
             : universalAdapter.toRecipeInput(stack,registries)
                 .filter(item -> recipes.containsInput(config.recipeMapId(),item)).isPresent());
