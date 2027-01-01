@@ -1634,3 +1634,15 @@ Acquisition PASS five exact large 10091–10095, real 41 lawful payments and 40 
 ### B02 electric Autocrafter 20341–20345 genuine-paper admission
 
 **PASS bounded** five actual specialized menus, source paper paid, shifted, retained on reopen and recovered once, zero energy. Two actual LV paid controls retained unchanged; seven native PASS and latest 6,490 relevant regression tests, build/dual CRC verified. [Actual receipts](../evidence/reports/B02-HIGHER-AUTOCRAFTER-PAPER-2027-01-01.md). Higher-tier paid processing, energy/overclock, output and whole B02 remain unverified.
+
+### B03 ordinary lead-acid source assembly 14000–14004
+
+**PASS bounded** 16 lawful actual payments, 32 wrong no-debit, 12 paid controls, six earned placements, 13 saved native green, focus121, original full6,842, latest integrated176 and build/CRC. [Actual receipts](../evidence/reports/B03-LEAD-ACID-SOURCE-2027-01-01.md). No filled-cell manufacture, charging or whole B03 claim.
+
+### B03 ordinary alkaline source assembly 14010–14014
+
+**PASS bounded** 16 lawful actual payments, 32 wrong no-debit, 12 paid controls, separate lead-acid positive, six earned placements, 14 saved native green, focus119, full6,843, double generation/build/dual CRC. [Actual receipts](../evidence/reports/B03-ALKALINE-BATTERY-SOURCE-2027-01-02.md). No filled-cell manufacture, charging or whole B03 claim.
+
+### B02 electric Autocrafter 20342–20345 ordinary input and bounded powered paper
+
+**PASS bounded** four genuine physically held paper and ordinary input/payment cases, exact natural energy/work 32,768/65,536/131,072/262,144 EU and output two each, four no/wrong-paper negative cases and LV positive; nine native green, focus159, full6,844, current integration193, double generation and both JAR verified. [Actual receipts](../evidence/reports/B02-HIGHER-AUTOCRAFTER-POWERED-PAPER-2027-01-02.md). Higher external input, multi-item, remainders and variable packet timing not established.

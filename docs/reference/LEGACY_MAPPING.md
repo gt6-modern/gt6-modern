@@ -1927,3 +1927,15 @@ Pinned Loader1099–1100 and TileEntityBase09PowerCell: **KEEP_LOGIC** exact reg
 ## B02 electric Autocrafter higher-tier physical genuine-paper custody
 
 Pinned Loader1497–1501: **KEEP_LOGIC** exact electric 20341–20345 identity and source physical used-paper custody; **REWRITE_PLATFORM** dedicated compatible menu, persisted opaque paper and exact one-time recovery. [Actual evidence](../evidence/reports/B02-HIGHER-AUTOCRAFTER-PAPER-2027-01-01.md). Existing ordinary/dynamic processing remains explicitly LV-only; higher-tier energy and output parity require separate tests.
+
+## B03 ordinary lead-acid battery assembly 14000–14004
+
+Pinned Loader1009–1013: **KEEP_LOGIC** exact five source patterns, supplied filled cell20001, battery-alloy plates, tier width-one insulated wires, four lower tools and upward circuit alternatives. **REWRITE_PLATFORM** native shaped recipes preserving paid source and placement. [Actual evidence](../evidence/reports/B03-LEAD-ACID-SOURCE-2027-01-01.md). Filled-cell chemistry and runtime outside scope.
+
+## B03 ordinary alkaline battery assembly 14010–14014
+
+Pinned Loader1033–1037: **KEEP_LOGIC** exact five source patterns, supplied filled alkaline cell20003, battery-alloy plates, tier width-one insulated wires, four lower tools and upward circuit alternatives. **REWRITE_PLATFORM** native shaped recipes preserving paid source and exact placement. [Actual evidence](../evidence/reports/B03-ALKALINE-BATTERY-SOURCE-2027-01-02.md). Cell filling and runtime outside scope.
+
+## B02 electric Autocrafter higher-tier standard single-input powered paper fallback
+
+Pinned Loader1497–1501, RecipeMapAutocrafting L66–130 and MultiTileEntityBasicMachine L768–773: **KEEP_LOGIC** genuine physical typed paper and minimum-rate ×4/work ×2 per tier; **REWRITE_PLATFORM** pure core arithmetic, native shaped/shapeless single occupied slot with no remaining-item obligations and ordinary GUI admission. [Actual receipts](../evidence/reports/B02-HIGHER-AUTOCRAFTER-POWERED-PAPER-2027-01-02.md). Higher multi-item, remaining items, external UP admission and variable packet timing are separate. No arbitrary recipes or whole B02 claim.
