@@ -66,22 +66,27 @@ public final class B02CrystalProcessorEarnedProductionGameTests {
         int[] lightPackets={0},kineticPackets={0};
         long[] ticks={0,0};
         ItemStack[] earned={ItemStack.EMPTY},product={ItemStack.EMPTY};
+        require(!plate.isEmpty()&&!lens.isEmpty(),"physical material/lens missing");
+        var registry=h.getLevel().registryAccess();
+        var adapter=new ItemStackRecipeAdapter();
+        var match=UniversalProcessingRecipeManager.instance().index(registry)
+            .findMachineDriven(StarterRecipeMaps.LASER_ENGRAVER,0,List.of(plate,lens).stream()
+                .map(stack->adapter.toRecipeInput(stack,registry).orElseThrow(
+                    ()->new GameTestAssertException("physical engraving input adapter missing"))).toList(), List.of(),LASER_RATE);
+        int line=switch(circuit){case 30401 ->149;case 30402 ->154;case 30403 ->151;case 30404 ->153;
+            default -> throw new IllegalArgumentException("Unsupported crystal circuit");};
+        if (match.isEmpty()) {
+            observeMissingEngraving(h,laser,plate,lens,line,circuit);
+            return;
+        }
+        var source=match.orElseThrow().recipe();
+        require(source.id().value().path().contains("source_%04d/".formatted(line))
+            && source.durationTicks()==LASER_TICKS && source.energy().unitsPerTick()==LASER_RATE
+            && ItemStack.matches(component(circuit),adapter.toMinecraftOutput(source.itemOutputs().getFirst(),registry)),
+            "live precise crystal engraving source mismatch");
         h.startSequence().thenIdle(4).thenExecute(()->{
             require(laser.observedServerTicks()>0 && press.observedServerTicks()>0,"natural hosts not ticking");
             require(laserRun.energyBuffer().storedUnits()==0&&laserOutput.getStackInSlot(0).isEmpty(),"laser fixture not clean");
-            require(!plate.isEmpty()&&!lens.isEmpty(),"physical material/lens missing");
-            var registry=h.getLevel().registryAccess();
-            var adapter=new ItemStackRecipeAdapter();
-            var source=UniversalProcessingRecipeManager.instance().index(registry)
-                .findMachineDriven(StarterRecipeMaps.LASER_ENGRAVER,0,List.of(plate,lens).stream()
-                    .map(stack->adapter.toRecipeInput(stack,registry).orElseThrow()).toList(), List.of(),LASER_RATE)
-                .orElseThrow().recipe();
-            int line=switch(circuit){case 30401 ->149;case 30402 ->154;case 30403 ->151;case 30404 ->153;
-                default -> throw new IllegalArgumentException("Unsupported crystal circuit");};
-            require(source.id().value().path().contains("source_%04d/".formatted(line))
-                && source.durationTicks()==LASER_TICKS && source.energy().unitsPerTick()==LASER_RATE
-                && ItemStack.matches(component(circuit),adapter.toMinecraftOutput(source.itemOutputs().getFirst(),registry)),
-                "live precise crystal engraving source mismatch");
             require(laserInput.insertItem(0,plate,false).isEmpty()&&ItemStack.matches(plate,laserInput.getStackInSlot(0)),
                 "actual gem plate admission");
             require(laserInput.insertItem(1,lens,false).isEmpty()&&ItemStack.matches(lens,laserInput.getStackInSlot(1)),
@@ -110,15 +115,14 @@ public final class B02CrystalProcessorEarnedProductionGameTests {
             require(pressInput.getStackInSlot(0).isEmpty()&&pressInput.getStackInSlot(1).isEmpty()
                 &&pressOutput.getStackInSlot(0).isEmpty()&&pressRun.energyBuffer().storedUnits()==0,"Press fixture not clean");
             var socket=component(30500);
-            var registry=h.getLevel().registryAccess();
-            var adapter=new ItemStackRecipeAdapter();
-            var source=UniversalProcessingRecipeManager.instance().index(registry)
+            var pressSource=UniversalProcessingRecipeManager.instance().index(registry)
                 .findMachineDriven(StarterRecipeMaps.PRESS,0,List.of(socket,earned[0]).stream()
-                    .map(stack->adapter.toRecipeInput(stack,registry).orElseThrow()).toList(), List.of(),PRESS_RATE)
-                .orElseThrow().recipe();
-            require(source.id().value().path().contains("source_%04d/".formatted(767+processor-30501))
-                && source.durationTicks()==PRESS_TICKS && source.energy().unitsPerTick()==PRESS_RATE
-                && ItemStack.matches(component(processor),adapter.toMinecraftOutput(source.itemOutputs().getFirst(),registry)),
+                    .map(stack->adapter.toRecipeInput(stack,registry).orElseThrow(
+                        ()->new GameTestAssertException("physical Press input adapter missing"))).toList(), List.of(),PRESS_RATE)
+                .orElseThrow(()->new GameTestAssertException("live earned Press source absent")).recipe();
+            require(pressSource.id().value().path().contains("source_%04d/".formatted(767+processor-30501))
+                && pressSource.durationTicks()==PRESS_TICKS && pressSource.energy().unitsPerTick()==PRESS_RATE
+                && ItemStack.matches(component(processor),adapter.toMinecraftOutput(pressSource.itemOutputs().getFirst(),registry)),
                 "live precise earned Press source mismatch");
             require(pressInput.insertItem(0,socket,false).isEmpty()&&ItemStack.matches(socket,pressInput.getStackInSlot(0)),
                 "actual supplied socket admission");
@@ -154,6 +158,44 @@ public final class B02CrystalProcessorEarnedProductionGameTests {
             System.out.println(MARKER+"_SUMMARY circuit="+circuit+" processor="+processor
                 +" paidLU="+(long)lightPackets[0]*LASER_RATE+" paidKU="+(long)kineticPackets[0]*PRESS_RATE
                 +" extractedCircuit=1 spentCircuit=1 actualProcessor=1 repeat=0 retainedLens=1 suppliedHostsAndSocket=true result=PASS");
+        }).thenSucceed();
+    }
+
+    private static void observeMissingEngraving(GameTestHelper h,MachineBlockEntity host,
+            ItemStack plate,ItemStack lens,int line,int circuit) {
+        var runtime=host.basicProcessing();
+        var input=runtime.inventory().inputView();
+        var output=runtime.inventory().outputView();
+        var offered=List.of(plate,lens);
+        var accepted=new ItemStack[2];
+        var returned=new ItemStack[2];
+        long[] ticks={0};
+        h.startSequence().thenIdle(4).thenExecute(()->{
+            require(host.observedServerTicks()>0&&runtime.energyBuffer().storedUnits()==0,
+                "actual laser fixture not clean");
+            for (int slot=0;slot<offered.size();slot++) {
+                var physical=offered.get(slot);
+                require(input.getStackInSlot(slot).isEmpty(),"initial laser input occupied");
+                returned[slot]=input.insertItem(slot,physical.copy(),false).copy();
+                accepted[slot]=input.getStackInSlot(slot).copy();
+                require((returned[slot].isEmpty()||ItemStack.isSameItemSameComponents(physical,returned[slot]))
+                    &&(accepted[slot].isEmpty()||ItemStack.isSameItemSameComponents(physical,accepted[slot]))
+                    &&returned[slot].getCount()+accepted[slot].getCount()==physical.getCount(),"unpaid input admission mismatch");
+            }
+            ticks[0]=host.observedServerTicks();
+        }).thenIdle(LASER_TICKS+4).thenExecute(()->{
+            for (int slot=0;slot<offered.size();slot++) {
+                require(ItemStack.matches(accepted[slot],input.getStackInSlot(slot)),"absent source consumed input");
+            }
+            for(int slot=0;slot<output.getSlots();slot++)require(output.getStackInSlot(slot).isEmpty(),"unexpected output");
+            require(runtime.energyBuffer().storedUnits()==0&&host.observedServerTicks()-ticks[0]>=LASER_TICKS,
+                "unpaid actual observation boundary");
+            System.out.println(MARKER+"_LASER_SOURCE_RED line="+line+" circuit="+circuit
+                +" lookup=NONE naturalIdleTicks="+(host.observedServerTicks()-ticks[0])
+                +" accepted="+(accepted[0].getCount()+accepted[1].getCount())
+                +" returned="+(returned[0].getCount()+returned[1].getCount())
+                +" unchangedInputs=true paid=0 output=EMPTY result=SOURCE_ACQUISITION_RED");
+            h.fail("live physical green lens route missing at pinned source "+line);
         }).thenSucceed();
     }
 
