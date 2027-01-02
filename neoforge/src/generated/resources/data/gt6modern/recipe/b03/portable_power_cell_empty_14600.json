@@ -1,0 +1,49 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "F": {
+      "ingredient": {
+        "item": "gt6modern:standalone_multi_item_technological_12105"
+      }
+    },
+    "G": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:graphene"
+        },
+        "items": "gt6modern:form_foil"
+      }
+    },
+    "P": {
+      "ingredient": {
+        "item": "gt6modern:standalone_multi_item_technological_30502"
+      }
+    },
+    "V": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:vibranium"
+        },
+        "items": "gt6modern:form_plate_gem_tiny"
+      }
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "VPV",
+    "GFG",
+    "VGV"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:machine/multiblock_processor/14600"
+  },
+  "source": {
+    "legacyLines": "1099",
+    "legacyPath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
+    "legacySymbol": "MultiTileEntityAneutronicFusion",
+    "sourceEntryKey": "source/src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java#L1099#MultiTileEntityAneutronicFusion@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}
