@@ -33,24 +33,24 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 class B03CrystalChargerAcquisitionRecipeProviderTest {
-    private static final String[] CASINGS = {"tin_alloy", "steel_galvanized", "aluminium", "stainless_steel", "chromium", "titanium"};
-    private static final int[] LAWFUL = {11, 11, 9, 7, 5, 3};
+    private static final String[] CASINGS = {"tin_alloy", "steel_galvanized", "aluminium", "stainless_steel", "chromium", "titanium", "iridium"};
+    private static final int[] LAWFUL = {11, 11, 9, 7, 5, 3, 1};
     private static final RegistryAccess REG=RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY);
     private static final SourceCraftingRecipe.Serializer CODEC=new SourceCraftingRecipe.Serializer();
 
-    @Test void sixSmallStableExactRecipesAndPhysicalMapAndStreamCodec46Lawful30Wrong(@TempDir Path root)throws Exception{
+    @Test void sevenSmallStableExactRecipesAndPhysicalMapAndStreamCodec47Lawful35Wrong(@TempDir Path root)throws Exception{
         verifyFamily(root,false);
     }
 
-    @Test void sixLargeStableExactRecipesAndPhysicalMapAndStreamCodec46Lawful36Wrong(@TempDir Path root)throws Exception{
+    @Test void sevenLargeStableExactRecipesAndPhysicalMapAndStreamCodec47Lawful42Wrong(@TempDir Path root)throws Exception{
         verifyFamily(root,true);
     }
 
     private static void verifyFamily(Path root,boolean large)throws Exception{
         var provider=new B02ToolManufacturingRecipeProvider(new PackOutput(root));provider.run(CachedOutput.NO_CACHE).join();
         var folder=root.resolve("data/gt6modern/recipe/b03");
-        try(var paths=Files.walk(root)){assertEquals(530,paths.filter(Files::isRegularFile).count());}
-        try(var paths=Files.list(folder)){assertEquals(289,paths.count());}
+        try(var paths=Files.walk(root)){assertEquals(532,paths.filter(Files::isRegularFile).count());}
+        try(var paths=Files.list(folder)){assertEquals(291,paths.count());}
         var committed=Path.of(System.getProperty("gt6modern.repoRoot")).resolve("neoforge/src/generated/resources");
         var snapshots=new HashMap<Path,byte[]>();
         var tags=committed.resolve("data/gt6modern/tags/item");
@@ -66,7 +66,7 @@ class B03CrystalChargerAcquisitionRecipeProviderTest {
         int legal=0,wrong=0;
         try{
             BuiltInRegistries.ITEM.bindTags(bound);
-            for(int i=0;i<6;i++){
+            for(int i=0;i<CASINGS.length;i++){
                 int id=(large?10140:10130)+i;var p=folder.resolve("crystal_charger_"+id+".json");
                 var bytes=Files.readAllBytes(p);snapshots.put(p,bytes);assertArrayEquals(Files.readAllBytes(committed.resolve(root.relativize(p))),bytes);
                 var j=JsonParser.parseString(Files.readString(p)).getAsJsonObject();assertEquals("gt6modern:source_crafting",j.get("type").getAsString());
@@ -115,7 +115,7 @@ class B03CrystalChargerAcquisitionRecipeProviderTest {
                 }finally{buf.release();}
             }
         }finally{BuiltInRegistries.ITEM.bindTags(before);}
-        assertEquals(46,legal);assertEquals(large?36:30,wrong);
+        assertEquals(47,legal);assertEquals(large?42:35,wrong);
         provider.run(CachedOutput.NO_CACHE).join();
         for(var e:snapshots.entrySet())assertArrayEquals(e.getValue(),Files.readAllBytes(e.getKey()));
     }

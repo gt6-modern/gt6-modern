@@ -314,6 +314,16 @@ public final class B03CrystalChargerAcquisitionDiagnosticGameTests {
         earnedPlacement(h, new Row(5, CASINGS[5], true));
     }
 
+    @GameTest(template = TEMPLATE, timeoutTicks = 300)
+    public void crystalCharger10136EarnedPlacement(GameTestHelper h) {
+        earnedPlacement(h, new Row(TIER_SIX, CASINGS[TIER_SIX], false));
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 300)
+    public void crystalCharger10146EarnedPlacement(GameTestHelper h) {
+        earnedPlacement(h, new Row(TIER_SIX, CASINGS[TIER_SIX], true));
+    }
+
     private static ItemStack earnSmall(ServerPlayer actor, CraftingMenu menu, int tier) {
         var row = new Row(tier, CASINGS[tier], false);
         var before = WORKBENCH.transfer(actor, menu, canonical(row));

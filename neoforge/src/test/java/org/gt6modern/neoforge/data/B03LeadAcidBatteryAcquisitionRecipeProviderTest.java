@@ -38,7 +38,7 @@ class B03LeadAcidBatteryAcquisitionRecipeProviderTest {
         var committed = Path.of(System.getProperty("gt6modern.repoRoot")).resolve("neoforge/src/generated/resources");
         Map<Path, byte[]> snapshots = new HashMap<>();
         try (var paths = Files.list(folder)) {
-            assertEquals(289, paths.count());
+            assertEquals(291, paths.count());
         }
         var codec = new SourceCraftingRecipe.Serializer();
         for (int tier = 0; tier < CABLES.length; tier++) {
