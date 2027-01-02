@@ -10,6 +10,7 @@ import org.gt6modern.core.recipe.rule.OtherEarlyMachineRuleDefinitions;
 import org.gt6modern.core.recipe.rule.B02AdvancedManufacturingRecipes;
 import org.gt6modern.core.recipe.rule.B02BasicCircuitRecipes;
 import org.gt6modern.core.recipe.rule.B02MagneticSeparatorRecipes;
+import org.gt6modern.core.recipe.rule.B03PortablePowerCellRecipes;
 import org.gt6modern.core.recipe.rule.OtherEarlyResidualRuleDefinitions;
 import org.gt6modern.core.recipe.rule.OtherExplosivePressRuleDefinitions;
 import org.gt6modern.core.recipe.rule.OtherImplosionRuleDefinitions;
@@ -62,6 +63,8 @@ public final class FormingRecipeBootstrap {
             UniversalProcessingRecipeManager.registerDomain("f04_vanilla_explosive_press",
                 VanillaExplosivePressRuleDefinitions::all);
             UniversalProcessingRecipeManager.registerDomain("b02_magnetic_separator", B02MagneticSeparatorRecipes::all);
+            UniversalProcessingRecipeManager.registerDomain("b03_portable_power_cell",
+                B03PortablePowerCellRecipes::all);
         });
     }
 }
