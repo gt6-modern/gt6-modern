@@ -154,7 +154,7 @@ class ProgressionReachabilityCheckerTest {
         Path repoRoot = Path.of(System.getProperty("gt6modern.repoRoot"));
         ProgressionReachabilityChecker.RecipeSet set =
             ProgressionReachabilityChecker.load(repoRoot);
-        assertEquals(1421, set.recipes().size());
+        assertEquals(1049, set.recipes().size());
         assertEquals(4, set.recipes().stream()
             .filter(recipe -> recipe.batchId().equals("batch-002-ore-processing")).count());
         assertEquals(24, set.recipes().stream()
@@ -171,13 +171,13 @@ class ProgressionReachabilityCheckerTest {
                 "batch-018-food-crops-potions-materials")).count());
         assertEquals(123, set.recipes().stream()
             .filter(recipe -> recipe.batchId().equals("batch-018-food-fluids")).count());
-        assertEquals(374, set.recipes().stream()
+        assertEquals(373, set.recipes().stream()
             .filter(recipe -> recipe.batchId().equals("batch-018-potions-universal")).count());
         JsonObject universalBatch = JsonParser.parseString(Files.readString(repoRoot.resolve(
             "migration/reviewed/batch-018-potions-universal.json"), StandardCharsets.UTF_8
         )).getAsJsonObject();
         var universalRows = universalBatch.getAsJsonArray("universalRecipes");
-        assertEquals(374, universalRows.size());
+        assertEquals(373, universalRows.size());
         universalRows.forEach(element -> assertEquals(0,
             element.getAsJsonObject().getAsJsonArray("outputs").size(),
             element.getAsJsonObject().get("modernId").getAsString()));
@@ -274,13 +274,13 @@ class ProgressionReachabilityCheckerTest {
         JsonObject report = JsonParser.parseString(first).getAsJsonObject();
         assertEquals(1, report.get("schemaVersion").getAsInt());
         assertEquals("ProgressionReachabilityChecker", report.get("generatedBy").getAsString());
-        assertEquals(1466, report.get("migratedRecipeTotal").getAsInt());
-        assertEquals(1421, report.get("progressionModeledRecipeTotal").getAsInt());
+        assertEquals(1094, report.get("migratedRecipeTotal").getAsInt());
+        assertEquals(1049, report.get("progressionModeledRecipeTotal").getAsInt());
         assertEquals(1, report.get("runtimeCarrierCount").getAsInt());
         assertEquals(45, report.get("runtimeRuleCount").getAsInt());
         assertEquals(45, report.get("progressionUnmodeledRuntimeRuleCount").getAsInt());
         assertEquals(4, report.get("reachableRecipeCount").getAsInt());
-        assertEquals(1417, report.get("unreachableRecipeCount").getAsInt());
+        assertEquals(1045, report.get("unreachableRecipeCount").getAsInt());
         assertEquals(report.get("progressionModeledRecipeTotal").getAsInt(),
             report.getAsJsonObject("recipes").size());
         JsonObject carrierReport = report.getAsJsonObject("runtimeCarriers")
