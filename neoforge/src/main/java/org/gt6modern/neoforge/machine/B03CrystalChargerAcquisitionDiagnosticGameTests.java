@@ -46,7 +46,10 @@ public final class B03CrystalChargerAcquisitionDiagnosticGameTests {
     private record Variant(String label, List<ItemStack> grid) {}
     private record Wrong(String label, int slot, ItemStack replacement) {}
     private enum Outcome { PAID, ABSENT_NO_DEBIT, OTHER_PREVIEW_NOT_TAKEN }
-    private static final String[] CASINGS = {"tin_alloy", "steel_galvanized", "aluminium", "stainless_steel", "chromium", "titanium"};
+    private static final int TIER_SIX = 6;
+    private static final String[] CASINGS = {
+        "tin_alloy", "steel_galvanized", "aluminium", "stainless_steel", "chromium", "titanium", "iridium"
+    };
 
     @GameTest(template = TEMPLATE, timeoutTicks = 300)
     public void crystalChargerExistingHeaterPaidControl(GameTestHelper h) { WORKBENCH.positive(h, true); }
@@ -76,6 +79,16 @@ public final class B03CrystalChargerAcquisitionDiagnosticGameTests {
     public void crystalCharger10144ActualSourceAcquisition(GameTestHelper h) { diagnose(h, new Row(4, CASINGS[4], true)); }
     @GameTest(template = TEMPLATE, timeoutTicks = 300)
     public void crystalCharger10145ActualSourceAcquisition(GameTestHelper h) { diagnose(h, new Row(5, CASINGS[5], true)); }
+    @GameTest(template = TEMPLATE, timeoutTicks = 300)
+    public void crystalCharger10136ActualSourceAcquisition(GameTestHelper h) {
+        diagnose(h, new Row(TIER_SIX, CASINGS[TIER_SIX], false));
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 300)
+    public void crystalCharger10146ActualSourceAcquisition(GameTestHelper h) {
+        diagnose(h, new Row(TIER_SIX, CASINGS[TIER_SIX], true));
+    }
+
     private static void diagnose(GameTestHelper h,Row row){
         var bench = WORKBENCH;
         var actor=B04FilterTestSupport.player(h,h.absolutePos(new BlockPos(1,1,1)));
@@ -89,6 +102,12 @@ public final class B03CrystalChargerAcquisitionDiagnosticGameTests {
             var variants=variants(row,canonical);
             var wrongs=wrongs(row,canonical);
             bench.fixture(variants.size()==row.lawful()&&wrongs.size()==row.negativeCount(),"bounded source sample count");
+            int expectedOrdinaryPreview = row.large() ? 1 : 0;
+            if (row.large() && row.tier() == TIER_SIX) {
+                // T6 ordinary acquisition is not yet established; measure the independent
+                // ordinary preview before classifying the large wrong-center contrast.
+                expectedOrdinaryPreview = observeTierSixOrdinaryPreview(actor, menu);
+            }
             int paid=0,absent=0,other=0,rejected=0,wrongPreview=0,ordinaryPreview=0;
             for(var wrong:wrongs){
                 var altered=replace(canonical,wrong.slot(),wrong.replacement());
@@ -118,7 +137,6 @@ public final class B03CrystalChargerAcquisitionDiagnosticGameTests {
                     case OTHER_PREVIEW_NOT_TAKEN -> other++;
                 }
             }
-            int expectedOrdinaryPreview = row.large() ? 1 : 0;
             boolean pass = paid == row.lawful() && rejected == row.negativeCount() - expectedOrdinaryPreview
                 && ordinaryPreview == expectedOrdinaryPreview && wrongPreview == 0;
             String verdict=pass?"PASS":(other>0||wrongPreview>0?"OTHER_PREVIEW_NOT_TAKEN":"SOURCE_ACQUISITION_RED");
@@ -131,6 +149,25 @@ public final class B03CrystalChargerAcquisitionDiagnosticGameTests {
         } finally {B04FilterTestSupport.closePlayer(actor);}
     }
 
+
+    private static int observeTierSixOrdinaryPreview(ServerPlayer actor, CraftingMenu menu) {
+        var ordinary = new Row(TIER_SIX, CASINGS[TIER_SIX], false);
+        var before = WORKBENCH.transfer(actor, menu, canonical(ordinary));
+        var preview = menu.getSlot(0).getItem().copy();
+        int expected = 0;
+        if (preview.isEmpty()) {
+            WORKBENCH.emptyTake(actor, menu, before);
+        } else {
+            WORKBENCH.fixture(ItemStack.matches(charger(TIER_SIX, false), preview),
+                "T6 ordinary preview is exact or absent");
+            WORKBENCH.unchanged(menu, before);
+            expected = 1;
+        }
+        WORKBENCH.recover(actor, menu, before);
+        System.out.println(MARKER + "_ORDINARY_CONTRAST id=" + ordinary.id()
+            + " preview=" + WORKBENCH.key(preview) + " debit=0");
+        return expected;
+    }
 
     private static List<ItemStack> canonical(Row row) {
         var field = component(FIELD_BASE + row.tier());
@@ -275,6 +312,16 @@ public final class B03CrystalChargerAcquisitionDiagnosticGameTests {
     @GameTest(template = TEMPLATE, timeoutTicks = 300)
     public void crystalCharger10145EarnedPlacement(GameTestHelper h) {
         earnedPlacement(h, new Row(5, CASINGS[5], true));
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 300)
+    public void crystalCharger10136EarnedPlacement(GameTestHelper h) {
+        earnedPlacement(h, new Row(TIER_SIX, CASINGS[TIER_SIX], false));
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 300)
+    public void crystalCharger10146EarnedPlacement(GameTestHelper h) {
+        earnedPlacement(h, new Row(TIER_SIX, CASINGS[TIER_SIX], true));
     }
 
     private static ItemStack earnSmall(ServerPlayer actor, CraftingMenu menu, int tier) {
