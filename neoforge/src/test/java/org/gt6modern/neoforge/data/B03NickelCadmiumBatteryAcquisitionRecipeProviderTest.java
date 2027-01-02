@@ -35,27 +35,53 @@ class B03NickelCadmiumBatteryAcquisitionRecipeProviderTest {
 
     @Test
     void exactStableFiveSourceAssembliesAndCodec(@TempDir Path root) throws Exception {
-        verifyFamily(root, false);
+        verifyFamily(root, Family.NICKEL_CADMIUM);
     }
 
     @Test
     void exactAdvancedLithiumCobaltSourceAssembliesAndCodec(@TempDir Path root) throws Exception {
-        verifyFamily(root, true);
+        verifyFamily(root, Family.LITHIUM_COBALT);
     }
 
-    private void verifyFamily(Path root, boolean advanced) throws Exception {
+    @Test
+    void exactAdvancedLithiumManganeseSourceAssembliesAndCodec(@TempDir Path root) throws Exception {
+        verifyFamily(root, Family.LITHIUM_MANGANESE);
+    }
+
+    private enum Family {
+        NICKEL_CADMIUM(14020, 1044, 20005, "nickel_cadmium_battery_", false),
+        LITHIUM_COBALT(14030, 1054, 20007, "lithium_cobalt_battery_", true),
+        LITHIUM_MANGANESE(14040, 1064, 20009, "lithium_manganese_battery_", true);
+
+        private final int firstId;
+        private final int firstSourceLine;
+        private final int filledCellId;
+        private final String prefix;
+        private final boolean advanced;
+
+        Family(int firstId, int firstSourceLine, int filledCellId, String prefix, boolean advanced) {
+            this.firstId = firstId;
+            this.firstSourceLine = firstSourceLine;
+            this.filledCellId = filledCellId;
+            this.prefix = prefix;
+            this.advanced = advanced;
+        }
+    }
+
+    private void verifyFamily(Path root, Family family) throws Exception {
+        boolean advanced = family.advanced;
         var provider = new B02ToolManufacturingRecipeProvider(new PackOutput(root));
         provider.run(CachedOutput.NO_CACHE).join();
         var folder = root.resolve("data/gt6modern/recipe/b03");
         var committed = Path.of(System.getProperty("gt6modern.repoRoot")).resolve("neoforge/src/generated/resources");
         Map<Path, byte[]> snapshots = new HashMap<>();
         try (var paths = Files.list(folder)) {
-            assertEquals(272, paths.count());
+            assertEquals(277, paths.count());
         }
         var codec = new SourceCraftingRecipe.Serializer();
         for (int tier = 0; tier < CABLES.length; tier++) {
-            int id = (advanced ? 14030 : 14020) + tier;
-            var file = folder.resolve((advanced ? "lithium_cobalt_battery_" : "nickel_cadmium_battery_") + id + ".json");
+            int id = family.firstId + tier;
+            var file = folder.resolve(family.prefix + id + ".json");
             var bytes = Files.readAllBytes(file);
             snapshots.put(file, bytes);
             assertArrayEquals(Files.readAllBytes(committed.resolve(root.relativize(file))), bytes);
@@ -67,12 +93,12 @@ class B03NickelCadmiumBatteryAcquisitionRecipeProviderTest {
             var source = json.getAsJsonObject("source");
             assertEquals("src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
                 source.get("legacyPath").getAsString());
-            assertEquals(Integer.toString((advanced ? 1054 : 1044) + tier), source.get("legacyLines").getAsString());
+            assertEquals(Integer.toString(family.firstSourceLine + tier), source.get("legacyLines").getAsString());
             assertEquals((advanced ? "MultiTileEntityBatteryAdvEU" : "MultiTileEntityBatteryEU") + VOLTAGES[tier], source.get("legacySymbol").getAsString());
             var key = json.getAsJsonObject("key");
             assertEquals(!advanced && tier < 2 ? Set.of("W", "B", "P", "x")
                 : tier == 4 ? Set.of("W", "B", "P", "C") : Set.of("W", "B", "P", "x", "C"), key.keySet());
-            assertEquals("gt6modern:standalone_multi_item_technological_" + (advanced ? 20007 : 20005),
+            assertEquals("gt6modern:standalone_multi_item_technological_" + family.filledCellId,
                 key.getAsJsonObject("B").getAsJsonObject("ingredient").get("item").getAsString());
             var plate = key.getAsJsonObject("P").getAsJsonObject("ingredient");
             assertEquals("gt6modern:form_plate", plate.get("items").getAsString());
