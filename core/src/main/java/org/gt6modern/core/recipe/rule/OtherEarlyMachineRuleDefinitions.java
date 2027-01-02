@@ -157,10 +157,15 @@ public final class OtherEarlyMachineRuleDefinitions {
             }
         }
         nativeLenses(result, 154, ruby, "plate_gem", 1, 256, 30402, greenLenses);
-        nativeLenses(result, 160, "MT.Pt", "foil", 4, 16, 30005, List.of(
+        var redLenses = List.of(
             "MT.DiamondRed", "MT.Bixbite", "MT.Ruby", "MT.BalasRuby", "MT.Almandine", "MT.Spessartine",
             "MT.Jasper", "MT.TigerEyeRed", "MT.AventurineRed", "MT.OnyxRed", "MT.CrimsonMiddle",
-            "MT.Zircon", "MT.Redstone", "MT.InfusedFire", "MT.HexoriumRed", "MT.OREMATS.Realgar"));
+            "MT.Zircon", "MT.Redstone", "MT.InfusedFire", "MT.HexoriumRed", "MT.OREMATS.Realgar");
+        for (var member : members("Cu")) {
+            nativeLenses(result, 158, member, "foil", 4, 16, 30001, redLenses);
+        }
+        nativeLenses(result, 159, "MT.Au", "foil", 4, 16, 30003, redLenses);
+        nativeLenses(result, 160, "MT.Pt", "foil", 4, 16, 30005, redLenses);
     }
 
     private static void nativeLenses(List<UniversalProcessingRecipe> result, int line, String inputSymbol,

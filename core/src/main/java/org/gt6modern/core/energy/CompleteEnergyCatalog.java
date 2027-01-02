@@ -9,7 +9,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 
-/** Supported source EU, RU, KU, HU, CU, LU and Ignis milliVis energy semantics. */
+/** Supported source EU, RU, KU, HU, CU, LU, QU and Ignis milliVis energy semantics. */
 public final class CompleteEnergyCatalog {
     public static final String RESOURCE =
         "/org/gt6modern/core/energy/generated/energy-family-catalog.tsv";
