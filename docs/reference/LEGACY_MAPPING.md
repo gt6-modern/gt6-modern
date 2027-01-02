@@ -1963,3 +1963,7 @@ Pinned Loader1064–1068 and MultiItemTechnological L481–482: **KEEP_LOGIC** f
 ## B02 higher electric Autocrafter 20342–20345 ordinary four-to-nine occupied-cell genuine paper
 
 Pinned RecipeMapAutocrafting L66–130 and MultiTileEntityBasicMachine L768–773: **KEEP_LOGIC** actual genuine source blueprint count-one cells and ordinary recipe fixed work; **REWRITE_PLATFORM** broaden higher normal no-remainder scope to the native nine-cell grid. Exact grouping/physical allocations, no missing-item debit, live ordinary recipe output and retained paper. [Actual evidence](../evidence/reports/B02-HIGHER-AUTOCRAFTER-FOUR-NINE-2027-01-02.md). Higher remainder and separate multi-input external admission pending.
+
+## B03 earned standard EU portable battery runtime 14000–14044 (25 identities)
+
+Pinned Loader L1009–1068 and Base08 L155–174: **KEEP_LOGIC** per-chemistry/tier occupied battery and legal packet accounting. **REWRITE_PLATFORM** actual earned registered battery, natural front-only transfer and exact portable charge on loot/physical re-placement. [Actual evidence](../evidence/reports/B03-EARNED-EU-BATTERY-RUNTIME-2027-01-02.md). This validates existing behavior within the tested range; no whole-family manufacture or transport claim.
