@@ -67,8 +67,8 @@ class B02LvAutocrafterPoweredPaperRecipeTest {
         assertTrue(LvAutocrafterPaperRecipeResolver.typedTemplate(ItemStack.EMPTY, REG).isEmpty());
     }
 
-    @Test void higherPoweredScopeAllowsOneToThreeCellsButNeverRemainders() {
-        var higher = LvAutocrafterPaperRecipeResolver.TemplateScope.HIGHER_THREE_ORDINARY;
+    @Test void higherPoweredScopeAllowsOneToNineCellsButNeverRemainders() {
+        var higher = LvAutocrafterPaperRecipeResolver.TemplateScope.HIGHER_ORDINARY;
         var lv = LvAutocrafterPaperRecipeResolver.TemplateScope.LV_FULL;
         var plank = new ItemStack(Items.OAK_PLANKS);
         var stick = new ItemStack(Items.STICK);
@@ -76,8 +76,12 @@ class B02LvAutocrafterPoweredPaperRecipeTest {
         assertTrue(higher.permitsTemplate(List.of(plank)));
         assertTrue(higher.permitsTemplate(List.of(plank, plank.copy())));
         assertTrue(higher.permitsTemplate(List.of(new ItemStack(Items.COBBLESTONE), stick, stick.copy())));
-        assertFalse(higher.permitsTemplate(List.of(plank, plank.copy(), stick, stick.copy())));
-        assertFalse(higher.permitsTemplate(Collections.nCopies(9, plank)));
+        for (int occupied = 4; occupied <= 9; occupied++) {
+            assertTrue(higher.permitsTemplate(Collections.nCopies(occupied, plank)));
+        }
+        assertTrue(higher.permitsTemplate(List.of(plank, plank.copy(), stick, stick.copy())));
+        assertFalse(higher.permitsTemplate(Collections.nCopies(10, plank)));
+        assertFalse(higher.permitsOutputs(List.of()));
         assertTrue(lv.permitsTemplate(Collections.nCopies(9, plank)));
         var primary = ADAPTER.toRecipeInput(new ItemStack(Items.CAKE), REG).orElseThrow();
         var remainder = ADAPTER.toRecipeInput(new ItemStack(Items.BUCKET), REG).orElseThrow();
