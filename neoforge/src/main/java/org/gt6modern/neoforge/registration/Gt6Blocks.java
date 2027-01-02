@@ -735,7 +735,8 @@ public final class Gt6Blocks {
                     || entry.legacyClass().equals("MultiTileEntityBatteryBoxLarge")
                     // Legacy pure texture subclasses of TileEntityBase10EnergyBatBox (S6).
                     || entry.legacyClass().equals("MultiTileEntityCrystalCharger")
-                    || entry.legacyClass().equals("MultiTileEntityCrystalChargerLarge")) ? new BatteryBoxBlock(
+                    || entry.legacyClass().equals("MultiTileEntityCrystalChargerLarge")
+                    || org.gt6modern.neoforge.machine.BatteryBoxBlockEntity.isZpmDecharger(entry)) ? new BatteryBoxBlock(
                     BlockBehaviour.Properties.of()
                         .strength(parseFloat(entry.hardness(), 4.0F), parseFloat(entry.resistance(), 6.0F))
                         .sound(SoundType.METAL), entry

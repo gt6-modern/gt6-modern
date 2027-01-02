@@ -33,24 +33,64 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 class B03CrystalChargerAcquisitionRecipeProviderTest {
-    private static final String[] CASINGS = {"tin_alloy", "steel_galvanized", "aluminium", "stainless_steel", "chromium", "titanium"};
-    private static final int[] LAWFUL = {11, 11, 9, 7, 5, 3};
+    private static final String[] CASINGS = {"tin_alloy", "steel_galvanized", "aluminium", "stainless_steel", "chromium", "titanium", "iridium"};
+    private static final int[] LAWFUL = {11, 11, 9, 7, 5, 3, 1};
     private static final RegistryAccess REG=RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY);
     private static final SourceCraftingRecipe.Serializer CODEC=new SourceCraftingRecipe.Serializer();
 
-    @Test void sixSmallStableExactRecipesAndPhysicalMapAndStreamCodec46Lawful30Wrong(@TempDir Path root)throws Exception{
+    @Test void sevenSmallStableExactRecipesAndPhysicalMapAndStreamCodec47Lawful35Wrong(@TempDir Path root)throws Exception{
         verifyFamily(root,false);
     }
 
-    @Test void sixLargeStableExactRecipesAndPhysicalMapAndStreamCodec46Lawful36Wrong(@TempDir Path root)throws Exception{
+    @Test void sevenLargeStableExactRecipesAndPhysicalMapAndStreamCodec47Lawful42Wrong(@TempDir Path root)throws Exception{
         verifyFamily(root,true);
+    }
+
+    @Test void twoZpmDechargersPreservePinnedSourceAndExactPhysicalGrid(@TempDir Path root) throws Exception {
+        var provider = new B02ToolManufacturingRecipeProvider(new PackOutput(root));
+        provider.run(CachedOutput.NO_CACHE).join();
+        var folder = root.resolve("data/gt6modern/recipe/b03");
+        var committed = Path.of(System.getProperty("gt6modern.repoRoot")).resolve("neoforge/src/generated/resources/data/gt6modern/recipe/b03");
+        Map<TagKey<Item>,List<Holder<Item>>> before = new HashMap<>();
+        BuiltInRegistries.ITEM.getTags().forEach(pair -> before.put(pair.getFirst(), pair.getSecond().stream().toList()));
+        var bound = new HashMap<>(before);
+        bound.put(TagKey.create(Registries.ITEM, ResourceLocation.parse("gt6modern:circuit6")),
+            List.of(BuiltInRegistries.ITEM.wrapAsHolder(tech(30306).getItem())));
+        try {
+            BuiltInRegistries.ITEM.bindTags(bound);
+            for (int id : new int[] {11170, 11171}) {
+                boolean quantum = id == 11170;
+                var path = folder.resolve("zpm_decharger_" + id + ".json");
+                assertArrayEquals(Files.readAllBytes(committed.resolve(path.getFileName())), Files.readAllBytes(path));
+                var json = JsonParser.parseString(Files.readString(path)).getAsJsonObject();
+                assertEquals(quantum ? "1000" : "1001", json.getAsJsonObject("source").get("legacyLines").getAsString());
+                assertEquals(quantum ? "MultiTileEntityZPMDechargerQU" : "MultiTileEntityZPMDechargerEU",
+                    json.getAsJsonObject("source").get("legacySymbol").getAsString());
+                var recipe = CODEC.codec().codec().parse(REG.createSerializationContext(JsonOps.INSTANCE), json).getOrThrow();
+                assertEquals(List.of("PCP", "CMC", "FCF"), recipe.pattern());
+                var target = registered("machine/crystal_charger/" + id);
+                var proc = tech(quantum ? 30502 : 30504);
+                var casing = MaterialFormStacks.create(MaterialId.gt6Modern("osmiridium"), "casing_machine_dense", 1);
+                var grid = List.of(proc, tech(30306), proc.copy(), tech(30306), casing, tech(30306), tech(12106), tech(30306), tech(12106));
+                var input = CraftingInput.of(3, 3, grid);
+                assertTrue(recipe.matches(input, null));
+                assertTrue(ItemStack.matches(target, recipe.assemble(input, REG)));
+                for (var wrong : List.of(replace(grid, 0, tech(quantum ? 30504 : 30502)),
+                        replace(grid, 1, tech(30305)), replace(grid, 6, tech(12105)),
+                        replace(grid, 4, MaterialFormStacks.create(MaterialId.gt6Modern("osmiridium"), "casing_machine", 1)))) {
+                    assertFalse(recipe.matches(CraftingInput.of(3, 3, wrong), null));
+                }
+            }
+        } finally {
+            BuiltInRegistries.ITEM.bindTags(before);
+        }
     }
 
     private static void verifyFamily(Path root,boolean large)throws Exception{
         var provider=new B02ToolManufacturingRecipeProvider(new PackOutput(root));provider.run(CachedOutput.NO_CACHE).join();
         var folder=root.resolve("data/gt6modern/recipe/b03");
-        try(var paths=Files.walk(root)){assertEquals(530,paths.filter(Files::isRegularFile).count());}
-        try(var paths=Files.list(folder)){assertEquals(289,paths.count());}
+        try(var paths=Files.walk(root)){assertEquals(539,paths.filter(Files::isRegularFile).count());}
+        try(var paths=Files.list(folder)){assertEquals(298,paths.count());}
         var committed=Path.of(System.getProperty("gt6modern.repoRoot")).resolve("neoforge/src/generated/resources");
         var snapshots=new HashMap<Path,byte[]>();
         var tags=committed.resolve("data/gt6modern/tags/item");
@@ -66,7 +106,7 @@ class B03CrystalChargerAcquisitionRecipeProviderTest {
         int legal=0,wrong=0;
         try{
             BuiltInRegistries.ITEM.bindTags(bound);
-            for(int i=0;i<6;i++){
+            for(int i=0;i<CASINGS.length;i++){
                 int id=(large?10140:10130)+i;var p=folder.resolve("crystal_charger_"+id+".json");
                 var bytes=Files.readAllBytes(p);snapshots.put(p,bytes);assertArrayEquals(Files.readAllBytes(committed.resolve(root.relativize(p))),bytes);
                 var j=JsonParser.parseString(Files.readString(p)).getAsJsonObject();assertEquals("gt6modern:source_crafting",j.get("type").getAsString());
@@ -115,7 +155,7 @@ class B03CrystalChargerAcquisitionRecipeProviderTest {
                 }finally{buf.release();}
             }
         }finally{BuiltInRegistries.ITEM.bindTags(before);}
-        assertEquals(46,legal);assertEquals(large?36:30,wrong);
+        assertEquals(47,legal);assertEquals(large?42:35,wrong);
         provider.run(CachedOutput.NO_CACHE).join();
         for(var e:snapshots.entrySet())assertArrayEquals(e.getValue(),Files.readAllBytes(e.getKey()));
     }

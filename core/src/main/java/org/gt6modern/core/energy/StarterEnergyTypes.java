@@ -11,6 +11,7 @@ public final class StarterEnergyTypes {
     public static final EnergyTypeId CRYO = EnergyTypeId.gt6Modern("cryo");
     public static final EnergyTypeId VIS_IGNIS = EnergyTypeId.gt6Modern("vis_ignis");
     public static final EnergyTypeId LIGHT = EnergyTypeId.gt6Modern("light");
+    public static final EnergyTypeId QUANTUM = EnergyTypeId.gt6Modern("qu");
 
     private StarterEnergyTypes() {
     }

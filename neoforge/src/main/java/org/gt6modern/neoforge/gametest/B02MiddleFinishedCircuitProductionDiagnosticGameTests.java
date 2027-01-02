@@ -45,6 +45,7 @@ public final class B02MiddleFinishedCircuitProductionDiagnosticGameTests {
     private static final String TEMPLATE = B02ToolManufacturingGameTests.TEMPLATE;
     private static final String MARKER = "B02_MIDDLE_CIRCUIT_DIAGNOSTIC";
     private static final String TIN = "molten_tin", SOLDER = "molten_soldering_alloy";
+    private static final String LEAD = "molten_lead";
     private record Source(int line, int output, int duration, String fluid, boolean control) {
         boolean press() { return fluid == null; }
         int rate() { return press() ? 16 : 0; }
@@ -87,6 +88,178 @@ public final class B02MiddleFinishedCircuitProductionDiagnosticGameTests {
     @GameTest(template=TEMPLATE, timeoutTicks=420)
     public void middleCircuitExistingUltimateSolderControl737(GameTestHelper helper) {
         observe(helper,new Source(737,30306,64,SOLDER,true));
+    }
+
+    @GameTest(template=TEMPLATE, timeoutTicks=420)
+    public void crystalProcessorDiamondSource767(GameTestHelper helper) {
+        observe(helper,new Source(767,30501,16,null,false));
+    }
+    @GameTest(template=TEMPLATE, timeoutTicks=420)
+    public void crystalProcessorRubyControl768(GameTestHelper helper) {
+        observe(helper,new Source(768,30502,16,null,true));
+    }
+    @GameTest(template=TEMPLATE, timeoutTicks=420)
+    public void crystalProcessorEmeraldSource769(GameTestHelper helper) {
+        observe(helper,new Source(769,30503,16,null,false));
+    }
+    @GameTest(template=TEMPLATE, timeoutTicks=420)
+    public void crystalProcessorSapphireControl770(GameTestHelper helper) {
+        observe(helper,new Source(770,30504,16,null,true));
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 420)
+    public void standardCircuitSource574(GameTestHelper helper) {
+        observe(helper, new Source(574, 30004, 64, null, false));
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 420)
+    public void standardCircuitSource674(GameTestHelper helper) {
+        observe(helper, new Source(674, 30201, 64, null, true));
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 420)
+    public void standardCircuitSource675(GameTestHelper helper) {
+        observe(helper, new Source(675, 30202, 64, null, true));
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 420)
+    public void standardCircuitSource676(GameTestHelper helper) {
+        observe(helper, new Source(676, 30202, 64, null, false));
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 420)
+    public void standardCircuitSource677(GameTestHelper helper) {
+        observe(helper, new Source(677, 30202, 64, null, false));
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 420)
+    public void standardCircuitSource678(GameTestHelper helper) {
+        observe(helper, new Source(678, 30202, 64, null, false));
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 420)
+    public void standardCircuitSource679(GameTestHelper helper) {
+        observe(helper, new Source(679, 30202, 64, null, false));
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 420)
+    public void standardCircuitSource680(GameTestHelper helper) {
+        observe(helper, new Source(680, 30201, 64, null, false));
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 420)
+    public void standardCircuitSource681(GameTestHelper helper) {
+        observe(helper, new Source(681, 30202, 64, null, false));
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 420)
+    public void standardCircuitSource682(GameTestHelper helper) {
+        observe(helper, new Source(682, 30203, 64, null, false));
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 420)
+    public void standardCircuitSource683(GameTestHelper helper) {
+        observe(helper, new Source(683, 30204, 64, null, false));
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 420)
+    public void standardCircuitSource684(GameTestHelper helper) {
+        observe(helper, new Source(684, 30204, 64, null, false));
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 420)
+    public void standardCircuitSource685(GameTestHelper helper) {
+        observe(helper, new Source(685, 30204, 64, null, false));
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 420)
+    public void standardCircuitSource686(GameTestHelper helper) {
+        observe(helper, new Source(686, 30201, 64, null, false));
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 420)
+    public void standardCircuitSource687(GameTestHelper helper) {
+        observe(helper, new Source(687, 30202, 64, null, false));
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 420)
+    public void standardCircuitSource688(GameTestHelper helper) {
+        observe(helper, new Source(688, 30203, 64, null, false));
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 420)
+    public void standardCircuitSource690(GameTestHelper helper) {
+        observe(helper, new Source(690, 30205, 64, null, false));
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 420)
+    public void standardCircuitSource720(GameTestHelper helper) {
+        observe(helper, new Source(720, 30301, 64, LEAD, true));
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 420)
+    public void standardCircuitSource721(GameTestHelper helper) {
+        observe(helper, new Source(721, 30301, 64, TIN, true));
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 420)
+    public void standardCircuitSource722(GameTestHelper helper) {
+        observe(helper, new Source(722, 30301, 64, SOLDER, true));
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 420)
+    public void standardCircuitSource723(GameTestHelper helper) {
+        observe(helper, new Source(723, 30301, 64, LEAD, false));
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 420)
+    public void standardCircuitSource724(GameTestHelper helper) {
+        observe(helper, new Source(724, 30302, 64, TIN, true));
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 420)
+    public void standardCircuitSource725(GameTestHelper helper) {
+        observe(helper, new Source(725, 30302, 64, SOLDER, false));
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 420)
+    public void standardCircuitSource726(GameTestHelper helper) {
+        observe(helper, new Source(726, 30301, 64, LEAD, false));
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 420)
+    public void standardCircuitSource727(GameTestHelper helper) {
+        observe(helper, new Source(727, 30302, 64, TIN, false));
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 420)
+    public void standardCircuitSource728(GameTestHelper helper) {
+        observe(helper, new Source(728, 30303, 64, SOLDER, false));
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 420)
+    public void standardCircuitSource729(GameTestHelper helper) {
+        observe(helper, new Source(729, 30302, 64, LEAD, false));
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 420)
+    public void standardCircuitSource732(GameTestHelper helper) {
+        observe(helper, new Source(732, 30303, 64, LEAD, false));
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 420)
+    public void standardCircuitSource733(GameTestHelper helper) {
+        observe(helper, new Source(733, 30304, 64, TIN, false));
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 420)
+    public void standardCircuitSource734(GameTestHelper helper) {
+        observe(helper, new Source(734, 30305, 64, SOLDER, false));
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 420)
+    public void standardCircuitSource735(GameTestHelper helper) {
+        observe(helper, new Source(735, 30304, 64, LEAD, false));
     }
 
     private static void observe(GameTestHelper helper,Source source) {
@@ -143,7 +316,7 @@ public final class B02MiddleFinishedCircuitProductionDiagnosticGameTests {
             return;
         }
         var recipe=match.orElseThrow();
-        if(!recipe.id().value().path().contains("source_%04d".formatted(source.line()))
+        if(!exactSourceLine(recipe, source.line())
             || recipe.itemOutputs().size()!=1
             || !ItemStack.matches(tech(source.output(),1),adapter.toMinecraftOutput(recipe.itemOutputs().getFirst(),reg))) {
             seq.thenExecute(()->{
@@ -215,18 +388,35 @@ public final class B02MiddleFinishedCircuitProductionDiagnosticGameTests {
         }).thenSucceed();
     }
 
+    private static boolean exactSourceLine(UniversalProcessingRecipe recipe, int line) {
+        String padded = "source_%04d".formatted(line);
+        String plain = "source_" + line;
+        for (String segment : recipe.id().value().path().split("/")) {
+            if (segment.equals(padded) || segment.equals(plain)) return true;
+        }
+        return false;
+    }
+
     private static List<ItemStack> legalInputs(GameTestHelper helper,Source s) {
+        if (s.line() >= 674 && s.line() <= 691) {
+            int index = s.line() - 674;
+            return List.of(tech(30002 + 2 * (index / 6), 1), tech(30101 + index % 6, 4));
+        }
+        if (s.line() >= 720 && s.line() <= 737) {
+            return List.of(tech(30201 + (s.line() - 720) / 3, 1));
+        }
         return switch(s.line()){
+            case 574 -> List.of(tech(30000, 1), tech(30003, 1));
             case 613,616 -> List.of(form(helper,s.line()==613?"gold":"platinum","wire_fine"),
                 form(helper,"signalum","wire_fine"),form(helper,"redstone_alloy","plate_gem_tiny"));
-            case 689,691 -> List.of(tech(30006,1),tech(s.line()==689?30104:30106,4));
-            case 730,731 -> List.of(tech(30204,1));
-            case 736,737 -> List.of(tech(30206,1));
+            case 767,768,769,770 -> List.of(tech(30500,1),tech(30401+s.line()-767,1));
             default -> throw new IllegalArgumentException("unsupported source line "+s.line());
         };
     }
     private static List<ItemStack> wrongInputs(Source s,List<ItemStack> legal) {
         if(!s.press()) return legal; // canonical fluid only 71 mB, not 72.
+        if (s.line() == 574) return List.of(legal.getFirst().copy()); // Missing wiring.
+        if(s.line()>=767 && s.line()<=770) return List.of(legal.getLast().copy()); // Missing socket.
         if(s.duration()==64) return List.of(legal.getFirst().copy(),legal.getLast().copyWithCount(3));
         return List.of(legal.get(0).copy(),legal.get(1).copy(),new ItemStack(Items.STICK));
     }

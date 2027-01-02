@@ -8,5 +8,6 @@ public enum EnergyAmountMeaning {
     HEAT,
     COLD,
     MILLI_VIS,
-    FREQUENCY
+    FREQUENCY,
+    QUANTUM_ENERGY
 }

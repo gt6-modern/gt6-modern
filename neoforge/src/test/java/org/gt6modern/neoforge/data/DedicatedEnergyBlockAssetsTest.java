@@ -102,15 +102,23 @@ class DedicatedEnergyBlockAssetsTest {
         new MachineBlockAssetsProvider(new PackOutput(output)).run(CachedOutput.NO_CACHE).join();
 
         int batteryBoxCount = 0;
+        var zpmDechargerIds = new java.util.HashSet<Integer>();
         int converterCount = 0;
+        var quantumConverterIds = new java.util.HashSet<Integer>();
         for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
             if (Gt6Blocks.isTreeHole(entry) || Gt6Blocks.isSapBag(entry)) continue;
             if (!Gt6Blocks.ownsItsCatalogShell(entry)) continue; // D188 / #496, #485
             Block host = registeredBlock(entry);
             if (host instanceof BatteryBoxBlock) {
                 batteryBoxCount++;
+                if (org.gt6modern.neoforge.machine.BatteryBoxBlockEntity.isZpmDecharger(entry)) {
+                    assertTrue(zpmDechargerIds.add(entry.legacyId()), "duplicate ZPM decharger ID");
+                }
             } else if (host instanceof EnergyConverterBlock) {
                 converterCount++;
+                if (entry.legacyClass().equals("MultiTileEntityQuantumEnergizerLaser")) {
+                    assertTrue(quantumConverterIds.add(entry.legacyId()), "duplicate quantum converter ID");
+                }
             } else {
                 continue;
             }
@@ -120,8 +128,11 @@ class DedicatedEnergyBlockAssetsTest {
             assertSixFacingOnly(path, state);
             assertHostMatchesVariants(host, state);
         }
-        assertEquals(40, batteryBoxCount, "batterybox/crystalcharger catalog identity count");
+        assertEquals(42, batteryBoxCount, "batterybox/crystalcharger/ZPM decharger catalog identity count");
+        assertEquals(java.util.Set.of(11170, 11171), zpmDechargerIds, "exact dedicated ZPM decharger identities");
         assertTrue(converterCount > 0, "expected at least one packet converter identity");
+        assertEquals(java.util.Set.of(10121, 10122, 10123, 10124, 10125), quantumConverterIds,
+            "exact dedicated quantum converter identities");
     }
 
     @Test void passiveBatteriesUseUnrotatedDefaultVariant() throws Exception {
@@ -129,6 +140,7 @@ class DedicatedEnergyBlockAssetsTest {
 
         int passiveCount = 0;
         var portableIvCellIds = new java.util.HashSet<Integer>();
+        var zpmDepositIds = new java.util.HashSet<Integer>();
         for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
             if (Gt6Blocks.isTreeHole(entry) || Gt6Blocks.isSapBag(entry)) continue;
             if (!Gt6Blocks.ownsItsCatalogShell(entry)) continue; // D188 / #496, #485
@@ -137,6 +149,9 @@ class DedicatedEnergyBlockAssetsTest {
             passiveCount++;
             if (entry.legacyClass().equals("MultiTileEntityAneutronicFusion")) {
                 assertTrue(portableIvCellIds.add(entry.legacyId()), "duplicate IV portable cell ID");
+            }
+            if (entry.legacyClass().equals("MultiTileEntityZPM")) {
+                assertTrue(zpmDepositIds.add(entry.legacyId()), "duplicate ZPM deposit ID");
             }
             String path = entry.id().path();
             assertHostFacingOnly(host);
@@ -167,7 +182,8 @@ class DedicatedEnergyBlockAssetsTest {
         }
         // Two already-registered portable IV cells now have the dedicated passive runtime.
         assertEquals(java.util.Set.of(14600, 14601), portableIvCellIds, "exact new passive cell identities");
-        assertEquals(41, passiveCount, "passive battery/cell catalog identity count");
+        assertEquals(java.util.Set.of(14999), zpmDepositIds, "exact inert ZPM deposit identity");
+        assertEquals(42, passiveCount, "passive battery/cell/deposit catalog identity count");
     }
 
     @Test void electromagnetUsesSixFacingsAndBasicOutputUnchanged() throws Exception {

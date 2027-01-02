@@ -1,0 +1,234 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package org.gt6modern.neoforge.gametest;
+
+import java.util.List;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestAssertException;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.BlockHitResult;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import org.gt6modern.core.energy.EnergyPacket;
+import org.gt6modern.core.energy.StarterEnergyTypes;
+import org.gt6modern.core.material.MaterialId;
+import org.gt6modern.core.recipe.StarterRecipeMaps;
+import org.gt6modern.neoforge.recipe.ItemStackRecipeAdapter;
+import org.gt6modern.neoforge.recipe.UniversalProcessingRecipeManager;
+import org.gt6modern.neoforge.energy.Gt6EnergyCapabilities;
+import org.gt6modern.neoforge.item.MaterialFormStacks;
+import org.gt6modern.neoforge.machine.MachineBlockEntity;
+
+/** Named physical red-lens wiring routes followed by actual earned wiring Press processing. */
+@GameTestHolder("gt6modern")
+@PrefixGameTestTemplate(false)
+public final class B02CircuitWiringEarnedPlateGameTests {
+    private static final String TEMPLATE = B02ToolManufacturingGameTests.TEMPLATE;
+    private static final String MARKER = "B02_CIRCUIT_WIRING_EARNED_PLATE";
+    private static final int LASER_TICKS = 64;
+    private static final int LASER_RATE = 16;
+    private static final int PRESS_TICKS = 64;
+    private static final int PRESS_RATE = 16;
+
+    @GameTest(template=TEMPLATE, timeoutTicks=360)
+    public void copperFoilToEarnedCircuitPlate(GameTestHelper h) { chain(h,"copper",30001,30002); }
+    @GameTest(template=TEMPLATE, timeoutTicks=360)
+    public void annealedCopperFoilToEarnedCircuitPlate(GameTestHelper h) { chain(h,"annealed_copper",30001,30002); }
+    @GameTest(template=TEMPLATE, timeoutTicks=360)
+    public void goldFoilToEarnedCircuitPlate(GameTestHelper h) { chain(h,"gold",30003,30004); }
+    @GameTest(template=TEMPLATE, timeoutTicks=360)
+    public void platinumFoilToEarnedCircuitPlate(GameTestHelper h) { chain(h,"platinum",30005,30006); }
+
+    private static void chain(GameTestHelper h,String material,int wiring,int circuitPlate) {
+        var actor=GameTestPlayers.create(h);
+        actor.setGameMode(GameType.SURVIVAL);
+        actor.getAbilities().instabuild=false;
+        var laser=place(h,actor,new BlockPos(1,1,2),20321);
+        var press=place(h,actor,new BlockPos(4,1,2),20231);
+        var laserRun=laser.basicProcessing();
+        var pressRun=press.basicProcessing();
+        var laserInput=laserRun.inventory().inputView();
+        var laserOutput=laserRun.inventory().outputView();
+        var pressInput=pressRun.inventory().inputView();
+        var pressOutput=pressRun.inventory().outputView();
+        var foil=MaterialFormStacks.create(MaterialId.gt6Modern(material),"foil",4);
+        var lens=MaterialFormStacks.create(MaterialId.gt6Modern("ruby"),"lens",1);
+        int[] lightPackets={0},kineticPackets={0};
+        long[] ticks={0,0};
+        ItemStack[] earned={ItemStack.EMPTY},product={ItemStack.EMPTY};
+        require(!foil.isEmpty()&&!lens.isEmpty(),"physical material/lens missing");
+        var registry=h.getLevel().registryAccess();
+        var adapter=new ItemStackRecipeAdapter();
+        var match=UniversalProcessingRecipeManager.instance().index(registry)
+            .findMachineDriven(StarterRecipeMaps.LASER_ENGRAVER,0,List.of(foil,lens).stream()
+                .map(stack->adapter.toRecipeInput(stack,registry).orElseThrow(
+                    ()->new GameTestAssertException("physical engraving input adapter missing"))).toList(), List.of(),LASER_RATE);
+        int line=switch(wiring){case 30001 ->158;case 30003 ->159;case 30005 ->160;
+            default -> throw new IllegalArgumentException("Unsupported wiring");};
+        if (match.isEmpty()) {
+            observeMissingEngraving(h,laser,foil,lens,line,wiring);
+            return;
+        }
+        var source=match.orElseThrow().recipe();
+        require(source.id().value().path().contains("source_%04d/".formatted(line))
+            && source.durationTicks()==LASER_TICKS && source.energy().unitsPerTick()==LASER_RATE
+            && ItemStack.matches(component(wiring),adapter.toMinecraftOutput(source.itemOutputs().getFirst(),registry)),
+            "live precise wiring engraving source mismatch");
+        h.startSequence().thenIdle(4).thenExecute(()->{
+            require(laser.observedServerTicks()>0 && press.observedServerTicks()>0,"natural hosts not ticking");
+            require(laserRun.energyBuffer().storedUnits()==0&&laserOutput.getStackInSlot(0).isEmpty(),"laser fixture not clean");
+            require(laserInput.insertItem(0,foil,false).isEmpty()&&ItemStack.matches(foil,laserInput.getStackInSlot(0)),
+                "actual four foil admission");
+            require(laserInput.insertItem(1,lens,false).isEmpty()&&ItemStack.matches(lens,laserInput.getStackInSlot(1)),
+                "actual retained red lens admission");
+            ticks[0]=laser.observedServerTicks();
+        }).thenWaitUntil(()->{
+            if(!laserOutput.getStackInSlot(0).isEmpty())return;
+            if(lightPackets[0]<LASER_TICKS&&laserRun.energyBuffer().storedUnits()<LASER_RATE){
+                var port=h.getLevel().getCapability(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,laser.getBlockPos(),Direction.UP);
+                require(port!=null&&port.energyType().equals(StarterEnergyTypes.LIGHT),"actual top LU port missing");
+                long before=laserRun.energyBuffer().storedUnits();
+                var receipt=port.receive(new EnergyPacket(StarterEnergyTypes.LIGHT,LASER_RATE,1),false);
+                require(receipt.acceptedPackets()==1&&!receipt.overcharged()&&laserRun.energyBuffer().storedUnits()-before==LASER_RATE,
+                    "actual LU payment mismatch");
+                lightPackets[0]++;
+            }
+            require(false,"awaiting named real laser output");
+        }).thenExecute(()->{
+            var expected=component(wiring);
+            require(ItemStack.matches(expected,laserOutput.getStackInSlot(0))&&laserInput.getStackInSlot(0).isEmpty()
+                &&ItemStack.matches(lens,laserInput.getStackInSlot(1))&&lightPackets[0]==LASER_TICKS
+                &&laserRun.energyBuffer().storedUnits()==0&&laser.observedServerTicks()-ticks[0]>=LASER_TICKS,
+                "laser output, retained lens or paid energy mismatch");
+            earned[0]=laserOutput.extractItem(0,64,false);
+            require(ItemStack.matches(earned[0],expected)&&laserOutput.extractItem(0,64,false).isEmpty(),"actual wiring extraction/repeat");
+            require(pressInput.getStackInSlot(0).isEmpty()&&pressInput.getStackInSlot(1).isEmpty()
+                &&pressOutput.getStackInSlot(0).isEmpty()&&pressRun.energyBuffer().storedUnits()==0,"Press fixture not clean");
+            var emptyPlate=component(30000);
+            var pressSource=UniversalProcessingRecipeManager.instance().index(registry)
+                .findMachineDriven(StarterRecipeMaps.PRESS,0,List.of(emptyPlate,earned[0]).stream()
+                    .map(stack->adapter.toRecipeInput(stack,registry).orElseThrow(
+                        ()->new GameTestAssertException("physical Press input adapter missing"))).toList(), List.of(),PRESS_RATE)
+                .orElseThrow(()->new GameTestAssertException("live earned Press source absent")).recipe();
+            int pressLine=573+(circuitPlate-30002)/2;
+            String pressPath=pressSource.id().value().path();
+            require(List.of(pressPath.split("/")).contains("source_%04d".formatted(pressLine))
+                || List.of(pressPath.split("/")).contains("source_"+pressLine), "live precise Press source line");
+            require(pressSource.durationTicks()==PRESS_TICKS
+                && pressSource.energy().unitsPerTick()==PRESS_RATE
+                && ItemStack.matches(component(circuitPlate),adapter.toMinecraftOutput(pressSource.itemOutputs().getFirst(),registry)),
+                "live precise earned Press source mismatch");
+            require(pressInput.insertItem(0,emptyPlate,false).isEmpty()&&ItemStack.matches(emptyPlate,pressInput.getStackInSlot(0)),
+                "actual supplied empty plate admission");
+            var actual=earned[0];
+            earned[0]=ItemStack.EMPTY;
+            require(pressInput.insertItem(1,actual,false).isEmpty()&&ItemStack.matches(actual,pressInput.getStackInSlot(1)),
+                "transfer actual earned wiring, not replacement item");
+            ticks[1]=press.observedServerTicks();
+        }).thenWaitUntil(()->{
+            if(!pressOutput.getStackInSlot(0).isEmpty())return;
+            if(kineticPackets[0]<PRESS_TICKS&&pressRun.energyBuffer().storedUnits()<PRESS_RATE){
+                var port=h.getLevel().getCapability(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,press.getBlockPos(),Direction.UP);
+                require(port!=null&&port.energyType().equals(StarterEnergyTypes.KINETIC_PUSH),"actual top KU port missing");
+                long before=pressRun.energyBuffer().storedUnits();
+                var receipt=port.receive(new EnergyPacket(StarterEnergyTypes.KINETIC_PUSH,PRESS_RATE,1),false);
+                require(receipt.acceptedPackets()==1&&!receipt.overcharged()&&pressRun.energyBuffer().storedUnits()-before==PRESS_RATE,
+                    "actual KU payment mismatch");
+                kineticPackets[0]++;
+            }
+            require(false,"awaiting real Press wiring plate");
+        }).thenExecute(()->{
+            var expected=component(circuitPlate);
+            require(ItemStack.matches(expected,pressOutput.getStackInSlot(0))&&pressInput.getStackInSlot(0).isEmpty()
+                &&pressInput.getStackInSlot(1).isEmpty()&&kineticPackets[0]==PRESS_TICKS
+                &&pressRun.energyBuffer().storedUnits()==0&&press.observedServerTicks()-ticks[1]>=PRESS_TICKS
+                &&earned[0].isEmpty(),"Press output, earned and supplied input or energy debit mismatch");
+            product[0]=pressOutput.extractItem(0,64,false);
+            require(ItemStack.matches(product[0],expected)&&pressOutput.extractItem(0,64,false).isEmpty(),"actual wiring plate extraction/repeat");
+        }).thenIdle(3).thenExecute(()->{
+            require(pressOutput.getStackInSlot(0).isEmpty()&&laserOutput.getStackInSlot(0).isEmpty()
+                &&ItemStack.matches(product[0],component(circuitPlate))&&ItemStack.matches(lens,laserInput.getStackInSlot(1)),
+                "free repeat or lens identity drift");
+            System.out.println(MARKER+"_SUMMARY wiring="+wiring+" circuitPlate="+circuitPlate
+                +" paidLU="+(long)lightPackets[0]*LASER_RATE+" paidKU="+(long)kineticPackets[0]*PRESS_RATE
+                +" extractedWiring=1 spentWiring=1 actualCircuitPlate=1 repeat=0 retainedLens=1 suppliedHostsAndEmptyPlate=true result=PASS");
+        }).thenSucceed();
+    }
+
+    private static void observeMissingEngraving(GameTestHelper h,MachineBlockEntity host,
+            ItemStack foil,ItemStack lens,int line,int wiring) {
+        var runtime=host.basicProcessing();
+        var input=runtime.inventory().inputView();
+        var output=runtime.inventory().outputView();
+        var offered=List.of(foil,lens);
+        var accepted=new ItemStack[2];
+        var returned=new ItemStack[2];
+        long[] ticks={0};
+        h.startSequence().thenIdle(4).thenExecute(()->{
+            require(host.observedServerTicks()>0&&runtime.energyBuffer().storedUnits()==0,
+                "actual laser fixture not clean");
+            for (int slot=0;slot<offered.size();slot++) {
+                var physical=offered.get(slot);
+                require(input.getStackInSlot(slot).isEmpty(),"initial laser input occupied");
+                returned[slot]=input.insertItem(slot,physical.copy(),false).copy();
+                accepted[slot]=input.getStackInSlot(slot).copy();
+                require((returned[slot].isEmpty()||ItemStack.isSameItemSameComponents(physical,returned[slot]))
+                    &&(accepted[slot].isEmpty()||ItemStack.isSameItemSameComponents(physical,accepted[slot]))
+                    &&returned[slot].getCount()+accepted[slot].getCount()==physical.getCount(),"unpaid input admission mismatch");
+            }
+            ticks[0]=host.observedServerTicks();
+        }).thenIdle(LASER_TICKS+4).thenExecute(()->{
+            for (int slot=0;slot<offered.size();slot++) {
+                require(ItemStack.matches(accepted[slot],input.getStackInSlot(slot)),"absent source consumed input");
+            }
+            for(int slot=0;slot<output.getSlots();slot++)require(output.getStackInSlot(slot).isEmpty(),"unexpected output");
+            require(runtime.energyBuffer().storedUnits()==0&&host.observedServerTicks()-ticks[0]>=LASER_TICKS,
+                "unpaid actual observation boundary");
+            System.out.println(MARKER+"_LASER_SOURCE_RED line="+line+" wiring="+wiring
+                +" lookup=NONE naturalIdleTicks="+(host.observedServerTicks()-ticks[0])
+                +" accepted="+(accepted[0].getCount()+accepted[1].getCount())
+                +" returned="+(returned[0].getCount()+returned[1].getCount())
+                +" unchangedInputs=true paid=0 output=EMPTY result=SOURCE_ACQUISITION_RED");
+            h.fail("live physical red lens route missing at pinned source "+line);
+        }).thenSucceed();
+    }
+
+    private static MachineBlockEntity place(GameTestHelper helper,ServerPlayer actor,BlockPos relative,int id) {
+        var level=helper.getLevel();
+        var pos=helper.absolutePos(relative);
+        var key=ResourceLocation.parse("gt6modern:machine/basic_processing/"+id);
+        var block=BuiltInRegistries.BLOCK.get(key);
+        require(block!=Blocks.AIR&&BuiltInRegistries.BLOCK.getKey(block).equals(key),"actual registered host missing");
+        level.setBlockAndUpdate(pos,Blocks.AIR.defaultBlockState());
+        level.setBlockAndUpdate(pos.below(),Blocks.STONE.defaultBlockState());
+        actor.setPos(pos.getCenter().add(2,0,0));
+        actor.setYRot(0);actor.setXRot(0);
+        var paid=new ItemStack(block);
+        actor.setItemInHand(InteractionHand.MAIN_HAND,paid);
+        var hit=new BlockHitResult(pos.below().getCenter().add(0,.5,0),Direction.UP,pos.below(),false);
+        require(!actor.getAbilities().instabuild&&paid.getItem() instanceof BlockItem item
+            &&item.place(new BlockPlaceContext(actor,InteractionHand.MAIN_HAND,paid,hit)).consumesAction()
+            &&paid.isEmpty()&&actor.getMainHandItem().isEmpty()&&level.getBlockState(pos).is(block)
+            &&level.getBlockEntity(pos) instanceof MachineBlockEntity,"actual supplied host placement failed");
+        var host=(MachineBlockEntity)level.getBlockEntity(pos);
+        require(host.entry().legacyId()==id&&host.basicProcessing()!=null,"supplied host identity mismatch");
+        return host;
+    }
+
+    private static ItemStack component(int id) {
+        return new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse("gt6modern:standalone_multi_item_technological_"+id)));
+    }
+    private static void require(boolean ok,String message) {
+        if(!ok)throw new GameTestAssertException(message);
+    }
+}

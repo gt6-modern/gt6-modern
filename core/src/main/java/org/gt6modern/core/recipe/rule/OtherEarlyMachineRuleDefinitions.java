@@ -140,27 +140,50 @@ public final class OtherEarlyMachineRuleDefinitions {
 
     /** MT lens declarations, not material RGB or a blanket form_lens tag. */
     private static void nativeAdvancedLenses(List<UniversalProcessingRecipe> result) {
-        nativeLenses(result, 154, "MT.Ruby", "plate_gem", 1, 256, 30402, List.of(
+        var greenLenses = List.of(
             "MT.DiamondGreen", "MT.Emerald", "MT.GreenSapphire", "MT.Spinel", "MT.JasperGreen",
             "MT.TigerEyeGreen", "MT.AventurineGreen", "MT.Amazonite", "MT.Jade", "MT.GreenMiddle",
-            "MT.InfusedEarth", "MT.HexoriumGreen"));
-        nativeLenses(result, 160, "MT.Pt", "foil", 4, 16, 30005, List.of(
+            "MT.InfusedEarth", "MT.HexoriumGreen");
+        for (var member : members("Diamond")) {
+            nativeLenses(result, 149, member, "plate_gem", 1, 256, 30401, greenLenses);
+        }
+        for (var member : members("Emerald")) {
+            nativeLenses(result, 151, member, "plate_gem", 1, 256, 30403, greenLenses);
+        }
+        MaterialId ruby = material("MT.Ruby");
+        for (var member : members("Sapphire")) {
+            if (!member.equals(ruby)) {
+                nativeLenses(result, 153, member, "plate_gem", 1, 256, 30404, greenLenses);
+            }
+        }
+        nativeLenses(result, 154, ruby, "plate_gem", 1, 256, 30402, greenLenses);
+        var redLenses = List.of(
             "MT.DiamondRed", "MT.Bixbite", "MT.Ruby", "MT.BalasRuby", "MT.Almandine", "MT.Spessartine",
             "MT.Jasper", "MT.TigerEyeRed", "MT.AventurineRed", "MT.OnyxRed", "MT.CrimsonMiddle",
-            "MT.Zircon", "MT.Redstone", "MT.InfusedFire", "MT.HexoriumRed", "MT.OREMATS.Realgar"));
+            "MT.Zircon", "MT.Redstone", "MT.InfusedFire", "MT.HexoriumRed", "MT.OREMATS.Realgar");
+        for (var member : members("Cu")) {
+            nativeLenses(result, 158, member, "foil", 4, 16, 30001, redLenses);
+        }
+        nativeLenses(result, 159, "MT.Au", "foil", 4, 16, 30003, redLenses);
+        nativeLenses(result, 160, "MT.Pt", "foil", 4, 16, 30005, redLenses);
     }
 
     private static void nativeLenses(List<UniversalProcessingRecipe> result, int line, String inputSymbol,
             String form, long count, long rate, int output, List<String> lensSymbols) {
-        MaterialId inputMaterial = material(inputSymbol);
-        var input = ingredient(inputMaterial, form, count).orElseThrow();
+        nativeLenses(result, line, material(inputSymbol), form, count, rate, output, lensSymbols);
+    }
+
+    private static void nativeLenses(List<UniversalProcessingRecipe> result, int line, MaterialId inputMaterial,
+            String form, long count, long rate, int output, List<String> lensSymbols) {
+        var input = ingredient(inputMaterial, form, count);
+        if (input.isEmpty()) return;
         for (String symbol : lensSymbols) {
             MaterialId lensMaterial = material(symbol);
             // Physical resolution needs a positive count; the matching catalyst consumes zero.
             var lens = ingredient(lensMaterial, "lens", 1);
             if (lens.isEmpty()) continue;
             add(result, line, StarterRecipeMaps.LASER_ENGRAVER, StarterEnergyTypes.LIGHT, rate, 64,
-                List.of(input, new RecipeIngredient(lens.orElseThrow().selector(), 0)),
+                List.of(input.orElseThrow(), new RecipeIngredient(lens.orElseThrow().selector(), 0)),
                 List.of(nativeItem("gt6modern:standalone_multi_item_technological_" + output, 1)),
                 List.of(), List.of(), inputMaterial.value().path() + "/native_lens/" + lensMaterial.value().path());
         }
