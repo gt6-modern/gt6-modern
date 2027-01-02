@@ -67,7 +67,7 @@ class B02LvAutocrafterPoweredPaperRecipeTest {
         assertTrue(LvAutocrafterPaperRecipeResolver.typedTemplate(ItemStack.EMPTY, REG).isEmpty());
     }
 
-    @Test void higherPoweredScopeAllowsOneToNineCellsButNeverRemainders() {
+    @Test void higherPoweredScopeAllowsOneToNineCellsAndOrdinaryRemainders() {
         var higher = LvAutocrafterPaperRecipeResolver.TemplateScope.HIGHER_ORDINARY;
         var lv = LvAutocrafterPaperRecipeResolver.TemplateScope.LV_FULL;
         var plank = new ItemStack(Items.OAK_PLANKS);
@@ -86,7 +86,7 @@ class B02LvAutocrafterPoweredPaperRecipeTest {
         var primary = ADAPTER.toRecipeInput(new ItemStack(Items.CAKE), REG).orElseThrow();
         var remainder = ADAPTER.toRecipeInput(new ItemStack(Items.BUCKET), REG).orElseThrow();
         assertTrue(higher.permitsOutputs(List.of(primary)));
-        assertFalse(higher.permitsOutputs(List.of(primary, remainder)));
+        assertTrue(higher.permitsOutputs(List.of(primary, remainder)));
         assertTrue(lv.permitsOutputs(List.of(primary, remainder)));
     }
 
