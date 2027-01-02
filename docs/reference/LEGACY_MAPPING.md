@@ -1955,3 +1955,7 @@ Pinned Loader1054–1058 and MultiItemTechnological L476–478: **KEEP_LOGIC** f
 ## B02 higher electric Autocrafter ordinary two/three-cell genuine paper processing
 
 Pinned RecipeMapAutocrafting L66–130 and MultiTileEntityBasicMachine L768–773: **KEEP_LOGIC** decoded genuine paper, exact grouped inputs and fixed natural source work/rate. **REWRITE_PLATFORM** bounded modern native no-remainder shaped/shapeless resolver, actual ordinary source-slot deduction and single-use output. The higher typed paper scope is one to three occupied count-one cells; LV full template and existing remainder handling, higher single-slot external UP admission remain unchanged. [Actual receipts](../evidence/reports/B02-HIGHER-AUTOCRAFTER-MULTI-PAPER-2027-01-02.md). Higher four–nine occupancy, remaining items and multi-slot external admission are separate.
+
+## B03 advanced lithium-manganese battery assembly 14040–14044
+
+Pinned Loader1064–1068 and MultiItemTechnological L481–482: **KEEP_LOGIC** five advanced source patterns, supplied filled LiMn20009 versus empty20008, literal two-column ULV, tier width-one insulated cables, minimum circuits2–6, BatteryAlloy plates and lower four wirecutter payments. **REWRITE_PLATFORM** native shaped recipes preserving actual paid and exact empty V×128,000 placement. [Actual evidence](../evidence/reports/B03-LITHIUM-MANGANESE-BATTERY-SOURCE-2027-01-02.md). Cell manufacture/filling and active charge/discharge remain separate.
