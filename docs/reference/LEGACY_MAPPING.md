@@ -1971,3 +1971,7 @@ Pinned Loader L1009–1068 and Base08 L155–174: **KEEP_LOGIC** per-chemistry/t
 ## B02 higher electric Autocrafter 20342–20345 ordinary container remainders
 
 Pinned RecipeMapAutocrafting L109–124: **KEEP_LOGIC** ordinary crafting container return per actual consumed source cell; **REWRITE_PLATFORM** enable existing strict native container result path for higher ordinary powered scope, preserving exact preflight, work and duplicate prevention. [Actual evidence](../evidence/reports/B02-HIGHER-AUTOCRAFTER-CONTAINER-REMAINDERS-2027-01-02.md). Higher multi-input external UP and USB remain separate.
+
+## B03 ordinary and large crystal charger acquisition, T0–T5
+
+Pinned Loader L969–972: **KEEP_LOGIC** exact tier field generator, minimum circuit, emerald processor and normal material casing or same-tier ordinary charger center. **REWRITE_PLATFORM** twelve source recipes and actual paid normal→large, physical placement and tier identities. [Actual evidence](../evidence/reports/B03-LOWER-CRYSTAL-CHARGER-ACQUISITION-2027-01-02.md). T6–T9 source, LU runtime and upstream components remain open.
