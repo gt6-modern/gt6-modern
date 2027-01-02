@@ -40,8 +40,8 @@ import org.gt6modern.neoforge.registration.Gt6BlockEntities;
  *
  * <p>{@code TileEntityBase09PowerCell} (Power Cell 14700/14701) refuses every
  * injection and, when its charge drops below the packet maximum, collapses to
- * its empty catalog variant. The ZPM (QU family, 14999) stays on the generic
- * catalog shell: the modern family catalog has no QU family yet.
+ * its empty catalog variant. The ZPM (QU family, 14999) is a charge-preserving
+ * portable deposit, never a world network input or output, as in the source artifact.
  */
 public final class PassiveBatteryBlockEntity extends BlockEntity {
     private static final String DATA = "gt6modern_passive_battery";
@@ -55,13 +55,16 @@ public final class PassiveBatteryBlockEntity extends BlockEntity {
         "MultiTileEntityBatteryAdvEU512", "MultiTileEntityBatteryAdvEU2048",
         "MultiTileEntityBatteryLU8", "MultiTileEntityBatteryLU32", "MultiTileEntityBatteryLU128",
         "MultiTileEntityBatteryLU512", "MultiTileEntityBatteryLU2048", "MultiTileEntityBatteryLU8192",
-        "MultiTileEntityPowerCell", "MultiTileEntityAneutronicFusion");
+        "MultiTileEntityPowerCell", "MultiTileEntityAneutronicFusion", "MultiTileEntityZPM");
 
-    /** S5 scope predicate: the single-block battery rows; the ZPM (QU) stays generic. */
+    /** Single-block battery and inert ZPM deposit identities. */
     public static boolean isPassiveBattery(MachineCatalogEntry entry) {
         return PASSIVE_CLASSES.contains(entry.legacyClass());
     }
 
+    private static final int ZPM_ID = 14999;
+    private static final long ZPM_CAPACITY = 2_000_000_000_000L;
+    private static final int ZPM_TIER = 7;
     private static final int EMPTY_IV_POWER_CELL = 14600;
     private static final int FILLED_IV_POWER_CELL = 14601;
     private static final long IV_POWER_CELL_CAPACITY = 1_024_000_000L;
@@ -74,6 +77,7 @@ public final class PassiveBatteryBlockEntity extends BlockEntity {
     private final long sizeMax;
     private final EnergyTypeId type;
     private final boolean acceptsInjection;
+    private final boolean inertDeposit;
     private final boolean collapsesWhenEmpty;
     private final ResourceLocation emptyVariant;
     private long stored;
@@ -88,6 +92,7 @@ public final class PassiveBatteryBlockEntity extends BlockEntity {
         this.sizeMax = params.sizeMax();
         this.type = params.type();
         this.acceptsInjection = params.acceptsInjection();
+        this.inertDeposit = entry.legacyId() == ZPM_ID;
         this.collapsesWhenEmpty = params.collapsesWhenEmpty();
         this.emptyVariant = params.emptyVariant();
         // Legacy NBT_ACTIVE_ENERGY rows (the filled Power Cell) place fully charged;
@@ -118,6 +123,11 @@ public final class PassiveBatteryBlockEntity extends BlockEntity {
             long voltage = LegacyVoltages.V[5];
             return new Params(IV_POWER_CELL_CAPACITY, voltage, 1, voltage,
                 StarterEnergyTypes.ELECTRICITY, false, true, true, EMPTY_IV_VARIANT);
+        }
+        if (id == ZPM_ID) {
+            long rated = LegacyVoltages.V[ZPM_TIER];
+            return new Params(ZPM_CAPACITY, rated, 1, rated * 2, StarterEnergyTypes.QUANTUM,
+                false, false, false, null);
         }
         if (id == 14700) return new Params(0, 0, 0, 0, StarterEnergyTypes.ELECTRICITY, false, false, false, null);
         if (id == 14701) return new Params(3_200_000L, LegacyVoltages.V[3], 1, LegacyVoltages.V[3],
@@ -161,7 +171,7 @@ public final class PassiveBatteryBlockEntity extends BlockEntity {
      * the buffer holds a whole legal packet.
      */
     public static void serverTick(Level level, BlockPos pos, BlockState blockState, PassiveBatteryBlockEntity battery) {
-        if (level.isClientSide || battery.sizeRec < 1 || battery.stored < battery.sizeRec) return;
+        if (level.isClientSide || battery.inertDeposit || battery.sizeRec < 1 || battery.stored < battery.sizeRec) return;
         Direction facing = blockState.getValue(BlockStateProperties.FACING);
         Gt6EnergyHandler receiver = level.getCapability(
             Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY, pos.relative(facing), facing.getOpposite()
@@ -225,6 +235,7 @@ public final class PassiveBatteryBlockEntity extends BlockEntity {
     }
 
     public Gt6EnergyHandler nativeEnergyHandler(Direction side) {
+        if (inertDeposit) return null;
         return new Gt6EnergyHandler() {
             @Override public EnergyTypeId energyType() { return type; }
 

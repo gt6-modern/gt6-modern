@@ -27,17 +27,16 @@ import org.gt6modern.core.energy.StarterEnergyTypes;
 import org.gt6modern.neoforge.energy.Gt6EnergyCapabilities;
 import org.gt6modern.neoforge.energy.Gt6EnergyHandler;
 
-/** Supplied native QU source and ZPM storage observations; exact legacy Loader L962–966 and L1103. */
+/** Pinned L962–966 and L1103; actual supplied source, inert deposit and separate real QU consumer. */
 @GameTestHolder("gt6modern")
 @PrefixGameTestTemplate(false)
 public final class B03QuantumEnergizerZpmRuntimeDiagnosticGameTests {
     private static final String TEMPLATE = "transportconnectiongametests.itempipeconnectstoexistingneighbouronplace";
     private static final String MARKER = "B03_QUANTUM_ZPM_RUNTIME";
-    // Probe the source-named QU identity; it is not evidence of current catalog publication.
-    private static final EnergyTypeId QU = EnergyTypeId.gt6Modern("quantum");
+    private static final EnergyTypeId QU = StarterEnergyTypes.QUANTUM;
     private static final long[] INPUT = {32, 128, 512, 2048, 8192};
-    private static final Direction FRONT = Direction.UP;
-    private static final Direction REAR = Direction.DOWN;
+    private static final Direction FRONT = Direction.EAST;
+    private static final Direction REAR = Direction.WEST;
     private static final int ZPM_ID = 14999;
 
     @GameTest(template = TEMPLATE, timeoutTicks = 160)
@@ -55,119 +54,131 @@ public final class B03QuantumEnergizerZpmRuntimeDiagnosticGameTests {
         int id = 10120 + tier;
         long input = INPUT[tier - 1], output = input / 2;
         var actor = B04FilterTestSupport.player(h, at(h, 1, 1, 1));
-        var source = at(h, 3, 3, 1);
-        var receiver = source.above();
-        var calibration = at(h, 1, 4, 1);
-        var control = at(h, 5, 3, 1);
+        var mainPos = at(h, 3, 3, 1);
+        var wastePos = at(h, 3, 3, 4);
+        var receiverPos = mainPos.east();
+        var depositPos = wastePos.east();
+        var calibrationPos = at(h, 1, 4, 1);
+        var controlPos = at(h, 5, 3, 1);
         var sourceIssues = new ArrayList<String>();
         var receiverIssues = new ArrayList<String>();
         var conversionIssues = new ArrayList<String>();
         long[] tick = {0};
+        boolean[] receiverReady = {false};
         try {
             fixture(!actor.isCreative() && !actor.isSpectator() && actor.connection != null, "real survival actor");
-            for (var pos : List.of(receiver, calibration)) {
+            int receiverId = 20410 + tier;
+            for (var pos : List.of(receiverPos, calibrationPos)) {
                 h.getLevel().setBlockAndUpdate(pos.below(), Blocks.STONE.defaultBlockState());
-                place(h, actor, pos, "battery_box/" + ZPM_ID, pos.below(), FRONT);
+                place(h, actor, pos, "basic_processing/" + receiverId, pos.below(), Direction.UP, 90);
             }
-            h.getLevel().setBlockAndUpdate(source, Blocks.AIR.defaultBlockState());
-            place(h, actor, source, "laser_chain/" + id, receiver, REAR);
-            h.getLevel().setBlockAndUpdate(control.above(), Blocks.STONE.defaultBlockState());
-            place(h, actor, control, "laser_chain/10151", control.above(), REAR);
-            var sourceBe = h.getLevel().getBlockEntity(source);
-            var receiverBe = h.getLevel().getBlockEntity(receiver);
-            var calibrationBe = h.getLevel().getBlockEntity(calibration);
-            fixture(sourceBe != null && receiverBe != null && calibrationBe != null, "physical placed BEs exist");
-            if (sourceBe instanceof EnergyConverterBlockEntity) {
-                fixture(h.getLevel().getBlockState(source).hasProperty(BlockStateProperties.FACING)
-                    && h.getLevel().getBlockState(source).getValue(BlockStateProperties.FACING) == FRONT,
-                    "real dedicated source front UP");
-            }
-            var ctrl = h.getLevel().getBlockEntity(control);
-            fixture(ctrl instanceof EnergyConverterBlockEntity, "existing LU absorber positive instrument");
-            var known = (EnergyConverterBlockEntity) ctrl;
+            h.getLevel().setBlockAndUpdate(depositPos.below(), Blocks.STONE.defaultBlockState());
+            place(h, actor, depositPos, "battery_box/" + ZPM_ID, depositPos.below(), Direction.UP, 90);
+            place(h, actor, mainPos, "laser_chain/" + id, receiverPos, REAR, 90);
+            place(h, actor, wastePos, "laser_chain/" + id, depositPos, REAR, 90);
+            h.getLevel().setBlockAndUpdate(controlPos.above(), Blocks.STONE.defaultBlockState());
+            place(h, actor, controlPos, "laser_chain/10151", controlPos.above(), Direction.DOWN, 0);
+            var mainBe = h.getLevel().getBlockEntity(mainPos);
+            var wasteBe = h.getLevel().getBlockEntity(wastePos);
+            var depositBe = h.getLevel().getBlockEntity(depositPos);
+            var receiverBe = h.getLevel().getBlockEntity(receiverPos);
+            var calibrationBe = h.getLevel().getBlockEntity(calibrationPos);
+            var controlBe = h.getLevel().getBlockEntity(controlPos);
+            fixture(mainBe instanceof EnergyConverterBlockEntity && wasteBe instanceof EnergyConverterBlockEntity,
+                "actual dedicated source routes");
+            var main = (EnergyConverterBlockEntity) mainBe;
+            var waste = (EnergyConverterBlockEntity) wasteBe;
+            fixture(depositBe instanceof PassiveBatteryBlockEntity, "source ZPM deposit host");
+            var deposit = (PassiveBatteryBlockEntity) depositBe;
+            fixture(controlBe instanceof EnergyConverterBlockEntity, "existing real LU absorber positive");
+            var control = (EnergyConverterBlockEntity) controlBe;
+            fixture(main.getBlockState().getValue(BlockStateProperties.FACING) == FRONT
+                && waste.getBlockState().getValue(BlockStateProperties.FACING) == FRONT,
+                "physical source fronts toward actual consumer/deposit");
             h.startSequence().thenIdle(3).thenExecute(() -> {
                 try {
-                    var ctrlPort = port(h, control, REAR);
-                    var ctrlPacket = new EnergyPacket(StarterEnergyTypes.LIGHT, 32, 1);
-                    fixture(ctrlPort != null && ctrlPort.receive(ctrlPacket, true).acceptedPackets() == 1
-                        && known.storageEnergy() == 0, "known physical LU simulation no debit");
-                    fixture(ctrlPort.receive(ctrlPacket, false).acceptedPackets() == 1 && known.storageEnergy() == 32,
-                        "known actual control LU credit");
-                    var zpmPort = port(h, calibration, REAR);
-                    var directPort = port(h, receiver, REAR);
-                    var quPacket = new EnergyPacket(QU, output, 1);
-                    var zpmReady = calibrationBe instanceof PassiveBatteryBlockEntity
-                        && receiverBe instanceof PassiveBatteryBlockEntity && zpmPort != null && directPort != null
-                        && zpmPort.acceptsEnergyType(QU) && directPort.acceptsEnergyType(QU);
-                    if (!zpmReady) {
-                        receiverIssues.add("QU ZPM runtime/port absent");
-                    } else {
-                        var zpm = (PassiveBatteryBlockEntity) calibrationBe;
-                        var paired = (PassiveBatteryBlockEntity) receiverBe;
-                        if (zpm.energyStored() != 0 || paired.energyStored() != 0) {
-                            receiverIssues.add("initial ZPM charge differs from registered empty placement");
-                        } else {
-                            var probe = zpmPort.receive(quPacket, true);
-                            var pairProbe = directPort.receive(quPacket, true);
-                            if (probe.acceptedPackets() != 1 || pairProbe.acceptedPackets() != 1
-                                || zpm.energyStored() != 0 || paired.energyStored() != 0) {
-                                receiverIssues.add("actual QU simulation rejection or debit");
-                            } else if (zpmPort.receive(quPacket, false).acceptedPackets() != 1
-                                || zpm.energyStored() != output) {
-                                receiverIssues.add("actual QU calibration credit differs");
-                            }
-                        }
+                    var ctrl = port(h, controlPos, Direction.DOWN);
+                    var controlPacket = new EnergyPacket(StarterEnergyTypes.LIGHT, 32, 1);
+                    fixture(ctrl != null && ctrl.receive(controlPacket, true).acceptedPackets() == 1
+                        && control.storageEnergy() == 0, "existing actual LU simulation");
+                    fixture(ctrl.receive(controlPacket, false).acceptedPackets() == 1
+                        && control.storageEnergy() == 32, "existing positive LU payment");
+                    for (var side : Direction.values()) {
+                        var p = port(h, depositPos, side);
+                        if (p != null) sourceIssues.add("ZPM invented world port " + side);
                     }
-                    System.out.println(MARKER + "_RECEIVER id=" + id + " actualBE=" + receiverBe.getClass().getSimpleName()
-                        + " portPresent=" + (directPort != null) + " acceptsQU=" + (directPort != null && directPort.acceptsEnergyType(QU))
-                        + " issues=" + receiverIssues);
-                    if (!(sourceBe instanceof EnergyConverterBlockEntity converter)) {
-                        sourceIssues.add("native converter host route absent");
-                        for (var side : Direction.values()) {
-                            var candidate = port(h, source, side);
-                            System.out.println(MARKER + "_SOURCE_SIDE id=" + id + " side=" + side + " present="
-                                + (candidate != null) + " acceptsLU=" + (candidate != null && candidate.acceptsEnergyType(StarterEnergyTypes.LIGHT)));
-                        }
+                    if (deposit.energyStored() != 0 || deposit.capacity() != 2_000_000_000_000L
+                        || !deposit.batteryType().equals(QU)) sourceIssues.add("ZPM retained deposit identity");
+                    if (main.inputRecommended() != input || waste.inputRecommended() != input
+                        || main.storageCapacity() != input * 2) sourceIssues.add("source rated input mismatch");
+                    for (var side : Direction.values()) {
+                        var p = port(h, wastePos, side);
+                        boolean accepts = p != null && p.acceptsEnergyType(StarterEnergyTypes.LIGHT);
+                        if (accepts != (side == REAR)) sourceIssues.add("LU sided mismatch " + side);
+                        if (waste.emitsEnergyTo(QU, side) != (side == FRONT)) sourceIssues.add("QU sided mismatch " + side);
+                    }
+                    var back = port(h, wastePos, REAR);
+                    if (back == null) {
+                        sourceIssues.add("rear LU port absent");
                     } else {
-                        var lu = new EnergyPacket(StarterEnergyTypes.LIGHT, input, 1);
-                        for (var side : Direction.values()) {
-                            var p = port(h, source, side);
-                            boolean accepts = p != null && p.acceptsEnergyType(StarterEnergyTypes.LIGHT);
-                            if (accepts != (side == REAR)) sourceIssues.add("LU sided mismatch " + side);
-                            if (converter.emitsEnergyTo(QU, side) != (side == FRONT)) sourceIssues.add("QU sided mismatch " + side);
-                        }
-                        var back = port(h, source, REAR);
-                        if (back == null || back.receive(lu, true).acceptedPackets() != 1 || converter.storageEnergy() != 0) {
-                            sourceIssues.add("LU simulation or rear port failed");
-                        } else if (back.receive(lu, false).acceptedPackets() != 1 || converter.storageEnergy() != input) {
-                            sourceIssues.add("actual LU credit failed");
-                        }
+                        var wrong = new EnergyPacket(StarterEnergyTypes.ELECTRICITY, input, 1);
+                        if (back.receive(wrong, true).acceptedPackets() != 0 || back.receive(wrong, false).acceptedPackets() != 0
+                            || waste.storageEnergy() != 0) sourceIssues.add("wrong family debit");
+                        var under = new EnergyPacket(StarterEnergyTypes.LIGHT, output - 1, 1);
+                        if (back.receive(under, true).acceptedPackets() != 1 || back.receive(under, false).acceptedPackets() != 1
+                            || waste.storageEnergy() != 0) sourceIssues.add("subminimum paid capacitor changed");
+                        pay(back, waste, input, sourceIssues);
+                    }
+                    var calibration = processing(calibrationBe);
+                    var direct = processing(receiverBe);
+                    var cp = port(h, calibrationPos, REAR);
+                    var dp = port(h, receiverPos, REAR);
+                    if (calibration == null || direct == null || cp == null || dp == null
+                        || !cp.acceptsEnergyType(QU) || !dp.acceptsEnergyType(QU)) {
+                        receiverIssues.add("physical existing Matter Fabricator QU interface absent");
+                    } else {
+                        var q = new EnergyPacket(QU, output, 1);
+                        var sim = cp.receive(q, true);
+                        var simPair = dp.receive(q, true);
+                        long before = calibration.energyBuffer().storedUnits();
+                        long initialPair = direct.energyBuffer().storedUnits();
+                        var received = cp.receive(q, false);
+                        long credited = calibration.energyBuffer().storedUnits() - before;
+                        receiverReady[0] = before == 0 && initialPair == 0 && sim.acceptedPackets() == 1
+                            && simPair.acceptedPackets() == 1 && received.acceptedPackets() == 1 && credited == output
+                            && direct.energyBuffer().storedUnits() == 0;
+                        if (!receiverReady[0]) receiverIssues.add("actual calibrated QU credit" + credited + " expected" + output);
+                        System.out.println(MARKER + "_CALIBRATION id=" + id + " receiver=" + receiverId
+                            + " paidSize=" + output + " actualAccepted=" + received.acceptedPackets()
+                            + " credited=" + credited + " expected=" + output + " pairStored=" + direct.energyBuffer().storedUnits());
+                        if (receiverReady[0]) pay(port(h, mainPos, REAR), main, input, conversionIssues);
                     }
                     tick[0] = h.getLevel().getGameTime();
-                } catch (RuntimeException failure) { B04FilterTestSupport.closePlayer(actor); throw failure; }
+                } catch (RuntimeException failure) {
+                    B04FilterTestSupport.closePlayer(actor);
+                    throw failure;
+                }
             }).thenIdle(1).thenExecute(() -> {
-                if (sourceIssues.isEmpty() && receiverIssues.isEmpty()
-                    && sourceBe instanceof EnergyConverterBlockEntity converter
-                    && receiverBe instanceof PassiveBatteryBlockEntity zpm) {
-                    if (h.getLevel().getGameTime() - tick[0] != 1 || zpm.energyStored() != output
-                        || converter.totalEmittedUnits() != output || converter.storageEnergy() != 0) {
-                        conversionIssues.add("natural LU to QU storage balance differs");
-                    }
+                if (h.getLevel().getGameTime() - tick[0] != 1 || waste.storageEnergy() != 0
+                    || waste.totalEmittedUnits() != 0 || deposit.energyStored() != 0) {
+                    sourceIssues.add("inert ZPM/no-sink natural waste mismatch");
+                }
+                if (receiverReady[0] && (processing(receiverBe).energyBuffer().storedUnits() != output
+                    || main.totalEmittedUnits() != output || main.storageEnergy() != 0)) {
+                    conversionIssues.add("actual paid converter to independently calibrated QU consumer mismatch");
                 }
             }).thenIdle(1).thenExecute(() -> {
                 try {
-                    if (sourceIssues.isEmpty() && receiverIssues.isEmpty() && conversionIssues.isEmpty()
-                        && sourceBe instanceof EnergyConverterBlockEntity converter
-                        && receiverBe instanceof PassiveBatteryBlockEntity zpm
-                        && (zpm.energyStored() != output || converter.totalEmittedUnits() != output)) {
-                        conversionIssues.add("duplicate output");
+                    if (waste.storageEnergy() != 0 || waste.totalEmittedUnits() != 0 || deposit.energyStored() != 0) {
+                        sourceIssues.add("duplicate waste or invented ZPM energy");
                     }
-                    var result = sourceIssues.isEmpty() && receiverIssues.isEmpty() && conversionIssues.isEmpty()
+                    if (receiverReady[0] && (processing(receiverBe).energyBuffer().storedUnits() != output
+                        || main.totalEmittedUnits() != output)) conversionIssues.add("duplicate converter output");
+                    String result = sourceIssues.isEmpty() && receiverIssues.isEmpty() && conversionIssues.isEmpty()
                         ? "PASS" : "RUNTIME_BOUNDARY_RED";
-                    System.out.println(MARKER + "_SUMMARY id=" + id + " sourceBE=" + sourceBe.getClass().getSimpleName()
-                        + " sourceIssues=" + sourceIssues + " receiverIssues=" + receiverIssues + " conversionIssues="
-                        + conversionIssues + " conversionTested=" + (sourceIssues.isEmpty() && receiverIssues.isEmpty())
-                        + " suppliedHosts=true result=" + result);
+                    System.out.println(MARKER + "_SUMMARY id=" + id + " sourceIssues=" + sourceIssues
+                        + " receiverIssues=" + receiverIssues + " conversionIssues=" + conversionIssues
+                        + " conversionTested=" + receiverReady[0] + " zpmInert=true suppliedHosts=true result=" + result);
                     if (!result.equals("PASS")) throw new GameTestAssertException(result);
                 } finally {
                     B04FilterTestSupport.closePlayer(actor);
@@ -179,14 +190,27 @@ public final class B03QuantumEnergizerZpmRuntimeDiagnosticGameTests {
         }
     }
 
+    private static BasicProcessingMachineRuntime processing(Object be) {
+        return be instanceof MachineBlockEntity host ? host.basicProcessing() : null;
+    }
+
+    private static void pay(Gt6EnergyHandler port, EnergyConverterBlockEntity host, long input, List<String> issues) {
+        var packet = new EnergyPacket(StarterEnergyTypes.LIGHT, input, 1);
+        if (port == null || port.receive(packet, true).acceptedPackets() != 1 || host.storageEnergy() != 0) {
+            issues.add("rear simulation or port failed");
+        } else if (port.receive(packet, false).acceptedPackets() != 1 || host.storageEnergy() != input) {
+            issues.add("actual LU credit failed");
+        }
+    }
+
     private static void place(GameTestHelper h, ServerPlayer actor, BlockPos pos, String path,
-            BlockPos support, Direction clicked) {
+            BlockPos support, Direction clicked, float yaw) {
         var key = ResourceLocation.parse("gt6modern:machine/" + path);
         var item = BuiltInRegistries.ITEM.get(key);
-        fixture(item instanceof BlockItem && BuiltInRegistries.ITEM.getKey(item).equals(key), "exact physical item " + path);
+        fixture(item instanceof BlockItem && BuiltInRegistries.ITEM.getKey(item).equals(key), "exact item " + path);
         var stack = new ItemStack(item);
         actor.setPos(pos.getCenter().add(0, 0, 2));
-        actor.setYRot(0);
+        actor.setYRot(yaw);
         actor.setItemInHand(InteractionHand.MAIN_HAND, stack);
         var point = Vec3.atCenterOf(support).add(clicked.getStepX() * .5, clicked.getStepY() * .5, clicked.getStepZ() * .5);
         fixture(((BlockItem) item).place(new BlockPlaceContext(actor, InteractionHand.MAIN_HAND, stack,

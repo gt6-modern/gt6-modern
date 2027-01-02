@@ -39,6 +39,18 @@
       "sourceLine": 116
     },
     {
+      "id": "gt6modern:qu",
+      "symbol": "QU",
+      "sizeMeaning": "IRRELEVANT",
+      "amountMeaning": "QUANTUM_ENERGY",
+      "negativeAllowed": true,
+      "sizeIrrelevant": true,
+      "alternating": false,
+      "exploding": true,
+      "kinetic": false,
+      "sourceLine": 140
+    },
+    {
       "id": "gt6modern:kinetic_rotation",
       "symbol": "RU",
       "sizeMeaning": "ROTATION_SPEED",
