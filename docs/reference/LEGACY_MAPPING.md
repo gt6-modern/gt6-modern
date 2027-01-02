@@ -1939,3 +1939,39 @@ Pinned Loader1033–1037: **KEEP_LOGIC** exact five source patterns, supplied fi
 ## B02 electric Autocrafter higher-tier standard single-input powered paper fallback
 
 Pinned Loader1497–1501, RecipeMapAutocrafting L66–130 and MultiTileEntityBasicMachine L768–773: **KEEP_LOGIC** genuine physical typed paper and minimum-rate ×4/work ×2 per tier; **REWRITE_PLATFORM** pure core arithmetic, native shaped/shapeless single occupied slot with no remaining-item obligations and ordinary GUI admission. [Actual receipts](../evidence/reports/B02-HIGHER-AUTOCRAFTER-POWERED-PAPER-2027-01-02.md). Higher multi-item, remaining items, external UP admission and variable packet timing are separate. No arbitrary recipes or whole B02 claim.
+
+## B03 ordinary nickel-cadmium battery assembly 14020–14024
+
+Pinned Loader1044–1048: **KEEP_LOGIC** exact five ordinary source patterns, supplied filled cell20005 distinct from empty20004, BatteryAlloy plates, tier width-one insulated cables, upward circuit alternatives and four lower-tier wirecutter positions. **REWRITE_PLATFORM** native shaped recipes preserving actual payment and placement. [Actual evidence](../evidence/reports/B03-NICKEL-CADMIUM-BATTERY-SOURCE-2027-01-02.md). Cell manufacture/filling, active charging/discharge and whole package are separate.
+
+## B02 electric Autocrafter higher-tier genuine held-paper UP ordinary admission
+
+Pinned MultiTileEntityBasicMachine L549–554 and RecipeMapAutocrafting L159–162: **KEEP_LOGIC** real held-paper matching before the ordinary static recipe predicate; **REWRITE_PLATFORM** native UP item capability validity, simulation and actual insertion for exactly five electric owners, higher single occupied count-one typed slot only. [Actual receipts](../evidence/reports/B02-HIGHER-AUTOCRAFTER-EXTERNAL-ADMISSION-2027-01-02.md). Keep LV full template semantics and existing ordinary GUI, no multi-slot or repeated-item automation claim.
+
+## B03 advanced lithium-cobalt battery assembly 14030–14034
+
+Pinned Loader1054–1058 and MultiItemTechnological L476–478: **KEEP_LOGIC** five advanced source patterns, supplied filled LiCoO2 cell20007 vs empty20006, literal two-column ULV pattern, tier width-one insulated cables, minimum circuit indices2–6, BatteryAlloy plates and four lower-tier wirecutter payments. **REWRITE_PLATFORM** native shaped recipes preserving actual source and exact zero-energy placement at V×64,000 capacity. [Actual evidence](../evidence/reports/B03-LITHIUM-COBALT-BATTERY-SOURCE-2027-01-02.md). Cell manufacture/filling and active charging/discharge are separate.
+
+## B02 higher electric Autocrafter ordinary two/three-cell genuine paper processing
+
+Pinned RecipeMapAutocrafting L66–130 and MultiTileEntityBasicMachine L768–773: **KEEP_LOGIC** decoded genuine paper, exact grouped inputs and fixed natural source work/rate. **REWRITE_PLATFORM** bounded modern native no-remainder shaped/shapeless resolver, actual ordinary source-slot deduction and single-use output. The higher typed paper scope is one to three occupied count-one cells; LV full template and existing remainder handling, higher single-slot external UP admission remain unchanged. [Actual receipts](../evidence/reports/B02-HIGHER-AUTOCRAFTER-MULTI-PAPER-2027-01-02.md). Higher four–nine occupancy, remaining items and multi-slot external admission are separate.
+
+## B03 advanced lithium-manganese battery assembly 14040–14044
+
+Pinned Loader1064–1068 and MultiItemTechnological L481–482: **KEEP_LOGIC** five advanced source patterns, supplied filled LiMn20009 versus empty20008, literal two-column ULV, tier width-one insulated cables, minimum circuits2–6, BatteryAlloy plates and lower four wirecutter payments. **REWRITE_PLATFORM** native shaped recipes preserving actual paid and exact empty V×128,000 placement. [Actual evidence](../evidence/reports/B03-LITHIUM-MANGANESE-BATTERY-SOURCE-2027-01-02.md). Cell manufacture/filling and active charge/discharge remain separate.
+
+## B02 higher electric Autocrafter 20342–20345 ordinary four-to-nine occupied-cell genuine paper
+
+Pinned RecipeMapAutocrafting L66–130 and MultiTileEntityBasicMachine L768–773: **KEEP_LOGIC** actual genuine source blueprint count-one cells and ordinary recipe fixed work; **REWRITE_PLATFORM** broaden higher normal no-remainder scope to the native nine-cell grid. Exact grouping/physical allocations, no missing-item debit, live ordinary recipe output and retained paper. [Actual evidence](../evidence/reports/B02-HIGHER-AUTOCRAFTER-FOUR-NINE-2027-01-02.md). Higher remainder and separate multi-input external admission pending.
+
+## B03 earned standard EU portable battery runtime 14000–14044 (25 identities)
+
+Pinned Loader L1009–1068 and Base08 L155–174: **KEEP_LOGIC** per-chemistry/tier occupied battery and legal packet accounting. **REWRITE_PLATFORM** actual earned registered battery, natural front-only transfer and exact portable charge on loot/physical re-placement. [Actual evidence](../evidence/reports/B03-EARNED-EU-BATTERY-RUNTIME-2027-01-02.md). This validates existing behavior within the tested range; no whole-family manufacture or transport claim.
+
+## B02 higher electric Autocrafter 20342–20345 ordinary container remainders
+
+Pinned RecipeMapAutocrafting L109–124: **KEEP_LOGIC** ordinary crafting container return per actual consumed source cell; **REWRITE_PLATFORM** enable existing strict native container result path for higher ordinary powered scope, preserving exact preflight, work and duplicate prevention. [Actual evidence](../evidence/reports/B02-HIGHER-AUTOCRAFTER-CONTAINER-REMAINDERS-2027-01-02.md). Higher multi-input external UP and USB remain separate.
+
+## B03 ordinary and large crystal charger acquisition, T0–T5
+
+Pinned Loader L969–972: **KEEP_LOGIC** exact tier field generator, minimum circuit, emerald processor and normal material casing or same-tier ordinary charger center. **REWRITE_PLATFORM** twelve source recipes and actual paid normal→large, physical placement and tier identities. [Actual evidence](../evidence/reports/B03-LOWER-CRYSTAL-CHARGER-ACQUISITION-2027-01-02.md). T6–T9 source, LU runtime and upstream components remain open.

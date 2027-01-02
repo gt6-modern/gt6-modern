@@ -42,7 +42,6 @@ import org.gt6modern.neoforge.registration.Gt6Menus;
 public final class B02LvAutocrafterMultiPaperRecipeDiagnosticGameTests {
     private static final String TEMPLATE = "transportconnectiongametests.itempipeconnectstoexistingneighbouronplace";
     private static final String MARKER = "B02_LV_AUTOCRAFTER_MULTI_PAPER";
-    private static final int MACHINE_ID = 20341;
     private static final int PAPER_SLOT = 39;
     private static final int TABLE_GRID_START = 21;
     private static final int TABLE_PAPER_SLOT = 30;
@@ -51,10 +50,36 @@ public final class B02LvAutocrafterMultiPaperRecipeDiagnosticGameTests {
     private static final int SOURCE_STORAGE_START = 35;
     private static final int OUTPUT_START = BasicProcessingInventory.INPUT_SLOTS;
     private static final int OUTPUT_END = OUTPUT_START + 12;
-    private static final long NOMINAL = 32;
-    private static final long BUDGET = 1024L * 16;
     private static final long NEGATIVE_TICKS = 64;
     private static final long POSITIVE_BOUND = 2100;
+
+    private enum Tier {
+        LV(20341, 32, 16, 1024),
+        MV(20342, 128, 64, 512),
+        HV(20343, 512, 256, 256),
+        EV(20344, 2048, 1024, 128),
+        IV(20345, 8192, 4096, 64);
+
+        private final int id;
+        private final long nominal;
+        private final long rate;
+        private final long ticks;
+
+        Tier(int id, long nominal, long rate, long ticks) {
+            this.id = id;
+            this.nominal = nominal;
+            this.rate = rate;
+            this.ticks = ticks;
+        }
+
+        long budget() {
+            return rate * ticks;
+        }
+
+        String marker() {
+            return this == LV ? MARKER : "B02_HIGHER_AUTOCRAFTER_MULTI_PAPER";
+        }
+    }
 
     private record Pattern(String id, List<ItemStack> ingredients, ItemStack expected, List<Integer> gridSlots,
                            List<ItemStack> remainders) {
@@ -97,53 +122,212 @@ public final class B02LvAutocrafterMultiPaperRecipeDiagnosticGameTests {
 
     @GameTest(template = TEMPLATE, timeoutTicks = 2900)
     public void lvAutocrafter20341FourPlankTable(GameTestHelper h) {
-        exercise(h, new Pattern("minecraft:crafting_table",
-            copies(Items.OAK_PLANKS, 4), new ItemStack(Items.CRAFTING_TABLE), List.of(0, 1, 3, 4)));
+        exercise(h, fourPlankTable());
     }
 
     @GameTest(template = TEMPLATE, timeoutTicks = 2900)
     public void lvAutocrafter20341FivePlankBoat(GameTestHelper h) {
-        exercise(h, new Pattern("minecraft:oak_boat", copies(Items.OAK_PLANKS, 5),
-            new ItemStack(Items.OAK_BOAT), List.of(0, 2, 3, 4, 5)));
+        exercise(h, fivePlankBoat());
     }
 
     @GameTest(template = TEMPLATE, timeoutTicks = 2900)
     public void lvAutocrafter20341SixItemFence(GameTestHelper h) {
-        var plank = new ItemStack(Items.OAK_PLANKS);
-        var stick = new ItemStack(Items.STICK);
-        exercise(h, new Pattern("minecraft:oak_fence",
-            List.of(plank, stick, plank.copy(), plank.copy(), stick.copy(), plank.copy()),
-            new ItemStack(Items.OAK_FENCE, 3), List.of(0, 1, 2, 3, 4, 5)));
+        exercise(h, sixItemFence());
     }
 
     @GameTest(template = TEMPLATE, timeoutTicks = 2900)
     public void lvAutocrafter20341SevenStickLadder(GameTestHelper h) {
-        exercise(h, new Pattern("minecraft:ladder", copies(Items.STICK, 7), new ItemStack(Items.LADDER, 3),
-            List.of(0, 2, 3, 4, 5, 6, 8)));
+        exercise(h, sevenStickLadder());
     }
 
     @GameTest(template = TEMPLATE, timeoutTicks = 2900)
     public void lvAutocrafter20341EightPlankChest(GameTestHelper h) {
-        exercise(h, new Pattern("minecraft:chest", copies(Items.OAK_PLANKS, 8),
-            new ItemStack(Items.CHEST), List.of(0, 1, 2, 3, 5, 6, 7, 8)));
+        exercise(h, eightPlankChest());
     }
 
     @GameTest(template = TEMPLATE, timeoutTicks = 2900)
     public void lvAutocrafter20341NineSlimeBlock(GameTestHelper h) {
-        exercise(h, new Pattern("minecraft:slime_block", copies(Items.SLIME_BALL, SOURCE_GRID_SIZE),
-            new ItemStack(Items.SLIME_BLOCK), List.of(0, 1, 2, 3, 4, 5, 6, 7, 8)));
+        exercise(h, nineSlimeBlock());
     }
 
     @GameTest(template = TEMPLATE, timeoutTicks = 2900)
     public void lvAutocrafter20341CakeContainerRemainders(GameTestHelper h) {
+        exercise(h, cakeWithRemainders());
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 2900)
+    public void mvAutocrafter20342CakeContainerRemaindersDiagnostic(GameTestHelper h) {
+        exercise(h, cakeWithRemainders(), Tier.MV);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 2900)
+    public void hvAutocrafter20343CakeContainerRemaindersDiagnostic(GameTestHelper h) {
+        exercise(h, cakeWithRemainders(), Tier.HV);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 2900)
+    public void evAutocrafter20344CakeContainerRemaindersDiagnostic(GameTestHelper h) {
+        exercise(h, cakeWithRemainders(), Tier.EV);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 2900)
+    public void ivAutocrafter20345CakeContainerRemaindersDiagnostic(GameTestHelper h) {
+        exercise(h, cakeWithRemainders(), Tier.IV);
+    }
+
+    private static Pattern cakeWithRemainders() {
         var ingredients = List.of(new ItemStack(Items.MILK_BUCKET), new ItemStack(Items.MILK_BUCKET),
             new ItemStack(Items.MILK_BUCKET), new ItemStack(Items.SUGAR), new ItemStack(Items.EGG),
             new ItemStack(Items.SUGAR), new ItemStack(Items.WHEAT), new ItemStack(Items.WHEAT),
             new ItemStack(Items.WHEAT));
         var remainders = new ArrayList<ItemStack>(Collections.nCopies(SOURCE_GRID_SIZE, ItemStack.EMPTY));
         for (int i = 0; i < 3; i++) remainders.set(i, new ItemStack(Items.BUCKET));
-        exercise(h, new Pattern("minecraft:cake", ingredients, new ItemStack(Items.CAKE),
-            java.util.stream.IntStream.range(0, SOURCE_GRID_SIZE).boxed().toList(), List.copyOf(remainders)));
+        return new Pattern("minecraft:cake", ingredients, new ItemStack(Items.CAKE),
+            java.util.stream.IntStream.range(0, SOURCE_GRID_SIZE).boxed().toList(), List.copyOf(remainders));
+    }
+
+    private static Pattern repeatedPlanks() {
+        return new Pattern("minecraft:stick", List.of(new ItemStack(Items.OAK_PLANKS),
+            new ItemStack(Items.OAK_PLANKS)), new ItemStack(Items.STICK, 4));
+    }
+
+    private static Pattern distinctAndRepeated() {
+        return new Pattern("minecraft:stone_shovel",
+            List.of(new ItemStack(Items.COBBLESTONE), new ItemStack(Items.STICK), new ItemStack(Items.STICK)),
+            new ItemStack(Items.STONE_SHOVEL));
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 2900)
+    public void mvAutocrafter20342RepeatedPlanksDiagnostic(GameTestHelper h) {
+        exercise(h, repeatedPlanks(), Tier.MV);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 2900)
+    public void mvAutocrafter20342DistinctAndRepeatedDiagnostic(GameTestHelper h) {
+        exercise(h, distinctAndRepeated(), Tier.MV);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 2900)
+    public void hvAutocrafter20343RepeatedPlanksDiagnostic(GameTestHelper h) {
+        exercise(h, repeatedPlanks(), Tier.HV);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 2900)
+    public void hvAutocrafter20343DistinctAndRepeatedDiagnostic(GameTestHelper h) {
+        exercise(h, distinctAndRepeated(), Tier.HV);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 2900)
+    public void evAutocrafter20344RepeatedPlanksDiagnostic(GameTestHelper h) {
+        exercise(h, repeatedPlanks(), Tier.EV);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 2900)
+    public void evAutocrafter20344DistinctAndRepeatedDiagnostic(GameTestHelper h) {
+        exercise(h, distinctAndRepeated(), Tier.EV);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 2900)
+    public void ivAutocrafter20345RepeatedPlanksDiagnostic(GameTestHelper h) {
+        exercise(h, repeatedPlanks(), Tier.IV);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 2900)
+    public void ivAutocrafter20345DistinctAndRepeatedDiagnostic(GameTestHelper h) {
+        exercise(h, distinctAndRepeated(), Tier.IV);
+    }
+
+    private static Pattern fourPlankTable() {
+        return new Pattern("minecraft:crafting_table", copies(Items.OAK_PLANKS, 4),
+            new ItemStack(Items.CRAFTING_TABLE), List.of(0, 1, 3, 4));
+    }
+
+    private static Pattern fivePlankBoat() {
+        return new Pattern("minecraft:oak_boat", copies(Items.OAK_PLANKS, 5),
+            new ItemStack(Items.OAK_BOAT), List.of(0, 2, 3, 4, 5));
+    }
+
+    private static Pattern sixItemFence() {
+        var plank = new ItemStack(Items.OAK_PLANKS);
+        var stick = new ItemStack(Items.STICK);
+        return new Pattern("minecraft:oak_fence",
+            List.of(plank, stick, plank.copy(), plank.copy(), stick.copy(), plank.copy()),
+            new ItemStack(Items.OAK_FENCE, 3), List.of(0, 1, 2, 3, 4, 5));
+    }
+
+    private static Pattern sevenStickLadder() {
+        return new Pattern("minecraft:ladder", copies(Items.STICK, 7), new ItemStack(Items.LADDER, 3),
+            List.of(0, 2, 3, 4, 5, 6, 8));
+    }
+
+    private static Pattern eightPlankChest() {
+        return new Pattern("minecraft:chest", copies(Items.OAK_PLANKS, 8),
+            new ItemStack(Items.CHEST), List.of(0, 1, 2, 3, 5, 6, 7, 8));
+    }
+
+    private static Pattern nineSlimeBlock() {
+        return new Pattern("minecraft:slime_block", copies(Items.SLIME_BALL, SOURCE_GRID_SIZE),
+            new ItemStack(Items.SLIME_BLOCK), List.of(0, 1, 2, 3, 4, 5, 6, 7, 8));
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 2900)
+    public void mvAutocrafter20342FourPlankTableDiagnostic(GameTestHelper h) {
+        exercise(h, fourPlankTable(), Tier.MV);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 2900)
+    public void mvAutocrafter20342SixItemFenceDiagnostic(GameTestHelper h) {
+        exercise(h, sixItemFence(), Tier.MV);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 2900)
+    public void mvAutocrafter20342NineSlimeBlockDiagnostic(GameTestHelper h) {
+        exercise(h, nineSlimeBlock(), Tier.MV);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 2900)
+    public void hvAutocrafter20343FourPlankTableDiagnostic(GameTestHelper h) {
+        exercise(h, fourPlankTable(), Tier.HV);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 2900)
+    public void hvAutocrafter20343SevenStickLadderDiagnostic(GameTestHelper h) {
+        exercise(h, sevenStickLadder(), Tier.HV);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 2900)
+    public void hvAutocrafter20343NineSlimeBlockDiagnostic(GameTestHelper h) {
+        exercise(h, nineSlimeBlock(), Tier.HV);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 2900)
+    public void evAutocrafter20344FourPlankTableDiagnostic(GameTestHelper h) {
+        exercise(h, fourPlankTable(), Tier.EV);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 2900)
+    public void evAutocrafter20344FivePlankBoatDiagnostic(GameTestHelper h) {
+        exercise(h, fivePlankBoat(), Tier.EV);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 2900)
+    public void evAutocrafter20344NineSlimeBlockDiagnostic(GameTestHelper h) {
+        exercise(h, nineSlimeBlock(), Tier.EV);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 2900)
+    public void ivAutocrafter20345FourPlankTableDiagnostic(GameTestHelper h) {
+        exercise(h, fourPlankTable(), Tier.IV);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 2900)
+    public void ivAutocrafter20345EightPlankChestDiagnostic(GameTestHelper h) {
+        exercise(h, eightPlankChest(), Tier.IV);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 2900)
+    public void ivAutocrafter20345NineSlimeBlockDiagnostic(GameTestHelper h) {
+        exercise(h, nineSlimeBlock(), Tier.IV);
     }
 
     private static List<ItemStack> copies(net.minecraft.world.item.Item item, int count) {
@@ -153,13 +337,17 @@ public final class B02LvAutocrafterMultiPaperRecipeDiagnosticGameTests {
     }
 
     private static void exercise(GameTestHelper h, Pattern pattern) {
+        exercise(h, pattern, Tier.LV);
+    }
+
+    private static void exercise(GameTestHelper h, Pattern pattern, Tier tier) {
         var actor = B04FilterTestSupport.player(h, h.absolutePos(new BlockPos(1, 2, 1)));
         try {
             check(actor.getClass() == ServerPlayer.class && !actor.isCreative() && !actor.isSpectator()
                 && actor.mayBuild() && actor.connection != null, "COVERAGE_BLOCKED", "real survival actor");
             var table = place(h, actor, new BlockPos(1, 2, 1), "machine/tool_machine/5000181");
-            var host = machine(h, place(h, actor, new BlockPos(3, 2, 3), "machine/basic_processing/20341"),
-                MACHINE_ID);
+            var host = machine(h, place(h, actor, new BlockPos(3, 2, 3), "machine/basic_processing/" + tier.id),
+                tier.id);
             var runtime = host.basicProcessing();
             var observed = new Observation();
             h.startSequence().thenIdle(5).thenExecute(() -> {
@@ -169,7 +357,7 @@ public final class B02LvAutocrafterMultiPaperRecipeDiagnosticGameTests {
                     check(observed.menu.getType() == Gt6Menus.LV_AUTOCRAFTER.get()
                         && observed.menu.blueprintSlotIndex() == PAPER_SLOT && observed.menu.playerStart() == 40
                         && runtime.energyBuffer().storedUnits() == 0 && inputsEmpty(observed.menu)
-                        && outputsEmpty(observed.menu), "COVERAGE_BLOCKED", "clean actual LV menu");
+                        && outputsEmpty(observed.menu), "COVERAGE_BLOCKED", "clean actual electric Autocrafter menu");
                     observed.expectedPaper = observed.source.paper().copy();
                     put(actor, observed.menu, PAPER_SLOT, observed.source.paper());
                     int missing = pattern.ingredients().size() - 1;
@@ -177,13 +365,13 @@ public final class B02LvAutocrafterMultiPaperRecipeDiagnosticGameTests {
                     var config = runtime.config();
                     check(config.recipeMapId().equals(RecipeMapId.gt6Modern("autocrafter"))
                         && config.acceptedEnergyType().equals(StarterEnergyTypes.ELECTRICITY)
-                        && config.recommendedInputUnits() == NOMINAL && config.efficiencyBasisPoints() == 10_000
-                        && runtime.energyBuffer().capacity() >= BUDGET, "COVERAGE_BLOCKED", "actual source config");
+                        && config.recommendedInputUnits() == tier.nominal && config.efficiencyBasisPoints() == 10_000
+                        && runtime.energyBuffer().capacity() >= tier.budget(), "COVERAGE_BLOCKED", "actual source config");
                     observed.port = h.getLevel().getCapability(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
                         host.getBlockPos(), Direction.DOWN);
                     check(observed.port != null && observed.port.energyType().equals(StarterEnergyTypes.ELECTRICITY),
                         "COVERAGE_BLOCKED", "actual lawful DOWN native EU");
-                    var simulation = observed.port.receive(packet(), true);
+                    var simulation = observed.port.receive(packet(tier), true);
                     check(simulation.acceptedPackets() == 1 && !simulation.overcharged()
                         && runtime.energyBuffer().storedUnits() == 0, "COVERAGE_BLOCKED", "simulation no debit");
                     var registries = h.getLevel().registryAccess();
@@ -206,36 +394,36 @@ public final class B02LvAutocrafterMultiPaperRecipeDiagnosticGameTests {
                     || !paperIntact(observed)) {
                     observed.boundary = "insufficient input mutated or started"; return;
                 }
-                if (now > observed.last && observed.paid < BUDGET) {
+                if (now > observed.last && observed.paid < tier.budget()) {
                     long before = runtime.energyBuffer().storedUnits();
-                    var receipt = observed.port.receive(packet(), false);
+                    var receipt = observed.port.receive(packet(tier), false);
                     long delta = runtime.energyBuffer().storedUnits() - before;
-                    if (receipt.acceptedPackets() != 1 || receipt.overcharged() || delta != NOMINAL) {
+                    if (receipt.acceptedPackets() != 1 || receipt.overcharged() || delta != tier.nominal) {
                         observed.boundary = "actual EU receipt mismatch"; return;
                     }
                     observed.paid += delta;
                     observed.packets++;
                     observed.last = now;
                 }
-                if (observed.paid == BUDGET && now - observed.start >= BUDGET / NOMINAL + NEGATIVE_TICKS) return;
+                if (observed.paid == tier.budget() && now - observed.start >= tier.budget() / tier.nominal + NEGATIVE_TICKS) return;
                 throw new GameTestAssertException("waiting for full legal power and insufficient-input control");
             }).thenExecute(() -> {
                 try {
-                    check(observed.boundary.isEmpty() && observed.paid == BUDGET
-                        && observed.packets == BUDGET / NOMINAL
-                        && runtime.energyBuffer().storedUnits() == BUDGET
+                    check(observed.boundary.isEmpty() && observed.paid == tier.budget()
+                        && observed.packets == tier.budget() / tier.nominal
+                        && runtime.energyBuffer().storedUnits() == tier.budget()
                         && inputsMatch(observed.menu, pattern, pattern.ingredients().size() - 1)
                         && outputsEmpty(observed.menu) && paperIntact(observed)
                         && runtime.state().phase() == ProcessingPhase.IDLE,
                         "NEGATIVE_PAYMENT_BOUNDARY", observed.boundary + " incomplete recipe must not consume");
-                    System.out.println(MARKER + "_NEGATIVE recipe=" + pattern.id() + " missing=1 paid="
-                        + observed.paid + " retained=" + BUDGET + " used=0 output=0 paperUnchanged=true result=PASS");
+                    System.out.println(tier.marker() + "_NEGATIVE" + (tier == Tier.LV ? "" : " id=" + tier.id) + " recipe=" + pattern.id() + " missing=1 paid="
+                        + observed.paid + " retained=" + tier.budget() + " used=0 output=0 paperUnchanged=true result=PASS");
                     int missing = pattern.ingredients().size() - 1;
                     put(actor, observed.menu, missing, observed.source.owned().get(missing));
                     check(inputsMatch(observed.menu, pattern, pattern.ingredients().size()),
-                        "COVERAGE_BLOCKED", "all physical inputs paid into ordinary LV slots");
+                        "COVERAGE_BLOCKED", "all physical inputs paid into ordinary source slots");
                     observed.start = host.observedServerTicks();
-                    System.out.println(MARKER + "_CONTROL recipe=" + pattern.id()
+                    System.out.println(tier.marker() + "_CONTROL" + (tier == Tier.LV ? "" : " id=" + tier.id) + " recipe=" + pattern.id()
                         + " completeCount=" + pattern.ingredients().size() + " staticRoute=" + observed.staticRoute
                         + " paid=" + observed.paid + " packets=" + observed.packets + " simulationDebit=0");
                 } catch (RuntimeException failure) {
@@ -265,17 +453,17 @@ public final class B02LvAutocrafterMultiPaperRecipeDiagnosticGameTests {
                     else if (observed.staticRoute) verdict = "EXISTING_STATIC_ROUTE_OBSERVED";
                     else if (!observed.active && used == 0 && unchanged && outputsEmpty(observed.menu))
                         verdict = "DYNAMIC_MULTI_RECIPE_SOURCE_RED";
-                    else if (observed.active && exactOutput && inputsEmpty(observed.menu) && used == BUDGET
-                        && observed.duration == 1024 && observed.rate == 16) {
+                    else if (observed.active && exactOutput && inputsEmpty(observed.menu) && used == tier.budget()
+                        && observed.duration == tier.ticks && observed.rate == tier.rate) {
                         recoverOutputs(actor, observed.menu);
                         if (!pattern.remainders().isEmpty()) {
-                            System.out.println(MARKER + "_REMAINDERS recipe=" + pattern.id()
+                            System.out.println(tier.marker() + "_REMAINDERS" + (tier == Tier.LV ? "" : " id=" + tier.id) + " recipe=" + pattern.id()
                                 + " actualRecovered=" + pattern.remainders().stream().filter(x -> !x.isEmpty()).count()
                                 + " exactOutput=true result=PASS");
                         }
                         verdict = "OUTPUT_RECOVERED";
                     } else verdict = "PARTIAL_PAYMENT_OR_OUTPUT_BOUNDARY";
-                    System.out.println(MARKER + "_OBSERVED recipe=" + pattern.id() + " paid=" + observed.paid
+                    System.out.println(tier.marker() + "_OBSERVED" + (tier == Tier.LV ? "" : " id=" + tier.id) + " recipe=" + pattern.id() + " paid=" + observed.paid
                         + " retained=" + retained + " used=" + used + " packets=" + observed.packets
                         + " elapsed=" + (host.observedServerTicks() - observed.start) + " active=" + observed.active
                         + " selected=" + observed.selected + " duration=" + observed.duration + " rate=" + observed.rate
@@ -292,7 +480,7 @@ public final class B02LvAutocrafterMultiPaperRecipeDiagnosticGameTests {
                 try {
                     check(inputsEmpty(observed.menu) && outputsEmpty(observed.menu) && paperIntact(observed),
                         "REPEAT_BOUNDARY", "no free repeat and physical paper retained");
-                    System.out.println(MARKER + "_SUMMARY recipe=" + pattern.id() + " exactOutput="
+                    System.out.println(tier.marker() + "_SUMMARY" + (tier == Tier.LV ? "" : " id=" + tier.id) + " recipe=" + pattern.id() + " exactOutput="
                         + observed.source.output().getCount() + " repeat=0 paperUnchanged=true result=PASS");
                 } finally {
                     B04FilterTestSupport.closePlayer(actor);
@@ -405,7 +593,7 @@ public final class B02LvAutocrafterMultiPaperRecipeDiagnosticGameTests {
         throw new GameTestAssertException("COVERAGE_BLOCKED: no empty actual player slot");
     }
 
-    private static EnergyPacket packet() { return new EnergyPacket(StarterEnergyTypes.ELECTRICITY, NOMINAL, 1); }
+    private static EnergyPacket packet(Tier tier) { return new EnergyPacket(StarterEnergyTypes.ELECTRICITY, tier.nominal, 1); }
 
     private static boolean paperIntact(Observation o) {
         return ItemStack.matches(o.expectedPaper, o.menu.getSlot(PAPER_SLOT).getItem());

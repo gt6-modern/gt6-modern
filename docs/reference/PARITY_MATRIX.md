@@ -1647,3 +1647,39 @@ Acquisition PASS five exact large 10091–10095, real 41 lawful payments and 40 
 ### B02 electric Autocrafter 20342–20345 ordinary input and bounded powered paper
 
 **PASS bounded** four genuine physically held paper and ordinary input/payment cases, exact natural energy/work 32,768/65,536/131,072/262,144 EU and output two each, four no/wrong-paper negative cases and LV positive; nine native green, focus159, full6,844, current integration193, double generation and both JAR verified. [Actual receipts](../evidence/reports/B02-HIGHER-AUTOCRAFTER-POWERED-PAPER-2027-01-02.md). Higher external input, multi-item, remainders and variable packet timing not established.
+
+### B03 ordinary nickel-cadmium source assembly 14020–14024
+
+**PASS bounded** 16 lawful actual payments, 32 wrong no-debit, 12 paid controls, separate alkaline positive, six earned placements, exact empty capacity V×4,000, 14 distinct saved native green, focus120, full6,846 and current integration269, double generation/build/dual CRC. [Actual receipts](../evidence/reports/B03-NICKEL-CADMIUM-BATTERY-SOURCE-2027-01-02.md). No filling chemistry, active charging/discharge or whole B03 claim.
+
+### B02 electric Autocrafter 20342–20345 genuine held-paper external ordinary UP admission
+
+**PASS bounded** four higher actual matching admissions; absent/wrong/removed negatives, exact single item and paper recovery, zero energy; LV positive. Separate LV/four higher powered positives and four negatives preserved, 14 saved lime, focus159, latest integrated full6,847 with double generation/build/dual CRC. [Actual receipts](../evidence/reports/B02-HIGHER-AUTOCRAFTER-EXTERNAL-ADMISSION-2027-01-02.md). No other ports, higher multi-slot, remainder, full variable timing, or whole B02 claim.
+
+### B03 advanced lithium-cobalt source assembly 14030–14034
+
+**PASS bounded** 17 lawful actual payments, 34 wrong no-debit, 12 paid controls, seven LiCoO2 earned placements including annealed MV and right-shift ULV; exact zero-energy capacity V×64,000, 53 distinct saved native green, focus121. Full 6,848/1,364 XML zero F/E/S, forced verifier, generated 51,058 with stable second generation, build46/PXL4,879 and both exact JAR CRC. [Actual receipts](../evidence/reports/B03-LITHIUM-COBALT-BATTERY-SOURCE-2027-01-02.md). No filling chemistry, active charging/discharge or whole B03 claim.
+
+### B02 electric Autocrafter 20342–20345 ordinary two/three-cell genuine paper processing
+
+**PASS bounded** eight actual complete and missing-item contrast cases on four higher tiers, exact stick4/shovel1 outputs, natural512/256/128/64 ticks, paid/used32,768/65,536/131,072/262,144 EU respectively, paper unchanged, repeat0. Nine LV controls (including cake's three buckets) and 14 existing external/powered cases preserved; 31 saved lime, focus161/28 XML. Current main78ba47b3 integrated full6,849/1,364 XML all zero F/E/S, generated51,058 stable, forced verifier, build46/PXL4,879 and both exact JAR bytes/CRC. [Actual receipts](../evidence/reports/B02-HIGHER-AUTOCRAFTER-MULTI-PAPER-2027-01-02.md). No higher four–nine slots, container remainder, multi-slot external admission or whole B02 claim.
+
+### B03 advanced lithium-manganese source assembly 14040–14044
+
+**PASS bounded** 17 lawful actual payments, 34 wrong no-debit, 12 paid controls, seven actual LiMn earned placements incl both annealed MV and right-shift ULV, exact empty capacity V×128,000; 67 distinct saved native green, focus122. Integrated current-main full 6,850 tests / 1,364 distinct XML with zero F/E/S, 51,063 generated files unchanged on both passes, forced reviewed-content, build46/PXL4,879 and both JAR SHA/CRC verified. [Actual receipts](../evidence/reports/B03-LITHIUM-MANGANESE-BATTERY-SOURCE-2027-01-02.md). No cell manufacture/filling, active charge/discharge or whole B03 claim.
+
+### B02 higher electric Autocrafter ordinary four-to-nine occupied-cell genuine paper 20342–20345
+
+**PASS bounded** actual twelve target recipe witnesses across MV–IV, each missing-one no-debit then lawful exact output, physical input exhausted, paper retained and duplicate zero. Four/nine cells on each tier, intermediate five–eight across four tiers; 43 real native and 161 focused pass. Exact integrated main d171cf7d full 6,850 tests / 1,364 distinct XML zero F/E/S, both official data manifests unchanged (51,063), forced verifier, build46/PXL4,879 and both JAR SHA/CRC independently verified. [Actual evidence](../evidence/reports/B02-HIGHER-AUTOCRAFTER-FOUR-NINE-2027-01-02.md). No remainder or higher multiple-input external UP claim.
+
+### B03 earned standard EU batteries runtime, five chemistries ULV–EV
+
+**PASS bounded** all 25 actual earned charge/transfer/loot/re-placement witnesses and seven paid placement controls, 32 native and focus131. Eight paid, three front, five retained packets, exact charge conservation; lateral/wrong family/oversize/simulation zero, no duplicated recovery. Exact integrated main f92d1584 6,850 fresh tests / 1,364 XML zero F/E/S, 51,063 generated files byte-identical across two passes, forced verifier, build46/PXL4,879 and both JAR SHA/CRC independently verified. [Actual evidence](../evidence/reports/B03-EARNED-EU-BATTERY-RUNTIME-2027-01-02.md). LU, larger networks, upstream fill/manufacture and whole B03 not established.
+
+### B02 higher electric Autocrafter ordinary container remainders 20342–20345
+
+**PASS bounded** four real higher cake targets (one cake + three exact empty buckets each) and 43 prior controls; all 47 native saved lime, focus161, exact energy/physical payments, paper unchanged, no free duplicate. Current main254b7fe1 full6,850/1,364 zero F/E/S, official double generation unchanged51,063, forced verifier, build and both JAR SHA/CRC verified. [Actual evidence](../evidence/reports/B02-HIGHER-AUTOCRAFTER-CONTAINER-REMAINDERS-2027-01-02.md). No multi-input external UP, USB or whole B02 claim.
+
+### B03 lower-tier ordinary and large crystal charger acquisition T0–T5
+
+**PASS bounded** 12 actual source identities, 92 legal paid, 60 wrong empty and six expected ordinary previews with zero debit, all 12 paid placements including each large consuming a newly earned same-tier ordinary. Actual 26 native all green, focus124; exact main63e3ec4d full6,852/1,365 zero F/E/S; both official generation51,075 unchanged, forced verify/build/dual JAR. [Actual evidence](../evidence/reports/B03-LOWER-CRYSTAL-CHARGER-ACQUISITION-2027-01-02.md). Upstream components, T6–T9 and LU actual running remain separate.
