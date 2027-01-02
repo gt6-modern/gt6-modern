@@ -63,6 +63,32 @@ class B02NanofabComponentRecipesTest {
             List.of(item(30500), item(30402)), List.of(), 16).orElseThrow().recipe().itemOutputs().getFirst().itemId());
     }
 
+    @Test
+    void diamondAndEmeraldPressMatchOnlyTheirDistinctCrystalCircuits() {
+        var suffixes = List.of("diamond", "ruby", "emerald", "sapphire");
+        for (int offset : List.of(0, 2)) {
+            int source = 767 + offset;
+            var socket = item(30500);
+            var circuit = item(30401 + offset);
+            var match = index.findMachineDriven(StarterRecipeMaps.PRESS, 0,
+                List.of(socket, circuit), List.of(), 16).orElseThrow();
+            assertEquals("gt6modern:b02/advanced/source_%04d/%s_processor".formatted(source, suffixes.get(offset)),
+                match.recipe().id().toString());
+            assertEquals(item(30501 + offset).itemId(), match.recipe().itemOutputs().getFirst().itemId());
+            assertEquals(1, match.recipe().itemOutputs().getFirst().itemCount());
+            assertEquals(List.of(1L, 1L), match.itemAllocations().stream().map(RecipeItemAllocation::consumedCount).toList());
+            assertEquals(16L, match.recipe().durationTicks());
+            assertEquals(16L, match.recipe().energy().unitsPerTick());
+            assertEquals(StarterEnergyTypes.KINETIC_PUSH, match.recipe().energy().energyType());
+            assertTrue(index.findMachineDriven(StarterRecipeMaps.PRESS, 0,
+                List.of(circuit), List.of(), 16).isEmpty());
+            assertTrue(index.findMachineDriven(StarterRecipeMaps.PRESS, 0,
+                List.of(socket), List.of(), 16).isEmpty());
+            assertTrue(index.findMachineDriven(StarterRecipeMaps.PRESS, 0,
+                List.of(socket, circuit), List.of(), 15).isEmpty());
+        }
+    }
+
     private static RecipeItemStack item(int meta) {
         return new RecipeItemStack(NamespacedId.parse("gt6modern:standalone_multi_item_technological_" + meta),
             1, Set.of(), Map.of(), RecipeComponentPatch.EMPTY, Optional.empty());

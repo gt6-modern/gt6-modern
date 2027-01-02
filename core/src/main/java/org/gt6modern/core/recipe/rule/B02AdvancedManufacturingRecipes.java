@@ -71,7 +71,9 @@ public final class B02AdvancedManufacturingRecipes {
         result.add(recipe(401, "helium_neon_laser", StarterRecipeMaps.CANNER,
             List.of(part(11000, 1)), 11006, List.of(fluid("heliumneon", 1000)), 128,
             new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)));
+        press(result, 767, "diamond_processor", List.of(part(30500, 1), part(30401, 1)), 30501, 16);
         press(result, 768, "ruby_processor", List.of(part(30500, 1), part(30402, 1)), 30502, 16);
+        press(result, 769, "emerald_processor", List.of(part(30500, 1), part(30403, 1)), 30503, 16);
         press(result, 770, "sapphire_processor", List.of(part(30500, 1), part(30404, 1)), 30504, 16);
         result.sort(java.util.Comparator.comparing(UniversalProcessingRecipe::id));
         return List.copyOf(result);

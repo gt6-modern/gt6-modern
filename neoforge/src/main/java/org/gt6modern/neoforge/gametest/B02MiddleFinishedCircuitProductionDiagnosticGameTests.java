@@ -89,6 +89,23 @@ public final class B02MiddleFinishedCircuitProductionDiagnosticGameTests {
         observe(helper,new Source(737,30306,64,SOLDER,true));
     }
 
+    @GameTest(template=TEMPLATE, timeoutTicks=420)
+    public void crystalProcessorDiamondSource767(GameTestHelper helper) {
+        observe(helper,new Source(767,30501,16,null,false));
+    }
+    @GameTest(template=TEMPLATE, timeoutTicks=420)
+    public void crystalProcessorRubyControl768(GameTestHelper helper) {
+        observe(helper,new Source(768,30502,16,null,true));
+    }
+    @GameTest(template=TEMPLATE, timeoutTicks=420)
+    public void crystalProcessorEmeraldSource769(GameTestHelper helper) {
+        observe(helper,new Source(769,30503,16,null,false));
+    }
+    @GameTest(template=TEMPLATE, timeoutTicks=420)
+    public void crystalProcessorSapphireControl770(GameTestHelper helper) {
+        observe(helper,new Source(770,30504,16,null,true));
+    }
+
     private static void observe(GameTestHelper helper,Source source) {
         var actor=GameTestPlayers.create(helper);
         actor.setGameMode(GameType.SURVIVAL);
@@ -222,11 +239,13 @@ public final class B02MiddleFinishedCircuitProductionDiagnosticGameTests {
             case 689,691 -> List.of(tech(30006,1),tech(s.line()==689?30104:30106,4));
             case 730,731 -> List.of(tech(30204,1));
             case 736,737 -> List.of(tech(30206,1));
+            case 767,768,769,770 -> List.of(tech(30500,1),tech(30401+s.line()-767,1));
             default -> throw new IllegalArgumentException("unsupported source line "+s.line());
         };
     }
     private static List<ItemStack> wrongInputs(Source s,List<ItemStack> legal) {
         if(!s.press()) return legal; // canonical fluid only 71 mB, not 72.
+        if(s.line()>=767 && s.line()<=770) return List.of(legal.getLast().copy()); // Missing socket.
         if(s.duration()==64) return List.of(legal.getFirst().copy(),legal.getLast().copyWithCount(3));
         return List.of(legal.get(0).copy(),legal.get(1).copy(),new ItemStack(Items.STICK));
     }
