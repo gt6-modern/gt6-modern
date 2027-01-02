@@ -78,6 +78,16 @@ final class B03BatteryEarnedPlacementTestSupport {
     }
 
     private void earned(GameTestHelper helper, int tier, boolean bothAnnealed, String pattern) {
+        earnPlaced(helper, tier, bothAnnealed, pattern);
+        helper.succeed();
+    }
+
+    PassiveBatteryBlockEntity earnPlaced(GameTestHelper helper, int tier) {
+        return earnPlaced(helper, tier, false, (family.advanced ? ADVANCED_PATTERNS : ORDINARY_PATTERNS)[tier]);
+    }
+
+    private PassiveBatteryBlockEntity earnPlaced(GameTestHelper helper, int tier, boolean bothAnnealed,
+            String pattern) {
         int id = family.firstId + tier;
         var actor = B04FilterTestSupport.player(helper, helper.absolutePos(new BlockPos(1, 1, 1)));
         try {
@@ -127,7 +137,7 @@ final class B03BatteryEarnedPlacementTestSupport {
             System.out.println(family.marker + "_SUMMARY id=" + id + " actualPaid=1 solids=" + solids
                 + " wirecutterWear=" + (cutter < 0 ? 0 : WIRECUTTER_WEAR) + " bothAnnealed=" + bothAnnealed
                 + " placedSpent=1 capacity=" + battery.capacity() + " energy=0 repeat=0 result=PASS");
-            helper.succeed();
+            return battery;
         } finally {
             B04FilterTestSupport.closePlayer(actor);
         }
