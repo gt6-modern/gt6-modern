@@ -67,6 +67,8 @@ public final class BatteryBoxBlockEntity extends CoveredEnergyBlockEntity {
     private final long input;
     private final long output;
     private final EnergyTypeId packetType;
+    private final EnergyTypeId emittedType;
+    private final boolean zpmDecharger;
     private final int inventorySize;
     private final long bufferMax;
     private final ItemStack[] slots;
@@ -88,6 +90,7 @@ public final class BatteryBoxBlockEntity extends CoveredEnergyBlockEntity {
     public BatteryBoxBlockEntity(BlockPos pos, BlockState blockState) {
         super(Gt6BlockEntities.BATTERY_BOX.get(), pos, blockState);
         entry = ((BatteryBoxBlock) blockState.getBlock()).entry();
+        zpmDecharger = isZpmDecharger(entry);
         int tier = voltageTier(entry.legacyId());
         if (tier < 0) {
             throw new IllegalArgumentException("not a legacy battery box id: " + entry.legacyId());
@@ -97,10 +100,12 @@ public final class BatteryBoxBlockEntity extends CoveredEnergyBlockEntity {
         // Legacy NBT_ENERGY_ACCEPTED falls back to the NBT_ENERGY_EMITTED value when
         // absent (TileEntityBase10EnergyBatBox L67-68): the crystal chargers register
         // only NBT_ENERGY_EMITTED = LU, so they exchange light packets end to end.
-        packetType = entry.legacyId() >= 10130 && entry.legacyId() < 10150
-            ? StarterEnergyTypes.LIGHT : StarterEnergyTypes.ELECTRICITY;
+        packetType = zpmDecharger ? StarterEnergyTypes.QUANTUM
+            : entry.legacyId() >= 10130 && entry.legacyId() < 10150
+                ? StarterEnergyTypes.LIGHT : StarterEnergyTypes.ELECTRICITY;
+        emittedType = zpmDecharger && entry.legacyId() == 11171 ? StarterEnergyTypes.ELECTRICITY : packetType;
         // Legacy NBT_INV_SIZE: 10090-10099 and 10140-10149 are the 16-slot large variants.
-        inventorySize = (entry.legacyId() >= 10090 && entry.legacyId() < 10100)
+        inventorySize = zpmDecharger ? 1 : (entry.legacyId() >= 10090 && entry.legacyId() < 10100)
             || (entry.legacyId() >= 10140 && entry.legacyId() < 10150) ? 16 : 4;
         bufferMax = input * 320 * inventorySize;
         slots = new ItemStack[inventorySize];
@@ -112,7 +117,13 @@ public final class BatteryBoxBlockEntity extends CoveredEnergyBlockEntity {
      * 10090 (large); L969-972: crystal charger tiers 0-9 from 10130 (small) and 10140
      * (large), same V[i] table.
      */
+    public static boolean isZpmDecharger(MachineCatalogEntry entry) {
+        return (entry.legacyId() == 11170 && entry.legacyClass().equals("MultiTileEntityZPMDechargerQU"))
+            || (entry.legacyId() == 11171 && entry.legacyClass().equals("MultiTileEntityZPMDechargerEU"));
+    }
+
     static int voltageTier(int legacyId) {
+        if (legacyId == 11170 || legacyId == 11171) return 7;
         if (legacyId >= 10080 && legacyId < 10090) return legacyId - 10080;
         if (legacyId >= 10090 && legacyId < 10100) return legacyId - 10090;
         if (legacyId >= 10130 && legacyId < 10140) return legacyId - 10130;
@@ -219,19 +230,26 @@ public final class BatteryBoxBlockEntity extends CoveredEnergyBlockEntity {
                 Gt6EnergyHandler receiver = box.connectionAllowed(facing) ? level.getCapability(
                     Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY, pos.relative(facing), facing.getOpposite()
                 ) : null;
-                if (receiver != null && receiver.acceptsEnergyType(box.packetType)) {
-                    long emitted = receiver.receive(
-                        new EnergyPacket(box.packetType, box.output, packets), false
-                    ).acceptedPackets();
+                if (receiver != null && receiver.acceptsEnergyType(box.emittedType)) {
+                    EnergyPacket offer = emittedPacket(box.emittedType, box.output, packets);
+                    long accepted = receiver.receive(offer, false).acceptedPackets();
+                    long emitted = accepted * offer.absoluteSize();
                     if (emitted > 0) {
-                        box.energy -= box.output * emitted;
-                        box.totalEmittedUnits += box.output * emitted;
+                        box.energy -= emitted;
+                        box.totalEmittedUnits += emitted;
                         box.setChanged();
                     }
                 }
             }
         }
         box.receivableBudget = chargeableCount * box.input * 2;
+    }
+
+    /** QU is size-irrelevant: the receiver credits accepted unit packets, not the rated packet size. */
+    static EnergyPacket emittedPacket(EnergyTypeId type, long ratedSize, long packets) {
+        return type.equals(StarterEnergyTypes.QUANTUM)
+            ? new EnergyPacket(type, 1, Math.multiplyExact(ratedSize, packets))
+            : new EnergyPacket(type, ratedSize, packets);
     }
 
     /** Legacy per-second scan: band-selected battery drain/recharge through the S1 core. */
@@ -264,7 +282,7 @@ public final class BatteryBoxBlockEntity extends CoveredEnergyBlockEntity {
     private static long countBatteries(BatteryBoxBlockEntity box, boolean chargeable) {
         long count = 0;
         for (ItemStack slot : box.slots) {
-            if (slot.isEmpty()) continue;
+            if (slot.isEmpty() || (box.zpmDecharger && !box.isBatteryItem(slot))) continue;
             PortableBatteryItem cell = PortableBatteryItem.of(slot);
             if (cell == null) continue;
             boolean capable = chargeable
@@ -279,7 +297,8 @@ public final class BatteryBoxBlockEntity extends CoveredEnergyBlockEntity {
         List<BatteryBoxEnergyLogic.BatteryCell> cells = new ArrayList<>(box.inventorySize);
         for (int i = 0; i < box.slots.length; i++) {
             ItemStack slot = box.slots[i];
-            if (!slot.isEmpty() && PortableBatteryItem.of(slot) != null) {
+            if (!slot.isEmpty() && PortableBatteryItem.of(slot) != null
+                && (!box.zpmDecharger || box.isBatteryItem(slot))) {
                 cells.add(new ItemBatteryCell(box, i));
             }
         }
@@ -437,7 +456,10 @@ public final class BatteryBoxBlockEntity extends CoveredEnergyBlockEntity {
      */
     private boolean isBatteryItem(ItemStack stack) {
         PortableBatteryItem cell = PortableBatteryItem.of(stack);
-        return cell != null && cell.acceptsFamily(packetType);
+        if (cell == null || !cell.acceptsFamily(packetType)) return false;
+        if (!zpmDecharger) return true;
+        return stack.getItem() instanceof net.minecraft.world.item.BlockItem blockItem
+            && blockItem.getBlock() instanceof PassiveBatteryBlock battery && battery.entry().legacyId() == 14999;
     }
 
     @Override
@@ -617,7 +639,7 @@ public final class BatteryBoxBlockEntity extends CoveredEnergyBlockEntity {
             ItemStack stack = ItemStack.parse(registries, slotTag).orElse(null);
             if (stack == null || stack.isEmpty()) return null;
             // Inventory slot limit is 1; a persisted non-empty slot must obey it.
-            if (stack.getCount() != 1) return null;
+            if (stack.getCount() != 1 || (zpmDecharger && !isBatteryItem(stack))) return null;
             if (PortableBatteryItem.of(stack) == null
                 && !stack.has(Gt6DataComponents.BATTERY_ENERGY.get())) {
                 return null;

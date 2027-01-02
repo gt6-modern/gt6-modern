@@ -546,7 +546,8 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         return switch (entry.legacyClass()) {
             case "MultiTileEntityBatteryBox", "MultiTileEntityBatteryBoxLarge",
                  "MultiTileEntityCrystalCharger", "MultiTileEntityCrystalChargerLarge" -> true;
-            default -> org.gt6modern.neoforge.machine.EnergyConverterBlockEntity.isPacketConverter(entry);
+            default -> org.gt6modern.neoforge.machine.BatteryBoxBlockEntity.isZpmDecharger(entry)
+                || org.gt6modern.neoforge.machine.EnergyConverterBlockEntity.isPacketConverter(entry);
         };
     }
 
