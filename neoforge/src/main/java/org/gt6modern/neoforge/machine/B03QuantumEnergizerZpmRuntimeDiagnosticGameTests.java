@@ -137,19 +137,19 @@ public final class B03QuantumEnergizerZpmRuntimeDiagnosticGameTests {
                         || !cp.acceptsEnergyType(QU) || !dp.acceptsEnergyType(QU)) {
                         receiverIssues.add("physical existing Matter Fabricator QU interface absent");
                     } else {
-                        var q = new EnergyPacket(QU, output, 1);
+                        var q = new EnergyPacket(QU, 1, output);
                         var sim = cp.receive(q, true);
                         var simPair = dp.receive(q, true);
                         long before = calibration.energyBuffer().storedUnits();
                         long initialPair = direct.energyBuffer().storedUnits();
                         var received = cp.receive(q, false);
                         long credited = calibration.energyBuffer().storedUnits() - before;
-                        receiverReady[0] = before == 0 && initialPair == 0 && sim.acceptedPackets() == 1
-                            && simPair.acceptedPackets() == 1 && received.acceptedPackets() == 1 && credited == output
+                        receiverReady[0] = before == 0 && initialPair == 0 && sim.acceptedPackets() == output
+                            && simPair.acceptedPackets() == output && received.acceptedPackets() == output && credited == output
                             && direct.energyBuffer().storedUnits() == 0;
                         if (!receiverReady[0]) receiverIssues.add("actual calibrated QU credit" + credited + " expected" + output);
                         System.out.println(MARKER + "_CALIBRATION id=" + id + " receiver=" + receiverId
-                            + " paidSize=" + output + " actualAccepted=" + received.acceptedPackets()
+                            + " paidSize=1 offeredCount=" + output + " actualAccepted=" + received.acceptedPackets()
                             + " credited=" + credited + " expected=" + output + " pairStored=" + direct.energyBuffer().storedUnits());
                         if (receiverReady[0]) pay(port(h, mainPos, REAR), main, input, conversionIssues);
                     }

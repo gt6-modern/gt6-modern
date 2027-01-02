@@ -602,6 +602,14 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
                 long heat = converter.emitPacket(level, pos, facing.getOpposite(),
                     new EnergyPacket(StarterEnergyTypes.HEAT, 1, count));
                 converter.totalEmittedUnits += cold + heat;
+            } else if (converter.quantumEnergizer) {
+                // The modern QU receiver normalizes packet size to one. Encode the
+                // converted energy as whole unit packets, and count only accepted units.
+                // Source waste drains the paid LU independently of receiver acceptance.
+                long count = result.outputUnits() * converter.params.multiplier();
+                long accepted = converter.emitPacket(level, pos, facing,
+                    new EnergyPacket(StarterEnergyTypes.QUANTUM, 1, count));
+                converter.totalEmittedUnits += accepted;
             } else {
                 long signedOutput = converter.rotationEngine
                     ? rotationFrontSignedOutput(result.outputUnits(), converter.rotationTimer)
