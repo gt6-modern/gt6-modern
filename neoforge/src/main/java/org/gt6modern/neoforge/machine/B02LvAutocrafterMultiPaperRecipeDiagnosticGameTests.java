@@ -663,4 +663,144 @@ public final class B02LvAutocrafterMultiPaperRecipeDiagnosticGameTests {
             throw new GameTestAssertException(result + ": " + detail);
         }
     }
+    // 使用实际源版工作台获得的物料检验外部 UP 投料。
+    private static final String MULTI_UP_MARKER = "B02_MULTI_PAPER_EXTERNAL_ADMISSION";
+
+    private record UpWitness(boolean valid, int simulatedRemainder, int actualRemainder) {
+        boolean admitted() { return valid && simulatedRemainder == 0 && actualRemainder == 0; }
+        boolean rejected() { return !valid && simulatedRemainder == 1 && actualRemainder == 1; }
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 300)
+    public void lvAutocrafter20341DistinctMultiPaperUpControl(GameTestHelper h) {
+        multiPaperUp(h, distinctAndRepeated(), Tier.LV);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 300)
+    public void mvAutocrafter20342RepeatedMultiPaperUpDiagnostic(GameTestHelper h) {
+        multiPaperUp(h, repeatedPlanks(), Tier.MV);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 300)
+    public void hvAutocrafter20343DistinctMultiPaperUpDiagnostic(GameTestHelper h) {
+        multiPaperUp(h, distinctAndRepeated(), Tier.HV);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 300)
+    public void evAutocrafter20344SixCellMultiPaperUpDiagnostic(GameTestHelper h) {
+        multiPaperUp(h, sixItemFence(), Tier.EV);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 300)
+    public void ivAutocrafter20345NineCellCakeMultiPaperUpDiagnostic(GameTestHelper h) {
+        multiPaperUp(h, cakeWithRemainders(), Tier.IV);
+    }
+
+    private static void multiPaperUp(GameTestHelper h, Pattern pattern, Tier tier) {
+        var actor = B04FilterTestSupport.player(h, h.absolutePos(new BlockPos(1, 2, 1)));
+        try {
+            check(actor.getClass() == ServerPlayer.class && !actor.isCreative() && !actor.isSpectator()
+                && actor.mayBuild() && actor.connection != null, "COVERAGE_BLOCKED", "real survival actor");
+            var table = place(h, actor, new BlockPos(1, 2, 1), "machine/tool_machine/5000181");
+            var host = machine(h, place(h, actor, new BlockPos(3, 2, 3),
+                "machine/basic_processing/" + tier.id), tier.id);
+            h.startSequence().thenIdle(5).thenExecute(() -> {
+                try {
+                    multiPaperUpExercise(h, actor, table, host, pattern, tier);
+                } finally {
+                    B04FilterTestSupport.closePlayer(actor);
+                }
+            }).thenSucceed();
+        } catch (RuntimeException failure) {
+            B04FilterTestSupport.closePlayer(actor);
+            throw failure;
+        }
+    }
+
+    private static void multiPaperUpExercise(GameTestHelper h, ServerPlayer actor, BlockPos table,
+            MachineBlockEntity host, Pattern pattern, Tier tier) {
+        var source = sourceControl(h, actor, table, pattern);
+        var expectedPaper = source.paper().copy();
+        var menu = openMachine(h, actor, host);
+        check(menu.getType() == Gt6Menus.LV_AUTOCRAFTER.get() && menu.blueprintSlotIndex() == PAPER_SLOT
+            && menu.playerStart() == 40, "COVERAGE_BLOCKED", "actual paper host menu");
+        var owners = new ArrayList<Integer>();
+        for (var sourceItem : source.owned()) {
+            int ownerSlot = emptyPlayerSlot(menu);
+            put(actor, menu, ownerSlot, sourceItem);
+            owners.add(ownerSlot);
+        }
+        var wrongItem = new ItemStack(Items.BIRCH_LOG);
+        int wrongSlot = emptyPlayerSlot(menu);
+        put(actor, menu, wrongSlot, wrongItem.copy());
+
+        int absentRejected = 0, heldAdmitted = 0, heldRejected = 0, removedRejected = 0;
+        for (int i = 0; i < owners.size(); i++) {
+            if (multiUpProbe(h, actor, menu, host, owners.get(i), pattern.ingredients().get(i),
+                    i, "absent").rejected()) absentRejected++;
+        }
+        put(actor, menu, PAPER_SLOT, source.paper());
+        actor.closeContainer();
+        menu = openMachine(h, actor, host);
+        check(ItemStack.matches(expectedPaper, menu.getSlot(PAPER_SLOT).getItem()),
+            "COVERAGE_BLOCKED", "actual held paper after reopen");
+        boolean wrongRejected = multiUpProbe(h, actor, menu, host, wrongSlot, wrongItem, 0, "held_wrong").rejected();
+        for (int i = 0; i < owners.size(); i++) {
+            var result = multiUpProbe(h, actor, menu, host, owners.get(i), pattern.ingredients().get(i), i, "held");
+            if (result.admitted()) heldAdmitted++;
+            if (result.rejected()) heldRejected++;
+        }
+        var actualPaper = take(actor, menu, PAPER_SLOT, expectedPaper);
+        for (int i = 0; i < owners.size(); i++) {
+            if (multiUpProbe(h, actor, menu, host, owners.get(i), pattern.ingredients().get(i),
+                    i, "removed").rejected()) removedRejected++;
+        }
+        put(actor, menu, PAPER_SLOT, actualPaper);
+        for (int i = 0; i < owners.size(); i++) {
+            check(ItemStack.matches(pattern.ingredients().get(i), menu.getSlot(owners.get(i)).getItem()),
+                "PAYMENT_BOUNDARY", "each owned item recovered once");
+        }
+        int count = owners.size();
+        check(ItemStack.matches(wrongItem, menu.getSlot(wrongSlot).getItem())
+            && ItemStack.matches(expectedPaper, menu.getSlot(PAPER_SLOT).getItem())
+            && inputsEmpty(menu) && outputsEmpty(menu) && host.basicProcessing().energyBuffer().storedUnits() == 0,
+            "PAYMENT_BOUNDARY", "physical paper, wrong item and unpowered target unchanged");
+        boolean contrasts = absentRejected == count && removedRejected == count && wrongRejected;
+        String verdict = contrasts && heldAdmitted == count ? "PASS"
+            : contrasts && heldRejected == count ? "SOURCE_MULTI_EXTERNAL_ADMISSION_RED" : "OTHER_EXTERNAL_BOUNDARY";
+        System.out.println(MULTI_UP_MARKER + "_SUMMARY id=" + tier.id + " recipe=" + pattern.id()
+            + " sourceCount=" + count + " absentRejected=" + absentRejected + " heldAdmitted=" + heldAdmitted
+            + " heldRejected=" + heldRejected + " removedRejected=" + removedRejected
+            + " wrongRejected=" + wrongRejected + " exactOwned=" + count + " exactPaper=true energy=0 result=" + verdict);
+        check("PASS".equals(verdict), verdict, "actual multi-paper external admission");
+    }
+
+    private static UpWitness multiUpProbe(GameTestHelper h, ServerPlayer actor, BasicProcessingMenu menu,
+            MachineBlockEntity host, int playerSlot, ItemStack expected, int inputSlot, String label) {
+        var input = h.getLevel().getCapability(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK,
+            host.getBlockPos(), Direction.UP);
+        check(input != null && input.getSlots() > inputSlot, "COVERAGE_BLOCKED", "real UP input slot");
+        var offered = take(actor, menu, playerSlot, expected);
+        check(inputsEmpty(menu) && outputsEmpty(menu), "PAYMENT_BOUNDARY", "empty actual inputs before simulation");
+        boolean valid = input.isItemValid(inputSlot, offered);
+        var simulated = input.insertItem(inputSlot, offered, true);
+        int simulatedCount = simulated.getCount();
+        check(inputsEmpty(menu) && ItemStack.matches(expected, offered)
+            && (simulated.isEmpty() || ItemStack.matches(expected, simulated)),
+            "PAYMENT_BOUNDARY", "simulation no debit");
+        var returned = input.insertItem(inputSlot, offered, false);
+        int actualCount = returned.getCount();
+        if (returned.isEmpty()) {
+            check(ItemStack.matches(expected, menu.getSlot(inputSlot).getItem()),
+                "PAYMENT_BOUNDARY", "exact physical external input");
+            returned = take(actor, menu, inputSlot, expected);
+        }
+        check(ItemStack.matches(expected, returned) && inputsEmpty(menu) && outputsEmpty(menu),
+            "PAYMENT_BOUNDARY", "exact item recovered once");
+        put(actor, menu, playerSlot, returned);
+        System.out.println(MULTI_UP_MARKER + "_UP label=" + label + " slot=" + inputSlot + " valid=" + valid
+            + " simulated=" + simulatedCount + " actual=" + actualCount + " exactRecovered=1");
+        return new UpWitness(valid, simulatedCount, actualCount);
+    }
+
 }

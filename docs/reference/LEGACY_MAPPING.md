@@ -1975,3 +1975,7 @@ Pinned RecipeMapAutocrafting L109–124: **KEEP_LOGIC** ordinary crafting contai
 ## B03 ordinary and large crystal charger acquisition, T0–T5
 
 Pinned Loader L969–972: **KEEP_LOGIC** exact tier field generator, minimum circuit, emerald processor and normal material casing or same-tier ordinary charger center. **REWRITE_PLATFORM** twelve source recipes and actual paid normal→large, physical placement and tier identities. [Actual evidence](../evidence/reports/B03-LOWER-CRYSTAL-CHARGER-ACQUISITION-2027-01-02.md). T6–T9 source, LU runtime and upstream components remain open.
+
+## B02 higher electric Autocrafter 20342–20345 ordinary multi-paper external UP
+
+Pinned RecipeMapAutocrafting L159–163 and MultiTileEntityBasicMachine L549–553: **KEEP_LOGIC** typed blueprint contains-input check across actual source cells plus static fallback; **REWRITE_PLATFORM** higher UP matcher reuses validated count-one 1–9 typed template and exact component identity. Existing LV and static fallback unchanged. [Actual evidence](../evidence/reports/B02-HIGHER-AUTOCRAFTER-MULTI-PAPER-UP-2027-01-02.md). Simultaneous external powered chain, USB and whole package remain separate.
