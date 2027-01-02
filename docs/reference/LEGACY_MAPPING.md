@@ -1981,3 +1981,7 @@ Pinned Loader L969–972: **KEEP_LOGIC** exact tier field generator, minimum cir
 ## B02 higher electric Autocrafter 20342–20345 ordinary multi-paper external UP
 
 Pinned RecipeMapAutocrafting L159–163 and MultiTileEntityBasicMachine L549–553: **KEEP_LOGIC** typed blueprint contains-input check across actual source cells plus static fallback; **REWRITE_PLATFORM** higher UP matcher reuses validated count-one 1–9 typed template and exact component identity. Existing LV and static fallback unchanged. [Actual evidence](../evidence/reports/B02-HIGHER-AUTOCRAFTER-MULTI-PAPER-UP-2027-01-02.md). Simultaneous external powered chain, USB and whole package remain separate.
+
+## B03 earned ordinary and large crystal charger actual LU runtime, T0–T5
+
+Pinned Loader L969–972, L1079–1093 and Base10 energy battery box: **KEEP_LOGIC** lower ordinary/large inventory dimensions and sized LU packet retention; **REWRITE_PLATFORM** actual native workbench acquisition, final inventory slot, natural front and charge ledger with actual recovered supplied cell. [Actual evidence](../evidence/reports/B03-EARNED-CRYSTAL-CHARGER-LU-RUNTIME-2027-01-02.md). Named cells only, no product change or manufacture claim.
