@@ -1894,7 +1894,9 @@ Pinned legacy `gregtech/loaders/c/Loader_Recipes_Crops.java`, `gregapi/load/Load
 - **KEEP_LOGIC** — hive day/night genes read `getSkyDarken() < 4` (#1245), matching legacy `World.isDaytime()`
   (fixed-time End stays day-active, Nether night-active) rather than modern `Level.isDay()`.
 - **DROP_PENDING** — the 87 crop rule names without a registered modern item stay deferred; Crops 23 external-mod
-  entries and 20 Food deferred entries await Owner/B00 disposition.
+  entries and 20 Food deferred entries await Owner/B00 disposition. Legacy Cropnalyzer scanning (`Behavior_Cropnalyzer`,
+  only on `ic2.api.crops.ICropTile`) and crop watering (`Behavior_Watering_Crops`, only on `ICropTile`) are
+  `PHASE_13_COMPAT` / `DROP_PENDING` per D223 (B06 uses vanilla crops only and has no IC2 dependency).
 
 ## B02 LV20341 genuine one-ingredient paper powered native crafting
 
@@ -1979,3 +1981,7 @@ Pinned Loader L969–972: **KEEP_LOGIC** exact tier field generator, minimum cir
 ## B02 higher electric Autocrafter 20342–20345 ordinary multi-paper external UP
 
 Pinned RecipeMapAutocrafting L159–163 and MultiTileEntityBasicMachine L549–553: **KEEP_LOGIC** typed blueprint contains-input check across actual source cells plus static fallback; **REWRITE_PLATFORM** higher UP matcher reuses validated count-one 1–9 typed template and exact component identity. Existing LV and static fallback unchanged. [Actual evidence](../evidence/reports/B02-HIGHER-AUTOCRAFTER-MULTI-PAPER-UP-2027-01-02.md). Simultaneous external powered chain, USB and whole package remain separate.
+
+## B03 earned ordinary and large crystal charger actual LU runtime, T0–T5
+
+Pinned Loader L969–972, L1079–1093 and Base10 energy battery box: **KEEP_LOGIC** lower ordinary/large inventory dimensions and sized LU packet retention; **REWRITE_PLATFORM** actual native workbench acquisition, final inventory slot, natural front and charge ledger with actual recovered supplied cell. [Actual evidence](../evidence/reports/B03-EARNED-CRYSTAL-CHARGER-LU-RUNTIME-2027-01-02.md). Named cells only, no product change or manufacture claim.
