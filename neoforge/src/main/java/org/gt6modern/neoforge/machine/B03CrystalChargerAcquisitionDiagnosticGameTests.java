@@ -190,4 +190,150 @@ public final class B03CrystalChargerAcquisitionDiagnosticGameTests {
     private static void check(boolean ok, String detail) {
         if (!ok) throw new GameTestAssertException(detail);
     }
+    private static final String EARNED_MARKER = "B03_CRYSTAL_CHARGER_EARNED_PLACEMENT";
+    private static final int CENTER_SLOT = 7;
+    private static final int NORMAL_SLOTS = 4;
+    private static final int LARGE_SLOTS = 16;
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 300)
+    public void crystalCharger10130EarnedPlacement(GameTestHelper h) {
+        earnedPlacement(h, new Row(0, CASINGS[0], false));
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 300)
+    public void crystalCharger10131EarnedPlacement(GameTestHelper h) {
+        earnedPlacement(h, new Row(1, CASINGS[1], false));
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 300)
+    public void crystalCharger10132EarnedPlacement(GameTestHelper h) {
+        earnedPlacement(h, new Row(2, CASINGS[2], false));
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 300)
+    public void crystalCharger10133EarnedPlacement(GameTestHelper h) {
+        earnedPlacement(h, new Row(3, CASINGS[3], false));
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 300)
+    public void crystalCharger10134EarnedPlacement(GameTestHelper h) {
+        earnedPlacement(h, new Row(4, CASINGS[4], false));
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 300)
+    public void crystalCharger10135EarnedPlacement(GameTestHelper h) {
+        earnedPlacement(h, new Row(5, CASINGS[5], false));
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 300)
+    public void crystalCharger10140EarnedPlacement(GameTestHelper h) {
+        earnedPlacement(h, new Row(0, CASINGS[0], true));
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 300)
+    public void crystalCharger10141EarnedPlacement(GameTestHelper h) {
+        earnedPlacement(h, new Row(1, CASINGS[1], true));
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 300)
+    public void crystalCharger10142EarnedPlacement(GameTestHelper h) {
+        earnedPlacement(h, new Row(2, CASINGS[2], true));
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 300)
+    public void crystalCharger10143EarnedPlacement(GameTestHelper h) {
+        earnedPlacement(h, new Row(3, CASINGS[3], true));
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 300)
+    public void crystalCharger10144EarnedPlacement(GameTestHelper h) {
+        earnedPlacement(h, new Row(4, CASINGS[4], true));
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 300)
+    public void crystalCharger10145EarnedPlacement(GameTestHelper h) {
+        earnedPlacement(h, new Row(5, CASINGS[5], true));
+    }
+
+    private static ItemStack earnSmall(ServerPlayer actor, CraftingMenu menu, int tier) {
+        var row = new Row(tier, CASINGS[tier], false);
+        var before = WORKBENCH.transfer(actor, menu, canonical(row));
+        var expected = charger(tier, false);
+        WORKBENCH.fixture(WORKBENCH.matchesResult(menu, expected), "actual ordinary charger preview " + row.id());
+        var paid = WORKBENCH.actualPay(actor, menu, before, expected, Map.of(), 9);
+        System.out.println(EARNED_MARKER + "_SMALL id=" + row.id()
+            + " actualTake=1 consumedSolids=9 repeatTake=0 result=PASS");
+        return paid;
+    }
+
+    private static void earnedPlacement(GameTestHelper h, Row row) {
+        var actor = B04FilterTestSupport.player(h, h.absolutePos(new BlockPos(1, 1, 1)));
+        try {
+            var menu = WORKBENCH.open(h, actor);
+            var actual = earnSmall(actor, menu, row.tier());
+            if (row.large()) {
+                // 将刚由实际工作台付费获得的普通机组装到大型机，不另行创建中心材料。
+                var field = component(FIELD_BASE + row.tier());
+                var circuit = component(CIRCUIT_BASE + row.minimumCircuit());
+                var processor = component(EMERALD_PROCESSOR);
+                var grid = List.of(field, circuit, field.copy(), field.copy(), circuit.copy(), field.copy(),
+                    processor, ItemStack.EMPTY, processor.copy());
+                var before = new ArrayList<>(WORKBENCH.transfer(actor, menu, grid));
+                int menuSlot = CENTER_SLOT + 1;
+                WORKBENCH.fixture(menu.getCarried().isEmpty() && menu.getSlot(menuSlot).getItem().isEmpty(),
+                    "actual large charger center initially empty");
+                var smallWitness = actual.copy();
+                menu.setCarried(actual);
+                menu.clicked(menuSlot, 0, net.minecraft.world.inventory.ClickType.PICKUP, actor);
+                WORKBENCH.fixture(menu.getCarried().isEmpty()
+                    && ItemStack.matches(smallWitness, menu.getSlot(menuSlot).getItem()), "actual earned center moved");
+                before.set(CENTER_SLOT, smallWitness);
+                var expected = charger(row.tier(), true);
+                WORKBENCH.fixture(WORKBENCH.matchesResult(menu, expected), "actual large charger preview " + row.id());
+                actual = WORKBENCH.actualPay(actor, menu, before, expected, Map.of(), 9);
+            }
+            actor.closeContainer();
+            placeEarnedCharger(h, actor, row, actual);
+            System.out.println(EARNED_MARKER + "_SUMMARY id=" + row.id()
+                + " actualTake=1 consumedSolids=9 earnedSmallDebit=" + (row.large() ? 1 : 0)
+                + " repeatTake=0 placedSpent=1 slots=" + (row.large() ? LARGE_SLOTS : NORMAL_SLOTS)
+                + " suppliedComponents=true noRuntimeClaim=true result=PASS");
+            h.succeed();
+        } finally {
+            B04FilterTestSupport.closePlayer(actor);
+        }
+    }
+
+    private static void placeEarnedCharger(GameTestHelper h, ServerPlayer actor, Row row, ItemStack actual) {
+        var level = h.getLevel();
+        var pos = h.absolutePos(new BlockPos(3, 1, 3));
+        WORKBENCH.fixture(level.getBlockState(pos).isAir() && level.getBlockState(pos.below()).isAir(),
+            "clear actual placement support " + row.id());
+        level.setBlockAndUpdate(pos.below(), net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
+        actor.setPos(pos.getCenter().add(2, 0, 0));
+        actor.setYRot(0);
+        actor.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, actual);
+        var hit = new net.minecraft.world.phys.BlockHitResult(pos.below().getCenter().add(0, .5, 0),
+            net.minecraft.core.Direction.UP, pos.below(), false);
+        WORKBENCH.fixture(actual.getItem() instanceof net.minecraft.world.item.BlockItem block
+            && actual.getCount() == 1 && block.place(new net.minecraft.world.item.context.BlockPlaceContext(
+                actor, net.minecraft.world.InteractionHand.MAIN_HAND, actual, hit)).consumesAction()
+            && actual.isEmpty() && actor.getMainHandItem().isEmpty(), "actual paid stack placement spent one");
+        var state = level.getBlockState(pos);
+        var registered = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(charger(row.tier(), row.large()).getItem());
+        WORKBENCH.fixture(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(state.getBlock()).equals(registered)
+            && state.getBlock() instanceof BatteryBoxBlock box && box.entry().legacyId() == row.id()
+            && box.entry().legacyClass().equals(row.large() ? "MultiTileEntityCrystalChargerLarge" : "MultiTileEntityCrystalCharger")
+            && level.getBlockEntity(pos) instanceof BatteryBoxBlockEntity, "actual exact registered charger identity");
+        var host = (BatteryBoxBlockEntity) level.getBlockEntity(pos);
+        int slots = row.large() ? LARGE_SLOTS : NORMAL_SLOTS;
+        long voltage = LegacyVoltages.V[row.tier()];
+        var inventory = host.itemHandler(net.minecraft.core.Direction.UP);
+        var energy = host.nativeEnergyHandler(net.minecraft.core.Direction.UP);
+        WORKBENCH.fixture(inventory != null && inventory.getSlots() == slots && host.inputPerPacket() == voltage
+            && host.outputPerPacket() == voltage && host.energyStored() == 0
+            && energy != null && energy.energyType().equals(org.gt6modern.core.energy.StarterEnergyTypes.LIGHT),
+            "actual placed inventory and declared LU endpoint identity; not runtime proof");
+    }
+
 }
