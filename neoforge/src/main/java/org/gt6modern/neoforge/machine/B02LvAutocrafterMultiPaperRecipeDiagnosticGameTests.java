@@ -341,6 +341,10 @@ public final class B02LvAutocrafterMultiPaperRecipeDiagnosticGameTests {
     }
 
     private static void exercise(GameTestHelper h, Pattern pattern, Tier tier) {
+        exercise(h, pattern, tier, false);
+    }
+
+    private static void exercise(GameTestHelper h, Pattern pattern, Tier tier, boolean external) {
         var actor = B04FilterTestSupport.player(h, h.absolutePos(new BlockPos(1, 2, 1)));
         try {
             check(actor.getClass() == ServerPlayer.class && !actor.isCreative() && !actor.isSpectator()
@@ -361,7 +365,9 @@ public final class B02LvAutocrafterMultiPaperRecipeDiagnosticGameTests {
                     observed.expectedPaper = observed.source.paper().copy();
                     put(actor, observed.menu, PAPER_SLOT, observed.source.paper());
                     int missing = pattern.ingredients().size() - 1;
-                    for (int i = 0; i < missing; i++) put(actor, observed.menu, i, observed.source.owned().get(i));
+                    for (int i = 0; i < missing; i++) {
+                        paySourceInput(h, actor, host, observed.menu, i, observed.source.owned().get(i), external);
+                    }
                     var config = runtime.config();
                     check(config.recipeMapId().equals(RecipeMapId.gt6Modern("autocrafter"))
                         && config.acceptedEnergyType().equals(StarterEnergyTypes.ELECTRICITY)
@@ -419,7 +425,7 @@ public final class B02LvAutocrafterMultiPaperRecipeDiagnosticGameTests {
                     System.out.println(tier.marker() + "_NEGATIVE" + (tier == Tier.LV ? "" : " id=" + tier.id) + " recipe=" + pattern.id() + " missing=1 paid="
                         + observed.paid + " retained=" + tier.budget() + " used=0 output=0 paperUnchanged=true result=PASS");
                     int missing = pattern.ingredients().size() - 1;
-                    put(actor, observed.menu, missing, observed.source.owned().get(missing));
+                    paySourceInput(h, actor, host, observed.menu, missing, observed.source.owned().get(missing), external);
                     check(inputsMatch(observed.menu, pattern, pattern.ingredients().size()),
                         "COVERAGE_BLOCKED", "all physical inputs paid into ordinary source slots");
                     observed.start = host.observedServerTicks();
@@ -482,6 +488,11 @@ public final class B02LvAutocrafterMultiPaperRecipeDiagnosticGameTests {
                         "REPEAT_BOUNDARY", "no free repeat and physical paper retained");
                     System.out.println(tier.marker() + "_SUMMARY" + (tier == Tier.LV ? "" : " id=" + tier.id) + " recipe=" + pattern.id() + " exactOutput="
                         + observed.source.output().getCount() + " repeat=0 paperUnchanged=true result=PASS");
+                    if (external) {
+                        System.out.println("B02_MULTI_PAPER_EXTERNAL_POWERED_SUMMARY id=" + tier.id
+                            + " recipe=" + pattern.id() + " actualSourceCells=" + pattern.ingredients().size()
+                            + " exactOutput=" + observed.source.output().getCount() + " repeat=0 paperUnchanged=true result=PASS");
+                    }
                 } finally {
                     B04FilterTestSupport.closePlayer(actor);
                 }
@@ -801,6 +812,63 @@ public final class B02LvAutocrafterMultiPaperRecipeDiagnosticGameTests {
         System.out.println(MULTI_UP_MARKER + "_UP label=" + label + " slot=" + inputSlot + " valid=" + valid
             + " simulated=" + simulatedCount + " actual=" + actualCount + " exactRecovered=1");
         return new UpWitness(valid, simulatedCount, actualCount);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 2900)
+    public void mvAutocrafter20342RepeatedExternalPowered(GameTestHelper h) {
+        exercise(h, repeatedPlanks(), Tier.MV, true);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 2900)
+    public void hvAutocrafter20343DistinctExternalPowered(GameTestHelper h) {
+        exercise(h, distinctAndRepeated(), Tier.HV, true);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 2900)
+    public void evAutocrafter20344SixCellExternalPowered(GameTestHelper h) {
+        exercise(h, sixItemFence(), Tier.EV, true);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 2900)
+    public void ivAutocrafter20345CakeExternalPowered(GameTestHelper h) {
+        exercise(h, cakeWithRemainders(), Tier.IV, true);
+    }
+
+    private static void paySourceInput(GameTestHelper h, ServerPlayer actor, MachineBlockEntity host,
+            BasicProcessingMenu menu, int slot, ItemStack source, boolean external) {
+        if (!external) {
+            put(actor, menu, slot, source);
+            return;
+        }
+        var input = h.getLevel().getCapability(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK,
+            host.getBlockPos(), Direction.UP);
+        check(input != null && slot >= 0 && slot < input.getSlots() && menu.getSlot(slot).getItem().isEmpty(),
+            "EXTERNAL_PAYMENT_BOUNDARY", "real empty destination on UP port");
+        var expected = source.copy();
+        int owner = emptyPlayerSlot(menu);
+        put(actor, menu, owner, source);
+        var offered = take(actor, menu, owner, expected);
+        var before = new ArrayList<ItemStack>();
+        for (int i = 0; i < BasicProcessingInventory.INPUT_SLOTS; i++) {
+            before.add(menu.getSlot(i).getItem().copy());
+        }
+        var simulated = input.insertItem(slot, offered, true);
+        check(input.isItemValid(slot, offered) && simulated.isEmpty() && ItemStack.matches(offered, expected),
+            "EXTERNAL_PAYMENT_BOUNDARY", "genuine blueprint input admitted in simulation");
+        for (int i = 0; i < before.size(); i++) {
+            check(ItemStack.matches(before.get(i), menu.getSlot(i).getItem()),
+                "EXTERNAL_PAYMENT_BOUNDARY", "simulation leaves each real physical input unchanged");
+        }
+        var remainder = input.insertItem(slot, offered, false);
+        check(remainder.isEmpty() && ItemStack.matches(expected, menu.getSlot(slot).getItem())
+            && menu.getSlot(owner).getItem().isEmpty(), "EXTERNAL_PAYMENT_BOUNDARY", "real actual paid transfer");
+        for (int i = 0; i < before.size(); i++) {
+            if (i != slot) {
+                check(ItemStack.matches(before.get(i), menu.getSlot(i).getItem()),
+                    "EXTERNAL_PAYMENT_BOUNDARY", "actual transfer affects only exact destination");
+            }
+        }
+        System.out.println("B02_MULTI_PAPER_EXTERNAL_POWERED_INPUT slot=" + slot + " actualTransferred=1 simulationDebit=0");
     }
 
 }
