@@ -1,0 +1,41 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "C": {
+      "ingredient": {
+        "tag": "gt6modern:circuit3"
+      }
+    },
+    "F": {
+      "ingredient": {
+        "item": "gt6modern:standalone_multi_item_technological_12103"
+      }
+    },
+    "M": {
+      "ingredient": {
+        "item": "gt6modern:machine/crystal_charger/10133"
+      }
+    },
+    "P": {
+      "ingredient": {
+        "item": "gt6modern:standalone_multi_item_technological_30503"
+      }
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "FCF",
+    "FCF",
+    "PMP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:machine/crystal_charger/10143"
+  },
+  "source": {
+    "legacyLines": "972",
+    "legacyPath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
+    "legacySymbol": "MultiTileEntityCrystalChargerLarge",
+    "sourceEntryKey": "source/src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java#L972#MultiTileEntityCrystalChargerLarge@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}

@@ -1679,3 +1679,7 @@ Acquisition PASS five exact large 10091–10095, real 41 lawful payments and 40 
 ### B02 higher electric Autocrafter ordinary container remainders 20342–20345
 
 **PASS bounded** four real higher cake targets (one cake + three exact empty buckets each) and 43 prior controls; all 47 native saved lime, focus161, exact energy/physical payments, paper unchanged, no free duplicate. Current main254b7fe1 full6,850/1,364 zero F/E/S, official double generation unchanged51,063, forced verifier, build and both JAR SHA/CRC verified. [Actual evidence](../evidence/reports/B02-HIGHER-AUTOCRAFTER-CONTAINER-REMAINDERS-2027-01-02.md). No multi-input external UP, USB or whole B02 claim.
+
+### B03 lower-tier ordinary and large crystal charger acquisition T0–T5
+
+**PASS bounded** 12 actual source identities, 92 legal paid, 60 wrong empty and six expected ordinary previews with zero debit, all 12 paid placements including each large consuming a newly earned same-tier ordinary. Actual 26 native all green, focus124; exact main63e3ec4d full6,852/1,365 zero F/E/S; both official generation51,075 unchanged, forced verify/build/dual JAR. [Actual evidence](../evidence/reports/B03-LOWER-CRYSTAL-CHARGER-ACQUISITION-2027-01-02.md). Upstream components, T6–T9 and LU actual running remain separate.
