@@ -398,6 +398,36 @@ public final class B03CrystalChargerAcquisitionDiagnosticGameTests {
         naturalRuntime(h, earnChargerHost(h, new Row(5, CASINGS[5], true)), 5, true);
     }
 
+    @GameTest(template = TEMPLATE, timeoutTicks = 3600)
+    public void crystalCharger10131ActualEarnedLuRuntime(GameTestHelper h) {
+        naturalRuntime(h, earnChargerHost(h, new Row(1, CASINGS[1], false)), 1, false);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 3600)
+    public void crystalCharger10133ActualEarnedLuRuntime(GameTestHelper h) {
+        naturalRuntime(h, earnChargerHost(h, new Row(3, CASINGS[3], false)), 3, false);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 3600)
+    public void crystalCharger10134ActualEarnedLuRuntime(GameTestHelper h) {
+        naturalRuntime(h, earnChargerHost(h, new Row(4, CASINGS[4], false)), 4, false);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 3600)
+    public void crystalCharger10141ActualEarnedLuRuntime(GameTestHelper h) {
+        naturalRuntime(h, earnChargerHost(h, new Row(1, CASINGS[1], true)), 1, true);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 3600)
+    public void crystalCharger10143ActualEarnedLuRuntime(GameTestHelper h) {
+        naturalRuntime(h, earnChargerHost(h, new Row(3, CASINGS[3], true)), 3, true);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 3600)
+    public void crystalCharger10144ActualEarnedLuRuntime(GameTestHelper h) {
+        naturalRuntime(h, earnChargerHost(h, new Row(4, CASINGS[4], true)), 4, true);
+    }
+
     private static final class RuntimeLedger {
         long paid;
         long lastTick = Long.MIN_VALUE;
