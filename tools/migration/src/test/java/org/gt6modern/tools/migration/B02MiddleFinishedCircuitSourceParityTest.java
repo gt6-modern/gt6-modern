@@ -40,7 +40,7 @@ class B02MiddleFinishedCircuitSourceParityTest {
         at(source,616,"MT.Pt","MT.RedstoneAlloy","IL.Circuit_Part_Ultimate");
         at(source,691,"IL.Circuit_Part_Ultimate   .get(4)","IL.Circuit_Board_Ultimate");
         at(source,737,"IL.Circuit_Board_Ultimate","MT.SolderingAlloy","IL.Circuit_Ultimate");
-        // These other alternatives are source-valid, not global negative recipes. This scope does not add them.
+        // These other alternatives are source-valid; the standard matrix now tests them independently.
         at(source,729,"IL.Circuit_Board_Elite","MT.Pb","IL.Circuit_Good");
         at(source,735,"IL.Circuit_Board_Ultimate","MT.Pb","IL.Circuit_Elite");
         for(var material:List.of("gold","signalum","platinum"))
@@ -59,7 +59,7 @@ class B02MiddleFinishedCircuitSourceParityTest {
                 assertEquals(FluidId.gt6Modern(line==731?"molten_soldering_alloy":"molten_tin"),fluid.fluidId());
             }
         }
-        for(int excluded:List.of(611,612,614,615,688,690,729,732,733,734,735))
+        for(int excluded:List.of(611,612,614,615))
             assertTrue(B02AdvancedManufacturingRecipes.all().stream().noneMatch(r->r.id().value().path()
                 .contains("source_%04d/".formatted(excluded))));
     }
