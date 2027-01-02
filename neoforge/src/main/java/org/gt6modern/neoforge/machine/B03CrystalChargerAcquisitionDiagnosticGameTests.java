@@ -5,14 +5,24 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.inventory.CraftingMenu;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.neoforged.neoforge.items.IItemHandler;
+import org.gt6modern.core.energy.EnergyPacket;
+import org.gt6modern.core.energy.StarterEnergyTypes;
+import org.gt6modern.neoforge.energy.Gt6EnergyCapabilities;
 
 /** Pinned Loader L969–972: six lower-tier ordinary and large crystal charger workbench sources. */
 @GameTestHolder("gt6modern")
@@ -279,6 +289,11 @@ public final class B03CrystalChargerAcquisitionDiagnosticGameTests {
     }
 
     private static void earnedPlacement(GameTestHelper h, Row row) {
+        earnChargerHost(h, row);
+        h.succeed();
+    }
+
+    private static BatteryBoxBlockEntity earnChargerHost(GameTestHelper h, Row row) {
         var actor = B04FilterTestSupport.player(h, h.absolutePos(new BlockPos(1, 1, 1)));
         try {
             var menu = WORKBENCH.open(h, actor);
@@ -305,18 +320,18 @@ public final class B03CrystalChargerAcquisitionDiagnosticGameTests {
                 actual = WORKBENCH.actualPay(actor, menu, before, expected, Map.of(), 9);
             }
             actor.closeContainer();
-            placeEarnedCharger(h, actor, row, actual);
+            var host = placeEarnedCharger(h, actor, row, actual);
             System.out.println(EARNED_MARKER + "_SUMMARY id=" + row.id()
                 + " actualTake=1 consumedSolids=9 earnedSmallDebit=" + (row.large() ? 1 : 0)
                 + " repeatTake=0 placedSpent=1 slots=" + (row.large() ? LARGE_SLOTS : NORMAL_SLOTS)
                 + " suppliedComponents=true noRuntimeClaim=true result=PASS");
-            h.succeed();
+            return host;
         } finally {
             B04FilterTestSupport.closePlayer(actor);
         }
     }
 
-    private static void placeEarnedCharger(GameTestHelper h, ServerPlayer actor, Row row, ItemStack actual) {
+    private static BatteryBoxBlockEntity placeEarnedCharger(GameTestHelper h, ServerPlayer actor, Row row, ItemStack actual) {
         var level = h.getLevel();
         var pos = h.absolutePos(new BlockPos(3, 1, 3));
         WORKBENCH.fixture(level.getBlockState(pos).isAir() && level.getBlockState(pos.below()).isAir(),
@@ -346,6 +361,218 @@ public final class B03CrystalChargerAcquisitionDiagnosticGameTests {
             && host.outputPerPacket() == voltage && host.energyStored() == 0
             && energy != null && energy.energyType().equals(org.gt6modern.core.energy.StarterEnergyTypes.LIGHT),
             "actual placed inventory and declared LU endpoint identity; not runtime proof");
+        return host;
+    }
+
+    private static final String RUNTIME_MARKER = "B03_EARNED_CRYSTAL_CHARGER_RUNTIME";
+    private static final int INITIAL_CELL_PACKETS = 8;
+    private static final int SCAN_WINDOW_TICKS = 21;
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 3600)
+    public void crystalCharger10130ActualEarnedLuRuntime(GameTestHelper h) {
+        naturalRuntime(h, earnChargerHost(h, new Row(0, CASINGS[0], false)), 0, false);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 3600)
+    public void crystalCharger10132ActualEarnedLuRuntime(GameTestHelper h) {
+        naturalRuntime(h, earnChargerHost(h, new Row(2, CASINGS[2], false)), 2, false);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 3600)
+    public void crystalCharger10135ActualEarnedLuRuntime(GameTestHelper h) {
+        naturalRuntime(h, earnChargerHost(h, new Row(5, CASINGS[5], false)), 5, false);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 3600)
+    public void crystalCharger10140ActualEarnedLuRuntime(GameTestHelper h) {
+        naturalRuntime(h, earnChargerHost(h, new Row(0, CASINGS[0], true)), 0, true);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 3600)
+    public void crystalCharger10142ActualEarnedLuRuntime(GameTestHelper h) {
+        naturalRuntime(h, earnChargerHost(h, new Row(2, CASINGS[2], true)), 2, true);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 3600)
+    public void crystalCharger10145ActualEarnedLuRuntime(GameTestHelper h) {
+        naturalRuntime(h, earnChargerHost(h, new Row(5, CASINGS[5], true)), 5, true);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 3600)
+    public void crystalCharger10131ActualEarnedLuRuntime(GameTestHelper h) {
+        naturalRuntime(h, earnChargerHost(h, new Row(1, CASINGS[1], false)), 1, false);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 3600)
+    public void crystalCharger10133ActualEarnedLuRuntime(GameTestHelper h) {
+        naturalRuntime(h, earnChargerHost(h, new Row(3, CASINGS[3], false)), 3, false);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 3600)
+    public void crystalCharger10134ActualEarnedLuRuntime(GameTestHelper h) {
+        naturalRuntime(h, earnChargerHost(h, new Row(4, CASINGS[4], false)), 4, false);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 3600)
+    public void crystalCharger10141ActualEarnedLuRuntime(GameTestHelper h) {
+        naturalRuntime(h, earnChargerHost(h, new Row(1, CASINGS[1], true)), 1, true);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 3600)
+    public void crystalCharger10143ActualEarnedLuRuntime(GameTestHelper h) {
+        naturalRuntime(h, earnChargerHost(h, new Row(3, CASINGS[3], true)), 3, true);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 3600)
+    public void crystalCharger10144ActualEarnedLuRuntime(GameTestHelper h) {
+        naturalRuntime(h, earnChargerHost(h, new Row(4, CASINGS[4], true)), 4, true);
+    }
+
+    private static final class RuntimeLedger {
+        long paid;
+        long lastTick = Long.MIN_VALUE;
+        long charged;
+        PassiveBatteryBlockEntity sink;
+        PassiveBatteryBlockEntity lateral;
+    }
+
+    private static void naturalRuntime(GameTestHelper h, BatteryBoxBlockEntity box, int tier, boolean cyan) {
+        var level = h.getLevel();
+        var pos = box.getBlockPos();
+        var facing = box.getBlockState().getValue(BlockStateProperties.FACING);
+        var itemPort = level.getCapability(Capabilities.ItemHandler.BLOCK,pos,Direction.UP);
+        var receive = level.getCapability(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,pos,Direction.UP);
+        var front = level.getCapability(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,pos,facing);
+        var type = StarterEnergyTypes.LIGHT;
+        long voltage = LegacyVoltages.V[tier];
+        int id = ((BatteryBoxBlock) box.getBlockState().getBlock()).entry().legacyId();
+        checkRuntime(itemPort != null && receive != null && front != null && box.energyStored() == 0
+            && type.equals(receive.energyType()) && type.equals(front.energyType()),
+            "FIXTURE_BLOCKED", "fresh physically earned crystal charger and registered LU ports");
+        int lastSlot = itemPort.getSlots() - 1;
+        var cellBlock = BuiltInRegistries.BLOCK.get(ResourceLocation.parse("gt6modern:machine/battery_box/" + ((cyan ? 14510 : 14500) + tier)));
+        checkRuntime(cellBlock instanceof PassiveBatteryBlock,"FIXTURE_BLOCKED","registered same-tier cell");
+        var sourcePos = h.absolutePos(new BlockPos(6,1,5));
+        var source = placePassive(h,sourcePos,cellBlock);
+        var sourcePort = level.getCapability(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,sourcePos,Direction.DOWN);
+        checkRuntime(source != null && sourcePort != null && source.energyStored() == 0,
+            "FIXTURE_BLOCKED","genuine empty passive cell");
+        var initialOffer = new EnergyPacket(type,voltage,INITIAL_CELL_PACKETS);
+        checkRuntime(sourcePort.receive(initialOffer,true).acceptedPackets() == INITIAL_CELL_PACKETS
+            && source.energyStored() == 0,"FIXTURE_BLOCKED","source simulation no debit");
+        var paid = sourcePort.receive(initialOffer,false);
+        long initialEnergy = voltage * INITIAL_CELL_PACKETS;
+        checkRuntime(paid.acceptedPackets() == INITIAL_CELL_PACKETS && source.energyStored() == initialEnergy,
+            "FIXTURE_BLOCKED","actual passive cell charge");
+        var drops = cellBlock.getDrops(level.getBlockState(sourcePos),level,sourcePos,source);
+        checkRuntime(drops.size() == 1,"FIXTURE_BLOCKED","real cell drop");
+        var cell = drops.getFirst();
+        level.setBlockAndUpdate(sourcePos,Blocks.AIR.defaultBlockState());
+        var portable = PortableBatteryItem.of(cell);
+        checkRuntime(portable != null && portable.storedFor(cell) == initialEnergy
+            && portable.canInject(cell,type,voltage) && portable.canExtract(cell,type,voltage),
+            "FIXTURE_BLOCKED","actual paid portable cell retains charge");
+        var foreign = WORKBENCH.item("machine/battery_box/14000");
+        checkRuntime(itemPort.insertItem(lastSlot,foreign,true).getCount() == 1
+            && itemPort.insertItem(lastSlot,foreign,false).getCount() == 1
+            && itemPort.insertItem(lastSlot+1,cell,false).getCount() == 1
+            && itemPort.getStackInSlot(lastSlot).isEmpty(),
+            "ADMISSION_BOUNDARY","wrong family and out-of-range rejected");
+        checkRuntime(itemPort.insertItem(lastSlot,cell,true).isEmpty()
+            && itemPort.getStackInSlot(lastSlot).isEmpty(),"ADMISSION_BOUNDARY","simulation no inventory debit");
+        checkRuntime(itemPort.insertItem(lastSlot,cell,false).isEmpty()
+            && portable.storedFor(itemPort.getStackInSlot(lastSlot)) == initialEnergy,
+            "ADMISSION_BOUNDARY","real last-slot LU cell insertion");
+        for (int i=0;i<lastSlot;i++) checkRuntime(itemPort.getStackInSlot(i).isEmpty(),
+            "ADMISSION_BOUNDARY","only the last slot is populated");
+        var ledger = new RuntimeLedger();
+        ledger.paid = initialEnergy;
+        h.startSequence().thenIdle(SCAN_WINDOW_TICKS).thenExecute(() -> {
+            long cellEnergy = energy(itemPort,lastSlot);
+            checkRuntime(cellEnergy == 0 && box.energyStored() == initialEnergy,
+                "DISCHARGE_BOUNDARY","natural low-band scan transferred exact stored cell energy");
+            var packet = new EnergyPacket(type,voltage,2);
+            checkRuntime(front.receive(packet,false).acceptedPackets() == 0
+                && receive.receive(new EnergyPacket(StarterEnergyTypes.ELECTRICITY,voltage,1),false).acceptedPackets() == 0
+                && receive.receive(packet,true).acceptedPackets() == 2
+                && box.energyStored() == initialEnergy,
+                "RECEIVE_BOUNDARY","wrong face/family and simulation no debit");
+            System.out.println(RUNTIME_MARKER + "_LOW id=" + id + " slot=" + lastSlot
+                + " cellId=" + ((cyan ? 14510 : 14500) + tier) + " initialPaid=" + initialEnergy + " cell=" + cellEnergy + " box=" + box.energyStored()
+                + " simulationDebit=0 wrongFace=0 wrongFamily=0 result=PASS");
+        }).thenWaitUntil(() -> {
+            long tick = level.getGameTime();
+            if (tick != ledger.lastTick) {
+                ledger.lastTick = tick;
+                long before = box.energyStored();
+                var received = receive.receive(new EnergyPacket(type,voltage,2),false);
+                checkRuntime(received.acceptedPackets() == 2 && !received.overcharged()
+                    && box.energyStored() - before == voltage*2,
+                    "RECEIVE_BOUNDARY","two lawful paid packets per natural tick");
+                ledger.paid += voltage * 2;
+            }
+            ledger.charged = energy(itemPort,lastSlot);
+            checkRuntime(box.energyStored() + ledger.charged == ledger.paid,
+                "CONSERVATION_BOUNDARY","cell plus buffer equals external paid energy");
+            if (ledger.charged == 0) throw new GameTestAssertException("waiting for natural high-band charge");
+        }).thenExecute(() -> {
+            checkRuntime(ledger.charged > 0 && ledger.charged % voltage == 0,
+                "CHARGE_BOUNDARY","actual high-band last-slot charge");
+            var frontPos = pos.relative(facing);
+            // 顶面点击放置时，电池箱正面朝下；仅移除本测试放置的石头支撑。
+            if (facing == Direction.DOWN) {
+                checkRuntime(level.getBlockState(frontPos).is(Blocks.STONE),
+                    "FIXTURE_BLOCKED","original physical placement support");
+                level.setBlockAndUpdate(frontPos,Blocks.AIR.defaultBlockState());
+            }
+            Direction lateralFace = facing.getAxis().isVertical() ? Direction.EAST : facing.getClockWise();
+            ledger.sink = placePassive(h,frontPos,cellBlock);
+            ledger.lateral = placePassive(h,pos.relative(lateralFace),cellBlock);
+            checkRuntime(ledger.sink.energyStored() == 0 && ledger.lateral.energyStored() == 0,
+                "FIXTURE_BLOCKED","empty front and lateral receivers");
+            System.out.println(RUNTIME_MARKER + "_HIGH id=" + id + " paid=" + ledger.paid
+                + " cell=" + ledger.charged + " box=" + box.energyStored() + " result=PASS");
+        }).thenIdle(SCAN_WINDOW_TICKS).thenExecute(() -> {
+            long cellEnergy = energy(itemPort,lastSlot);
+            long emitted = ledger.sink.energyStored();
+            checkRuntime(emitted > 0 && ledger.lateral.energyStored() == 0
+                && emitted == box.totalEmittedUnits() && box.energyStored() + cellEnergy + emitted == ledger.paid,
+                "EMISSION_BOUNDARY","front-only natural emission and exact paid energy conservation");
+            var simulated = itemPort.extractItem(lastSlot,1,true);
+            checkRuntime(energy(itemPort,lastSlot) == cellEnergy && !simulated.isEmpty(),
+                "RECOVERY_BOUNDARY","simulated extraction no debit");
+            var recovered = itemPort.extractItem(lastSlot,1,false);
+            checkRuntime(ItemStack.matches(recovered,simulated) && portable.storedFor(recovered) == cellEnergy
+                && itemPort.getStackInSlot(lastSlot).isEmpty() && itemPort.extractItem(lastSlot,1,false).isEmpty(),
+                "RECOVERY_BOUNDARY","exact cell recovery once");
+            System.out.println(RUNTIME_MARKER + "_SUMMARY id=" + id + " slot=" + lastSlot + " paid=" + ledger.paid
+                + " recovery=" + cellEnergy + " box=" + box.energyStored() + " front=" + emitted
+                + " lateral=0 repeat=0 result=PASS");
+        }).thenSucceed();
+    }
+
+    private static PassiveBatteryBlockEntity placePassive(GameTestHelper h, BlockPos pos,
+                                                            net.minecraft.world.level.block.Block block) {
+        var level = h.getLevel();
+        checkRuntime(level.getBlockState(pos).isAir(),"FIXTURE_BLOCKED","clear passive cell position");
+        level.setBlockAndUpdate(pos,block.defaultBlockState().setValue(BlockStateProperties.FACING,Direction.UP));
+        checkRuntime(level.getBlockEntity(pos) instanceof PassiveBatteryBlockEntity,
+            "FIXTURE_BLOCKED","real passive cell entity");
+        return (PassiveBatteryBlockEntity) level.getBlockEntity(pos);
+    }
+
+    private static long energy(IItemHandler port,int slot) {
+        var cell = port.getStackInSlot(slot);
+        var portable = PortableBatteryItem.of(cell);
+        checkRuntime(portable != null,"RECOVERY_BOUNDARY","expected genuine cell remains");
+        return portable.storedFor(cell);
+    }
+
+    private static void checkRuntime(boolean condition,String result,String detail) {
+        if (!condition) {
+            System.out.println(RUNTIME_MARKER + "_SUMMARY result=" + result + " detail=" + detail);
+            throw new GameTestAssertException(result + ": " + detail);
+        }
     }
 
 }
