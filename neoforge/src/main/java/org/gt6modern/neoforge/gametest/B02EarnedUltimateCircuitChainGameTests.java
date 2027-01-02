@@ -27,6 +27,7 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import org.gt6modern.core.energy.StarterEnergyTypes;
 import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.recipe.StarterRecipeMaps;
+import org.gt6modern.core.recipe.rule.CatalogRecipeFormResolver;
 import org.gt6modern.neoforge.recipe.ItemStackRecipeAdapter;
 import org.gt6modern.neoforge.recipe.UniversalProcessingRecipeManager;
 import org.gt6modern.neoforge.energy.Gt6EnergyCapabilities;
@@ -43,19 +44,36 @@ public final class B02EarnedUltimateCircuitChainGameTests {
     private static final int LASER_RATE = 16;
     private static final int PRESS_TICKS = 64;
     private static final int PRESS_RATE = 16;
+    private static final int PART_TICKS = 16;
+    private static final int PART_COUNT = 4;
+
+    private record Grade(String material,int wiring,int plate,int part,int board,int partLine,int boardLine) {}
+    private static final Grade ULTIMATE = new Grade("platinum",30005,30006,30106,30206,616,691);
+    private static final Grade ELITE = new Grade("gold",30003,30004,30104,30204,613,683);
 
     @GameTest(template=TEMPLATE, timeoutTicks=600)
     public void earnedPlatinumPlateToUltimateSolderedCircuit(GameTestHelper h) {
-        chain(h,"molten_soldering_alloy",737,30306);
+        chain(h,ULTIMATE,"molten_soldering_alloy",737,30306,false);
     }
     @GameTest(template=TEMPLATE, timeoutTicks=600)
     public void earnedPlatinumPlateToTinDowngradedCircuit(GameTestHelper h) {
-        chain(h,"molten_tin",736,30305);
+        chain(h,ULTIMATE,"molten_tin",736,30305,false);
     }
 
-    private static void chain(GameTestHelper h,String solder,int solderLine,int finishedCircuit) {
-        String material="platinum";
-        int wiring=30005,circuitPlate=30006;
+    @GameTest(template=TEMPLATE, timeoutTicks=760)
+    public void earnedPlatinumAndFourPartsToUltimateCircuit(GameTestHelper h) {
+        chain(h,ULTIMATE,"molten_soldering_alloy",737,30306,true);
+    }
+
+    @GameTest(template=TEMPLATE, timeoutTicks=760)
+    public void earnedGoldAndFourPartsToEliteCircuit(GameTestHelper h) {
+        chain(h,ELITE,"molten_soldering_alloy",731,30304,true);
+    }
+
+    private static void chain(GameTestHelper h,Grade grade,String solder,int solderLine,
+                              int finishedCircuit,boolean earnParts) {
+        String material=grade.material();
+        int wiring=grade.wiring(),circuitPlate=grade.plate();
         var actor=GameTestPlayers.create(h);
         actor.setGameMode(GameType.SURVIVAL);
         actor.getAbilities().instabuild=false;
@@ -76,7 +94,8 @@ public final class B02EarnedUltimateCircuitChainGameTests {
         var lens=MaterialFormStacks.create(MaterialId.gt6Modern("ruby"),"lens",1);
         int[] lightPackets={0},kineticPackets={0};
         long[] ticks={0,0,0,0};
-        int[] boardPackets={0};
+        int[] boardPackets={0},partPackets={0};
+        ItemStack[] actualParts={ItemStack.EMPTY};
         ItemStack[] earned={ItemStack.EMPTY},product={ItemStack.EMPTY},board={ItemStack.EMPTY};
         require(!foil.isEmpty()&&!lens.isEmpty(),"physical material/lens missing");
         var registry=h.getLevel().registryAccess();
@@ -93,7 +112,7 @@ public final class B02EarnedUltimateCircuitChainGameTests {
             && source.durationTicks()==LASER_TICKS && source.energy().unitsPerTick()==LASER_RATE
             && ItemStack.matches(component(wiring),adapter.toMinecraftOutput(source.itemOutputs().getFirst(),registry)),
             "live precise wiring engraving source mismatch");
-        h.startSequence().thenIdle(4).thenExecute(()->{
+        var sequence=h.startSequence().thenIdle(4).thenExecute(()->{
             require(laser.observedServerTicks()>0 && press.observedServerTicks()>0,"natural hosts not ticking");
             require(laserRun.energyBuffer().storedUnits()==0&&laserOutput.getStackInSlot(0).isEmpty(),"laser fixture not clean");
             require(laserInput.insertItem(0,foil,false).isEmpty()&&ItemStack.matches(foil,laserInput.getStackInSlot(0)),
@@ -164,25 +183,83 @@ public final class B02EarnedUltimateCircuitChainGameTests {
                 &&earned[0].isEmpty(),"Press output, earned and supplied input or energy debit mismatch");
             product[0]=pressOutput.extractItem(0,64,false);
             require(ItemStack.matches(product[0],expected)&&pressOutput.extractItem(0,64,false).isEmpty(),"actual wiring plate extraction/repeat");
-        }).thenIdle(3).thenExecute(()->{
+        }).thenIdle(3);
+        if(earnParts) {
+            var partIngredients=List.of(actualForm(h,grade.material(),"wire_fine"),
+                actualForm(h,"signalum","wire_fine"),actualForm(h,"redstone_alloy","plate_gem_tiny"));
+            var partMatch=UniversalProcessingRecipeManager.instance().index(registry)
+                .findMachineDriven(StarterRecipeMaps.PRESS,0,partIngredients.stream()
+                    .map(stack->adapter.toRecipeInput(stack,registry).orElseThrow()).toList(),List.of(),PRESS_RATE)
+                .orElseThrow(()->new GameTestAssertException("live circuit part source missing")).recipe();
+            require(exactLine(partMatch.id().value().path(),grade.partLine())
+                && partMatch.durationTicks()==PART_TICKS&&partMatch.energy().unitsPerTick()==PRESS_RATE
+                && ItemStack.matches(component(grade.part()),adapter.toMinecraftOutput(partMatch.itemOutputs().getFirst(),registry)),
+                "actual circuit part source mismatch");
+            for(int index=0;index<PART_COUNT;index++){
+                int expectedCount=index+1;
+                int expectedPackets=expectedCount*PART_TICKS;
+                long[] startPart={0};
+                sequence.thenExecute(()->{
+                    require(pressRun.energyBuffer().storedUnits()==0&&pressOutput.getStackInSlot(0).isEmpty()
+                        &&pressInput.getSlots()>=partIngredients.size(),"actual part press initially unpaid");
+                    for(int slot=0;slot<partIngredients.size();slot++){
+                        var supplied=partIngredients.get(slot).copy();
+                        require(pressInput.getStackInSlot(slot).isEmpty()
+                            &&pressInput.insertItem(slot,supplied,false).isEmpty()
+                            &&ItemStack.matches(supplied,pressInput.getStackInSlot(slot)),"exact supplied part ingredient");
+                    }
+                    startPart[0]=press.observedServerTicks();
+                }).thenWaitUntil(()->{
+                    if(!pressOutput.getStackInSlot(0).isEmpty())return;
+                    if(partPackets[0]<expectedPackets&&pressRun.energyBuffer().storedUnits()<PRESS_RATE){
+                        var port=h.getLevel().getCapability(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
+                            press.getBlockPos(),Direction.UP);
+                        require(port!=null&&port.energyType().equals(StarterEnergyTypes.KINETIC_PUSH),"actual part top KU port");
+                        long before=pressRun.energyBuffer().storedUnits();
+                        var receipt=port.receive(new EnergyPacket(StarterEnergyTypes.KINETIC_PUSH,PRESS_RATE,1),false);
+                        require(receipt.acceptedPackets()==1&&!receipt.overcharged()
+                            &&pressRun.energyBuffer().storedUnits()-before==PRESS_RATE,"actual part KU payment");
+                        partPackets[0]++;
+                    }
+                    require(false,"awaiting earned real circuit part");
+                }).thenExecute(()->{
+                    require(pressRun.energyBuffer().storedUnits()==0&&partPackets[0]==expectedPackets
+                        &&press.observedServerTicks()-startPart[0]>=PART_TICKS,"exact part energy/time");
+                    for(int slot=0;slot<pressInput.getSlots();slot++)require(pressInput.getStackInSlot(slot).isEmpty(),
+                        "actual part paid all ingredients");
+                    var output=pressOutput.extractItem(0,64,false);
+                    require(ItemStack.matches(component(grade.part()),output)
+                        &&pressOutput.extractItem(0,64,false).isEmpty(),"actual earned part and no duplicate");
+                    if(actualParts[0].isEmpty())actualParts[0]=output;
+                    else {
+                        require(ItemStack.isSameItemSameComponents(actualParts[0],output),"actual earned parts identity");
+                        actualParts[0].grow(output.getCount());
+                    }
+                    require(actualParts[0].getCount()==expectedCount,"actual earned part count");
+                }).thenIdle(2);
+            }
+        }
+        sequence.thenExecute(()->{
             require(pressOutput.getStackInSlot(0).isEmpty()&&laserOutput.getStackInSlot(0).isEmpty()
                 &&ItemStack.matches(product[0],component(circuitPlate))&&ItemStack.matches(lens,laserInput.getStackInSlot(1)),
                 "free repeat or lens identity drift");
-            var parts=component(30106).copyWithCount(4);
+            var parts=earnParts?actualParts[0]:component(grade.part()).copyWithCount(PART_COUNT);
+            require(ItemStack.matches(component(grade.part()).copyWithCount(PART_COUNT),parts),
+                "four actual circuit parts");
+            actualParts[0]=ItemStack.EMPTY;
             var boardRecipe=UniversalProcessingRecipeManager.instance().index(registry)
                 .findMachineDriven(StarterRecipeMaps.PRESS,0,List.of(product[0],parts).stream()
                     .map(stack->adapter.toRecipeInput(stack,registry).orElseThrow()).toList(),List.of(),PRESS_RATE)
                 .orElseThrow(()->new GameTestAssertException("live board recipe missing")).recipe();
-            require(List.of(boardRecipe.id().value().path().split("/")).contains("source_691")
-                || List.of(boardRecipe.id().value().path().split("/")).contains("source_0691"),"exact board source L691");
+            require(exactLine(boardRecipe.id().value().path(),grade.boardLine()),"exact grade board source");
             require(boardRecipe.durationTicks()==PRESS_TICKS&&boardRecipe.energy().unitsPerTick()==PRESS_RATE
-                &&ItemStack.matches(component(30206),adapter.toMinecraftOutput(boardRecipe.itemOutputs().getFirst(),registry)),
-                "exact Ultimate board source mismatch");
+                &&ItemStack.matches(component(grade.board()),adapter.toMinecraftOutput(boardRecipe.itemOutputs().getFirst(),registry)),
+                "exact grade board source mismatch");
             var actualPlate=product[0];product[0]=ItemStack.EMPTY;
             require(pressInput.insertItem(0,actualPlate,false).isEmpty()&&ItemStack.matches(actualPlate,pressInput.getStackInSlot(0)),
                 "actual earned plate reused, not a replacement");
             require(pressInput.insertItem(1,parts,false).isEmpty()&&ItemStack.matches(parts,pressInput.getStackInSlot(1)),
-                "four supplied actual Ultimate parts admitted");
+                "actual grade parts admitted");
             ticks[2]=press.observedServerTicks();
         }).thenWaitUntil(()->{
             if(!pressOutput.getStackInSlot(0).isEmpty())return;
@@ -200,7 +277,7 @@ public final class B02EarnedUltimateCircuitChainGameTests {
                 &&boardPackets[0]==PRESS_TICKS&&pressRun.energyBuffer().storedUnits()==0
                 &&press.observedServerTicks()-ticks[2]>=PRESS_TICKS,"board materials/energy exact payment");
             board[0]=pressOutput.extractItem(0,64,false);
-            require(ItemStack.matches(component(30206),board[0])&&pressOutput.extractItem(0,64,false).isEmpty(),"actual board extracted once");
+            require(ItemStack.matches(component(grade.board()),board[0])&&pressOutput.extractItem(0,64,false).isEmpty(),"actual board extracted once");
             var actualBoard=board[0]; board[0]=ItemStack.EMPTY;
             var semantic=List.of(adapter.toRecipeInput(actualBoard,registry).orElseThrow());
             var fluidId=FluidId.gt6Modern(solder);
@@ -219,7 +296,7 @@ public final class B02EarnedUltimateCircuitChainGameTests {
             require(BuiltInRegistries.FLUID.getKey(fluid).equals(key)&&bathFluid.fill(new FluidStack(fluid,71),IFluidHandler.FluidAction.EXECUTE)==71,"actual insufficient fluid supplied");
             ticks[3]=bath.observedServerTicks();
         }).thenIdle(68).thenExecute(()->{
-            require(bath.observedServerTicks()-ticks[3]>=64&&ItemStack.matches(component(30206),bathInput.getStackInSlot(0))
+            require(bath.observedServerTicks()-ticks[3]>=64&&ItemStack.matches(component(grade.board()),bathInput.getStackInSlot(0))
                 &&bathOutput.getStackInSlot(0).isEmpty()&&fluidAmount(bathFluid)==71&&bathRun.energyBuffer().storedUnits()==0,"insufficient molten fluid does not consume earned board or debit fluid");
             var fluid=BuiltInRegistries.FLUID.get(ResourceLocation.parse("gt6modern:"+solder));
             require(bathFluid.fill(new FluidStack(fluid,2),IFluidHandler.FluidAction.EXECUTE)==2,"two physical mB added");
@@ -231,11 +308,25 @@ public final class B02EarnedUltimateCircuitChainGameTests {
             require(ItemStack.matches(component(finishedCircuit),actual)&&bathOutput.extractItem(0,64,false).isEmpty(),"actual finished circuit payout once");
         }).thenIdle(3).thenExecute(()->{
             require(bathOutput.getStackInSlot(0).isEmpty()&&pressOutput.getStackInSlot(0).isEmpty()&&laserOutput.getStackInSlot(0).isEmpty()
-                &&earned[0].isEmpty()&&product[0].isEmpty()&&board[0].isEmpty()&&ItemStack.matches(lens,laserInput.getStackInSlot(1)),"no duplicate production or free retained intermediates");
+                &&earned[0].isEmpty()&&product[0].isEmpty()&&board[0].isEmpty()&&actualParts[0].isEmpty()&&ItemStack.matches(lens,laserInput.getStackInSlot(1)),"no duplicate production or free retained intermediates");
             System.out.println(MARKER+"_SUMMARY solder="+solder+" circuit="+finishedCircuit+" paidLU="+(long)lightPackets[0]*LASER_RATE
-                +" paidKU="+(long)(kineticPackets[0]+boardPackets[0])*PRESS_RATE+" actualWiring=1 actualPlate=1 actualBoard=1 actualFinished=1"
-                +" suppliedParts=4 suppliedEmptyPlate=1 fluidConsumed=72 fluidRetained=1 insufficientNoDebit=true retainedLens=1 repeat=0 result=PASS");
+                +" paidKU="+(long)(kineticPackets[0]+boardPackets[0]+partPackets[0])*PRESS_RATE+" actualWiring=1 actualPlate=1 actualBoard=1 actualFinished=1"
+                +" earnedParts="+(earnParts?PART_COUNT:0)+" suppliedParts="+(earnParts?0:PART_COUNT)
+                +" suppliedEmptyPlate=1 fluidConsumed=72 fluidRetained=1 insufficientNoDebit=true retainedLens=1 repeat=0 result=PASS");
         }).thenSucceed();
+    }
+
+    private static boolean exactLine(String path,int line) {
+        return List.of(path.split("/")).contains("source_"+line)
+            ||List.of(path.split("/")).contains("source_%04d".formatted(line));
+    }
+
+    private static ItemStack actualForm(GameTestHelper helper,String material,String form) {
+        var descriptor=CatalogRecipeFormResolver.resolve(MaterialId.gt6Modern(material),form,1)
+            .orElseThrow(()->new GameTestAssertException("actual supplied form missing "+material+"/"+form));
+        var actual=new ItemStackRecipeAdapter().toMinecraftOutput(descriptor,helper.getLevel().registryAccess());
+        require(!actual.isEmpty(),"actual physical form missing "+material+"/"+form);
+        return actual;
     }
 
     private static int fluidAmount(IFluidHandler tank) {
