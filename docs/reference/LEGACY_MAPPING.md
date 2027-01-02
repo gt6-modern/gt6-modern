@@ -1894,7 +1894,9 @@ Pinned legacy `gregtech/loaders/c/Loader_Recipes_Crops.java`, `gregapi/load/Load
 - **KEEP_LOGIC** — hive day/night genes read `getSkyDarken() < 4` (#1245), matching legacy `World.isDaytime()`
   (fixed-time End stays day-active, Nether night-active) rather than modern `Level.isDay()`.
 - **DROP_PENDING** — the 87 crop rule names without a registered modern item stay deferred; Crops 23 external-mod
-  entries and 20 Food deferred entries await Owner/B00 disposition.
+  entries and 20 Food deferred entries await Owner/B00 disposition. Legacy Cropnalyzer scanning (`Behavior_Cropnalyzer`,
+  only on `ic2.api.crops.ICropTile`) and crop watering (`Behavior_Watering_Crops`, only on `ICropTile`) are
+  `PHASE_13_COMPAT` / `DROP_PENDING` per D223 (B06 uses vanilla crops only and has no IC2 dependency).
 
 ## B02 LV20341 genuine one-ingredient paper powered native crafting
 
