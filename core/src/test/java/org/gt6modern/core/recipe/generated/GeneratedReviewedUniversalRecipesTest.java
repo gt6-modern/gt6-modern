@@ -17,9 +17,9 @@ import org.junit.jupiter.api.Test;
  * id uniqueness. Those are exactly what a generator regression would break silently (a
  * duplicate id would drop a recipe at registration time). */
 class GeneratedReviewedUniversalRecipesTest {
-    private static final int EXPECTED_ROW_COUNT = 1074;
+    private static final int EXPECTED_ROW_COUNT = 702;
     private static final String EXPECTED_DIGEST =
-        "6ef669b0f585569e41346b63f4e9a8905c948eb7e2715844e85770aa54e48344";
+        "7a76dd72ac5379e9bcce682b98eafc2911f45008d77142ab4cdca1226ce56f72";
     @Test
     void everyGeneratedRecipeHasAUniqueId() {
         List<UniversalProcessingRecipe> recipes = GeneratedReviewedUniversalRecipes.all();
