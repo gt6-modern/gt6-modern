@@ -2170,53 +2170,6 @@
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-100-c16-addrecipe1-91e4fdc19825debe",
-      "modernId": "gt6modern:distillery/f05_potions_l100_minecraft_spider_eye",
-      "recipeMap": "gt6modern:distillery",
-      "itemInputs": [
-        {
-          "selector": {
-            "kind": "item",
-            "id": "minecraft:spider_eye",
-            "components": {}
-          },
-          "count": 1,
-          "returnContainer": false
-        }
-      ],
-      "outputs": [],
-      "outputChances": [],
-      "fluidInputs": [
-        {
-          "fluid": "gt6modern:distilled_water",
-          "amountMb": 750
-        }
-      ],
-      "fluidOutputs": [
-        {
-          "fluid": "gt6modern:potion_mundane",
-          "amountMb": 750
-        }
-      ],
-      "durationTicks": 48,
-      "energyType": "gt6modern:heat",
-      "energyUnitsPerTick": 16,
-      "specialValue": 0,
-      "flags": {
-        "needsEmptyOutput": false,
-        "noNBTChecks": true,
-        "canBeBuffered": true
-      },
-      "legacyProvenance": {
-        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
-        "legacyLines": "99,100",
-        "legacySymbol": "RM.Distillery.addRecipe1",
-        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
-        "reviewBasis": "ST.make(Items.spider_eye, 1, W). CompleteContentCatalog actual identity/supports; no synthetic MaterialFormVariant. Raw registration batch per D137. Recipe948-952 derives noNBTChecks for these source inputs; catalog material component remains required item identity. Domain real production-index RED f05-next-red confirmed.",
-        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Distillery)"
-      }
-    },
-    {
-      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-100-c16-addrecipe1-91e4fdc19825debe",
       "modernId": "gt6modern:distillery/f05_potions_l100_minecraft_poisonous_potato",
       "recipeMap": "gt6modern:distillery",
       "itemInputs": [
