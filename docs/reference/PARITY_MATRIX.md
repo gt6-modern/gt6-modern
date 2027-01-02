@@ -1689,3 +1689,7 @@ Acquisition PASS five exact large 10091–10095, real 41 lawful payments and 40 
 ### B02 higher electric Autocrafter ordinary multi-paper external UP 20342–20345
 
 **PASS bounded** four higher actual genuine paper targets 2/3/6/9 cells all twenty matches admitted by actual UP with zero simulation debit; absent/removed/wrong rejected, owner items and paper exactly recovered. 52 actual saved native lime and focus161/28 zero; exact main8831c8c3 full6,852/1,365 zero F/E/S, twice official data generation unchanged51,075, forced verify/build46/PXL4,879/dual JAR verified. [Actual evidence](../evidence/reports/B02-HIGHER-AUTOCRAFTER-MULTI-PAPER-UP-2027-01-02.md). Simultaneous powered external completion/USB/whole B02 not shown by this receipt.
+
+### B03 earned ordinary and large crystal charger actual LU runtime T0–T5
+
+**PASS bounded** 24 actual native markers including 12 paid placements and 12 named runtime cases with real designated supplied red/ cyan crystal cells. Exact paid LU = recovered cell + retained box + natural front, wrong family/side and simulation zero debit, lateral0/repeat0. Focus124/29, integrated full6,852/1,365 zero F/E/S, double generation51,075 and build/dual JAR verified. [Actual evidence](../evidence/reports/B03-EARNED-CRYSTAL-CHARGER-LU-RUNTIME-2027-01-02.md). Other combinations, T6–T9 and manufacture remain separate.
