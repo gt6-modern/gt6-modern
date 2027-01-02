@@ -18,7 +18,7 @@ import org.junit.jupiter.api.Test;
 class B02AdvancedManufacturingRecipesTest {
     @Test void exactFamiliesAmountsEnergyAndConsumption() {
         var all = B02AdvancedManufacturingRecipes.all();
-        assertEquals(Set.of(30000, 30006, 30104, 30106, 30204, 30206, 30303, 30304, 30305, 30306, 11003, 11004, 11005, 11006, 30501, 30502, 30503, 30504),
+        assertEquals(Set.of(11003, 11004, 11005, 11006, 30000, 30004, 30006, 30104, 30106, 30201, 30202, 30203, 30204, 30205, 30206, 30301, 30302, 30303, 30304, 30305, 30306, 30501, 30502, 30503, 30504),
             all.stream().map(r -> Integer.parseInt(r.itemOutputs().getFirst().itemId().path()
                 .replace("standalone_multi_item_technological_", ""))).collect(java.util.stream.Collectors.toSet()));
         assertEquals(all.size(), all.stream().map(UniversalProcessingRecipe::id).distinct().count());
@@ -26,7 +26,7 @@ class B02AdvancedManufacturingRecipesTest {
             int line = Integer.parseInt(recipe.id().value().path().split("/")[2].substring(7));
             boolean gasFill = line >= 398 && line <= 401;
             assertEquals(gasFill ? 128 : line == 613 || line == 616 || (line >= 767 && line <= 770) ? 16 : 64, recipe.durationTicks());
-            boolean bath = Set.of(730, 731, 736, 737).contains(line);
+            boolean bath = line >= 720 && line <= 737;
             assertEquals(new EnergyRequirement(gasFill || bath ? StarterEnergyTypes.ELECTRICITY
                 : StarterEnergyTypes.KINETIC_PUSH, bath ? 0 : 16), recipe.energy());
             assertEquals(new RecipeFlags(false, true, true), recipe.flags());
