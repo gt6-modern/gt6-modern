@@ -20,7 +20,7 @@ class B02AdvancedManufacturingSourceParityTest {
 
     @BeforeAll static void requireSource() { LegacyReferenceAvailability.assumePresent(); }
 
-    @Test void allSixteenPublishedFamiliesRetainPinnedSourceCountsAndDurations() throws Exception {
+    @Test void allEighteenPublishedFamiliesRetainPinnedSourceCountsAndDurations() throws Exception {
         assertEquals("3703e40308c8c030763fd6297dea8b210d2a77b1", B02AdvancedManufacturingRecipes.LEGACY_COMMIT);
         assertEquals("src/main/java/" + TECHNOLOGICAL, B02AdvancedManufacturingRecipes.LEGACY_SOURCE);
         var source = lines(TECHNOLOGICAL);
@@ -43,11 +43,15 @@ class B02AdvancedManufacturingSourceParityTest {
             "MT.Xe", ".gas(U, T)", "IL.Comp_Laser_Gas_Xe.get(1)");
         family(source, 401, 11006, 128, "RM.Canner.addRecipe1", "16, 128", "IL.Comp_Laser_Gas_Empty.get(1)",
             "MT.HeNe    .gas(U, T)", "IL.Comp_Laser_Gas_HeNe.get(1)");
+        family(source, 767, 30501, 16, "RM.Press.addRecipe2", "16, 16", "IL.Processor_Crystal_Empty.get(1)",
+            "IL.Circuit_Crystal_Diamond .get(1)", "IL.Processor_Crystal_Diamond .get(1)");
         family(source, 768, 30502, 16, "RM.Press.addRecipe2", "16, 16", "IL.Processor_Crystal_Empty.get(1)",
             "IL.Circuit_Crystal_Ruby    .get(1)", "IL.Processor_Crystal_Ruby    .get(1)");
+        family(source, 769, 30503, 16, "RM.Press.addRecipe2", "16, 16", "IL.Processor_Crystal_Empty.get(1)",
+            "IL.Circuit_Crystal_Emerald .get(1)", "IL.Processor_Crystal_Emerald .get(1)");
         family(source, 770, 30504, 16, "RM.Press.addRecipe2", "16, 16", "IL.Processor_Crystal_Empty.get(1)",
             "IL.Circuit_Crystal_Sapphire.get(1)", "IL.Processor_Crystal_Sapphire.get(1)");
-        assertEquals(Set.of(398, 399, 400, 401, 551, 575, 613, 616, 689, 691, 730, 731, 736, 737, 768, 770), B02AdvancedManufacturingRecipes.all().stream()
+        assertEquals(Set.of(398, 399, 400, 401, 551, 575, 613, 616, 689, 691, 730, 731, 736, 737, 767, 768, 769, 770), B02AdvancedManufacturingRecipes.all().stream()
             .map(r -> Integer.parseInt(r.id().value().path().split("/")[2].substring(7))).collect(Collectors.toSet()));
         assertEquals(List.of(1L, 4L), at(691).itemInputs().stream().map(i -> i.itemCount()).toList());
     }
