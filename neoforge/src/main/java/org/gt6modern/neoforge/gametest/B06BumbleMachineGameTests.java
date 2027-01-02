@@ -21,20 +21,25 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
+import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import org.gt6modern.core.Gt6ModernCore;
 import org.gt6modern.core.bee.BumbleBee;
 import org.gt6modern.core.bee.BumbleGenes;
 import org.gt6modern.core.bee.BumbleMeta;
 import org.gt6modern.core.bee.BumbleSpeciesCatalog;
+import org.gt6modern.core.bee.BumbleComb;
 import org.gt6modern.core.bee.BumbliaryInventory;
 import org.gt6modern.core.bee.BumbliaryLogic;
 import org.gt6modern.core.energy.EnergyPacket;
@@ -49,6 +54,7 @@ import org.gt6modern.neoforge.block.BumbliaryInventoryAdapter;
 import org.gt6modern.neoforge.block.BumbliaryMenu;
 import org.gt6modern.neoforge.fluid.Gt6Fluids;
 import org.gt6modern.neoforge.registration.Gt6Blocks;
+import org.gt6modern.neoforge.registration.Gt6BumbleCombs;
 import org.gt6modern.neoforge.registration.Gt6BumbleItems;
 import org.gt6modern.neoforge.registration.Gt6DataComponents;
 import org.gt6modern.neoforge.registration.Gt6Items;
@@ -232,6 +238,110 @@ public final class B06BumbleMachineGameTests {
             "the thermometer must not be consumed by the reading");
         helper.assertTrue(helper.getLevel().getBlockEntity(absolute) == be,
             "the thermometer reading replaced the Bumbliary block entity");
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 100)
+    public void capabilityLookupMatchesBumbliaryAutomationContract(GameTestHelper helper) {
+        BumbliaryBlockEntity be = placeBumbliary(helper, false);
+        BlockPos absolute = helper.absolutePos(LOCAL_POS);
+        be.inventory().setStackInSlot(BumbliaryInventory.COMB_SLOTS[0],
+            new ItemStack(Gt6BumbleCombs.item(BumbleComb.HONEY), 2));
+        be.inventory().setStackInSlot(BumbliaryInventory.DEAD_SLOTS[0],
+            queenStack(new BumbleBee(20, BumbleMeta.DEAD, false, GENES)));
+
+        for (Direction side : Direction.values()) {
+            IItemHandler provider = helper.getLevel().getCapability(
+                Capabilities.ItemHandler.BLOCK, absolute, side);
+            helper.assertTrue(provider != null,
+                "Bumbliary item capability missing on " + side);
+            helper.assertTrue(provider.getSlots() == BumbliaryInventory.DEAD_SLOTS.length,
+                "basic Bumbliary capability must expose only the dead slots, got "
+                    + provider.getSlots());
+        }
+        IItemHandler unsided = helper.getLevel().getCapability(
+            Capabilities.ItemHandler.BLOCK, absolute, null);
+        helper.assertTrue(unsided != null,
+            "Bumbliary item capability missing for an unsided lookup");
+
+        IItemHandler north = helper.getLevel().getCapability(
+            Capabilities.ItemHandler.BLOCK, absolute, Direction.NORTH);
+        helper.assertTrue(north != null, "Bumbliary NORTH capability missing");
+        helper.assertTrue(north.getStackInSlot(0).is(Gt6BumbleItems.DEAD.get()),
+            "the capability must see the stored dead bee at automation slot 0");
+        ItemStack offered = new ItemStack(Gt6BumbleItems.DRONE.get());
+        helper.assertTrue(north.insertItem(0, offered.copy(), false).getCount() == offered.getCount(),
+            "Bumbliary automation must refuse inserts through the capability");
+        helper.assertTrue(north.extractItem(0, 1, false).is(Gt6BumbleItems.DEAD.get()),
+            "Bumbliary automation must extract the dead bee through the capability");
+        helper.assertTrue(be.inventory().getStackInSlot(BumbliaryInventory.DEAD_SLOTS[0]).isEmpty(),
+            "the capability extraction must clear the inventory dead slot");
+        helper.assertTrue(be.inventory().getStackInSlot(BumbliaryInventory.COMB_SLOTS[0])
+                .is(Gt6BumbleCombs.item(BumbleComb.HONEY)),
+            "the basic Bumbliary capability must not expose comb slots");
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 100)
+    public void capabilityLookupExposesBumblelyzerSidedInventoryViews(GameTestHelper helper) {
+        helper.setBlock(LOCAL_POS, Gt6Blocks.BUMBLELYZERS.get(0).get());
+        if (!(helper.getBlockEntity(LOCAL_POS) instanceof BumblelyzerBlockEntity be)) {
+            throw new GameTestAssertException("Bumblelyzer BlockEntity missing");
+        }
+        BlockPos absolute = helper.absolutePos(LOCAL_POS);
+        Direction facing = helper.getLevel().getBlockState(absolute)
+            .getValue(HorizontalDirectionalBlock.FACING);
+        IItemHandler up = helper.getLevel().getCapability(
+            Capabilities.ItemHandler.BLOCK, absolute, Direction.UP);
+        IItemHandler down = helper.getLevel().getCapability(
+            Capabilities.ItemHandler.BLOCK, absolute, Direction.DOWN);
+        IItemHandler left = helper.getLevel().getCapability(
+            Capabilities.ItemHandler.BLOCK, absolute, facing.getClockWise());
+        IItemHandler right = helper.getLevel().getCapability(
+            Capabilities.ItemHandler.BLOCK, absolute, facing.getCounterClockWise());
+        IItemHandler unsided = helper.getLevel().getCapability(
+            Capabilities.ItemHandler.BLOCK, absolute, null);
+        helper.assertTrue(up != null && down != null && left != null && right != null,
+            "Bumblelyzer must expose item capabilities on UP/DOWN and both facing-relative sides");
+        helper.assertTrue(unsided != null,
+            "Bumblelyzer must keep the unsided raw inventory capability");
+        helper.assertTrue(helper.getLevel().getCapability(
+                Capabilities.ItemHandler.BLOCK, absolute, facing) == null,
+            "Bumblelyzer front face must expose no item capability");
+        helper.assertTrue(helper.getLevel().getCapability(
+                Capabilities.ItemHandler.BLOCK, absolute, facing.getOpposite()) == null,
+            "Bumblelyzer back face must expose no item capability");
+
+        ItemStack drone = new ItemStack(Gt6BumbleItems.DRONE.get());
+        helper.assertTrue(up.insertItem(BumblelyzerMenu.SLOT_BEE, drone.copy(), false).isEmpty(),
+            "UP must accept a bee through the capability");
+        helper.assertTrue(be.inventory().getStackInSlot(BumblelyzerMenu.SLOT_BEE).getCount() == 1,
+            "the UP capability insert must reach slot 0");
+        helper.assertTrue(up.extractItem(BumblelyzerMenu.SLOT_BEE, 1, false).isEmpty(),
+            "the UP input view must refuse extraction");
+        helper.assertTrue(up.insertItem(BumblelyzerMenu.SLOT_BEE,
+                new ItemStack(Items.COBBLESTONE), false).getCount() == 1,
+            "the UP input view must keep the bee slot identity gate");
+        helper.assertTrue(left.insertItem(BumblelyzerMenu.SLOT_BEE, drone.copy(), false).isEmpty(),
+            "the facing-relative LEFT side must accept a bee through the capability");
+        helper.assertTrue(be.inventory().getStackInSlot(BumblelyzerMenu.SLOT_BEE).getCount() == 2,
+            "the LEFT capability insert must stack into slot 0");
+        helper.assertTrue(up.getSlots() == 2 && left.getSlots() == 2
+                && down.getSlots() == 1 && right.getSlots() == 1,
+            "Bumblelyzer input views expose two slots and output views expose one");
+        helper.assertTrue(left.extractItem(BumblelyzerMenu.SLOT_BEE, 1, false).isEmpty(),
+            "the input view must refuse extraction");
+
+        be.inventory().setStackInSlot(BumblelyzerMenu.SLOT_OUTPUT,
+            new ItemStack(Gt6BumbleItems.DRONE.get(), 2));
+        helper.assertTrue(down.extractItem(0, 1, false).getCount() == 1,
+            "DOWN must extract one bee through the capability");
+        helper.assertTrue(right.extractItem(0, 1, false).getCount() == 1,
+            "the facing-relative RIGHT output view must extract the second output bee");
+        helper.assertTrue(be.inventory().getStackInSlot(BumblelyzerMenu.SLOT_OUTPUT).isEmpty(),
+            "capability extraction must clear the output slot");
+        helper.assertTrue(unsided.getStackInSlot(BumblelyzerMenu.SLOT_BEE).getCount() == 2,
+            "the unsided capability must see the raw inventory input stack");
         helper.succeed();
     }
 
