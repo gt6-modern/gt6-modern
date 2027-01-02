@@ -75,6 +75,7 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
     private final boolean electricDynamo;
     private final boolean electricLaserAbsorber;
     private final boolean electricCo2Laser;
+    private final boolean quantumEnergizer;
     private final boolean electricMotor;
     private final boolean electricTransformer;
     private final boolean transformerGearbox;
@@ -116,6 +117,7 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
         electricDynamo = isElectricDynamo(entry);
         electricLaserAbsorber = isElectricLaserAbsorber(entry);
         electricCo2Laser = isElectricCo2Laser(entry);
+        quantumEnergizer = isQuantumEnergizer(entry);
         electricMotor = isElectricMotor(entry);
         electricTransformer = isElectricTransformer(entry);
         transformerGearbox = isTransformerGearbox(entry);
@@ -294,6 +296,11 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
             && entry.legacyId() >= 10151 && entry.legacyId() <= 10155;
     }
 
+    private static boolean isQuantumEnergizer(MachineCatalogEntry entry) {
+        return entry.legacyClass().equals("MultiTileEntityQuantumEnergizerLaser")
+            && entry.legacyId() >= 10121 && entry.legacyId() <= 10125;
+    }
+
     private static boolean isElectricCo2Laser(MachineCatalogEntry entry) {
         return entry.legacyClass().equals("MultiTileEntityLaserElectric")
             && entry.legacyId() >= 10101 && entry.legacyId() <= 10105;
@@ -314,6 +321,8 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
             // L975-981 (10151-10155): LU in, EU out. Both register NBT_WASTE_ENERGY, T.
             case "MultiTileEntityLaserElectric" -> params(entry, StarterEnergyTypes.ELECTRICITY, StarterEnergyTypes.LIGHT, true);
             case "MultiTileEntityLaserAbsorberElectric" -> params(entry, StarterEnergyTypes.LIGHT, StarterEnergyTypes.ELECTRICITY, true);
+            case "MultiTileEntityQuantumEnergizerLaser" -> isQuantumEnergizer(entry)
+                ? params(entry, StarterEnergyTypes.LIGHT, StarterEnergyTypes.QUANTUM, true) : null;
             // Electric Transformer L881-889: tiers 10040+i take V[i+1] in and emit V[i] out.
             case "MultiTileEntityTransformerElectric" -> {
                 int tier = legacyId - 10040;
@@ -467,7 +476,7 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
             };
         }
         if (transformerGearbox && !gearboxAcceptsFrom(side)) return null;
-        if ((electricEngine || electricDynamo || electricLaserAbsorber) && side != facing.getOpposite()) return null;
+        if ((electricEngine || electricDynamo || electricLaserAbsorber || quantumEnergizer) && side != facing.getOpposite()) return null;
         if ((thermoelectricCooler || rotationEngine) && (side == null || side.getAxis() == facing.getAxis())) return null;
         if (side != null && !connectionAllowed(side)) return null;
         return new Gt6EnergyHandler() {
@@ -484,7 +493,7 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
                         ? isRemoved() || level.getBlockEntity(worldPosition) != EnergyConverterBlockEntity.this || !gearboxAcceptsFrom(side)
                         : electricTransformer ? !transformerAcceptsFrom(side) : side == currentFacing)
                     || ((electricEngine || electricDynamo) && side != currentFacing.getOpposite())
-                    || (electricLaserAbsorber && (isRemoved() || level.getBlockEntity(worldPosition) != EnergyConverterBlockEntity.this
+                    || ((electricLaserAbsorber || quantumEnergizer) && (isRemoved() || level.getBlockEntity(worldPosition) != EnergyConverterBlockEntity.this
                         || side != currentFacing.getOpposite()))
                     || (bipolarMagnet && side == currentFacing.getOpposite())
                     || (rotationEngine && (isRemoved() || level.getBlockEntity(worldPosition) != EnergyConverterBlockEntity.this
@@ -513,7 +522,7 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
         if (electricEngine && size < params.inRec() / 2) return new EnergyReception(amount, storage, false);
         // Exact electric laser absorber: source Base01Root consumes legal nonzero
         // subminimum LU offers without crediting the existing paid capacitor.
-        if (electricLaserAbsorber && size < params.inRec() / 2) return new EnergyReception(amount, storage, false);
+        if ((electricLaserAbsorber || quantumEnergizer) && size < params.inRec() / 2) return new EnergyReception(amount, storage, false);
         // Electric CO2 Laser inherits the same consumed-but-unstored subminimum contract,
         // including when a valid earlier EU payment is already buffered.
         if (electricCo2Laser && size < params.inRec() / 2) return new EnergyReception(amount, storage, false);
@@ -593,6 +602,14 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
                 long heat = converter.emitPacket(level, pos, facing.getOpposite(),
                     new EnergyPacket(StarterEnergyTypes.HEAT, 1, count));
                 converter.totalEmittedUnits += cold + heat;
+            } else if (converter.quantumEnergizer) {
+                // The modern QU receiver normalizes packet size to one. Encode the
+                // converted energy as whole unit packets, and count only accepted units.
+                // Source waste drains the paid LU independently of receiver acceptance.
+                long count = result.outputUnits() * converter.params.multiplier();
+                long accepted = converter.emitPacket(level, pos, facing,
+                    new EnergyPacket(StarterEnergyTypes.QUANTUM, 1, count));
+                converter.totalEmittedUnits += accepted;
             } else {
                 long signedOutput = converter.rotationEngine
                     ? rotationFrontSignedOutput(result.outputUnits(), converter.rotationTimer)
