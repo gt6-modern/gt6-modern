@@ -777,7 +777,7 @@ public final class B02LvAutocrafterMultiPaperRecipeDiagnosticGameTests {
 
     private static UpWitness multiUpProbe(GameTestHelper h, ServerPlayer actor, BasicProcessingMenu menu,
             MachineBlockEntity host, int playerSlot, ItemStack expected, int inputSlot, String label) {
-        var input = h.getLevel().getCapability(neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK,
+        var input = h.getLevel().getCapability(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK,
             host.getBlockPos(), Direction.UP);
         check(input != null && input.getSlots() > inputSlot, "COVERAGE_BLOCKED", "real UP input slot");
         var offered = take(actor, menu, playerSlot, expected);
