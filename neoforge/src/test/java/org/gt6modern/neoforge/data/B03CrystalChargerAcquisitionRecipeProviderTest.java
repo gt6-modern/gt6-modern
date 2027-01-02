@@ -49,8 +49,8 @@ class B03CrystalChargerAcquisitionRecipeProviderTest {
     private static void verifyFamily(Path root,boolean large)throws Exception{
         var provider=new B02ToolManufacturingRecipeProvider(new PackOutput(root));provider.run(CachedOutput.NO_CACHE).join();
         var folder=root.resolve("data/gt6modern/recipe/b03");
-        try(var paths=Files.walk(root)){assertEquals(532,paths.filter(Files::isRegularFile).count());}
-        try(var paths=Files.list(folder)){assertEquals(291,paths.count());}
+        try(var paths=Files.walk(root)){assertEquals(537,paths.filter(Files::isRegularFile).count());}
+        try(var paths=Files.list(folder)){assertEquals(296,paths.count());}
         var committed=Path.of(System.getProperty("gt6modern.repoRoot")).resolve("neoforge/src/generated/resources");
         var snapshots=new HashMap<Path,byte[]>();
         var tags=committed.resolve("data/gt6modern/tags/item");
