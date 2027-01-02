@@ -1667,3 +1667,7 @@ Acquisition PASS five exact large 10091–10095, real 41 lawful payments and 40 
 ### B03 advanced lithium-manganese source assembly 14040–14044
 
 **PASS bounded** 17 lawful actual payments, 34 wrong no-debit, 12 paid controls, seven actual LiMn earned placements incl both annealed MV and right-shift ULV, exact empty capacity V×128,000; 67 distinct saved native green, focus122. Integrated current-main full 6,850 tests / 1,364 distinct XML with zero F/E/S, 51,063 generated files unchanged on both passes, forced reviewed-content, build46/PXL4,879 and both JAR SHA/CRC verified. [Actual receipts](../evidence/reports/B03-LITHIUM-MANGANESE-BATTERY-SOURCE-2027-01-02.md). No cell manufacture/filling, active charge/discharge or whole B03 claim.
+
+### B02 higher electric Autocrafter ordinary four-to-nine occupied-cell genuine paper 20342–20345
+
+**PASS bounded** actual twelve target recipe witnesses across MV–IV, each missing-one no-debit then lawful exact output, physical input exhausted, paper retained and duplicate zero. Four/nine cells on each tier, intermediate five–eight across four tiers; 43 real native and 161 focused pass. Exact integrated main d171cf7d full 6,850 tests / 1,364 distinct XML zero F/E/S, both official data manifests unchanged (51,063), forced verifier, build46/PXL4,879 and both JAR SHA/CRC independently verified. [Actual evidence](../evidence/reports/B02-HIGHER-AUTOCRAFTER-FOUR-NINE-2027-01-02.md). No remainder or higher multiple-input external UP claim.
