@@ -1,0 +1,45 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "C": {
+      "ingredient": {
+        "tag": "gt6modern:circuit6"
+      }
+    },
+    "F": {
+      "ingredient": {
+        "item": "gt6modern:standalone_multi_item_technological_12106"
+      }
+    },
+    "M": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:osmiridium"
+        },
+        "items": "gt6modern:form_casing_machine_dense"
+      }
+    },
+    "P": {
+      "ingredient": {
+        "item": "gt6modern:standalone_multi_item_technological_30502"
+      }
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "PCP",
+    "CMC",
+    "FCF"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:machine/crystal_charger/11170"
+  },
+  "source": {
+    "legacyLines": "1000",
+    "legacyPath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
+    "legacySymbol": "MultiTileEntityZPMDechargerQU",
+    "sourceEntryKey": "source/src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java#L1000#MultiTileEntityZPMDechargerQU@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}

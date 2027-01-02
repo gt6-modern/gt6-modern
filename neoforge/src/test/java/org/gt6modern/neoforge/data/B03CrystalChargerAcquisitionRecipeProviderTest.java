@@ -46,11 +46,51 @@ class B03CrystalChargerAcquisitionRecipeProviderTest {
         verifyFamily(root,true);
     }
 
+    @Test void twoZpmDechargersPreservePinnedSourceAndExactPhysicalGrid(@TempDir Path root) throws Exception {
+        var provider = new B02ToolManufacturingRecipeProvider(new PackOutput(root));
+        provider.run(CachedOutput.NO_CACHE).join();
+        var folder = root.resolve("data/gt6modern/recipe/b03");
+        var committed = Path.of(System.getProperty("gt6modern.repoRoot")).resolve("neoforge/src/generated/resources/data/gt6modern/recipe/b03");
+        Map<TagKey<Item>,List<Holder<Item>>> before = new HashMap<>();
+        BuiltInRegistries.ITEM.getTags().forEach(pair -> before.put(pair.getFirst(), pair.getSecond().stream().toList()));
+        var bound = new HashMap<>(before);
+        bound.put(TagKey.create(Registries.ITEM, ResourceLocation.parse("gt6modern:circuit6")),
+            List.of(BuiltInRegistries.ITEM.wrapAsHolder(tech(30306).getItem())));
+        try {
+            BuiltInRegistries.ITEM.bindTags(bound);
+            for (int id : new int[] {11170, 11171}) {
+                boolean quantum = id == 11170;
+                var path = folder.resolve("zpm_decharger_" + id + ".json");
+                assertArrayEquals(Files.readAllBytes(committed.resolve(path.getFileName())), Files.readAllBytes(path));
+                var json = JsonParser.parseString(Files.readString(path)).getAsJsonObject();
+                assertEquals(quantum ? "1000" : "1001", json.getAsJsonObject("source").get("legacyLines").getAsString());
+                assertEquals(quantum ? "MultiTileEntityZPMDechargerQU" : "MultiTileEntityZPMDechargerEU",
+                    json.getAsJsonObject("source").get("legacySymbol").getAsString());
+                var recipe = CODEC.codec().codec().parse(REG.createSerializationContext(JsonOps.INSTANCE), json).getOrThrow();
+                assertEquals(List.of("PCP", "CMC", "FCF"), recipe.pattern());
+                var target = registered("machine/crystal_charger/" + id);
+                var proc = tech(quantum ? 30502 : 30504);
+                var casing = MaterialFormStacks.create(MaterialId.gt6Modern("osmiridium"), "casing_machine_dense", 1);
+                var grid = List.of(proc, tech(30306), proc.copy(), tech(30306), casing, tech(30306), tech(12106), tech(30306), tech(12106));
+                var input = CraftingInput.of(3, 3, grid);
+                assertTrue(recipe.matches(input, null));
+                assertTrue(ItemStack.matches(target, recipe.assemble(input, REG)));
+                for (var wrong : List.of(replace(grid, 0, tech(quantum ? 30504 : 30502)),
+                        replace(grid, 1, tech(30305)), replace(grid, 6, tech(12105)),
+                        replace(grid, 4, MaterialFormStacks.create(MaterialId.gt6Modern("osmiridium"), "casing_machine", 1)))) {
+                    assertFalse(recipe.matches(CraftingInput.of(3, 3, wrong), null));
+                }
+            }
+        } finally {
+            BuiltInRegistries.ITEM.bindTags(before);
+        }
+    }
+
     private static void verifyFamily(Path root,boolean large)throws Exception{
         var provider=new B02ToolManufacturingRecipeProvider(new PackOutput(root));provider.run(CachedOutput.NO_CACHE).join();
         var folder=root.resolve("data/gt6modern/recipe/b03");
-        try(var paths=Files.walk(root)){assertEquals(537,paths.filter(Files::isRegularFile).count());}
-        try(var paths=Files.list(folder)){assertEquals(296,paths.count());}
+        try(var paths=Files.walk(root)){assertEquals(539,paths.filter(Files::isRegularFile).count());}
+        try(var paths=Files.list(folder)){assertEquals(298,paths.count());}
         var committed=Path.of(System.getProperty("gt6modern.repoRoot")).resolve("neoforge/src/generated/resources");
         var snapshots=new HashMap<Path,byte[]>();
         var tags=committed.resolve("data/gt6modern/tags/item");

@@ -102,6 +102,7 @@ class DedicatedEnergyBlockAssetsTest {
         new MachineBlockAssetsProvider(new PackOutput(output)).run(CachedOutput.NO_CACHE).join();
 
         int batteryBoxCount = 0;
+        var zpmDechargerIds = new java.util.HashSet<Integer>();
         int converterCount = 0;
         var quantumConverterIds = new java.util.HashSet<Integer>();
         for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
@@ -110,6 +111,9 @@ class DedicatedEnergyBlockAssetsTest {
             Block host = registeredBlock(entry);
             if (host instanceof BatteryBoxBlock) {
                 batteryBoxCount++;
+                if (org.gt6modern.neoforge.machine.BatteryBoxBlockEntity.isZpmDecharger(entry)) {
+                    assertTrue(zpmDechargerIds.add(entry.legacyId()), "duplicate ZPM decharger ID");
+                }
             } else if (host instanceof EnergyConverterBlock) {
                 converterCount++;
                 if (entry.legacyClass().equals("MultiTileEntityQuantumEnergizerLaser")) {
@@ -124,7 +128,8 @@ class DedicatedEnergyBlockAssetsTest {
             assertSixFacingOnly(path, state);
             assertHostMatchesVariants(host, state);
         }
-        assertEquals(40, batteryBoxCount, "batterybox/crystalcharger catalog identity count");
+        assertEquals(42, batteryBoxCount, "batterybox/crystalcharger/ZPM decharger catalog identity count");
+        assertEquals(java.util.Set.of(11170, 11171), zpmDechargerIds, "exact dedicated ZPM decharger identities");
         assertTrue(converterCount > 0, "expected at least one packet converter identity");
         assertEquals(java.util.Set.of(10121, 10122, 10123, 10124, 10125), quantumConverterIds,
             "exact dedicated quantum converter identities");
