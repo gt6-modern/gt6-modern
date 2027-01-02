@@ -94,6 +94,16 @@ public final class B02EarnedUltimateCircuitChainGameTests {
         chain(h,ELITE,"molten_soldering_alloy",731,30304,true,"certus_quartz",true);
     }
 
+    @GameTest(template=TEMPLATE, timeoutTicks=6000)
+    public void earnedIngotStockToUltimateCircuit(GameTestHelper h) {
+        chain(h,ULTIMATE,"molten_soldering_alloy",737,30306,true,"silicon_dioxide",true,true);
+    }
+
+    @GameTest(template=TEMPLATE, timeoutTicks=6000)
+    public void earnedIngotStockToEliteCircuit(GameTestHelper h) {
+        chain(h,ELITE,"molten_soldering_alloy",731,30304,true,"certus_quartz",true,true);
+    }
+
     private static void chain(GameTestHelper h,Grade grade,String solder,int solderLine,
                               int finishedCircuit,boolean earnParts,String blankSilica) {
         chain(h,grade,solder,solderLine,finishedCircuit,earnParts,blankSilica,false);
@@ -101,6 +111,12 @@ public final class B02EarnedUltimateCircuitChainGameTests {
 
     private static void chain(GameTestHelper h,Grade grade,String solder,int solderLine,
                               int finishedCircuit,boolean earnParts,String blankSilica,boolean earnMetal) {
+        chain(h,grade,solder,solderLine,finishedCircuit,earnParts,blankSilica,earnMetal,false);
+    }
+
+    private static void chain(GameTestHelper h,Grade grade,String solder,int solderLine,
+                              int finishedCircuit,boolean earnParts,String blankSilica,boolean earnMetal,
+                              boolean earnStock) {
         String material=grade.material();
         int wiring=grade.wiring(),circuitPlate=grade.plate();
         var actor=GameTestPlayers.create(h);
@@ -145,12 +161,24 @@ public final class B02EarnedUltimateCircuitChainGameTests {
         var sequence=h.startSequence().thenIdle(4);
         ItemStack[] earnedFoils={ItemStack.EMPTY},earnedGradeWires={ItemStack.EMPTY},earnedSignalumWires={ItemStack.EMPTY};
         long[] precursorRU={0};
+        ItemStack[] earnedStockPlate={ItemStack.EMPTY},earnedGradeRod={ItemStack.EMPTY},earnedSignalumRod={ItemStack.EMPTY};
+        ItemStack[] gradeResidue={ItemStack.EMPTY},signalumResidue={ItemStack.EMPTY};
+        if(earnStock) {
+            var roller=place(h,actor,new BlockPos(1,1,6),20111);
+            var lathe=place(h,actor,new BlockPos(6,1,4),20041);
+            if(!appendIngotStock(h,sequence,roller,material,true,earnedStockPlate,null,precursorRU)
+                ||!appendIngotStock(h,sequence,lathe,material,false,earnedGradeRod,gradeResidue,precursorRU)
+                ||!appendIngotStock(h,sequence,lathe,"signalum",false,earnedSignalumRod,signalumResidue,precursorRU)) {
+                sequence.thenSucceed();
+                return;
+            }
+        }
         if(earnMetal) {
             var cluster=place(h,actor,new BlockPos(4,1,4),20141);
             var wiremill=place(h,actor,new BlockPos(4,1,6),20151);
-            appendMetalPrecursor(h,sequence,cluster,material,true,earnedFoils,precursorRU);
-            appendMetalPrecursor(h,sequence,wiremill,material,false,earnedGradeWires,precursorRU);
-            appendMetalPrecursor(h,sequence,wiremill,"signalum",false,earnedSignalumWires,precursorRU);
+            appendMetalPrecursor(h,sequence,cluster,material,true,earnedFoils,precursorRU,earnStock?earnedStockPlate:null);
+            appendMetalPrecursor(h,sequence,wiremill,material,false,earnedGradeWires,precursorRU,earnStock?earnedGradeRod:null);
+            appendMetalPrecursor(h,sequence,wiremill,"signalum",false,earnedSignalumWires,precursorRU,earnStock?earnedSignalumRod:null);
         }
         if(blankSilica!=null) {
             var blankInputs=List.of(actualForm(h,"plastic","plate"),actualForm(h,blankSilica,"dust"));
@@ -405,19 +433,111 @@ public final class B02EarnedUltimateCircuitChainGameTests {
             require(bathOutput.getStackInSlot(0).isEmpty()&&pressOutput.getStackInSlot(0).isEmpty()&&laserOutput.getStackInSlot(0).isEmpty()
                 &&earned[0].isEmpty()&&product[0].isEmpty()&&board[0].isEmpty()&&actualParts[0].isEmpty()&&blank[0].isEmpty()
                 &&earnedFoils[0].isEmpty()&&earnedGradeWires[0].isEmpty()&&earnedSignalumWires[0].isEmpty()
+                &&earnedStockPlate[0].isEmpty()&&earnedGradeRod[0].isEmpty()&&earnedSignalumRod[0].isEmpty()
                 &&ItemStack.matches(lens,laserInput.getStackInSlot(1)),"no duplicate production or free retained intermediates");
+            if(earnStock) {
+                var expectedGradeDust=actualForm(h,material,"dust_small");expectedGradeDust.setCount(2);
+                var expectedSignalumDust=actualForm(h,"signalum","dust_small");expectedSignalumDust.setCount(2);
+                require(ItemStack.matches(expectedGradeDust,gradeResidue[0])
+                    &&ItemStack.matches(expectedSignalumDust,signalumResidue[0]),"actual two separate lathe residues retained");
+            }
             System.out.println(MARKER+"_SUMMARY solder="+solder+" circuit="+finishedCircuit+" paidLU="+(long)lightPackets[0]*LASER_RATE
                 +" paidKU="+(long)(kineticPackets[0]+boardPackets[0]+partPackets[0]+blankPackets[0])*PRESS_RATE+" actualWiring=1 actualPlate=1 actualBoard=1 actualFinished=1"
                 +" earnedParts="+(earnParts?PART_COUNT:0)+" suppliedParts="+(earnParts?0:PART_COUNT)
                 +" paidRU="+precursorRU[0]+" earnedFoils="+(earnMetal?4:0)+" earnedFineWires="+(earnMetal?8:0)
                 +" suppliedFoils="+(earnMetal?0:4)+" suppliedFineWires="+(earnParts&&!earnMetal?8:0)
+                +" suppliedMetalIngot="+(earnStock?3:0)+" earnedMetalPlate="+(earnStock?1:0)+" earnedMetalRods="+(earnStock?2:0)
+                +" suppliedMetalPlate="+(earnMetal&&!earnStock?1:0)+" suppliedMetalRods="+(earnMetal&&!earnStock?2:0)
+                +" actualLatheSmallDust="+(earnStock?4:0)
                 +" earnedEmptyPlate="+(blankSilica!=null?1:0)+" suppliedEmptyPlate="+(blankSilica==null?1:0)+" silica="+blankSilica+" fluidConsumed=72 fluidRetained=1 insufficientNoDebit=true retainedLens=1 repeat=0 result=PASS");
         }).thenSucceed();
     }
 
 
+    /** Exact L264/276 rolling and L377/389 lathe routes, including the latter's guaranteed dust. */
+    private static boolean appendIngotStock(GameTestHelper h,GameTestSequence sequence,MachineBlockEntity host,
+            String material,boolean plate,ItemStack[] earned,ItemStack[] residue,long[] totalPaidRU) {
+        var profile=RuleMaterialProfiles.require(MaterialId.gt6Modern(material));
+        boolean easy=profile.hasProperty("FURNACE")||profile.hasProperty("SOFT");
+        String outputForm=plate?"plate":"stick";
+        int line=plate?(easy?276:264):(easy?389:377);
+        long duration=easy?16:RecipeRuleArithmetic.prefixDuration(
+            RuleMaterialProfiles.formAmount("ingot"),RuleMaterialProfiles.formAmount(outputForm),plate?256:64,profile);
+        var input=actualForm(h,material,"ingot");
+        var result=actualForm(h,material,outputForm);
+        var dust=plate?ItemStack.EMPTY:actualForm(h,material,"dust_small");
+        if(!plate)dust.setCount(2);
+        var reg=h.getLevel().registryAccess();
+        var adapter=new ItemStackRecipeAdapter();
+        var map=RecipeMapId.gt6Modern(plate?"rolling_mill":"lathe");
+        var match=UniversalProcessingRecipeManager.instance().index(reg).findMachineDriven(map,0,
+            List.of(adapter.toRecipeInput(input,reg).orElseThrow()),List.of(),32);
+        var runtime=host.basicProcessing();
+        var in=runtime.inventory().inputView();var out=runtime.inventory().outputView();
+        if(match.isEmpty()) {
+            ItemStack[] unpaid={ItemStack.EMPTY};long[] start={0};
+            sequence.thenExecute(()->{
+                require(in.getStackInSlot(0).isEmpty()&&out.getStackInSlot(0).isEmpty()
+                    &&runtime.energyBuffer().storedUnits()==0,"stock diagnostic clean");
+                unpaid[0]=in.insertItem(0,input.copy(),false);
+                start[0]=host.observedServerTicks();
+            }).thenIdle(68).thenExecute(()->{
+                boolean retained=ItemStack.matches(input,unpaid[0])&&in.getStackInSlot(0).isEmpty()
+                    ||unpaid[0].isEmpty()&&ItemStack.matches(input,in.getStackInSlot(0));
+                require(retained&&host.observedServerTicks()-start[0]>=64
+                    &&runtime.energyBuffer().storedUnits()==0,"absent source must retain actual ingot");
+                for(int slot=0;slot<out.getSlots();slot++)require(out.getStackInSlot(slot).isEmpty(),"absent source no output");
+                System.out.println(MARKER+"_STOCK_RED material="+material+" output="+outputForm+" source="+line
+                    +" input="+BuiltInRegistries.ITEM.getKey(input.getItem())+" liveMatch=false ingotRetained=1 energyDebit=0 output=0 result=SOURCE_ACQUISITION_RED");
+                throw new GameTestAssertException("missing live ingot stock source "+material+" "+outputForm);
+            });
+            return false;
+        }
+        var source=match.orElseThrow().recipe();
+        require(source.id().value().path().equals("forming/handlers_"+line+"/"+material)
+            &&source.durationTicks()==duration&&source.energy().unitsPerTick()==16
+            &&source.itemOutputs().size()==(plate?1:2)
+            &&ItemStack.matches(result,adapter.toMinecraftOutput(source.itemOutputs().getFirst(),reg))
+            &&(plate||ItemStack.matches(dust,adapter.toMinecraftOutput(source.itemOutputs().get(1),reg)))
+            &&source.outputChances().stream().allMatch(chance->chance==10000),
+            "exact live material-specific ingot stock source "+material+" "+outputForm);
+        long[] paid={0},start={0};
+        sequence.thenExecute(()->{
+            require(in.getStackInSlot(0).isEmpty()&&runtime.energyBuffer().storedUnits()==0
+                &&earned[0].isEmpty()&&(plate||residue[0].isEmpty()),"stock starts clean");
+            for(int slot=0;slot<out.getSlots();slot++)require(out.getStackInSlot(slot).isEmpty(),"stock output initially empty");
+            require(in.insertItem(0,input,false).isEmpty()&&ItemStack.matches(input,in.getStackInSlot(0)),"actual ingot admission");
+            start[0]=host.observedServerTicks();
+        }).thenWaitUntil(()->{
+            if(!out.getStackInSlot(0).isEmpty())return;
+            if(paid[0]<duration&&runtime.energyBuffer().storedUnits()<16){
+                var port=h.getLevel().getCapability(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,host.getBlockPos(),host.facing().getOpposite());
+                require(port!=null&&port.energyType().equals(StarterEnergyTypes.KINETIC_ROTATION),"actual rear stock RU port");
+                long before=runtime.energyBuffer().storedUnits();
+                var receipt=port.receive(new EnergyPacket(StarterEnergyTypes.KINETIC_ROTATION,16,1),false);
+                require(receipt.acceptedPackets()==1&&!receipt.overcharged()&&runtime.energyBuffer().storedUnits()-before==16,"actual stock RU debit");
+                paid[0]++;
+            }
+            require(false,"awaiting actual "+material+" "+outputForm);
+        }).thenExecute(()->{
+            require(paid[0]==duration&&runtime.energyBuffer().storedUnits()==0
+                &&host.observedServerTicks()-start[0]>=duration&&in.getStackInSlot(0).isEmpty(),"stock exact paid energy and time");
+            earned[0]=out.extractItem(0,64,false);
+            require(ItemStack.matches(result,earned[0]),"actual earned ingot stock");
+            if(!plate){
+                residue[0]=out.extractItem(1,64,false);
+                require(ItemStack.matches(dust,residue[0]),"actual lathe two small dust");
+            }
+            for(int slot=0;slot<out.getSlots();slot++)require(out.extractItem(slot,64,false).isEmpty(),"stock no repeated payout");
+            totalPaidRU[0]+=paid[0]*16;
+            System.out.println(MARKER+"_STOCK material="+material+" output="+outputForm+" source="+line+" ticks="+duration
+                +" paidRU="+paid[0]*16+" actualOutput=1 returnedSmallDust="+(plate?0:2)+" repeat=0 result=PASS");
+        }).thenIdle(2);
+        return true;
+    }
+
     private static void appendMetalPrecursor(GameTestHelper h,GameTestSequence sequence,MachineBlockEntity host,
-            String material,boolean foil,ItemStack[] earned,long[] totalPaidRU) {
+            String material,boolean foil,ItemStack[] earned,long[] totalPaidRU,ItemStack[] earnedStock) {
         String inputForm=foil?"plate":"stick";
         String outputForm=foil?"foil":"wire_fine";
         var profile=RuleMaterialProfiles.require(MaterialId.gt6Modern(material));
@@ -444,7 +564,10 @@ public final class B02EarnedUltimateCircuitChainGameTests {
         sequence.thenExecute(()->{
             require(in.getStackInSlot(0).isEmpty()&&out.getStackInSlot(0).isEmpty()
                 &&runtime.energyBuffer().storedUnits()==0&&earned[0].isEmpty(),"metal precursor starts clean");
-            require(in.insertItem(0,input,false).isEmpty()&&ItemStack.matches(input,in.getStackInSlot(0)),"exact physical metal precursor stock");
+            var actualStock=earnedStock==null?input:earnedStock[0];
+            require(ItemStack.matches(input,actualStock),"actual expected precursor stock");
+            if(earnedStock!=null)earnedStock[0]=ItemStack.EMPTY;
+            require(in.insertItem(0,actualStock,false).isEmpty()&&ItemStack.matches(input,in.getStackInSlot(0)),"exact physical metal precursor stock");
             start[0]=host.observedServerTicks();
         }).thenWaitUntil(()->{
             if(!out.getStackInSlot(0).isEmpty())return;
