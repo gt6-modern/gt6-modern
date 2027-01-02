@@ -38,10 +38,10 @@ final class LvAutocrafterPaperRecipeResolver {
     private static final int SOURCE_INPUT_SLOTS = 9;
     private static final int SOURCE_GRID_SIDE = 3;
     private static final int MAX_TEMPLATE_OCCUPANCY = SOURCE_INPUT_SLOTS;
-    // LV 支持九格与容器返还；高阶普通配方支持九格，不允许返还物。
+    // 各档均支持九格普通配方及单个已消耗容器的原生返还。
     enum TemplateScope {
         LV_FULL(MAX_TEMPLATE_OCCUPANCY, true),
-        HIGHER_ORDINARY(MAX_TEMPLATE_OCCUPANCY, false);
+        HIGHER_ORDINARY(MAX_TEMPLATE_OCCUPANCY, true);
 
         private final int maxOccupied;
         private final boolean allowRemainders;
