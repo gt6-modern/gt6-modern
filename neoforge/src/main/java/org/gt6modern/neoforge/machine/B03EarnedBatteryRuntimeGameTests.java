@@ -24,7 +24,13 @@ import org.gt6modern.neoforge.registration.Gt6DataComponents;
 /** 通过真实付费获得的电池，验证自然放电和带电物品的守恒。 */
 @GameTestHolder("gt6modern")
 @PrefixGameTestTemplate(false)
-public final class B03AdvancedBatteryRuntimeGameTests {
+public final class B03EarnedBatteryRuntimeGameTests {
+    private static final B03BatteryEarnedPlacementTestSupport LEAD_ACID =
+        new B03BatteryEarnedPlacementTestSupport(B03BatteryEarnedPlacementTestSupport.Family.LEAD_ACID);
+    private static final B03BatteryEarnedPlacementTestSupport ALKALINE =
+        new B03BatteryEarnedPlacementTestSupport(B03BatteryEarnedPlacementTestSupport.Family.ALKALINE);
+    private static final B03BatteryEarnedPlacementTestSupport NICKEL_CADMIUM =
+        new B03BatteryEarnedPlacementTestSupport(B03BatteryEarnedPlacementTestSupport.Family.NICKEL_CADMIUM);
     private static final B03BatteryEarnedPlacementTestSupport LI_CO =
         new B03BatteryEarnedPlacementTestSupport(B03BatteryEarnedPlacementTestSupport.Family.LITHIUM_COBALT);
     private static final B03BatteryEarnedPlacementTestSupport LI_MN =
@@ -33,7 +39,40 @@ public final class B03AdvancedBatteryRuntimeGameTests {
     private static final int PAID_PACKETS = 8;
     private static final int NATURAL_TICKS = 3;
     private static final int TIMEOUT_TICKS = 300;
-    private static final String MARKER = "B03_ADVANCED_BATTERY_RUNTIME";
+    private static final String MARKER = "B03_EARNED_BATTERY_RUNTIME";
+
+    @GameTest(template = TEMPLATE, timeoutTicks = TIMEOUT_TICKS)
+    public void leadAcid14000EarnedRuntime(GameTestHelper h) { run(h, LEAD_ACID, 0); }
+    @GameTest(template = TEMPLATE, timeoutTicks = TIMEOUT_TICKS)
+    public void leadAcid14001EarnedRuntime(GameTestHelper h) { run(h, LEAD_ACID, 1); }
+    @GameTest(template = TEMPLATE, timeoutTicks = TIMEOUT_TICKS)
+    public void leadAcid14002EarnedRuntime(GameTestHelper h) { run(h, LEAD_ACID, 2); }
+    @GameTest(template = TEMPLATE, timeoutTicks = TIMEOUT_TICKS)
+    public void leadAcid14003EarnedRuntime(GameTestHelper h) { run(h, LEAD_ACID, 3); }
+    @GameTest(template = TEMPLATE, timeoutTicks = TIMEOUT_TICKS)
+    public void leadAcid14004EarnedRuntime(GameTestHelper h) { run(h, LEAD_ACID, 4); }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = TIMEOUT_TICKS)
+    public void alkaline14010EarnedRuntime(GameTestHelper h) { run(h, ALKALINE, 0); }
+    @GameTest(template = TEMPLATE, timeoutTicks = TIMEOUT_TICKS)
+    public void alkaline14011EarnedRuntime(GameTestHelper h) { run(h, ALKALINE, 1); }
+    @GameTest(template = TEMPLATE, timeoutTicks = TIMEOUT_TICKS)
+    public void alkaline14012EarnedRuntime(GameTestHelper h) { run(h, ALKALINE, 2); }
+    @GameTest(template = TEMPLATE, timeoutTicks = TIMEOUT_TICKS)
+    public void alkaline14013EarnedRuntime(GameTestHelper h) { run(h, ALKALINE, 3); }
+    @GameTest(template = TEMPLATE, timeoutTicks = TIMEOUT_TICKS)
+    public void alkaline14014EarnedRuntime(GameTestHelper h) { run(h, ALKALINE, 4); }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = TIMEOUT_TICKS)
+    public void nickelCadmium14020EarnedRuntime(GameTestHelper h) { run(h, NICKEL_CADMIUM, 0); }
+    @GameTest(template = TEMPLATE, timeoutTicks = TIMEOUT_TICKS)
+    public void nickelCadmium14021EarnedRuntime(GameTestHelper h) { run(h, NICKEL_CADMIUM, 1); }
+    @GameTest(template = TEMPLATE, timeoutTicks = TIMEOUT_TICKS)
+    public void nickelCadmium14022EarnedRuntime(GameTestHelper h) { run(h, NICKEL_CADMIUM, 2); }
+    @GameTest(template = TEMPLATE, timeoutTicks = TIMEOUT_TICKS)
+    public void nickelCadmium14023EarnedRuntime(GameTestHelper h) { run(h, NICKEL_CADMIUM, 3); }
+    @GameTest(template = TEMPLATE, timeoutTicks = TIMEOUT_TICKS)
+    public void nickelCadmium14024EarnedRuntime(GameTestHelper h) { run(h, NICKEL_CADMIUM, 4); }
 
     @GameTest(template = TEMPLATE, timeoutTicks = TIMEOUT_TICKS)
     public void lithiumCobalt14030EarnedRuntime(GameTestHelper h) { run(h, LI_CO, 0); }
