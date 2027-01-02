@@ -239,13 +239,18 @@ public final class BasicProcessingMachineRuntime {
         if (autocrafterPaperRegistries == null) return false;
         ItemStack paper = lvAutocrafterPaper.getStackInSlot(0);
         if (!isUsedAutocrafterPaper(paper)) return false;
+        if (!supportsLvAutocrafterPaperProcessing()) {
+            // 高阶外部投料复用已验证的九格真实蓝图解析，保持 LV 与静态配方准入不变。
+            return LvAutocrafterPaperRecipeResolver.typedTemplate(paper, autocrafterPaperRegistries)
+                .map(grid -> grid.stream().anyMatch(template -> !template.isEmpty()
+                    && ItemStack.isSameItemSameComponents(template, offered)))
+                .orElse(false);
+        }
         var root = paper.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
         if (!root.contains("gt6modern_crafting_blueprint", Tag.TAG_COMPOUND)) return false;
         var data = root.getCompound("gt6modern_crafting_blueprint");
         if (!data.contains("version", Tag.TAG_INT) || data.getInt("version") != 1) return false;
         boolean matches = false;
-        int occupied = 0;
-        boolean singleInputOnly = !supportsLvAutocrafterPaperProcessing();
         for (int slot = 0; slot < 9; slot++) {
             String key = "slot_" + slot;
             if (!data.contains(key)) continue;
@@ -253,9 +258,6 @@ public final class BasicProcessingMachineRuntime {
             var template = ItemStack.parse(autocrafterPaperRegistries, data.getCompound(key));
             if (template.isEmpty() || template.orElseThrow().isEmpty()) return false;
             ItemStack decoded = template.orElseThrow();
-            occupied++;
-            // Higher tiers are verified for a single occupied, count-one paper slot only.
-            if (singleInputOnly && (occupied != 1 || decoded.getCount() != 1)) return false;
             matches |= ItemStack.isSameItemSameComponents(decoded, offered);
         }
         return matches;

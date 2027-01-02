@@ -134,7 +134,7 @@ class B02LvAutocrafterBlueprintAdmissionTest {
         assertFalse(other.save(registry).contains(PAPER_KEY));
     }
 
-    @Test void higherOrdinaryAndSinglePaperExternalAdmissionRemainSeparate() {
+    @Test void higherOrdinaryAndBoundedPaperExternalAdmissionRemainSeparate() {
         for (int id = 20342; id <= 20345; id++) {
             var runtime = new BasicProcessingMachineRuntime(MachineCatalog.loadDefault().getByLegacyId(id).getFirst(),
                 () -> {});
@@ -167,8 +167,28 @@ class B02LvAutocrafterBlueprintAdmissionTest {
                 assertTrue(ItemStack.matches(used, runtime.lvAutocrafterPaperSlot().getStackInSlot(0)));
             }
             assertFalse(inventory.inputView().isItemValid(9, oak));
-            for (var invalid : List.of(typedPaper(registry, oak, birch),
-                    typedPaper(registry, new ItemStack(Items.OAK_LOG, 2)), malformedPaperFixture())) {
+            var multi = typedPaper(registry, oak, birch, oak.copy());
+            runtime.lvAutocrafterPaperSlot().setStackInSlot(0, multi);
+            var unrelated = new ItemStack(Items.SAND);
+            for (int slot = 0; slot < 9; slot++) {
+                for (var offered : List.of(oak, birch)) {
+                    assertTrue(inventory.inputView().isItemValid(slot, offered));
+                    assertTrue(inventory.inputView().insertItem(slot, offered.copy(), true).isEmpty());
+                    assertTrue(inventory.getStackInSlot(slot).isEmpty());
+                    assertTrue(inventory.inputView().insertItem(slot, offered.copy(), false).isEmpty());
+                    assertTrue(ItemStack.matches(offered, inventory.getStackInSlot(slot)));
+                    inventory.setStackInSlot(slot, ItemStack.EMPTY);
+                }
+                assertFalse(inventory.inputView().isItemValid(slot, unrelated));
+                assertTrue(ItemStack.matches(unrelated, inventory.inputView().insertItem(slot, unrelated.copy(), false)));
+            }
+            assertTrue(ItemStack.matches(multi, runtime.lvAutocrafterPaperSlot().getStackInSlot(0)));
+            var nine = typedPaper(registry, oak, oak, oak, oak, oak, oak, oak, oak, birch);
+            runtime.lvAutocrafterPaperSlot().setStackInSlot(0, nine);
+            assertTrue(inventory.inputView().isItemValid(8, birch));
+            assertFalse(inventory.inputView().isItemValid(9, birch));
+            for (var invalid : List.of(typedPaper(registry, new ItemStack(Items.OAK_LOG, 2)),
+                    typedPaper(registry, oak, oak, oak, oak, oak, oak, oak, oak, birch, birch), malformedPaperFixture())) {
                 runtime.lvAutocrafterPaperSlot().setStackInSlot(0, invalid);
                 assertFalse(inventory.inputView().isItemValid(0, oak));
                 assertTrue(ItemStack.matches(oak, inventory.inputView().insertItem(0, oak.copy(), false)));
