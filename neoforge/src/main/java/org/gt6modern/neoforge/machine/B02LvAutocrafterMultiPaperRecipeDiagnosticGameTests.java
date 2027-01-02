@@ -152,14 +152,38 @@ public final class B02LvAutocrafterMultiPaperRecipeDiagnosticGameTests {
 
     @GameTest(template = TEMPLATE, timeoutTicks = 2900)
     public void lvAutocrafter20341CakeContainerRemainders(GameTestHelper h) {
+        exercise(h, cakeWithRemainders());
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 2900)
+    public void mvAutocrafter20342CakeContainerRemaindersDiagnostic(GameTestHelper h) {
+        exercise(h, cakeWithRemainders(), Tier.MV);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 2900)
+    public void hvAutocrafter20343CakeContainerRemaindersDiagnostic(GameTestHelper h) {
+        exercise(h, cakeWithRemainders(), Tier.HV);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 2900)
+    public void evAutocrafter20344CakeContainerRemaindersDiagnostic(GameTestHelper h) {
+        exercise(h, cakeWithRemainders(), Tier.EV);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 2900)
+    public void ivAutocrafter20345CakeContainerRemaindersDiagnostic(GameTestHelper h) {
+        exercise(h, cakeWithRemainders(), Tier.IV);
+    }
+
+    private static Pattern cakeWithRemainders() {
         var ingredients = List.of(new ItemStack(Items.MILK_BUCKET), new ItemStack(Items.MILK_BUCKET),
             new ItemStack(Items.MILK_BUCKET), new ItemStack(Items.SUGAR), new ItemStack(Items.EGG),
             new ItemStack(Items.SUGAR), new ItemStack(Items.WHEAT), new ItemStack(Items.WHEAT),
             new ItemStack(Items.WHEAT));
         var remainders = new ArrayList<ItemStack>(Collections.nCopies(SOURCE_GRID_SIZE, ItemStack.EMPTY));
         for (int i = 0; i < 3; i++) remainders.set(i, new ItemStack(Items.BUCKET));
-        exercise(h, new Pattern("minecraft:cake", ingredients, new ItemStack(Items.CAKE),
-            java.util.stream.IntStream.range(0, SOURCE_GRID_SIZE).boxed().toList(), List.copyOf(remainders)));
+        return new Pattern("minecraft:cake", ingredients, new ItemStack(Items.CAKE),
+            java.util.stream.IntStream.range(0, SOURCE_GRID_SIZE).boxed().toList(), List.copyOf(remainders));
     }
 
     private static Pattern repeatedPlanks() {
