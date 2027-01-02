@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "batchId": "batch-001-metals+batch-002-ore-processing+batch-003-chem-fluids+batch-004-autoclave-bauxite+batch-005-coke-oven+batch-006-potions-fluids+batch-007-food-fluids+batch-008-electrolyzer-water+batch-009-sluice-juice-processing+batch-010-mixer-hydration+batch-011-distillery-distilled-water+batch-012-alkali-hydration+batch-013-si-mn-hydration-ca-mg-carbonation+batch-014-handler-rules+batch-015-potions-distillery-basics+batch-016-potions-distillery-ingredient-dusts+batch-017-forming-thermal-wood-vanilla+batch-017-potions-distillery-fermented-conversions+batch-018-food-crops-potions-materials+batch-018-food-fluids+batch-018-potions-distillery-glowstone-empower+batch-018-potions-universal+batch-019-potions-distillery-redstone-extend+batch-020-potions-distillery-gunpowder-boost+batch-021-fuels+batch-022-b01-bedrock-wall",
-  "batchCount": 26,
+  "batchId": "batch-001-metals+batch-002-ore-processing+batch-003-chem-fluids+batch-004-autoclave-bauxite+batch-005-coke-oven+batch-006-potions-fluids+batch-007-food-fluids+batch-008-electrolyzer-water+batch-009-sluice-juice-processing+batch-010-mixer-hydration+batch-011-distillery-distilled-water+batch-012-alkali-hydration+batch-013-si-mn-hydration-ca-mg-carbonation+batch-014-handler-rules+batch-015-potions-distillery-basics+batch-016-potions-distillery-ingredient-dusts+batch-017-forming-thermal-wood-vanilla+batch-018-food-crops-potions-materials+batch-018-food-fluids+batch-018-potions-distillery-glowstone-empower+batch-018-potions-universal+batch-019-potions-distillery-redstone-extend+batch-020-potions-distillery-gunpowder-boost+batch-021-fuels+batch-022-b01-bedrock-wall",
+  "batchCount": 25,
   "batchIds": [
     "batch-001-metals",
     "batch-002-ore-processing",
@@ -20,7 +20,6 @@
     "batch-015-potions-distillery-basics",
     "batch-016-potions-distillery-ingredient-dusts",
     "batch-017-forming-thermal-wood-vanilla",
-    "batch-017-potions-distillery-fermented-conversions",
     "batch-018-food-crops-potions-materials",
     "batch-018-food-fluids",
     "batch-018-potions-distillery-glowstone-empower",
@@ -38,10 +37,10 @@
   "fluidRecipeCount": 259,
   "generalizedRecipeCount": 83,
   "fuelEntryCount": 120,
-  "universalRecipeCount": 1074,
+  "universalRecipeCount": 894,
   "handlerRuleCount": 45,
   "translationKeyCount": 100,
-  "payloadDigest": "e3d96acfe48f2e21a4e10ce8efd03694c25e0437af606c631c7742ed50463676",
+  "payloadDigest": "183f016368ff46e40ad034fdde6313d831bda7fb5be591d41a2b5dc99743157d",
   "recipeBatchIds": [
     "batch-002-ore-processing"
   ],
