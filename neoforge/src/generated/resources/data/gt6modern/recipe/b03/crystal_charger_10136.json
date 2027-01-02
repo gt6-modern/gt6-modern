@@ -1,0 +1,45 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "C": {
+      "ingredient": {
+        "tag": "gt6modern:circuit6"
+      }
+    },
+    "F": {
+      "ingredient": {
+        "item": "gt6modern:standalone_multi_item_technological_12106"
+      }
+    },
+    "M": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:iridium"
+        },
+        "items": "gt6modern:form_casing_machine"
+      }
+    },
+    "P": {
+      "ingredient": {
+        "item": "gt6modern:standalone_multi_item_technological_30503"
+      }
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "FCF",
+    "FCF",
+    "PMP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:machine/crystal_charger/10136"
+  },
+  "source": {
+    "legacyLines": "971",
+    "legacyPath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
+    "legacySymbol": "MultiTileEntityCrystalCharger",
+    "sourceEntryKey": "source/src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java#L971#MultiTileEntityCrystalCharger@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}

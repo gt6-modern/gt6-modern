@@ -434,7 +434,9 @@ public final class B02ToolManufacturingRecipeProvider implements DataProvider {
     }
 
     private CompletableFuture<?> crystalChargerRecipes(CachedOutput cache) {
-        String[] materials = {"tin_alloy", "steel_galvanized", "aluminium", "stainless_steel", "chromium", "titanium"};
+        String[] materials = {
+            "tin_alloy", "steel_galvanized", "aluminium", "stainless_steel", "chromium", "titanium", "iridium"
+        };
         int normalBase = 10130;
         int largeBase = 10140;
         int fieldBase = 12100;
