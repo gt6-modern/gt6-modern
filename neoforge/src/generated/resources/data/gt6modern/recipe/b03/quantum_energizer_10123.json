@@ -1,0 +1,50 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "C": {
+      "ingredient": {
+        "item": "gt6modern:standalone_multi_item_technological_30504"
+      }
+    },
+    "E": {
+      "ingredient": {
+        "item": "gt6modern:standalone_multi_item_technological_12123"
+      }
+    },
+    "F": {
+      "ingredient": {
+        "item": "gt6modern:standalone_multi_item_technological_12103"
+      }
+    },
+    "M": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:osmiridium"
+        },
+        "items": "gt6modern:form_casing_machine"
+      }
+    },
+    "S": {
+      "ingredient": {
+        "item": "gt6modern:standalone_multi_item_technological_12143"
+      }
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "CFC",
+    "SME",
+    "CFC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:machine/laser_chain/10123"
+  },
+  "source": {
+    "legacyLines": "964",
+    "legacyPath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
+    "legacySymbol": "MultiTileEntityQuantumEnergizerLaser",
+    "sourceEntryKey": "source/src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java#L964#MultiTileEntityQuantumEnergizerLaser@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}
