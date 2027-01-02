@@ -1959,3 +1959,7 @@ Pinned RecipeMapAutocrafting L66–130 and MultiTileEntityBasicMachine L768–77
 ## B03 advanced lithium-manganese battery assembly 14040–14044
 
 Pinned Loader1064–1068 and MultiItemTechnological L481–482: **KEEP_LOGIC** five advanced source patterns, supplied filled LiMn20009 versus empty20008, literal two-column ULV, tier width-one insulated cables, minimum circuits2–6, BatteryAlloy plates and lower four wirecutter payments. **REWRITE_PLATFORM** native shaped recipes preserving actual paid and exact empty V×128,000 placement. [Actual evidence](../evidence/reports/B03-LITHIUM-MANGANESE-BATTERY-SOURCE-2027-01-02.md). Cell manufacture/filling and active charge/discharge remain separate.
+
+## B02 higher electric Autocrafter 20342–20345 ordinary four-to-nine occupied-cell genuine paper
+
+Pinned RecipeMapAutocrafting L66–130 and MultiTileEntityBasicMachine L768–773: **KEEP_LOGIC** actual genuine source blueprint count-one cells and ordinary recipe fixed work; **REWRITE_PLATFORM** broaden higher normal no-remainder scope to the native nine-cell grid. Exact grouping/physical allocations, no missing-item debit, live ordinary recipe output and retained paper. [Actual evidence](../evidence/reports/B02-HIGHER-AUTOCRAFTER-FOUR-NINE-2027-01-02.md). Higher remainder and separate multi-input external admission pending.
