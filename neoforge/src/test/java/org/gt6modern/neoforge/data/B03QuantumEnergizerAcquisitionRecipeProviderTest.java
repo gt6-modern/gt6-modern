@@ -36,8 +36,8 @@ class B03QuantumEnergizerAcquisitionRecipeProviderTest {
         var provider = new B02ToolManufacturingRecipeProvider(new PackOutput(root));
         provider.run(CachedOutput.NO_CACHE).join();
         var folder = root.resolve("data/gt6modern/recipe/b03");
-        try (var paths = Files.walk(root)) { assertEquals(539, paths.filter(Files::isRegularFile).count()); }
-        try (var paths = Files.list(folder)) { assertEquals(298, paths.count()); }
+        try (var paths = Files.walk(root)) { assertEquals(541, paths.filter(Files::isRegularFile).count()); }
+        try (var paths = Files.list(folder)) { assertEquals(300, paths.count()); }
         var committed = Path.of(System.getProperty("gt6modern.repoRoot")).resolve("neoforge/src/generated/resources");
         var snapshots = new HashMap<Path, byte[]>();
         for (int tier = 1; tier <= 5; tier++) {

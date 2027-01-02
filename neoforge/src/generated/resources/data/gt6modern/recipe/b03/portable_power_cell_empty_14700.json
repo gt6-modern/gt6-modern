@@ -1,0 +1,83 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "A": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:aluminium"
+        },
+        "items": "gt6modern:form_casing_small"
+      }
+    },
+    "C": {
+      "ingredient": {
+        "tag": "gt6modern:circuit4"
+      }
+    },
+    "F": {
+      "ingredient": [
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:hard_plastic"
+          },
+          "items": "gt6modern:form_foil"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:pvc"
+          },
+          "items": "gt6modern:form_foil"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:teflon"
+          },
+          "items": "gt6modern:form_foil"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:bakelite"
+          },
+          "items": "gt6modern:form_foil"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:plastic"
+          },
+          "items": "gt6modern:form_foil"
+        }
+      ]
+    },
+    "P": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:platinum"
+        },
+        "items": "gt6modern:form_foil"
+      }
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "ACA",
+    "FPF",
+    "ACA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:machine/battery_box/14700"
+  },
+  "source": {
+    "legacyLines": "1095",
+    "legacyPath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
+    "legacySymbol": "MultiTileEntityPowerCell",
+    "sourceEntryKey": "source/src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java#L1095#MultiTileEntityPowerCell@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}
