@@ -1675,3 +1675,7 @@ Acquisition PASS five exact large 10091–10095, real 41 lawful payments and 40 
 ### B03 earned standard EU batteries runtime, five chemistries ULV–EV
 
 **PASS bounded** all 25 actual earned charge/transfer/loot/re-placement witnesses and seven paid placement controls, 32 native and focus131. Eight paid, three front, five retained packets, exact charge conservation; lateral/wrong family/oversize/simulation zero, no duplicated recovery. Exact integrated main f92d1584 6,850 fresh tests / 1,364 XML zero F/E/S, 51,063 generated files byte-identical across two passes, forced verifier, build46/PXL4,879 and both JAR SHA/CRC independently verified. [Actual evidence](../evidence/reports/B03-EARNED-EU-BATTERY-RUNTIME-2027-01-02.md). LU, larger networks, upstream fill/manufacture and whole B03 not established.
+
+### B02 higher electric Autocrafter ordinary container remainders 20342–20345
+
+**PASS bounded** four real higher cake targets (one cake + three exact empty buckets each) and 43 prior controls; all 47 native saved lime, focus161, exact energy/physical payments, paper unchanged, no free duplicate. Current main254b7fe1 full6,850/1,364 zero F/E/S, official double generation unchanged51,063, forced verifier, build and both JAR SHA/CRC verified. [Actual evidence](../evidence/reports/B02-HIGHER-AUTOCRAFTER-CONTAINER-REMAINDERS-2027-01-02.md). No multi-input external UP, USB or whole B02 claim.

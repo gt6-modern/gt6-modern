@@ -1967,3 +1967,7 @@ Pinned RecipeMapAutocrafting L66–130 and MultiTileEntityBasicMachine L768–77
 ## B03 earned standard EU portable battery runtime 14000–14044 (25 identities)
 
 Pinned Loader L1009–1068 and Base08 L155–174: **KEEP_LOGIC** per-chemistry/tier occupied battery and legal packet accounting. **REWRITE_PLATFORM** actual earned registered battery, natural front-only transfer and exact portable charge on loot/physical re-placement. [Actual evidence](../evidence/reports/B03-EARNED-EU-BATTERY-RUNTIME-2027-01-02.md). This validates existing behavior within the tested range; no whole-family manufacture or transport claim.
+
+## B02 higher electric Autocrafter 20342–20345 ordinary container remainders
+
+Pinned RecipeMapAutocrafting L109–124: **KEEP_LOGIC** ordinary crafting container return per actual consumed source cell; **REWRITE_PLATFORM** enable existing strict native container result path for higher ordinary powered scope, preserving exact preflight, work and duplicate prevention. [Actual evidence](../evidence/reports/B02-HIGHER-AUTOCRAFTER-CONTAINER-REMAINDERS-2027-01-02.md). Higher multi-input external UP and USB remain separate.
