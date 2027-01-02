@@ -79,14 +79,23 @@ public final class B03CrystalChargerAcquisitionDiagnosticGameTests {
             var variants=variants(row,canonical);
             var wrongs=wrongs(row,canonical);
             bench.fixture(variants.size()==row.lawful()&&wrongs.size()==row.negativeCount(),"bounded source sample count");
-            int paid=0,absent=0,other=0,rejected=0,wrongPreview=0;
+            int paid=0,absent=0,other=0,rejected=0,wrongPreview=0,ordinaryPreview=0;
             for(var wrong:wrongs){
                 var altered=replace(canonical,wrong.slot(),wrong.replacement());
                 var before=bench.transfer(actor,menu,altered);
                 var preview=menu.getSlot(0).getItem().copy();
                 boolean noPreview=preview.isEmpty();
                 if(noPreview){bench.emptyTake(actor,menu,before);rejected++;}
-                else {bench.unchanged(menu,before);wrongPreview++;}
+                else {
+                    bench.unchanged(menu,before);
+                    // 普通机壳是同档普通机的合法配方，但不是大型机；预览不得扣料或误取大型机。
+                    if (row.large() && "wrong-center".equals(wrong.label())
+                        && ItemStack.matches(charger(row.tier(), false), preview)) {
+                        ordinaryPreview++;
+                    } else {
+                        wrongPreview++;
+                    }
+                }
                 bench.recover(actor,menu,before);
                 System.out.println(MARKER+"_WRONG id="+row.id()+" grid="+wrong.label()
                     +" preview="+bench.key(preview)+" take="+(noPreview?"0":"NOT_ATTEMPTED")+" debit=0");
@@ -99,11 +108,14 @@ public final class B03CrystalChargerAcquisitionDiagnosticGameTests {
                     case OTHER_PREVIEW_NOT_TAKEN -> other++;
                 }
             }
-            boolean pass=paid==row.lawful()&&rejected==row.negativeCount();
+            int expectedOrdinaryPreview = row.large() ? 1 : 0;
+            boolean pass = paid == row.lawful() && rejected == row.negativeCount() - expectedOrdinaryPreview
+                && ordinaryPreview == expectedOrdinaryPreview && wrongPreview == 0;
             String verdict=pass?"PASS":(other>0||wrongPreview>0?"OTHER_PREVIEW_NOT_TAKEN":"SOURCE_ACQUISITION_RED");
             System.out.println(MARKER+"_SUMMARY id="+row.id()+" lawful="+variants.size()+" actualPaid="+paid
                 +" absentNoDebit="+absent+" otherPreview="+other+" negative="+wrongs.size()+" negativeNoDebit="+rejected
-                +" negativePreview="+wrongPreview+" controlsPaid=2 suppliedComponents=true result="+verdict);
+                +" expectedOrdinaryPreviewNoDebit="+ordinaryPreview+" unexpectedNegativePreview="+wrongPreview
+                +" controlsPaid=2 suppliedComponents=true result="+verdict);
             check(pass,"Crystal Charger source acquisition "+row.id()+" "+verdict);
             h.succeed();
         } finally {B04FilterTestSupport.closePlayer(actor);}
