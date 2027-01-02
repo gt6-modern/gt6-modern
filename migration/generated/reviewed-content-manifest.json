@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "batchId": "batch-001-metals+batch-002-ore-processing+batch-003-chem-fluids+batch-004-autoclave-bauxite+batch-005-coke-oven+batch-006-potions-fluids+batch-007-food-fluids+batch-008-electrolyzer-water+batch-009-sluice-juice-processing+batch-010-mixer-hydration+batch-011-distillery-distilled-water+batch-012-alkali-hydration+batch-013-si-mn-hydration-ca-mg-carbonation+batch-014-handler-rules+batch-015-potions-distillery-basics+batch-016-potions-distillery-ingredient-dusts+batch-017-forming-thermal-wood-vanilla+batch-018-food-crops-potions-materials+batch-018-food-fluids+batch-018-potions-distillery-glowstone-empower+batch-018-potions-universal+batch-019-potions-distillery-redstone-extend+batch-020-potions-distillery-gunpowder-boost+batch-021-fuels+batch-022-b01-bedrock-wall",
-  "batchCount": 25,
+  "batchId": "batch-001-metals+batch-002-ore-processing+batch-003-chem-fluids+batch-004-autoclave-bauxite+batch-005-coke-oven+batch-006-potions-fluids+batch-007-food-fluids+batch-008-electrolyzer-water+batch-009-sluice-juice-processing+batch-010-mixer-hydration+batch-011-distillery-distilled-water+batch-012-alkali-hydration+batch-013-si-mn-hydration-ca-mg-carbonation+batch-014-handler-rules+batch-016-potions-distillery-ingredient-dusts+batch-017-forming-thermal-wood-vanilla+batch-018-food-crops-potions-materials+batch-018-food-fluids+batch-018-potions-distillery-glowstone-empower+batch-018-potions-universal+batch-021-fuels+batch-022-b01-bedrock-wall",
+  "batchCount": 22,
   "batchIds": [
     "batch-001-metals",
     "batch-002-ore-processing",
@@ -17,15 +17,12 @@
     "batch-012-alkali-hydration",
     "batch-013-si-mn-hydration-ca-mg-carbonation",
     "batch-014-handler-rules",
-    "batch-015-potions-distillery-basics",
     "batch-016-potions-distillery-ingredient-dusts",
     "batch-017-forming-thermal-wood-vanilla",
     "batch-018-food-crops-potions-materials",
     "batch-018-food-fluids",
     "batch-018-potions-distillery-glowstone-empower",
     "batch-018-potions-universal",
-    "batch-019-potions-distillery-redstone-extend",
-    "batch-020-potions-distillery-gunpowder-boost",
     "batch-021-fuels",
     "batch-022-b01-bedrock-wall"
   ],
@@ -37,10 +34,10 @@
   "fluidRecipeCount": 259,
   "generalizedRecipeCount": 83,
   "fuelEntryCount": 120,
-  "universalRecipeCount": 894,
+  "universalRecipeCount": 702,
   "handlerRuleCount": 45,
   "translationKeyCount": 100,
-  "payloadDigest": "183f016368ff46e40ad034fdde6313d831bda7fb5be591d41a2b5dc99743157d",
+  "payloadDigest": "ff1d13b5c2a1d36aaffa0a064b8fae9b3558a0fa1f61b54a76f73c4bfd4494bc",
   "recipeBatchIds": [
     "batch-002-ore-processing"
   ],
